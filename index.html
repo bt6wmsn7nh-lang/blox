@@ -324,6 +324,11 @@
       /* ---------- Editor ---------- */
       .editor-wrap{ display:flex; flex-direction:column; height:100dvh; background:var(--bg); }
       .ed-top{ display:flex; align-items:center; gap:.6rem; padding:.5rem .8rem; background:var(--header-bg); border-bottom:1px solid var(--line); flex-wrap:wrap; }
+      .file-menu-wrap{ position:relative; }
+      .file-menu{ position:absolute; right:0; top:calc(100% + 6px); z-index:70; min-width:190px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:.35rem; box-shadow:0 14px 34px rgba(0,0,0,.35); display:flex; flex-direction:column; gap:2px; }
+      .file-menu button{ background:none; border:none; color:var(--ink); text-align:left; font:inherit; font-weight:600; padding:.5rem .65rem; border-radius:8px; cursor:pointer; min-height:2.4rem; }
+      .file-menu button:hover{ background:var(--bg2); }
+      .file-menu button.danger{ color:#e5484d; }
       .ed-top input{ background:var(--bg2); border:1.5px solid var(--line); border-radius:9px; padding:.45rem .7rem; font-weight:700; min-height:2.4rem; width:min(240px,48vw); }
       .parts-count{ color:var(--muted); font-weight:700; font-size:.9rem; }
       .ed-main{ flex:1; display:grid; grid-template-columns:172px 1fr 218px; min-height:0; }
@@ -823,7 +828,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.23</p>
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.24</p>
         </div>
       </div>
     </section>
@@ -968,7 +973,10 @@
                 <button type="button" data-atab="walks">Animations</button>
               </div>
               <div id="atab-body">
-                <h3 class="sub-head" style="margin-top:0">Body type</h3>
+                <h3 class="sub-head" style="margin-top:0">Packages</h3>
+                <p style="color:var(--muted);margin:.1rem 0 .9rem;font-size:.92rem;line-height:1.55">Full-body packages from the Shop's Packages tab — one at a time. Headless hides your head completely; Korblox turns your torso skeletal and your legs float. Tap an owned package to equip it, tap again to take it off.</p>
+                <div class="face-grid" id="packageGrid" style="margin-bottom:1rem"></div>
+                <h3 class="sub-head">Body type</h3>
                 <div class="part-btns" id="bodyTypeBtns">
                   <button type="button" data-btype="boy">Boy</button>
                   <button type="button" data-btype="girl">Girl</button>
@@ -1104,6 +1112,7 @@
             <button type="button" data-stab="dresses">Dresses</button>
             <button type="button" data-stab="accessories">Accessories</button>
             <button type="button" data-stab="anims">Animations</button>
+            <button type="button" data-stab="packages">Packages</button>
             <button type="button" data-stab="made">Player-made</button>
           </div>
           <div id="stab-hats"><div class="shop-grid" id="shopHatGrid"></div></div>
@@ -1147,6 +1156,10 @@
             <div class="shop-grid" id="shopEmoteGrid"></div>
             <h3 class="sub-head">Walk styles</h3>
             <div class="shop-grid" id="shopWalkGrid"></div>
+          </div>
+          <div id="stab-packages" hidden>
+            <p style="color:var(--muted);margin:0 0 1rem;line-height:1.55">Full-body packages — one at a time, worn over everything. <b>Headless Head</b> makes your head completely invisible (no face, hair or hat either — nothing floats). <b>Korblox Deathspeaker</b> turns your torso dark and skeletal with bone ribs and a red gem, and your legs hover below your body with a gap, dark with red trim. Equip them here or on the Avatar page.</p>
+            <div class="shop-grid" id="shopPackageGrid"></div>
           </div>
           <div id="stab-made" hidden>
             <p style="color:var(--muted);margin:0 0 1rem;line-height:1.55">Clothes and cosmetics designed by players, sold for Coins. The creator earns 70% of every sale — the rest is a shop fee. Make your own with the Create button above.</p>
@@ -1327,7 +1340,7 @@
           <div class="place-grid" id="placeList"></div>
         </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.23</span></footer>
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.24</span></footer>
     </div>
 
     <!-- ======================= EDITOR ======================= -->
@@ -1341,6 +1354,17 @@
           <span class="coin-pill" title="Your Coin balance"><span class="coin-ico"></span><span id="edCoinCount">0</span></span>
           <button class="btn btn-green" id="btnTest" type="button">▶ Test</button>
           <button class="btn btn-blue" id="btnPublish" type="button">Publish — 100 Coins</button>
+          <div class="file-menu-wrap">
+            <button class="btn sm" id="btnFileMenu" type="button" aria-haspopup="true">📁 File ▾</button>
+            <div class="file-menu" id="fileMenu" hidden>
+              <button type="button" data-file="new">🆕 New place</button>
+              <button type="button" data-file="open">📂 Open…</button>
+              <button type="button" data-file="save">💾 Save</button>
+              <button type="button" data-file="saveas">📄 Save As…</button>
+              <button type="button" data-file="rename">✏️ Rename…</button>
+              <button type="button" data-file="delete" class="danger">🗑️ Delete place</button>
+            </div>
+          </div>
         </div>
         <div class="ed-main">
           <aside class="ed-side">
@@ -1469,6 +1493,11 @@
             <div class="ammo-box"><span id="mmAmmoText">12 / 12</span><span class="reload-note" id="mmReloadNote" hidden>RELOADING…</span></div>
           </div>
           <button class="btn btn-blue" id="btnAttack" type="button">🔪 Stab / Throw</button>
+        </div>
+        <div id="horrorHud" hidden>
+          <div class="dmg-flash" id="horrorDmgFlash"></div>
+          <div class="scoreboard" id="horrorBoard"></div>
+          <div class="arena-msg" id="horrorMsg" hidden></div>
         </div>
         <div id="disasterHud" hidden>
           <div class="dmg-flash" id="ndDmgFlash"></div>
@@ -1716,6 +1745,7 @@
         <p id="playerGames">—</p>
         <p id="playerMade">—</p>
         <button class="btn btn-blue" id="playerMessage" type="button" style="width:100%;margin-top:.9rem" hidden>💬 Message</button>
+        <button class="btn btn-red" id="playerRemove" type="button" style="width:100%;margin-top:.5rem" hidden>Remove friend</button>
       </div>
     </div>
 
@@ -1855,6 +1885,88 @@
           <button class="btn sm carry-btn" data-host="https://blox-topaz.vercel.app" type="button">Vercel (backup)</button>
           <button class="btn sm carry-btn" data-host="https://bt6wmsn7nh-lang.neocities.org" type="button">Neocities (backup)</button>
         </div>
+        <div class="cr-label">👤 Account</div>
+        <p style="text-align:left"><b>Deactivate</b> hides your account — you disappear from search, friends lists and leaderboards, and you can't play or chat — but nothing is deleted, and signing back in lets you reactivate and pick up right where you left off. <b>Delete</b> is permanent: your profile, Coins, wardrobe, friends, chats, published games and created items are all removed for good.</p>
+        <p class="auth-err" id="acctMsg" style="text-align:left"></p>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+          <button class="btn sm" id="btnDeactivate" type="button">Deactivate account</button>
+          <button class="btn btn-red sm" id="btnDeleteAccount" type="button">Delete account</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bot-modal" id="confirmModal" hidden>
+      <div class="bot-card creator-card">
+        <h3 style="margin-top:0;text-align:left" id="confirmTitle">Are you sure?</h3>
+        <p style="text-align:left" id="confirmMsg"></p>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+          <button class="btn btn-red" id="confirmYes" type="button">Yes</button>
+          <button class="btn" id="confirmNo" type="button">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bot-modal" id="deactivatedModal" hidden>
+      <div class="bot-card creator-card">
+        <h3 style="margin-top:0;text-align:left">Your account is deactivated</h3>
+        <p style="text-align:left">While your account is deactivated you're hidden from search, friends lists and leaderboards, and you can't play games or chat. Nothing was deleted — your Coins, items, friends and games are all exactly as you left them.</p>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+          <button class="btn btn-green" id="btnReactivate" type="button">Reactivate my account</button>
+          <button class="btn" id="btnDeactivatedLogout" type="button">Log out</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bot-modal" id="deleteModal" hidden>
+      <div class="bot-card creator-card">
+        <button class="btn sm bot-close" id="delAcctClose" type="button" aria-label="Close delete account">✕</button>
+        <h3 style="margin-top:0;text-align:left">🗑️ Delete your account</h3>
+        <div id="delStep1">
+          <p style="text-align:left">This is <b>permanent</b> and cannot be undone. Your profile, Coins, wardrobe, friends, friend requests, chats, published games and created items will all be deleted, and your sign-in will be removed.</p>
+          <p style="text-align:left">To continue, type your exact username <b id="delUserEcho"></b>:</p>
+          <div class="field"><input id="delTypeInput" type="text" maxlength="16" placeholder="Your username, exactly" autocomplete="off" /></div>
+          <p class="auth-err" id="delMsg" style="text-align:left"></p>
+          <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+            <button class="btn btn-red" id="btnDelContinue" type="button">Continue</button>
+            <button class="btn" id="delCancel1" type="button">Keep my account</button>
+          </div>
+        </div>
+        <div id="delStep2" hidden>
+          <p style="text-align:left"><b>Last step.</b> Deleting is forever — there is no way to get this account, its Coins or its games back. Are you completely sure?</p>
+          <div id="delReauth" hidden>
+            <p style="text-align:left">For safety, Firebase needs you to prove it's you once more before the sign-in can be deleted.</p>
+            <div class="field" id="delPassWrap" hidden><label for="delPass">Your password</label><input id="delPass" type="password" maxlength="40" placeholder="Your password" autocomplete="off" /></div>
+            <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.8rem">
+              <button class="btn btn-blue sm" id="btnDelReauth" type="button">Verify it's me</button>
+            </div>
+          </div>
+          <p class="auth-err" id="delMsg2" style="text-align:left"></p>
+          <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+            <button class="btn btn-red" id="btnDelFinal" type="button">Delete my account for good</button>
+            <button class="btn" id="delBack" type="button">Go back</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bot-modal" id="fileNameModal" hidden>
+      <div class="bot-card creator-card">
+        <button class="btn sm bot-close" id="fileNameClose" type="button" aria-label="Close">✕</button>
+        <h3 style="margin-top:0;text-align:left" id="fileNameTitle">Name</h3>
+        <div class="field"><input id="fileNameInput" type="text" maxlength="40" autocomplete="off" /></div>
+        <p class="auth-err" id="fileNameMsg" style="text-align:left"></p>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+          <button class="btn btn-blue" id="btnFileNameOk" type="button">OK</button>
+          <button class="btn" id="fileNameCancel" type="button">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bot-modal" id="fileOpenModal" hidden>
+      <div class="bot-card creator-card">
+        <button class="btn sm bot-close" id="fileOpenClose" type="button" aria-label="Close">✕</button>
+        <h3 style="margin-top:0;text-align:left">📂 Open a place</h3>
+        <div id="fileOpenList" style="display:flex;flex-direction:column;gap:.45rem"></div>
       </div>
     </div>
 
@@ -1885,7 +1997,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.23";
+    window.BLOX_VERSION = "2026-11-30.24";
     /* ================= Config (server.js / .env injection points) ================= */
     /* BLOX_CONFIG injected by server.js (PORT/HOST/APP_NAME/STARTING_ROBUX/SITE_URL from .env) */
     window.BLOX_ENV = window.BLOX_CONFIG || { APP_NAME: "Blox", STARTING_ROBUX: 1200, SITE_URL: "" };
@@ -2451,12 +2563,46 @@
       var e = emoteById(id);
       if (!e) return false;
       if (!e.price) return true; /* free defaults are always owned */
+      if (S.user && hasEverything(S.user)) return true; /* .24: BLOX / owner email owns everything */
       return !!(S.user && (S.user.ownedEmotes || []).indexOf(id) >= 0);
     }
     function ownsWalk(id){
       var w = walkById(id);
       if (!w || !w.price) return true; /* price-less styles are the free classics */
+      if (S.user && hasEverything(S.user)) return true; /* .24: BLOX / owner email owns everything */
       return !!(S.user && (S.user.ownedWalks || []).indexOf(id) >= 0);
+    }
+    /* ================= Packages (.24) =================
+       Full-body packages: one equipped at a time (u.package), owned in
+       u.ownedPackages, sold in the Shop's Packages tab and equipped there
+       or on the Avatar page. Headless hides the whole head; Korblox
+       restyles the torso skeletal and floats the legs — the rendering
+       lives in buildAvatarMesh, so packages show in games too. */
+    var PACKAGES = [
+      { id:"korblox", name:"Korblox Deathspeaker", price:100000, desc:"The dark skeletal classic — bone ribs, a red gem, and legs that hover below the torso." },
+      { id:"headless", name:"Headless Head", price:2000000, desc:"The legendary invisible head. No head, no face, no hair, no hat — nothing there at all." }
+    ];
+    function packageById(id){ for (var i=0;i<PACKAGES.length;i++) if (PACKAGES[i].id===id) return PACKAGES[i]; return { id:"none", name:"No Package", price:0, desc:"" }; }
+    function packageSVG(id){
+      var head = '<rect x="35" y="6" width="30" height="28" rx="6" fill="#f5cd30"/><circle cx="43" cy="18" r="2.4" fill="#26221f"/><circle cx="57" cy="18" r="2.4" fill="#26221f"/><path d="M43 26 Q50 31 57 26" stroke="#26221f" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
+      var arms = '<rect x="17" y="38" width="10" height="28" rx="3" fill="#f5cd30"/><rect x="73" y="38" width="10" height="28" rx="3" fill="#f5cd30"/>';
+      if (id === "headless"){
+        return '<svg class="face-art" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+          '<ellipse cx="50" cy="20" rx="17" ry="15" fill="none" stroke="#93a0c4" stroke-width="2.5" stroke-dasharray="5 4"/>' + arms +
+          '<rect x="30" y="38" width="40" height="30" rx="3" fill="#0b7fd4"/>' +
+          '<rect x="31" y="70" width="17" height="26" rx="3" fill="#a4bd47"/><rect x="52" y="70" width="17" height="26" rx="3" fill="#a4bd47"/></svg>';
+      }
+      if (id === "korblox"){
+        return '<svg class="face-art" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' + head + arms +
+          '<rect x="30" y="38" width="40" height="30" rx="3" fill="#17181c"/>' +
+          '<rect x="35" y="44" width="30" height="3.6" fill="#e8e8e8"/><rect x="35" y="52" width="30" height="3.6" fill="#e8e8e8"/><rect x="35" y="60" width="30" height="3.6" fill="#e8e8e8"/>' +
+          '<circle cx="50" cy="50" r="3.6" fill="#e5484d"/>' +
+          '<rect x="31" y="76" width="17" height="20" rx="3" fill="#1b1c21"/><rect x="52" y="76" width="17" height="20" rx="3" fill="#1b1c21"/>' +
+          '<rect x="31" y="76" width="17" height="4" fill="#e5484d"/><rect x="52" y="76" width="17" height="4" fill="#e5484d"/></svg>';
+      }
+      return '<svg class="face-art" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' + head + arms +
+        '<rect x="30" y="38" width="40" height="30" rx="3" fill="#0b7fd4"/>' +
+        '<rect x="31" y="70" width="17" height="26" rx="3" fill="#a4bd47"/><rect x="52" y="70" width="17" height="26" rx="3" fill="#a4bd47"/></svg>';
     }
     /* Rebuild both emote bars from the catalog: only owned emotes appear.
        Called on login, after renderAvatar, and after buying an emote. */
@@ -2688,6 +2834,75 @@
     /* spots the Murder Mystery bots wander between — room centres and corners */
     function mmSpots(){
       return [ [0,16],[0,2],[0,-6],[0,18],[-19,-12],[-24,-17],[-19,13],[-24,19],[19,-11],[24,-16],[19,14],[24,19],[-5,-17],[5,-17],[-16,0],[16,0],[0,-18],[-20,-5],[20,-18] ];
+    }
+    /* ================= Haunted Escape map (.24) =================
+       A haunted mansion (north) in a dark pine forest (south), a graveyard
+       in the south-west and a shed in the south-east, all inside a fenced
+       100x100 ground. The exit gate sits in a gap in the south fence; its
+       part id is stashed in HAUNTED_GATE_ID so initHorror can find the
+       part + mesh and unlock it when all 6 pages are found. Flat ground
+       everywhere (top at y=1), like the Murder Mystery mansion. */
+    var HAUNTED_GATE_ID = "";
+    function buildHaunted(){
+      var parts = [];
+      parts.push(mkPart("block", 0, 0.5, 0, { sx:100, sy:1, sz:100, color:"#20291f" }));
+      parts.push(mkPart("spawn", 0, 1.25, -17));
+      function W(cx, cz, sx, sz){ parts.push(mkPart("block", cx, 2.8, cz, { sx:sx, sy:3.6, sz:sz, color:"#3d3648" })); }
+      function F(cx, cz, sx, sz, sy, color){ parts.push(mkPart("block", cx, 1 + sy/2, cz, { sx:sx, sy:sy, sz:sz, color: color })); }
+      /* outer fence — the south run has the exit gap at x -3..3 */
+      W(0, -49, 100, 1); W(-26.5, 48.5, 47, 1); W(26.5, 48.5, 47, 1); W(-49, 0, 1, 100); W(49, 0, 1, 100);
+      /* the exit gate itself — locked until every page is found */
+      var gate = mkPart("block", 0, 2.8, 48.5, { sx:6, sy:3.6, sz:1, color:"#5a1f24" });
+      HAUNTED_GATE_ID = gate.id;
+      parts.push(gate);
+      parts.push(mkPart("pillar", -4.2, 3, 48.5, { sx:1.6, sy:4, sz:1.6, color:"#8f9bb0" }));
+      parts.push(mkPart("pillar", 4.2, 3, 48.5, { sx:1.6, sy:4, sz:1.6, color:"#8f9bb0" }));
+      /* ---- the mansion (x -26..26, z -44..-12) ---- */
+      W(0, -44, 54, 1); W(-26, -28, 1, 33); W(26, -28, 1, 33);
+      W(-14, -12, 24, 1); W(14, -12, 24, 1);              /* front wall — door gap at x -2..2 */
+      W(-20, -28, 12, 1); W(0, -28, 20, 1); W(20, -28, 12, 1); /* mid divider — doors at x -14..-10 and 10..14 */
+      W(-13, -41, 1, 6); W(-13, -31, 1, 6);              /* library wall — door at z -38..-34 */
+      W(13, -41, 1, 6); W(13, -31, 1, 6);                /* kitchen wall — same door */
+      /* foyer (spawn room) */
+      F(-8, -15, 3.4, 1.6, 1.1, "#241d2e"); F(8, -15, 3.4, 1.6, 1.1, "#241d2e");
+      /* dining hall (north centre) — the monster's lair */
+      F(0, -38, 8, 3.4, 0.9, "#17141f");
+      F(-6, -33, 1.8, 1.8, 1.6, "#241d2e"); F(6, -33, 1.8, 1.8, 1.6, "#241d2e");
+      /* library (NW) */
+      F(-23, -36, 1.5, 12, 2.7, "#241d2e"); F(-19, -42.5, 8, 1.5, 2.7, "#241d2e"); F(-15.5, -33, 1.5, 7, 2.7, "#241d2e");
+      /* kitchen (NE) */
+      F(21, -42, 8, 1.5, 1.7, "#4a4f5e"); F(24, -34, 1.5, 9, 1.7, "#4a4f5e"); F(18, -36, 3, 3, 1.3, "#333947");
+      /* bedroom (SW room) */
+      F(-20, -18, 5, 3.2, 1, "#33222e"); F(-24, -24, 3, 1.5, 2.2, "#241d2e");
+      /* study (SE room) */
+      F(20, -19, 4.6, 2.2, 1.2, "#241d2e"); F(24.5, -25, 1.5, 6, 2.5, "#241d2e");
+      /* crooked pillars in the hall */
+      [[-8,-22],[8,-22]].forEach(function(p){ parts.push(mkPart("pillar", p[0], 2.8, p[1], { sx:1.4, sy:3.6, sz:1.4, color:"#2a2433" })); });
+      /* ---- the forest (south) — pines to weave through ---- */
+      function pine(x, z){
+        parts.push(mkPart("pillar", x, 2.5, z, { sx:1, sy:3, sz:1, color:"#3a2a1a" }));
+        parts.push(mkPart("ball", x, 5.4, z, { sx:4.2, sy:4.6, sz:4.2, color:"#12291a" }));
+        parts.push(mkPart("ball", x, 7.4, z, { sx:2.6, sy:2.8, sz:2.6, color:"#17351f" }));
+      }
+      [[-14,2],[-24,8],[-8,14],[16,4],[26,10],[36,2],[-36,16],[10,20],[-18,26],[22,28],[40,20],[-42,-2],[42,34],[6,36],[-28,38],[18,42]].forEach(function(t){ pine(t[0], t[1]); });
+      /* ---- graveyard (SW) ---- */
+      [[-34,18],[-29,22],[-38,27],[-31,31],[-24,27],[-36,34]].forEach(function(t){
+        parts.push(mkPart("block", t[0], 1.8, t[1], { sx:1.6, sy:1.6, sz:0.5, color:"#6d7686" }));
+      });
+      F(-40, 12, 2.2, 2.2, 1.2, "#2a2433"); /* a little mausoleum block to hide behind */
+      /* ---- shed (SE) — three walls and a roof slab ---- */
+      F(30, 14.5, 9, 0.8, 2.6, "#2e2a33"); F(25.9, 18.5, 0.8, 8.8, 2.6, "#2e2a33"); F(34.1, 18.5, 0.8, 8.8, 2.6, "#2e2a33");
+      parts.push(mkPart("block", 30, 4.1, 18.5, { sx:10, sy:0.6, sz:10, color:"#1d1a24" }));
+      /* coins glinting in the dark — +5 each, same as everywhere */
+      [[0,-24],[-19,-36],[19,-36],[0,-40],[-20,-20],[20,-20],[-16,8],[-31,26],[30,19],[8,30]].forEach(function(c){ parts.push(mkPart("coin", c[0], 1.8, c[1])); });
+      return parts;
+    }
+    /* spots the horror bots wander between, and where pages can hide */
+    function horrorSpots(){
+      return [ [0,-20],[0,-34],[-19,-36],[19,-36],[-19,-20],[19,-20],[0,-14],[-14,6],[14,10],[-31,25],[30,19],[4,28],[-10,36],[24,38] ];
+    }
+    function horrorPageSpots(){
+      return [ [-22,-41],[22,-41],[0,-39],[-20,-16],[21,-17],[7,-13.5],[-17,9],[-33,23],[30,20],[11,37] ];
     }
     /* ================= Natural Disaster maps =================
        Every round picks one of five maps at random. You always spawn on the
@@ -3471,7 +3686,8 @@
       { id:"welcome-to-bloxburg", name:"Welcome to Bloxburg", author:"jeffloftin11", createdAt: Date.UTC(2026,10,29), updatedAt: Date.UTC(2026,10,29), build:buildBloxburg, plays:0, likes:274, goal:"Build your dream home — buy the Dream Mansion Makeover!", mode:"bloxburg", desc:"The life-sim and roleplaying classic, Blox style! Move into your own plot in a friendly little town and live a whole virtual life: work jobs (Burger Chef, Grocery Cashier, Park Janitor, Delivery Driver) to earn cash, grow your starter house into a dream home piece by piece, decorate it with furniture, buy cars at Blox Autos and drive them around town, pick a role — family, student, business owner, anything — and hang out with the bot neighbours in their own houses. Keep your Hunger, Energy and Fun up, and finish the Dream Mansion Makeover to win +10 Coins. Everything you buy is saved to your profile!" },
       { id:"blox-quest-rpg", name:"Blox Quest RPG", author:"jeffloftin11", createdAt: Date.UTC(2026,10,30), updatedAt: Date.UTC(2026,10,30), build:buildBloxQuest, plays:0, likes:289, goal:"Finish the quest line — defeat the Dungeon Boss!", mode:"rpg", desc:"A classic adventure RPG, Blox style! Start in a friendly village, talk to Elder Bram (look for the gold !) and take on the quest line: clear the Forest Slimes out of the woods, drive the Cave Bats out of the cave, then face the Dungeon Boss in his arena. Fight with whatever gear you have equipped — swords swing, bows and blasters shoot — earn XP, level up for more damage and health, and grab the Coins monsters drop. Beat the boss to win +10 Coins!" },
       { id:"blox-rivals", name:"Blox Rivals", author:"jeffloftin11", createdAt: Date.UTC(2026,10,30), updatedAt: Date.UTC(2026,10,30), build:buildBloxRivals, plays:0, likes:296, goal:"First to 10 eliminations wins the round!", mode:"rivals", desc:"A fast, round-based arena shooter in the style of Rivals! Pick your loadout — Blaster, Crossbow, Archer Bow or Slingshot — then battle the practice bots across a tight arena of cover blocks and ramps. Glowing pickups swap your weapon mid-round, eliminations fly up the feed, and the first to 10 eliminations (or the leader when the 3:00 timer ends) wins the round for +10 Coins. Quick rematch, straight back in!" },
-      { id:"steal-a-brainrot", name:"Steal a Brainrot", author:"jeffloftin11", createdAt: Date.UTC(2026,10,30), updatedAt: Date.UTC(2026,10,30), build:buildBrainrot, plays:0, likes:312, goal:"First to 1,000 Coins earned wins!", mode:"brainrot", desc:"The meme sensation, Blox-flavored! Brainrots — Tung Tung Tung Sahur, Tralalero Tralala, Bombardiro Crocodilo and more — ride the conveyor belt in Common, Rare, Epic, Legendary, Mythic and Secret flavors. Buy them for your base and they earn you Coins every second… or sneak into a bot's base, hoist their best brainrot over your head and run it home! Lock your base to protect your collection, watch out — the bots steal too, and they chase thieves. First to 1,000 Coins earned wins +10 Coins!" }
+      { id:"steal-a-brainrot", name:"Steal a Brainrot", author:"jeffloftin11", createdAt: Date.UTC(2026,10,30), updatedAt: Date.UTC(2026,10,30), build:buildBrainrot, plays:0, likes:312, goal:"First to 1,000 Coins earned wins!", mode:"brainrot", desc:"The meme sensation, Blox-flavored! Brainrots — Tung Tung Tung Sahur, Tralalero Tralala, Bombardiro Crocodilo and more — ride the conveyor belt in Common, Rare, Epic, Legendary, Mythic and Secret flavors. Buy them for your base and they earn you Coins every second… or sneak into a bot's base, hoist their best brainrot over your head and run it home! Lock your base to protect your collection, watch out — the bots steal too, and they chase thieves. First to 1,000 Coins earned wins +10 Coins!" },
+      { id:"haunted-horror", name:"Haunted Escape", author:"jeffloftin11", createdAt: Date.UTC(2026,10,30), updatedAt: Date.UTC(2026,10,30), build:buildHaunted, plays:0, likes:318, goal:"Find all 6 pages and escape — don't get caught!", mode:"horror", desc:"A spooky survival horror, Blox style! Night has fallen on a haunted mansion in a dark pine forest, and something is hunting in the dark. Your flashlight is always on — explore the mansion, the forest and the graveyard to find the 6 lost pages. Collect them all and the exit gate at the south fence unlocks: run through it to escape for +10 Coins! The practice bots are fellow survivors… except one of them is the monster. If it catches you, you lose a heart — lose all 3 and the round is over. No gore, just goosebumps!" }
     ];
     function builtinById(id){ for (var i=0;i<BUILTIN_GAMES.length;i++) if (BUILTIN_GAMES[i].id===id) return BUILTIN_GAMES[i]; return null; }
 
@@ -3510,6 +3726,16 @@
         '<rect x="148" y="112" width="24" height="42" fill="#3a2a1a"/><rect x="102" y="90" width="20" height="20" fill="#ffe08a"/><rect x="198" y="90" width="20" height="20" fill="#ffe08a"/>' +
         '<g transform="rotate(38 262 128)"><rect x="258" y="96" width="7" height="34" fill="#dfe6f2"/><rect x="256" y="128" width="11" height="6" fill="#f5b301"/><rect x="258" y="134" width="7" height="20" fill="#23252b"/></g>' +
         '<circle cx="52" cy="52" r="19" fill="none" stroke="#e5484d" stroke-width="5"/><line x1="66" y1="66" x2="82" y2="82" stroke="#e5484d" stroke-width="6"/></svg>';
+      if (kind==="haunted-horror") return '<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="200" fill="#070812"/>' +
+        '<circle cx="272" cy="36" r="19" fill="#e8e6da"/><circle cx="264" cy="30" r="16" fill="#070812"/>' +
+        '<rect y="158" width="320" height="42" fill="#131a14"/>' +
+        '<rect x="104" y="66" width="112" height="94" fill="#241f31"/><polygon points="92,68 160,22 228,68" fill="#171221"/>' +
+        '<rect x="150" y="112" width="20" height="48" fill="#0d0a14"/><rect x="118" y="84" width="17" height="17" fill="#ffd34d"/><rect x="185" y="84" width="17" height="17" fill="#ffd34d"/>' +
+        '<rect x="126" y="126" width="13" height="13" fill="#ff9d5c"/><rect x="181" y="126" width="13" height="13" fill="#3a3350"/>' +
+        '<g fill="#0b0e18"><rect x="30" y="96" width="7" height="64"/><polygon points="12,100 33,58 54,100"/><rect x="282" y="104" width="7" height="56"/><polygon points="266,108 285,70 304,108"/></g>' +
+        '<g fill="#cfd6e4" opacity="0.92"><ellipse cx="66" cy="96" rx="11" ry="13"/><rect x="55" y="96" width="22" height="16"/><circle cx="62" cy="94" r="2.2" fill="#070812"/><circle cx="70" cy="94" r="2.2" fill="#070812"/><ellipse cx="254" cy="120" rx="8" ry="10"/><rect x="246" y="120" width="16" height="12"/><circle cx="251" cy="118" r="1.7" fill="#070812"/><circle cx="257" cy="118" r="1.7" fill="#070812"/></g>' +
+        '<g fill="#8f9bb0"><rect x="36" y="140" width="10" height="20" rx="4"/><rect x="52" y="146" width="8" height="14" rx="3"/></g>' +
+        '<rect x="146" y="170" width="4" height="22" fill="#39415a"/><rect x="170" y="170" width="4" height="22" fill="#39415a"/><rect x="140" y="166" width="40" height="5" fill="#39415a"/></svg>';
       if (kind==="natural-disaster") return '<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">' + sky +
         '<rect y="150" width="320" height="50" fill="#6f7f5e"/>' +
         '<rect x="146" y="66" width="28" height="88" fill="#8f9bb0"/><ellipse cx="160" cy="62" rx="52" ry="12" fill="#c9cfda"/><ellipse cx="160" cy="58" rx="52" ry="12" fill="#f5b301"/>' +
@@ -3630,6 +3856,7 @@
         accFace:"none", accEars:"none", accNeck:"none", accBack:"none", accHands:"none",
         owned:["none"], ownedFaces:["smile"], ownedGear:["none"], ownedShirts:[], ownedPants:[], ownedTshirts:[], ownedDresses:[], ownedArmory:[], ownedAcc:[],
         ownedEmotes:[], ownedWalks:[],
+        package:"none", ownedPackages:[], deactivated:false,
         places:[], beaten:{}, earnedTotal:0, creatorEarned:0, salesLog:[],
         gamePasses:{}, gameBadges:{}, likedGames:[], favGames:[], gameStats:{},
         stealEgg: defaultStealEgg(), bloxburg: defaultBloxburg(), playing:null, sfxOn:true, toolbox:[]
@@ -3688,6 +3915,10 @@
          a friend's saved walk must render as-is on this screen) */
       if (!Array.isArray(u.ownedEmotes)) u.ownedEmotes = [];
       if (!Array.isArray(u.ownedWalks)) u.ownedWalks = [];
+      /* .24 packages + account state */
+      if (!u.package) u.package = "none";
+      if (!Array.isArray(u.ownedPackages)) u.ownedPackages = [];
+      if (u.deactivated === undefined) u.deactivated = false;
       if (u.creatorEarned == null) u.creatorEarned = 0;
       if (!u.salesLog) u.salesLog = [];
       if (!u.creditedSales) u.creditedSales = [];
@@ -3771,6 +4002,7 @@
         owned: u.owned, ownedFaces: u.ownedFaces, ownedGear: u.ownedGear,
         ownedShirts: u.ownedShirts, ownedPants: u.ownedPants, ownedTshirts: u.ownedTshirts, ownedDresses: u.ownedDresses || [], ownedArmory: u.ownedArmory || [], ownedAcc: u.ownedAcc || [],
         ownedEmotes: u.ownedEmotes || [], ownedWalks: u.ownedWalks || [],
+        package: u.package || "none", ownedPackages: u.ownedPackages || [], deactivated: !!u.deactivated,
         creatorEarned: u.creatorEarned || 0, salesLog: (u.salesLog || []).slice(0, 30),
         creditedSales: (u.creditedSales || []).slice(-100),
         gamePasses: u.gamePasses || {}, gameBadges: u.gameBadges || {},
@@ -3789,8 +4021,9 @@
       u.earnedTotal = data.lifetimeEarned || 0;
       u.beaten = data.beaten || {};
       if (data.colors) u.colors = data.colors;
-      ["face","hat","gear","hair","walkStyle","bodyType","shirt","pants","tshirt","dress","helmet","chest","shoulders","gauntlets","boots","accFace","accEars","accNeck","accBack","accHands"].forEach(function(k){ if (data[k]) u[k] = data[k]; });
-      ["owned","ownedFaces","ownedGear","ownedShirts","ownedPants","ownedTshirts","ownedDresses","ownedArmory","ownedAcc","ownedEmotes","ownedWalks"].forEach(function(k){ if (Array.isArray(data[k])) u[k] = data[k]; });
+      ["face","hat","gear","hair","walkStyle","bodyType","shirt","pants","tshirt","dress","helmet","chest","shoulders","gauntlets","boots","accFace","accEars","accNeck","accBack","accHands","package"].forEach(function(k){ if (data[k]) u[k] = data[k]; });
+      ["owned","ownedFaces","ownedGear","ownedShirts","ownedPants","ownedTshirts","ownedDresses","ownedArmory","ownedAcc","ownedEmotes","ownedWalks","ownedPackages"].forEach(function(k){ if (Array.isArray(data[k])) u[k] = data[k]; });
+      u.deactivated = !!data.deactivated;
       if (data.faceParts && typeof data.faceParts === "object") u.faceParts = { eyes: data.faceParts.eyes || "round", mouth: data.faceParts.mouth || "smile", brows: data.faceParts.brows || "none" };
       if (typeof data.hairColor === "string") u.hairColor = data.hairColor;
       if (data.props && typeof data.props === "object") u.props = normProps(data.props);
@@ -3850,6 +4083,57 @@
       var changed = false;
       if (typeof u.coins !== "number" || u.coins < 1000000){ u.coins = 1000000; changed = true; }
       if ((u.earnedTotal || 0) < 1000000){ u.earnedTotal = 1000000; changed = true; }
+      return changed;
+    }
+    /* .24 — "BLOX has everything": a signed-in (never guest) account whose
+       username is BLOX, whose account ID is the owner's, or whose email is
+       the owner's email owns every catalog item and every game pass. The
+       grant below writes the ownership into the profile so it persists;
+       hasPass / ownsEmote / ownsWalk and the Shop also check hasEverything
+       directly, so it holds even if a saved array is momentarily stale. */
+    function hasEverything(u){
+      if (!u || u.guest || !u.uid) return false;
+      if (isOwnerUid(u.uid)) return true;
+      if (u.name && String(u.name).toLowerCase() === "blox") return true;
+      var em = u.email || "";
+      if (!em && FB.ok && FB.auth && FB.auth.currentUser) em = FB.auth.currentUser.email || "";
+      if (String(em).toLowerCase() === "jeffloftin11@gmail.com") return true;
+      return false;
+    }
+    function applyBloxGrant(u){
+      if (!hasEverything(u)) return false;
+      ensureShopFields(u);
+      var changed = false;
+      function unionAll(list, items){
+        if (!Array.isArray(list)) return;
+        items.forEach(function(it){
+          var id = typeof it === "string" ? it : it.id;
+          if (id && list.indexOf(id) < 0){ list.push(id); changed = true; }
+        });
+      }
+      unionAll(u.owned, HATS);
+      unionAll(u.ownedFaces, FACES);
+      unionAll(u.ownedGear, GEAR);
+      unionAll(u.ownedShirts, SHIRTS);
+      unionAll(u.ownedPants, PANTS);
+      unionAll(u.ownedTshirts, TSHIRTS);
+      unionAll(u.ownedDresses, DRESSES);
+      unionAll(u.ownedArmory, ARMORY);
+      unionAll(u.ownedAcc, ACCESSORIES);
+      unionAll(u.ownedEmotes, EMOTES);
+      unionAll(u.ownedWalks, WALK_STYLES);
+      unionAll(u.ownedPackages, PACKAGES);
+      if (!u.gamePasses || typeof u.gamePasses !== "object") u.gamePasses = {};
+      Object.keys(GAME_PASSES).forEach(function(gid){
+        if (!Array.isArray(u.gamePasses[gid])) u.gamePasses[gid] = [];
+        unionAll(u.gamePasses[gid], GAME_PASSES[gid]);
+      });
+      (typeof BUILTIN_GAMES !== "undefined" ? BUILTIN_GAMES : []).forEach(function(g){
+        var defs = passesFor(g);
+        if (!defs.length) return;
+        if (!Array.isArray(u.gamePasses[g.id])) u.gamePasses[g.id] = [];
+        unionAll(u.gamePasses[g.id], defs);
+      });
       return changed;
     }
     /* Game settings + Studio UI elements + configured scripts, saved with
@@ -4274,6 +4558,197 @@
         msg.textContent = authErrText(ex);
       });
     });
+    /* ================= Account: confirm, deactivate, delete (.24) =================
+       One small in-page confirmation dialog (the sandboxed page can't use
+       the browser's built-in one). Used by Remove friend and Deactivate. */
+    var CONFIRM_CB = null;
+    function confirmAction(title, msg, yesLabel, cb){
+      $("confirmTitle").textContent = title;
+      $("confirmMsg").textContent = msg;
+      $("confirmYes").textContent = yesLabel || "Yes";
+      CONFIRM_CB = cb;
+      $("confirmModal").hidden = false;
+    }
+    $("confirmYes").addEventListener("click", function(){
+      $("confirmModal").hidden = true;
+      var cb = CONFIRM_CB; CONFIRM_CB = null;
+      if (cb) cb();
+    });
+    $("confirmNo").addEventListener("click", function(){ $("confirmModal").hidden = true; CONFIRM_CB = null; });
+    $("confirmModal").addEventListener("click", function(e){ if (e.target === $("confirmModal")){ $("confirmModal").hidden = true; CONFIRM_CB = null; } });
+    /* --- deactivate: reversible. Sets a flag on the profile; the account
+       is hidden from search / friends lists / leaderboards and can't play
+       or chat until the user signs in and reactivates. Nothing is wiped. */
+    function showDeactivatedScreen(){ $("deactivatedModal").hidden = false; }
+    $("btnDeactivate").addEventListener("click", function(){
+      var msg = $("acctMsg");
+      if (!S.user){ msg.textContent = "Log in first."; return; }
+      if (S.user.guest){ msg.textContent = "Deactivating only applies to signed-in accounts — guest progress lives on this device only."; return; }
+      msg.textContent = "";
+      confirmAction("Deactivate your account?",
+        "Your profile will be hidden from search, friends lists and leaderboards, and you won't be able to play games or chat. Nothing is deleted — sign back in any time and tap Reactivate to restore everything, exactly as you left it.",
+        "Deactivate", function(){
+          if (!S.user || S.user.guest) return;
+          S.user.deactivated = true;
+          saveProfileNow().then(function(){
+            closeSettings();
+            showDeactivatedScreen();
+            toast("Your account is deactivated.");
+          });
+        });
+    });
+    $("btnReactivate").addEventListener("click", function(){
+      if (!S.user) return;
+      S.user.deactivated = false;
+      saveProfileNow();
+      $("deactivatedModal").hidden = true;
+      toast("Welcome back! Your account is active again — everything is right where you left it.");
+      show("home");
+    });
+    $("btnDeactivatedLogout").addEventListener("click", function(){
+      $("deactivatedModal").hidden = true;
+      $("btnLogout").click();
+    });
+    /* --- delete: permanent. Type-the-username gate, then a second confirm,
+       then the user's own data is deleted (profile, friends both ways,
+       requests, places, created items, chats — best effort under the
+       Firestore rules) and finally the Firebase sign-in itself. */
+    function closeDeleteModal(){ $("deleteModal").hidden = true; }
+    $("btnDeleteAccount").addEventListener("click", function(){
+      var msg = $("acctMsg");
+      if (!S.user){ msg.textContent = "Log in first."; return; }
+      if (S.user.guest){ msg.textContent = "Deleting only applies to signed-in accounts — guest progress lives on this device only, and there's no account to delete."; return; }
+      if (!FB.ok){ msg.textContent = "Online accounts couldn't load — check your connection and refresh."; return; }
+      msg.textContent = "";
+      $("delTypeInput").value = "";
+      $("delPass").value = "";
+      $("delMsg").textContent = "";
+      $("delMsg2").textContent = "";
+      $("delUserEcho").textContent = "“" + S.user.name + "”";
+      $("delStep1").hidden = false;
+      $("delStep2").hidden = true;
+      $("delReauth").hidden = true;
+      $("btnDelFinal").disabled = false;
+      var cu = FB.auth.currentUser;
+      var providers = cu ? cu.providerData.map(function(p){ return p.providerId; }) : [];
+      $("delPassWrap").hidden = providers.indexOf("password") < 0;
+      closeSettings();
+      $("deleteModal").hidden = false;
+    });
+    $("delAcctClose").addEventListener("click", closeDeleteModal);
+    $("delCancel1").addEventListener("click", closeDeleteModal);
+    $("deleteModal").addEventListener("click", function(e){ if (e.target === $("deleteModal")) closeDeleteModal(); });
+    $("btnDelContinue").addEventListener("click", function(){
+      if (!S.user) return;
+      if ($("delTypeInput").value !== S.user.name){
+        $("delMsg").textContent = "That doesn't match your username exactly — type " + S.user.name + " to continue.";
+        return;
+      }
+      $("delMsg").textContent = "";
+      $("delStep1").hidden = true;
+      $("delStep2").hidden = false;
+    });
+    $("delBack").addEventListener("click", function(){
+      $("delStep2").hidden = true;
+      $("delStep1").hidden = false;
+    });
+    function deleteAccountData(uid){
+      var db = FB.db;
+      var jobs = [];
+      function push(p){ jobs.push(Promise.resolve(p).catch(function(){})); }
+      /* my places (published and unpublished) */
+      (S.user.places || []).forEach(function(p){ if (p && p.id) push(db.collection("places").doc(p.id).delete()); });
+      /* items I created for the Shop */
+      push(db.collection("createdItems").where("creatorUid", "==", uid).get().then(function(snap){
+        var inner = [];
+        snap.docs.forEach(function(d){ inner.push(d.ref.delete().catch(function(){})); });
+        return Promise.all(inner);
+      }));
+      /* my friends list, plus the reverse record on each friend's side */
+      push(db.collection("friends").doc(uid).collection("list").get().then(function(snap){
+        var inner = [];
+        snap.docs.forEach(function(d){
+          var fid = (d.data() && d.data().friendUid) || d.id;
+          inner.push(d.ref.delete().catch(function(){}));
+          if (!isBotUid(fid)) inner.push(db.collection("friends").doc(fid).collection("list").doc(uid).delete().catch(function(){}));
+        });
+        return Promise.all(inner);
+      }));
+      /* friend requests I sent and requests sent to me */
+      ["fromUid","toUid"].forEach(function(field){
+        push(db.collection("friendRequests").where(field, "==", uid).get().then(function(snap){
+          var inner = [];
+          snap.docs.forEach(function(d){ inner.push(d.ref.delete().catch(function(){})); });
+          return Promise.all(inner);
+        }));
+      });
+      /* chats I take part in: their messages, then the chat doc itself */
+      push(db.collection("chats").where("participants", "array-contains", uid).get().then(function(snap){
+        var inner = [];
+        snap.docs.forEach(function(d){
+          inner.push(d.ref.collection("messages").get().then(function(ms){
+            var mi = [];
+            ms.docs.forEach(function(m){ mi.push(m.ref.delete().catch(function(){})); });
+            return Promise.all(mi);
+          }).catch(function(){}).then(function(){ return d.ref.delete().catch(function(){}); }));
+        });
+        return Promise.all(inner);
+      }));
+      /* my profile, last */
+      push(db.collection("profiles").doc(uid).delete());
+      return Promise.all(jobs);
+    }
+    function finishAccountDeletion(){
+      try { if (FB.ok) FB.auth.signOut().catch(function(){}); } catch(e){}
+      detachListeners();
+      S.user = null; S.browsing = false;
+      closeDeleteModal();
+      syncTopBar();
+      show("auth");
+      toast("Your account was deleted.");
+    }
+    function deleteAuthAccount(){
+      var cu = FB.ok ? FB.auth.currentUser : null;
+      if (!cu){ finishAccountDeletion(); return; }
+      cu.delete().then(function(){ finishAccountDeletion(); }).catch(function(e){
+        if (e && e.code === "auth/requires-recent-login"){
+          $("delMsg2").textContent = "For safety, Firebase needs you to sign in again first — verify below, then tap “Delete my account for good” again.";
+          $("delReauth").hidden = false;
+          $("btnDelFinal").disabled = false;
+        } else {
+          $("delMsg2").textContent = authErrText(e);
+          $("btnDelFinal").disabled = false;
+        }
+      });
+    }
+    $("btnDelReauth").addEventListener("click", function(){
+      var cu = FB.ok ? FB.auth.currentUser : null;
+      if (!cu) return;
+      var providers = cu.providerData.map(function(p){ return p.providerId; });
+      var done = function(){
+        $("delReauth").hidden = true;
+        $("delMsg2").textContent = "Verified — now tap “Delete my account for good” to finish.";
+      };
+      if (providers.indexOf("google.com") >= 0){
+        cu.reauthenticateWithPopup(new window.firebase.auth.GoogleAuthProvider())
+          .then(done).catch(function(e){ $("delMsg2").textContent = authErrText(e); });
+      } else {
+        var pw = $("delPass").value;
+        if (!pw){ $("delMsg2").textContent = "Type your password above to verify it's you."; return; }
+        cu.reauthenticateWithCredential(window.firebase.auth.EmailAuthProvider.credential(cu.email, pw))
+          .then(done).catch(function(e){ $("delMsg2").textContent = authErrText(e); });
+      }
+    });
+    $("btnDelFinal").addEventListener("click", function(){
+      if (!S.user || S.user.guest || !FB.ok) return;
+      var uid = S.user.uid;
+      $("btnDelFinal").disabled = true;
+      $("delMsg2").textContent = "Deleting your account…";
+      if (P) leavePlay();
+      closeMessages();
+      detachListeners(); /* stop autosave/heartbeat so nothing rewrites the profile mid-delete */
+      deleteAccountData(uid).then(function(){ deleteAuthAccount(); });
+    });
     function loginAs(u){
       ensureShopFields(u);
       lastSavedSig = sigOf(u);
@@ -4284,12 +4759,15 @@
       S.browsing = false;
       syncTopBar();
       updateCoins();
-      if (applyOwnerGrant(u)){ updateCoins(); saveProfileNow(); }
+      var grantedLogin = applyOwnerGrant(u);
+      if (applyBloxGrant(u)) grantedLogin = true;
+      if (grantedLogin){ updateCoins(); saveProfileNow(); }
       var su = siteUrl();
       $("playOnlineWrap").hidden = !su;
       if (su) $("btnPlayOnline").href = su;
       attachListeners(u);
       show("home");
+      if (u.deactivated) showDeactivatedScreen(); /* .24: a deactivated account lands on the reactivate screen, not the homepage */
     }
     /* ================= Guests, device saves & Save Codes (.23) =================
        Sign-in state is per-website, so a new Blox link starts signed out.
@@ -4389,7 +4867,7 @@
       u.coins = (u.coins || 0) + (g.coins || 0);
       u.earnedTotal = (u.earnedTotal || 0) + (g.earnedTotal || 0);
       u.creatorEarned = Math.max(u.creatorEarned || 0, g.creatorEarned || 0);
-      ["owned","ownedFaces","ownedGear","ownedShirts","ownedPants","ownedTshirts","ownedDresses","ownedArmory","ownedAcc","ownedEmotes","ownedWalks","likedGames","favGames"].forEach(function(k){
+      ["owned","ownedFaces","ownedGear","ownedShirts","ownedPants","ownedTshirts","ownedDresses","ownedArmory","ownedAcc","ownedEmotes","ownedWalks","ownedPackages","likedGames","favGames"].forEach(function(k){
         u[k] = unionInto(u[k], g[k]);
       });
       Object.keys(g.beaten || {}).forEach(function(k){ (u.beaten = u.beaten || {})[k] = true; });
@@ -4567,9 +5045,11 @@
         if (!doc.exists || !S.user || S.user.uid !== myUid) return;
         var fresh = userFromProfile(myUid, doc.data());
         var granted = applyOwnerGrant(fresh);
+        if (applyBloxGrant(fresh)) granted = true;
         if (sigOf(fresh) === sigOf(S.user)){ lastSavedSig = sigOf(fresh); return; } /* my own save echoing back */
         fresh.places = S.user.places;
         S.user = fresh;
+        if (fresh.deactivated) showDeactivatedScreen();
         noteOwnerName(fresh);
         lastSavedSig = sigOf(fresh);
         if (granted) saveProfileNow();
@@ -4749,6 +5229,11 @@
         { id:"golden-magnet", name:"Golden Magnet", desc:"Your brainrots earn 2x Coins per second in Steal a Brainrot.", price:350 },
         { id:"swift-feet", name:"Swift Feet", desc:"Run 20% faster in Steal a Brainrot — outrun the chase!", price:200 },
         { id:"base-shield", name:"Base Shield", desc:"Your base lock lasts 30 seconds instead of 15 in Steal a Brainrot.", price:250 }
+      ],
+      "haunted-horror": [
+        { id:"bright-lantern", name:"Bright Lantern", desc:"A wider, brighter flashlight beam that reaches much further into the dark in Haunted Escape.", price:250 },
+        { id:"swift-boots", name:"Swift Boots", desc:"Run 15% faster in Haunted Escape — outrun the monster.", price:180 },
+        { id:"second-wind", name:"Second Wind", desc:"Start every round of Haunted Escape with 4 hearts instead of 3.", price:300 }
       ]
     };
     var GAME_BADGES = {
@@ -4857,6 +5342,12 @@
         { id:"brainrot-tycoon", icon:"🏭", name:"Brainrot Tycoon", desc:"Own 5 brainrots at once." },
         { id:"master-thief", icon:"🥷", name:"Master Thief", desc:"Steal 3 brainrots in one game." },
         { id:"sahur-collector", icon:"🪵", name:"Sahur Collector", desc:"Own Tung Tung Tung Sahur." }
+      ],
+      "haunted-horror": [
+        { id:"first-escape", icon:"🏆", name:"Escaped!", desc:"Escape the haunted grounds for the first time." },
+        { id:"untouchable", icon:"👻", name:"Untouchable", desc:"Escape a round without being caught once." },
+        { id:"page-finder", icon:"📄", name:"Page Finder", desc:"Collect 30 lost pages across all your rounds." },
+        { id:"survivor-5", icon:"🕯️", name:"True Survivor", desc:"Escape 5 rounds of Haunted Escape." }
       ]
     };
     var GENERIC_BADGES = [
@@ -4890,6 +5381,7 @@
     }
     function maxPlayersFor(game){ return (game && game.maxPlayers) ? game.maxPlayers : 20; }
     function hasPass(gameId, passId){
+      if (S.user && hasEverything(S.user)) return true; /* .24: BLOX / owner email has every pass */
       if (!S.user || !S.user.gamePasses) return false;
       return (S.user.gamePasses[gameId] || []).indexOf(passId) >= 0;
     }
@@ -5415,6 +5907,7 @@
       if (!S.user){ wrap.hidden = true; return; }
       wrap.hidden = false;
       var list = (typeof FRIENDS !== "undefined" && Array.isArray(FRIENDS)) ? FRIENDS : [];
+      list = list.filter(function(f){ var d = (typeof FRIEND_PROFILES !== "undefined") ? FRIEND_PROFILES[f.friendUid] : null; return !(d && d.deactivated); }); /* .24: deactivated accounts are hidden */
       var grid = $("homeFriendsRow"); grid.innerHTML = "";
       var empty = $("homeFriendsEmpty");
       if (!list.length){ grid.hidden = true; empty.hidden = false; return; }
@@ -5656,6 +6149,8 @@
       if (bm && currentBotDef) bm.hidden = !isFriendUid("bot_" + currentBotDef.name);
       var pm = $("playerMessage");
       if (pm && typeof currentPlayerUid !== "undefined" && currentPlayerUid) pm.hidden = !isFriendUid(currentPlayerUid);
+      var pr = $("playerRemove");
+      if (pr && typeof currentPlayerUid !== "undefined" && currentPlayerUid) pr.hidden = !isFriendUid(currentPlayerUid);
     }
     /* bot profile card — opened from chat names and the pause-menu player list */
     function botDefByName(name){
@@ -5695,7 +6190,7 @@
     function wearingText(u){
       var faceName = u.face === "custom" ? "Custom" : faceById(u.face).name;
       var hairName = hairById(u.hair).name + (u.hairColor ? " (" + hairColorName(u.hairColor).toLowerCase() + ")" : "");
-      var base = (u.bodyType === "girl" ? "Girl body · " : "") + hairName + " · " + hatById(u.hat).name + " · " + faceName + " face · " +
+      var base = (u.bodyType === "girl" ? "Girl body · " : "") + (u.package && u.package !== "none" ? packageById(u.package).name + " package · " : "") + hairName + " · " + hatById(u.hat).name + " · " + faceName + " face · " +
         shirtById(u.shirt).name + " · " + tshirtById(u.tshirt || "none").name + " · " + pantsById(u.pants).name +
         (u.dress && u.dress !== "none" ? " · " + dressById(u.dress).name : "") + " · " + gearById(u.gear).name + " · " + walkById(u.walkStyle).name + " walk";
       var armor = [];
@@ -5791,6 +6286,30 @@
     }
     function renderAvatar(){
       ensureShopFields(S.user);
+      if (applyBloxGrant(S.user)) saveProfile(); /* .24: BLOX / owner email owns everything */
+      /* packages — full-body looks, owned set shared with the Shop */
+      if (!S.user.ownedPackages) S.user.ownedPackages = [];
+      var pkgG = $("packageGrid");
+      if (pkgG){
+        pkgG.innerHTML = "";
+        PACKAGES.forEach(function(pk){
+          var ownedPk = S.user.ownedPackages.indexOf(pk.id) >= 0;
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "pick-card" + (S.user.package===pk.id ? " sel" : "");
+          b.innerHTML = packageSVG(pk.id) + '<span class="nm">' + pk.name + '</span>' +
+            (S.user.package===pk.id ? '<span class="own">Equipped — tap to take off</span>' :
+             ownedPk ? '<span class="own">Owned — tap to equip</span>' :
+             priceTag(pk.price));
+          b.addEventListener("click", function(){
+            if (S.user.package === pk.id){ S.user.package = "none"; saveProfile(); renderAvatar(); toast(pk.name + " taken off."); return; }
+            if (ownedPk){ S.user.package = pk.id; saveProfile(); renderAvatar(); toast(pk.name + " equipped!"); return; }
+            if (S.user.coins < pk.price){ toast("Not enough Coins — packages are in the Shop's Packages tab."); return; }
+            S.user.coins -= pk.price; S.user.ownedPackages.push(pk.id); S.user.package = pk.id;
+            updateCoins(); renderAvatar(); toast("You got the " + pk.name + "!");
+          });
+          pkgG.appendChild(b);
+        });
+      }
       /* stage */
       var disc = $("stageDisc");
       disc.innerHTML = "";
@@ -6290,7 +6809,7 @@
       return shopCard({
         artHTML: itemArt(it), name: it.name, price: it.price,
         byline: mine ? "you" : it.creator, bylineBot: !mine && isBotName(it.creator),
-        owned: ownedListFor(S.user, it.type).indexOf(it.id) >= 0,
+        owned: hasEverything(S.user) || ownedListFor(S.user, it.type).indexOf(it.id) >= 0,
         equipped: equippedId(S.user, it.type) === it.id,
         onBuy: function(){
           if (S.user.coins < it.price) return;
@@ -6307,11 +6826,12 @@
     function renderShop(){
       if (!S.user) return;
       ensureShopFields(S.user);
+      if (applyBloxGrant(S.user)) saveProfile(); /* .24: BLOX / owner email owns everything — keep the arrays complete so every card reads Owned */
       updateCoins();
       document.querySelectorAll("[data-stab]").forEach(function(b){
         b.classList.toggle("active", b.getAttribute("data-stab")===S.stab);
       });
-      ["hats","faces","gear","armory","shirts","pants","tshirts","dresses","accessories","anims","made"].forEach(function(t){ $("stab-"+t).hidden = S.stab !== t; });
+      ["hats","faces","gear","armory","shirts","pants","tshirts","dresses","accessories","anims","packages","made"].forEach(function(t){ $("stab-"+t).hidden = S.stab !== t; });
       /* hats — same owned list as the Avatar page */
       var hg = $("shopHatGrid"); hg.innerHTML = "";
       HATS.forEach(function(h){
@@ -6517,6 +7037,25 @@
             },
             onEquip: function(){ S.user.walkStyle = w.id; saveProfile(); renderShop(); },
             onUnequip: function(){ S.user.walkStyle = "default"; saveProfile(); renderShop(); toast("Back to the Default walk."); }
+          }));
+        });
+      }
+      /* packages (.24) — full-body looks: Headless + Korblox, Coins only */
+      var pkgG2 = $("shopPackageGrid");
+      if (pkgG2){
+        pkgG2.innerHTML = "";
+        if (!S.user.ownedPackages) S.user.ownedPackages = [];
+        PACKAGES.forEach(function(pk){
+          pkgG2.appendChild(shopCard({
+            artHTML: packageSVG(pk.id), name: pk.name, price: pk.price,
+            owned: S.user.ownedPackages.indexOf(pk.id) >= 0, equipped: S.user.package === pk.id,
+            onBuy: function(){
+              if (S.user.coins < pk.price) return;
+              S.user.coins -= pk.price; S.user.ownedPackages.push(pk.id); S.user.package = pk.id;
+              updateCoins(); saveProfile(); renderShop(); toast("You got the " + pk.name + "!");
+            },
+            onEquip: function(){ S.user.package = pk.id; saveProfile(); renderShop(); },
+            onUnequip: function(){ S.user.package = "none"; saveProfile(); renderShop(); toast(pk.name + " taken off."); }
           }));
         });
       }
@@ -7310,6 +7849,12 @@
          other part below — armor, hats, clothes, gear, accessories — is sized
          FROM these numbers, so a reshaped body keeps its whole outfit fitting. */
       var P = normProps(look.props);
+      /* Packages (.24): headless = no head at all; korblox = skeletal dark
+         torso + floating legs. Both are rendered here so they show on the
+         Avatar page, in profile cards and in every game. */
+      var pkgId = look.package || "none";
+      var headless = pkgId === "headless";
+      var korblox = pkgId === "korblox";
       var legHBase = girl ? 0.88 : 0.8, legWBase = girl ? 0.36 : 0.42;
       var legH = legHBase * P.legLen;
       var legW = legWBase * P.legThick, legD = (girl ? 0.46 : 0.5) * P.legThick;
@@ -7324,17 +7869,33 @@
       var pantsDef = pantsById(look.pants || "none");
       var pantsTex = (pantsDef && pantsDef.base) ? pantsTexture(pantsDef, c.head) : null;
       function legMesh(x){
-        var mat = pantsTex ? new THREE.MeshLambertMaterial({ map: pantsTex }) : new THREE.MeshLambertMaterial({ color: c.legs });
+        var mat = korblox ? new THREE.MeshLambertMaterial({ color: 0x1b1c21 })
+          : pantsTex ? new THREE.MeshLambertMaterial({ map: pantsTex }) : new THREE.MeshLambertMaterial({ color: c.legs });
         var m = new THREE.Mesh(new THREE.BoxGeometry(legW, legH, legD), mat);
         m.position.set(x, legH, 0);
         m.geometry.translate(0, -legH/2, 0);
+        if (korblox){
+          /* a red trim band at the top of each dark leg */
+          var trim = new THREE.Mesh(new THREE.BoxGeometry(legW + 0.03, 0.07, legD + 0.03),
+            new THREE.MeshLambertMaterial({ color: 0xe5484d }));
+          trim.position.set(0, -0.055, 0);
+          m.add(trim);
+        }
         return m;
       }
       var legL = legMesh(-legX);
       var legR = legMesh( legX);
+      if (korblox){
+        /* floating legs: shorter and dropped, so a clear gap opens between
+           the leg tops and the bottom of the torso — feet stay on the ground */
+        legL.scale.y = 0.78; legR.scale.y = 0.78;
+        legL.position.y = legH * 0.78; legR.position.y = legH * 0.78;
+      }
       var shirtDef = shirtById(look.shirt || "none");
       var torso;
-      if (shirtDef && shirtDef.base){
+      if (korblox){
+        torso = box(torsoW,torsoH,torsoD, 0x17181c, 0, torsoY, 0);
+      } else if (shirtDef && shirtDef.base){
         torso = new THREE.Mesh(new THREE.BoxGeometry(torsoW, torsoH, torsoD),
           new THREE.MeshLambertMaterial({ map: shirtTexture(shirtDef) }));
         torso.position.set(0, torsoY, 0);
@@ -7352,18 +7913,38 @@
       var headPivot = new THREE.Group();
       headPivot.position.set(0, headY, 0);
       headPivot.scale.setScalar(P.head);
-      var head = box(0.66,0.62,0.62, c.head, 0, 0, 0);
-      var faceDef = faceById(look.face);
-      var faceTex = (look.face === "custom" && look.faceParts) ? customFaceTexture(look.faceParts)
-        : faceTexture(faceDef.shape || look.face, faceDef.color);
-      var face = new THREE.Mesh(new THREE.PlaneGeometry(0.6,0.56),
-        new THREE.MeshBasicMaterial({ map: faceTex, transparent:true }));
-      face.position.set(0,0,0.315);
-      headPivot.add(head, face);
+      var head = null, face = null;
+      if (!headless){
+        head = box(0.66,0.62,0.62, c.head, 0, 0, 0);
+        var faceDef = faceById(look.face);
+        var faceTex = (look.face === "custom" && look.faceParts) ? customFaceTexture(look.faceParts)
+          : faceTexture(faceDef.shape || look.face, faceDef.color);
+        face = new THREE.Mesh(new THREE.PlaneGeometry(0.6,0.56),
+          new THREE.MeshBasicMaterial({ map: faceTex, transparent:true }));
+        face.position.set(0,0,0.315);
+        headPivot.add(head, face);
+      }
       grp.add(legL, legR, torso, armL, armR, headPivot);
+      if (korblox){
+        /* skeletal ribs: bone-white bands across the front and back of the
+           dark torso, with a glowing red gem at the chest */
+        var ribMat = new THREE.MeshLambertMaterial({ color: 0xe8e8e8 });
+        [-0.17, 0.01, 0.19].forEach(function(off){
+          var ribF = new THREE.Mesh(new THREE.BoxGeometry(torsoW * 0.8, 0.07, 0.03), ribMat);
+          ribF.position.set(0, torsoY + off * P.torsoH, torsoD / 2 + 0.012);
+          grp.add(ribF);
+          var ribB = new THREE.Mesh(new THREE.BoxGeometry(torsoW * 0.8, 0.07, 0.03), ribMat);
+          ribB.position.set(0, torsoY + off * P.torsoH, -(torsoD / 2 + 0.012));
+          grp.add(ribB);
+        });
+        var gem = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 8),
+          new THREE.MeshLambertMaterial({ color: 0xe5484d, emissive: 0x550000 }));
+        gem.position.set(0, torsoY + 0.02, torsoD / 2 + 0.05);
+        grp.add(gem);
+      }
       /* T-Shirt: a flat decal patch on the FRONT of the torso only, over any shirt */
       var tsDef = tshirtById(look.tshirt || "none");
-      if (tsDef && (tsDef.decal || tsDef.img)){
+      if (!korblox && tsDef && (tsDef.decal || tsDef.img)){
         var tee = new THREE.Mesh(new THREE.PlaneGeometry(0.68, 0.68),
           new THREE.MeshBasicMaterial({ map: tshirtTexture(tsDef), transparent:true }));
         tee.position.set(0, torsoY + 0.02, torsoD/2 + 0.013);
@@ -7393,10 +7974,10 @@
       }
       grp.userData = { legL:legL, legR:legR, armL:armL, armR:armR, head:head, torso:torso, faceMesh:face, legLen: legH, armX: armX,
         legThickF: P.legThick, armThickF: P.armThick, headPivot: headPivot };
-      var hair = buildHairMesh(look.hair, look.hairColor);
+      var hair = headless ? null : buildHairMesh(look.hair, look.hairColor);
       if (hair){ hair.position.y = -headY; headPivot.add(hair); }
       var hatDef = hatById(look.hat);
-      var hat = buildHatMesh(hatDef.shape || look.hat, hatDef.color);
+      var hat = headless ? null : buildHatMesh(hatDef.shape || look.hat, hatDef.color);
       if (hat){ hat.position.y = -headY; headPivot.add(hat); }
       var gearDef = gearById(look.gear || "none");
       var gear = buildGearMesh(gearDef.shape || (look.gear || "none"), grp.userData, gearDef.color);
@@ -7414,7 +7995,7 @@
       }
       var shoulderMesh = buildShoulderMesh(look.shoulders || "none", armX);
       if (shoulderMesh){ shoulderMesh.position.y = dy + (torsoH - 0.85); grp.add(shoulderMesh); }
-      var helmetMesh = buildHelmetMesh(look.helmet || "none");
+      var helmetMesh = headless ? null : buildHelmetMesh(look.helmet || "none");
       if (helmetMesh){ helmetMesh.position.y = -headY; headPivot.add(helmetMesh); }
       buildGauntletMeshes(look.gauntlets || "none", grp.userData);
       buildBootMeshes(look.boots || "none", grp.userData);
@@ -7430,7 +8011,8 @@
         var m = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color: color, emissive: em || 0x000000 }));
         m.position.set(x, y, z); (parent || R.grp).add(m); return m;
       }
-      var f = accById(look.accFace || "none");
+      var headlessAcc = look.package === "headless"; /* .24: nothing may float where the head was */
+      var f = headlessAcc ? { id:"none" } : accById(look.accFace || "none");
       if (f.id === "glasses"){
         M(new THREE.BoxGeometry(0.21, 0.17, 0.04), f.color, -0.165, 0.03, 0.325, R.pivot);
         M(new THREE.BoxGeometry(0.21, 0.17, 0.04), f.color, 0.165, 0.03, 0.325, R.pivot);
@@ -7462,7 +8044,7 @@
         M(new THREE.CylinderGeometry(0.1, 0.1, 0.015, 18), "#bfe8ff", 0.17, 0.02, 0.32, R.pivot).rotation.x = Math.PI / 2;
         M(new THREE.BoxGeometry(0.02, 0.3, 0.02), f.color, 0.2, -0.22, 0.31, R.pivot);
       }
-      var e = accById(look.accEars || "none");
+      var e = headlessAcc ? { id:"none" } : accById(look.accEars || "none");
       if (e.id === "hoops"){
         [-0.35, 0.35].forEach(function(x){ M(new THREE.TorusGeometry(0.055, 0.017, 8, 18), e.color, x, -0.15, 0, R.pivot, 0x443300); });
       } else if (e.id === "studs"){
@@ -8853,6 +9435,7 @@
       opts = opts || {};
       if (!S.user){ S.browsing = false; toast("Log in or sign up to play — your progress saves online."); show("auth"); return; }
       if (S.user.banned){ toast("🚫 Your account is banned, so you can't play games right now. If you think this is a mistake, ask the owner to unban you."); return; }
+      if (S.user.deactivated){ toast("Your account is deactivated — reactivate it to play games again."); return; }
       if (game.visibility === "private" && game.author !== S.user.name){ toast("🔒 This game is private — only its creator can play it."); return; }
       if (!window.THREE){ toast("3D failed to load — check your connection and try again."); return; }
       /* which server I'm landing in — a friend join passes theirs, the game
@@ -8958,6 +9541,7 @@
       $("rpgHud").hidden = game.mode !== "rpg";
       $("rivalsHud").hidden = game.mode !== "rivals";
       $("brainrotHud").hidden = game.mode !== "brainrot";
+      $("horrorHud").hidden = game.mode !== "horror";
       if (game.mode === "arena"){
         P.botHome = { x:0, y:spawnPoint.y, z:0 };
         initArena(scene, avatar, bots);
@@ -9008,6 +9592,11 @@
         initBrainrot(scene, avatar, bots);
         chatSys("🧠 Steal a Brainrot! Brainrots ride the conveyor belt — walk up to one and press E (or tap Buy) to buy it for your base.");
         chatSys("🏃 Your base is the gold one. Brainrots earn Coins every second — and you can steal from the bots' bases, but they'll chase you! Lock your base to keep them out. First to 1,000 Coins earned wins!");
+      }
+      if (game.mode === "horror"){
+        initHorror(scene, avatar, bots);
+        chatSys("👻 Haunted Escape! Night has fallen and your flashlight is always on. Find the 6 lost pages hidden around the mansion, the forest and the graveyard.");
+        chatSys("📄 Collect all 6 pages and the exit gate in the south fence unlocks — run through it to escape for +10 Coins. One of the bots is the monster: if it catches you, you lose a heart. Lose all your hearts and the round is over!");
       }
       if (P.gearId && P.gearId !== "none" && !game.mode){
         chatSys("⚔️ Click or press F to use your " + gearById(P.gearId).name + "!");
@@ -9782,6 +10371,7 @@
         f += -joyVec.y; s += joyVec.x;
         if (P.arena && P.arena.dead){ f = 0; s = 0; }
         if (P.mm && P.mm.dead){ f = 0; s = 0; }
+        if (P.horror && P.horror.caughtT > 0){ f = 0; s = 0; } /* just caught — frozen in fright for a moment */
         if (P.disaster && P.disaster.dead){ f = 0; s = 0; }
         if (P.respawnWait > 0){ f = 0; s = 0; }
         var len = Math.hypot(f, s); if (len > 1){ f/=len; s/=len; }
@@ -9853,7 +10443,7 @@
         if (!P.test && P.time - (P.badgeT || 0) > 2){ P.badgeT = P.time; checkPlayBadges(); }
         /* bots */
         P.bots.forEach(function(b){
-          if (P.egg || P.mm || P.disaster || P.tycoon || P.tower || P.bloxburg || P.brainrot) return; /* Steal an Egg, Murder Mystery, Natural Disaster, Super Hero Tycoon, Tower of Hell, Bloxburg and Steal a Brainrot drive their own bots — Rivals bots wander here like Arena bots, and updateRivals handles their shooting */
+          if (P.egg || P.mm || P.disaster || P.tycoon || P.tower || P.bloxburg || P.brainrot || P.horror) return; /* Steal an Egg, Murder Mystery, Natural Disaster, Super Hero Tycoon, Tower of Hell, Bloxburg, Steal a Brainrot and Haunted Escape drive their own bots — Rivals bots wander here like Arena bots, and updateRivals handles their shooting */
           b.wait -= dt;
           var dx = b.tx - b.x, dz = b.tz - b.z, dist = Math.hypot(dx, dz);
           var spd = 0;
@@ -9886,6 +10476,7 @@
       if (P.rpg && !P.paused) updateRPG(dt);
       if (P.rivals && !P.paused) updateRivals(dt);
       if (P.brainrot && !P.paused) updateBrainrot(dt);
+      if (P.horror && !P.paused) updateHorror(dt);
       if (MP) mpTick(dt);
       fadeMyBubble(dt);
       /* avatar pose — animation state machine (idle/walk/run/jump/fall + emotes) */
@@ -10805,6 +11396,319 @@
       P.bots.forEach(function(b){ mmBotAI(b, dt); });
       M.boardT -= dt;
       if (M.boardT <= 0){ M.boardT = 0.25; renderMMBoard(); }
+    }
+
+    /* ================= Haunted Escape (.24) =================
+       Survival horror, Blox style: explore a dark mansion + forest with an
+       always-on flashlight, collect 6 lost pages to unlock the exit gate,
+       and dodge the monster (bots[0]) hunting everyone. Being caught costs
+       a heart and sends you back to the foyer; losing every heart ends the
+       round. Escaping pays +10 Coins like every other game's win. */
+    function horrorMsg(text, secs){
+      var el = $("horrorMsg"); if (!el) return;
+      el.textContent = text; el.hidden = false;
+      var H = P.horror; if (H) H.msgT = secs || 2.6;
+    }
+    function horrorFlash(){
+      var el = $("horrorDmgFlash"); if (!el) return;
+      el.style.animation = "none"; void el.offsetWidth; el.style.animation = "";
+    }
+    function horrorHearts(){
+      var H = P.horror, s = "";
+      for (var i = 0; i < H.maxHearts; i++) s += (i < H.hearts ? "❤️" : "🖤");
+      return s;
+    }
+    function renderHorrorBoard(){
+      var H = P.horror; if (!H) return;
+      var alive = 0;
+      P.bots.forEach(function(b){ if (b.horrorRole === "survivor" && !(b.horrorOut > 0)) alive++; });
+      var h = '<div class="sb-title">👻 Haunted Escape</div>';
+      h += '<div class="sb-row"><span>📄 Pages</span><b>' + H.pages + " / " + H.pagesNeeded + "</b></div>";
+      h += '<div class="sb-row"><span>Hearts</span><b>' + horrorHearts() + "</b></div>";
+      h += '<div class="sb-row"><span>🧍 Survivors out there</span><b>' + alive + "</b></div>";
+      h += '<div class="sb-row"><span>🚪 Exit gate</span><b>' + (H.unlocked ? "🔓 OPEN — RUN!" : "🔒 Locked") + "</b></div>";
+      if (H.over) h += '<div class="sb-row"><span>⏱️ Next round</span><b>' + Math.ceil(H.restartT) + "s</b></div>";
+      else if (H.invulnT > 0.4) h += '<div class="sb-row"><span>✨ Safe for</span><b>' + Math.ceil(H.invulnT) + "s</b></div>";
+      $("horrorBoard").innerHTML = h;
+    }
+    function horrorSpawnPages(scene){
+      var H = P.horror;
+      H.pageMeshes.forEach(function(pm){ scene.remove(pm.mesh); });
+      H.pageMeshes = [];
+      var spots = horrorPageSpots().slice();
+      for (var i = spots.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = spots[i]; spots[i] = spots[j]; spots[j] = t; }
+      spots.slice(0, H.pagesNeeded).forEach(function(sp){
+        var pg = new THREE.Mesh(
+          new THREE.PlaneGeometry(0.75, 1.0),
+          new THREE.MeshBasicMaterial({ color: 0xf5f2e4, side: THREE.DoubleSide })
+        );
+        pg.position.set(sp[0], 1.9, sp[1]);
+        pg.userData.baseY = 1.9;
+        scene.add(pg);
+        H.pageMeshes.push({ mesh: pg, x: sp[0], z: sp[1], taken: false });
+      });
+    }
+    function horrorSetGate(unlocked){
+      var H = P.horror; if (!H || !H.gatePart) return;
+      var idx = P.colliders.indexOf(H.gatePart);
+      if (unlocked){
+        if (idx >= 0) P.colliders.splice(idx, 1);
+        if (H.gateMesh) H.gateMesh.visible = false;
+      } else {
+        if (idx < 0) P.colliders.push(H.gatePart);
+        if (H.gateMesh) H.gateMesh.visible = true;
+      }
+    }
+    function initHorror(scene, avatar, bots){
+      var bright = hasPass("haunted-horror", "bright-lantern");
+      P.horror = {
+        pages: 0, pagesNeeded: 6,
+        maxHearts: hasPass("haunted-horror", "second-wind") ? 4 : 3,
+        hearts: 0, caught: 0, over: false, failed: false,
+        restartT: 0, boardT: 0, msgT: 0, caughtT: 0, invulnT: 0,
+        unlocked: false, pageMeshes: [], monster: null,
+        gateMesh: null, gatePart: null, flash: null,
+        spawn: { x: P.respawn.x, y: P.respawn.y, z: P.respawn.z }
+      };
+      var H = P.horror;
+      H.hearts = H.maxHearts;
+      /* ---- night falls: dim every light, darken sky + fog ---- */
+      scene.traverse(function(o){
+        if (o.isAmbientLight) o.intensity = 0.22;
+        if (o.isDirectionalLight) o.intensity = 0.1;
+      });
+      if (scene.background && scene.background.setHex) scene.background.setHex(0x05060d);
+      scene.fog = new THREE.Fog(0x05060d, 6, bright ? 58 : 46);
+      /* ---- flashlight: a spotlight parented to the camera, always on ---- */
+      scene.add(P.cam);
+      var fl = new THREE.SpotLight(0xffdf9e, 3, bright ? 55 : 40, bright ? 0.62 : 0.46, 0.55, 1);
+      fl.position.set(0.25, -0.2, 0.1);
+      var flTarget = new THREE.Object3D();
+      flTarget.position.set(0, 0, -12);
+      P.cam.add(flTarget);
+      fl.target = flTarget;
+      P.cam.add(fl);
+      H.flash = fl;
+      var glow = new THREE.PointLight(0xffc98a, 0.8, 11);
+      glow.position.set(0, 2.1, 0);
+      avatar.add(glow);
+      /* ---- the exit gate: find its part + mesh so it can unlock ---- */
+      for (var i = 0; i < P.parts.length; i++){ if (P.parts[i].id === HAUNTED_GATE_ID) H.gatePart = P.parts[i]; }
+      scene.traverse(function(o){ if (o.userData && o.userData.part && o.userData.part.id === HAUNTED_GATE_ID) H.gateMesh = o; });
+      /* ---- the monster: bots[0], bigger, pitch dark, glowing red eyes ---- */
+      var mb = bots[0];
+      if (mb){
+        mb.horrorRole = "monster";
+        mb.x = 0; mb.z = -38; mb.y = 1; mb.tx = 0; mb.tz = -38; mb.wait = 0;
+        mb.mesh.position.set(0, 1, -38);
+        mb.mesh.scale.setScalar(1.3);
+        mb.mesh.traverse(function(o){
+          if (o.isMesh) o.material = new THREE.MeshLambertMaterial({ color: 0x14151d });
+        });
+        var eyeMat = new THREE.MeshBasicMaterial({ color: 0xff2b2b });
+        [-0.21, 0.21].forEach(function(ex){
+          var eye = new THREE.Mesh(new THREE.SphereGeometry(0.075, 8, 8), eyeMat);
+          eye.position.set(ex, 2.58, 0.42);
+          mb.mesh.add(eye);
+        });
+        var mg = new THREE.PointLight(0xe5484d, 0.7, 8);
+        mg.position.set(0, 2.2, 0);
+        mb.mesh.add(mg);
+        H.monster = mb;
+      }
+      /* ---- the other bots are fellow survivors ---- */
+      var home = [[3,-19],[-3.5,-20],[5,-14]];
+      bots.forEach(function(b, i){
+        if (i === 0) return;
+        b.horrorRole = "survivor"; b.horrorOut = 0;
+        var hp = home[(i - 1) % home.length];
+        b.x = hp[0]; b.z = hp[1]; b.y = 1; b.tx = hp[0]; b.tz = hp[1]; b.wait = Math.random() * 2;
+        b.mesh.position.set(b.x, 1, b.z);
+      });
+      horrorSpawnPages(scene);
+      renderHorrorBoard();
+    }
+    function horrorWander(b, dt, speed){
+      var dx = b.tx - b.x, dz = b.tz - b.z;
+      if (Math.sqrt(dx * dx + dz * dz) < 1.6 || b.wait > 0){
+        b.wait -= dt;
+        updateAvatarAnim(b.mesh, false, dt, b);
+        if (b.wait <= 0){
+          var sp = horrorSpots()[Math.floor(Math.random() * horrorSpots().length)];
+          b.tx = sp[0]; b.tz = sp[1]; b.wait = 1 + Math.random() * 3;
+        }
+        return;
+      }
+      mmMoveBot(b, b.tx, b.tz, speed, dt);
+    }
+    function horrorCatchPlayer(){
+      var H = P.horror; if (!H || H.over) return;
+      H.hearts--; H.caught++;
+      H.caughtT = 1.2; H.invulnT = 3.5;
+      horrorFlash();
+      sfx(90, 0.5, "sawtooth", 0.22);
+      if (H.hearts <= 0){ horrorFail(); return; }
+      P.px = H.spawn.x; P.py = H.spawn.y; P.pz = H.spawn.z; P.vy = 0;
+      if (H.monster){ H.monster.x = 0; H.monster.z = -38; H.monster.tx = 0; H.monster.tz = -38; }
+      chatSys("👻 The monster got you! " + H.hearts + (H.hearts === 1 ? " heart" : " hearts") + " left — you're back in the foyer.");
+      horrorMsg("👻 Caught! " + H.hearts + " ❤️ left", 2.4);
+      renderHorrorBoard();
+    }
+    function horrorUnlockGate(){
+      var H = P.horror;
+      H.unlocked = true;
+      horrorSetGate(true);
+      sfx(660, 0.25, "sine", 0.18); setTimeout(function(){ sfx(880, 0.35, "sine", 0.18); }, 180);
+      chatSys("🔓 All 6 pages found — the exit gate at the south fence is OPEN! Run for it!");
+      horrorMsg("🔓 The gate is OPEN — RUN!", 3.2);
+    }
+    function horrorEscape(){
+      var H = P.horror; if (!H || H.over) return;
+      H.over = true; H.failed = false; H.restartT = 8;
+      if (!P.test){
+        gameStat("haunted-horror", "escapes", 1);
+        P.earned += 10;
+        earnCoins(10);
+        earnBadge("haunted-horror", "first-escape");
+        if (H.caught === 0) earnBadge("haunted-horror", "untouchable");
+        var esc = (S.user.gameStats["haunted-horror"] || {}).escapes || 0;
+        if (esc >= 5) earnBadge("haunted-horror", "survivor-5");
+      }
+      sfx(523, 0.16, "sine", 0.16); setTimeout(function(){ sfx(784, 0.3, "sine", 0.16); }, 140);
+      $("winTitle").textContent = "🏆 You escaped!";
+      $("winText").textContent = "+10 Coins — you found all 6 pages and slipped out of the haunted grounds" + (H.caught === 0 ? " without being caught once!" : " with " + H.hearts + " ❤️ to spare!") + " A new round starts in a few seconds…";
+      $("winBanner").hidden = false;
+      chatSys("🏆 " + S.user.name + " escaped the haunted grounds! +10 Coins");
+      renderHorrorBoard();
+    }
+    function horrorFail(){
+      var H = P.horror; if (!H || H.over) return;
+      H.over = true; H.failed = true; H.restartT = 8;
+      sfx(70, 0.7, "sawtooth", 0.2);
+      $("winTitle").textContent = "👻 The monster got you!";
+      $("winText").textContent = "No hearts left… The pages scatter back into the dark. A new round starts in a few seconds — keep moving and watch for the red eyes!";
+      $("winBanner").hidden = false;
+      chatSys("👻 The monster caught " + S.user.name + " one time too many — the round is over!");
+      renderHorrorBoard();
+    }
+    function resetHorrorRound(){
+      var H = P.horror; if (!H) return;
+      H.pages = 0; H.caught = 0; H.hearts = H.maxHearts;
+      H.over = false; H.failed = false; H.caughtT = 0; H.invulnT = 0;
+      H.unlocked = false;
+      horrorSetGate(false);
+      P.px = H.spawn.x; P.py = H.spawn.y; P.pz = H.spawn.z; P.vy = 0;
+      if (H.monster){
+        H.monster.x = 0; H.monster.z = -38; H.monster.tx = 0; H.monster.tz = -38;
+        H.monster.mesh.visible = true;
+      }
+      P.bots.forEach(function(b){
+        if (b.horrorRole !== "survivor") return;
+        b.horrorOut = 0; b.mesh.visible = true;
+        b.x = H.spawn.x + (Math.random() * 6 - 3); b.z = H.spawn.z + (Math.random() * 4 - 2);
+        b.tx = b.x; b.tz = b.z;
+      });
+      horrorSpawnPages(P.scene);
+      $("winBanner").hidden = true;
+      chatSys("🌙 A new night begins — find the 6 pages and escape!");
+      renderHorrorBoard();
+    }
+    function updateHorror(dt){
+      var H = P.horror; if (!H) return;
+      var t = performance.now() / 1000;
+      if (H.msgT > 0){ H.msgT -= dt; if (H.msgT <= 0) $("horrorMsg").hidden = true; }
+      /* pages gently spin + bob so they catch the flashlight beam */
+      H.pageMeshes.forEach(function(pm){
+        if (pm.taken) return;
+        pm.mesh.rotation.y = t * 1.4;
+        pm.mesh.position.y = pm.mesh.userData.baseY + Math.sin(t * 2 + pm.x) * 0.12;
+      });
+      if (H.over){
+        H.restartT -= dt;
+        H.boardT -= dt; if (H.boardT <= 0){ H.boardT = 0.25; renderHorrorBoard(); }
+        if (H.restartT <= 0) resetHorrorRound();
+        return;
+      }
+      if (H.caughtT > 0) H.caughtT -= dt;
+      if (H.invulnT > 0) H.invulnT -= dt;
+      /* ---- page pickup ---- */
+      if (!H.unlocked){
+        for (var i = 0; i < H.pageMeshes.length; i++){
+          var pm = H.pageMeshes[i];
+          if (pm.taken) continue;
+          var pdx = P.px - pm.x, pdz = P.pz - pm.z, pdy = P.py - 1.9;
+          if (pdx * pdx + pdz * pdz < 3.6 && pdy * pdy < 4){
+            pm.taken = true; pm.mesh.visible = false;
+            H.pages++;
+            if (!P.test){
+              gameStat("haunted-horror", "pages", 1);
+              var tot = (S.user.gameStats["haunted-horror"] || {}).pages || 0;
+              if (tot >= 30) earnBadge("haunted-horror", "page-finder");
+            }
+            sfx(990, 0.14, "sine", 0.16);
+            chatSys("📄 Page " + H.pages + " of " + H.pagesNeeded + " found!");
+            horrorMsg("📄 Page " + H.pages + " / " + H.pagesNeeded, 1.8);
+            if (H.pages >= H.pagesNeeded) horrorUnlockGate();
+            renderHorrorBoard();
+            break;
+          }
+        }
+      }
+      /* ---- escape through the open gate ---- */
+      if (H.unlocked){
+        var gdx = P.px - 0, gdz = P.pz - 48.5;
+        if (gdx * gdx + gdz * gdz < 4.8){ horrorEscape(); return; }
+      }
+      /* ---- the monster hunts the nearest living thing ---- */
+      var M = H.monster;
+      if (M){
+        var best = null, bestD = 1e9;
+        if (H.invulnT <= 0){
+          var mdx = P.px - M.x, mdz = P.pz - M.z, md = mdx * mdx + mdz * mdz;
+          if (md < bestD){ bestD = md; best = { x: P.px, z: P.pz, player: true }; }
+        }
+        P.bots.forEach(function(b){
+          if (b.horrorRole !== "survivor" || b.horrorOut > 0) return;
+          var bdx = b.x - M.x, bdz = b.z - M.z, bd = bdx * bdx + bdz * bdz;
+          if (bd < bestD){ bestD = bd; best = { x: b.x, z: b.z, bot: b }; }
+        });
+        if (best){
+          mmMoveBot(M, best.x, best.z, Math.min(9.1, 7.3 + H.pages * 0.28), dt);
+          if (best.player && H.caughtT <= 0 && bestD < 4){ horrorCatchPlayer(); return; }
+          if (best.bot && bestD < 4){
+            best.bot.horrorOut = 6;
+            best.bot.mesh.visible = false;
+            sfx(140, 0.35, "sawtooth", 0.14);
+            chatSys("👻 The monster got " + best.bot.def.name + "! They'll reappear at the mansion soon.");
+          }
+        } else {
+          horrorWander(M, dt, 4.5);
+        }
+      }
+      /* ---- survivors wander, and flee when the monster is close ---- */
+      P.bots.forEach(function(b){
+        if (b.horrorRole !== "survivor") return;
+        if (b.horrorOut > 0){
+          b.horrorOut -= dt;
+          if (b.horrorOut <= 0){
+            b.mesh.visible = true;
+            b.x = H.spawn.x + (Math.random() * 6 - 3); b.z = H.spawn.z + (Math.random() * 4 - 2);
+            b.tx = b.x; b.tz = b.z;
+          }
+          return;
+        }
+        if (M){
+          var fdx = b.x - M.x, fdz = b.z - M.z, fd = Math.sqrt(fdx * fdx + fdz * fdz);
+          if (fd < 9 && fd > 0.01){
+            var fx = Math.max(-46, Math.min(46, b.x + (fdx / fd) * 14));
+            var fz = Math.max(-46, Math.min(46, b.z + (fdz / fd) * 14));
+            mmMoveBot(b, fx, fz, 7.4, dt);
+            return;
+          }
+        }
+        horrorWander(b, dt, 4.2);
+      });
+      H.boardT -= dt; if (H.boardT <= 0){ H.boardT = 0.25; renderHorrorBoard(); }
     }
 
     /* ================= Natural Disaster =================
@@ -12668,7 +13572,7 @@
       try {
         E.offs.push(db.collection("profiles").orderBy("stealEgg.totalEarned", "desc").limit(8).onSnapshot(function(snap){
           if (!E) return;
-          E.lbReal = snap.docs.map(function(d){
+          E.lbReal = snap.docs.filter(function(d){ return !(d.data() || {}).deactivated; }).map(function(d){
             var x = d.data(), se = x.stealEgg || {};
             return { uid: d.id, name: x.username || "player", earned: se.totalEarned || 0, stolen: se.eggsStolen || 0 };
           });
@@ -15434,7 +16338,7 @@
       E = { place: place, renderer: renderer, scene: scene, cam: cam,
             meshes: new Map(), selected: null, helper: null, handles: [], uiSel: null,
             arrows: null, arrowMeshes: [],
-            multi: [], multiHelpers: {},
+            multi: [], multiHelpers: {}, groupHelpers: {},
             mode: "select", theta: 0.8, phi: 0.9, dist: 42, tx: 0, tz: 0,
             raf: 0, last: performance.now() };
       placeDefaults(place);
@@ -15467,6 +16371,7 @@
       addEdMesh(p);
       if (E.selected === p) selectPart(p);
       else if (E.multiHelpers && E.multiHelpers[p.id]) syncMultiHelper(p);
+      else if (E.groupHelpers && E.groupHelpers[p.id]) syncGroupHelper(E.selected);
     }
     function sizeEditor(){
       if (!E) return;
@@ -15485,6 +16390,7 @@
       E.cam.lookAt(E.tx, 1, E.tz);
       if (E.helper) E.helper.update();
       if (E.multiHelpers) Object.keys(E.multiHelpers).forEach(function(k){ E.multiHelpers[k].update(); });
+      if (E.groupHelpers) Object.keys(E.groupHelpers).forEach(function(k){ E.groupHelpers[k].update(); });
       layoutEdHandles();
       syncEdArrows();
       E.renderer.render(E.scene, E.cam);
@@ -15580,6 +16486,7 @@
       if (E.helper){ E.scene.remove(E.helper); E.helper = null; }
       clearEdHandles();
       clearEdArrows();
+      syncGroupHelper(p);
       if (p){
         var m = E.meshes.get(p.id);
         if (m){ E.helper = new THREE.BoxHelper(m, 0xffd34d); E.scene.add(E.helper); }
@@ -15626,6 +16533,35 @@
       (E.multi || []).forEach(function(p){ if (out.indexOf(p) < 0 && E.place.parts.indexOf(p) >= 0) out.push(p); });
       return out;
     }
+    /* ---- Groups (.24): parts sharing a `group` id move as one ---- */
+    function groupMembers(p){
+      if (!E || !p || !p.group) return p ? [p] : [];
+      return E.place.parts.filter(function(x){ return x.group === p.group; });
+    }
+    /* Move part p AND every member of its group by the same delta,
+       updating each member's mesh. Y never drops below the floor. */
+    function edMoveWithGroup(p, dx, dy, dz){
+      if (!E || !p) return;
+      groupMembers(p).forEach(function(m){
+        m.x += dx; m.z += dz;
+        m.y = Math.max(0.25, m.y + dy);
+        var mesh = E.meshes.get(m.id);
+        if (mesh) mesh.position.set(m.x, m.y, m.z);
+      });
+      syncEdArrows();
+    }
+    function syncGroupHelper(p){
+      if (!E || !E.groupHelpers) return;
+      Object.keys(E.groupHelpers).forEach(function(k){
+        E.scene.remove(E.groupHelpers[k]); delete E.groupHelpers[k];
+      });
+      if (!p || !p.group) return;
+      groupMembers(p).forEach(function(m){
+        if (m === p) return;
+        var mesh = E.meshes.get(m.id);
+        if (mesh){ var bh = new THREE.BoxHelper(mesh, 0xb26ae0); E.scene.add(bh); E.groupHelpers[m.id] = bh; }
+      });
+    }
     function updatePartsCount(){ if (E) $("edPartsCount").textContent = "Parts: " + E.place.parts.length; }
     function bindEditorInput(canvas){
       var ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
@@ -15649,6 +16585,7 @@
       }
       var hnd = null, hStart = null, hPt = null, hCum = 0;
       var arrowAxis = null, arrowStart = null, arrowPt = null;
+      var arrowGroup = null, moveGroup = null, moveStart = null; /* .24 group drag snapshots */
       function pickArrow(e){
         if (!E || !E.arrowMeshes || !E.arrowMeshes.length || !E.selected) return null;
         var r = canvas.getBoundingClientRect();
@@ -15711,13 +16648,18 @@
           arrowAxis = aHit.object.userData.arrowAxis;
           arrowStart = { x:E.selected.x, y:E.selected.y, z:E.selected.z };
           arrowPt = dragPlanePoint(e, { axis: arrowAxis });
+          arrowGroup = groupMembers(E.selected).map(function(m){ return { m: m, x: m.x, y: m.y, z: m.z }; });
           canvas.setPointerCapture(e.pointerId);
           return;
         }
         var hit = pick(e);
         if (hit && hit.object.userData.part){
           selectPart(hit.object.userData.part);
-          if (E.mode === "move") dragMode = "move";
+          if (E.mode === "move"){
+            dragMode = "move";
+            moveStart = { x: E.selected.x, z: E.selected.z };
+            moveGroup = groupMembers(E.selected).map(function(m){ return { m: m, x: m.x, z: m.z }; });
+          }
           else if (E.mode === "scale"){ dragMode = "scale"; startSX = E.selected.sx; }
           else if (E.mode === "rotate"){ dragMode = "rotate"; startRot = E.selected.rot || 0; rotAcc = 0; }
           else dragMode = "maybe-orbit";
@@ -15754,9 +16696,13 @@
             var ad = arrowAxis === "x" ? apt.x - arrowPt.x : arrowAxis === "y" ? apt.y - arrowPt.y : apt.z - arrowPt.z;
             var nv = Math.round((arrowStart[arrowAxis] + ad) * 2) / 2; /* 0.5-stud snap */
             if (arrowAxis === "y") nv = Math.max(0.25, nv);
-            E.selected[arrowAxis] = nv;
-            var am = E.meshes.get(E.selected.id);
-            if (am) am.position.set(E.selected.x, E.selected.y, E.selected.z);
+            var adelta = nv - arrowStart[arrowAxis];
+            /* .24: the whole group rides the same delta */
+            (arrowGroup || [{ m: E.selected, x: arrowStart.x, y: arrowStart.y, z: arrowStart.z }]).forEach(function(g){
+              g.m[arrowAxis] = arrowAxis === "y" ? Math.max(0.25, g[arrowAxis] + adelta) : g[arrowAxis] + adelta;
+              var gm = E.meshes.get(g.m.id);
+              if (gm) gm.position.set(g.m.x, g.m.y, g.m.z);
+            });
             syncEdArrows();
             renderSelPanel(true);
           }
@@ -15770,9 +16716,20 @@
         } else if (dragMode === "move" && E.selected){
           var gp = groundPoint(e);
           if (gp){
-            E.selected.x = Math.round(gp.x*2)/2; E.selected.z = Math.round(gp.z*2)/2;
-            var m = E.meshes.get(E.selected.id);
-            if (m) m.position.set(E.selected.x, E.selected.y, E.selected.z);
+            var nx = Math.round(gp.x*2)/2, nz = Math.round(gp.z*2)/2;
+            if (moveGroup && moveStart){
+              /* .24: ground-dragging a grouped part moves the whole group */
+              var mdx = nx - moveStart.x, mdz = nz - moveStart.z;
+              moveGroup.forEach(function(g){
+                g.m.x = g.x + mdx; g.m.z = g.z + mdz;
+                var gm2 = E.meshes.get(g.m.id);
+                if (gm2) gm2.position.set(g.m.x, g.m.y, g.m.z);
+              });
+            } else {
+              E.selected.x = nx; E.selected.z = nz;
+              var m = E.meshes.get(E.selected.id);
+              if (m) m.position.set(E.selected.x, E.selected.y, E.selected.z);
+            }
             renderSelPanel(true);
           }
         } else if (dragMode === "scale" && E.selected){
@@ -15789,7 +16746,7 @@
         }
         lx = e.clientX; ly = e.clientY;
       };
-      canvas.onpointerup = canvas.onpointercancel = function(){ if ((dragMode === "handle" || dragMode === "rotate" || dragMode === "arrow") && E){ savePlace(E.place); renderSelPanel(); } dragMode = null; hnd = null; arrowAxis = null; arrowPt = null; };
+      canvas.onpointerup = canvas.onpointercancel = function(){ if ((dragMode === "handle" || dragMode === "rotate" || dragMode === "arrow" || dragMode === "move") && E){ savePlace(E.place); renderSelPanel(); } dragMode = null; hnd = null; arrowAxis = null; arrowPt = null; arrowGroup = null; moveGroup = null; moveStart = null; };
       canvas.onwheel = function(e){ e.preventDefault(); E.dist = Math.max(10, Math.min(110, E.dist + e.deltaY * 0.05)); };
     }
     /* palette */
@@ -16126,6 +17083,14 @@
         if (s.material) np.material = s.material;
         E.place.parts.push(np); addEdMesh(np); created.push(np);
       });
+      /* (.24) A picked model lands as a GROUP: every part shares one group
+         id, so drag arrows, ground drags and nudges move the whole model at
+         once. The id rides on each part, so groups save with the place and
+         load back grouped. Single-part picks stay ungrouped. */
+      if (created.length > 1){
+        var gid = "grp_" + uid();
+        created.forEach(function(np){ np.group = gid; });
+      }
       var addedScripts = 0;
       (scriptSpecs || []).forEach(function(ss){
         if (typeof ss.part === "number" && !created[ss.part]) return;
@@ -16311,7 +17276,15 @@
         '<label class="sel-toggle"><input type="checkbox" id="selCollide"' + (p.canCollide === false ? "" : " checked") + ' /> Can Collide — players bump into it</label></div>' +
         (p.weapon ? '<div class="sel-empty">⚔️ Weapon pickup: <b>' + esc(gearById(p.weapon).name) + '</b> — walk over it in play to pick it up.</div>' : '') +
         '<div class="side-btns"><button class="btn btn-blue sm" id="btnDup" type="button">Duplicate</button>' +
-        '<button class="btn btn-red sm" id="btnDel" type="button">Delete</button></div>';
+        '<button class="btn btn-red sm" id="btnDel" type="button">Delete</button></div>' +
+        '<div class="side-label">Group</div>' +
+        (p.group
+          ? '<div class="sel-empty">🧩 This part is in a group of <b>' + groupMembers(p).length + '</b> parts — the drag arrows, Move drags and nudges move the whole group together.</div>' +
+            '<div class="side-btns"><button class="btn sm" id="btnUngroup" type="button">Ungroup</button></div>'
+          : '<div class="sel-empty">' + (edSelectionParts().length > 1
+              ? 'Group the ' + edSelectionParts().length + ' selected parts so they move as one.'
+              : 'Not in a group. Shift+click more parts to select them, then group them to move them together.') + '</div>' +
+            '<div class="side-btns"><button class="btn btn-blue sm" id="btnGroupSel" type="button"' + (edSelectionParts().length > 1 ? '' : ' disabled') + '>Group selected (' + edSelectionParts().length + ')</button></div>');
       var cg = $("edColors");
       ED_COLORS.forEach(function(c){
         var b = document.createElement("button");
@@ -16322,9 +17295,9 @@
       panel.querySelectorAll("[data-n]").forEach(function(b){
         b.addEventListener("click", function(){
           var d = b.getAttribute("data-n").split(",").map(Number);
-          p.x += d[0]; p.y = Math.max(0.25, p.y + d[1]); p.z += d[2];
-          var m = E.meshes.get(p.id); if (m) m.position.set(p.x, p.y, p.z);
+          edMoveWithGroup(p, d[0], d[1], d[2]); /* .24: nudges move the whole group */
           renderSelPanel();
+          savePlace(E.place);
         });
       });
       panel.querySelectorAll("[data-s]").forEach(function(b){
@@ -16349,9 +17322,9 @@
           fn(v); savePlace(E.place);
         });
       }
-      numWire("selPX", function(v){ p.x = Math.round(v * 2) / 2; var m = E.meshes.get(p.id); if (m) m.position.x = p.x; syncEdArrows(); renderSelPanel(); });
-      numWire("selPY", function(v){ p.y = Math.max(0.25, Math.round(v * 2) / 2); var m = E.meshes.get(p.id); if (m) m.position.y = p.y; syncEdArrows(); renderSelPanel(); });
-      numWire("selPZ", function(v){ p.z = Math.round(v * 2) / 2; var m = E.meshes.get(p.id); if (m) m.position.z = p.z; syncEdArrows(); renderSelPanel(); });
+      numWire("selPX", function(v){ var nv = Math.round(v * 2) / 2; edMoveWithGroup(p, nv - p.x, 0, 0); renderSelPanel(); });
+      numWire("selPY", function(v){ var nv = Math.max(0.25, Math.round(v * 2) / 2); edMoveWithGroup(p, 0, nv - p.y, 0); renderSelPanel(); });
+      numWire("selPZ", function(v){ var nv = Math.round(v * 2) / 2; edMoveWithGroup(p, 0, 0, nv - p.z); renderSelPanel(); });
       numWire("selSX", function(v){ p.sx = Math.max(0.5, Math.round(v * 2) / 2); refreshEdMesh(p); renderSelPanel(); });
       numWire("selSY", function(v){ p.sy = Math.max(0.25, Math.round(v * 2) / 2); refreshEdMesh(p); renderSelPanel(); });
       numWire("selSZ", function(v){ p.sz = Math.max(0.5, Math.round(v * 2) / 2); refreshEdMesh(p); renderSelPanel(); });
@@ -16392,7 +17365,29 @@
       $("btnDup").addEventListener("click", function(){
         if (E.place.parts.length >= 500){ toast("Part limit reached (500)."); return; }
         var c = JSON.parse(JSON.stringify(p)); c.id = uid(); c.x += 3; c.z += 3;
+        delete c.group; /* a fresh copy starts ungrouped */
         E.place.parts.push(c); addEdMesh(c); selectPart(c); updatePartsCount();
+      });
+      var grpBtn = $("btnGroupSel");
+      if (grpBtn) grpBtn.addEventListener("click", function(){
+        var sel = edSelectionParts();
+        if (sel.length < 2){ toast("Shift+click more parts first, then group them."); return; }
+        var gid = "grp_" + uid();
+        sel.forEach(function(sp){ sp.group = gid; });
+        clearEdMulti();
+        savePlace(E.place);
+        syncGroupHelper(p);
+        renderSelPanel();
+        toast("🧩 Grouped " + sel.length + " parts — they move together now.");
+      });
+      var ungBtn = $("btnUngroup");
+      if (ungBtn) ungBtn.addEventListener("click", function(){
+        var n = groupMembers(p).length;
+        groupMembers(p).forEach(function(m){ delete m.group; });
+        savePlace(E.place);
+        syncGroupHelper(p);
+        renderSelPanel();
+        toast("Ungrouped — the " + n + " parts move on their own again.");
       });
       $("btnDel").addEventListener("click", function(){
         E.place.parts = E.place.parts.filter(function(x){ return x.id !== p.id; });
@@ -16679,11 +17674,15 @@
       else if (e.code === "ArrowDown"){ if (e.shiftKey) ndy = -nudge; else { ndx = -fx * nudge; ndz = -fz * nudge; } }
       else return;
       e.preventDefault();
+      /* .24: the nudge moves the part's whole group by the same snapped
+         delta (group members keep their exact offsets from each other) */
+      var sx0 = part.x, sy0 = part.y, sz0 = part.z;
       part.x = Math.round((part.x + ndx) * 2) / 2;
       part.z = Math.round((part.z + ndz) * 2) / 2;
       if (ndy) part.y = Math.max(0.25, Math.round((part.y + ndy) * 4) / 4);
-      var nm = E.meshes.get(part.id);
-      if (nm) nm.position.set(part.x, part.y, part.z);
+      var ddx = part.x - sx0, ddy = part.y - sy0, ddz = part.z - sz0;
+      part.x = sx0; part.y = sy0; part.z = sz0;
+      edMoveWithGroup(part, ddx, ddy, ddz);
       renderSelPanel(true);
       savePlace(E.place);
     });
@@ -16720,6 +17719,103 @@
       savePlaceNow(E.place);
       if (S.user.guest) toast("Saved on this device! −100 Coins. Guests publish locally — sign in and your games upload with your account, then they're live for everyone.");
       else toast("Published! −100 Coins (non-refundable). “" + E.place.name + "” is now on the homepage — and it stays there, saved online.");
+    });
+
+    /* ================= Studio File menu (.24) =================
+       Top-right of the Studio bar: New / Open / Save / Save As / Rename /
+       Delete, all wired to the same place save/load/delete logic the rest
+       of Studio uses. The menu drops below the bar at the right edge, so
+       it never covers the toolbar or the left part panel. */
+    var fileMenu = $("fileMenu");
+    function closeFileMenu(){ if (fileMenu) fileMenu.hidden = true; }
+    $("btnFileMenu").addEventListener("click", function(e){
+      e.stopPropagation();
+      fileMenu.hidden = !fileMenu.hidden;
+    });
+    document.addEventListener("click", function(e){
+      if (fileMenu && !fileMenu.hidden && !e.target.closest(".file-menu-wrap")) closeFileMenu();
+    });
+    var fileNameAction = null;
+    function openFileName(title, initial, action){
+      $("fileNameTitle").textContent = title;
+      $("fileNameInput").value = initial || "";
+      $("fileNameMsg").textContent = "";
+      fileNameAction = action;
+      $("fileNameModal").hidden = false;
+      setTimeout(function(){ $("fileNameInput").focus(); $("fileNameInput").select(); }, 30);
+    }
+    function closeFileName(){ $("fileNameModal").hidden = true; fileNameAction = null; }
+    $("fileNameClose").addEventListener("click", closeFileName);
+    $("fileNameCancel").addEventListener("click", closeFileName);
+    $("btnFileNameOk").addEventListener("click", function(){
+      var v = $("fileNameInput").value.trim();
+      if (!v){ $("fileNameMsg").textContent = "Give the place a name first."; return; }
+      var act = fileNameAction;
+      closeFileName();
+      if (act) act(v);
+    });
+    $("fileNameInput").addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); $("btnFileNameOk").click(); } });
+    $("fileOpenClose").addEventListener("click", function(){ $("fileOpenModal").hidden = true; });
+    function openFileOpen(){
+      var list = $("fileOpenList");
+      list.innerHTML = "";
+      (S.user ? S.user.places : []).forEach(function(pl){
+        var row = document.createElement("div");
+        row.style.cssText = "display:flex;align-items:center;gap:.5rem;flex-wrap:wrap";
+        var nm = document.createElement("span");
+        nm.style.cssText = "flex:1;font-weight:700;text-align:left";
+        nm.textContent = pl.name + (E && pl.id === E.place.id ? " (open now)" : "") + " · " + (pl.parts ? pl.parts.length : 0) + " parts";
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "btn btn-blue sm"; b.textContent = "Open";
+        if (E && pl.id === E.place.id) b.disabled = true;
+        b.addEventListener("click", function(){
+          $("fileOpenModal").hidden = true;
+          if (E) savePlaceNow(E.place);
+          openEditor(pl);
+        });
+        row.appendChild(nm); row.appendChild(b);
+        list.appendChild(row);
+      });
+      if (!list.children.length) list.innerHTML = '<p style="text-align:left">You have no places yet.</p>';
+      $("fileOpenModal").hidden = false;
+    }
+    fileMenu.querySelectorAll("[data-file]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var act = b.getAttribute("data-file");
+        closeFileMenu();
+        if (!E) return;
+        if (act === "new"){
+          savePlaceNow(E.place);
+          $("btnNewPlace").click(); /* the Studio list's own New Place flow */
+        } else if (act === "open"){
+          openFileOpen();
+        } else if (act === "save"){
+          savePlaceNow(E.place);
+          toast("💾 Saved “" + E.place.name + "”.");
+        } else if (act === "saveas"){
+          openFileName("📄 Save As — a copy under a new name", E.place.name + " copy", function(v){
+            var copy = placeDefaults(JSON.parse(JSON.stringify(E.place)));
+            copy.id = uid();
+            copy.name = v;
+            copy.published = false; copy.plays = 0; copy.likes = 0;
+            copy.createdAt = Date.now(); copy.updatedAt = Date.now();
+            copy.author = S.user.name;
+            S.user.places.push(copy);
+            savePlaceNow(copy);
+            openEditor(copy);
+            toast("📄 Saved a copy as “" + v + "” — you're editing the copy now.");
+          });
+        } else if (act === "rename"){
+          openFileName("✏️ Rename this place", E.place.name, function(v){
+            E.place.name = v;
+            $("edName").value = v;
+            savePlaceNow(E.place);
+            toast("✏️ Renamed to “" + v + "”.");
+          });
+        } else if (act === "delete"){
+          askDeletePlace(E.place); /* the existing confirm + delete flow */
+        }
+      });
     });
 
     /* ================= Friends ================= */
@@ -16833,11 +17929,32 @@
       if (!FB.ok) return;
       FB.db.collection("friendRequests").doc(req.id).update({ status: "declined" }).catch(function(){});
     }
+    /* .24: removing a friend asks first, then deletes the friendship BOTH
+       ways — my list doc and the mirror doc on their side (best-effort) —
+       and the lists on screen update at once. */
     function removeFriend(f){
-      if (!FB.ok || !S.user) return;
-      FB.db.collection("friends").doc(S.user.uid).collection("list").doc(f.friendUid).delete()
-        .then(function(){ toast("Removed " + f.friendUsername + " from your friends."); })
-        .catch(function(){});
+      if (!S.user || !f) return;
+      confirmAction("Remove friend?", "Remove " + f.friendUsername + " from your friends?", "Remove", function(){
+        if (!S.user) return;
+        var myUid = S.user.uid, fid = f.friendUid;
+        FRIENDS = FRIENDS.filter(function(x){ return x.friendUid !== fid; });
+        if ($("view-friends").classList.contains("active")) renderFriends();
+        if ($("view-home").classList.contains("active")) renderHomeFriends();
+        if (typeof refreshProfileMessageButtons === "function") refreshProfileMessageButtons();
+        if (FB.ok){
+          FB.db.collection("friends").doc(myUid).collection("list").doc(fid).delete().catch(function(){});
+          if (!isBotUid(fid)) FB.db.collection("friends").doc(fid).collection("list").doc(myUid).delete().catch(function(){});
+        }
+        toast("Removed " + f.friendUsername + " from your friends.");
+      });
+    }
+    /* .24: cancel a friend request I sent (deletes the pending request doc) */
+    function cancelRequest(req){
+      if (!S.user) return;
+      REQ_OUT = REQ_OUT.filter(function(r){ return r.id !== req.id; });
+      if ($("view-friends").classList.contains("active")) renderFriends();
+      if (FB.ok) FB.db.collection("friendRequests").doc(req.id).delete().catch(function(){});
+      toast("Friend request to " + req.toUsername + " cancelled.");
     }
     function friendRow(f){
       var row = document.createElement("div");
@@ -16903,7 +18020,11 @@
         var row = document.createElement("div");
         row.className = "friend-row";
         row.innerHTML = '<span class="avatar-dot" style="background:#5b6b8c">' + esc((req.toUsername || "?").charAt(0).toUpperCase()) + '</span>' +
-          '<span class="fname">' + nameHTML(req.toUsername, req.toUid) + '</span><span class="online-txt">request sent — waiting</span>';
+          '<span class="fname">' + nameHTML(req.toUsername, req.toUid) + '</span><span class="online-txt">request sent — waiting</span><span style="flex:1"></span>';
+        var cb = document.createElement("button");
+        cb.type = "button"; cb.className = "btn sm"; cb.textContent = "Cancel";
+        cb.addEventListener("click", function(){ cancelRequest(req); });
+        row.appendChild(cb);
         ro.appendChild(row);
       });
       /* the list */
@@ -16914,7 +18035,9 @@
         p.textContent = "No friends yet — search for a username above, or try the practice bots: maya, leo, zara and tom accept right away.";
         list.appendChild(p);
       } else {
-        FRIENDS.slice().sort(function(a, b){ return (a.friendUsername || "").localeCompare(b.friendUsername || ""); })
+        FRIENDS.slice()
+          .filter(function(f){ var d = FRIEND_PROFILES[f.friendUid]; return !(d && d.deactivated); }) /* .24: deactivated accounts are hidden */
+          .sort(function(a, b){ return (a.friendUsername || "").localeCompare(b.friendUsername || ""); })
           .forEach(function(f){ list.appendChild(friendRow(f)); });
       }
     }
@@ -16933,6 +18056,7 @@
         .then(function(snap){
           snap.docs.forEach(function(d){
             if (d.id === S.user.uid) return;
+            if (d.data().deactivated) return; /* .24: deactivated accounts don't show in search */
             FRIEND_PROFILES[d.id] = d.data();
             found.push({ uid: d.id, name: d.data().username || "player", bot: false });
           });
@@ -16977,6 +18101,7 @@
         var made = CUSTOM_ITEMS.filter(function(it){ return it.creatorUid === fuid || (it.creator && it.creator === (data.username || fallbackName)); });
         $("playerMade").textContent = "Cosmetics made: " + (made.length ? made.map(function(it){ return it.name; }).join(", ") : "none yet.");
         $("playerMessage").hidden = !isFriendUid(fuid);
+        $("playerRemove").hidden = !isFriendUid(fuid);
         $("playerModal").hidden = false;
         if (FB.ok) FB.db.collection("places").where("ownerUid", "==", fuid).where("published", "==", true).get()
           .then(function(snap){
@@ -17001,6 +18126,12 @@
       var tuid = currentPlayerUid, tname = currentPlayerName;
       closePlayerCard();
       openChatWith(tuid, tname);
+    });
+    $("playerRemove").addEventListener("click", function(){
+      if (!currentPlayerUid || !isFriendUid(currentPlayerUid)) return;
+      var f = { friendUid: currentPlayerUid, friendUsername: currentPlayerName };
+      closePlayerCard();
+      removeFriend(f);
     });
     $("botMessage").addEventListener("click", function(){
       if (!currentBotDef || !isFriendUid("bot_" + currentBotDef.name)) return;
@@ -17304,6 +18435,7 @@
     }
     function openChatWith(otherUid, otherName){
       if (!S.user){ S.browsing = false; toast("Log in or sign up to send messages."); show("auth"); return; }
+      if (S.user.deactivated){ toast("Your account is deactivated — reactivate it to chat again."); return; }
       OPEN_CHAT = { otherUid: otherUid, otherName: otherName || chatOtherName(otherUid) };
       if (isBotUid(otherUid)) BOT_UNREAD[otherUid] = 0;
       else MSG_UNREAD[chatIdFor(S.user.uid, otherUid)] = 0;
