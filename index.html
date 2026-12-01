@@ -34,6 +34,32 @@
       button{ font-family:inherit; cursor:pointer; }
       input,select,textarea{ font-family:inherit; font-size:1rem; color:var(--ink); }
       :focus-visible{ outline:3px solid var(--accent); outline-offset:2px; }
+      /* .48: NO BLUE BOX — one shared rule set for the whole page. Tapping
+         or clicking a button never flashes the blue tap highlight,
+         focusing a button never draws the blue outline, and long-pressing
+         a button, the HUD or the game screen never opens the copy /
+         selection box or the iOS callout — homepage, Avatar / Shop /
+         Create / Studio, profile, in-game HUD and pause menu alike.
+         No button's look, size, position or behavior changes. Text
+         fields are untouched where it matters: selectable text, a
+         visible cursor, and a soft gold focus border instead of blue. */
+      html, body, button, .btn, [role="button"], a, .card, .pick-card, .joy, .stick,
+      .hud, .scoreboard, .chatbox, .touch-ui, .pause-menu, .emote-wheel-overlay,
+      #view-play, #hotbar48, .hb-slot, canvas.game3d, input, textarea, select{
+        -webkit-tap-highlight-color:transparent;
+      }
+      button, .btn, [role="button"], .joy, .hb-slot, summary,
+      #view-play, .hud, .scoreboard, .pause-menu, .touch-ui, .emote-wheel-overlay, .chatbox{
+        user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;
+      }
+      button:focus, button:focus-visible, .btn:focus, .btn:focus-visible,
+      [role="button"]:focus, [role="button"]:focus-visible, summary:focus, summary:focus-visible{
+        outline:none !important;
+      }
+      ::selection{ background:rgba(245,179,1,.28); }
+      input, textarea{ user-select:text; -webkit-user-select:text; -webkit-touch-callout:default; }
+      input:focus, textarea:focus, select:focus{ outline:none; border-color:#8a6d1f; }
+      input::selection, textarea::selection{ background:#2f6fed; color:#fff; }
       h1,h2,h3{ margin:0; }
 
       /* ---------- Logo ---------- */
@@ -95,7 +121,7 @@
       .field{ text-align:left; margin-bottom:.85rem; }
       .field label{ display:block; font-weight:600; font-size:.88rem; margin-bottom:.35rem; color:#c9d2ee; }
       .field input{ width:100%; padding:.65rem .8rem; border-radius:10px; border:1.5px solid var(--line); background:var(--bg2); min-height:2.7rem; }
-      .field input:focus{ outline:none; border-color:var(--accent); }
+      .field input:focus{ outline:none; border-color:#8a6d1f; } /* .48: soft gold, not the blue box */
       .auth-err{ color:#ff9a9d; font-size:.9rem; min-height:1.2em; margin:.2rem 0 .6rem; text-align:left; }
       .auth-card .btn{ width:100%; }
       .auth-note{ color:var(--muted); font-size:.82rem; margin-top:1rem; line-height:1.5; }
@@ -114,7 +140,7 @@
       .online-txt{ color:var(--muted); font-size:.85rem; }
       .friend-search{ display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:1rem; }
       .friend-search input{ flex:1; min-width:180px; padding:.6rem .8rem; border-radius:10px; border:1.5px solid var(--line); background:var(--bg2); min-height:2.7rem; }
-      .friend-search input:focus{ outline:none; border-color:var(--accent); }
+      .friend-search input:focus{ outline:none; border-color:#8a6d1f; } /* .48: soft gold, not the blue box */
 
       /* ---------- Messages ---------- */
       .msg-layout{ display:grid; grid-template-columns:minmax(260px,340px) minmax(0,1fr); gap:1rem; align-items:start; }
@@ -134,7 +160,7 @@
       .bubble .btime{ display:block; font-size:.68rem; opacity:.75; margin-top:.25rem; }
       .msg-form{ display:flex; gap:.5rem; margin-top:.7rem; }
       .msg-form input{ flex:1; min-width:0; padding:.6rem .8rem; border-radius:10px; border:1.5px solid var(--line); background:var(--bg2); min-height:2.7rem; color:var(--ink); font-family:inherit; }
-      .msg-form input:focus{ outline:none; border-color:var(--accent); }
+      .msg-form input:focus{ outline:none; border-color:#8a6d1f; } /* .48: soft gold, not the blue box */
       @media (max-width:700px){ .msg-layout{ grid-template-columns:minmax(0,1fr); } .msg-msgs{ max-height:46vh; } }
 
       /* ---------- Home ---------- */
@@ -593,6 +619,18 @@
       #btnShoot{ display:none; }
       .play-wrap.touch #btnShoot{ display:block; position:absolute; right:.9rem; bottom:10.2rem; z-index:6; border-radius:999px; padding:.8rem 1.1rem; }
       /* ---------- Murder Mystery ---------- */
+      #btnBladeBlock, #btnBladeAbility{ display:none; }
+      .play-wrap.touch #btnBladeBlock{ display:block; position:absolute; right:.9rem; bottom:10.2rem; z-index:6; border-radius:999px; padding:.95rem 1.3rem; font-size:1.05rem; touch-action:none; }
+      .play-wrap.touch #btnBladeAbility{ display:block; position:absolute; right:.9rem; bottom:15.6rem; z-index:6; border-radius:999px; padding:.8rem 1.1rem; touch-action:none; }
+      #hotbar48{ position:absolute; left:50%; bottom:.55rem; transform:translateX(-50%); z-index:5; display:flex; gap:.45rem; pointer-events:auto; }
+      #hotbar48[hidden]{ display:none; }
+      .hb-slot{ position:relative; width:54px; height:54px; min-height:54px; border-radius:12px; background:rgba(4,6,13,.74); border:2px solid rgba(255,255,255,.35); color:#fff; padding:7px; cursor:pointer; touch-action:none; }
+      .hb-slot svg{ width:100%; height:100%; display:block; }
+      .hb-slot .hb-key{ position:absolute; top:1px; left:5px; font-size:.68rem; font-weight:900; color:#ffe08a; text-shadow:0 1px 2px #000; }
+      .hb-slot .hb-emoji{ font-size:1.55rem; line-height:40px; display:block; text-align:center; }
+      .hb-slot.active{ border-color:var(--gold); background:rgba(60,44,4,.85); }
+      .hb-slot.empty{ opacity:.45; }
+      @media (max-width:640px){ .hb-slot{ width:47px; height:47px; min-height:47px; } .hb-slot .hb-emoji{ line-height:33px; } }
       #btnAttack{ display:none; }
       .play-wrap.touch #btnAttack{ display:block; position:absolute; right:.9rem; bottom:10.2rem; z-index:6; border-radius:999px; padding:.8rem 1.1rem; }
       /* ---------- Natural Disaster ---------- */
@@ -920,7 +958,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.47</p>
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.48</p>
         </div>
       </div>
     </section>
@@ -950,6 +988,7 @@
               <button class="btn btn-ghost sm" id="btnMenuTop" type="button" aria-label="Menu" aria-haspopup="true" aria-expanded="false" style="font-size:1.05rem;line-height:1;padding:.35rem .6rem">☰</button>
               <div class="menu-drop" id="menuDrop" hidden role="menu">
                 <button type="button" class="menu-item" id="menuMessages" role="menuitem">💬 Messages</button>
+                <button type="button" class="menu-item" id="menuInventory48" role="menuitem">🎒 Inventory</button>
                 <button type="button" class="menu-item" id="menuSettings" role="menuitem">⚙️ Settings</button>
                 <button type="button" class="menu-item" id="btnAdmin" role="menuitem" hidden>🛡️ Admin</button>
                 <button type="button" class="menu-item" id="btnLogout" role="menuitem">Log Out</button>
@@ -1045,6 +1084,7 @@
           <h2 class="detail-sec">Servers</h2>
           <p class="detail-sub">Pick a server, then hit Play. The big Play button joins the server you selected.</p>
           <div id="detailServers"></div>
+          <div id="detailBlade48" hidden></div>
           <h2 class="detail-sec">Game Passes</h2>
           <p class="detail-sub">Passes cost Coins you earn by playing — no real money, ever. Owned passes work automatically in the game.</p>
           <div id="detailPasses"></div>
@@ -1332,6 +1372,7 @@
                   <button type="button" data-ptab="hats">Hats</button>
                   <button type="button" data-ptab="faces">Faces</button>
                   <button type="button" data-ptab="gear">Gear</button>
+                  <button type="button" data-ptab="backpack">🎒 Backpack</button>
                   <button type="button" data-ptab="armory">Armory</button>
                   <button type="button" data-ptab="accessories">Accessories</button>
                   <button type="button" data-ptab="badges">Badges</button>
@@ -1482,7 +1523,7 @@
           <div class="place-grid" id="placeList"></div>
         </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.47</span></footer>
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.48</span></footer>
     </div>
 
     <!-- ======================= EDITOR ======================= -->
@@ -1900,6 +1941,17 @@
             <button class="btn btn-green sm" id="btnBrainrotLock" type="button">🔒 Lock Base</button>
           </div>
         </div>
+        <div id="bladeHud" hidden>
+          <div class="dmg-flash" id="bladeDmgFlash"></div>
+          <div class="scoreboard" id="bladeBoard"></div>
+          <div class="arena-msg" id="bladeMsg" hidden></div>
+          <div class="arena-bottom">
+            <div class="ammo-box"><span id="bladeBallInfo">🏐 Ball speed 9</span></div>
+            <div class="ammo-box"><span id="bladeCdInfo">⚔️ Block ready</span></div>
+          </div>
+          <button class="btn btn-red" id="btnBladeBlock" type="button">⚔️ BLOCK</button>
+          <button class="btn btn-blue" id="btnBladeAbility" type="button">✨ Ability</button>
+        </div>
         <div class="chatbox" id="chatBox">
           <button class="chat-hide-btn" id="btnChatHide" type="button" aria-label="Hide chat">✕</button>
           <div class="chatlog" id="chatLog"></div>
@@ -1916,6 +1968,7 @@
           <button class="joy act" id="btnAct" type="button" aria-label="Interact" style="display:none">E</button>
           <button class="joy" id="btnJump" type="button" aria-label="Jump">↑</button>
         </div>
+        <div id="hotbar48" hidden aria-label="Inventory hotbar — tap or press 1-4 to switch the item in your hand"></div>
         <div class="win-banner" id="winBanner" hidden>
           <div class="big" id="winTitle">🏆 You beat the game!</div>
           <p id="winText">+10 Coins</p>
@@ -2371,7 +2424,9 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.47";
+    window.BLOX_VERSION = "2026-11-30.48"; /* .48: 🎒 Inventory (backpack) + Blade Ball (19th game) + full mobile touch controls in every game — joystick, Jump / Sprint / Interact and a game-action button everywhere, tappable hotbar.
+       .48 sound pass: per-game synthesized ambience (forest birds/wind, yard, arena crowd, coast, lava, towers, spooky, town, house), running footsteps faster + louder than walking, a falling whoosh that rises with fall speed, a landing thud scaled to the fall (silent for tiny drops), and swimming splashes + strokes in real water (the flood, the forest pond).
+       .48 no-blue-box pass: tap highlight, button focus outline and long-press copy/selection box removed page-wide (one shared CSS rule set); text inputs keep selectable text and get a soft gold focus border. */
     /* .40: visible game-error reporting. The black-screen bug died silently
        because an error somewhere in the play path left no trace anywhere.
        reportPlayErr40 writes the message into the red #playErr line in the
@@ -4267,6 +4322,7 @@
        camp south and a mushroom clearing west. A dense border pine line
        rings the map. Flat ground (top at y=1), like Haunted Escape. */
     var NIGHTS_CHILD_SITES = [ { x:0, z:-50 }, { x:48, z:0 }, { x:0, z:50 }, { x:-48, z:0 } ];
+    var NIGHTS_POND48 = { x:30, z:30, r:5.4 }; /* .48: the forest pond — the game's water volume (see build99Nights) */
     function build99Nights(){
       var parts = [];
       parts.push(mkPart("block", 0, 0.5, 0, { sx:120, sy:1, sz:120, color:"#1d301d" }));
@@ -4289,6 +4345,10 @@
       B(4.5, 1.5, 3.5, 2.6, 1, 1.3, "#7a4a21"); B(4.5, 2.1, 3.5, 2.9, 0.22, 1.6, "#9a6a38"); /* crafting bench */
       B(-5, 1.1, 4.5, 5.4, 0.22, 4.2, "#3a2a18"); /* farm plot soil */
       B(-5, 1.28, 3.4, 5.0, 0.14, 0.7, "#57a639"); B(-5, 1.28, 5.6, 5.0, 0.14, 0.7, "#57a639"); /* crop rows */
+      /* .48: the pond (south-east) — shallow, non-colliding water you wade
+         through; inWater48/swimSound48 key off NIGHTS_POND48 */
+      var pondRim48 = mkPart("block", NIGHTS_POND48.x, 1.02, NIGHTS_POND48.z, { sx:12, sy:0.08, sz:12, color:"#274b26" }); pondRim48.canCollide = false; parts.push(pondRim48);
+      var pond48 = mkPart("block", NIGHTS_POND48.x, 1.05, NIGHTS_POND48.z, { sx:10.5, sy:0.14, sz:10.5, color:"#2f6fd0" }); pond48.canCollide = false; parts.push(pond48);
       /* ---- the four child sites ---- */
       /* cave (north): a rock arch with a dark mouth */
       B(-3.4, 2.6, -50, 2.6, 4.2, 4, "#4a4f5e"); B(3.4, 2.6, -50, 2.6, 4.2, 4, "#4a4f5e");
@@ -5350,6 +5410,32 @@
       });
       return parts;
     }
+    /* ================= Blade Ball map (.48) =================
+       A round-feeling arena: a 64x64 floor inside four walls with gold
+       trim, a gold centre pad where the ball resets, four cover pillars
+       and coins ringing the arena (+5 each, standard). Flat ground. */
+    function buildBladeBall(){
+      var parts = [];
+      parts.push(mkPart("block", 0, 0.5, 0, { sx:64, sy:1, sz:64, color:"#2b3350" }));
+      parts.push(mkPart("spawn", 0, 1.25, 20));
+      parts.push(mkPart("block", 0, 3, -31.5, { sx:64, sy:5, sz:2, color:"#1c2338" }));
+      parts.push(mkPart("block", 0, 3, 31.5, { sx:64, sy:5, sz:2, color:"#1c2338" }));
+      parts.push(mkPart("block", -31.5, 3, 0, { sx:2, sy:5, sz:64, color:"#1c2338" }));
+      parts.push(mkPart("block", 31.5, 3, 0, { sx:2, sy:5, sz:64, color:"#1c2338" }));
+      parts.push(mkPart("block", 0, 6, -31.5, { sx:64, sy:1, sz:3, color:"#f5b301" }));
+      parts.push(mkPart("block", 0, 6, 31.5, { sx:64, sy:1, sz:3, color:"#f5b301" }));
+      parts.push(mkPart("block", 0, 1.06, 0, { sx:9, sy:0.12, sz:9, color:"#f5b301" })); /* centre pad */
+      [[-16,-16],[16,-16],[-16,16],[16,16]].forEach(function(pp){
+        parts.push(mkPart("pillar", pp[0], 3.4, pp[1], { sx:2.2, sy:4.8, sz:2.2, color:"#4a5878" }));
+        parts.push(mkPart("block", pp[0], 6.1, pp[1], { sx:3.4, sy:0.6, sz:3.4, color:"#f5b301" }));
+      });
+      for (var ci = 0; ci < 12; ci++){
+        var ca = ci / 12 * Math.PI * 2;
+        parts.push(mkPart("coin", Math.cos(ca) * 23, 1.8, Math.sin(ca) * 23));
+      }
+      [[9,0],[-9,0],[0,9],[0,-9]].forEach(function(cp){ parts.push(mkPart("coin", cp[0], 1.8, cp[1])); });
+      return parts;
+    }
     var BUILTIN_GAMES = [
       { id:"lava-leap", name:"Lava Leap Obby", author:"jeffloftin11", createdAt: Date.UTC(2026,10,28), updatedAt: Date.UTC(2026,10,28), build:buildLavaLeap, plays:0, likes:214, goal:"Reach the chequered finish!", desc:"Hop across floating platforms high above a lake of lava. Hit checkpoints on the way, grab coins if you dare, and reach the chequered finish at the top. One slip and you respawn at your last checkpoint!" },
       { id:"coin-rush", name:"Coin Rush", author:"jeffloftin11", createdAt: Date.UTC(2026,10,28), updatedAt: Date.UTC(2026,10,28), build:buildCoinRush, plays:0, likes:186, goal:"Grab all 37 coins, then hit the finish!", desc:"A big green course stuffed with exactly 37 coins — along the path, up the orange tower, down the slide and across the zigzag trail. Collect them all, then sprint to the finish." },
@@ -5368,13 +5454,15 @@
       { id:"steal-a-brainrot", name:"Steal a Brainrot", author:"jeffloftin11", createdAt: Date.UTC(2026,10,30), updatedAt: Date.UTC(2026,10,30), build:buildBrainrot, plays:0, likes:312, goal:"First to 1,000 Coins earned wins!", mode:"brainrot", desc:"The meme sensation, Blox-flavored! Brainrots — Tung Tung Tung Sahur, Tralalero Tralala, Bombardiro Crocodilo and more — ride the conveyor belt in Common, Rare, Epic, Legendary, Mythic and Secret flavors. Buy them for your base and they earn you Coins every second… or sneak into a bot's base, hoist their best brainrot over your head and run it home! Lock your base to protect your collection, watch out — the bots steal too, and they chase thieves. First to 1,000 Coins earned wins +10 Coins!" },
       { id:"haunted-horror", name:"Haunted Escape", author:"jeffloftin11", createdAt: Date.UTC(2026,10,30), updatedAt: Date.UTC(2026,10,30), build:buildHaunted, plays:0, likes:318, goal:"Find all 6 pages and escape — don't get caught!", mode:"horror", desc:"A spooky survival horror, Blox style! Night has fallen on a haunted mansion in a dark pine forest, and something is hunting in the dark. Your flashlight is always on — explore the mansion, the forest and the graveyard to find the 6 lost pages. Collect them all and the exit gate at the south fence unlocks: run through it to escape for +10 Coins! The practice bots are fellow survivors… except one of them is the monster. If it catches you, you lose a heart — lose all 3 and the round is over. No gore, just goosebumps!" },
       { id:"impress-dad", name:"Impress Your Dad", author:"jeffloftin11", createdAt: Date.UTC(2026,10,30), updatedAt: Date.UTC(2026,10,30), build:buildImpressDad, plays:0, likes:0, goal:"Earn 600 approval before the day ends — make Dad proud!", mode:"dad", desc:"Your dad thinks you spend way too much time on your screen — time to prove him wrong! Run around the house and yard doing chores, building projects and fixing broken gear to earn Dad's approval. Finish jobs before their timers run out, build your streak for bonus approval, and unlock better tools as Dad warms up to you. Let 3 jobs fail and you'll get the full dad lecture. Reach 600 approval and Dad is officially proud — +10 Coins!" },
+      { id:"bladeball", name:"Blade Ball", author:"jeffloftin11", createdAt: Date.UTC(2026,11,1), updatedAt: Date.UTC(2026,11,1), build:buildBladeBall, plays:0, likes:358, goal:"Be the last one standing — block the ball!", mode:"bladeball", desc:"A fast-paced dodgeball-style PvP, Blox style — based on the Roblox game by Wiggity. A homing ball hunts the arena: when it turns RED with a warning aura, it's coming for YOU. Press E, F or click (or tap ⚔️ BLOCK) at the right moment to block — your sword deflects the ball toward wherever you're facing, and it gets FASTER with every block. Miss, and you're out: the ball resets from the centre. Last player — or last team — standing wins +10 Coins! Pick your mode (Classic free-for-all, Two Teams or Four Teams) and one ability per round: Dash, Freeze, Pull or Force Field. Your equipped sword skin is the blade in your hand. Coins ring the arena at +5 each." },
       { id:"99-nights", name:"99 Nights in the Forest", author:"jeffloftin11", createdAt: Date.UTC(2026,11,1), updatedAt: Date.UTC(2026,11,1), build:build99Nights, plays:0, likes:342, goal:"Survive 99 nights — or rescue all four missing children!", mode:"nights", desc:"A co-op survival horror, Blox style! You and the practice bots are stranded in a dark forest with one campfire between you and the night. By day: chop pines, gather wood, food and scrap, hunt bunnies, craft axes, spears, traps and walls, and search the cave, the old cabin, the cultist camp and the mushroom clearing for the four missing children — Milo, Poppy, Finn and Wren. By night: keep the fire fed or The Deer — tall, antlered, red-eyed — comes out of the trees, with cultist raids, wolves and swooping owls behind it. Every child you bring home cuts 25 nights off the 99. Survive to night 99 or rescue all four to win +10 Coins… then keep playing past 99 if you dare. Pick your class: Hunter, Lumberjack or Medic. Based on the Roblox game by Grandma's Favourite Games." }
     ];
         /* .26: the 50 games added in .25 were deleted at Jeffery's request
        (Nov 30, 2026) — their defs, maps, card art, passes, badges and
        hooks are all gone. Only the original built-in games remain.
        .45: Impress Your Dad joins as the 17th built-in game.
-       .47: 99 Nights in the Forest joins as the 18th built-in game. */
+       .47: 99 Nights in the Forest joins as the 18th built-in game.
+       .48: Blade Ball joins as the 19th built-in game. */
     function builtinById(id){ for (var i=0;i<BUILTIN_GAMES.length;i++) if (BUILTIN_GAMES[i].id===id) return BUILTIN_GAMES[i]; return null; }
 
     /* ================= Card art (inline SVG scenes) ================= */
@@ -5445,6 +5533,13 @@
         '<g fill="#120c08"><rect x="252" y="66" width="5" height="34"/><rect x="264" y="66" width="5" height="34"/><rect x="248" y="44" width="26" height="24" rx="4"/><rect x="256" y="26" width="10" height="20"/></g>' +
         '<g stroke="#120c08" stroke-width="3.4" fill="none"><path d="M258 28 L246 12 L238 16"/><path d="M258 28 L252 8"/><path d="M264 28 L276 12 L284 16"/><path d="M264 28 L270 8"/></g>' +
         '<circle cx="256" cy="54" r="2.6" fill="#ff2b2b"/><circle cx="266" cy="54" r="2.6" fill="#ff2b2b"/></svg>';
+      if (kind==="bladeball") return '<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">' + sky +
+        '<rect y="140" width="320" height="60" fill="#2b3350"/><rect y="134" width="320" height="7" fill="#f5b301"/>' +
+        '<rect x="146" y="118" width="28" height="10" fill="#f5b301"/>' +
+        '<circle cx="160" cy="86" r="21" fill="#e5484d"/><circle cx="160" cy="86" r="29" fill="none" stroke="#e5484d" stroke-width="3" opacity="0.55"/>' +
+        '<g transform="rotate(32 84 120)"><rect x="80" y="66" width="8" height="52" fill="#dbe2f5"/><rect x="76" y="116" width="16" height="6" fill="#f5b301"/><rect x="80" y="122" width="8" height="22" fill="#23252b"/></g>' +
+        '<g transform="rotate(-32 236 120)"><rect x="232" y="66" width="8" height="52" fill="#39c2e8"/><rect x="228" y="116" width="16" height="6" fill="#f5b301"/><rect x="232" y="122" width="8" height="22" fill="#23252b"/></g>' +
+        '<g fill="#f5b301" stroke="#a87400" stroke-width="2"><circle cx="42" cy="164" r="9"/><circle cx="278" cy="164" r="9"/><circle cx="104" cy="172" r="9"/><circle cx="216" cy="172" r="9"/></g></svg>';
       if (kind==="natural-disaster") return '<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">' + sky +
         '<rect y="150" width="320" height="50" fill="#6f7f5e"/>' +
         '<rect x="146" y="66" width="28" height="88" fill="#8f9bb0"/><ellipse cx="160" cy="62" rx="52" ry="12" fill="#c9cfda"/><ellipse cx="160" cy="58" rx="52" ry="12" fill="#f5b301"/>' +
@@ -5571,6 +5666,7 @@
       ownedBodies:["classic"], ownedHairs:["bacon"], outfits:[null, null, null, null, null], avatarHeight:1,
         places:[], beaten:{}, earnedTotal:0, creatorEarned:0, salesLog:[], spendLog:[],
         gamePasses:{}, gameBadges:{}, likedGames:[], favGames:[], gameStats:{},
+        inventory48:["inv-knife","inv-axe"], hotbar48:["combat_knife","battle_axe"],
         stealEgg: defaultStealEgg(), bloxburg: defaultBloxburg(), playing:null, sfxOn:true, musicOn:true, toolbox:[]
       };
     }
@@ -5661,6 +5757,13 @@
       if (!u.creditedSales) u.creditedSales = [];
       if (!u.beaten) u.beaten = {};
       if (u.earnedTotal == null) u.earnedTotal = 0;
+      /* .48: the Inventory (backpack) — seeded with a free starter Knife
+         and Axe so it is never empty; the hotbar holds up to 4 gear ids. */
+      if (!Array.isArray(u.inventory48)) u.inventory48 = [];
+      ["inv-knife","inv-axe"].forEach(function(sid){ if (u.inventory48.indexOf(sid) < 0) u.inventory48.push(sid); });
+      if (!Array.isArray(u.hotbar48)) u.hotbar48 = [];
+      u.hotbar48 = u.hotbar48.filter(function(g){ return g && g !== "none"; }).slice(0, 4);
+      if (!u.hotbar48.length && u.gear && u.gear !== "none") u.hotbar48.push(u.gear);
       if (!u.gamePasses || typeof u.gamePasses !== "object") u.gamePasses = {};
       if (!u.gameBadges || typeof u.gameBadges !== "object") u.gameBadges = {};
       if (!Array.isArray(u.likedGames)) u.likedGames = [];
@@ -5748,6 +5851,7 @@
         spendLog: (u.spendLog || []).slice(0, 500), /* .32: Coin-spend history */
         creditedSales: (u.creditedSales || []).slice(-100),
         gamePasses: u.gamePasses || {}, gameBadges: u.gameBadges || {},
+        inventory48: u.inventory48 || [], hotbar48: u.hotbar48 || [], /* .48 */
         likedGames: u.likedGames || [], favGames: u.favGames || [], gameStats: u.gameStats || {},
         stealEgg: u.stealEgg || null, bloxburg: u.bloxburg || null, sfxOn: u.sfxOn !== false,
         toolbox: Array.isArray(u.toolbox) ? u.toolbox.slice(0, 12) : [],
@@ -5781,6 +5885,8 @@
       u.salesLog = Array.isArray(data.salesLog) ? data.salesLog : [];
       if (Array.isArray(data.spendLog)) u.spendLog = data.spendLog; /* .32 */
       u.creditedSales = Array.isArray(data.creditedSales) ? data.creditedSales : [];
+      if (Array.isArray(data.inventory48)) u.inventory48 = data.inventory48; /* .48 */
+      if (Array.isArray(data.hotbar48)) u.hotbar48 = data.hotbar48; /* .48 */
       if (data.gamePasses && typeof data.gamePasses === "object") u.gamePasses = data.gamePasses;
       if (data.gameBadges && typeof data.gameBadges === "object") u.gameBadges = data.gameBadges;
       if (Array.isArray(data.likedGames)) u.likedGames = data.likedGames;
@@ -6016,6 +6122,8 @@
          no-ops on a missing list, so a profile whose `owned` was deleted
          never got its hats back from the grant. */
       ["owned","ownedFaces","ownedGear","ownedShirts","ownedPants","ownedTshirts","ownedDresses","ownedArmory","ownedAcc","ownedDecals","ownedEmotes","ownedWalks","ownedPackages","ownedBodies","ownedHairs"].forEach(function(k){ if (!Array.isArray(u[k])){ u[k] = []; changed = true; } });
+      if (!Array.isArray(u.inventory48)){ u.inventory48 = []; changed = true; } /* .48 */
+      if (!Array.isArray(u.hotbar48)){ u.hotbar48 = []; changed = true; } /* .48 */
       function unionAll(list, items){
         if (!Array.isArray(list)) return;
         items.forEach(function(it){
@@ -6035,6 +6143,7 @@
       unionAll(u.ownedEmotes, EMOTES);
       unionAll(u.ownedWalks, WALK_STYLES);
       unionAll(u.ownedPackages, PACKAGES);
+      unionAll(u.inventory48, INV_ITEMS48); /* .48: the owner grant covers every inventory item too */
       unionAll(u.ownedBodies, BODIES);   /* .25: every body + its parts */
       unionAll(u.ownedHairs, HAIRS);     /* .25: every hair, incl. the 50 new */
       if (!u.gamePasses || typeof u.gamePasses !== "object") u.gamePasses = {};
@@ -6063,6 +6172,128 @@
       });
       return changed;
     }
+    /* ================= .48 INVENTORY (backpack) =================
+       A persistent backpack over everything the player owns: the tool
+       items below (Knife / Axe / Torch / Spear) plus every piece of gear
+       in ownedGear. Buying gear in the Shop lands it here automatically
+       (it joins ownedGear); crafting an Axe / Torch / Spear in 99 Nights
+       stores it here via invAdd48 and it persists between sessions.
+       Equipping puts the item in your hand in games (it renders as your
+       gear via swapPlayerGear) and keeps it in the 1-4 hotbar. */
+    var INV_ITEMS48 = [
+      { id:"inv-knife", name:"Knife", icon:"🔪", gearId:"combat_knife", blurb:"Your starter knife — free, always yours." },
+      { id:"inv-axe", name:"Axe", icon:"🪓", gearId:"battle_axe", blurb:"Your starter axe — free. Crafting one in 99 Nights stores it here too." },
+      { id:"inv-torch", name:"Torch", icon:"🔦", gearId:"lantern", blurb:"A light for dark places — craft it in 99 Nights in the Forest." },
+      { id:"inv-spear", name:"Spear", icon:"🗡️", gearId:"spear", blurb:"Long reach, hard hits — craft it in 99 Nights in the Forest." }
+    ];
+    function invItem48(id){ for (var i=0;i<INV_ITEMS48.length;i++) if (INV_ITEMS48[i].id===id) return INV_ITEMS48[i]; return null; }
+    function invAdd48(id, silent){
+      if (!S.user || !invItem48(id)) return false;
+      ensureShopFields(S.user);
+      if (S.user.inventory48.indexOf(id) >= 0) return false;
+      S.user.inventory48.push(id);
+      saveProfile();
+      if (!silent) toast("🎒 " + invItem48(id).name + " added to your Inventory!");
+      return true;
+    }
+    /* the full backpack list: tool items first, then owned gear —
+       deduped by the gear each one puts in your hand */
+    function invList48(u){
+      if (!u) return [];
+      ensureShopFields(u);
+      var out = [], seenGear = {};
+      (u.inventory48 || []).forEach(function(id){
+        var it = invItem48(id); if (!it || seenGear[it.gearId]) return;
+        seenGear[it.gearId] = true;
+        out.push({ key:"inv:" + id, name: it.name, emoji: it.icon, gearId: it.gearId, blurb: it.blurb });
+      });
+      (u.ownedGear || []).forEach(function(gid){
+        if (!gid || gid === "none" || seenGear[gid]) return;
+        seenGear[gid] = true;
+        var g = gearById(gid);
+        out.push({ key:"gear:" + gid, name: g.name, art: gearSVG(gid), gearId: gid, blurb: "Gear from the Shop — yours to carry everywhere." });
+      });
+      return out;
+    }
+    function invCount48(u){ return invList48(u).length; }
+    function hotbarEnsure48(gearId){
+      if (!S.user || !gearId || gearId === "none") return;
+      ensureShopFields(S.user);
+      if (S.user.hotbar48.indexOf(gearId) < 0){
+        if (S.user.hotbar48.length >= 4) S.user.hotbar48.splice(0, 1);
+        S.user.hotbar48.push(gearId);
+      }
+    }
+    function equipGear48(gearId){
+      if (!S.user || !gearId) return;
+      ensureShopFields(S.user);
+      S.user.gear = gearId;
+      hotbarEnsure48(gearId);
+      saveProfile();
+      if (P && P.playerMesh) swapPlayerGear(gearId); else updateGearButton();
+      renderHotbar48();
+      toast("🎒 " + gearById(gearId).name + " equipped — it's in your hand now!");
+    }
+    function hotbarSelect48(i){
+      if (!S.user) return;
+      ensureShopFields(S.user);
+      var gid = (S.user.hotbar48 || [])[i];
+      if (!gid) return;
+      if (P){ if (curGearId() !== gid) equipGear48(gid); }
+      else { S.user.gear = gid; saveProfile(); toast("🎒 " + gearById(gid).name + " equipped!"); }
+      renderHotbar48();
+    }
+    function renderHotbar48(){
+      var hb = $("hotbar48"); if (!hb) return;
+      if (!P || !S.user){ hb.hidden = true; hb.innerHTML = ""; return; }
+      ensureShopFields(S.user);
+      hotbarEnsure48(curGearId());
+      hb.hidden = false; hb.innerHTML = "";
+      for (var i = 0; i < 4; i++){
+        (function(idx){
+          var gid = (S.user.hotbar48 || [])[idx];
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "hb-slot" + (gid ? (curGearId() === gid ? " active" : "") : " empty");
+          b.innerHTML = '<span class="hb-key">' + (idx + 1) + "</span>" + (gid ? gearSVG(gid) : "");
+          b.title = gid ? gearById(gid).name + " — tap to hold it" : "Empty hotbar slot — equip items from your 🎒 Inventory";
+          b.setAttribute("aria-label", gid ? "Hold " + gearById(gid).name : "Empty hotbar slot " + (idx + 1));
+          b.addEventListener("pointerdown", function(e){ e.preventDefault(); e.stopPropagation(); hotbarSelect48(idx); });
+          b.addEventListener("touchstart", function(e){ e.preventDefault(); e.stopPropagation(); }, { passive:false });
+          hb.appendChild(b);
+        })(i);
+      }
+    }
+    /* the profile page's 🎒 Backpack tab: a grid of everything in the
+       backpack, each with an Equip button */
+    function renderBackpack48(host){
+      var u = S.user; if (!u || !host) return;
+      var list = invList48(u);
+      var note = document.createElement("p");
+      note.className = "prof-note"; note.style.margin = "0 0 .8rem";
+      note.textContent = "Your backpack — " + list.length + " items. Tools and weapons you own, buy or craft live here and save to your profile. Equip one to hold it in games; your top 4 sit in the in-game hotbar (keys 1–4, or tap a slot).";
+      host.appendChild(note);
+      if (!list.length){ var np = document.createElement("p"); np.className = "prof-note"; np.style.margin = "0"; np.textContent = "Nothing here yet."; host.appendChild(np); return; }
+      var grid = document.createElement("div");
+      grid.className = "face-grid";
+      list.forEach(function(en){
+        var d = document.createElement("div");
+        d.className = "pick-card" + (u.gear === en.gearId ? " equipped" : "");
+        d.innerHTML = '<span class="art">' + (en.art || ('<span style="font-size:2rem;line-height:1.2">' + en.emoji + "</span>")) + '</span><span class="nm">' + esc(en.name) + "</span>" +
+          (en.blurb ? '<span style="color:var(--muted);font-size:.78rem;line-height:1.35">' + esc(en.blurb) + "</span>" : "");
+        if (u.gear === en.gearId){
+          var on = document.createElement("span"); on.className = "own-label"; on.textContent = "In your hand ✓"; d.appendChild(on);
+        } else {
+          var eb = document.createElement("button");
+          eb.type = "button"; eb.className = "btn btn-green sm"; eb.textContent = "Equip";
+          eb.addEventListener("click", function(){ equipGear48(en.gearId); renderProfile(); });
+          d.appendChild(eb);
+        }
+        grid.appendChild(d);
+      });
+      host.appendChild(grid);
+    }
+
     /* Game settings + Studio UI elements + configured scripts, saved with
        every place. Defaults fill in for places saved before these existed. */
     function placeDefaults(p){
@@ -6923,6 +7154,9 @@
       ["owned","ownedFaces","ownedGear","ownedShirts","ownedPants","ownedTshirts","ownedDresses","ownedArmory","ownedAcc","ownedDecals","ownedEmotes","ownedWalks","ownedPackages","ownedBodies","ownedHairs","likedGames","favGames"].forEach(function(k){
         u[k] = unionInto(u[k], g[k]);
       });
+      /* .48: the Inventory + hotbar merge the same way — union, never wipes */
+      u.inventory48 = unionInto(u.inventory48, g.inventory48);
+      u.hotbar48 = unionInto(u.hotbar48, g.hotbar48).slice(0, 4);
       /* .32: Coin-spend history merges too — entries match by name + price
          + date, so a spend logged on either side survives the merge. */
       if (!Array.isArray(u.spendLog)) u.spendLog = [];
@@ -7358,6 +7592,11 @@
         { id:"speed-boots", name:"Running Shoes", desc:"Run 20% faster in Impress Your Dad.", price:180 },
         { id:"golden-wrench", name:"Golden Wrench", desc:"+50% approval from every job you finish in Impress Your Dad.", price:200 }
       ],
+      "bladeball": [
+        { id:"swift-blade", name:"Swift Blade", desc:"Your block recharges much faster in Blade Ball — 0.55s instead of 0.9s, so a quick second block is always on.", price:150 },
+        { id:"dash-master", name:"Dash Master", desc:"The Dash ability recharges 40% faster in Blade Ball — burst away from the ball again and again.", price:200 },
+        { id:"golden-sword", name:"Golden Sword", desc:"A golden sword skin with a golden slash effect in Blade Ball. Pure style — no stat changes.", price:250 }
+      ],
       "99-nights": [
         { id:"golden-axe", name:"Golden Axe", desc:"Chop trees twice as fast in 99 Nights in the Forest — every swing counts double.", price:150 },
         { id:"lantern-of-light", name:"Lantern of Light", desc:"Your campfire's light reaches +6 studs further in 99 Nights in the Forest, and creatures keep their distance.", price:250 },
@@ -7483,6 +7722,12 @@
         { id:"dads-favorite", icon:"🏆", name:"Dad's Favorite", desc:"Reach 600 approval and make Dad proud." },
         { id:"no-sighs", icon:"😌", name:"No Sighs", desc:"Win a round of Impress Your Dad with zero sighs." },
         { id:"master-builder", icon:"🔨", name:"Master Builder", desc:"Finish building the birdhouse." }
+      ],
+      "bladeball": [
+        { id:"first-block", icon:"⚔️", name:"First Block", desc:"Block the ball for the first time in Blade Ball." },
+        { id:"last-standing", icon:"🏆", name:"Last One Standing", desc:"Win a round of Blade Ball." },
+        { id:"untouchable", icon:"🛡️", name:"Untouchable", desc:"Win a round of Blade Ball without your Force Field ever saving you." },
+        { id:"team-champion", icon:"👥", name:"Team Champion", desc:"Win a team round of Blade Ball (Two Teams or Four Teams)." }
       ],
       "99-nights": [
         { id:"first-night", icon:"🌙", name:"First Night Survived", desc:"Make it through your first night in the forest." },
@@ -7779,6 +8024,26 @@
         row.addEventListener("click", function(e){ if (e.target !== jb){ S.selectedServer = idx; renderGameDetail(); } });
         sw.appendChild(row);
       });
+      /* .48: Blade Ball mode + ability picker — bots fill every team */
+      var bw48 = $("detailBlade48");
+      if (bw48){
+        if (gid === "bladeball"){
+          bw48.hidden = false; bw48.innerHTML = "";
+          var bh48 = document.createElement("h2"); bh48.className = "detail-sec"; bh48.textContent = "Mode & Ability"; bw48.appendChild(bh48);
+          var bp48 = document.createElement("p"); bp48.className = "detail-sub"; bp48.textContent = "Pick a mode and one ability for your rounds — the practice bots fill every team. Your picks are remembered when you hit Play."; bw48.appendChild(bp48);
+          [["mode", BLADE_MODES48], ["ability", BLADE_ABILITIES48]].forEach(function(pair){
+            var row48 = document.createElement("div"); row48.className = "egg-btns"; row48.style.marginBottom = ".5rem";
+            pair[1].forEach(function(it){
+              var b48 = document.createElement("button"); b48.type = "button";
+              b48.className = "btn sm" + (BLADE_SEL48[pair[0]] === it.id ? " btn-green" : "");
+              b48.textContent = it.name; b48.title = it.desc;
+              b48.addEventListener("click", function(){ BLADE_SEL48[pair[0]] = it.id; renderGameDetail(); });
+              row48.appendChild(b48);
+            });
+            bw48.appendChild(row48);
+          });
+        } else { bw48.hidden = true; bw48.innerHTML = ""; }
+      }
       /* passes */
       var pw = $("detailPasses"); pw.innerHTML = "";
       var passes = passesFor(game);
@@ -8135,7 +8400,7 @@
       if (typeof S_VIEWING32 !== "undefined" && S_VIEWING32){ renderPublicProfile32(); return; }
       ensureShopFields(S.user);
       var hs0 = $("profHeadSub"); if (hs0) hs0.textContent = "Your Blox identity — saved online";
-      var ih0 = $("profInvHead"); if (ih0) ih0.textContent = "Inventory — everything you own";
+      var ih0 = $("profInvHead"); if (ih0) ih0.textContent = "Inventory — everything you own · 🎒 Backpack: " + invCount48(S.user) + " items";
       var bb0 = $("btnBackToMyProfile"); if (bb0) bb0.hidden = true;
       var cp0 = $("profCreatorPanel"); if (cp0) cp0.hidden = false;
       var ap0 = $("profAccountPanel"); if (ap0) ap0.hidden = false;
@@ -8235,6 +8500,9 @@
           });
           own.appendChild(bgrid);
         }
+      } else if (S.ptab === "backpack"){
+        /* .48: the backpack — tools + gear with Equip buttons */
+        renderBackpack48(own);
       } else {
         var catMap = {
           clothing: wardrobeItems(allShirts(), u.ownedShirts, shirtSVG, true)
@@ -9497,12 +9765,14 @@
     });
     $("btnAct").addEventListener("pointerdown", function(e){
       e.preventDefault();
+      keys["KeyE"] = true; /* .48: holding the touch E button IS holding E — Dad jobs, fire-feeding and every E-poll in the engine feel it */
       if (P && !P.paused && P.brainrot) brainrotInteract();
+      if (P && !P.paused && P.blade) bladeBlock(); /* .48: E blocks in Blade Ball */
       if (P && P.dad){ P.dad.actHeld = true; P.dad.actTap46 = true; } /* .45: the touch E button works a Dad job station while held; .46: a tap also flips the work toggle in updateDad */
       if (P && P.nights){ P.nights.actHeld = true; P.nights.actTap = true; } /* .47: same Dad pattern in 99 Nights — hold to feed/free, a tap toggles */
     });
     ["pointerup","pointerleave","pointercancel"].forEach(function(ev){
-      $("btnAct").addEventListener(ev, function(){ if (P && P.dad) P.dad.actHeld = false; if (P && P.nights) P.nights.actHeld = false; });
+      $("btnAct").addEventListener(ev, function(){ keys["KeyE"] = false; if (P && P.dad) P.dad.actHeld = false; if (P && P.nights) P.nights.actHeld = false; });
     });
     /* .47: 99 Nights class picker + crafting buttons (one delegated listener) */
     $("nightsHud").addEventListener("click", function(e){
@@ -9519,6 +9789,30 @@
       $("btnRivalsShoot").addEventListener(ev, function(){ if (P && P.rivals) P.rivals.firing = false; });
     });
     $("btnRivalsRematch").addEventListener("click", function(){ if (P && P.rivals) rivalsNewRound(); });
+    /* .48 touch buttons — Blade Ball: BLOCK and Ability */
+    $("btnBladeBlock").addEventListener("pointerdown", function(e){ e.preventDefault(); if (P && !P.paused) bladeBlock(); });
+    $("btnBladeAbility").addEventListener("pointerdown", function(e){ e.preventDefault(); if (P && !P.paused) bladeAbility(); });
+    /* .48: REAL touch events (touchstart / touchend) mirror the pointer
+       handlers on every hold-style touch button, so holding works like
+       holding the key even on browsers with thin pointer-event support.
+       Every mirrored action is hold-state or cooldown-guarded, so a tap
+       that fires both event families can never double-trigger. */
+    function bindTouchHold48(el, down, up){
+      if (!el) return;
+      el.addEventListener("touchstart", function(e){ e.preventDefault(); down(); }, { passive: false });
+      ["touchend","touchcancel"].forEach(function(ev){ el.addEventListener(ev, function(e){ e.preventDefault(); up(); }, { passive: false }); });
+    }
+    bindTouchHold48($("btnJump"), function(){ keys["Space"] = true; }, function(){ keys["Space"] = false; });
+    bindTouchHold48($("btnSprint"), function(){ keys["ShiftLeft"] = true; }, function(){ keys["ShiftLeft"] = false; });
+    bindTouchHold48($("btnAct"),
+      function(){ keys["KeyE"] = true; if (P && !P.paused && P.blade) bladeBlock(); if (P && P.dad){ P.dad.actHeld = true; P.dad.actTap46 = true; } if (P && P.nights){ P.nights.actHeld = true; P.nights.actTap = true; } },
+      function(){ keys["KeyE"] = false; if (P && P.dad) P.dad.actHeld = false; if (P && P.nights) P.nights.actHeld = false; });
+    bindTouchHold48($("btnGear"), function(){ if (P && !P.paused) useGear(); }, function(){});
+    bindTouchHold48($("btnShoot"), function(){ if (P && P.arena && !P.paused){ P.arena.firing = true; if (P.arena.cool <= 0) tryShoot(); } }, function(){ if (P && P.arena) P.arena.firing = false; });
+    bindTouchHold48($("btnAttack"), function(){ if (P && P.mm && !P.paused){ P.mm.firing = true; mmAttack(); } }, function(){ if (P && P.mm) P.mm.firing = false; });
+    bindTouchHold48($("btnRivalsShoot"), function(){ if (P && P.rivals && !P.paused){ P.rivals.firing = true; if (P.rivals.cool <= 0) rivalsTryShoot(); } }, function(){ if (P && P.rivals) P.rivals.firing = false; });
+    bindTouchHold48($("btnBladeBlock"), function(){ if (P && !P.paused) bladeBlock(); }, function(){});
+    bindTouchHold48($("btnBladeAbility"), function(){ if (P && !P.paused) bladeAbility(); }, function(){});
     $("btnBrainrotBuy").addEventListener("click", function(){ if (P && P.brainrot && !P.paused) brainrotInteract(); });
     $("btnBrainrotLock").addEventListener("click", function(){ if (P && P.brainrot && !P.paused) brainrotLockBase(); });
     $("btnRpgDialog").addEventListener("click", function(){ rpgDialogNext(); });
@@ -13301,8 +13595,11 @@
         else if (P.mm && P.mm.role === "sheriff") mmStartReload();
         else if (P.rivals) rivalsStartReload();
       }
-      if (e.code === "KeyF" && !P.paused && !e.repeat){ if (P.nights) nightsAttack(); else useGear(); } /* .47: F is the attack swing in 99 Nights */
+      if (e.code === "KeyF" && !P.paused && !e.repeat){ if (P.nights) nightsAttack(); else if (P.blade) bladeBlock(); else useGear(); } /* .47: F is the attack swing in 99 Nights; .48: F blocks in Blade Ball */
       if (e.code === "KeyE" && !P.paused && !e.repeat && P.brainrot) brainrotInteract();
+      if (e.code === "KeyE" && !P.paused && !e.repeat && P.blade) bladeBlock(); /* .48: E blocks in Blade Ball */
+      if ((e.code === "KeyQ" || e.code === "Space") && !P.paused && !e.repeat && P.blade) bladeAbility(); /* .48: Q / Space fires your Blade Ball ability */
+      if (/^Digit[1-4]$/.test(e.code) && !P.paused && !e.repeat) hotbarSelect48(parseInt(e.code.slice(5), 10) - 1); /* .48: hotbar keys 1-4 */
       if (["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space"].indexOf(e.code) >= 0) e.preventDefault();
     });
     document.addEventListener("keyup", function(e){ keys[e.code] = false; });
@@ -13399,7 +13696,7 @@
         playerMesh: avatar,
         yaw: Math.PI, pitch: 0.32, faceYaw: Math.PI, camDist: 10.5,
         arena: null, gunMesh: null, fpGun: null, arenaSpawns: null, egg: null, mm: null, disaster: null, tycoon: null, tower: null, bloxburg: null,
-        rpg: null, rivals: null, brainrot: null, obby26: null, dad: null, nights: null,
+        rpg: null, rivals: null, brainrot: null, obby26: null, dad: null, nights: null, blade: null, /* .48 */
         serverId: srvId, serverIndex: srvIdx, joinedFriend: opts.joinedFriend || null,
         myBubble: null, myBubbleT: 0, dynParts: [], groundPart: null,
         coinsRun: 0, earned: 0, time: 0, won: false, paused: false, falls: 0, badgeT: 0,
@@ -13448,6 +13745,7 @@
       $("horrorHud").hidden = game.mode !== "horror";
       $("dadHud").hidden = game.mode !== "dad";
       $("nightsHud").hidden = game.mode !== "nights";
+      $("bladeHud").hidden = game.mode !== "bladeball"; /* .48 */
       if (game.mode === "arena"){
         P.botHome = { x:0, y:spawnPoint.y, z:0 };
         initArena(scene, avatar, bots);
@@ -13510,6 +13808,11 @@
         chatSys("👨 Impress Your Dad! Dad is watching from the porch. Do the jobs before their timers run out — hold E (or click / tap E) near a glowing station to work.");
         chatSys("⭐ Earn 600 approval to make Dad proud (+10 Coins). 3 sighs and you get the full dad lecture!");
       }
+      if (game.mode === "bladeball"){
+        initBladeBall(scene, avatar, bots);
+        chatSys("⚔️ Blade Ball! The ball hunts one player at a time — when it turns RED, it's coming for YOU. Press E, F or click (tap ⚔️ BLOCK on mobile) to block at the right moment: a block sends it at whoever you're facing, and it gets faster every time!");
+        chatSys("✨ Your ability is on Q or Space (tap ✨ on mobile). Grab the ring coins for +5 each — last one standing wins +10 Coins!");
+      }
       if (game.mode === "nights"){
         init99Nights(scene, avatar, bots);
         chatSys("🌲 99 Nights in the Forest! By day, chop trees, gather supplies and search the cave, the cabin, the cultist camp and the mushroom clearing for the four missing children.");
@@ -13520,7 +13823,8 @@
       }
       buildPlayUi(game);
       updateGearButton();
-      $("btnAct").style.display = (game.mode === "brainrot" || game.mode === "dad" || game.mode === "nights") ? "" : "none";
+      $("btnAct").style.display = ""; /* .48: Interact (E) rides the touch layer in EVERY game */
+      renderHotbar48(); /* .48: the inventory hotbar, in every game */
       initPlaceScripts(game);
       show("play");
       /* .40: start the render loop FIRST, before any other tail call — if
@@ -13533,9 +13837,10 @@
       try { sizePlay(); } catch(e){ reportPlayErr40("Game setup (size): " + (e && e.message ? e.message : e)); }
       try { if (!P.test) setPlayingPresence(game, srvId); } catch(e){ reportPlayErr40("Game setup (presence): " + (e && e.message ? e.message : e)); }
       try { mpJoin(game, srvId); } catch(e){ reportPlayErr40("Game setup (multiplayer): " + (e && e.message ? e.message : e)); }
-      if ("ontouchstart" in window) wrap.classList.add("touch");
+      if ("ontouchstart" in window || (window.matchMedia && window.matchMedia("(pointer: coarse)").matches)) wrap.classList.add("touch"); /* .48: phones, tablets and touch laptops all get the touch layer */
       try { bindPlayInput(renderer.domElement); } catch(e){ reportPlayErr40("Game setup (controls): " + (e && e.message ? e.message : e)); }
       try { musicStartForGame37(game); } catch(e){ reportPlayErr40("Game setup (music): " + (e && e.message ? e.message : e)); } /* .37: the game's music starts with the game */
+      try { ambStart48(game); } catch(e){ reportPlayErr40("Game setup (ambience): " + (e && e.message ? e.message : e)); } /* .48: the game's background noise starts with the game */
       try { syncMusicMuteBtn37(); } catch(e){ reportPlayErr40("Game setup (music button): " + (e && e.message ? e.message : e)); }
     }
     /* ================= Creator UI + scripts at play time =================
@@ -13921,6 +14226,7 @@
         if (P && P.arena && !P.paused){ P.arena.firing = true; if (P.arena.cool <= 0) tryShoot(); }
         if (P && P.mm && !P.paused && e.pointerType === "mouse"){ P.mm.firing = true; mmAttack(); }
         if (P && P.rivals && !P.paused && e.pointerType === "mouse"){ P.rivals.firing = true; if (P.rivals.cool <= 0) rivalsTryShoot(); }
+        if (P && P.blade && !P.paused && (e.pointerType !== "mouse" || e.button === 0)) bladeBlock(); /* .48: pressing the arena blocks — mouse, pen and touch alike */
         if (P && P.dad && !P.paused && (e.pointerType !== "mouse" || e.button === 0)){
           /* .46 play-test fix: ANY press on the canvas holds work (the .45
              code only listened to the mouse, so touch/pen/automated holds
@@ -13957,8 +14263,8 @@
            the mode's own weapon (F still swings your gear there).
            .45: in Impress Your Dad, a click near a job station is work,
            not gear — the gear shortcut only fires away from stations. */
-        if (P && !P.paused && e.pointerType === "mouse" && e.button === 0 &&
-            performance.now() - tapT < 350 && tapMoved < 6 && !P.arena && !P.mm){
+        if (P && !P.paused && (e.pointerType === "mouse" ? e.button === 0 : true) &&
+            performance.now() - tapT < 350 && tapMoved < 6 && !P.arena && !P.mm){ /* .48: a quick TOUCH tap uses gear / swings, exactly like a mouse click */
           if (P.nights) nightsAttack(); /* .47: a quick click is the attack swing in 99 Nights, never gear */
           else if (!(P.dad && dadNearestJob(3.5))) useGear();
         }
@@ -13984,6 +14290,12 @@
         joyVec.x = dx; joyVec.y = dy;
         knob.style.transform = "translate(calc(-50% + " + dx*28 + "px), calc(-50% + " + dy*28 + "px))";
       }
+      /* .48: the stick also answers real touch events (touchstart /
+         touchmove / touchend) — same math, fed from the Touch objects */
+      stick.addEventListener("touchstart", function(e){ e.preventDefault(); var t = e.changedTouches[0]; sid = t.identifier + 10000; moveStick(t); }, { passive: false });
+      stick.addEventListener("touchmove", function(e){ e.preventDefault(); for (var ti = 0; ti < e.changedTouches.length; ti++){ var tt = e.changedTouches[ti]; if (tt.identifier + 10000 === sid) moveStick(tt); } }, { passive: false });
+      var stickTouchEnd48 = function(e){ for (var ti2 = 0; ti2 < e.changedTouches.length; ti2++){ if (e.changedTouches[ti2].identifier + 10000 === sid){ sid = null; joyVec.x = 0; joyVec.y = 0; knob.style.transform = "translate(-50%,-50%)"; } } };
+      stick.addEventListener("touchend", stickTouchEnd48); stick.addEventListener("touchcancel", stickTouchEnd48);
       $("btnJump").onpointerdown = function(e){ e.preventDefault(); keys["Space"] = true; };
       $("btnJump").onpointerup = $("btnJump").onpointerleave = $("btnJump").onpointercancel = function(){ keys["Space"] = false; };
       $("btnSprint").onpointerdown = function(e){ e.preventDefault(); keys["ShiftLeft"] = true; };
@@ -14422,6 +14734,7 @@
         if (P.horror && P.horror.caughtT > 0){ f = 0; s = 0; } /* just caught — frozen in fright for a moment */
         if (P.disaster && P.disaster.dead){ f = 0; s = 0; }
         if (P.respawnWait > 0){ f = 0; s = 0; }
+        if (P.blade && (P.blade.playerOut || P.blade.state === "count")){ f = 0; s = 0; } /* .48: out players and the countdown stand still */
         var len = Math.hypot(f, s); if (len > 1){ f/=len; s/=len; }
         var sprint = !typing && (keys["ShiftLeft"] || keys["ShiftRight"]);
         P.sprintNow = sprint;
@@ -14457,6 +14770,7 @@
         var moving = Math.abs(f) + Math.abs(s) > 0.1;
         P.movingNow = moving;
         stepSound37(moving, sprint, dt); /* .37: footsteps (movement math untouched) */
+        fallSound48(dt); swimSound48(dt); /* .48: falling whoosh + landing thud, swimming splashes/strokes (sound only — movement math untouched) */
         if (moving) P.faceYaw = Math.atan2(mx, mz);
         if (!typing && keys["Space"] && P.grounded){
           var jumpV = (P.tycoon && P.tycoon.powers.jump) ? 17.5 : (towerFxActive("bouncy") ? 17.5 : 11.5);
@@ -14494,7 +14808,7 @@
         if (!P.test && P.time - (P.badgeT || 0) > 2){ P.badgeT = P.time; checkPlayBadges(); }
         /* bots */
         P.bots.forEach(function(b){
-          if (P.egg || P.mm || P.disaster || P.tycoon || P.tower || P.bloxburg || P.brainrot || P.horror || P.dad || P.nights) return; /* Steal an Egg, Murder Mystery, Natural Disaster, Super Hero Tycoon, Tower of Hell, Bloxburg, Steal a Brainrot, Haunted Escape, Impress Your Dad and 99 Nights drive their own bots — Rivals bots wander here like Arena bots, and updateRivals handles their shooting */
+          if (P.egg || P.mm || P.disaster || P.tycoon || P.tower || P.bloxburg || P.brainrot || P.horror || P.dad || P.nights || P.blade) return; /* Steal an Egg, Murder Mystery, Natural Disaster, Super Hero Tycoon, Tower of Hell, Bloxburg, Steal a Brainrot, Haunted Escape, Impress Your Dad and 99 Nights drive their own bots — Rivals bots wander here like Arena bots, and updateRivals handles their shooting */
           b.wait -= dt;
           var dx = b.tx - b.x, dz = b.tz - b.z, dist = Math.hypot(dx, dz);
           var spd = 0;
@@ -14531,6 +14845,7 @@
       if (P.horror && !P.paused) updateHorror(dt);
       if (P.dad && !P.paused) updateDad(dt);
       if (P.nights && !P.paused) update99Nights(dt);
+      if (P.blade && !P.paused) updateBladeBall(dt); /* .48 */
       if (P.obby26 && !P.paused) obby26Tick(dt);
       if (MP) mpTick(dt);
       fadeMyBubble(dt);
@@ -14555,6 +14870,7 @@
       if (P.fpGun) P.fpGun.visible = fp && (!!P.arena || (P.mm && P.mm.role === "sheriff")) && !(P.arena && P.arena.dead) && !(P.mm && P.mm.dead);
       if (P.rivals && P.rivals.dead && P.playerMesh) P.playerMesh.visible = false;
       if (P.rivals && P.rivals.dead) player.visible = false;
+      if (P.blade && P.blade.playerOut && P.playerMesh) P.playerMesh.visible = false; /* .48 */
       if (fp){
         var fx2 = Math.sin(P.yaw), fz2 = Math.cos(P.yaw), cp2 = Math.cos(P.pitch);
         P.cam.position.set(P.px + fx2 * 0.3, P.py + 1.95, P.pz + fz2 * 0.3);
@@ -14707,8 +15023,8 @@
       if (!S.user) return;
       S.user.musicOn = !!on; saveProfile();
       syncMusicBtn37(); syncMusicMuteBtn37();
-      if (on){ if (P) musicStartForGame37(P.game); toast("🎵 Music on"); }
-      else { musicStop37(); toast("🔇 Music off"); }
+      if (on){ if (P) musicStartForGame37(P.game); if (P) ambStart48(P.game); toast("🎵 Music on"); } /* .48: background noise follows the music toggle */
+      else { musicStop37(); ambStop48(); toast("🔇 Music off"); }
     }
 
     /* ================= .37 DEATH SOUND + ANIMATION =================
@@ -14756,14 +15072,152 @@
       if (!P || P.over) return;
       if (!moving || !P.grounded || P.dying37){ P.stepT37 = 0; return; }
       P.stepT37 = (P.stepT37 || 0) + dt;
-      var interval = sprint ? 0.27 : 0.42;
+      var interval = sprint ? 0.26 : 0.42; /* .48: running steps are clearly faster… */
       if (P.stepT37 >= interval){
         P.stepT37 = 0;
         P.stepAlt37 = !P.stepAlt37;
-        sfx(P.stepAlt37 ? 150 : 130, 0.07, "sine", 0.02, 65);
+        /* …and slightly louder and brighter than walking steps */
+        sfx(P.stepAlt37 ? (sprint ? 175 : 150) : (sprint ? 152 : 130), 0.07, "sine", sprint ? 0.034 : 0.02, 65);
       }
     }
     function jumpSound37(){ sfx(280, 0.18, "sine", 0.035, 720); }
+
+    /* ================= .48 SOUND PASS: FALLING, LANDING, SWIMMING, AMBIENCE =================
+       Everything synthesized with Web Audio like sfx()/music — no recorded
+       sounds. fallSound48 + swimSound48 are CALLED from playLoop every
+       frame (next to stepSound37); ambience runs on its own scheduler,
+       started by startPlay and stopped by leavePlay, and follows the
+       MUSIC toggle (there is no separate ambience toggle). Movement
+       sounds go through sfx(), so the sfx toggle silences them. */
+    function fallSound48(dt){
+      if (!P || P.over || P.dying37 || (P.respawnWait || 0) > 0){ if (P){ P.fallPeak48 = 0; P.wasAir48 = false; } return; }
+      if (P.grounded){
+        if (P.wasAir48){
+          var peak = P.fallPeak48 || 0;
+          if (peak <= -11){ /* a real fall: heavier thud for longer falls; tiny drops stay silent */
+            var tv = Math.min(0.15, 0.04 + Math.abs(peak) * 0.0035);
+            sfx(82, 0.22, "sine", tv, 38);
+            sfx(140, 0.1, "square", tv * 0.4, 70);
+          }
+        }
+        P.wasAir48 = false; P.fallPeak48 = 0; P.fallWhooshT48 = 0;
+        return;
+      }
+      P.wasAir48 = true;
+      if (P.vy < (P.fallPeak48 || 0)) P.fallPeak48 = P.vy;
+      if (P.vy < -8){ /* the whoosh rises in pitch and volume with fall speed */
+        P.fallWhooshT48 = (P.fallWhooshT48 || 0) - dt;
+        if (P.fallWhooshT48 <= 0){
+          P.fallWhooshT48 = 0.13;
+          var ff = 220 + Math.abs(P.vy) * 13;
+          sfx(ff, 0.16, "sine", Math.min(0.05, 0.014 + Math.abs(P.vy) * 0.0011), ff * 1.35);
+        }
+      }
+    }
+    /* the only real water volumes in the built-in games: the Natural
+       Disaster flood (a rising plane that already hurts you) and the
+       99 Nights pond. 0 = dry, 1 = in water, 2 = deep (muffled) */
+    function inWater48(){
+      if (!P) return 0;
+      var D = P.disaster;
+      if (D && D.water && D.waterY > 0 && P.py < D.waterY - 0.25) return (D.waterY - P.py > 1.3) ? 2 : 1;
+      if (P.nights && typeof NIGHTS_POND48 !== "undefined" && Math.hypot(P.px - NIGHTS_POND48.x, P.pz - NIGHTS_POND48.z) < NIGHTS_POND48.r && P.py <= 1.35) return 1;
+      return 0;
+    }
+    function swimSound48(dt){
+      if (!P || P.over || P.dying37) return;
+      var w = inWater48(), was = P.swimIn48 || 0;
+      if (w && !was){ sfx(520, 0.22, "sine", 0.05, 150); sfx(860, 0.16, "sine", 0.03, 240); P.swimStrokeT48 = 0.3; } /* splash in */
+      else if (!w && was){ sfx(620, 0.13, "sine", 0.025, 320); } /* climbing out */
+      P.swimIn48 = w;
+      if (w && P.movingNow){
+        P.swimStrokeT48 = (P.swimStrokeT48 || 0) - dt;
+        if (P.swimStrokeT48 <= 0){
+          P.swimStrokeT48 = 0.52;
+          if (w === 2) sfx(210, 0.2, "sine", 0.02, 120); /* deep water: muffled strokes */
+          else sfx(360, 0.15, "sine", 0.03, 190); /* soft stroke sounds */
+        }
+      }
+    }
+    /* ---- per-game ambience: little synthesized loops of nature / place ---- */
+    var AMB48 = { timer: null, kind: null, gain: null, noiseBuf: null };
+    function ambKind48(game){
+      if (!game) return "meadow";
+      var id = game.id || "", mode = game.mode || "";
+      if (id === "99-nights") return "forest";
+      if (id === "impress-dad") return "yard";
+      if (id === "bladeball" || mode === "arena" || mode === "rivals") return "arena";
+      if (mode === "horror" || id === "haunted-horror") return "spooky";
+      if (mode === "disaster") return "coast";
+      if (id === "lava-leap") return "lava";
+      if (id === "tower-of-hell" || id === "rainbow-tower" || id === "20-stage-obby") return "windhigh";
+      if (mode === "mm") return "house";
+      if (id === "welcome-to-bloxburg" || id === "hangout-plaza" || mode === "tycoon" || mode === "brainrot") return "town";
+      return "meadow";
+    }
+    function ambAC48(){ if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); return AC; }
+    function ambGain48(){ var ac = ambAC48(); if (!AMB48.gain){ AMB48.gain = ac.createGain(); AMB48.gain.gain.value = 0.9; AMB48.gain.connect(ac.destination); } return AMB48.gain; }
+    function ambTone48(freq, dur, type, vol, slide, delay){
+      try{
+        var ac = ambAC48(), t = ac.currentTime + (delay || 0);
+        var o = ac.createOscillator(), g = ac.createGain();
+        o.type = type || "sine"; o.frequency.setValueAtTime(freq, t);
+        if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(30, slide), t + dur);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(Math.max(0.001, vol), t + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        o.connect(g); g.connect(ambGain48());
+        o.start(t); o.stop(t + dur + 0.05);
+      }catch(e){ /* no audio — the game still plays */ }
+    }
+    function ambNoise48(dur, vol, freq){
+      try{
+        var ac = ambAC48();
+        if (!AMB48.noiseBuf){
+          var buf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate), d = buf.getChannelData(0);
+          for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+          AMB48.noiseBuf = buf;
+        }
+        var src = ac.createBufferSource(); src.buffer = AMB48.noiseBuf; src.loop = true;
+        var f = ac.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = freq || 400;
+        var g = ac.createGain(), t = ac.currentTime;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(Math.max(0.001, vol), t + dur * 0.4);
+        g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        src.connect(f); f.connect(g); g.connect(ambGain48());
+        src.start(t); src.stop(t + dur + 0.05);
+      }catch(e){ /* no audio — the game still plays */ }
+    }
+    function ambBird48(){ var f = 2300 + Math.random() * 500; ambTone48(f, 0.09, "sine", 0.018, f * 1.25); ambTone48(f * 1.1, 0.08, "sine", 0.014, f * 0.9, 0.13); if (Math.random() < 0.5) ambTone48(f * 0.95, 0.07, "sine", 0.012, f * 1.2, 0.3); }
+    function ambTick48(){
+      if (!P || P.over || P.paused) return;
+      if (S.user && S.user.musicOn === false) return; /* background noise follows the music toggle */
+      var k = AMB48.kind, r = Math.random();
+      var night = !!(P.nights && (P.nights.phase === "night" || P.nights.phase === "dusk"));
+      if (k === "forest"){
+        if (night){ if (r < 0.3) ambNoise48(3, 0.02, 300); else if (r < 0.42){ ambTone48(335, 0.28, "sine", 0.028, 300); ambTone48(335, 0.24, "sine", 0.022, 295, 0.4); } }
+        else { if (r < 0.45) ambBird48(); else if (r < 0.65) ambNoise48(2.6, 0.014, 380); }
+      } else if (k === "yard" || k === "meadow"){
+        if (r < 0.5) ambBird48(); else if (r < 0.68) ambNoise48(2.4, 0.012, 420);
+      } else if (k === "town"){
+        if (r < 0.35) ambBird48(); else if (r < 0.55) ambNoise48(1.8, 0.012, 850); else if (r < 0.65) ambTone48(500 + Math.random() * 300, 0.12, "sine", 0.008, 420);
+      } else if (k === "arena"){
+        if (r < 0.55) ambNoise48(2.4, 0.02, 750); else if (r < 0.7) ambNoise48(2.8, 0.014, 320);
+      } else if (k === "spooky"){
+        if (r < 0.4) ambNoise48(3.2, 0.024, 260); else if (r < 0.5){ ambTone48(330, 0.3, "sine", 0.024, 290); ambTone48(330, 0.26, "sine", 0.018, 285, 0.45); } else if (r < 0.58) ambTone48(120 + Math.random() * 60, 0.35, "sawtooth", 0.008, 80);
+      } else if (k === "coast"){
+        if (r < 0.55) ambNoise48(3.4, 0.03, 240); else if (r < 0.75) ambNoise48(2.4, 0.018, 420);
+      } else if (k === "lava"){
+        if (r < 0.5){ var bf = 60 + Math.random() * 70; ambTone48(bf, 0.32, "sine", 0.05, bf * 0.55); } else if (r < 0.68) ambNoise48(2.6, 0.016, 200);
+      } else if (k === "windhigh"){
+        if (r < 0.6) ambNoise48(3, 0.026, 340); else if (r < 0.72) ambTone48(600 + Math.random() * 200, 0.5, "sine", 0.006, 500);
+      } else if (k === "house"){
+        ambTone48(1150, 0.03, "square", 0.005); /* a quiet clock tick */
+        if (r < 0.16) ambTone48(130 + Math.random() * 50, 0.4, "sawtooth", 0.007, 85); /* floorboard creak */
+      }
+    }
+    function ambStart48(game){ ambStop48(); AMB48.kind = ambKind48(game); try { AMB48.timer = setInterval(ambTick48, 850); } catch(e){} }
+    function ambStop48(){ if (AMB48.timer){ clearInterval(AMB48.timer); AMB48.timer = null; } AMB48.kind = null; }
     function makeBlaster(color){
       var g = new THREE.Group();
       function M(geo, col, x, y, z, em){
@@ -16524,6 +16978,13 @@
       }
       N.stock.wood -= def.wood; N.stock.food -= def.food; N.stock.scrap -= def.scrap;
       N.crafted[id] = (N.crafted[id] || 0) + 1;
+      /* .48: crafted tools are stored in your Inventory and persist
+         between sessions — craft once, carry it everywhere */
+      if (id === "axe" || id === "torch" || id === "spear"){
+        if (invAdd48("inv-" + id, true)) chatSys("🎒 " + def.label + " stored in your Inventory — it stays saved between sessions!");
+        else if (id !== "axe") hotbarEnsure48(invItem48("inv-" + id).gearId);
+        if (P) renderHotbar48();
+      }
       sfx(720, 0.14, "sine", 0.12);
       if (id === "torch" && N.torchLight) N.torchLight.intensity = 0.9;
       if (id === "trap"){
@@ -16591,6 +17052,289 @@
       if (N.endless) h += '<div class="sb-row"><span>♾️ Endless mode</span><b>past night 99!</b></div>';
       $("nightsBoard").innerHTML = h;
     }
+
+    /* ================= .48 BLADE BALL =================
+       A homing ball hunts one entrant at a time. When it targets YOU it
+       turns red with a pulsing warning aura. Block (E / F / click / the
+       ⚔️ BLOCK touch button) inside a brief active window to deflect it
+       at whoever you're facing — it speeds up with every block. A miss
+       eliminates you and the round ends fast; the ball resets from the
+       centre next round. Modes: Classic FFA, Two Teams, Four Teams.
+       One ability per round: Dash / Freeze / Pull / Force Field (Q,
+       Space, or the ✨ touch button). 4 practice bots block, deflect
+       and get eliminated just like players. */
+    var BLADE_SEL48 = { mode:"classic", ability:"dash" };
+    var BLADE_MODES48 = [
+      { id:"classic", name:"⚔️ Classic", desc:"Free-for-all — last one standing wins" },
+      { id:"twoteams", name:"🔴🔵 Two Teams", desc:"Red vs Blue — last team standing wins" },
+      { id:"fourteams", name:"🟥🟦🟩🟨 Four Teams", desc:"Four teams — last team standing wins" }
+    ];
+    var BLADE_ABILITIES48 = [
+      { id:"dash", name:"💨 Dash", desc:"A quick burst in the direction you face" },
+      { id:"freeze", name:"❄️ Freeze", desc:"Freeze the ball in place for 2.2 seconds" },
+      { id:"pull", name:"🧲 Pull", desc:"Yank the ball straight at you — then block it" },
+      { id:"forcefield", name:"🛡️ Force Field", desc:"A shield that blocks one hit for you" }
+    ];
+    var bladeMsgTimer = null;
+    function bladeMsg(text, secs){
+      var m = $("bladeMsg"); if (!m) return;
+      m.textContent = text; m.hidden = false;
+      clearTimeout(bladeMsgTimer);
+      bladeMsgTimer = setTimeout(function(){ m.hidden = true; }, (secs || 2) * 1000);
+    }
+    function bladeTeamOf48(B, idx){
+      if (B.mode === "classic") return idx;
+      if (B.mode === "twoteams") return idx % 2;
+      return idx === 4 ? 3 : idx; /* four teams, five entrants: 0,1,2,3,3 */
+    }
+    function bladeTeamName48(B, t){
+      if (B.mode === "twoteams") return ["🔴 Red", "🔵 Blue"][t] || "";
+      if (B.mode === "fourteams") return ["🟥 Red", "🟦 Blue", "🟩 Green", "🟨 Yellow"][t] || "";
+      return "";
+    }
+    function bladePosOf48(en){ return en.kind === "player" ? { x: P.px, z: P.pz } : { x: en.bot.x, z: en.bot.z }; }
+    function bladeAlive48(){ return P.blade.entrants.filter(function(en){ return en.alive; }); }
+    function bladePickTarget48(except){
+      var B = P.blade; if (!B) return;
+      var alive = bladeAlive48().filter(function(en){ return en !== except; });
+      B.ballTarget = alive.length ? alive[Math.floor(Math.random() * alive.length)] : null;
+    }
+    function bladeBoom48(x, z, color){
+      var B = P.blade; if (!B || !P.scene) return;
+      var m = new THREE.Mesh(new THREE.SphereGeometry(0.8, 14, 10), new THREE.MeshBasicMaterial({ color: color || 0xffb03a, transparent: true, opacity: 0.9 }));
+      m.position.set(x, 2.1, z); P.scene.add(m);
+      B.booms.push({ mesh: m, t: 0 });
+    }
+    function initBladeBall(scene, avatar, bots){
+      var B = P.blade = {
+        mode: BLADE_SEL48.mode, ability: BLADE_SEL48.ability,
+        state: "count", stateT: 3, round: 1,
+        ballPos: { x:0, y:2.3, z:0 }, ballSpeed: 9, ballTarget: null, freezeT: 0,
+        blockCd: 0, blockWin: 0, abilityCd: 0, shield: false, shieldUsed: false,
+        playerOut: false, blocks: 0, hudT: 0, booms: [],
+        golden: !P.test && hasPass("bladeball", "golden-sword")
+      };
+      B.ballMesh = new THREE.Mesh(new THREE.SphereGeometry(0.55, 18, 14), new THREE.MeshLambertMaterial({ color: 0xf2f4fa }));
+      B.ballMesh.position.set(0, 2.3, 0); scene.add(B.ballMesh);
+      B.auraMesh = new THREE.Mesh(new THREE.SphereGeometry(1.05, 18, 14), new THREE.MeshBasicMaterial({ color: 0xe5484d, transparent: true, opacity: 0.32 }));
+      B.auraMesh.position.set(0, 2.3, 0); B.auraMesh.visible = false; scene.add(B.auraMesh);
+      B.entrants = [{ kind:"player", name: S.user ? S.user.name : "You", team: bladeTeamOf48(B, 0), alive: true }];
+      bots.forEach(function(b, i){ B.entrants.push({ kind:"bot", bot: b, name: b.def.name, team: bladeTeamOf48(B, i + 1), alive: true, blockCd: 0, ax: 0, az: 0 }); });
+      /* the Golden Sword pass puts the golden blade in your hand (cosmetic) */
+      if (B.golden && S.user && (S.user.ownedGear || []).indexOf("goldsword") >= 0 && curGearId() !== "goldsword") swapPlayerGear("goldsword");
+      var abDef = BLADE_ABILITIES48.filter(function(a){ return a.id === B.ability; })[0];
+      var abBtn = $("btnBladeAbility"); if (abBtn && abDef) abBtn.textContent = abDef.name;
+      bladeResetRound48(true);
+      renderBladeHud48();
+    }
+    function bladeResetRound48(first){
+      var B = P.blade; if (!B) return;
+      B.state = "count"; B.stateT = first ? 3 : 2.2;
+      B.ballPos.x = 0; B.ballPos.z = 0; B.ballSpeed = 9; B.freezeT = 0;
+      B.blockCd = 0; B.blockWin = 0; B.abilityCd = 0; B.shield = false; B.shieldUsed = false;
+      B.playerOut = false;
+      B.entrants.forEach(function(en, i){
+        en.alive = true;
+        var a = i / B.entrants.length * Math.PI * 2 + 0.5;
+        var rx = Math.cos(a) * 15, rz = Math.sin(a) * 15;
+        if (en.kind === "player"){ P.px = rx; P.pz = rz; P.py = 1.1; P.vy = 0; if (P.playerMesh) P.playerMesh.visible = true; }
+        else { en.bot.x = rx; en.bot.z = rz; en.bot.y = 1.1; en.ax = rx; en.az = rz; en.blockCd = 0; en.bot.mesh.visible = true; }
+      });
+      bladePickTarget48(null);
+      bladeMsg(first ? "⚔️ Blade Ball — round " + B.round + "! Block the ball when it comes at you RED!" : "⚔️ Round " + B.round + " — get ready!", 2.4);
+      renderBladeHud48();
+    }
+    function bladeBlock(){
+      var B = P && P.blade; if (!B || P.paused || B.playerOut || B.state !== "play" || B.blockCd > 0) return;
+      B.blockWin = 0.28; /* the brief active window — timing matters */
+      B.blockCd = (!P.test && hasPass("bladeball", "swift-blade")) ? 0.55 : 0.9;
+      swingArm(P.playerMesh, "block", 0.28);
+      sfx(320, 0.08, "square", 0.06, 540);
+      renderBladeHud48();
+    }
+    function bladeAbility(){
+      var B = P && P.blade; if (!B || P.paused || B.playerOut || B.state !== "play" || B.abilityCd > 0) return;
+      var cd = { dash: 6, freeze: 10, pull: 8, forcefield: 12 }[B.ability] || 8;
+      if (B.ability === "dash"){
+        if (!P.test && hasPass("bladeball", "dash-master")) cd *= 0.6; /* Dash Master pass */
+        var dx = Math.sin(P.faceYaw) * 5.5, dz = Math.cos(P.faceYaw) * 5.5;
+        if (dx) moveAxis("x", dx); if (dz) moveAxis("z", dz);
+        bladeBoom48(P.px, P.pz, 0x39c2e8); sfx(500, 0.16, "sine", 0.08, 900);
+        chatSys("💨 Dash!");
+      } else if (B.ability === "freeze"){
+        B.freezeT = 2.2; sfx(1200, 0.3, "sine", 0.07, 700); chatSys("❄️ The ball is FROZEN!");
+      } else if (B.ability === "pull"){
+        B.ballTarget = B.entrants[0]; sfx(240, 0.25, "sawtooth", 0.06, 620); chatSys("🧲 You pulled the ball straight at you — block it!");
+      } else if (B.ability === "forcefield"){
+        B.shield = true; sfx(700, 0.2, "sine", 0.08, 990); chatSys("🛡️ Force Field up — it blocks one hit!");
+      }
+      B.abilityCd = cd;
+      renderBladeHud48();
+    }
+    function bladeDeflect48(en){
+      var B = P.blade; if (!B) return;
+      B.ballSpeed = Math.min(30, B.ballSpeed * 1.13 + 0.4); /* faster with every block */
+      bladeBoom48(B.ballPos.x, B.ballPos.z, (B.golden && en.kind === "player") ? 0xf5b301 : 0xffe08a);
+      sfx(880, 0.1, "square", 0.07, 1320);
+      if (en.kind === "player"){
+        B.blocks++;
+        if (!P.test) earnBadge("bladeball", "first-block");
+        /* redirect: the living opponent most in line with your facing
+           takes the ball — aim with your character/camera to pick targets */
+        var fx = Math.sin(P.faceYaw), fz = Math.cos(P.faceYaw), best = null, bestScore = -2;
+        bladeAlive48().forEach(function(o){
+          if (o === en) return;
+          var op = bladePosOf48(o);
+          var vx = op.x - P.px, vz = op.z - P.pz, L = Math.hypot(vx, vz) || 1;
+          var sc = (vx * fx + vz * fz) / L;
+          if (sc > bestScore){ bestScore = sc; best = o; }
+        });
+        B.ballTarget = best || null;
+        if (!B.ballTarget) bladePickTarget48(en);
+        chatSys("⚔️ Blocked! The ball rockets at " + (B.ballTarget ? B.ballTarget.name : "the field") + " — speed " + Math.round(B.ballSpeed) + "!");
+      } else {
+        en.blockCd = 0.8;
+        swingArm(en.bot.mesh, "block", 0.28);
+        bladePickTarget48(en);
+      }
+      renderBladeHud48();
+    }
+    function bladeEliminate48(en){
+      var B = P.blade; if (!B || !en.alive) return;
+      en.alive = false;
+      var pos = bladePosOf48(en);
+      bladeBoom48(pos.x, pos.z, 0xe5484d);
+      sfx(160, 0.4, "sawtooth", 0.1, 60);
+      if (en.kind === "player"){
+        B.playerOut = true;
+        bladeMsg("💥 You're out! The ball got you — new round starting fast…", 2.4);
+        chatSys("💥 You were eliminated! The ball resets from the centre next round.");
+        B.state = "over"; B.stateT = 2.2;
+      } else {
+        en.bot.mesh.visible = false;
+        chatSys("💥 " + en.name + " is OUT!");
+        bladeMsg("💥 " + en.name + " is out!", 1.4);
+        bladeCheckEnd48();
+      }
+      renderBladeHud48();
+    }
+    function bladeTeamsAlive48(){
+      var seen = {};
+      P.blade.entrants.forEach(function(en){ if (en.alive) seen[en.team] = true; });
+      return Object.keys(seen).length;
+    }
+    function bladeCheckEnd48(){
+      var B = P.blade; if (!B || B.state !== "play") return;
+      if (bladeTeamsAlive48() > 1) return;
+      var winners = bladeAlive48();
+      var playerWon = winners.some(function(en){ return en.kind === "player"; });
+      B.state = "over"; B.stateT = 2.6;
+      if (playerWon){
+        bladeMsg("🏆 YOU WIN! " + (B.mode === "classic" ? "Last one standing!" : bladeTeamName48(B, B.entrants[0].team) + " team wins!") + " +10 Coins!", 2.6);
+        chatSys("🏆 You won the round — +10 Coins!");
+        if (!P.test){
+          P.earned += 10; earnCoins(10);
+          earnBadge("bladeball", "last-standing");
+          if (!B.shieldUsed) earnBadge("bladeball", "untouchable");
+          if (B.mode !== "classic") earnBadge("bladeball", "team-champion");
+          if (S.user) startEmote(P.playerMesh, ownsEmote("victorydance") ? "victorydance" : "cheer"); /* your emote, on the win */
+        }
+        sfx(660, 0.14, "sine", 0.1); setTimeout(function(){ sfx(880, 0.2, "sine", 0.1); }, 130);
+      } else {
+        var wn = winners.length ? winners[0].name : "A bot";
+        bladeMsg("🏆 " + wn + " wins the round — new round starting fast…", 2.4);
+        chatSys("🏆 " + wn + " won that round. Next round in a few seconds!");
+      }
+      renderBladeHud48();
+    }
+    function updateBladeBall(dt){
+      var B = P.blade; if (!B) return;
+      if (B.blockCd > 0) B.blockCd -= dt;
+      if (B.blockWin > 0) B.blockWin -= dt;
+      if (B.abilityCd > 0) B.abilityCd -= dt;
+      if (B.freezeT > 0) B.freezeT -= dt;
+      for (var bi = B.booms.length - 1; bi >= 0; bi--){
+        var bo = B.booms[bi]; bo.t += dt;
+        var bsc = 1 + bo.t * 5; bo.mesh.scale.set(bsc, bsc, bsc);
+        bo.mesh.material.opacity = Math.max(0, 0.9 - bo.t * 1.8);
+        if (bo.t > 0.5){ P.scene.remove(bo.mesh); B.booms.splice(bi, 1); }
+      }
+      if (B.state === "count"){
+        B.stateT -= dt;
+        if (B.stateT <= 0){ B.state = "play"; bladeMsg("⚔️ GO! The ball is live!", 1.2); if (!B.ballTarget) bladePickTarget48(null); }
+      } else if (B.state === "over"){
+        B.stateT -= dt;
+        if (B.stateT <= 0){ B.round++; bladeResetRound48(false); }
+      } else if (B.state === "play"){
+        B.entrants.forEach(function(en){
+          if (en.kind !== "bot" || !en.alive) return;
+          if (en.blockCd > 0) en.blockCd -= dt;
+          var b = en.bot;
+          if (Math.random() < dt * 0.25){ en.ax = Math.max(-26, Math.min(26, b.x + (Math.random() * 16 - 8))); en.az = Math.max(-26, Math.min(26, b.z + (Math.random() * 16 - 8))); }
+          var tx = en.ax, tz = en.az;
+          if (B.ballTarget === en){ tx = Math.max(-27, Math.min(27, b.x + (b.x - B.ballPos.x) * 0.6)); tz = Math.max(-27, Math.min(27, b.z + (b.z - B.ballPos.z) * 0.6)); }
+          var dx = tx - b.x, dz = tz - b.z, d = Math.hypot(dx, dz), spd = 0;
+          if (d > 0.6){ spd = 4.2; b.x += dx / d * spd * dt; b.z += dz / d * spd * dt; b.faceYaw = Math.atan2(dx, dz); }
+          b.mesh.position.x = b.x; b.mesh.position.z = b.z;
+          updateAvatarAnim(b.mesh, dt, { moving: spd > 0, sprint: false, grounded: true, vy: 0, baseYaw: b.faceYaw != null ? b.faceYaw : 0, baseY: b.y, inGame: false });
+        });
+        if (B.ballTarget && !B.ballTarget.alive) bladePickTarget48(null);
+        if (B.ballTarget && B.freezeT <= 0){
+          var tp = bladePosOf48(B.ballTarget);
+          var bdx = tp.x - B.ballPos.x, bdz = tp.z - B.ballPos.z, bd = Math.hypot(bdx, bdz) || 0.001;
+          var step = B.ballSpeed * dt;
+          if (bd <= Math.max(step, 1.35)){
+            var en2 = B.ballTarget;
+            if (en2.kind === "player"){
+              if (B.blockWin > 0){ B.blockWin = 0; bladeDeflect48(en2); }
+              else if (B.shield){ B.shield = false; B.shieldUsed = true; bladeMsg("🛡️ Your Force Field blocked the hit!", 1.6); bladeDeflect48(en2); }
+              else bladeEliminate48(en2);
+            } else {
+              if (en2.blockCd <= 0 && Math.random() < 0.78) bladeDeflect48(en2);
+              else bladeEliminate48(en2);
+            }
+            if (B.state === "play" && B.ballTarget && !B.ballTarget.alive) bladePickTarget48(null);
+          } else {
+            B.ballPos.x += bdx / bd * step; B.ballPos.z += bdz / bd * step;
+          }
+        }
+        if (B.freezeT > 0 && B.ballMesh) B.ballMesh.material.color.set(0x9fd8ff);
+      }
+      if (B.ballMesh){
+        B.ballPos.y = 2.3 + Math.sin(P.time * 3) * 0.15;
+        B.ballMesh.position.set(B.ballPos.x, B.ballPos.y, B.ballPos.z);
+        B.ballMesh.rotation.y += dt * 4;
+        var targeted = !!(B.ballTarget && B.ballTarget.kind === "player" && B.state === "play");
+        if (B.freezeT <= 0) B.ballMesh.material.color.set(targeted ? 0xe5484d : 0xf2f4fa);
+        B.auraMesh.position.copy(B.ballMesh.position);
+        B.auraMesh.visible = targeted;
+        if (targeted){ var pulse = 1 + Math.sin(P.time * 10) * 0.12; B.auraMesh.scale.set(pulse, pulse, pulse); }
+      }
+      B.hudT -= dt;
+      if (B.hudT <= 0){ B.hudT = 0.15; renderBladeHud48(); }
+    }
+    function renderBladeHud48(){
+      var B = P && P.blade; if (!B) return;
+      var modeName = { classic: "⚔️ Classic", twoteams: "🔴🔵 Two Teams", fourteams: "🟥🟦🟩🟨 Four Teams" }[B.mode] || B.mode;
+      var h = '<div class="sb-title">⚔️ Blade Ball · Round ' + B.round + "</div>";
+      h += '<div class="sb-row"><span>Mode</span><b>' + modeName + "</b></div>";
+      B.entrants.forEach(function(en){
+        var team = B.mode === "classic" ? "" : " · " + bladeTeamName48(B, en.team);
+        h += '<div class="sb-row' + (en.kind === "player" ? " you" : "") + '"><span>' + esc(en.name) + team + "</span><b>" + (en.alive ? "⚔️ IN" : "💥 OUT") + "</b></div>";
+      });
+      h += '<div class="sb-row"><span>🏐 Ball speed</span><b>' + Math.round(B.ballSpeed) + "</b></div>";
+      if (B.shield) h += '<div class="sb-row"><span>🛡️ Force Field</span><b>UP</b></div>';
+      $("bladeBoard").innerHTML = h;
+      $("bladeBallInfo").textContent = B.state === "play"
+        ? "🏐 Ball speed " + Math.round(B.ballSpeed) + (B.ballTarget ? " → " + (B.ballTarget.kind === "player" ? "YOU!" : B.ballTarget.name) : "")
+        : B.state === "count" ? "🏐 Get ready…" : "🏐 Round over";
+      $("bladeCdInfo").textContent = B.playerOut ? "💥 You're out — next round soon"
+        : (B.blockCd > 0 ? "⚔️ Block recharging " + B.blockCd.toFixed(1) + "s" : "⚔️ Block READY (E / F / tap)") +
+          (B.shield ? " · 🛡️ Shield up" : "") +
+          (B.abilityCd > 0 ? " · ✨ Ability " + Math.ceil(B.abilityCd) + "s" : " · ✨ Ability ready (Q)");
+    }
+    function cleanupBladeBall(){ clearTimeout(bladeMsgTimer); var m = $("bladeMsg"); if (m) m.hidden = true; }
+
     function init99Nights(scene, avatar, bots){
       P.nights = {
         phase: "day", phaseT: 60, night: 1, nightsSurvived: 0, rescued: 0,
@@ -19610,6 +20354,7 @@
       if (!P) return;
       closeEmoteWheel32(); /* .32: leaving closes the wheel */
       musicStop37(); /* .37: the music stops when you leave the game */
+      ambStop48(); /* .48: the background noise stops too */
       mpLeave();
       if (!P.test) clearPlayingPresence(); else MY_PLAYING = null;
       P.over = true; cancelAnimationFrame(P.raf);
@@ -19623,8 +20368,10 @@
       if (P.rivals) cleanupRivals();
       if (P.brainrot) cleanupBrainrot();
       if (P.obby26) obby26Cleanup();
+      if (P.blade) cleanupBladeBall(); /* .48 */
       P.renderer.dispose();
       $("arenaHud").hidden = true;
+      $("bladeHud").hidden = true; /* .48 */
       $("rpgHud").hidden = true;
       $("rivalsHud").hidden = true;
       $("brainrotHud").hidden = true;
@@ -19643,6 +20390,7 @@
       $("playWrap").classList.remove("touch");
       var backTo = P.from;
       P = null;
+      renderHotbar48(); /* .48: no game, no hotbar */
       keys = {};
       if (backTo === "editor") show("editor"); else if (backTo === "game") show("game"); else show("home");
     }
@@ -24898,6 +25646,7 @@
       openChatWith("bot_" + def.name, def.name);
     });
     $("menuMessages").addEventListener("click", function(){ show("messages"); });
+    $("menuInventory48").addEventListener("click", function(){ closeMenu(); S.ptab = "backpack"; show("profile"); }); /* .48 */
 
     /* ================= Communities =================
        Groups players can join or start, Roblox-groups style. Communities
