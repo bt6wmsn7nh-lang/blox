@@ -428,6 +428,48 @@
       .emote-bar button{ border:1.5px solid rgba(255,255,255,.25); background:rgba(13,20,40,.85); color:#fff; font-weight:700; font-size:.85rem; padding:.45rem .85rem; border-radius:999px; min-height:2.4rem; }
       .emote-bar button:hover{ border-color:var(--gold); }
       .emote-bar button.playing{ background:var(--gold); color:#231a00; border-color:var(--gold); }
+      /* ================= .32 ================= */
+      /* 1) Hide chat: the ✕ on the chat panel + the floating 💬 button
+         that brings it back (with an unread count while hidden). */
+      .chat-hide-btn{ position:absolute; top:-.55rem; right:-.55rem; width:26px; height:26px; min-height:26px; border-radius:50%; border:1.5px solid rgba(255,255,255,.35); background:rgba(10,15,30,.85); color:#fff; font-size:.7rem; font-weight:800; cursor:pointer; z-index:6; padding:0; }
+      .chat-show-btn{ position:absolute; left:.7rem; top:4.7rem; z-index:6; width:46px; height:46px; min-height:46px; border-radius:50%; border:1.5px solid rgba(255,255,255,.35); background:rgba(10,15,30,.85); color:#fff; font-size:1.25rem; cursor:pointer; }
+      .chat-show-btn .chat-unread{ position:absolute; top:-6px; right:-6px; min-width:20px; height:20px; padding:0 .3rem; border-radius:999px; background:var(--red); color:#fff; font-size:.68rem; font-weight:800; display:grid; place-items:center; }
+      /* 2) Emote wheel: radial picker, centred over the game. The overlay
+         dims the game and closes on a tap outside the ring; the ring
+         grows with the number of owned emotes. */
+      .emote-wheel-btn{ position:absolute; top:.6rem; right:4.2rem; z-index:5; background:rgba(10,15,30,.55); color:#fff; border:0; border-radius:12px; width:46px; height:46px; min-height:46px; font-size:1.25rem; cursor:pointer; }
+      .emote-wheel-overlay{ position:absolute; inset:0; z-index:9; background:rgba(3,5,11,.55); display:grid; place-items:center; align-content:center; gap:.9rem; overflow:auto; padding:1rem; }
+      .emote-wheel-overlay[hidden]{ display:none; }
+      .emote-wheel-wrap{ position:relative; }
+      .emote-wheel{ position:relative; border-radius:50%; }
+      .emote-wheel button{ position:absolute; width:54px; height:54px; min-height:54px; border-radius:50%; border:2px solid rgba(255,255,255,.35); background:rgba(13,20,40,.92); color:#fff; font-size:1.5rem; cursor:pointer; transform:translate(-50%,-50%); padding:0; }
+      .emote-wheel button:hover{ border-color:var(--gold); background:var(--gold); }
+      .emote-wheel-center{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); text-align:center; color:#fff; font-weight:800; font-size:.95rem; pointer-events:none; max-width:120px; }
+      /* 3) In-game menu full screen: the pause menu only ever opens
+         inside a game, so its card now covers the whole game view. The
+         homepage ☰ dropdown is untouched. */
+      .pause-menu{ padding:0; }
+      .pause-menu .pause-card{ width:100%; height:100%; max-width:none; border-radius:0; border-left:0; border-right:0; overflow-y:auto; display:flex; flex-direction:column; justify-content:center; }
+      .pm-menu-items{ display:flex; flex-direction:column; margin-top:.9rem; padding-top:.9rem; border-top:1px solid var(--line); }
+      .pm-menu-items .btn{ width:100%; margin-top:.45rem; }
+      /* 4) Profile card: the full inventory is a scrollable list inside
+         the card, same pick-cards as the profile page. */
+      .player-inv{ max-height:240px; overflow-y:auto; text-align:left; margin-top:.9rem; padding-right:.2rem; }
+      .player-inv h4{ margin:.8rem 0 .4rem; font-size:.85rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); }
+      .player-inv h4:first-child{ margin-top:0; }
+      .player-inv .face-grid{ grid-template-columns:repeat(3, minmax(0,1fr)); }
+      /* 6) Coin transactions: the header coin pill and the profile coin
+         stat are buttons now, and the list lives in a modal. */
+      button.coin-pill{ font:inherit; cursor:pointer; }
+      button.coin-pill:hover{ border-color:var(--gold); }
+      button.st{ font:inherit; color:inherit; cursor:pointer; }
+      button.st:hover{ border-color:var(--gold); }
+      .coin-txns-card{ text-align:left; }
+      .coin-txns-list{ max-height:min(52vh, 420px); overflow-y:auto; display:flex; flex-direction:column; gap:.45rem; }
+      .coin-txn{ display:flex; justify-content:space-between; gap:.8rem; align-items:baseline; background:var(--bg2); border:1px solid var(--line); border-radius:10px; padding:.55rem .7rem; }
+      .coin-txn .txn-name{ font-weight:700; }
+      .coin-txn .txn-date{ color:var(--muted); font-size:.8rem; white-space:nowrap; }
+      .coin-txn .txn-price{ color:var(--gold-ink); font-weight:800; white-space:nowrap; }
       /* Tower of Hell chaos-effect screen overlays: above the 3D canvas
          (z auto) but below the chat (4), HUD buttons (5) and scoreboard
          (6), and never clickable, so nothing in the HUD gets blocked */
@@ -753,9 +795,11 @@
         /* In-game HUD: everything inside the screen, nothing overlapping */
         .menu-btn{ top:calc(.55rem + env(safe-area-inset-top, 0px)); left:calc(.55rem + env(safe-area-inset-left, 0px)); }
         .fs-btn{ top:calc(.55rem + env(safe-area-inset-top, 0px)); right:calc(.55rem + env(safe-area-inset-right, 0px)); }
+        .emote-wheel-btn{ top:calc(.55rem + env(safe-area-inset-top, 0px)); right:calc(4.2rem + env(safe-area-inset-right, 0px)); }
         .hud{ left:calc(4.2rem + env(safe-area-inset-left, 0px)); top:calc(.65rem + env(safe-area-inset-top, 0px)); max-width:calc(100vw - 8.6rem); }
         .hud .gstats{ flex-wrap:wrap; gap:.2rem .7rem; font-size:.8rem; }
         .chatbox{ left:calc(.6rem + env(safe-area-inset-left, 0px)); top:calc(4.5rem + env(safe-area-inset-top, 0px)); width:min(300px, calc(100vw - 7.5rem)); }
+        .chat-show-btn{ left:calc(.6rem + env(safe-area-inset-left, 0px)); top:calc(4.5rem + env(safe-area-inset-top, 0px)); }
         .chatlog{ max-height:104px; }
         .chatline{ font-size:.8rem; }
         .chat-input-row input{ min-width:0; }
@@ -776,6 +820,7 @@
         .play-wrap.touch #btnShoot, .play-wrap.touch #btnAttack{ left:calc(.8rem + env(safe-area-inset-left, 0px)); right:auto; bottom:calc(11.9rem + env(safe-area-inset-bottom, 0px)); }
         .win-banner{ width:min(360px, 92vw); }
         .pause-menu{ padding:.7rem; padding-bottom:calc(.7rem + env(safe-area-inset-bottom, 0px)); }
+        .pause-menu{ padding:0; } /* .32: the in-game menu is full screen on phones too */
         .pause-card{ padding:1.2rem 1.1rem; }
         .nd-banner{ font-size:clamp(1.15rem, 5.5vw, 1.6rem); padding:.7rem 1rem; }
         .lb-row{ flex-wrap:wrap; }
@@ -842,7 +887,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.31</p>
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.32</p>
         </div>
       </div>
     </section>
@@ -866,7 +911,7 @@
           </div>
           <div class="top-right">
             <a class="btn btn-download sm" id="btnDownloadApp" href="/blox-pc-app.zip" download title="Download the Blox app for Windows PC"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-            <span class="coin-pill" title="Coins — earned by playing, never bought"><span class="coin-ico"></span><span id="coinCount">0</span></span>
+            <button type="button" class="coin-pill" id="btnCoinTxns" title="Coins — tap to see what you've spent"><span class="coin-ico"></span><span id="coinCount">0</span></button>
             <button class="user-chip" id="userChip" type="button" title="Your profile"><span class="avatar-dot" id="userDot">?</span><span id="userName">—</span></button>
             <div class="menu-wrap">
               <button class="btn btn-ghost sm" id="btnMenuTop" type="button" aria-label="Menu" aria-haspopup="true" aria-expanded="false" style="font-size:1.05rem;line-height:1;padding:.35rem .6rem">☰</button>
@@ -908,10 +953,10 @@
             <div class="empty-note" id="homeFriendsEmpty" hidden>No friends yet — add some on the Friends page<br><button class="btn btn-blue" id="btnHomeFriends" type="button" style="margin-top:.7rem">Go to Friends page</button></div>
           </div>
 
-          <div class="section-head"><h2>Popular games</h2><p>All games, right here — no scrolling sideways</p></div>
+          <div class="section-head"><h2>Popular games</h2><p>Most played first</p></div>
           <div class="game-row" id="popularRow"></div>
 
-          <div class="section-head"><h2>Published games</h2><p>Published from the Studio</p></div>
+          <div class="section-head"><h2>Published games</h2><p>Least played first</p></div>
           <div class="game-row" id="publishedRow"></div>
           <p class="empty-note" id="publishedEmpty" hidden>No published games yet — build one in Studio</p>
 
@@ -1214,7 +1259,8 @@
 
         <!-- ======================= PROFILE ======================= -->
         <section id="view-profile" class="view">
-          <div class="section-head" style="margin-top:.2rem"><h2>Profile</h2><p>Your Blox identity — saved online</p></div>
+          <div class="section-head" style="margin-top:.2rem"><h2>Profile</h2><p id="profHeadSub">Your Blox identity — saved online</p></div>
+          <button class="btn sm" id="btnBackToMyProfile" type="button" hidden style="margin-bottom:.8rem">← Back to my profile</button>
           <div class="avatar-layout">
             <div class="avatar-stage">
               <div class="stage-disc" id="profileDisc"></div>
@@ -1224,12 +1270,12 @@
             <div>
               <div class="panel" style="margin-bottom:1.2rem">
                 <div class="pm-stats prof-stats" style="grid-template-columns:repeat(4,1fr);margin-bottom:1.2rem">
-                  <div class="st"><b id="profCoins">0</b><span>Coins</span></div>
+                  <button type="button" class="st" id="profCoinsBtn" title="See what you've spent your Coins on"><b id="profCoins">0</b><span>Coins</span></button>
                   <div class="st"><b id="profEarned">0</b><span>Coins earned</span></div>
                   <div class="st"><b id="profBeaten">0</b><span>Games beaten</span></div>
                   <div class="st"><b id="profPublished">0</b><span>Published</span></div>
                 </div>
-                <h3 class="sub-head">Inventory — everything you own</h3>
+                <h3 class="sub-head" id="profInvHead">Inventory — everything you own</h3>
                 <div class="tabs" id="profTabs" role="tablist" style="margin-bottom:1rem">
                   <button type="button" data-ptab="passes">Passes</button>
                   <button type="button" data-ptab="clothing">Clothing</button>
@@ -1242,7 +1288,7 @@
                 </div>
                 <div id="profOwned"></div>
               </div>
-              <div class="panel" style="margin-bottom:1.2rem">
+              <div class="panel" id="profCreatorPanel" style="margin-bottom:1.2rem">
                 <h3 class="sub-head" style="margin-top:0">Creator — your items &amp; sales</h3>
                 <div class="pm-stats prof-stats" style="grid-template-columns:repeat(3,1fr);margin-bottom:1.1rem">
                   <div class="st"><b id="profMade">0</b><span>Items made</span></div>
@@ -1254,7 +1300,7 @@
                 <div id="profSales"></div>
                 <button class="btn btn-blue" id="btnCreateItemProfile" type="button" style="margin-top:1rem">+ Create an item</button>
               </div>
-              <div class="panel" style="margin-bottom:1.2rem">
+              <div class="panel" id="profAccountPanel" style="margin-bottom:1.2rem">
                 <h3 class="sub-head" style="margin-top:0">Account</h3>
                 <p class="prof-note" style="margin:0 0 .8rem">Signed in as <b id="profEmail" style="color:var(--ink)">—</b>. Your Coins, avatar, wardrobe, places and friends all save to this account.</p>
                 <div class="field" style="margin-bottom:.6rem">
@@ -1384,7 +1430,7 @@
           <div class="place-grid" id="placeList"></div>
         </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.31</span></footer>
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.32</span></footer>
     </div>
 
     <!-- ======================= EDITOR ======================= -->
@@ -1526,6 +1572,14 @@
           </div>
         </div>
         <button class="fs-btn" id="btnFs" type="button" aria-label="Fullscreen">⛶</button>
+        <button class="emote-wheel-btn" id="btnEmoteWheel" type="button" aria-label="Emotes">😀</button>
+        <div class="emote-wheel-overlay" id="emoteWheel" hidden>
+          <div class="emote-wheel-wrap">
+            <div class="emote-wheel" id="emoteWheelItems" role="menu" aria-label="Emotes"></div>
+            <div class="emote-wheel-center" id="emoteWheelCenter">Emotes</div>
+          </div>
+          <button class="btn" id="btnEmoteWheelClose" type="button">✕ Close</button>
+        </div>
         <div id="uiOverlay"></div>
         <div id="arenaHud" hidden>
           <div class="dmg-flash" id="dmgFlash"></div>
@@ -1732,14 +1786,15 @@
             <button class="btn btn-green sm" id="btnBrainrotLock" type="button">🔒 Lock Base</button>
           </div>
         </div>
-        <div class="emote-bar" id="emoteBar" aria-label="Emotes"></div>
-        <div class="chatbox">
+        <div class="chatbox" id="chatBox">
+          <button class="chat-hide-btn" id="btnChatHide" type="button" aria-label="Hide chat">✕</button>
           <div class="chatlog" id="chatLog"></div>
           <form class="chat-input-row" id="chatForm">
             <input id="chatInput" type="text" maxlength="120" placeholder="Chat…" autocomplete="off" />
             <button class="btn btn-blue sm" type="submit">Send</button>
           </form>
         </div>
+        <button class="chat-show-btn" id="btnChatShow" type="button" aria-label="Show chat" hidden>💬<span class="chat-unread" id="chatUnread" hidden>0</span></button>
         <div class="touch-ui">
           <div class="stick" id="stick"><div class="stick-knob" id="stickKnob"></div></div>
           <button class="joy sprint" id="btnSprint" type="button" aria-label="Sprint">»</button>
@@ -1770,6 +1825,12 @@
             <button class="btn btn-green" id="btnContinue" type="button">Continue</button>
             <button class="btn" id="btnRespawn" type="button">Respawn</button>
             <button class="btn btn-red" id="btnLeave" type="button">Leave Game</button>
+            <div class="pm-menu-items">
+              <button class="btn" id="pmMessages" type="button">💬 Messages</button>
+              <button class="btn" id="pmSettings" type="button">⚙️ Settings</button>
+              <button class="btn" id="pmAdmin" type="button" hidden>🛡️ Admin</button>
+              <button class="btn btn-red" id="pmLogout" type="button">Log Out</button>
+            </div>
           </div>
         </div>
       </div>
@@ -1785,6 +1846,8 @@
         <p id="botGames">—</p>
         <p id="botMade">—</p>
         <p>Practice player — here so the world never feels empty. You can add them as a friend from the Friends page.</p>
+        <div class="player-inv" id="botInv" aria-label="Full inventory"></div>
+        <button class="btn btn-green" id="botViewProfile" type="button" style="width:100%;margin-top:.9rem">👤 View profile</button>
         <button class="btn btn-blue" id="botAddFriend" type="button" style="width:100%;margin-top:.9rem">Add as friend</button>
         <button class="btn" id="botMessage" type="button" style="width:100%;margin-top:.5rem" hidden>💬 Message</button>
       </div>
@@ -1800,6 +1863,8 @@
         <p id="playerStats">—</p>
         <p id="playerGames">—</p>
         <p id="playerMade">—</p>
+        <div class="player-inv" id="playerInv" aria-label="Full inventory"></div>
+        <button class="btn btn-green" id="playerViewProfile" type="button" style="width:100%;margin-top:.9rem">👤 View profile</button>
         <button class="btn btn-blue" id="playerMessage" type="button" style="width:100%;margin-top:.9rem" hidden>💬 Message</button>
         <button class="btn btn-red" id="playerRemove" type="button" style="width:100%;margin-top:.5rem" hidden>Remove friend</button>
       </div>
@@ -2144,12 +2209,21 @@
       </div>
     </div>
 
+    <div class="bot-modal" id="coinTxnsModal" hidden>
+      <div class="bot-card coin-txns-card">
+        <button class="btn sm bot-close" id="coinTxnsClose" type="button" aria-label="Close purchases">✕</button>
+        <h3 style="margin-top:0">💰 Coin purchases</h3>
+        <p id="coinTxnsTotal" style="color:var(--muted);margin:.2rem 0 .8rem"></p>
+        <div class="coin-txns-list" id="coinTxnsList"></div>
+      </div>
+    </div>
+
     <div class="toast" id="toast"></div>
 
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.31";
+    window.BLOX_VERSION = "2026-11-30.32";
     /* .31: NO PAGE ZOOM — the Blox tab itself must never zoom (Jeffery:
        the page zooms in and parts get cut off). The viewport meta
        (maximum-scale=1, user-scalable=no) does this in most browsers;
@@ -3024,15 +3098,28 @@
        Called on login, after renderAvatar, and after buying an emote. */
     function renderEmoteBars(){
       var list = EMOTES.filter(function(e){ return ownsEmote(e.id); });
-      var bar = $("emoteBar");
-      if (bar){
-        bar.innerHTML = "";
-        list.forEach(function(e){
+      /* .32: the in-game emote bar is now a radial wheel — the ring is
+         built from the same owned-emotes list, one button per emote
+         around a circle (the ring grows with the number owned). The
+         buttons still carry data-emote, so the existing delegated click
+         handler plays them exactly as before. */
+      var wheel = $("emoteWheelItems");
+      if (wheel){
+        wheel.innerHTML = "";
+        var n32 = list.length;
+        var rad32 = Math.max(110, n32 * 11);
+        var size32 = rad32 * 2 + 80;
+        wheel.style.width = size32 + "px"; wheel.style.height = size32 + "px";
+        list.forEach(function(e, i){
           var b = document.createElement("button");
-          b.type = "button"; b.setAttribute("data-emote", e.id);
-          b.textContent = e.icon + " " + e.name;
-          bar.appendChild(b);
+          b.type = "button"; b.setAttribute("data-emote", e.id); b.title = e.name;
+          b.textContent = e.icon;
+          var ang32 = (i / Math.max(1, n32)) * Math.PI * 2 - Math.PI / 2;
+          b.style.left = (50 + (rad32 / size32 * 100) * Math.cos(ang32)) + "%";
+          b.style.top = (50 + (rad32 / size32 * 100) * Math.sin(ang32)) + "%";
+          wheel.appendChild(b);
         });
+        var c32 = $("emoteWheelCenter"); if (c32) c32.textContent = "Emotes";
       }
       var sb = $("stageEmoteBtns");
       if (sb){
@@ -3045,6 +3132,36 @@
         });
       }
     }
+
+    /* ================= .32 EMOTE WHEEL =================
+       The in-game emote picker is a radial wheel that pops up over the
+       game: "." on PC, or the 😀 button top-right on any device. Same
+       owned-emotes source (renderEmoteBars builds the ring from EMOTES +
+       ownsEmote) and the same play logic — the wheel buttons carry
+       data-emote, so the existing delegated click handler plays them via
+       startEmote and the wheel closes. The "." key lives in the main
+       keydown handler AFTER the typing guard, so a period typed in chat
+       (or any INPUT/TEXTAREA/SELECT/contentEditable field) is just a
+       period. The wheel also closes on "." again, on the ✕ button, or on
+       tapping the dimmed game outside the ring. The Avatar page stage
+       buttons are untouched. */
+    function emoteWheelOpen32(){ var w = $("emoteWheel"); return !!(w && !w.hidden); }
+    function openEmoteWheel32(){
+      if (!P || P.paused) return;
+      renderEmoteBars();
+      var w = $("emoteWheel"); if (w) w.hidden = false;
+    }
+    function closeEmoteWheel32(){ var w = $("emoteWheel"); if (w) w.hidden = true; }
+    function toggleEmoteWheel32(){ if (emoteWheelOpen32()) closeEmoteWheel32(); else openEmoteWheel32(); }
+    $("btnEmoteWheel").addEventListener("click", function(e){ e.stopPropagation(); toggleEmoteWheel32(); });
+    $("btnEmoteWheelClose").addEventListener("click", function(){ closeEmoteWheel32(); });
+    $("emoteWheel").addEventListener("click", function(e){ if (e.target === $("emoteWheel")) closeEmoteWheel32(); });
+    $("emoteWheelItems").addEventListener("mouseover", function(e){
+      var b = e.target.closest ? e.target.closest("[data-emote]") : null;
+      if (!b) return;
+      var em = emoteById(b.getAttribute("data-emote"));
+      var cc = $("emoteWheelCenter"); if (cc) cc.textContent = em ? em.name : "Emotes";
+    });
 
     /* ================= Part types (Studio palette + world building) ================= */
     var PART_TYPES = {
@@ -4283,7 +4400,7 @@
         package:"none", ownedPackages:[], deactivated:false,
       body:"classic", bodyParts:{ head:"classic", torso:"classic", armL:"classic", armR:"classic", legL:"classic", legR:"classic" },
       ownedBodies:["classic"], ownedHairs:["bacon"], outfits:[null, null, null, null, null], avatarHeight:1,
-        places:[], beaten:{}, earnedTotal:0, creatorEarned:0, salesLog:[],
+        places:[], beaten:{}, earnedTotal:0, creatorEarned:0, salesLog:[], spendLog:[],
         gamePasses:{}, gameBadges:{}, likedGames:[], favGames:[], gameStats:{},
         stealEgg: defaultStealEgg(), bloxburg: defaultBloxburg(), playing:null, sfxOn:true, toolbox:[]
       };
@@ -4357,6 +4474,7 @@
       if (u.deactivated === undefined) u.deactivated = false;
       if (u.creatorEarned == null) u.creatorEarned = 0;
       if (!u.salesLog) u.salesLog = [];
+      if (!Array.isArray(u.spendLog)) u.spendLog = []; /* .32 */
       if (!u.creditedSales) u.creditedSales = [];
       if (!u.beaten) u.beaten = {};
       if (u.earnedTotal == null) u.earnedTotal = 0;
@@ -4444,6 +4562,7 @@
         outfits: Array.isArray(u.outfits) ? u.outfits.slice(0, 5) : [null, null, null, null, null],
         avatarHeight: typeof u.avatarHeight === "number" ? u.avatarHeight : 1,
         creatorEarned: u.creatorEarned || 0, salesLog: (u.salesLog || []).slice(0, 30),
+        spendLog: (u.spendLog || []).slice(0, 500), /* .32: Coin-spend history */
         creditedSales: (u.creditedSales || []).slice(-100),
         gamePasses: u.gamePasses || {}, gameBadges: u.gameBadges || {},
         likedGames: u.likedGames || [], favGames: u.favGames || [], gameStats: u.gameStats || {},
@@ -4471,6 +4590,7 @@
       if (data.props && typeof data.props === "object") u.props = normProps(data.props);
       u.creatorEarned = data.creatorEarned || 0;
       u.salesLog = Array.isArray(data.salesLog) ? data.salesLog : [];
+      if (Array.isArray(data.spendLog)) u.spendLog = data.spendLog; /* .32 */
       u.creditedSales = Array.isArray(data.creditedSales) ? data.creditedSales : [];
       if (data.gamePasses && typeof data.gamePasses === "object") u.gamePasses = data.gamePasses;
       if (data.gameBadges && typeof data.gameBadges === "object") u.gameBadges = data.gameBadges;
@@ -4960,7 +5080,7 @@
       if (view==="game") renderGameDetail();
       if (view==="avatar") renderAvatar();
       if (view==="shop") renderShop();
-      if (view==="profile") renderProfile();
+      if (view==="profile"){ if (typeof S_VIEWING32 !== "undefined" && S_VIEWING32) renderPublicProfile32(); else renderProfile(); }
       if (view==="friends") renderFriends();
       if (view==="communities") renderCommunities();
       if (view==="messages") renderMessages();
@@ -4971,7 +5091,7 @@
       b.addEventListener("click", function(){ show(b.getAttribute("data-nav")); });
     });
     $("logoHome").addEventListener("click", function(){ show("home"); });
-    $("userChip").addEventListener("click", function(){ if (S.user) show("profile"); });
+    $("userChip").addEventListener("click", function(){ if (S.user){ S_VIEWING32 = null; show("profile"); } });
 
     /* ================= Auth (Firebase Email/Password + Google) ================= */
     function setAuthMode(m){
@@ -5508,6 +5628,18 @@
       ["owned","ownedFaces","ownedGear","ownedShirts","ownedPants","ownedTshirts","ownedDresses","ownedArmory","ownedAcc","ownedDecals","ownedEmotes","ownedWalks","ownedPackages","ownedBodies","ownedHairs","likedGames","favGames"].forEach(function(k){
         u[k] = unionInto(u[k], g[k]);
       });
+      /* .32: Coin-spend history merges too — entries match by name + price
+         + date, so a spend logged on either side survives the merge. */
+      if (!Array.isArray(u.spendLog)) u.spendLog = [];
+      var spendSeen32 = {};
+      u.spendLog.forEach(function(sp){ if (sp && sp.name) spendSeen32[sp.name + "|" + sp.price + "|" + (sp.at || 0)] = true; });
+      (g.spendLog || []).forEach(function(sp){
+        if (!sp || !sp.name || !(sp.price > 0)) return;
+        var k32 = sp.name + "|" + sp.price + "|" + (sp.at || 0);
+        if (!spendSeen32[k32]){ spendSeen32[k32] = true; u.spendLog.push({ name: sp.name, price: sp.price, at: sp.at || 0 }); }
+      });
+      u.spendLog.sort(function(a, b){ return (b.at || 0) - (a.at || 0); });
+      if (u.spendLog.length > 500) u.spendLog.length = 500;
       /* .25 outfits merge slot-wise — a guest outfit fills an EMPTY slot only,
          it can never overwrite an outfit the player already saved. */
       if (Array.isArray(g.outfits)){
@@ -6342,7 +6474,7 @@
             bb.addEventListener("click", function(){
               if (requireLoginForDetail()) return;
               if (S.user.coins < ps.price){ toast("Not enough Coins for the " + ps.name + " pass — play games to earn more (+5 per coin, +10 per win)."); return; }
-              S.user.coins -= ps.price;
+              S.user.coins -= ps.price; recordSpend("Game pass: " + ps.name + " (" + game.name + ")", ps.price);
               ensureShopFields(S.user);
               if (!S.user.gamePasses[gid]) S.user.gamePasses[gid] = [];
               S.user.gamePasses[gid].push(ps.id);
@@ -6549,8 +6681,8 @@
       var go = document.createElement("span");
       go.className = "btn btn-blue sm"; go.textContent = "Profile →";
       card.appendChild(go);
-      card.addEventListener("click", function(){ show("profile"); });
-      card.addEventListener("keydown", function(e){ if (e.target !== card) return; if (e.key === "Enter" || e.key === " "){ e.preventDefault(); show("profile"); } });
+      card.addEventListener("click", function(){ S_VIEWING32 = null; show("profile"); });
+      card.addEventListener("keydown", function(e){ if (e.target !== card) return; if (e.key === "Enter" || e.key === " "){ e.preventDefault(); S_VIEWING32 = null; show("profile"); } });
       host.appendChild(card);
     }
     function homeFriendCard(f){
@@ -6653,8 +6785,8 @@
       renderStatusBanners();
       renderHomeProfile();
       var row = $("popularRow"); row.innerHTML = "";
-      BUILTIN_GAMES.forEach(function(g){ row.appendChild(gameCard(g, g.id)); });
-      var pub = allPublished();
+      BUILTIN_GAMES.slice().sort(function(a, b){ return (b.plays || 0) - (a.plays || 0); }).forEach(function(g){ row.appendChild(gameCard(g, g.id)); });
+      var pub = allPublished().slice().sort(function(a, b){ return (a.plays || 0) - (b.plays || 0); });
       var prow = $("publishedRow"); prow.innerHTML = "";
       pub.forEach(function(p){ prow.appendChild(gameCard(p, "user")); });
       prow.hidden = pub.length === 0;
@@ -6673,7 +6805,14 @@
     /* ================= Profile ================= */
     function renderProfile(){
       if (!S.user) return;
+      if (typeof S_VIEWING32 !== "undefined" && S_VIEWING32){ renderPublicProfile32(); return; }
       ensureShopFields(S.user);
+      var hs0 = $("profHeadSub"); if (hs0) hs0.textContent = "Your Blox identity — saved online";
+      var ih0 = $("profInvHead"); if (ih0) ih0.textContent = "Inventory — everything you own";
+      var bb0 = $("btnBackToMyProfile"); if (bb0) bb0.hidden = true;
+      var cp0 = $("profCreatorPanel"); if (cp0) cp0.hidden = false;
+      var ap0 = $("profAccountPanel"); if (ap0) ap0.hidden = false;
+      var pcb0 = $("profCoinsBtn"); if (pcb0) pcb0.disabled = false;
       var u = S.user;
       var disc = $("profileDisc");
       disc.innerHTML = "";
@@ -6681,6 +6820,7 @@
       $("profileName").innerHTML = nameHTML(u.name, u.uid);
       $("profileWearing").textContent = wearingText(u);
       $("profCoins").textContent = fmtCoins(u.coins);
+      var pcb = $("profCoinsBtn"); if (pcb) pcb.disabled = false;
       $("profEarned").textContent = fmtCoins(u.earnedTotal || 0);
       $("profBeaten").textContent = Object.keys(u.beaten || {}).length;
       var published = u.places.filter(function(p){ return p.published; });
@@ -6783,6 +6923,7 @@
       published.forEach(function(p){ grid2.appendChild(gameCard(p, "user", { del:true })); });
       ownerGames.forEach(function(g){ grid2.appendChild(gameCard(g, g.id)); });
       $("profileNoGames").hidden = (published.length + ownerGames.length) > 0;
+      $("profileNoGames").textContent = "No published games yet — open Create, build a place, and hit Publish, and it will show up here.";
       /* creator stats — items made, units sold, Coins earned, and the sales list */
       var mine = CUSTOM_ITEMS.filter(function(it){ return it.creatorUid === u.uid || (!it.creatorUid && it.creator === u.name); });
       var em = $("profEmail"); if (em) em.textContent = u.email || "Google account";
@@ -6826,7 +6967,7 @@
     }
     /* profile inventory tabs — one category at a time */
     document.querySelectorAll("[data-ptab]").forEach(function(b){
-      b.addEventListener("click", function(){ S.ptab = b.getAttribute("data-ptab"); renderProfile(); });
+      b.addEventListener("click", function(){ S.ptab = b.getAttribute("data-ptab"); if (typeof S_VIEWING32 !== "undefined" && S_VIEWING32) renderPublicProfile32(); else renderProfile(); });
     });
     /* change username (also how Google sign-ups rename their starter username) */
     $("btnChangeName").addEventListener("click", function(){
@@ -6884,11 +7025,13 @@
       var botMade = CUSTOM_ITEMS.filter(function(it){ return it.creatorUid === "bot_" + def.name || it.creator === def.name; });
       $("botMade").textContent = "Cosmetics made: " + (botMade.length ? botMade.map(function(it){ return it.name; }).join(", ") : "none yet.");
       $("botMessage").hidden = !isFriendUid("bot_" + def.name);
+      var bInv32 = $("botInv"); if (bInv32){ bInv32.innerHTML = ""; bInv32.appendChild(botInventoryNode32(def)); }
       $("botModal").hidden = false;
     }
     function closeBotCard(){
       $("botModal").hidden = true;
       $("botDisc").innerHTML = "";
+      var bInv32 = $("botInv"); if (bInv32) bInv32.innerHTML = "";
     }
     $("botAddFriend").addEventListener("click", function(){
       if (!currentBotDef || !S.user) return;
@@ -6897,6 +7040,211 @@
     });
     $("botClose").addEventListener("click", closeBotCard);
     $("botModal").addEventListener("click", function(e){ if (e.target === $("botModal")) closeBotCard(); });
+
+    /* ================= .32 PROFILE — FULL INVENTORY + VIEW PROFILE =================
+       Anywhere a profile card opens (friend circle, player name in-game,
+       chat name), the card now shows that person's ENTIRE inventory — every
+       owned item across all tabs (Passes / Clothing / Hats / Faces / Gear /
+       Armory / Accessories / Badges, plus Bodies / Hairs), grouped by
+       section in one scrollable list inside the card, same pick-cards as
+       the profile page. Nothing is truncated. The "View profile" button
+       opens the full profile screen for that person — the same public
+       profile page (avatar, Coins, lifetime earned, games beaten,
+       published games, full inventory tabs) rendered from their profile
+       data; the own-account panels (Creator, Account, change username)
+       stay hidden while viewing someone else. */
+    function invPairs32(list, owned, artFn){
+      var out = [];
+      (list || []).forEach(function(it){
+        if (!it || it.id === "none") return;
+        if ((owned || []).indexOf(it.id) < 0) return;
+        out.push({ name: it.name, art: artFn(it.id) });
+      });
+      return out;
+    }
+    function invSection32(host, title, pairs){
+      if (!pairs.length) return;
+      var h = document.createElement("h4");
+      h.textContent = title + " (" + pairs.length + ")";
+      host.appendChild(h);
+      var grid = document.createElement("div");
+      grid.className = "face-grid";
+      pairs.forEach(function(p){
+        var d = document.createElement("div");
+        d.className = "pick-card";
+        d.innerHTML = '<span class="art">' + p.art + '</span><span class="nm">' + esc(p.name) + '</span>';
+        grid.appendChild(d);
+      });
+      host.appendChild(grid);
+    }
+    function fullInventoryNode32(u){
+      var host = document.createElement("div");
+      if (!u){ var np = document.createElement("p"); np.textContent = "Nothing here yet."; host.appendChild(np); return host; }
+      var passRows = [];
+      Object.keys(u.gamePasses || {}).forEach(function(gid){
+        var game = builtinById(gid) || findPlace(gid);
+        var defs = passesFor(game || { id: gid });
+        (u.gamePasses[gid] || []).forEach(function(pid){
+          var def = null;
+          defs.forEach(function(d2){ if (d2.id === pid) def = d2; });
+          passRows.push({ name: def ? def.name : pid, icon: def && def.icon ? def.icon : "🎟️", game: game ? game.name : gid });
+        });
+      });
+      if (passRows.length){
+        var hp = document.createElement("h4");
+        hp.textContent = "Passes (" + passRows.length + ")";
+        host.appendChild(hp);
+        var pg = document.createElement("div");
+        pg.className = "face-grid";
+        passRows.forEach(function(r){
+          var d = document.createElement("div");
+          d.className = "pick-card";
+          d.innerHTML = '<span style="font-size:1.7rem;line-height:1.15">' + esc(r.icon) + '</span><span class="nm">' + esc(r.name) + '</span><span style="color:var(--muted);font-size:.82rem">for ' + esc(r.game) + '</span>';
+          pg.appendChild(d);
+        });
+        host.appendChild(pg);
+      }
+      invSection32(host, "Clothing", invPairs32(allShirts(), u.ownedShirts, shirtSVG).concat(invPairs32(allPants(), u.ownedPants, pantsSVG)).concat(invPairs32(allTshirts(), u.ownedTshirts, tshirtSVG)).concat(invPairs32(DRESSES, u.ownedDresses, dressSVG)));
+      invSection32(host, "Hats", invPairs32(allHats(), u.owned, hatSVG));
+      invSection32(host, "Faces", invPairs32(allFaces(), u.ownedFaces, faceSVG));
+      invSection32(host, "Gear", invPairs32(allGear(), u.ownedGear, gearSVG));
+      invSection32(host, "Armory", invPairs32(ARMORY, u.ownedArmory, armorySVG));
+      invSection32(host, "Accessories", invPairs32(allAcc(), u.ownedAcc, accSVG));
+      var badgeRows = [];
+      Object.keys(u.gameBadges || {}).forEach(function(gid){
+        var game = builtinById(gid) || findPlace(gid);
+        var defs = badgesFor(game || { id: gid });
+        Object.keys(u.gameBadges[gid] || {}).forEach(function(bid){
+          var def = null;
+          defs.forEach(function(d2){ if (d2.id === bid) def = d2; });
+          badgeRows.push({ name: def ? def.name : bid, icon: def ? def.icon : "🏅", game: game ? game.name : gid });
+        });
+      });
+      if (badgeRows.length){
+        var hb = document.createElement("h4");
+        hb.textContent = "Badges (" + badgeRows.length + ")";
+        host.appendChild(hb);
+        var bg = document.createElement("div");
+        bg.className = "face-grid";
+        badgeRows.forEach(function(r){
+          var d = document.createElement("div");
+          d.className = "pick-card";
+          d.innerHTML = '<span style="font-size:1.7rem;line-height:1.15">' + esc(r.icon) + '</span><span class="nm">' + esc(r.name) + '</span><span style="color:var(--muted);font-size:.82rem">' + esc(r.game) + '</span>';
+          bg.appendChild(d);
+        });
+        host.appendChild(bg);
+      }
+      invSection32(host, "Bodies", invPairs32(BODIES, u.ownedBodies, bodySVG));
+      invSection32(host, "Hairs", invPairs32(HAIRS, u.ownedHairs, hairSVG));
+      if (!host.children.length){
+        var np2 = document.createElement("p");
+        np2.textContent = "Nothing here yet.";
+        host.appendChild(np2);
+      }
+      return host;
+    }
+    /* Practice bots don't own a wardrobe — their inventory is what they wear. */
+    function botInventoryNode32(def){
+      var host = document.createElement("div");
+      var rows = [];
+      if (def.bodyType) rows.push({ label: "Body", name: def.bodyType === "girl" ? "Girl body" : "Boy body" });
+      if (def.hair) rows.push({ label: "Hair", name: hairById(def.hair).name });
+      if (def.hat) rows.push({ label: "Hat", name: hatById(def.hat).name });
+      if (def.face) rows.push({ label: "Face", name: faceById(def.face).name });
+      if (def.gear) rows.push({ label: "Gear", name: gearById(def.gear).name });
+      rows.forEach(function(r){
+        var h = document.createElement("h4");
+        h.textContent = r.label;
+        host.appendChild(h);
+        var p = document.createElement("p");
+        p.style.margin = "0 0 .4rem";
+        p.textContent = r.name;
+        host.appendChild(p);
+      });
+      if (!rows.length){
+        var np = document.createElement("p");
+        np.textContent = "Nothing here yet.";
+        host.appendChild(np);
+      }
+      return host;
+    }
+    var S_VIEWING32 = null; /* { uid, look, raw, isBot, def } — the profile being viewed instead of my own */
+    function openPublicProfile32(uid, fallbackName, botDef){
+      if (botDef){
+        var lookB = userFromProfile(uid, { username: botDef.name });
+        ["face", "hat", "gear", "hair", "bodyType"].forEach(function(k){ if (botDef[k]) lookB[k] = botDef[k]; });
+        if (botDef.colors) lookB.colors = botDef.colors;
+        S_VIEWING32 = { uid: uid, look: lookB, raw: { username: botDef.name }, isBot: true, def: botDef };
+        show("profile");
+        return;
+      }
+      var cached = (typeof FRIEND_PROFILES !== "undefined") ? FRIEND_PROFILES[uid] : null;
+      var done = function(data){
+        var look2 = userFromProfile(uid, data || { username: fallbackName || "player" });
+        S_VIEWING32 = { uid: uid, look: look2, raw: data || { username: fallbackName || "player" }, isBot: false, def: null };
+        show("profile");
+      };
+      if (cached){ done(cached); return; }
+      if (FB.ok) FB.db.collection("profiles").doc(uid).get().then(function(doc){
+        if (doc.exists){ FRIEND_PROFILES[uid] = doc.data(); done(doc.data()); }
+        else done({ username: fallbackName || "player" });
+      }).catch(function(){ done({ username: fallbackName || "player" }); });
+      else done({ username: fallbackName || "player" });
+    }
+    function renderPublicProfile32(){
+      var v = S_VIEWING32;
+      if (!v || !S.user){ S_VIEWING32 = null; renderProfile(); return; }
+      var look = v.look;
+      ensureShopFields(look);
+      var disc = $("profileDisc");
+      disc.innerHTML = "";
+      if (window.THREE) makeAvatarStage(disc, look, false);
+      $("profileName").innerHTML = nameHTML(look.name, v.uid);
+      $("profileWearing").textContent = wearingText(look);
+      $("profCoins").textContent = fmtCoins(look.coins);
+      $("profEarned").textContent = fmtCoins(look.earnedTotal || 0);
+      $("profBeaten").textContent = Object.keys(look.beaten || {}).length;
+      var pcb = $("profCoinsBtn"); if (pcb) pcb.disabled = true; /* someone else's balance — the Coin list is always my own */
+      var hs = $("profHeadSub"); if (hs) hs.textContent = look.name + "'s Blox identity";
+      var ih = $("profInvHead"); if (ih) ih.textContent = "Inventory — everything they own";
+      var bb = $("btnBackToMyProfile"); if (bb) bb.hidden = false;
+      var cp = $("profCreatorPanel"); if (cp) cp.hidden = true;
+      var ap = $("profAccountPanel"); if (ap) ap.hidden = true;
+      document.querySelectorAll("[data-ptab]").forEach(function(b){
+        b.classList.toggle("active", b.getAttribute("data-ptab") === S.ptab);
+      });
+      var own = $("profOwned"); own.innerHTML = "";
+      own.appendChild(v.isBot ? botInventoryNode32(v.def) : fullInventoryNode32(look));
+      $("profileNoGames").textContent = look.name + " hasn't published any games yet.";
+      var grid2 = $("profileGames"); grid2.innerHTML = "";
+      var done32 = function(games){
+        games.forEach(function(g){ grid2.appendChild(gameCard(g, (g.id && builtinById(g.id)) ? g.id : "user")); });
+        $("profileNoGames").hidden = games.length > 0;
+        $("profPublished").textContent = games.length;
+      };
+      if (v.isBot){ done32([]); return; }
+      if (isOwnerUid(v.uid)){ done32(BUILTIN_GAMES.slice()); return; }
+      if (FB.ok) FB.db.collection("places").where("ownerUid", "==", v.uid).where("published", "==", true).get()
+        .then(function(snap){
+          var games = [];
+          snap.docs.forEach(function(d){ games.push(placeFromDoc(d)); });
+          done32(games);
+        }).catch(function(){ done32([]); });
+      else done32([]);
+    }
+    $("btnBackToMyProfile").addEventListener("click", function(){ S_VIEWING32 = null; show("profile"); });
+    $("playerViewProfile").addEventListener("click", function(){
+      if (!currentPlayerUid) return;
+      var uid32 = currentPlayerUid;
+      closePlayerCard();
+      openPublicProfile32(uid32, currentPlayerName);
+    });
+    $("botViewProfile").addEventListener("click", function(){
+      if (!currentBotDef) return;
+      var def = currentBotDef;
+      closeBotCard();
+      openPublicProfile32("bot_" + def.name, def.name, def);
+    });
 
     /* ================= Avatar ================= */
     var stageRenderer = null;
@@ -6978,6 +7326,126 @@
         createdAt: fbTs()
       }).catch(function(){});
     }
+    /* ================= .32 COIN TRANSACTIONS — begin =================
+       A spend-only history for the Coin transactions list. Every Coin
+       spend is recorded here as { name, price, at } (newest first, capped
+       at 500) the moment the Coins leave the balance — see the recordSpend
+       calls at each buy path. It rides in profileDocData, so it saves
+       through the normal profile save path, merges with guest / Save Code
+       imports in mergeSaveDataInto, and survives the .29 owner restore.
+       Earnings are NEVER recorded here (bot buys, coin pickups, wins,
+       admin top-ups) — this list is spending only. */
+    function recordSpend(name, price){
+      if (!S.user || !name || !(price > 0)) return;
+      if (!Array.isArray(S.user.spendLog)) S.user.spendLog = [];
+      S.user.spendLog.unshift({ name: String(name), price: Math.floor(price), at: Date.now() });
+      if (S.user.spendLog.length > 500) S.user.spendLog.length = 500;
+    }
+    function spendDate32(at){
+      if (!at) return "Earlier purchase";
+      try { return new Date(at).toLocaleDateString(undefined, { month:"short", day:"numeric", year:"numeric" }); } catch(e){ return "Earlier purchase"; }
+    }
+    /* The list the modal shows: the recorded log plus, for purchases made
+       BEFORE this log existed, what can be derived from the profile —
+       owned catalog items + their catalog prices, owned game passes,
+       published places (100 publish fee each), items the player created
+       (25 upload fee each) and communities they created (100 each).
+       Derived entries carry at:0 and display as "Earlier purchase".
+       The owner grant (.24) fills the owner's owned arrays for free, so
+       catalog/pass derivation is skipped for hasEverything() accounts —
+       their bought items can't be told apart from granted ones — but
+       publish / upload / community fees were charged unconditionally, so
+       those still reconstruct for everyone. */
+    function spendEntries32(u){
+      var out = [];
+      var seen = {};
+      (u.spendLog || []).forEach(function(s){
+        if (!s || !s.name || !(s.price > 0)) return;
+        out.push({ name: s.name, price: s.price, at: s.at || 0 });
+        seen[s.name] = true;
+      });
+      function addOld(name, price){
+        if (!name || !(price > 0) || seen[name]) return;
+        seen[name] = true;
+        out.push({ name: name, price: price, at: 0 });
+      }
+      var grant = false;
+      try { grant = (typeof hasEverything === "function") ? hasEverything(u) : false; } catch(e){}
+      if (!grant){
+        [["Shirt: ", allShirts(), u.ownedShirts], ["Pants: ", allPants(), u.ownedPants],
+         ["T-Shirt: ", allTshirts(), u.ownedTshirts], ["Dress: ", DRESSES, u.ownedDresses],
+         ["Hat: ", allHats(), u.owned], ["Face: ", allFaces(), u.ownedFaces],
+         ["Gear: ", allGear(), u.ownedGear], ["Armory: ", ARMORY, u.ownedArmory],
+         ["Accessory: ", allAcc(), u.ownedAcc], ["Emote: ", EMOTES, u.ownedEmotes],
+         ["Walk: ", WALK_STYLES, u.ownedWalks], ["Package: ", PACKAGES, u.ownedPackages],
+         ["Body: ", BODIES, u.ownedBodies], ["Hair: ", HAIRS, u.ownedHairs]].forEach(function(t){
+          (t[1] || []).forEach(function(it){
+            if (!it || it.id === "none" || !(it.price > 0)) return;
+            if ((t[2] || []).indexOf(it.id) < 0) return;
+            addOld(t[0] + it.name, it.price);
+          });
+        });
+        (CUSTOM_ITEMS || []).forEach(function(it){
+          if (!it || it.creatorUid === u.uid || !(it.price > 0)) return;
+          var ownedList = ownedListFor(u, it.type);
+          if ((ownedList || []).indexOf(it.id) < 0) return;
+          addOld("Item: " + it.name, it.price);
+        });
+        Object.keys(u.gamePasses || {}).forEach(function(gid){
+          var game = null;
+          try { game = builtinById(gid) || findPlace(gid); } catch(e){}
+          var defs = [];
+          try { defs = passesFor(game || { id: gid }); } catch(e){}
+          (u.gamePasses[gid] || []).forEach(function(pid){
+            var def = null;
+            defs.forEach(function(d2){ if (d2.id === pid) def = d2; });
+            if (def && def.price > 0) addOld("Game pass: " + def.name + " (" + (game ? game.name : gid) + ")", def.price);
+          });
+        });
+      }
+      (u.places || []).forEach(function(p){ if (p && p.published) addOld("Publish: " + p.name, 100); });
+      (CUSTOM_ITEMS || []).forEach(function(it){ if (it && it.creatorUid === u.uid) addOld("Upload fee: " + it.name, 25); });
+      try {
+        (allCommunities() || []).forEach(function(c){ if (c && c.ownerUid === u.uid) addOld("Community: " + c.name, 100); });
+      } catch(e){}
+      out.sort(function(a, b){ return (b.at || 0) - (a.at || 0); });
+      return out;
+    }
+    /* ================= .32 COIN TRANSACTIONS — end ================= */
+    /* The Coin transactions list itself: a simple modal, opened from the
+       header coin pill or the profile coin balance. Spending only, newest
+       first, with a total at the top — and a plain "No purchases yet"
+       when the list is empty. Closes with the ✕ or by tapping outside. */
+    function openCoinTxns32(){
+      if (!S.user) return;
+      var list = spendEntries32(S.user);
+      var total = 0;
+      list.forEach(function(entry){ total += entry.price; });
+      $("coinTxnsTotal").textContent = list.length
+        ? "Total spent: " + fmtCoins(total) + " Coins across " + list.length + " purchase" + (list.length === 1 ? "" : "s") + " — newest first."
+        : "";
+      var host = $("coinTxnsList"); host.innerHTML = "";
+      if (!list.length){
+        var p = document.createElement("p");
+        p.className = "prof-note"; p.style.margin = "0";
+        p.textContent = "No purchases yet — play games to earn Coins, then spend them in the Shop, on game passes, or by publishing a game.";
+        host.appendChild(p);
+      } else {
+        list.forEach(function(entry){
+          var row = document.createElement("div");
+          row.className = "coin-txn";
+          row.innerHTML = '<span><span class="txn-name">' + esc(entry.name) + '</span><br><span class="txn-date">' + esc(spendDate32(entry.at)) + '</span></span>' +
+            '<span class="txn-price">−' + fmtCoins(entry.price) + ' 🪙</span>';
+          host.appendChild(row);
+        });
+      }
+      $("coinTxnsModal").hidden = false;
+    }
+    function closeCoinTxns32(){ $("coinTxnsModal").hidden = true; }
+    $("btnCoinTxns").addEventListener("click", openCoinTxns32);
+    $("profCoinsBtn").addEventListener("click", openCoinTxns32);
+    $("coinTxnsClose").addEventListener("click", closeCoinTxns32);
+    $("coinTxnsModal").addEventListener("click", function(e){ if (e.target === $("coinTxnsModal")) closeCoinTxns32(); });
     /* A practice bot "buys" one of my items: bots have no accounts, so the
        payout is credited straight to me and logged on my profile. */
     function botBuyMine(item, botName){
@@ -7027,7 +7495,7 @@
             if (S.user.package === pk.id){ S.user.package = "none"; saveProfile(); renderAvatar(); toast(pk.name + " taken off."); return; }
             if (ownedPk){ S.user.package = pk.id; saveProfile(); renderAvatar(); toast(pk.name + " equipped!"); return; }
             if (S.user.coins < pk.price){ toast("Not enough Coins — packages are in the Shop's Packages tab."); return; }
-            S.user.coins -= pk.price; S.user.ownedPackages.push(pk.id); S.user.package = pk.id;
+            S.user.coins -= pk.price; recordSpend("Package: " + pk.name, pk.price); S.user.ownedPackages.push(pk.id); S.user.package = pk.id;
             updateCoins(); renderAvatar(); toast("You got the " + pk.name + "!");
           });
           pkgG.appendChild(b);
@@ -7069,7 +7537,7 @@
             if (curB) return;
             if (!ownedB){
               if (S.user.coins < bd.price){ toast("Not enough Coins — play games to earn more (+5 per coin, +10 per win)."); return; }
-              S.user.coins -= bd.price; S.user.ownedBodies.push(bd.id); updateCoins(); toast("You got the " + bd.name + " body!");
+              S.user.coins -= bd.price; recordSpend("Body: " + bd.name, bd.price); S.user.ownedBodies.push(bd.id); updateCoins(); toast("You got the " + bd.name + " body!");
             }
             S.user.body = bd.id;
             S.user.bodyParts = Object.assign({}, bd.parts);
@@ -7162,7 +7630,7 @@
           if (S.user.face === f.id) return;
           if (ownedF){ S.user.face = f.id; renderAvatar(); return; }
           if (S.user.coins < f.price){ toast("Not enough Coins — play games to earn more (+5 per coin, +10 per win)."); return; }
-          S.user.coins -= f.price; S.user.ownedFaces.push(f.id); S.user.face = f.id;
+          S.user.coins -= f.price; recordSpend("Face: " + f.name, f.price); S.user.ownedFaces.push(f.id); S.user.face = f.id;
           updateCoins(); renderAvatar(); toast("You got the " + f.name + " face!");
         });
         fg.appendChild(b);
@@ -7185,7 +7653,7 @@
           if (S.user.gear === g.id){ S.user.gear = "none"; renderAvatar(); toast(g.name + " removed."); return; }
           if (ownedG){ S.user.gear = g.id; renderAvatar(); return; }
           if (S.user.coins < g.price){ toast("Not enough Coins — play games to earn more (+5 per coin, +10 per win)."); return; }
-          S.user.coins -= g.price; S.user.ownedGear.push(g.id); S.user.gear = g.id;
+          S.user.coins -= g.price; recordSpend("Gear: " + g.name, g.price); S.user.ownedGear.push(g.id); S.user.gear = g.id;
           updateCoins(); renderAvatar(); toast("You got the " + g.name + "!");
         });
         gg.appendChild(b);
@@ -7210,7 +7678,7 @@
             if (S.user.gear === g.id){ S.user.gear = "none"; renderAvatar(); toast(g.name + " removed."); return; }
             if (ownedG2){ S.user.gear = g.id; renderAvatar(); return; }
             if (S.user.coins < g.price){ toast("Not enough Coins — play games to earn more (+5 per coin, +10 per win)."); return; }
-            S.user.coins -= g.price; S.user.ownedGear.push(g.id); S.user.gear = g.id;
+            S.user.coins -= g.price; recordSpend("Gear: " + g.name, g.price); S.user.ownedGear.push(g.id); S.user.gear = g.id;
             updateCoins(); renderAvatar(); toast("You got the " + g.name + "!");
           });
           ag.appendChild(b2);
@@ -7230,7 +7698,7 @@
           if (S.user.hat === h.id) return;
           if (owned){ S.user.hat = h.id; renderAvatar(); return; }
           if (S.user.coins < h.price){ toast("Not enough Coins — earn more by grabbing coins (+5) and beating games (+10)."); return; }
-          S.user.coins -= h.price; S.user.owned.push(h.id); S.user.hat = h.id;
+          S.user.coins -= h.price; recordSpend("Hat: " + h.name, h.price); S.user.owned.push(h.id); S.user.hat = h.id;
           updateCoins(); renderAvatar(); toast("You got the " + h.name + "!");
         });
         hg.appendChild(b);
@@ -7251,7 +7719,7 @@
           if (S.user.hair === h.id) return;
           if (ownedH){ S.user.hair = h.id; renderAvatar(); return; }
           if (S.user.coins < h.price){ toast("Not enough Coins — play games to earn more (+5 per coin, +10 per win)."); return; }
-          S.user.coins -= h.price; S.user.ownedHairs.push(h.id); S.user.hair = h.id;
+          S.user.coins -= h.price; recordSpend("Hair: " + h.name, h.price); S.user.ownedHairs.push(h.id); S.user.hair = h.id;
           updateCoins(); renderAvatar(); toast("You got the " + h.name + "!");
         });
         hairG.appendChild(b);
@@ -7303,7 +7771,7 @@
           b.addEventListener("click", function(){
             if (ownsEmote(e.id)){ if (STAGE_AV) startEmote(STAGE_AV, e.id); return; }
             if (S.user.coins < e.price){ toast("Not enough Coins — play games to earn more (+5 per coin, +10 per win)."); return; }
-            S.user.coins -= e.price; S.user.ownedEmotes.push(e.id);
+            S.user.coins -= e.price; recordSpend("Emote: " + e.name, e.price); S.user.ownedEmotes.push(e.id);
             updateCoins(); saveProfile(); renderAvatar();
             toast("You got the " + e.name + " emote!");
             if (STAGE_AV) startEmote(STAGE_AV, e.id);
@@ -7328,7 +7796,7 @@
           if (S.user.walkStyle === w.id) return;
           if (!ownsWalk(w.id)){
             if (S.user.coins < w.price){ toast("Not enough Coins — play games to earn more (+5 per coin, +10 per win)."); return; }
-            S.user.coins -= w.price; S.user.ownedWalks.push(w.id);
+            S.user.coins -= w.price; recordSpend("Walk: " + w.name, w.price); S.user.ownedWalks.push(w.id);
             updateCoins(); toast("You got the " + w.name + " walk!");
           }
           S.user.walkStyle = w.id; STAGE_WALK = true; saveProfile(); renderAvatar();
@@ -7356,7 +7824,7 @@
           if (curId === it.id){ setFn("none"); renderAvatar(); toast(it.name + " taken off."); return; }
           if (owned){ setFn(it.id); renderAvatar(); return; }
           if (S.user.coins < it.price){ toast("Not enough Coins — play games to earn more (+5 per coin, +10 per win)."); return; }
-          S.user.coins -= it.price; ownedList.push(it.id); setFn(it.id);
+          S.user.coins -= it.price; recordSpend("Item: " + it.name, it.price); ownedList.push(it.id); setFn(it.id);
           updateCoins(); renderAvatar(); toast("You got the " + it.name + "!");
         });
         gridEl.appendChild(b);
@@ -7380,7 +7848,7 @@
           if (equippedArmory(S.user, slot) === it.id){ unequipArmory(S.user, slot); renderAvatar(); toast(it.name + " removed."); return; }
           if (owned){ equipArmory(S.user, it); renderAvatar(); return; }
           if (S.user.coins < it.price){ toast("Not enough Coins — play games to earn more (+5 per coin, +10 per win)."); return; }
-          S.user.coins -= it.price; S.user.ownedArmory.push(it.id); equipArmory(S.user, it);
+          S.user.coins -= it.price; recordSpend("Armory: " + it.name, it.price); S.user.ownedArmory.push(it.id); equipArmory(S.user, it);
           updateCoins(); renderAvatar(); toast("You got the " + it.name + "!");
         });
         gridEl.appendChild(b);
@@ -7439,7 +7907,7 @@
           if (equippedAcc(S.user, slot) === it.id){ unequipAcc(S.user, slot); saveProfile(); renderAvatar(); toast(it.name + " removed."); return; }
           if (owned){ equipAcc(S.user, it); saveProfile(); renderAvatar(); return; }
           if (S.user.coins < it.price){ toast("Not enough Coins — play games to earn more (+5 per coin, +10 per win)."); return; }
-          S.user.coins -= it.price; S.user.ownedAcc.push(it.id); equipAcc(S.user, it);
+          S.user.coins -= it.price; recordSpend("Accessory: " + it.name, it.price); S.user.ownedAcc.push(it.id); equipAcc(S.user, it);
           if (customById(it.id)) recordSale(it, S.user.name); /* .26: 70% creator payout for player-made accessories */
           updateCoins(); saveProfile(); renderAvatar(); toast("You got the " + it.name + "!");
         });
@@ -7540,6 +8008,7 @@
       if (gb){
         if (!P || P.paused) return;
         startEmote(P.playerMesh, gb.getAttribute("data-emote"));
+        if (gb.closest("#emoteWheel")) closeEmoteWheel32(); /* .32: picking an emote closes the wheel */
       }
     });
     /* walk preview toggle — Avatar page stage */
@@ -7642,7 +8111,7 @@
         equipped: (it.type === "acc" ? equippedAcc(S.user, it.slot) : equippedId(S.user, it.type)) === it.id,
         onBuy: function(){
           if (S.user.coins < it.price) return;
-          S.user.coins -= it.price;
+          S.user.coins -= it.price; recordSpend("Item: " + it.name, it.price);
           ownedListFor(S.user, it.type).push(it.id);
           equipItem(S.user, it.type, it.id);
           recordSale(it, S.user.name);
@@ -7669,7 +8138,7 @@
           owned: S.user.owned.indexOf(h.id) >= 0, equipped: S.user.hat === h.id, noneItem: h.id === "none",
           onBuy: function(){
             if (S.user.coins < h.price) return;
-            S.user.coins -= h.price; S.user.owned.push(h.id); S.user.hat = h.id;
+            S.user.coins -= h.price; recordSpend("Hat: " + h.name, h.price); S.user.owned.push(h.id); S.user.hat = h.id;
             updateCoins(); renderShop(); toast("You got the " + h.name + "!");
           },
           onEquip: function(){ S.user.hat = h.id; renderShop(); },
@@ -7685,7 +8154,7 @@
           owned: S.user.ownedFaces.indexOf(f.id) >= 0, equipped: S.user.face === f.id, noneItem: f.id === "smile", noneLabel: "Your default face",
           onBuy: function(){
             if (S.user.coins < f.price) return;
-            S.user.coins -= f.price; S.user.ownedFaces.push(f.id); S.user.face = f.id;
+            S.user.coins -= f.price; recordSpend("Face: " + f.name, f.price); S.user.ownedFaces.push(f.id); S.user.face = f.id;
             updateCoins(); renderShop(); toast("You got the " + f.name + " face!");
           },
           onEquip: function(){ S.user.face = f.id; renderShop(); },
@@ -7701,7 +8170,7 @@
           owned: S.user.ownedGear.indexOf(g.id) >= 0, equipped: S.user.gear === g.id, noneItem: g.id === "none",
           onBuy: function(){
             if (S.user.coins < g.price) return;
-            S.user.coins -= g.price; S.user.ownedGear.push(g.id); S.user.gear = g.id;
+            S.user.coins -= g.price; recordSpend("Gear: " + g.name, g.price); S.user.ownedGear.push(g.id); S.user.gear = g.id;
             updateCoins(); renderShop(); toast("You got the " + g.name + "!");
           },
           onEquip: function(){ S.user.gear = g.id; renderShop(); },
@@ -7721,7 +8190,7 @@
             owned: S.user.ownedArmory.indexOf(it.id) >= 0, equipped: equippedArmory(S.user, slot) === it.id,
             onBuy: function(){
               if (S.user.coins < it.price) return;
-              S.user.coins -= it.price; S.user.ownedArmory.push(it.id); equipArmory(S.user, it);
+              S.user.coins -= it.price; recordSpend("Armory: " + it.name, it.price); S.user.ownedArmory.push(it.id); equipArmory(S.user, it);
               updateCoins(); renderShop(); toast("You got the " + it.name + "!");
             },
             onEquip: function(){ equipArmory(S.user, it); renderShop(); },
@@ -7736,7 +8205,7 @@
             owned: S.user.ownedGear.indexOf(g.id) >= 0, equipped: S.user.gear === g.id,
             onBuy: function(){
               if (S.user.coins < g.price) return;
-              S.user.coins -= g.price; S.user.ownedGear.push(g.id); S.user.gear = g.id;
+              S.user.coins -= g.price; recordSpend("Gear: " + g.name, g.price); S.user.ownedGear.push(g.id); S.user.gear = g.id;
               updateCoins(); renderShop(); toast("You got the " + g.name + "!");
             },
             onEquip: function(){ S.user.gear = g.id; renderShop(); },
@@ -7752,7 +8221,7 @@
           owned: sh.id === "none" || S.user.ownedShirts.indexOf(sh.id) >= 0, equipped: S.user.shirt === sh.id, noneItem: sh.id === "none", noneLabel: "Just your body color",
           onBuy: function(){
             if (S.user.coins < sh.price) return;
-            S.user.coins -= sh.price; S.user.ownedShirts.push(sh.id); S.user.shirt = sh.id;
+            S.user.coins -= sh.price; recordSpend("Shirt: " + sh.name, sh.price); S.user.ownedShirts.push(sh.id); S.user.shirt = sh.id;
             updateCoins(); renderShop(); toast("You got the " + sh.name + "!");
           },
           onEquip: function(){ S.user.shirt = sh.id; renderShop(); },
@@ -7768,7 +8237,7 @@
           owned: pn.id === "none" || S.user.ownedPants.indexOf(pn.id) >= 0, equipped: S.user.pants === pn.id, noneItem: pn.id === "none", noneLabel: "Just your leg color",
           onBuy: function(){
             if (S.user.coins < pn.price) return;
-            S.user.coins -= pn.price; S.user.ownedPants.push(pn.id); S.user.pants = pn.id;
+            S.user.coins -= pn.price; recordSpend("Pants: " + pn.name, pn.price); S.user.ownedPants.push(pn.id); S.user.pants = pn.id;
             updateCoins(); renderShop(); toast("You got the " + pn.name + "!");
           },
           onEquip: function(){ S.user.pants = pn.id; renderShop(); },
@@ -7784,7 +8253,7 @@
           owned: ts.id === "none" || S.user.ownedTshirts.indexOf(ts.id) >= 0, equipped: S.user.tshirt === ts.id, noneItem: ts.id === "none", noneLabel: "Bare chest — no decal",
           onBuy: function(){
             if (S.user.coins < ts.price) return;
-            S.user.coins -= ts.price; S.user.ownedTshirts.push(ts.id); S.user.tshirt = ts.id;
+            S.user.coins -= ts.price; recordSpend("T-Shirt: " + ts.name, ts.price); S.user.ownedTshirts.push(ts.id); S.user.tshirt = ts.id;
             updateCoins(); renderShop(); toast("You got the " + ts.name + "!");
           },
           onEquip: function(){ S.user.tshirt = ts.id; renderShop(); },
@@ -7800,7 +8269,7 @@
           owned: dr.id === "none" || S.user.ownedDresses.indexOf(dr.id) >= 0, equipped: S.user.dress === dr.id, noneItem: dr.id === "none", noneLabel: "No dress or skirt",
           onBuy: function(){
             if (S.user.coins < dr.price) return;
-            S.user.coins -= dr.price; S.user.ownedDresses.push(dr.id); S.user.dress = dr.id;
+            S.user.coins -= dr.price; recordSpend("Dress: " + dr.name, dr.price); S.user.ownedDresses.push(dr.id); S.user.dress = dr.id;
             updateCoins(); renderShop(); toast("You got the " + dr.name + "!");
           },
           onEquip: function(){ S.user.dress = dr.id; renderShop(); },
@@ -7819,7 +8288,7 @@
             owned: S.user.ownedAcc.indexOf(it.id) >= 0, equipped: equippedAcc(S.user, slot) === it.id,
             onBuy: function(){
               if (S.user.coins < it.price) return;
-              S.user.coins -= it.price; S.user.ownedAcc.push(it.id); equipAcc(S.user, it);
+              S.user.coins -= it.price; recordSpend("Accessory: " + it.name, it.price); S.user.ownedAcc.push(it.id); equipAcc(S.user, it);
               if (customById(it.id)) recordSale(it, S.user.name); /* .26: 70% creator payout for player-made accessories */
               updateCoins(); saveProfile(); renderShop(); toast("You got the " + it.name + "!");
             },
@@ -7843,11 +8312,11 @@
             owned: ownedE, equipped: false,
             onBuy: function(){
               if (S.user.coins < e.price) return;
-              S.user.coins -= e.price; S.user.ownedEmotes.push(e.id);
+              S.user.coins -= e.price; recordSpend("Emote: " + e.name, e.price); S.user.ownedEmotes.push(e.id);
               updateCoins(); saveProfile(); renderShop(); renderEmoteBars();
               toast("You got the " + e.name + " emote!");
             },
-            onEquip: function(){ toast("The " + e.name + " emote is in your emote bar — tap it in a game, or preview it on the Avatar page."); },
+            onEquip: function(){ toast("The " + e.name + " emote is in your emote wheel — tap it in a game, or preview it on the Avatar page."); },
             onUnequip: function(){}
           }));
         });
@@ -7862,7 +8331,7 @@
             owned: ownsWalk(w.id), equipped: S.user.walkStyle === w.id,
             onBuy: function(){
               if (S.user.coins < (w.price || 0)) return;
-              S.user.coins -= (w.price || 0); S.user.ownedWalks.push(w.id); S.user.walkStyle = w.id;
+              S.user.coins -= (w.price || 0); recordSpend("Walk: " + w.name, w.price || 0); S.user.ownedWalks.push(w.id); S.user.walkStyle = w.id;
               updateCoins(); saveProfile(); renderShop(); toast("You got the " + w.name + " walk!");
             },
             onEquip: function(){ S.user.walkStyle = w.id; saveProfile(); renderShop(); },
@@ -7884,7 +8353,7 @@
             owned: ownedB, equipped: curB,
             onBuy: function(){
               if (S.user.coins < bd.price) return;
-              S.user.coins -= bd.price; S.user.ownedBodies.push(bd.id);
+              S.user.coins -= bd.price; recordSpend("Body: " + bd.name, bd.price); S.user.ownedBodies.push(bd.id);
               S.user.body = bd.id; S.user.bodyParts = Object.assign({}, bd.parts);
               updateCoins(); saveProfile(); renderShop(); toast("You got the " + bd.name + " body!");
             },
@@ -7903,7 +8372,7 @@
             owned: S.user.ownedPackages.indexOf(pk.id) >= 0, equipped: S.user.package === pk.id,
             onBuy: function(){
               if (S.user.coins < pk.price) return;
-              S.user.coins -= pk.price; S.user.ownedPackages.push(pk.id); S.user.package = pk.id;
+              S.user.coins -= pk.price; recordSpend("Package: " + pk.name, pk.price); S.user.ownedPackages.push(pk.id); S.user.package = pk.id;
               updateCoins(); saveProfile(); renderShop(); toast("You got the " + pk.name + "!");
             },
             onEquip: function(){ S.user.package = pk.id; saveProfile(); renderShop(); },
@@ -8296,7 +8765,7 @@
       if (!S.user){ err.textContent = "Log in first."; return; }
       if (S.user.coins < 25){ err.textContent = "Not enough Coins — play games to earn more (+5 per coin, +10 per win). Uploading costs 25 Coins and you have " + fmtCoins(S.user.coins) + "."; return; }
       err.textContent = "";
-      S.user.coins -= 25;
+      S.user.coins -= 25; recordSpend("Upload fee: " + name, 25);
       updateCoins(); saveProfile();
       var it = draftItem();
       it.id = "u_" + uid();
@@ -11156,6 +11625,10 @@
       keys[e.code] = true;
       if (!P && E && e.code === "KeyR"){ setEdMode("rotate"); }
       if (!P) return;
+      /* .32: "." opens/closes the emote wheel — this handler already
+         returned early above while typing in a field (typingInField), so
+         a period typed in chat is just a period. */
+      if (e.code === "Period" && !e.repeat && !P.paused) toggleEmoteWheel32();
       if (e.code === "Escape"){
         e.preventDefault();
         togglePause(!P.paused);
@@ -11289,6 +11762,7 @@
       $("winBanner").hidden = true;
       $("pauseMenu").hidden = true;
       $("chatLog").innerHTML = "";
+      setChatHidden32(false); /* .32: a fresh game starts with chat shown */
       chatSys("Welcome to " + game.name + "! WASD or arrows to move, Space to jump, Shift to sprint. Esc opens the menu.");
       chatSys("maya, leo, zara and tom are practice bots — they hang out here so the world never feels empty.");
       chatSys("🖱️ Hold right-click to lock the mouse and look a full 360° — release the button to let go.");
@@ -11845,6 +12319,13 @@
       log.appendChild(d);
       while (log.children.length > 30) log.removeChild(log.firstChild);
       log.scrollTop = log.scrollHeight;
+      /* .32: while the chat panel is hidden, player/bot messages still
+         arrive (nothing is lost) and the floating 💬 button counts them. */
+      if (typeof CHAT_HIDDEN32 !== "undefined" && CHAT_HIDDEN32 && !isSys){
+        CHAT_UNREAD32++;
+        var ub32 = $("chatUnread");
+        if (ub32){ ub32.hidden = false; ub32.textContent = CHAT_UNREAD32 > 99 ? "99+" : String(CHAT_UNREAD32); }
+      }
     }
     /* clicking a practice player's name in chat opens their profile card */
     $("chatLog").addEventListener("click", function(e){
@@ -11852,6 +12333,25 @@
       if (b) openBotCard(botDefByName(b.getAttribute("data-bot")));
     });
     function chatSys(t){ chatLine("", t, false, true); }
+    /* ================= .32 HIDE CHAT =================
+       The ✕ on the chat panel hides it; a floating 💬 button takes its
+       place in the HUD. Messages keep arriving while hidden (chatLine
+       still appends to the log) and the button shows an unread count for
+       player/bot messages that arrived while hidden — system lines don't
+       count. Works on PC and mobile; the panel comes back exactly where
+       it was, and the count clears when it does. */
+    var CHAT_HIDDEN32 = false, CHAT_UNREAD32 = 0;
+    function setChatHidden32(hidden){
+      CHAT_HIDDEN32 = !!hidden;
+      var box = $("chatBox"); if (box) box.hidden = CHAT_HIDDEN32;
+      var showBtn = $("btnChatShow"); if (showBtn) showBtn.hidden = !CHAT_HIDDEN32;
+      if (!CHAT_HIDDEN32){
+        CHAT_UNREAD32 = 0;
+        var ub = $("chatUnread"); if (ub){ ub.hidden = true; ub.textContent = "0"; }
+      }
+    }
+    $("btnChatHide").addEventListener("click", function(){ setChatHidden32(true); });
+    $("btnChatShow").addEventListener("click", function(){ setChatHidden32(false); });
     /* clicking into the chat box drops any held game keys, so the avatar
        stands still while you type (and Space can't jump — see the keydown
        guard in typingInField) */
@@ -15509,9 +16009,11 @@
       P.paused = on;
       if (on && document.pointerLockElement) document.exitPointerLock();
       $("pauseMenu").hidden = !on;
+      if (on) closeEmoteWheel32(); /* .32: pausing closes the wheel */
       if (on){
         $("pmGame").innerHTML = esc(P.game.name) + " · by " + (P.game.author ? gameAuthorHTML(P.game) : nameHTML(S.user.name, S.user.uid));
         $("pmTime").textContent = fmtTime(P.time);
+        var pa32 = $("pmAdmin"); if (pa32) pa32.hidden = !(S.user && isOwnerUid(S.user.uid)); /* .32: Admin is owner-only, same as the header ☰ menu */
         $("pmCoins").textContent = P.earned;
         $("pmPlays").textContent = P.game.plays || 0;
         var pp = $("pmPlayers"); pp.innerHTML = "";
@@ -15531,6 +16033,15 @@
     $("btnContinue").addEventListener("click", function(){ togglePause(false); });
     $("btnRespawn").addEventListener("click", function(){ doRespawn(); togglePause(false); });
     $("btnLeave").addEventListener("click", function(){ leavePlay(); });
+    /* .32: the in-game menu carries the header ☰ menu's items too. The
+       game is left first for Messages / Log Out (they go to another
+       screen); Settings and Admin open their modals over the paused game
+       — the game stays paused behind them, and Esc / the logo menu button
+       brings the pause menu back. */
+    $("pmMessages").addEventListener("click", function(){ if (P) leavePlay(); show("messages"); });
+    $("pmSettings").addEventListener("click", function(){ $("pauseMenu").hidden = true; openSettings(); });
+    $("pmAdmin").addEventListener("click", function(){ $("pauseMenu").hidden = true; openAdmin(); });
+    $("pmLogout").addEventListener("click", function(){ $("btnLogout").click(); });
     $("btnFs").addEventListener("click", function(){
       var el = $("playWrap");
       if (document.fullscreenElement) document.exitFullscreen();
@@ -15539,6 +16050,7 @@
     document.addEventListener("fullscreenchange", sizePlay);
     function leavePlay(){
       if (!P) return;
+      closeEmoteWheel32(); /* .32: leaving closes the wheel */
       mpLeave();
       if (!P.test) clearPlayingPresence(); else MY_PLAYING = null;
       P.over = true; cancelAnimationFrame(P.raf);
@@ -16817,7 +17329,7 @@
         var type = bestW.type;
         if (brFreeSlot(B.playerBase) < 0){ toast("Your base is full! (6 brainrots max)"); return; }
         if (!P.test && S.user && S.user.coins < type.price){ toast("Not enough Coins — " + type.name + " costs " + fmtCoins(type.price)); sfx(160, 0.15, "sawtooth", 0.12); return; }
-        if (!P.test && S.user){ S.user.coins -= type.price; updateCoins(); saveProfile(); }
+        if (!P.test && S.user){ S.user.coins -= type.price; recordSpend("Brainrot: " + type.name, type.price); updateCoins(); saveProfile(); }
         P.scene.remove(bestW.mesh);
         B.walkers.splice(B.walkers.indexOf(bestW), 1);
         brPlaceInBase(B.playerBase, type);
@@ -17706,7 +18218,7 @@
       if (S.user.coins < def.price){ toast("Not enough Coins"); return; }
       /* straight off the balance — NOT earnCoins(-n), which would also
          shrink lifetime earned */
-      S.user.coins -= def.price;
+      S.user.coins -= def.price; recordSpend("Tower effect: " + def.name, def.price);
       updateCoins(); saveProfile();
       TWR.fxCd[id] = def.cd;
       var endsAt = Date.now() + def.dur * 1000;
@@ -19869,7 +20381,7 @@
         toast("Not enough Coins — play games to earn more. Publishing costs 100 Coins and you have " + fmtCoins(S.user.coins) + ".");
         return;
       }
-      S.user.coins -= 100;
+      S.user.coins -= 100; recordSpend("Publish: " + E.place.name, 100);
       updateCoins(); saveProfile();
       E.place.published = true;
       $("btnPublish").textContent = "Published ✓ — Save update (free)";
@@ -20748,6 +21260,7 @@
         $("playerMade").textContent = "Cosmetics made: " + (made.length ? made.map(function(it){ return it.name; }).join(", ") : "none yet.");
         $("playerMessage").hidden = !isFriendUid(fuid);
         $("playerRemove").hidden = !isFriendUid(fuid);
+        var pInv32 = $("playerInv"); if (pInv32){ pInv32.innerHTML = ""; pInv32.appendChild(fullInventoryNode32(look)); }
         $("playerModal").hidden = false;
         if (FB.ok) FB.db.collection("places").where("ownerUid", "==", fuid).where("published", "==", true).get()
           .then(function(snap){
@@ -20764,6 +21277,7 @@
     function closePlayerCard(){
       $("playerModal").hidden = true;
       $("playerDisc").innerHTML = "";
+      var pInv32 = $("playerInv"); if (pInv32) pInv32.innerHTML = "";
     }
     $("playerClose").addEventListener("click", closePlayerCard);
     $("playerModal").addEventListener("click", function(e){ if (e.target === $("playerModal")) closePlayerCard(); });
@@ -20980,7 +21494,7 @@
       if (name.length < 3){ err.textContent = "Give your community a name (at least 3 characters)."; return; }
       if (allCommunities().some(function(c){ return c.name.toLowerCase() === name.toLowerCase(); })){ err.textContent = "A community with that name already exists — pick another."; return; }
       if (S.user.coins < 100){ err.textContent = "Creating a community costs 100 Coins — you have " + fmtCoins(S.user.coins) + ". Play some games to earn more!"; return; }
-      S.user.coins -= 100; updateCoins(); saveProfile();
+      S.user.coins -= 100; recordSpend("Community: " + name, 100); updateCoins(); saveProfile();
       var idx = COMM_ICONS.indexOf(COMM_ICON_PICK);
       var c = { id: "comm_" + uid(), name: name, desc: desc || "A brand-new Blox community.", icon: COMM_ICON_PICK,
         color: COMM_COLORS[(idx < 0 ? 0 : idx) % COMM_COLORS.length], ownerUid: S.user.uid, ownerUsername: S.user.name,
