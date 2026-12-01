@@ -901,7 +901,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.43</p>
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.44</p>
         </div>
       </div>
     </section>
@@ -1463,7 +1463,7 @@
           <div class="place-grid" id="placeList"></div>
         </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.43</span></footer>
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.44</span></footer>
     </div>
 
     <!-- ======================= EDITOR ======================= -->
@@ -2296,7 +2296,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.43";
+    window.BLOX_VERSION = "2026-11-30.44";
     /* .40: visible game-error reporting. The black-screen bug died silently
        because an error somewhere in the play path left no trace anywhere.
        reportPlayErr40 writes the message into the red #playErr line in the
@@ -6355,14 +6355,20 @@
     var GUEST_KEY = "blox_guest_v1";
     var BLOX_HOSTS = ["https://bt6wmsn7nh-lang.github.io/blox/", "https://blox-topaz.vercel.app", "https://bt6wmsn7nh-lang.neocities.org"];
     function guestStore(){
-      try { var raw = localStorage.getItem(GUEST_KEY); return raw ? JSON.parse(raw) : null; } catch(e){ return null; }
+      /* .44: two-tier store — localStorage first, sessionStorage as the
+         same-tab backup when the localStorage copy is lost. */
+      try { var raw = localStorage.getItem(GUEST_KEY); if (raw) return JSON.parse(raw); } catch(e){}
+      try { var raw2 = sessionStorage.getItem(GUEST_KEY); return raw2 ? JSON.parse(raw2) : null; } catch(e){ return null; }
     }
     function saveGuestNow(){
       if (!S.user || !S.user.guest) return;
       repairOutfits42(S.user); /* .42: one-time outfit repair (see safeProfileToSave) */
-      try {
-        localStorage.setItem(GUEST_KEY, JSON.stringify({ id: S.user.uid, profile: profileDocData(S.user), places: S.user.places || [] }));
-      } catch(e){}
+      /* .44: build the payload once, then write it to BOTH storages, each
+         in its own try/catch so one failing cannot block the other. */
+      var payload;
+      try { payload = JSON.stringify({ id: S.user.uid, profile: profileDocData(S.user), places: S.user.places || [] }); } catch(e){ return; }
+      try { localStorage.setItem(GUEST_KEY, payload); } catch(e){}
+      try { sessionStorage.setItem(GUEST_KEY, payload); } catch(e){}
     }
     var guestSaveTimer = null;
     function saveGuest(){
@@ -6385,12 +6391,20 @@
     }
     function clearGuestSave(){
       try { localStorage.removeItem(GUEST_KEY); } catch(e){}
+      try { sessionStorage.removeItem(GUEST_KEY); } catch(e){}
     }
     function makeGuestUser(){
       var store = guestStore();
       var u;
       if (store && store.profile && store.id){
         u = userFromProfile(store.id, store.profile);
+        /* .44: belt-and-braces — re-assert the saved body colors straight
+           from the store, so a saved color can never be dropped on load. */
+        if (store.profile.colors && typeof store.profile.colors === "object" && u.colors){
+          ["head","torso","arms","legs"].forEach(function(part){
+            if (store.profile.colors[part]) u.colors[part] = store.profile.colors[part];
+          });
+        }
         u.places = (Array.isArray(store.places) ? store.places : []).map(function(p){ return placeDefaults(p); });
       } else {
         var gid = "guest_" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
@@ -6416,6 +6430,13 @@
       attachGuestListeners();
       show("home");
       toast("👋 Playing as a guest — your progress saves on this device.");
+    }
+    /* .44: auto-resume a saved guest on boot, so a reload lands back in
+       the guest session instead of the login screen. */
+    function resumeGuest44(){
+      var store = guestStore();
+      if (store && store.profile && store.id){ enterGuestMode(); return true; }
+      return false;
     }
     function attachGuestListeners(){
       if (!FB.ok) return;
@@ -23471,6 +23492,7 @@
       var bootDone = false;
       FB.auth.onAuthStateChanged(function(fbUser){
         if (!fbUser){
+          if (!bootDone && resumeGuest44()){ bootDone = true; return; }
           detachListeners();
           S.user = null; S.browsing = false;
           syncTopBar();
@@ -23539,7 +23561,7 @@
         });
       });
     } else {
-      show("auth");
+      if (!resumeGuest44()) show("auth");
     }
     </script>
   </body>
