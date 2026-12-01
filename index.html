@@ -828,7 +828,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.26</p>
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.27</p>
         </div>
       </div>
     </section>
@@ -1366,7 +1366,7 @@
           <div class="place-grid" id="placeList"></div>
         </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.26</span></footer>
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.27</span></footer>
     </div>
 
     <!-- ======================= EDITOR ======================= -->
@@ -1426,6 +1426,10 @@
               </div>
               <h3 style="margin-top:.8rem">Palette presets</h3>
               <div style="display:flex;gap:.4rem;flex-wrap:wrap" id="edPalettePresets"></div>
+              <h3 style="margin-top:.8rem">Decals</h3>
+              <p class="sel-empty" style="margin:0 0 .45rem">Pick a decal, then click a part to stick it on that part's face. Select a part with a decal to move it, resize it, or take it off.</p>
+              <div class="palette" id="edDecalGrid"></div>
+              <p class="sel-empty" id="edDecalNote" style="margin:.45rem 0 0">No decal picked — tap one above, then click a part.</p>
             </div>
             <div id="edTab-toolbox" hidden>
               <h3>Toolbox</h3>
@@ -1794,6 +1798,7 @@
           <button type="button" data-ctype="shirt" class="active">Shirt</button>
           <button type="button" data-ctype="pants">Pants</button>
           <button type="button" data-ctype="tshirt">T-Shirt</button>
+          <button type="button" data-ctype="decal">Decal</button>
           <button type="button" data-ctype="hat">Hat</button>
           <button type="button" data-ctype="face">Face</button>
           <button type="button" data-ctype="gear">Gear</button>
@@ -1820,6 +1825,11 @@
           </div>
           <div class="cr-label">Accent color</div>
           <div class="swatches" id="crAccentSwatches"></div>
+          <div class="field" style="margin-top:.8rem">
+            <label for="crClothFile">Upload a picture for this shirt / pants</label>
+            <input id="crClothFile" type="file" accept="image/*" />
+          </div>
+          <p class="prof-note" id="crClothImgNote" hidden style="margin:.2rem 0 0">Using your uploaded picture — it covers the shirt / pants instead of the pattern. Pick a pattern above to switch back.</p>
         </div>
         <div id="crDesignTee" hidden>
           <div class="cr-label">Art — decal, emoji, text, or draw your own</div>
@@ -1862,6 +1872,17 @@
             <div class="cr-label">Decal color</div>
             <div class="swatches" id="crDecalColorSwatches"></div>
           </div>
+        </div>
+        <div id="crDesignDecal" hidden>
+          <div class="cr-label">Decal picture — upload your own image</div>
+          <div class="field">
+            <label for="crDecalFile">Upload an image</label>
+            <input id="crDecalFile" type="file" accept="image/*" />
+          </div>
+          <div id="crDecalPrevWrap" hidden style="margin:.4rem 0">
+            <img id="crDecalPrev" alt="Your decal preview" style="max-width:180px;max-height:180px;border-radius:10px;border:1px solid var(--line);background:#fff" />
+          </div>
+          <p class="prof-note" style="margin:.2rem 0 0">A decal is a picture you can use anywhere: pick it as the art on a T-shirt in the designer, or stick it on a part in Studio (Parts tab → Decals). It sells in the Shop like any other custom item — 25 Coins to upload, you earn 70% of each sale.</p>
         </div>
         <div id="crDesignShape" hidden>
           <div class="cr-label" id="crShapeLabel">Shape</div>
@@ -2076,7 +2097,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.26";
+    window.BLOX_VERSION = "2026-11-30.27";
     /* ================= Config (server.js / .env injection points) ================= */
     /* BLOX_CONFIG injected by server.js (PORT/HOST/APP_NAME/STARTING_ROBUX/SITE_URL from .env) */
     window.BLOX_ENV = window.BLOX_CONFIG || { APP_NAME: "Blox", STARTING_ROBUX: 1200, SITE_URL: "" };
@@ -4191,7 +4212,7 @@
         shirt:"none", pants:"none", tshirt:"none", dress:"none",
         helmet:"none", chest:"none", shoulders:"none", gauntlets:"none", boots:"none",
         accFace:"none", accEars:"none", accNeck:"none", accBack:"none", accHands:"none",
-        owned:["none"], ownedFaces:["smile"], ownedGear:["none"], ownedShirts:[], ownedPants:[], ownedTshirts:[], ownedDresses:[], ownedArmory:[], ownedAcc:[],
+        owned:["none"], ownedFaces:["smile"], ownedGear:["none"], ownedShirts:[], ownedPants:[], ownedTshirts:[], ownedDresses:[], ownedArmory:[], ownedAcc:[], ownedDecals:[],
         ownedEmotes:[], ownedWalks:[],
         package:"none", ownedPackages:[], deactivated:false,
       body:"classic", bodyParts:{ head:"classic", torso:"classic", armL:"classic", armR:"classic", legL:"classic", legR:"classic" },
@@ -4231,6 +4252,7 @@
       if (!u.ownedPants) u.ownedPants = [];
       if (!u.tshirt) u.tshirt = "none";
       if (!u.ownedTshirts) u.ownedTshirts = [];
+      if (!Array.isArray(u.ownedDecals)) u.ownedDecals = []; /* .27: decals you own */
       if (!u.bodyType) u.bodyType = "boy";
       if (!u.dress) u.dress = "none";
       if (!u.ownedDresses) u.ownedDresses = [];
@@ -4348,7 +4370,7 @@
         helmet: u.helmet || "none", chest: u.chest || "none", shoulders: u.shoulders || "none", gauntlets: u.gauntlets || "none", boots: u.boots || "none",
         accFace: u.accFace || "none", accEars: u.accEars || "none", accNeck: u.accNeck || "none", accBack: u.accBack || "none", accHands: u.accHands || "none",
         owned: u.owned, ownedFaces: u.ownedFaces, ownedGear: u.ownedGear,
-        ownedShirts: u.ownedShirts, ownedPants: u.ownedPants, ownedTshirts: u.ownedTshirts, ownedDresses: u.ownedDresses || [], ownedArmory: u.ownedArmory || [], ownedAcc: u.ownedAcc || [],
+        ownedShirts: u.ownedShirts, ownedPants: u.ownedPants, ownedTshirts: u.ownedTshirts, ownedDresses: u.ownedDresses || [], ownedArmory: u.ownedArmory || [], ownedAcc: u.ownedAcc || [], ownedDecals: u.ownedDecals || [],
         ownedEmotes: u.ownedEmotes || [], ownedWalks: u.ownedWalks || [],
         ownedBodies: u.ownedBodies || ["classic"], ownedHairs: u.ownedHairs || ["bacon"],
         package: u.package || "none", ownedPackages: u.ownedPackages || [], deactivated: !!u.deactivated,
@@ -4374,7 +4396,7 @@
       u.beaten = data.beaten || {};
       if (data.colors) u.colors = data.colors;
       ["face","hat","gear","hair","walkStyle","bodyType","shirt","pants","tshirt","dress","helmet","chest","shoulders","gauntlets","boots","accFace","accEars","accNeck","accBack","accHands","package","body","avatarHeight"].forEach(function(k){ if (data[k]) u[k] = data[k]; });
-      ["owned","ownedFaces","ownedGear","ownedShirts","ownedPants","ownedTshirts","ownedDresses","ownedArmory","ownedAcc","ownedEmotes","ownedWalks","ownedPackages","ownedBodies","ownedHairs"].forEach(function(k){ if (Array.isArray(data[k])) u[k] = data[k]; });
+      ["owned","ownedFaces","ownedGear","ownedShirts","ownedPants","ownedTshirts","ownedDresses","ownedArmory","ownedAcc","ownedDecals","ownedEmotes","ownedWalks","ownedPackages","ownedBodies","ownedHairs"].forEach(function(k){ if (Array.isArray(data[k])) u[k] = data[k]; });
       u.deactivated = !!data.deactivated;
       if (data.faceParts && typeof data.faceParts === "object") u.faceParts = { eyes: data.faceParts.eyes || "round", mouth: data.faceParts.mouth || "smile", brows: data.faceParts.brows || "none" };
       if (typeof data.hairColor === "string") u.hairColor = data.hairColor;
@@ -4574,7 +4596,8 @@
          places keep their own passes (they live on the place, not here). */
       if (u.gamePasses) DELETED_50_IDS.forEach(function(gid){ if (u.gamePasses[gid]){ delete u.gamePasses[gid]; changed = true; } });
       /* .26: Jeffery owns every player-made avatar item too (hats, faces,
-         gear, shirts, pants, T-shirts, accessories) — the custom-item grant. */
+         gear, shirts, pants, T-shirts, accessories) — the custom-item grant.
+         .27: decals ride the same loop through ownedListFor (ownedDecals). */
       (typeof CUSTOM_ITEMS !== "undefined" ? CUSTOM_ITEMS : []).forEach(function(it){
         var _list = it.type === "acc" ? u.ownedAcc : ownedListFor(u, it.type);
         if (Array.isArray(_list) && _list.indexOf(it.id) < 0){ _list.push(it.id); changed = true; }
@@ -4595,6 +4618,7 @@
       if (!Array.isArray(p.ui)) p.ui = [];
       if (!Array.isArray(p.scripts)) p.scripts = [];
       if (!Array.isArray(p.passes)) p.passes = []; /* creator game passes, made on the Create page */
+      if (!Array.isArray(p.parts)) p.parts = []; else prunePlaceParts(p); /* .27: the count only ever sees real placed parts — stale / duplicate / malformed entries are dropped or repaired here, on every load */
       if (typeof p.createdAt === "undefined") p.createdAt = null;
       if (typeof p.updatedAt === "undefined") p.updatedAt = null;
       if (p.createdAt == null && p.updatedAt != null) p.createdAt = p.updatedAt; /* places from before the dates system: their first update stands in for the creation date */
@@ -4759,8 +4783,9 @@
 
     function itemDocData(it){
       var design = {};
-      if (it.type === "shirt" || it.type === "pants"){ design.base = it.base; design.accent = it.accent; design.style = it.style; }
-      else if (it.type === "tshirt"){ design.bg = it.bg; if (it.img) design.img = it.img; if (it.emoji) design.emoji = it.emoji; if (it.text){ design.text = it.text; design.textColor = it.textColor; } if (!it.img && !it.emoji && !it.text){ design.decal = it.decal; design.decalColor = it.decalColor; } }
+      if (it.type === "shirt" || it.type === "pants"){ design.base = it.base; design.accent = it.accent; design.style = it.style; if (it.img) design.img = it.img; /* .27: uploaded picture */ }
+      else if (it.type === "tshirt"){ design.bg = it.bg; if (it.img) design.img = it.img; if (it.emoji) design.emoji = it.emoji; if (it.text){ design.text = it.text; design.textColor = it.textColor; } if (it.decalImg) design.decalImg = it.decalImg; /* .27: an uploaded decal as the art */ if (!it.img && !it.emoji && !it.text && !it.decalImg){ design.decal = it.decal; design.decalColor = it.decalColor; } }
+      else if (it.type === "decal"){ if (it.img) design.img = it.img; } /* .27 */
       else { design.shape = it.shape; design.color = it.color; if (it.slot) design.slot = it.slot; if (it.emoji) design.emoji = it.emoji; }
       return { creatorUid: S.user ? S.user.uid : (it.creatorUid || ""), creatorUsername: it.creator || "",
                type: it.type, name: it.name, price: it.price, design: design, createdAt: fbTs() };
@@ -5327,7 +5352,7 @@
       u.coins = (u.coins || 0) + (g.coins || 0);
       u.earnedTotal = (u.earnedTotal || 0) + (g.earnedTotal || 0);
       u.creatorEarned = Math.max(u.creatorEarned || 0, g.creatorEarned || 0);
-      ["owned","ownedFaces","ownedGear","ownedShirts","ownedPants","ownedTshirts","ownedDresses","ownedArmory","ownedAcc","ownedEmotes","ownedWalks","ownedPackages","ownedBodies","ownedHairs","likedGames","favGames"].forEach(function(k){
+      ["owned","ownedFaces","ownedGear","ownedShirts","ownedPants","ownedTshirts","ownedDresses","ownedArmory","ownedAcc","ownedDecals","ownedEmotes","ownedWalks","ownedPackages","ownedBodies","ownedHairs","likedGames","favGames"].forEach(function(k){
         u[k] = unionInto(u[k], g[k]);
       });
       /* .25 outfits merge slot-wise — a guest outfit fills an EMPTY slot only,
@@ -6706,16 +6731,19 @@
         return u.ownedArmory;
       }
       if (type === "acc"){ if (!u.ownedAcc) u.ownedAcc = []; return u.ownedAcc; }
+      if (type === "decal"){ if (!u.ownedDecals) u.ownedDecals = []; return u.ownedDecals; } /* .27 */
       return type === "hat" ? u.owned : type === "face" ? u.ownedFaces : type === "gear" ? u.ownedGear :
              type === "shirt" ? u.ownedShirts : type === "pants" ? u.ownedPants : u.ownedTshirts;
     }
     function equippedId(u, type, item){
       if (type === "acc") return equippedAcc(u, (item && item.slot) || "face"); /* .26: accessories live in per-slot fields, not one slot */
       if (type === "helmet" || type === "chest" || type === "shoulders" || type === "gauntlets" || type === "boots") return equippedArmory(u, type);
+      if (type === "decal") return ""; /* .27: decals aren't worn — they go on T-shirts and Studio parts */
       return type === "hat" ? u.hat : type === "face" ? u.face : type === "gear" ? u.gear :
              type === "shirt" ? u.shirt : type === "pants" ? u.pants : u.tshirt;
     }
     function equipItem(u, type, id, slot){
+      if (type === "decal") return; /* .27: decals aren't worn */
       if (type === "acc"){ var _sl = slot || (customById(id) || {}).slot || "face"; u[accField(_sl)] = id; return; } /* .26: accessories equip into their own slot field */
       if (type === "helmet" || type === "chest" || type === "shoulders" || type === "gauntlets" || type === "boots"){ u[armoryField(type)] = id; return; }
       if (type === "hat") u.hat = id; else if (type === "face") u.face = id; else if (type === "gear") u.gear = id;
@@ -6732,6 +6760,7 @@
       if (item.type === "shirt") return shirtSVG(item.id);
       if (item.type === "pants") return pantsSVG(item.id);
       if (item.type === "acc") return accSVG(item.id); /* .26 */
+      if (item.type === "decal") return decalItemSVG(item); /* .27 */
       return tshirtSVG(item.id);
     }
     /* A purchase of a player-made item: the buyer (me) writes the sale doc;
@@ -7420,7 +7449,7 @@
           recordSale(it, S.user.name);
           updateCoins(); renderShop(); toast("You got the " + it.name + "!");
         },
-        onEquip: function(){ equipItem(S.user, it.type, it.id); renderShop(); },
+        onEquip: function(){ if (it.type === "decal"){ toast("Decals aren't worn — pick one as T-shirt art in Create, or stick it on a part in Studio (Parts tab → Decals)."); return; } equipItem(S.user, it.type, it.id); renderShop(); },
         onUnequip: function(){ unequipItem(S.user, it.type, it.slot); renderShop(); toast(it.name + " removed."); }
       });
     }
@@ -7753,23 +7782,24 @@
        The draft lives in DRAFT_ITEM so every renderer (2D art + 3D) can find it
        through the normal byId lookups while the form is open. */
     var CR = { type:"shirt", base:"#e5484d", accent:"#eef1f6", pattern:"solid",
-               bg:"#eef1f6", decal:"star", decalColor:"#f5b301", img:null,
+               bg:"#eef1f6", decal:"star", decalColor:"#f5b301", img:null, clothImg:null, decalImg:null, /* .27 */
                shape:"cap", color:"#e5484d",
                artKind:"decal", emoji:null, text:"", textColor:"#26221f", drawColor:"#26221f",
                accSlot:"face", accShape:"glasses", accColor:"#23252b" };
-    var CR_TYPE_LABEL = { shirt:"Shirt", pants:"Pants", tshirt:"T-Shirt", hat:"Hat", face:"Face", gear:"Gear", acc:"Accessory" };
+    var CR_TYPE_LABEL = { shirt:"Shirt", pants:"Pants", tshirt:"T-Shirt", decal:"Decal", hat:"Hat", face:"Face", gear:"Gear", acc:"Accessory" };
     function draftItem(){
       var price = parseInt($("crPrice").value, 10);
       if (!isFinite(price)) price = 25;
       var it = { id:"u_draft", type:CR.type, name: $("crName").value.trim() || "My Item",
                  price: Math.max(5, Math.min(500, price)), creator: S.user ? S.user.name : "", sales:0 };
-      if (CR.type === "shirt" || CR.type === "pants"){ it.base = CR.base; it.accent = CR.accent; it.style = CR.pattern; }
+      if (CR.type === "shirt" || CR.type === "pants"){ it.base = CR.base; it.accent = CR.accent; it.style = CR.pattern; if (CR.clothImg) it.img = CR.clothImg; /* .27: uploaded picture */ }
       else if (CR.type === "tshirt"){ it.bg = CR.bg;
         var _txt = ($("crText") ? $("crText").value : "").trim();
         if (CR.artKind === "emoji" && CR.emoji) it.emoji = CR.emoji;
         else if (CR.artKind === "text" && _txt){ it.text = _txt; it.textColor = CR.textColor; }
         else if (CR.artKind === "image" && CR.img) it.img = CR.img;
-        else { it.decal = CR.decal; it.decalColor = CR.decalColor; } }
+        else { var _cd = customById(CR.decal); if (_cd && _cd.type === "decal" && _cd.img) it.decalImg = _cd.img; /* .27: an uploaded decal as the art */ else { it.decal = CR.decal; it.decalColor = CR.decalColor; } } }
+      else if (CR.type === "decal"){ if (CR.decalImg) it.img = CR.decalImg; /* .27 */ }
       else if (CR.type === "acc"){ it.shape = CR.accShape; it.color = CR.accColor; it.slot = CR.accSlot; }
       else { it.shape = CR.shape; it.color = CR.color; if (CR.type === "face" && CR.emoji) it.emoji = CR.emoji; }
       return it;
@@ -7791,6 +7821,7 @@
       /* which design panel shows */
       $("crDesignCloth").hidden = !(CR.type === "shirt" || CR.type === "pants");
       $("crDesignTee").hidden = CR.type !== "tshirt";
+      $("crDesignDecal").hidden = CR.type !== "decal"; /* .27 */
       $("crDesignShape").hidden = !(CR.type === "hat" || CR.type === "face" || CR.type === "gear");
       $("crDesignAcc").hidden = CR.type !== "acc";
       $("crFaceEmojiPanel").hidden = CR.type !== "face";
@@ -7812,6 +7843,9 @@
       crSwatches($("crDecalColorSwatches"), BODY_COLORS, function(){ return CR.decalColor; }, function(c){ CR.decalColor = c; });
       crSwatches($("crShapeColorSwatches"), BODY_COLORS, function(){ return CR.color; }, function(c){ CR.color = c; });
       $("crImgNote").hidden = !CR.img;
+      $("crClothImgNote").hidden = !CR.clothImg; /* .27 */
+      var _dp = $("crDecalPrev");
+      if (_dp){ if (CR.decalImg){ _dp.src = CR.decalImg; $("crDecalPrevWrap").hidden = false; } else $("crDecalPrevWrap").hidden = true; } /* .27 */
       /* decal picker */
       var dg = $("crDecalGrid"); dg.innerHTML = "";
       DECALS.forEach(function(d){
@@ -7819,6 +7853,14 @@
         b.type = "button"; b.className = "pick-card" + (!CR.img && CR.decal === d.id ? " sel" : "");
         b.innerHTML = decalSVG(d.id, CR.decalColor) + '<span class="nm">' + d.name + '</span>';
         b.addEventListener("click", function(){ CR.decal = d.id; CR.img = null; CR.artKind = "decal"; $("crFile").value = ""; refreshCreator(); });
+        dg.appendChild(b);
+      });
+      /* .27: uploaded decals (yours and everyone else's) can be the T-shirt art too */
+      allDecals().forEach(function(dc){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "pick-card" + (!CR.img && CR.decal === dc.id ? " sel" : "");
+        b.innerHTML = '<img src="' + esc(dc.img || "") + '" alt="" style="width:44px;height:44px;object-fit:contain;border-radius:8px;background:#fff" /><span class="nm">' + esc(dc.name) + ' · by ' + esc(dc.creator || "player") + '</span>';
+        b.addEventListener("click", function(){ CR.decal = dc.id; CR.img = null; CR.artKind = "decal"; $("crFile").value = ""; refreshCreator(); });
         dg.appendChild(b);
       });
       /* shape picker */
@@ -7887,7 +7929,7 @@
       });
     });
     document.querySelectorAll("[data-pattern]").forEach(function(b){
-      b.addEventListener("click", function(){ CR.pattern = b.getAttribute("data-pattern"); refreshCreator(); });
+      b.addEventListener("click", function(){ CR.pattern = b.getAttribute("data-pattern"); CR.clothImg = null; /* .27: a pattern replaces the uploaded picture */ refreshCreator(); });
     });
     $("crName").addEventListener("input", refreshCreator);
     $("crPrice").addEventListener("input", refreshCreator);
@@ -7899,12 +7941,20 @@
     });
     $("crText").addEventListener("input", refreshCreator);
     $("crFile").addEventListener("change", function(){
-      var f = this.files && this.files[0];
-      if (!f) return;
-      if (f.size > 1500000){ $("crErr").textContent = "That image is too big — pick one under about 1.5 MB."; return; }
-      var r = new FileReader();
-      r.onload = function(){ CR.img = String(r.result); CR.artKind = "image"; refreshCreator(); };
-      r.readAsDataURL(f);
+      var self = this;
+      readUploadImage(self, function(small){ CR.img = small; CR.artKind = "image"; refreshCreator(); },
+        function(msg){ $("crErr").textContent = msg; });
+    });
+    /* .27: the same upload for shirts / pants and for decals */
+    $("crClothFile").addEventListener("change", function(){
+      var self = this;
+      readUploadImage(self, function(small){ CR.clothImg = small; refreshCreator(); toast("Your picture is on the shirt / pants — publish it to save it."); },
+        function(msg){ $("crErr").textContent = msg; });
+    });
+    $("crDecalFile").addEventListener("change", function(){
+      var self = this;
+      readUploadImage(self, function(small){ CR.decalImg = small; refreshCreator(); toast("Your decal is ready — publish it to save it."); },
+        function(msg){ $("crErr").textContent = msg; });
     });
     $("crPublish").addEventListener("click", function(){
       var err = $("crErr");
@@ -7912,6 +7962,7 @@
       if (name.length < 3){ err.textContent = "Give your item a name (at least 3 characters)."; return; }
       var price = parseInt($("crPrice").value, 10);
       if (!isFinite(price) || price < 5 || price > 500){ err.textContent = "Price must be between 5 and 500 Coins."; return; }
+      if (CR.type === "decal" && !CR.decalImg){ err.textContent = "Upload a picture for your decal first."; return; }
       if (!S.user){ err.textContent = "Log in first."; return; }
       if (S.user.coins < 25){ err.textContent = "Not enough Coins — play games to earn more (+5 per coin, +10 per win). Uploading costs 25 Coins and you have " + fmtCoins(S.user.coins) + "."; return; }
       err.textContent = "";
@@ -7936,7 +7987,7 @@
       saveProfile();
       closeCreator();
       toast("Uploaded! −25 Coins (non-refundable). Your " + it.name + " is in the Shop — you earn 70% (" + Math.floor(price * 0.7) + " Coins) every time it sells.");
-      S.stab = it.type === "shirt" ? "shirts" : it.type === "pants" ? "pants" : it.type === "tshirt" ? "tshirts" : it.type === "acc" ? "accessories" : it.type + "s";
+      S.stab = it.type === "shirt" ? "shirts" : it.type === "pants" ? "pants" : it.type === "tshirt" ? "tshirts" : it.type === "acc" ? "accessories" : it.type === "decal" ? "made" : it.type + "s"; /* .27: decals live in Player-made */
       show("shop");
     });
 
@@ -7961,6 +8012,8 @@
       else if (sh.style === "tux") inner += '<path d="M38 20 L50 44 L62 20 L62 78 L38 78 Z" fill="' + acc + '"/><path d="M44 24 L50 30 L56 24 L52 34 L48 34 Z" fill="#17181c"/><circle cx="50" cy="52" r="2.6" fill="#17181c"/><circle cx="50" cy="64" r="2.6" fill="#17181c"/>';
       else if (sh.style === "hawaii") inner += '<g fill="' + acc + '"><circle cx="40" cy="34" r="5"/><circle cx="62" cy="48" r="5"/><circle cx="42" cy="64" r="5"/></g><g fill="#ffe08a"><circle cx="40" cy="34" r="2.2"/><circle cx="62" cy="48" r="2.2"/><circle cx="42" cy="64" r="2.2"/></g><g fill="#3f9e4d"><ellipse cx="58" cy="30" rx="7" ry="3.4" transform="rotate(-24 58 30)"/><ellipse cx="38" cy="50" rx="7" ry="3.4" transform="rotate(20 38 50)"/><ellipse cx="60" cy="66" rx="7" ry="3.4" transform="rotate(-14 60 66)"/></g>';
       else inner += '<rect x="30" y="68" width="40" height="10" fill="rgba(0,0,0,.18)"/>';
+      /* .27: an uploaded picture covers the shirt front in the card art too */
+      if (sh.img) inner += '<image href="' + esc(sh.img) + '" x="30" y="20" width="40" height="58" preserveAspectRatio="xMidYMid slice"/>';
       return open + inner + '</svg>';
     }
     function pantsSVG(id){
@@ -7987,6 +8040,8 @@
         else if (pn.style === "galaxy") inner += '<g fill="#ffffff"><circle cx="38" cy="34" r="2"/><circle cx="61" cy="48" r="1.7"/><circle cx="39" cy="62" r="2.1"/><circle cx="62" cy="70" r="1.5"/></g><g fill="' + pacc + '"><circle cx="60" cy="28" r="2.2"/><circle cx="38" cy="48" r="1.6"/></g>';
         else inner += '<rect x="28" y="12" width="44" height="10" rx="4" fill="rgba(0,0,0,.25)"/>';
       }
+      /* .27: an uploaded picture covers the legs in the card art too */
+      if (pn.img) inner += '<image href="' + esc(pn.img) + '" x="30" y="18" width="40" height="62" preserveAspectRatio="xMidYMid slice"/>';
       return open + inner + '</svg>';
     }
     /* decal artwork, drawn in a 100x100 box — used by T-Shirt cards and the creator */
@@ -8034,6 +8089,8 @@
         inner += '<rect x="33" y="31" width="34" height="34" fill="' + (ts.bg || "#ffffff") + '"/><text x="50" y="52" text-anchor="middle" font-size="8" font-weight="bold" textLength="30" lengthAdjust="spacingAndGlyphs" fill="' + esc(ts.textColor || "#26221f") + '">' + esc(ts.text) + '</text>';
       } else if (ts.img){
         inner += '<rect x="33" y="31" width="34" height="34" fill="' + (ts.bg || "#ffffff") + '"/><image href="' + esc(ts.img) + '" x="33" y="31" width="34" height="34" preserveAspectRatio="xMidYMid slice"/>';
+      } else if (ts.decalImg){
+        inner += '<rect x="33" y="31" width="34" height="34" fill="' + (ts.bg || "#ffffff") + '"/><image href="' + esc(ts.decalImg) + '" x="33" y="31" width="34" height="34" preserveAspectRatio="xMidYMid slice"/>';
       } else {
         inner += '<rect x="33" y="31" width="34" height="34" fill="' + ts.bg + '"/><g transform="translate(36.5,34.5) scale(0.27)">' + decalSVGInner(ts.decal, ts.decalColor) + '</g>';
       }
@@ -8384,9 +8441,17 @@
     function shirtTexture(sh){
       var c = document.createElement("canvas"); c.width = c.height = 128;
       var g = c.getContext("2d");
-      g.fillStyle = sh.base; g.fillRect(0,0,128,128);
-      var acc = sh.accent || sh.stripe || "#ffffff";
-      if (sh.style === "stripes"){
+      var tex = new THREE.CanvasTexture(c);
+      function draw(){
+        g.clearRect(0, 0, 128, 128);
+        g.fillStyle = sh.base; g.fillRect(0,0,128,128);
+        /* .27: an uploaded picture covers the whole shirt instead of the pattern */
+        if (sh.img){
+          var e = decalImage(sh.img);
+          if (e.ready) drawCoverImage(g, e.img, 0, 0, 128, 128);
+        } else {
+        var acc = sh.accent || sh.stripe || "#ffffff";
+        if (sh.style === "stripes"){
         g.fillStyle = acc;
         for (var y = 12; y < 128; y += 26) g.fillRect(0, y, 128, 11);
       } else if (sh.style === "checkered"){
@@ -8447,13 +8512,26 @@
         g.fillStyle = "rgba(0,0,0,.18)"; g.fillRect(0, 114, 128, 14);
         g.fillStyle = "rgba(255,255,255,.15)"; g.fillRect(44, 34, 40, 34);
       }
-      return new THREE.CanvasTexture(c);
+        } /* end pattern (skipped when an uploaded picture covers the shirt) */
+        tex.needsUpdate = true;
+      }
+      draw();
+      if (sh.img && !decalImage(sh.img).ready) decalImage(sh.img).cbs.push(draw);
+      return tex;
     }
     function pantsTexture(pn, skin){
       var c = document.createElement("canvas"); c.width = c.height = 128;
       var g = c.getContext("2d");
-      g.fillStyle = pn.base; g.fillRect(0,0,128,128);
-      if (pn.style === "shorts"){
+      var tex = new THREE.CanvasTexture(c);
+      function draw(){
+        g.clearRect(0, 0, 128, 128);
+        g.fillStyle = pn.base; g.fillRect(0,0,128,128);
+        /* .27: an uploaded picture covers the whole pants instead of the pattern */
+        if (pn.img){
+          var e = decalImage(pn.img);
+          if (e.ready) drawCoverImage(g, e.img, 0, 0, 128, 128);
+        } else {
+        if (pn.style === "shorts"){
         g.fillStyle = skin; g.fillRect(0, 58, 128, 70);
         g.fillStyle = "rgba(0,0,0,.25)"; g.fillRect(0, 51, 128, 8);
       } else if (pn.style === "camo"){
@@ -8490,7 +8568,12 @@
       } else {
         g.fillStyle = "rgba(0,0,0,.25)"; g.fillRect(0, 0, 128, 12);
       }
-      return new THREE.CanvasTexture(c);
+        } /* end pattern (skipped when an uploaded picture covers the pants) */
+        tex.needsUpdate = true;
+      }
+      draw();
+      if (pn.img && !decalImage(pn.img).ready) decalImage(pn.img).cbs.push(draw);
+      return tex;
     }
     /* decal drawing on canvas — same designs as decalSVGInner, in a 100-box */
     var DECAL_PATHS = {
@@ -8604,6 +8687,80 @@
       }
       return e;
     }
+    /* ================= .27 IMAGE UPLOADS + DECALS =================
+       Uploaded pictures are downscaled to at most 512px on the long side
+       before they are stored (a phone photo becomes a small data URL, so
+       the item still fits in a Firestore doc and in a Save Code), then kept
+       in it.img — the same field the T-shirt upload already used. Shirts
+       and pants draw the picture cover-fit over the garment; T-shirts keep
+       using it.img as the chest print; decals are standalone items whose
+       picture can also be picked as T-shirt art or stuck on a Studio part. */
+    var UPLOAD_MAX_BYTES = 1500000; /* same 1.5 MB guard as the old T-shirt upload */
+    var UPLOAD_MAX_DIM = 512;
+    function drawCoverImage(g, img, x, y, w, h){
+      var iw = img.naturalWidth || img.width || 1, ih = img.naturalHeight || img.height || 1;
+      var sc = Math.max(w / iw, h / ih);
+      g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip();
+      g.drawImage(img, x + (w - iw * sc) / 2, y + (h - ih * sc) / 2, iw * sc, ih * sc);
+      g.restore();
+    }
+    function downscaleDataURL(dataUrl, maxDim, done){
+      var im = new Image();
+      im.onload = function(){
+        var iw = im.naturalWidth || 1, ih = im.naturalHeight || 1;
+        if (Math.max(iw, ih) <= maxDim){ done(dataUrl); return; }
+        var sc = maxDim / Math.max(iw, ih);
+        var c = document.createElement("canvas");
+        c.width = Math.max(1, Math.round(iw * sc)); c.height = Math.max(1, Math.round(ih * sc));
+        c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+        var mime = (dataUrl.indexOf("data:image/jpeg") === 0 || dataUrl.indexOf("data:image/jpg") === 0) ? "image/jpeg" : "image/png";
+        try { done(c.toDataURL(mime, 0.85)); } catch (e){ done(dataUrl); }
+      };
+      im.onerror = function(){ done(null); };
+      im.src = dataUrl;
+    }
+    /* read one picked file, guard the size, downscale, hand back a data URL */
+    function readUploadImage(input, onOk, onErr){
+      var f = input.files && input.files[0];
+      if (!f) return;
+      if (f.size > UPLOAD_MAX_BYTES){ if (onErr) onErr("That image is too big — pick one under about 1.5 MB."); input.value = ""; return; }
+      if (!/^image\//.test(f.type || "")){ if (onErr) onErr("That doesn\'t look like an image — pick a picture file (PNG or JPG)."); input.value = ""; return; }
+      var r = new FileReader();
+      r.onload = function(){
+        downscaleDataURL(String(r.result || ""), UPLOAD_MAX_DIM, function(small){
+          if (!small){ if (onErr) onErr("Couldn\'t read that picture — try a different one."); }
+          else if (onOk) onOk(small);
+          input.value = "";
+        });
+      };
+      r.onerror = function(){ if (onErr) onErr("Couldn\'t read that picture — try a different one."); input.value = ""; };
+      r.readAsDataURL(f);
+    }
+    function allDecals(){ return customItems("decal"); } /* .27 */
+    function decalItemSVG(item){
+      var open = '<svg class="face-art" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">';
+      if (!item || !item.img) return open + '<text x="50" y="58" text-anchor="middle" font-size="30" fill="#93a0c4">—</text></svg>';
+      return open + '<rect x="14" y="14" width="72" height="72" rx="14" fill="#ffffff"/>' +
+        '<image href="' + esc(item.img) + '" x="18" y="18" width="64" height="64" preserveAspectRatio="xMidYMid meet"/></svg>';
+    }
+    /* a decal texture for a Studio part face: a built-in symbol drawn on
+       canvas, or an uploaded picture loaded from its data URL. */
+    function decalFaceTexture(dec){
+      var c = document.createElement("canvas"); c.width = c.height = 128;
+      var g = c.getContext("2d");
+      var tex = new THREE.CanvasTexture(c);
+      if (dec.kind === "symbol" && dec.src){
+        g.clearRect(0, 0, 128, 128);
+        drawDecalCanvas(g, dec.src, 64, 64, 110, "#ffffff");
+        tex.needsUpdate = true;
+      } else if (dec.kind === "img" && dec.src){
+        var e = decalImage(dec.src);
+        if (e.ready) drawCoverImage(g, e.img, 0, 0, 128, 128);
+        else e.cbs.push(function(){ drawCoverImage(g, e.img, 0, 0, 128, 128); tex.needsUpdate = true; });
+        tex.needsUpdate = true;
+      }
+      return tex;
+    }
     /* a T-Shirt texture: just the printed patch — bg square + decal (or uploaded
        picture) — on a transparent canvas, so it sits on the chest over any shirt */
     function tshirtTexture(ts){
@@ -8630,6 +8787,9 @@
             g.drawImage(e.img, 64 - iw * sc / 2, 64 - ih * sc / 2, iw * sc, ih * sc);
             g.restore();
           }
+        } else if (ts.decalImg){
+          var e2 = decalImage(ts.decalImg);
+          if (e2.ready) drawCoverImage(g, e2.img, 12, 12, 104, 104);
         } else if (ts.decal){
           drawDecalCanvas(g, ts.decal, 64, 64, 88, ts.decalColor || "#26221f");
         }
@@ -8637,6 +8797,7 @@
       }
       draw();
       if (ts.img && !decalImage(ts.img).ready) decalImage(ts.img).cbs.push(draw);
+      if (ts.decalImg && !decalImage(ts.decalImg).ready) decalImage(ts.decalImg).cbs.push(draw);
       return tex;
     }
     function buildAvatarMesh(look){
@@ -10557,6 +10718,28 @@
         wgrp.userData.weaponVisual = true;
         mesh.add(wgrp);
         mesh.userData.weaponVisual = wgrp;
+      }
+      /* .27: a decal stuck on this part — a thin picture plane just off one
+         face, riding on the part so it moves, rotates and saves with it.
+         partMesh builds every part in the editor AND in play, so a decal
+         shows in both. */
+      if (p.decal && (p.decal.kind === "img" || p.decal.kind === "symbol") && p.decal.src){
+        var dec = p.decal;
+        var dFace = dec.face || "front";
+        var dSize = Math.max(0.2, Math.min(1, Number(dec.size) || 0.7));
+        var dOx = Number(dec.ox) || 0, dOy = Number(dec.oy) || 0;
+        var pw = p.sx, ph = p.sy, dpx = 0, dpy = 0, dpz = 0, drx = 0, dry = 0;
+        if (dFace === "top"){ pw = p.sx; ph = p.sz; dpy = p.sy / 2 + 0.06; drx = -Math.PI / 2; dpx = dOx; dpz = -dOy; }
+        else if (dFace === "back"){ dpz = -p.sz / 2 - 0.06; dry = Math.PI; dpx = -dOx; dpy = dOy; }
+        else if (dFace === "left"){ pw = p.sz; ph = p.sy; dpx = -p.sx / 2 - 0.06; dry = -Math.PI / 2; dpz = -dOx; dpy = dOy; }
+        else if (dFace === "right"){ pw = p.sz; ph = p.sy; dpx = p.sx / 2 + 0.06; dry = Math.PI / 2; dpz = dOx; dpy = dOy; }
+        else { dpz = p.sz / 2 + 0.06; dpx = dOx; dpy = dOy; }
+        var dmat = new THREE.MeshBasicMaterial({ map: decalFaceTexture(dec), transparent: true });
+        var dpl = new THREE.Mesh(new THREE.PlaneGeometry(pw * dSize, ph * dSize), dmat);
+        dpl.position.set(dpx, dpy, dpz);
+        dpl.rotation.set(drx, dry, 0);
+        dpl.userData.decalPlane = true;
+        mesh.add(dpl);
       }
       return mesh;
     }
@@ -17421,7 +17604,7 @@
         var el = document.createElement("article");
         el.className = "place-card";
         el.innerHTML = "<h3>" + esc(p.name) + "</h3>" +
-          '<div class="meta">' + p.parts.length + ' parts · ' + (p.plays||0) + ' plays</div>' +
+          '<div class="meta">' + placedPartsCount(p) + ' parts · ' + (p.plays||0) + ' plays</div>' +
           (function(){ var d = gameDates(p); return d.created ? '<div class="meta">📅 Created ' + fmtGameDate(d.created) + (d.updated ? ' · ↻ Updated ' + fmtGameDate(d.updated) : '') + '</div>' : ''; })() +
           (p.published ? '<div><span class="badge-pub">Published</span></div>' : '') +
           '<div class="row-btns">' +
@@ -17574,7 +17757,7 @@
       E = { place: place, renderer: renderer, scene: scene, cam: cam,
             meshes: new Map(), selected: null, helper: null, handles: [], uiSel: null,
             arrows: null, arrowMeshes: [],
-            multi: [], multiHelpers: {}, groupHelpers: {},
+            multi: [], multiHelpers: {}, groupHelpers: {}, pendingDecal: null, /* .27 */
             mode: "select", theta: 0.8, phi: 0.9, dist: 42, tx: 0, tz: 0,
             raf: 0, last: performance.now() };
       placeDefaults(place);
@@ -17583,6 +17766,7 @@
       sizeEditor();
       bindEditorInput(renderer.domElement);
       renderSelPanel();
+      renderEdDecalPicker(); /* .27 */
       edSettingsFill();
       renderEdUi();
       renderEdScripts();
@@ -17798,7 +17982,65 @@
         if (mesh){ var bh = new THREE.BoxHelper(mesh, 0xb26ae0); E.scene.add(bh); E.groupHelpers[m.id] = bh; }
       });
     }
-    function updatePartsCount(){ if (E) $("edPartsCount").textContent = "Parts: " + E.place.parts.length; }
+    /* ================= .27 PLACED-PARTS COUNT =================
+       Every Studio count now goes through placedPartsCount(): only real,
+       placed blocks/items in THIS game — one entry per part, with a known
+       type and an id. What used to inflate the number:
+       • stale entries in the saved parts array (duplicated ids — the
+         editor's mesh map holds one mesh per id, so the second copy never
+         rendered — plus entries with no id, no type, or an unknown type,
+         which are not editable parts at all) still counted in .length;
+       • Delete never saved, so a deleted part came back — and its count
+         with it — the next time the place loaded;
+       • the part-limit checks counted raw .length (and, when inserting a
+         model, raw specs.length — including specs of unknown types that
+         are skipped and never placed).
+       placeDefaults() now prunes the array on every load, so a bad entry
+       is repaired or dropped once and never counted again. Group members
+       are still individual parts (a 6-part group IS 6 parts), the
+       baseplate and spawn ARE placed parts, and My Toolbox rows keep
+       their own "N-piece model" label — a library model's size, not a
+       game count. */
+    function isPlacedPart(p){
+      return !!p && typeof p === "object" && typeof p.id === "string" && !!p.id &&
+        typeof p.type === "string" && !!PART_TYPES[p.type] &&
+        typeof p.x === "number" && isFinite(p.x) && typeof p.y === "number" && isFinite(p.y) &&
+        typeof p.z === "number" && isFinite(p.z);
+    }
+    function placedParts(place){
+      if (!place || !Array.isArray(place.parts)) return [];
+      var seen = {}, out = [];
+      place.parts.forEach(function(p){
+        if (!isPlacedPart(p) || seen[p.id]) return;
+        seen[p.id] = true; out.push(p);
+      });
+      return out;
+    }
+    function placedPartsCount(place){ return placedParts(place).length; }
+    function prunePlaceParts(place){
+      if (!place) return false;
+      if (!Array.isArray(place.parts)){ place.parts = []; return true; }
+      var good = [], seen = {}, changed = false;
+      place.parts.forEach(function(p){
+        if (!p || typeof p !== "object" || typeof p.id !== "string" || !p.id ||
+            typeof p.type !== "string" || !PART_TYPES[p.type] || seen[p.id]){ changed = true; return; }
+        seen[p.id] = true;
+        /* repair wobbly numbers from an old save instead of dropping the part */
+        var t = PART_TYPES[p.type];
+        if (typeof p.x !== "number" || !isFinite(p.x)){ p.x = 0; changed = true; }
+        if (typeof p.y !== "number" || !isFinite(p.y)){ p.y = (t.size[1] || 1) / 2 + 1; changed = true; }
+        if (typeof p.z !== "number" || !isFinite(p.z)){ p.z = 0; changed = true; }
+        if (typeof p.sx !== "number" || !isFinite(p.sx) || p.sx <= 0){ p.sx = t.size[0]; changed = true; }
+        if (typeof p.sy !== "number" || !isFinite(p.sy) || p.sy <= 0){ p.sy = t.size[1]; changed = true; }
+        if (typeof p.sz !== "number" || !isFinite(p.sz) || p.sz <= 0){ p.sz = t.size[2]; changed = true; }
+        if (typeof p.rot !== "number" || !isFinite(p.rot)) p.rot = 0;
+        if (typeof p.color !== "string" || !p.color) p.color = t.color;
+        good.push(p);
+      });
+      if (changed) place.parts = good;
+      return changed;
+    }
+    function updatePartsCount(){ if (E) $("edPartsCount").textContent = "Parts: " + placedPartsCount(E.place) + " / 500"; }
     function bindEditorInput(canvas){
       var ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
       var dragMode = null, lx = 0, ly = 0, startSX = 0, startRot = 0, rotAcc = 0;
@@ -17861,6 +18103,24 @@
           var sHit = pick(e);
           if (sHit && sHit.object.userData.part && sHit.object.userData.part !== E.selected) toggleEdMulti(sHit.object.userData.part);
           dragMode = null;
+          canvas.setPointerCapture(e.pointerId);
+          return;
+        }
+        if (E.pendingDecal){
+          /* .27: a picked decal sticks to the clicked part instead of selecting it */
+          var dHit = pick(e);
+          if (dHit && dHit.object.userData.part){
+            var dp = dHit.object.userData.part, pend = E.pendingDecal;
+            E.pendingDecal = null;
+            var note2 = $("edDecalNote"); if (note2) note2.textContent = "No decal picked — tap one above, then click a part.";
+            var attach = function(src){
+              dp.decal = { kind: pend.kind, src: src, face: (dp.decal && dp.decal.face) || "front", size: (dp.decal && dp.decal.size) || 0.7, ox: 0, oy: 0 };
+              refreshEdMesh(dp); selectPart(dp); renderEdDecalPicker(); savePlace(E.place);
+              toast("🖼️ Decal stuck on the " + (PART_TYPES[dp.type] ? PART_TYPES[dp.type].label : dp.type) + " — change its face or size in the panel on the right.");
+            };
+            if (pend.kind === "img") downscaleDataURL(pend.src, 256, function(small){ attach(small || pend.src); });
+            else attach(pend.src);
+          }
           canvas.setPointerCapture(e.pointerId);
           return;
         }
@@ -17995,7 +18255,7 @@
         b.innerHTML = '<span class="pal-chip" style="background:' + t.color + '"></span>' + t.label;
         b.addEventListener("click", function(){
           if (!E) return;
-          if (E.place.parts.length >= 500){ toast("Part limit reached (500)."); return; }
+          if (placedPartsCount(E.place) >= 500){ toast("Part limit reached (500)."); return; }
           var p = mkPart(key, Math.round(E.tx) + (Math.random()*4-2), 0, Math.round(E.tz) + (Math.random()*4-2));
           if (ED_SNAP){ p.x = Math.round(p.x * 2) / 2; p.z = Math.round(p.z * 2) / 2; } /* .25: inserted parts snap to 0.5 studs when Snap is on */
           if (ED_PICK_TOUCHED) p.color = ED_PICK;
@@ -18415,7 +18675,8 @@
     function insertTbSpecs(specs, scriptSpecs, label){
       if (!E) return;
       if (!specs || !specs.length){ toast("That model is empty."); return; }
-      if (E.place.parts.length + specs.length > 500){ toast("Not enough room — your place is near the 500 part limit."); return; }
+      var placeableSpecs = (specs || []).filter(function(s){ return s && PART_TYPES[s.type]; }); /* .27: specs of unknown types are skipped, so they must not eat the cap */
+      if (placedPartsCount(E.place) + placeableSpecs.length > 500){ toast("Not enough room — your place is near the 500 part limit."); return; }
       placeDefaults(E.place);
       var ox = Math.round(E.tx + Math.sin(E.theta) * 8), oz = Math.round(E.tz + Math.cos(E.theta) * 8);
       var created = [];
@@ -18430,6 +18691,7 @@
         if (s.anchored) np.anchored = true;
         if (s.canCollide === false) np.canCollide = false;
         if (s.material) np.material = s.material;
+        if (s.decal) np.decal = JSON.parse(JSON.stringify(s.decal)); /* .27 */
         E.place.parts.push(np); addEdMesh(np); created.push(np);
       });
       /* (.24) A picked model lands as a GROUP: every part shares one group
@@ -18477,6 +18739,39 @@
         ? n + (n === 1 ? " part" : " parts") + " selected — name it below and save it here to reuse in any place. Shift+click adds more parts to the group."
         : "Select a part in your place (hold Shift and click more parts to grab a whole group), give it a name, and save it here — then you can drop your own creations into any place.";
     }
+    /* ================= .27 Studio decals =================
+       Pick a decal in the Parts tab, then click a part — the decal sticks
+       to that part's face and saves with the place (it rides on the part
+       object, so it renders in the editor and in play through partMesh).
+       Select a part with a decal to change its face, size or offset, or
+       peel it off. Uploaded pictures are shrunk to 256px for the part
+       copy so a place doc stays well under the save size limit. */
+    var ED_DECAL_FACES = ["front", "back", "left", "right", "top"];
+    function edDecalChoices(){
+      var out = DECALS.map(function(d){ return { kind:"symbol", src:d.id, name:d.name, creator:"" }; });
+      allDecals().forEach(function(dc){ if (dc.img) out.push({ kind:"img", src:dc.img, name:dc.name, creator:dc.creator || "" }); });
+      return out;
+    }
+    function renderEdDecalPicker(){
+      var grid = $("edDecalGrid"); if (!grid || !E) return;
+      grid.innerHTML = "";
+      edDecalChoices().forEach(function(ch){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "pal-btn";
+        var art = ch.kind === "symbol"
+          ? '<span class="tb-ico">' + decalSVG(ch.src, "#f5b301") + '</span>'
+          : '<span class="tb-ico"><img src="' + esc(ch.src) + '" alt="" style="width:26px;height:26px;object-fit:contain;border-radius:6px;background:#fff" /></span>';
+        b.innerHTML = art + esc(ch.name) + (ch.creator ? ' <span style="color:var(--muted);font-size:.75rem">by ' + esc(ch.creator) + '</span>' : '');
+        b.addEventListener("click", function(){
+          E.pendingDecal = (E.pendingDecal && E.pendingDecal.kind === ch.kind && E.pendingDecal.src === ch.src) ? null : { kind:ch.kind, src:ch.src };
+          var note = $("edDecalNote");
+          if (note) note.textContent = E.pendingDecal ? "Decal picked: " + ch.name + " — click a part to stick it on." : "No decal picked — tap one above, then click a part.";
+          renderEdDecalPicker();
+        });
+        if (E.pendingDecal && E.pendingDecal.kind === ch.kind && E.pendingDecal.src === ch.src) b.classList.add("active");
+        grid.appendChild(b);
+      });
+    }
     function renderToolbox(){
       var wrap = $("tbCats");
       if (wrap && !wrap.dataset.built){
@@ -18506,7 +18801,7 @@
       mine.forEach(function(m){
         var row = document.createElement("div"); row.className = "tb-list-row";
         var info = document.createElement("span");
-        info.innerHTML = "🧩 <b>" + esc(m.name || "My Model") + "</b> · " + (m.parts ? m.parts.length : 0) + " parts";
+        info.innerHTML = "🧩 <b>" + esc(m.name || "My Model") + "</b> · " + (m.parts ? m.parts.length : 0) + "-piece model"; /* .27: a library model\'s size — not parts in this game */
         row.appendChild(info);
         var btns = document.createElement("span"); btns.style.display = "flex"; btns.style.gap = ".35rem";
         var ins = document.createElement("button"); ins.className = "btn btn-blue sm"; ins.type = "button"; ins.textContent = "Insert";
@@ -18541,6 +18836,7 @@
         if (p.anchored) sp.anchored = true;
         if (p.canCollide === false) sp.canCollide = false;
         if (p.material) sp.material = p.material;
+        if (p.decal) sp.decal = JSON.parse(JSON.stringify(p.decal)); /* .27 */
         return sp;
       });
       var idx = {}; sel.forEach(function(p, i){ idx[p.id] = i; });
@@ -18560,7 +18856,7 @@
     /* .25 Duplicate + Mirror — shared by the tool row and the selection panel */
     function duplicateSelected(){
       if (!E || !E.selected){ toast("Select a part first."); return; }
-      if (E.place.parts.length >= 500){ toast("Part limit reached (500)."); return; }
+      if (placedPartsCount(E.place) >= 500){ toast("Part limit reached (500)."); return; }
       var c = JSON.parse(JSON.stringify(E.selected)); c.id = uid(); c.x += 3; c.z += 3;
       delete c.group; /* a fresh copy starts ungrouped */
       E.place.parts.push(c); addEdMesh(c); selectPart(c); updatePartsCount(); savePlace(E.place);
@@ -18663,6 +18959,22 @@
               ? 'Group the ' + edSelectionParts().length + ' selected parts so they move as one.'
               : 'Not in a group. Shift+click more parts to select them, then group them to move them together.') + '</div>' +
             '<div class="side-btns"><button class="btn btn-blue sm" id="btnGroupSel" type="button"' + (edSelectionParts().length > 1 ? '' : ' disabled') + '>Group selected (' + edSelectionParts().length + ')</button></div>');
+      /* .27: decal section on the selected part — face, size, offset, remove */
+      if (p.decal){
+        var _dc = p.decal;
+        panel.innerHTML += '<div class="side-label">Decal on this part</div>' +
+          '<div class="sel-empty">' + (_dc.kind === "img" ? "🖼️ Your uploaded picture" : "✨ " + esc(decalById(_dc.src).name)) + ' — on the ' + esc(_dc.face || "front") + ' face</div>' +
+          '<div class="field"><label for="selDecalFace">Face</label><select id="selDecalFace" class="sel-mat">' +
+          ED_DECAL_FACES.map(function(fc){ return '<option value="' + fc + '"' + ((_dc.face || "front") === fc ? " selected" : "") + '>' + fc.charAt(0).toUpperCase() + fc.slice(1) + '</option>'; }).join("") + '</select></div>' +
+          '<div class="side-label">Decal size — <span id="selDecalSizeVal">' + Math.round((Number(_dc.size) || 0.7) * 100) + '%</span></div>' +
+          '<input class="sel-range" type="range" id="selDecalSize" min="20" max="100" step="5" value="' + Math.round((Number(_dc.size) || 0.7) * 100) + '" />' +
+          '<div class="side-label">Decal offset (studs)</div>' +
+          '<div class="sel-nums"><label>Across<input type="number" step="0.25" id="selDecalOX" value="' + (Number(_dc.ox) || 0) + '" /></label>' +
+          '<label>Up / down<input type="number" step="0.25" id="selDecalOY" value="' + (Number(_dc.oy) || 0) + '" /></label></div>' +
+          '<div class="side-btns"><button class="btn btn-red sm" id="btnDecalRemove" type="button">Remove decal</button></div>';
+      } else {
+        panel.innerHTML += '<div class="side-label">Decal</div><div class="sel-empty">No decal on this part — pick one in the Parts tab (Decals), then click this part again.</div>';
+      }
       var cg = $("edColors");
       ED_COLORS.forEach(function(c){
         var b = document.createElement("button");
@@ -18766,10 +19078,38 @@
         toast("Ungrouped — the " + n + " parts move on their own again.");
       });
       $("btnDel").addEventListener("click", function(){
-        E.place.parts = E.place.parts.filter(function(x){ return x.id !== p.id; });
-        var m = E.meshes.get(p.id); if (m) E.scene.remove(m);
-        E.meshes.delete(p.id); removeEdMulti(p); selectPart(null); updatePartsCount();
+        /* .27: delete the selected part AND any Shift-selected parts, then
+           save at once — the old handler never saved, so a deleted part
+           came back (and its count with it) the next time the place loaded. */
+        var doomed = edSelectionParts();
+        var doomedIds = {};
+        doomed.forEach(function(dp){ doomedIds[dp.id] = true; });
+        E.place.parts = placedParts(E.place).filter(function(x){ return !doomedIds[x.id]; });
+        doomed.forEach(function(dp){
+          var m = E.meshes.get(dp.id); if (m) E.scene.remove(m);
+          E.meshes.delete(dp.id); removeEdMulti(dp);
+        });
+        /* scripts stuck to a deleted part are orphaned — drop them too */
+        if (E.place.scripts) E.place.scripts = E.place.scripts.filter(function(sc){ return !sc.partId || !doomedIds[sc.partId]; });
+        selectPart(null); updatePartsCount(); savePlace(E.place);
+        if (typeof renderEdScripts === "function") renderEdScripts();
+        toast("Deleted " + doomed.length + (doomed.length === 1 ? " part." : " parts."));
       });
+      /* .27: decal controls — face / size / offset / remove, all saved with the place */
+      var _df = $("selDecalFace");
+      if (_df) _df.addEventListener("change", function(){ p.decal.face = _df.value; refreshEdMesh(p); savePlace(E.place); renderSelPanel(); });
+      var _ds = $("selDecalSize");
+      if (_ds){
+        _ds.addEventListener("input", function(){ p.decal.size = (parseInt(_ds.value, 10) || 70) / 100; var _lv = $("selDecalSizeVal"); if (_lv) _lv.textContent = _ds.value + "%"; refreshEdMesh(p); });
+        _ds.addEventListener("change", function(){ savePlace(E.place); });
+      }
+      function _decOff(id, key){
+        var el = $(id); if (!el) return;
+        el.addEventListener("change", function(){ var v = parseFloat(el.value); if (!isFinite(v)) { renderSelPanel(); return; } p.decal[key] = Math.max(-2, Math.min(2, Math.round(v * 4) / 4)); refreshEdMesh(p); savePlace(E.place); renderSelPanel(); });
+      }
+      if (p.decal){ _decOff("selDecalOX", "ox"); _decOff("selDecalOY", "oy"); }
+      var _dr = $("btnDecalRemove");
+      if (_dr) _dr.addEventListener("click", function(){ delete p.decal; refreshEdMesh(p); savePlace(E.place); renderSelPanel(); toast("Decal peeled off."); });
     }
     /* ================= Studio tabs ================= */
     document.querySelectorAll("[data-edtab]").forEach(function(b){
@@ -19020,15 +19360,16 @@
       placeDefaults(E.place);
       var pl = E.place;
       var ps = $("scPart"), cur = ps.value;
-      ps.innerHTML = pl.parts.map(function(p, i){ return '<option value="' + p.id + '">' + esc(partLabel(p, i)) + '</option>'; }).join("");
+      var _pp = placedParts(pl); /* .27: only real placed parts can be scripted */
+      ps.innerHTML = _pp.map(function(p, i){ return '<option value="' + p.id + '">' + esc(partLabel(p, i)) + '</option>'; }).join("");
       if (cur) ps.value = cur;
       var list = $("edScriptList"); list.innerHTML = "";
       if (!pl.scripts.length) list.innerHTML = '<p class="sel-empty">No scripts yet — add one below.</p>';
       pl.scripts.forEach(function(sc){
         var pi = -1;
-        for (var i = 0; i < pl.parts.length; i++) if (pl.parts[i].id === sc.partId) pi = i;
+        for (var i = 0; i < _pp.length; i++) if (_pp[i].id === sc.partId) pi = i;
         var row = document.createElement("div"); row.className = "sc-list-row";
-        row.innerHTML = "<span>" + esc(describeScript(sc, pi >= 0 ? partLabel(pl.parts[pi], pi) : "a part")) + "</span>";
+        row.innerHTML = "<span>" + esc(describeScript(sc, pi >= 0 ? partLabel(_pp[pi], pi) : "a part")) + "</span>";
         var del = document.createElement("button"); del.className = "btn btn-red sm"; del.type = "button"; del.textContent = "✕";
         del.addEventListener("click", function(){
           pl.scripts = pl.scripts.filter(function(x){ return x.id !== sc.id; });
@@ -19107,7 +19448,7 @@
     });
     $("btnPublish").addEventListener("click", function(){
       if (!E) return;
-      var hasSpawn = E.place.parts.some(function(p){ return p.behavior === "spawn"; });
+      var hasSpawn = placedParts(E.place).some(function(p){ return p.behavior === "spawn"; });
       if (!hasSpawn){ toast("Add a Spawn part first — players need somewhere to start."); return; }
       if (E.place.published){
         savePlaceNow(E.place);
@@ -19171,7 +19512,7 @@
         row.style.cssText = "display:flex;align-items:center;gap:.5rem;flex-wrap:wrap";
         var nm = document.createElement("span");
         nm.style.cssText = "flex:1;font-weight:700;text-align:left";
-        nm.textContent = pl.name + (E && pl.id === E.place.id ? " (open now)" : "") + " · " + (pl.parts ? pl.parts.length : 0) + " parts";
+        nm.textContent = pl.name + (E && pl.id === E.place.id ? " (open now)" : "") + " · " + placedPartsCount(pl) + " parts";
         var b = document.createElement("button");
         b.type = "button"; b.className = "btn btn-blue sm"; b.textContent = "Open";
         if (E && pl.id === E.place.id) b.disabled = true;
