@@ -962,7 +962,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.58</p>
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.59</p>
         </div>
       </div>
     </section>
@@ -1538,7 +1538,7 @@
           <div class="place-grid" id="placeList"></div>
         </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.58</span></footer>
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.59</span></footer>
     </div>
 
     <!-- ======================= EDITOR ======================= -->
@@ -2475,7 +2475,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.58"; /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
+    window.BLOX_VERSION = "2026-11-30.59"; /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
        .49 Dad fixes (from the .47 live play-test): the staircase is unmissable now (red-carpet steps, handrail, runner rug, glowing newel, floating STAIRS sign), the laundry doorway is widened to 2.8 with the washer + dryer facing it, and the camera raises over furniture / fades occluders / only hides the avatar inside-the-head close instead of filling the screen with wall.
        .49 99 Nights fixes: bot rescues are paced (player finds a site first, or one bot rescue per day from day 2), rescued children's tags say HOME SAFE, holding E by a pine chops it down (with the chop prompt + progress), chop power respects axe/class again, owls are repelled by firelight, and the 99 Nights byline reads BLOX on the card and the detail page alike.
        .49 Blade Ball fixes (from the .48 live play-test): the block window is widened and a block pressed while the ball closes in stays live until it arrives (deflect verified end-to-end), the Block READY pill is a real clickable button on desktop, a player elimination no longer ends the round — in Solo Practice the round ends there and the eliminated player returns to the lobby instead of auto-starting the next round; the winner is named in chat + banner with +10 Coins to the winning player/team.
@@ -2597,7 +2597,7 @@
        boundaries hide it (and cancel its timer). */
     function hideToast(){
       clearTimeout(toastTimer);
-      var t = $("toast"); if (t) t.classList.remove("show");
+      var t = $("toast"); if (t){ t.classList.remove("show"); t.textContent = ""; /* .59 W2: the stale "You're out" / badge text lingered in the DOM node across games (invisible, but present). The #toast element itself must stay — toast() writes $("toast").textContent and would throw on a removed node — so the node is kept and its text cleared instead. */ }
     }
     function fmtTime(s){ s = Math.max(0, Math.floor(s)); return Math.floor(s/60) + ":" + String(s%60).padStart(2,"0"); }
     function uid(){ return "id" + Math.random().toString(36).slice(2,9) + Date.now().toString(36); }
@@ -15651,7 +15651,23 @@
          size at any distance: 0.24 x 0.075 is ~6% of viewport height,
          the same as the old label seen from ~11 studs. Only the Dad
          room signs opt in; other labels keep world size. */
-      if (fixed){ sp.material.sizeAttenuation = false; sp.scale.set(0.24, 0.075, 1); }
+      /* .59 W2: fixed labels are depth-tested now. .58 kept depthTest:false
+         ("signs stay visible through walls, as designed") — but a fixed-size
+         label never shrinks with distance, so every sign in the house piled
+         onto the same few screen pixels from the front yard / kitchen /
+         landing (live .58: LAUNDRY/WASHER/DRYER garble, BEDROOM/BATHROOM/mood
+         pile-up; sim-labels59.js measures up to 25,846 px^2). With depthTest
+         on, a sign draws only on a real sightline: visible in its own room
+         and through its own door gap, hidden through walls from outside.
+         Accepted cost: the STAIRS sign no longer shows from the porch (the
+         front wall occludes it) — it appears once the camera is inside, and
+         the red-carpet stairs + runner + newel still mark the way. No
+         STAIRS exception: a through-wall STAIRS sign still overlapped
+         MOOD/DAD from spawn (2,554 px^2) and the LAUNDRY sign from the
+         laundry room, so all 8 signs are depth-tested. Fixed size is
+         unchanged (0.24 x 0.075, ~6% viewport height); world-size labels
+         keep depthTest:false. */
+      if (fixed){ sp.material.sizeAttenuation = false; sp.material.depthTest = true; sp.scale.set(0.24, 0.075, 1); }
       else sp.scale.set(2.6, 0.81, 1);
       return sp;
     }
@@ -16703,11 +16719,14 @@
         if (e.button === 2 && document.pointerLockElement) document.exitPointerLock();
       });
       canvas.addEventListener("contextmenu", function(e){ e.preventDefault(); });
-      /* scroll wheel zooms the camera — all the way in switches to first-person */
+      /* scroll wheel zooms the camera — two-stage first-person (.59 W1): scrolling in stops at cd 0.6 (closest third-person zoom, avatar huge but visible); a further deliberate scroll-in enters first-person. */
       canvas.addEventListener("wheel", function(e){
         if (!P) return;
         e.preventDefault();
-        P.camDist = Math.max(0, Math.min(16, (P.camDist == null ? 10.5 : P.camDist) + e.deltaY * 0.012));
+        var cd59 = (P.camDist == null ? 10.5 : P.camDist);
+        var nx59 = cd59 + e.deltaY * 0.012;
+        if (cd59 > 0.6 && nx59 < 0.6) nx59 = 0.6; /* .59 W1: stop at the closest third-person zoom instead of jumping 0.9 -> 0 (clamped) into first-person, where the avatar vanishes (live .58 kitchen counter: the room caps the camera at 3.59 for cd 10.5..4.5, so the user scrolls 5-6 notches with no feedback, then one more notch drops into first-person). */
+        P.camDist = Math.max(0, Math.min(16, nx59));
       }, { passive: false });
       var stick = $("stick"), knob = $("stickKnob"), sid = null;
       stick.onpointerdown = function(e){ e.preventDefault(); sid = e.pointerId; try { stick.setPointerCapture(sid); } catch(err){} moveStick(e); };
@@ -18100,7 +18119,22 @@
            ceiling (roof2 upstairs caps it at ~2.9), and the old code
            compared the claimed dist, then walked it down below best. */
         var overG56 = guarantee56(over);
-        if (overG56.dist > best.dist && segClear58(hx, hy, hz, overG56.x, overG56.y, overG56.z)){ best = overG56; if (overG56.dist >= 1.5) overWon58 = true; /* .58 P11: only a REAL diagonal counts — a lens that started inside a part (wallpress frontE: diagonal lens inside the main roof, guarantee walked it down to 0.46, lens inside the head box) must NOT block the steep fallback. */ } /* .58: + segClear58 — the lens must not sit across a wall from the head (live .57 landing: the diagonal lens ended up outside the house behind the back wall, the avatar visible only through the faded wall, surfEff 0.78, direct 0). */
+        if (overG56.dist > best.dist && overG56.dist >= 2.0 && segClear58(hx, hy, hz, overG56.x, overG56.y, overG56.z)){ best = overG56; overWon58 = true; /* .59 D1: a walked-down diagonal is only adopted at >= 2.0 (P11's 1.5 floor raised) — below that it is a close-up, not a diagonal (topstep yaw 5.76: straight diagonal walked down to 1.56, head 0.64 of frame at every cd; 5.50: 1.86). A sub-2.0 diagonal must not block the steep fallback. */ /* .58 P11: only a REAL diagonal counts — a lens that started inside a part (wallpress frontE: diagonal lens inside the main roof, guarantee walked it down to 0.46, lens inside the head box) must NOT block the steep fallback. */ } /* .58: + segClear58 — the lens must not sit across a wall from the head (live .57 landing: the diagonal lens ended up outside the house behind the back wall, the avatar visible only through the faded wall, surfEff 0.78, direct 0). */
+      }
+      if (blocked58 && best.dist < 2.0 && !overWon58){ /* .59 D2: SWUNG diagonals — only when the straight diagonal ALMOST worked: it was walked down below 2.0 but its segment stayed clear (topstep 5.76: overG 1.56 seg true; 5.50: 1.86 seg true). Then a swung version of the same diagonal (yaw +/-0.6/+/-1.2, the existing swing cap — no control inversion) can clear the wall the straight one hit. When the straight diagonal fully failed (seg false — the landing, the NE corner, step7 yaw 0), the steep fallback is the right answer and D2 does not run. */
+        /* Recompute the straight diagonal walked-down lens: D2 runs only when it almost worked (see the gate comment above). */
+        var ox59s = px - Math.sin(yaw) * 2.0, oz59s = pz - Math.cos(yaw) * 2.0;
+        var over59s = { x: ox59s, y: py + 3.6, z: oz59s, dist: Math.hypot(1.9, 2.0) };
+        var overG59s = guarantee56(over59s);
+        if (overG59s.dist < 2.0 && segClear58(hx, hy, hz, overG59s.x, overG59s.y, overG59s.z)){
+          var swings59 = [0.6, -0.6, 1.2, -1.2];
+          for (var s59 = 0; s59 < swings59.length; s59++){
+            var y59 = yaw + swings59[s59];
+            var over59 = { x: px - Math.sin(y59) * 2.0, y: py + 3.6, z: pz - Math.cos(y59) * 2.0, dist: Math.hypot(1.9, 2.0) };
+            var overG59 = guarantee56(over59);
+            if (overG59.dist > best.dist && overG59.dist >= 2.0 && segClear58(hx, hy, hz, overG59.x, overG59.y, overG59.z)){ best = overG59; overWon58 = true; }
+          }
+        }
       }
       if (blocked58 && best.dist < 2.5 && !overWon58 && (best.dist < 1.5 || (best.y - hy) < 0.2 || (best.y - hy) / best.dist > 0.7)){ /* .58 P10: the steep only replaces a same-side shot that is actually bad — flat/at head height (lens within 0.2 of the head: the counter level 1.64, head 0.485), essentially at the head (< 1.5), or looking down so steeply at close range that the furniture hides the avatar's legs (elevation ratio > 0.7, ~44 deg: counter pitch 0.8/1.2, region 0.41). A slightly-down same-side shot (landing yaw 5.76 swing 1.72 at 17 deg, region 0.472, avatar 19% of frame) is kept. */ /* .58: STEEP fallback — the diagonal overhead was rejected by segClear58 (its segment crosses a wall) or came back short, and every same-side march is essentially at the head (best < 1.5): the avatar is wedged in a corner (landingE, best 0.45). The old steep overhead (0.35 off the vertical, py + 5.0) is the last resort: its segment goes nearly straight up through the roof, which the dollhouse hiding makes invisible while the player is inside, so segClear58 passes it; the avatar shows top-down, small but fully visible (stock .57 landingE: region 0.306, surf 1.0) — better than a 0.45-stud lens with the head filling the frame. The 2.0 gate + overWon58 keep it from replacing a good diagonal (topstep 2.26, adopted) or a good swing (landing 2.39, above 2.0); below 2.0 with no diagonal adopted, the best same-side march is a near-horizontal shot with the head 0.43-0.5 of the frame (counter yaw -1.57: level 1.64, head 0.485, region 0.41) — the steep 3.32 top-down (head 0.27, region >= 0.5) is the better shot there. */
         var ox58 = px - Math.sin(yaw) * 0.35, oz58 = pz - Math.cos(yaw) * 0.35;
@@ -19786,7 +19820,7 @@
       /* .46: the three indoor jobs — same system, inside the house */
       { id:"dishes",    name:"Wash the Dishes",     icon:"🍽️", short:"Dishes",    x:-13,   z:-27.9, work:5, approval:50, expire:60, indoor:true },
       { id:"vacuum",    name:"Vacuum the Living Room", icon:"🧹", short:"Vacuum", x:5.5,   z:-19.7, work:6, approval:55, expire:70, indoor:true },
-      { id:"laundry",   name:"Do the Laundry",      icon:"🧺", short:"Laundry",   x:-13.9, z:-26.6, work:5, approval:50, expire:60, indoor:true } /* .57: 1.0 south — the ring cleared the washer (was -25.6: its north arc tucked under the washer's south face) */
+      { id:"laundry",   name:"Do the Laundry",      icon:"🧺", short:"Laundry",   x:-13.9, z:-26.6, work:5, approval:50, expire:60, indoor:true, labY:3.5, prmY:1.55, labFixed:true } /* .59 W2: with the WASHER/DRYER labels gone (P4), the job label at 3.2 would sit 0.15 under the LAUNDRY sign band and 0.85 over the prompt — the pre-existing 0.85 stack that overlaps at <~2.5-stud lens distance. At 3.5 / 1.55 the gaps are 1.14 (job<->prompt) and 0.2+ studs to the sign wherever both are visible. */ /* .57: 1.0 south — the ring cleared the washer (was -25.6: its north arc tucked under the washer's south face) */
     ];
     var DAD_TOOLS = [
       { at:100, id:"gloves", name:"🧤 Work Gloves",   line:"Here — my work gloves. You'll get more done with those." },
@@ -19817,13 +19851,13 @@
       var el = $("dadMood"); if (el) el.textContent = m;
       if (D.dadMesh){
         if (D.dadMoodSprite) D.dadMesh.remove(D.dadMoodSprite);
-        D.dadMoodSprite = labelSprite(m); D.dadMoodSprite.position.y = 3.62; D.dadMesh.add(D.dadMoodSprite);
+        D.dadMoodSprite = labelSprite(m); D.dadMoodSprite.position.y = 4.0; D.dadMoodSprite.material.depthTest = true; /* .59 W2: Dad patrols inside the house (40% of the time) — with depthTest:false his mood tag shone through the front wall / floor and sat on top of the BEDROOM/BATHROOM signs from the yard (live .58). A tag must hide exactly when Dad himself is hidden. */ /* .59 W2: was 3.62 — the mood sprite (0.81 tall) sat 0.70 above the DAD label (2.92), so MOOD and DAD overlapped by 0.11 studs in EVERY view (up to 34,196 px^2). Now 1.08 above DAD (gap 0.27) and 0.33 below the bubble (5.2). */ D.dadMesh.add(D.dadMoodSprite);
       }
     }
     function dadSay(text){
       var D = P.dad; if (!D || !D.dadMesh) return;
       if (D.dadBubble) D.dadMesh.remove(D.dadBubble);
-      D.dadBubble = bubbleSprite(text); D.dadBubble.position.y = 4.4; D.dadMesh.add(D.dadBubble);
+      D.dadBubble = bubbleSprite(text); D.dadBubble.position.y = 5.2; D.dadBubble.material.depthTest = true; /* .59 W2: same as the mood label (P6a) — the bubble shone through the floor and overlapped the BATHROOM sign from the landing (942 px^2). Only Dad's bubble is changed; the generic bubbleSprite (bot bubbles) is untouched. */ /* .59 W2: was 4.4 — the mood label moves up to 4.0 (see above) and the bubble sat 0.09 into its band, so the bubble moves up with it to keep a 0.33 gap. */ D.dadMesh.add(D.dadBubble);
       D.dadBubbleT = Math.min(6, 2.4 + String(text).length * 0.045);
       chatLine("Dad", text, true);
     }
@@ -19852,12 +19886,12 @@
         new THREE.MeshBasicMaterial({ color: 0x3f9e4d, transparent: true, opacity: 0.9, side: THREE.DoubleSide, depthWrite: false })
       );
       tring.rotation.x = -Math.PI / 2; tring.position.y = 1.12; grp.add(tring);
-      var lab = labelSprite(def.icon + " " + def.short); lab.position.y = 3.2; grp.add(lab);
+      var lab = labelSprite(def.icon + " " + def.short, null, !!def.labFixed); lab.position.y = def.labY || 3.2; lab.material.depthTest = true; /* .59 W2: fixed-size when def.labFixed (laundry only, P9a) — at the ring the real camera is ~3 studs from this label, where a world-size label is ~22% tall / 149% wide in portrait and overlaps the LAUNDRY sign (13,352 px^2). Other jobs keep world-size labels. */ /* .59 W2: job labels are depth-tested (generic — all 8 jobs): a station label must hide through walls like its ring does, or it overlaps the room signs and Dad's tags from the next room (live .58 class; e.g. JOB<->MOOD 4,713 px^2 from the living room). Other jobs keep y 3.2 via the fallback. */ grp.add(lab);
       /* .46 play-test fix: a floating "Hold E" prompt over the station
          (updateDad shows it while the player is near) and a fat invisible
          click cylinder — pressing the station itself starts work, not
          just pressing somewhere on the screen */
-      var prm = labelSprite("🖐️ Hold E to work!"); prm.position.y = 2.35; prm.visible = false; grp.add(prm);
+      var prm = labelSprite("🖐️ Hold E to work!"); prm.position.y = def.prmY || 2.35; prm.visible = false; prm.material.depthTest = true; /* .59 W2: same as the job label (P7b) — the prompt shone through walls too (e.g. PROMPT<->MOOD 4,620 px^2). Other jobs keep y 2.35 via the fallback. */ grp.add(prm);
       var hit = new THREE.Mesh(new THREE.CylinderGeometry(2.1, 2.1, 3.6, 10),
         new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, colorWrite: false }));
       hit.position.y = 1.8; grp.add(hit);
@@ -20092,7 +20126,7 @@
         toolsUnlocked: {}, workMult: 1, botApproval: {}, jobsDone: 0,
         dadMesh: null, dadBot: null, dadMood: "", dadMoodSprite: null, dadBubble: null, dadBubbleT: 0,
         dadState: "sit", dadWait: 14, dadSpot: null, boardT: 0, msgT: 0,
-        dadWp: null, roofMeshes: null, upMeshes: null, roofVis: true, upVis: true, /* .46: indoor patrol route + dollhouse roof hiding */
+        dadWp: null, roofMeshes: null, upMeshes: null, upSigns59: null, roofVis: true, upVis: true, /* .59 W2: the 4 upstairs room signs (P8b) — they hide with the upper story, see P8c. */ /* .46: indoor patrol route + dollhouse roof hiding */
         workToggle: false, eWasDown: false, clickJob: null, actTap46: false, holdSupp47: false, /* .46: tap-to-toggle work + click-targeted job; .47: stop-latch */
         clickHeld: false, actHeld: false
       };
@@ -20101,7 +20135,7 @@
          the porch recliner with a DAD nameplate and a live mood sprite */
       var dadDef = { name: "Dad", colors: { head: "#f2c894", torso: "#a83232", arms: "#f2c894", legs: "#2b3446" }, face: "cool", hat: "none", hair: "buzz", hairColor: "#e8e8e8" };
       var dm = buildAvatarMesh(dadDef); scene.add(dm);
-      var lab = labelSprite("DAD"); lab.position.y = 2.92; dm.add(lab);
+      var lab = labelSprite("DAD"); lab.position.y = 2.92; lab.material.depthTest = true; /* .59 W2: same as the mood label (P6a) — the DAD tag overlapped the laundry job label from the laundry room (981 px^2) because it shone through the south wall. */ dm.add(lab);
       dm.position.set(DAD_SEAT.x, DAD_SEAT.y, DAD_SEAT.z);
       dm.rotation.set(-0.12, 0, 0);
       D.dadMesh = dm;
@@ -20128,10 +20162,8 @@
       var bedSign50 = labelSprite("🛏 BEDROOM", "through here", true); bedSign50.position.set(2.9, 7.6, -25.4); scene.add(bedSign50); /* .54: was x 1.4 — inside the bedroom, west of the wall face; the .50 comment says these labels hang on the HALL side of each gap (the bathroom label already does). Now over the gap as seen from the hall. */
       var bedLabel52 = labelSprite("🛏 BED", "sleep here", true); bedLabel52.position.set(-7, 8.8, -24.4); scene.add(bedLabel52); /* .52 FIX 1: floating BED label over the real bed — the .51 tester never confirmed the bed, so it is labelled now. (.57: over the rotated bed's south pillow, on the door line — the old z -26.5 sat 0.1 off the door gap's north edge and pulled landing players into the jamb.) */
       var bathSign50 = labelSprite("🛁 BATHROOM", "through here", true); bathSign50.position.set(10.4, 7.6, -21.7); scene.add(bathSign50);
-      var landSign50 = labelSprite("⬅ HALL", "bedroom · bathroom", true); landSign50.position.set(13.2, 7.0, -28.5); scene.add(landSign50);
+      var landSign50 = labelSprite("⬅ HALL", "bedroom · bathroom", true); landSign50.position.set(13.2, 7.0, -28.5); scene.add(landSign50); D.upSigns59 = [bedSign50, bedLabel52, bathSign50, landSign50]; /* .59 W2: the 4 upstairs signs belong to the upper story — when it hides (player on the ground floor inside), its signs hide too. */
       var laundrySign50 = labelSprite("🧺 LAUNDRY", "washer · dryer", true); laundrySign50.position.set(-13.9, 4.6, -22.4); scene.add(laundrySign50); /* .52 FIX 2: the sign was at (-8.8, 4.6, -25.5) — EAST of the room's east wall, i.e. in the kitchen. It now hangs inside the room, above the shelf, where you see it the moment you walk in. */
-      var washerLabel52 = labelSprite("🧺 WASHER", "", true); washerLabel52.position.set(-15.8, 3.35, -24.3); /* .58 W3: was (-15, 4.3, -23.3) — 0.3 under the LAUNDRY sign and spanning it, so all three labels overlapped from the doorway. Now just above the machine top (2.95), 0.8 west (still over the washer, which spans x -15.85..-14.15), and 1.0 south of the machine centre: from the east doorway the washer/dryer row is foreshortened (the dryer sits in front of the washer along the sightline), so depth separation is what keeps the two machine labels apart there. */ scene.add(washerLabel52); /* .52 FIX 2: floating labels on the two machines, inside the room */
-      var dryerLabel52 = labelSprite("🌀 DRYER", "", true); dryerLabel52.position.set(-12.0, 3.35, -23.3); /* .58 W3: was (-12.8, 4.3, -23.3) — see WASHER note. Now 3.8 studs from the washer label in x (was 2.2, under the 2.6 label width) and 1.0 north of it in z, so the pair separates from the doorway and from the far through-wall view as well as from the front. Dryer spans x -13.65..-11.95, so the label still sits over it. */ scene.add(dryerLabel52);
       /* .46 play-test fix: avatars in Dad mode stand solidly ON the ground
          with opaque, fully visible legs and feet — scrub any transparency
          a body material may have picked up (a death-fade clone from an
@@ -20162,7 +20194,7 @@
       var roofVis46 = !inHouse46;
       var upVis46 = !(inHouse46 && P.py < 3.4);
       if (D.roofMeshes && D.roofVis !== roofVis46){ D.roofVis = roofVis46; D.roofMeshes.forEach(function(m){ m.visible = roofVis46; }); }
-      if (D.upMeshes && D.upVis !== upVis46){ D.upVis = upVis46; D.upMeshes.forEach(function(m){ m.visible = upVis46; }); }
+      if (D.upMeshes && D.upVis !== upVis46){ D.upVis = upVis46; D.upMeshes.forEach(function(m){ m.visible = upVis46; }); if (D.upSigns59) D.upSigns59.forEach(function(s){ s.visible = upVis46; }); /* .59 W2: the upstairs signs ride the same toggle as the upper story (P8a/P8b) — otherwise they float in mid-air over the living room and pile onto Dad's tags and the downstairs signs. */ }
       /* speech bubbles fade (Dad's here; the generic bot loop in
          playLoop is deleted in .52, so updateDad still owns Dad's) */
       if (D.dadBubbleT > 0){ D.dadBubbleT -= dt; if (D.dadBubbleT <= 0 && D.dadBubble){ D.dadMesh.remove(D.dadBubble); D.dadBubble = null; } }
