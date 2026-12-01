@@ -171,6 +171,13 @@
       .pfp-disc canvas{ width:100% !important; height:100% !important; display:block; }
       .pfp-disc .avatar-dot{ width:100%; height:100%; font-size:1.7rem; }
       .friend-circles{ display:flex; flex-wrap:wrap; gap:1rem .6rem; }
+      .friend-pager{ display:flex; align-items:center; gap:.5rem; }
+      .friend-pager .friend-circles{ flex:1; min-width:0; flex-wrap:nowrap; overflow:hidden; }
+      .friend-circle{ flex:none; }
+      .friend-page-btn{ flex:none; width:2.4rem; height:2.4rem; border-radius:50%; border:1.5px solid var(--line); background:var(--surface2); color:var(--ink); font-size:1rem; font-weight:900; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0; }
+      .friend-page-btn:hover{ border-color:var(--muted); }
+      .friend-page-btn[hidden]{ display:none; }
+      .friend-page-btn:disabled{ opacity:.35; cursor:default; }
       .friend-circle{ position:relative; width:104px; display:flex; flex-direction:column; align-items:center; gap:.3rem; text-align:center; cursor:pointer; background:none; border:0; color:var(--ink); font-family:inherit; padding:.3rem .1rem .2rem; border-radius:14px; }
       .friend-circle:hover{ background:var(--surface); }
       .friend-circle .pfp-disc{ width:68px; height:68px; }
@@ -828,7 +835,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.27</p>
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.28</p>
         </div>
       </div>
     </section>
@@ -886,7 +893,11 @@
 
           <div id="friendsWrap" hidden>
             <div class="section-head"><h2>Friends</h2><p>What everyone's playing — hover a friend to join their game, tap their picture for their profile</p><button class="btn btn-blue sm" id="btnFriendsTop" type="button">Open Friends page →</button></div>
-            <div class="friend-circles" id="homeFriendsRow"></div>
+            <div class="friend-pager">
+              <button class="friend-page-btn" id="homeFriendsPrev" type="button" aria-label="Show previous friends" hidden>◀</button>
+              <div class="friend-circles" id="homeFriendsRow"></div>
+              <button class="friend-page-btn" id="homeFriendsNext" type="button" aria-label="Show more friends" hidden>▶</button>
+            </div>
             <div class="empty-note" id="homeFriendsEmpty" hidden>No friends yet — add some on the Friends page<br><button class="btn btn-blue" id="btnHomeFriends" type="button" style="margin-top:.7rem">Go to Friends page</button></div>
           </div>
 
@@ -1366,7 +1377,7 @@
           <div class="place-grid" id="placeList"></div>
         </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.27</span></footer>
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.28</span></footer>
     </div>
 
     <!-- ======================= EDITOR ======================= -->
@@ -2097,7 +2108,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.27";
+    window.BLOX_VERSION = "2026-11-30.28";
     /* ================= Config (server.js / .env injection points) ================= */
     /* BLOX_CONFIG injected by server.js (PORT/HOST/APP_NAME/STARTING_ROBUX/SITE_URL from .env) */
     window.BLOX_ENV = window.BLOX_CONFIG || { APP_NAME: "Blox", STARTING_ROBUX: 1200, SITE_URL: "" };
@@ -6417,6 +6428,27 @@
       }
       return card;
     }
+    var homeFriendsPage = 0;
+    var homeFriendsSorted = [];
+    function homeFriendsPerPage(){
+      var grid = $("homeFriendsRow");
+      var w = (grid && grid.clientWidth) ? grid.clientWidth : 600;
+      return Math.max(1, Math.floor((w + 10) / 114));
+    }
+    function renderHomeFriendsPage(){
+      var grid = $("homeFriendsRow"); if (!grid) return;
+      grid.innerHTML = "";
+      var per = homeFriendsPerPage();
+      var pages = Math.max(1, Math.ceil(homeFriendsSorted.length / per));
+      if (homeFriendsPage > pages - 1) homeFriendsPage = pages - 1;
+      if (homeFriendsPage < 0) homeFriendsPage = 0;
+      var start = homeFriendsPage * per;
+      homeFriendsSorted.slice(start, start + per).forEach(function(f){ grid.appendChild(homeFriendCard(f)); });
+      var showArrows = homeFriendsSorted.length > per;
+      var prev = $("homeFriendsPrev"), next = $("homeFriendsNext");
+      if (prev){ prev.hidden = !showArrows; prev.disabled = homeFriendsPage <= 0; }
+      if (next){ next.hidden = !showArrows; next.disabled = homeFriendsPage >= pages - 1; }
+    }
     function renderHomeFriends(){
       var wrap = $("friendsWrap");
       if (!S.user){ wrap.hidden = true; return; }
@@ -6437,12 +6469,17 @@
         if (d !== 0) return d;
         return (a.friendUsername || "").localeCompare(b.friendUsername || "");
       });
-      sorted.forEach(function(f){ grid.appendChild(homeFriendCard(f)); });
+      homeFriendsSorted = sorted; homeFriendsPage = 0; renderHomeFriendsPage();
     }
     var homeFriendsBtn = $("btnHomeFriends");
     if (homeFriendsBtn) homeFriendsBtn.addEventListener("click", function(){ show("friends"); });
     var friendsTopBtn = $("btnFriendsTop");
     if (friendsTopBtn) friendsTopBtn.addEventListener("click", function(){ show("friends"); });
+    var homeFriendsPrevBtn = $("homeFriendsPrev");
+    if (homeFriendsPrevBtn) homeFriendsPrevBtn.addEventListener("click", function(){ if (homeFriendsPage > 0){ homeFriendsPage--; renderHomeFriendsPage(); } });
+    var homeFriendsNextBtn = $("homeFriendsNext");
+    if (homeFriendsNextBtn) homeFriendsNextBtn.addEventListener("click", function(){ homeFriendsPage++; renderHomeFriendsPage(); });
+    window.addEventListener("resize", function(){ var w2 = $("friendsWrap"); if (!w2 || w2.hidden) return; renderHomeFriendsPage(); });
     /* All nine built-in games are credited to the owner (jeffloftin11) —
        playable by everyone from Popular, and also listed as his published
        games in Your games and on his Profile when he is signed in. */
