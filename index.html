@@ -278,6 +278,7 @@
       .face-grid,.hat-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(104px,1fr)); gap:.7rem; }
       .pick-card{ background:var(--bg2); border:1.5px solid var(--line); border-radius:12px; padding:.7rem .5rem .6rem; text-align:center; color:var(--ink); display:flex; flex-direction:column; align-items:center; gap:.35rem; }
       .pick-card.sel{ border-color:var(--gold); }
+      .pick-card.locked47{ opacity:.55; filter:grayscale(.85); }
       .pick-card .face-art{ width:52px; height:52px; }
       .pick-card .art{ width:52px; height:52px; }
       .pick-card .art svg{ width:100%; height:100%; display:block; }
@@ -671,6 +672,13 @@
       @keyframes dadPromptPulse{ from{ transform:scale(1); } to{ transform:scale(1.035); } }
       #dadHud .scoreboard{ position:static; }
       @media (max-width:640px){ .dad-jobs{ font-size:.78rem; min-width:176px; padding:.4rem .55rem; } }
+      /* .47 99 Nights in the Forest HUD: rides in the egg-hud column like Dad's */
+      #nightsHud .scoreboard{ position:static; }
+      #nightsHud .nc-label{ color:#fff; font-weight:900; font-size:.84rem; align-self:center; }
+      #nightsHud .egg-btns .btn.active{ background:var(--gold); color:#231a02; border-color:var(--gold); }
+      #nightsHud .egg-btns .btn.cant{ opacity:.45; }
+      #nightsHud .egg-btns .btn .nc-own{ color:var(--gold-ink); font-weight:800; }
+      #nightsHud .egg-btns .btn.active .nc-own{ color:#231a02; }
 
       @media (max-width:900px){
         .avatar-layout{ grid-template-columns:1fr; }
@@ -912,7 +920,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.46</p>
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.47</p>
         </div>
       </div>
     </section>
@@ -1474,7 +1482,7 @@
           <div class="place-grid" id="placeList"></div>
         </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.46</span></footer>
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.47</span></footer>
     </div>
 
     <!-- ======================= EDITOR ======================= -->
@@ -1675,6 +1683,45 @@
             <div class="scoreboard" id="dadBoard"></div>
           </div>
           <div class="arena-msg" id="dadMsg" hidden></div>
+        </div>
+        <div id="nightsHud" hidden>
+          <div class="dmg-flash" id="nightsDmgFlash"></div>
+          <div class="egg-hud">
+            <div class="egg-stats">
+              <span id="nightsPhase">☀️ Day 1</span>
+              <span>⏱ <b id="nightsClock">1:00</b></span>
+              <span>❤️ <b id="nightsHp">100</b></span>
+              <span>🍖 Hunger <b id="nightsHunger">100</b></span>
+              <span>🔥 Fuel <b id="nightsFuel">60</b>%</span>
+              <span>🧒 <b id="nightsKids">0/4</b></span>
+            </div>
+            <div class="egg-stats">
+              <span>🪵 Wood <b id="nightsWood">0</b></span>
+              <span>🍖 Food <b id="nightsFood">0</b></span>
+              <span>🔩 Scrap <b id="nightsScrap">0</b></span>
+              <span>🌙 Nights left <b id="nightsLeft">99</b></span>
+            </div>
+            <div class="egg-btns" id="nightsClassBtns">
+              <span class="nc-label">Class:</span>
+              <button class="btn sm" type="button" data-nclass="hunter">🏹 Hunter</button>
+              <button class="btn sm" type="button" data-nclass="lumberjack">🪓 Lumberjack</button>
+              <button class="btn sm" type="button" data-nclass="medic">⛑️ Medic</button>
+            </div>
+            <div class="egg-btns" id="nightsCraftBtns">
+              <button class="btn sm" type="button" data-ncraft="axe">🪓 Axe · 3🪵 2🔩 <span class="nc-own"></span></button>
+              <button class="btn sm" type="button" data-ncraft="torch">🔦 Torch · 3🪵 <span class="nc-own"></span></button>
+              <button class="btn sm" type="button" data-ncraft="spear">🗡️ Spear · 4🪵 2🔩 <span class="nc-own"></span></button>
+              <button class="btn sm" type="button" data-ncraft="trap">🪤 Trap · 2🪵 3🔩 <span class="nc-own"></span></button>
+              <button class="btn sm" type="button" data-ncraft="wall">🧱 Wall · 5🪵 <span class="nc-own"></span></button>
+              <button class="btn sm" type="button" data-ncraft="bigfire">🔥 Bigger Fire · 6🪵 3🔩 <span class="nc-own"></span></button>
+              <button class="btn sm" type="button" data-ncraft="farm">🌱 Farm · 4🪵 2🍖 <span class="nc-own"></span></button>
+              <button class="btn btn-green sm" type="button" data-ncraft="eat">🍖 Eat · 2🍖</button>
+            </div>
+            <div class="dad-prompt" id="nightsPrompt" hidden></div>
+            <div class="dad-work" id="nightsWork" hidden><span id="nightsWorkLabel">🔥 Feeding the fire…</span><div class="hp-bar"><div class="hp-fill" id="nightsWorkFill"></div></div></div>
+            <div class="scoreboard" id="nightsBoard"></div>
+          </div>
+          <div class="arena-msg" id="nightsMsg" hidden></div>
         </div>
         <div id="disasterHud" hidden>
           <div class="dmg-flash" id="ndDmgFlash"></div>
@@ -2324,7 +2371,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.46";
+    window.BLOX_VERSION = "2026-11-30.47";
     /* .40: visible game-error reporting. The black-screen bug died silently
        because an error somewhere in the play path left no trace anywhere.
        reportPlayErr40 writes the message into the red #playErr line in the
@@ -3760,6 +3807,13 @@
         seen.korblox = true;
         out.push({ style:"korblox", from:"Korblox Deathspeaker", fromId:"korblox" });
       }
+      /* .47: players who DON'T own the package still SEE the Korblox part
+         in every slot — greyed and locked, tapping it goes to the Shop —
+         so the feature is discoverable instead of invisible */
+      if (u && !seen.korblox){
+        seen.korblox = true;
+        out.push({ style:"korblox", from:"Korblox Deathspeaker", fromId:"korblox", locked:true });
+      }
       return out;
     }
     /* .25 outfit snapshots — a full avatar in one object (saved outfits). */
@@ -4204,6 +4258,107 @@
       [[0,-24],[-19,-36],[19,-36],[0,-40],[-20,-20],[20,-20],[-16,8],[-31,26],[30,19],[8,30]].forEach(function(c){ parts.push(mkPart("coin", c[0], 1.8, c[1])); });
       return parts;
     }
+    /* ================= 99 Nights in the Forest map (.47) =================
+       A ~120x120 dark forest with a camp at the centre: a stone-ring
+       campfire, two tents, a crafting bench and a farm plot. 34 choppable
+       pines (tagged nTree), 16 gather nodes (tagged nNode: fallen logs,
+       berry bushes, scrap piles), 24 coins, and the four missing-child
+       sites at the map edges — a cave north, an old cabin east, a cultist
+       camp south and a mushroom clearing west. A dense border pine line
+       rings the map. Flat ground (top at y=1), like Haunted Escape. */
+    var NIGHTS_CHILD_SITES = [ { x:0, z:-50 }, { x:48, z:0 }, { x:0, z:50 }, { x:-48, z:0 } ];
+    function build99Nights(){
+      var parts = [];
+      parts.push(mkPart("block", 0, 0.5, 0, { sx:120, sy:1, sz:120, color:"#1d301d" }));
+      parts.push(mkPart("spawn", 0, 1.25, 8));
+      function B(x, y, z, sx, sy, sz, color){ parts.push(mkPart("block", x, y, z, { sx:sx, sy:sy, sz:sz, color:color })); }
+      /* ---- the camp (centre) ---- */
+      B(0, 1.06, 0, 4.6, 0.12, 4.6, "#2c2119"); /* ash disc under the fire */
+      for (var si = 0; si < 8; si++){
+        var sa = si / 8 * Math.PI * 2;
+        B(Math.cos(sa) * 1.9, 1.3, Math.sin(sa) * 1.9, 0.85, 0.6, 0.85, "#6d7686"); /* stone ring */
+      }
+      B(-0.5, 1.25, 0, 2.2, 0.35, 0.5, "#5b3a26"); B(0.4, 1.25, 0.3, 2.0, 0.35, 0.5, "#4a2f1e"); /* fire logs */
+      function tent(x, z, color){
+        B(x, 1.15, z, 4.4, 0.3, 5.2, "#3a2f22");
+        parts.push(mkPart("wedge", x - 1.1, 2.1, z, { sx:2.4, sy:2.2, sz:5.2, color:color }));
+        parts.push(mkPart("wedge", x + 1.1, 2.1, z, { sx:2.4, sy:2.2, sz:5.2, color:color }));
+        B(x, 2.6, z - 2.6, 4.4, 2.6, 0.4, color);
+      }
+      tent(-7.5, -4.5, "#2e5d3a"); tent(7.5, -4.5, "#8a5a20");
+      B(4.5, 1.5, 3.5, 2.6, 1, 1.3, "#7a4a21"); B(4.5, 2.1, 3.5, 2.9, 0.22, 1.6, "#9a6a38"); /* crafting bench */
+      B(-5, 1.1, 4.5, 5.4, 0.22, 4.2, "#3a2a18"); /* farm plot soil */
+      B(-5, 1.28, 3.4, 5.0, 0.14, 0.7, "#57a639"); B(-5, 1.28, 5.6, 5.0, 0.14, 0.7, "#57a639"); /* crop rows */
+      /* ---- the four child sites ---- */
+      /* cave (north): a rock arch with a dark mouth */
+      B(-3.4, 2.6, -50, 2.6, 4.2, 4, "#4a4f5e"); B(3.4, 2.6, -50, 2.6, 4.2, 4, "#4a4f5e");
+      B(0, 5.4, -50, 9.4, 1.8, 4.4, "#3d424e"); B(0, 3, -53.5, 10, 6, 1.2, "#333947");
+      B(-5.5, 1.8, -46, 2, 1.6, 2, "#565d6e"); B(5.8, 1.5, -45, 1.5, 1, 1.5, "#565d6e");
+      /* old cabin (east): three walls, a roof, a door gap facing the camp */
+      B(51, 2.8, -3.6, 6.4, 3.6, 0.7, "#6b4a2c"); B(51, 2.8, 3.6, 6.4, 3.6, 0.7, "#6b4a2c");
+      B(54.2, 2.8, 0, 0.7, 3.6, 7.9, "#6b4a2c"); B(47.8, 2.8, -2.9, 0.7, 3.6, 2.2, "#5d3f24"); B(47.8, 2.8, 2.9, 0.7, 3.6, 2.2, "#5d3f24");
+      B(51, 4.9, 0, 7.6, 0.5, 9, "#4a3120");
+      B(51, 1.4, 1.8, 2.6, 0.8, 1.4, "#54402a"); /* a broken bed inside */
+      /* cultist camp (south): two dark tents, a totem, a cold fire ring */
+      tent(-4.5, 52, "#4a1f24"); tent(4.5, 52, "#4a1f24");
+      parts.push(mkPart("pillar", 0, 3.4, 47.5, { sx:0.9, sy:4.8, sz:0.9, color:"#5b3a26" }));
+      B(0, 5.2, 47.5, 2.2, 0.7, 0.7, "#7a2020");
+      for (var ci = 0; ci < 6; ci++){
+        var ca = ci / 6 * Math.PI * 2;
+        B(Math.cos(ca) * 1.5, 1.25, 50 + Math.sin(ca) * 1.5, 0.7, 0.5, 0.7, "#565d6e");
+      }
+      /* mushroom clearing (west): a ring of giant mushrooms */
+      [[-48,-6],[-53,-2],[-43,-2],[-48,4],[-54,3],[-42,3]].forEach(function(mp){
+        parts.push(mkPart("pillar", mp[0], 1.9, mp[1], { sx:0.8, sy:1.8, sz:0.8, color:"#e8e0cc" }));
+        parts.push(mkPart("ball", mp[0], 3.1, mp[1], { sx:2.6, sy:1.4, sz:2.6, color:"#c23b2e" }));
+      });
+      /* ---- 34 choppable pines: none within 12 of camp or 7 of a child site ---- */
+      var treePts = [];
+      var guard = 0;
+      while (treePts.length < 34 && guard++ < 900){
+        var ta = Math.random() * Math.PI * 2, tr = 15 + Math.random() * 38;
+        var tx = Math.cos(ta) * tr, tz = Math.sin(ta) * tr;
+        var ok = true;
+        for (var q = 0; q < NIGHTS_CHILD_SITES.length; q++)
+          if (Math.hypot(tx - NIGHTS_CHILD_SITES[q].x, tz - NIGHTS_CHILD_SITES[q].z) < 7) ok = false;
+        for (var w = 0; w < treePts.length; w++)
+          if (Math.hypot(tx - treePts[w][0], tz - treePts[w][1]) < 4.2) ok = false;
+        if (ok) treePts.push([tx, tz]);
+      }
+      treePts.forEach(function(tp, idx){
+        var trunk = mkPart("pillar", tp[0], 2.7, tp[1], { sx:1.1, sy:3.4, sz:1.1, color:"#3a2a1a" }); trunk.nTree = idx; parts.push(trunk);
+        var f1 = mkPart("ball", tp[0], 5.6, tp[1], { sx:4.4, sy:4.8, sz:4.4, color:"#14301c" }); f1.nTree = idx; parts.push(f1);
+        var f2 = mkPart("ball", tp[0], 7.7, tp[1], { sx:2.8, sy:3, sz:2.8, color:"#1a3d23" }); f2.nTree = idx; parts.push(f2);
+      });
+      /* ---- 16 gather nodes: fallen logs, berry bushes, scrap piles ---- */
+      var nodeKinds = ["log", "bush", "scrap"];
+      for (var ni = 0; ni < 16; ni++){
+        var na = (ni / 16) * Math.PI * 2 + (ni % 3) * 0.35, nr = 17 + (ni % 4) * 8 + Math.random() * 4;
+        var nx = Math.cos(na) * nr, nz = Math.sin(na) * nr, kind = nodeKinds[ni % 3];
+        if (kind === "log"){
+          var lg = mkPart("block", nx, 1.45, nz, { sx:3.4, sy:0.9, sz:0.9, color:"#5b3a26" }); lg.nNode = kind; parts.push(lg);
+        } else if (kind === "bush"){
+          var bs = mkPart("ball", nx, 1.8, nz, { sx:2.2, sy:1.8, sz:2.2, color:"#2c5d33" }); bs.nNode = kind; parts.push(bs);
+          var bd = mkPart("ball", nx + 0.5, 2.2, nz + 0.3, { sx:0.7, sy:0.7, sz:0.7, color:"#e5484d" }); bd.nNode = kind; bd.canCollide = false; parts.push(bd);
+        } else {
+          var sc1 = mkPart("block", nx, 1.4, nz, { sx:1.8, sy:0.8, sz:1.4, color:"#7d8595" }); sc1.nNode = kind; parts.push(sc1);
+          var sc2 = mkPart("block", nx + 0.7, 1.9, nz - 0.4, { sx:1.1, sy:0.6, sz:1, color:"#9aa3ad" }); sc2.nNode = kind; parts.push(sc2);
+        }
+      }
+      /* ---- 24 coins glinting between the trees (+5 each, standard) ---- */
+      var coinPts = [];
+      for (var c1 = 0; c1 < 8; c1++){ var a1 = c1 / 8 * Math.PI * 2 + 0.4; coinPts.push([Math.cos(a1) * 19, Math.sin(a1) * 19]); }
+      for (var c2 = 0; c2 < 8; c2++){ var a2 = c2 / 8 * Math.PI * 2; coinPts.push([Math.cos(a2) * 33, Math.sin(a2) * 33]); }
+      coinPts.push([0, -43], [41, 0], [0, 43], [-41, 0], [24, -24], [-24, 24], [24, 24], [-24, -24]);
+      coinPts.forEach(function(cp){ parts.push(mkPart("coin", cp[0], 1.8, cp[1])); });
+      /* ---- the border: a dense dark pine line you can't slip through ---- */
+      for (var bi = 0; bi < 44; bi++){
+        var ba = bi / 44 * Math.PI * 2, bx = Math.cos(ba) * 58.5, bz = Math.sin(ba) * 58.5;
+        parts.push(mkPart("pillar", bx, 3, bz, { sx:1.4, sy:4, sz:1.4, color:"#241a10" }));
+        parts.push(mkPart("ball", bx, 6.4, bz, { sx:5.6, sy:6, sz:5.6, color:"#0d2013" }));
+      }
+      return parts;
+    }
     /* .45: Impress Your Dad — a sunny suburban yard: cream house with a red
        roof on the north side, Dad's porch, a driveway with the family car,
        garden beds west, and a picket fence all round. Job stations in
@@ -4254,9 +4409,9 @@
       HN(-17.42, 1.22, -23.6, 0.12, 0.32, 12, "#ffffff"); HN(17.42, 1.22, -23.6, 0.12, 0.32, 12, "#ffffff");
       /* ---- ground-floor partitions: the laundry room (SW) ---- */
       HB(-13.5, 3.01, -22, 8, 3.9, 0.5, INWALL);                                        /* laundry north wall */
-      HB(-9.5, 3.01, -21.35, 0.5, 3.9, 1.3, INWALL);                                    /* laundry east wall, S of the door */
-      HB(-9.5, 3.01, -18.25, 0.5, 3.9, 1.5, INWALL);                                    /* laundry east wall, N of the door */
-      HB(-9.5, 4.08, -19.85, 0.5, 1.76, 1.7, INWALL);                                   /* laundry door lintel (gap z -20.7..-19) */
+      HB(-9.5, 3.01, -21.45, 0.5, 3.9, 1.1, INWALL);                                    /* laundry east wall, S of the door */
+      HB(-9.5, 3.01, -18.2, 0.5, 3.9, 1.4, INWALL);                                     /* laundry east wall, N of the door */
+      HB(-9.5, 4.38, -19.9, 0.5, 1.16, 2, INWALL);                                      /* .47: laundry door lintel, raised + widened (gap z -20.9..-18.9, clearance 2.74) */
       HN(-13.5, 1.22, -21.7, 7.6, 0.32, 0.12, "#ffffff"); HN(-9.2, 1.22, -19.75, 0.12, 0.32, 4.2, "#ffffff");
       /* ---- the staircase: 8 solid steps up the east wall, rise 0.53 ---- */
       for (var si = 0; si < 8; si++){
@@ -4267,9 +4422,14 @@
       HT("up", -2.1, 5.12, -23.6, 30.8, 0.35, 12.2, "#a87f4f");                         /* main slab, x -17.5..13.3 */
       HT("up", 15.4, 5.12, -18.7, 4.2, 0.35, 2.4, "#a87f4f");                           /* SE strip, south of the opening */
       HT("up", 15.4, 5.12, -28.85, 4.2, 0.35, 1.7, "#a87f4f");                          /* landing, north of the opening */
-      /* stairwell railings: posts + a continuous top rail (the rail blocks) */
-      HT("up", 13.15, 6.42, -23.95, 0.34, 0.14, 8.1, "#7a4a21");
-      [-21, -24, -27].forEach(function(rz){ HT("up", 13.15, 5.82, rz, 0.3, 1.05, 0.3, "#7a4a21"); });
+      /* stairwell railings: posts + a top rail along the SOUTH half of the
+         opening only (.47 fix: the .46 rail ran the whole west edge and
+         walled the stair top off from the hall — the only way through was
+         a 1.7-stud slot against the back wall, so the upstairs read as a
+         dead end. Now the north half is open: step off the landing and
+         you are in the hall.) */
+      HT("up", 13.15, 6.42, -21.7, 0.34, 0.14, 3.6, "#7a4a21");
+      [-20.5, -22.5].forEach(function(rz){ HT("up", 13.15, 5.82, rz, 0.3, 1.05, 0.3, "#7a4a21"); });
       HT("up", 15.4, 6.42, -19.8, 4.2, 0.14, 0.34, "#7a4a21");
       [13.8, 16.9].forEach(function(rx){ HT("up", rx, 5.82, -19.8, 0.3, 1.05, 0.3, "#7a4a21"); });
       /* ---- upper partitions: bedroom (W) / bathroom (SE) off the hall ---- */
@@ -4278,7 +4438,11 @@
       HT("up", 2, 7.17, -17.8, 0.5, 3.75, 0.6, INWALL);
       HT("up", 2, 8.22, -25.4, 0.5, 1.65, 1.6, INWALL);                                 /* bedroom door lintel */
       HT("up", 2, 8.22, -18.9, 0.5, 1.65, 1.6, INWALL);                                 /* bathroom door lintel */
-      HT("up", 7.65, 7.17, -21, 11.3, 3.75, 0.5, INWALL);                               /* bathroom north wall */
+      HT("up", 5.7, 7.17, -21, 7.4, 3.75, 0.5, INWALL);                                 /* bathroom north wall, W of the door */
+      HT("up", 12.15, 7.17, -21, 2.3, 3.75, 0.5, INWALL);                               /* bathroom north wall, E of the door */
+      HT("up", 10.2, 8.22, -21, 1.6, 1.65, 0.5, INWALL);                                /* .47: bathroom door lintel — the hall gets its own door into the bathroom (gap x 9.4..11) */
+      HNT("up", 7.5, 5.36, -25.5, 8, 0.06, 5, "#7a4a6b");                               /* .47: hall runner rug */
+      HT("up", 7.5, 5.9, -29.2, 2.4, 1.1, 0.9, "#8a5a2b");                              /* .47: hall console table against the back wall */
       HNT("up", 0, 5.46, -29.62, 34.6, 0.32, 0.12, "#ffffff"); HNT("up", 2.32, 5.46, -23.6, 0.12, 0.32, 12, "#ffffff");
       /* ---- roof (hidden from inside) + chimney ---- */
       HT("roof", 0, 9.55, -23.3, 39, 0.9, 16.5, "#b3402f");
@@ -4320,11 +4484,14 @@
       parts.push(mkPart("pillar", 12.3, 2.16, -18.3, { sx:0.16, sy:2.2, sz:0.16, color:"#39415a" }));  /* lamp pole */
       var lampShade = mkPart("ball", 12.3, 3.5, -18.3, { sx:0.85, sy:0.8, sz:0.85, color:"#ffd34d" }); lampShade.material = "neon"; lampShade.canCollide = false; parts.push(lampShade);
       HN(5, 3.5, -17.42, 2.2, 1.6, 0.12, "#5b3a8c"); HN(5, 3.5, -17.36, 1.8, 1.25, 0.06, "#69d66f");    /* living-room picture */
-      /* ---- LAUNDRY (SW): washer + dryer ---- */
-      HB(-16.4, 2, -20.4, 1.9, 1.9, 1.7, "#eef1f6");                                    /* washer */
-      HB(-16.4, 2, -18.4, 1.9, 1.9, 1.7, "#dfe8f2");                                    /* dryer */
-      HN(-15.42, 2, -20.4, 0.06, 1.1, 1.1, "#8f9bb0"); HN(-15.42, 2, -18.4, 0.06, 1.1, 1.1, "#5b6b8c"); /* machine doors */
-      HN(-15.42, 2.75, -20.4, 0.06, 0.3, 1.5, "#39415a"); HN(-15.42, 2.75, -18.4, 0.06, 0.3, 1.5, "#39415a"); /* control panels */
+      /* ---- LAUNDRY (SW): washer + dryer, side by side on the room's north
+         wall, facing the door (.47: they used to hug the west wall where
+         they were easy to miss; now they are the first thing you see
+         through the laundry door, deep inside the room) ---- */
+      HB(-15.6, 2, -20.75, 1.9, 1.9, 1.6, "#eef1f6");                                   /* washer */
+      HB(-13.3, 2, -20.75, 1.9, 1.9, 1.6, "#dfe8f2");                                   /* dryer */
+      HN(-15.6, 2, -19.92, 1.1, 1.1, 0.06, "#8f9bb0"); HN(-13.3, 2, -19.92, 1.1, 1.1, 0.06, "#5b6b8c"); /* machine doors, facing the room */
+      HN(-15.6, 2.75, -19.92, 1.5, 0.3, 0.06, "#39415a"); HN(-13.3, 2.75, -19.92, 1.5, 0.3, 0.06, "#39415a"); /* control panels */
       HB(-13, 3.4, -21.6, 3.4, 0.14, 0.7, "#a87f4f");                                   /* shelf */
       HB(-13.9, 3.75, -21.6, 0.5, 0.55, 0.5, "#e5484d"); HB(-13.1, 3.75, -21.6, 0.5, 0.55, 0.5, "#0b7fd4"); HB(-12.3, 3.75, -21.6, 0.5, 0.55, 0.5, "#f5b301"); /* detergent bottles */
       HB(-11, 1.36, -18.3, 1.1, 0.6, 1.1, "#e56bb1");                                   /* laundry basket */
@@ -5200,12 +5367,14 @@
       { id:"blox-rivals", name:"Blox Rivals", author:"jeffloftin11", createdAt: Date.UTC(2026,10,30), updatedAt: Date.UTC(2026,10,30), build:buildBloxRivals, plays:0, likes:296, goal:"First to 10 eliminations wins the round!", mode:"rivals", desc:"A fast, round-based arena shooter in the style of Rivals! Pick your loadout — Blaster, Crossbow, Archer Bow or Slingshot — then battle the practice bots across a tight arena of cover blocks and ramps. Glowing pickups swap your weapon mid-round, eliminations fly up the feed, and the first to 10 eliminations (or the leader when the 3:00 timer ends) wins the round for +10 Coins. Quick rematch, straight back in!" },
       { id:"steal-a-brainrot", name:"Steal a Brainrot", author:"jeffloftin11", createdAt: Date.UTC(2026,10,30), updatedAt: Date.UTC(2026,10,30), build:buildBrainrot, plays:0, likes:312, goal:"First to 1,000 Coins earned wins!", mode:"brainrot", desc:"The meme sensation, Blox-flavored! Brainrots — Tung Tung Tung Sahur, Tralalero Tralala, Bombardiro Crocodilo and more — ride the conveyor belt in Common, Rare, Epic, Legendary, Mythic and Secret flavors. Buy them for your base and they earn you Coins every second… or sneak into a bot's base, hoist their best brainrot over your head and run it home! Lock your base to protect your collection, watch out — the bots steal too, and they chase thieves. First to 1,000 Coins earned wins +10 Coins!" },
       { id:"haunted-horror", name:"Haunted Escape", author:"jeffloftin11", createdAt: Date.UTC(2026,10,30), updatedAt: Date.UTC(2026,10,30), build:buildHaunted, plays:0, likes:318, goal:"Find all 6 pages and escape — don't get caught!", mode:"horror", desc:"A spooky survival horror, Blox style! Night has fallen on a haunted mansion in a dark pine forest, and something is hunting in the dark. Your flashlight is always on — explore the mansion, the forest and the graveyard to find the 6 lost pages. Collect them all and the exit gate at the south fence unlocks: run through it to escape for +10 Coins! The practice bots are fellow survivors… except one of them is the monster. If it catches you, you lose a heart — lose all 3 and the round is over. No gore, just goosebumps!" },
-      { id:"impress-dad", name:"Impress Your Dad", author:"jeffloftin11", createdAt: Date.UTC(2026,10,30), updatedAt: Date.UTC(2026,10,30), build:buildImpressDad, plays:0, likes:0, goal:"Earn 600 approval before the day ends — make Dad proud!", mode:"dad", desc:"Your dad thinks you spend way too much time on your screen — time to prove him wrong! Run around the house and yard doing chores, building projects and fixing broken gear to earn Dad's approval. Finish jobs before their timers run out, build your streak for bonus approval, and unlock better tools as Dad warms up to you. Let 3 jobs fail and you'll get the full dad lecture. Reach 600 approval and Dad is officially proud — +10 Coins!" }
+      { id:"impress-dad", name:"Impress Your Dad", author:"jeffloftin11", createdAt: Date.UTC(2026,10,30), updatedAt: Date.UTC(2026,10,30), build:buildImpressDad, plays:0, likes:0, goal:"Earn 600 approval before the day ends — make Dad proud!", mode:"dad", desc:"Your dad thinks you spend way too much time on your screen — time to prove him wrong! Run around the house and yard doing chores, building projects and fixing broken gear to earn Dad's approval. Finish jobs before their timers run out, build your streak for bonus approval, and unlock better tools as Dad warms up to you. Let 3 jobs fail and you'll get the full dad lecture. Reach 600 approval and Dad is officially proud — +10 Coins!" },
+      { id:"99-nights", name:"99 Nights in the Forest", author:"jeffloftin11", createdAt: Date.UTC(2026,11,1), updatedAt: Date.UTC(2026,11,1), build:build99Nights, plays:0, likes:342, goal:"Survive 99 nights — or rescue all four missing children!", mode:"nights", desc:"A co-op survival horror, Blox style! You and the practice bots are stranded in a dark forest with one campfire between you and the night. By day: chop pines, gather wood, food and scrap, hunt bunnies, craft axes, spears, traps and walls, and search the cave, the old cabin, the cultist camp and the mushroom clearing for the four missing children — Milo, Poppy, Finn and Wren. By night: keep the fire fed or The Deer — tall, antlered, red-eyed — comes out of the trees, with cultist raids, wolves and swooping owls behind it. Every child you bring home cuts 25 nights off the 99. Survive to night 99 or rescue all four to win +10 Coins… then keep playing past 99 if you dare. Pick your class: Hunter, Lumberjack or Medic. Based on the Roblox game by Grandma's Favourite Games." }
     ];
         /* .26: the 50 games added in .25 were deleted at Jeffery's request
        (Nov 30, 2026) — their defs, maps, card art, passes, badges and
        hooks are all gone. Only the original built-in games remain.
-       .45: Impress Your Dad joins as the 17th built-in game. */
+       .45: Impress Your Dad joins as the 17th built-in game.
+       .47: 99 Nights in the Forest joins as the 18th built-in game. */
     function builtinById(id){ for (var i=0;i<BUILTIN_GAMES.length;i++) if (BUILTIN_GAMES[i].id===id) return BUILTIN_GAMES[i]; return null; }
 
     /* ================= Card art (inline SVG scenes) ================= */
@@ -5265,6 +5434,17 @@
         '<rect x="248" y="120" width="42" height="17" fill="#c23b2e"/><rect x="257" y="108" width="24" height="13" fill="#8f2a20"/><circle cx="255" cy="139" r="5.5" fill="#23252b"/><circle cx="283" cy="139" r="5.5" fill="#23252b"/>' +
         '<rect x="28" y="106" width="7" height="28" fill="#7a4a21"/><circle cx="31" cy="92" r="20" fill="#3f9e4d"/>' +
         '<rect x="52" y="150" width="26" height="10" fill="#5b3a26"/><circle cx="58" cy="144" r="5" fill="#3f9e4d"/><circle cx="66" cy="142" r="5" fill="#57a639"/><circle cx="73" cy="144" r="5" fill="#3f9e4d"/></svg>';
+      if (kind==="99-nights") return '<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="200" fill="#060a16"/>' +
+        '<circle cx="42" cy="30" r="13" fill="#e8e6da"/><circle cx="36" cy="26" r="11" fill="#060a16"/>' +
+        '<g fill="#0a1a10"><rect x="8" y="86" width="6" height="66"/><polygon points="-6,92 22,44 50,92"/><rect x="58" y="96" width="6" height="56"/><polygon points="46,100 74,58 102,100"/><rect x="238" y="92" width="6" height="60"/><polygon points="224,98 252,50 280,98"/><rect x="292" y="86" width="6" height="66"/><polygon points="278,92 306,44 334,92"/></g>' +
+        '<rect y="152" width="320" height="48" fill="#0d1a10"/>' +
+        '<polygon points="104,152 132,104 160,152" fill="#2e5d3a"/><polygon points="160,152 188,104 216,152" fill="#8a5a20"/><rect x="152" y="132" width="16" height="20" fill="#120c06"/>' +
+        '<g fill="#8f9bb0"><circle cx="146" cy="156" r="4"/><circle cx="160" cy="159" r="4"/><circle cx="174" cy="156" r="4"/></g>' +
+        '<path d="M160 118 L154 140 L160 132 L166 140 Z" fill="#ff7a2a"/><path d="M160 126 L156 140 L160 134 L164 140 Z" fill="#ffd34d"/>' +
+        '<circle cx="160" cy="146" r="17" fill="#ffb03a" opacity="0.28"/>' +
+        '<g fill="#120c08"><rect x="252" y="66" width="5" height="34"/><rect x="264" y="66" width="5" height="34"/><rect x="248" y="44" width="26" height="24" rx="4"/><rect x="256" y="26" width="10" height="20"/></g>' +
+        '<g stroke="#120c08" stroke-width="3.4" fill="none"><path d="M258 28 L246 12 L238 16"/><path d="M258 28 L252 8"/><path d="M264 28 L276 12 L284 16"/><path d="M264 28 L270 8"/></g>' +
+        '<circle cx="256" cy="54" r="2.6" fill="#ff2b2b"/><circle cx="266" cy="54" r="2.6" fill="#ff2b2b"/></svg>';
       if (kind==="natural-disaster") return '<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">' + sky +
         '<rect y="150" width="320" height="50" fill="#6f7f5e"/>' +
         '<rect x="146" y="66" width="28" height="88" fill="#8f9bb0"/><ellipse cx="160" cy="62" rx="52" ry="12" fill="#c9cfda"/><ellipse cx="160" cy="58" rx="52" ry="12" fill="#f5b301"/>' +
@@ -7177,6 +7357,11 @@
         { id:"power-tools", name:"Power Tools", desc:"Work 50% faster on every job in Impress Your Dad.", price:250 },
         { id:"speed-boots", name:"Running Shoes", desc:"Run 20% faster in Impress Your Dad.", price:180 },
         { id:"golden-wrench", name:"Golden Wrench", desc:"+50% approval from every job you finish in Impress Your Dad.", price:200 }
+      ],
+      "99-nights": [
+        { id:"golden-axe", name:"Golden Axe", desc:"Chop trees twice as fast in 99 Nights in the Forest — every swing counts double.", price:150 },
+        { id:"lantern-of-light", name:"Lantern of Light", desc:"Your campfire's light reaches +6 studs further in 99 Nights in the Forest, and creatures keep their distance.", price:250 },
+        { id:"bear-trap-master", name:"Bear Trap Master", desc:"Your traps deal double damage to anything that prowls near camp in 99 Nights in the Forest.", price:200 }
       ]
     };
         /* .26: the .25 games' passes were deleted with the games. */
@@ -7298,6 +7483,12 @@
         { id:"dads-favorite", icon:"🏆", name:"Dad's Favorite", desc:"Reach 600 approval and make Dad proud." },
         { id:"no-sighs", icon:"😌", name:"No Sighs", desc:"Win a round of Impress Your Dad with zero sighs." },
         { id:"master-builder", icon:"🔨", name:"Master Builder", desc:"Finish building the birdhouse." }
+      ],
+      "99-nights": [
+        { id:"first-night", icon:"🌙", name:"First Night Survived", desc:"Make it through your first night in the forest." },
+        { id:"child-rescuer", icon:"🧒", name:"Child Rescuer", desc:"Bring a missing child safely home to camp." },
+        { id:"all-four-found", icon:"🏆", name:"All Four Found", desc:"Rescue Milo, Poppy, Finn and Wren — all four missing children." },
+        { id:"nights-99", icon:"🌲", name:"99 Nights", desc:"Survive all the way to night 99." }
       ]
     };
         /* .26: the .25 games' badges were deleted with the games. */
@@ -8839,12 +9030,13 @@
         var slotNames25 = { head:"Head", torso:"Torso", armL:"Left Arm", armR:"Right Arm", legL:"Left Leg", legR:"Right Leg" };
         bpG.innerHTML = "";
         bodyPartOptions(S.user, S.bpart).forEach(function(opt){
-          var curP = parts25[S.bpart] === opt.style;
+          var curP = parts25[S.bpart] === opt.style && !opt.locked;
           var b = document.createElement("button");
-          b.type = "button"; b.className = "pick-card" + (curP ? " sel" : "");
+          b.type = "button"; b.className = "pick-card" + (curP ? " sel" : "") + (opt.locked ? " locked47" : "");
           /* .46: the Korblox part wears the package's own art, not a body silhouette */
-          b.innerHTML = (opt.style === "korblox" ? packageSVG("korblox") : bodySVG(opt.fromId)) + '<span class="nm">' + (opt.style === "classic" ? "Classic" : opt.style === "korblox" ? "Korblox" : opt.style) + '</span><span class="own">' + (curP ? "Wearing" : "from " + esc(opt.from)) + '</span>';
+          b.innerHTML = (opt.style === "korblox" ? packageSVG("korblox") : bodySVG(opt.fromId)) + '<span class="nm">' + (opt.style === "classic" ? "Classic" : opt.style === "korblox" ? "Korblox" : opt.style) + '</span><span class="own">' + (opt.locked ? "🔒 Tap to buy in Shop" : curP ? "Wearing" : "from " + esc(opt.from)) + '</span>';
           b.addEventListener("click", function(){
+            if (opt.locked){ gotoShop36("packages"); return; } /* .47: locked Korblox part — off to the Shop's Packages tab */
             var bp = bodyPartsFor(S.user); bp[S.bpart] = opt.style;
             S.user.bodyParts = bp;
             saveProfile(); renderAvatar();
@@ -9307,9 +9499,17 @@
       e.preventDefault();
       if (P && !P.paused && P.brainrot) brainrotInteract();
       if (P && P.dad){ P.dad.actHeld = true; P.dad.actTap46 = true; } /* .45: the touch E button works a Dad job station while held; .46: a tap also flips the work toggle in updateDad */
+      if (P && P.nights){ P.nights.actHeld = true; P.nights.actTap = true; } /* .47: same Dad pattern in 99 Nights — hold to feed/free, a tap toggles */
     });
     ["pointerup","pointerleave","pointercancel"].forEach(function(ev){
-      $("btnAct").addEventListener(ev, function(){ if (P && P.dad) P.dad.actHeld = false; });
+      $("btnAct").addEventListener(ev, function(){ if (P && P.dad) P.dad.actHeld = false; if (P && P.nights) P.nights.actHeld = false; });
+    });
+    /* .47: 99 Nights class picker + crafting buttons (one delegated listener) */
+    $("nightsHud").addEventListener("click", function(e){
+      var b = e.target && e.target.closest ? e.target.closest("[data-nclass],[data-ncraft]") : null;
+      if (!b || !P || !P.nights || P.paused) return;
+      if (b.getAttribute("data-nclass")) nightsSetClass(b.getAttribute("data-nclass"));
+      else nightsCraft(b.getAttribute("data-ncraft"));
     });
     $("btnRivalsShoot").addEventListener("pointerdown", function(e){
       e.preventDefault();
@@ -13101,7 +13301,7 @@
         else if (P.mm && P.mm.role === "sheriff") mmStartReload();
         else if (P.rivals) rivalsStartReload();
       }
-      if (e.code === "KeyF" && !P.paused && !e.repeat) useGear();
+      if (e.code === "KeyF" && !P.paused && !e.repeat){ if (P.nights) nightsAttack(); else useGear(); } /* .47: F is the attack swing in 99 Nights */
       if (e.code === "KeyE" && !P.paused && !e.repeat && P.brainrot) brainrotInteract();
       if (["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space"].indexOf(e.code) >= 0) e.preventDefault();
     });
@@ -13199,7 +13399,7 @@
         playerMesh: avatar,
         yaw: Math.PI, pitch: 0.32, faceYaw: Math.PI, camDist: 10.5,
         arena: null, gunMesh: null, fpGun: null, arenaSpawns: null, egg: null, mm: null, disaster: null, tycoon: null, tower: null, bloxburg: null,
-        rpg: null, rivals: null, brainrot: null, obby26: null, dad: null,
+        rpg: null, rivals: null, brainrot: null, obby26: null, dad: null, nights: null,
         serverId: srvId, serverIndex: srvIdx, joinedFriend: opts.joinedFriend || null,
         myBubble: null, myBubbleT: 0, dynParts: [], groundPart: null,
         coinsRun: 0, earned: 0, time: 0, won: false, paused: false, falls: 0, badgeT: 0,
@@ -13247,6 +13447,7 @@
       $("brainrotHud").hidden = game.mode !== "brainrot";
       $("horrorHud").hidden = game.mode !== "horror";
       $("dadHud").hidden = game.mode !== "dad";
+      $("nightsHud").hidden = game.mode !== "nights";
       if (game.mode === "arena"){
         P.botHome = { x:0, y:spawnPoint.y, z:0 };
         initArena(scene, avatar, bots);
@@ -13309,12 +13510,17 @@
         chatSys("👨 Impress Your Dad! Dad is watching from the porch. Do the jobs before their timers run out — hold E (or click / tap E) near a glowing station to work.");
         chatSys("⭐ Earn 600 approval to make Dad proud (+10 Coins). 3 sighs and you get the full dad lecture!");
       }
+      if (game.mode === "nights"){
+        init99Nights(scene, avatar, bots);
+        chatSys("🌲 99 Nights in the Forest! By day, chop trees, gather supplies and search the cave, the cabin, the cultist camp and the mushroom clearing for the four missing children.");
+        chatSys("🔥 By night, keep the campfire FED — hold E at the fire to add wood. If it dies, The Deer and everything else in the dark can reach you. Survive 99 nights, or bring all four children home to win +10 Coins!");
+      }
       if (P.gearId && P.gearId !== "none" && !game.mode){
         chatSys("⚔️ Click or press F to use your " + gearById(P.gearId).name + "!");
       }
       buildPlayUi(game);
       updateGearButton();
-      $("btnAct").style.display = (game.mode === "brainrot" || game.mode === "dad") ? "" : "none";
+      $("btnAct").style.display = (game.mode === "brainrot" || game.mode === "dad" || game.mode === "nights") ? "" : "none";
       initPlaceScripts(game);
       show("play");
       /* .40: start the render loop FIRST, before any other tail call — if
@@ -13525,6 +13731,7 @@
     }
     function useGear(){
       if (!P || P.paused || P.over) return;
+      if (P.nights) return; /* .47: 99 Nights swings its own attack (click / F) — equipped gear stays out of it */
       if (P.arena && P.arena.dead) return;
       if (P.mm && P.mm.dead) return;
       if (P.rivals){ rivalsTryShoot(); return; }
@@ -13723,6 +13930,13 @@
           var dj46 = dadPickJob46(e, canvas);
           if (dj46) P.dad.clickJob = dj46;
         }
+        if (P && P.nights && !P.paused && (e.pointerType !== "mouse" || e.button === 0)){
+          /* .47: same pattern as Dad — holding a press works the fire / a
+             child, and pressing one directly targets it */
+          P.nights.clickHeld = true;
+          var np47 = nightsPick47(e, canvas);
+          if (np47) P.nights.clickTarget = np47;
+        }
       };
       canvas.onpointermove = function(e){
         if (dragId !== e.pointerId || !P || P.pointerLocked) return;
@@ -13737,6 +13951,7 @@
         if (P && P.mm) P.mm.firing = false;
         if (P && P.rivals) P.rivals.firing = false;
         if (P && P.dad){ P.dad.clickHeld = false; P.dad.clickJob = null; }
+        if (P && P.nights){ P.nights.clickHeld = false; P.nights.clickTarget = null; }
         /* .23: a quick click/tap that wasn't a camera drag uses your gear —
            except in Arena / Murder Mystery, where the click already fires
            the mode's own weapon (F still swings your gear there).
@@ -13744,7 +13959,8 @@
            not gear — the gear shortcut only fires away from stations. */
         if (P && !P.paused && e.pointerType === "mouse" && e.button === 0 &&
             performance.now() - tapT < 350 && tapMoved < 6 && !P.arena && !P.mm){
-          if (!(P.dad && dadNearestJob(3.5))) useGear();
+          if (P.nights) nightsAttack(); /* .47: a quick click is the attack swing in 99 Nights, never gear */
+          else if (!(P.dad && dadNearestJob(3.5))) useGear();
         }
       };
       canvas.addEventListener("pointerup", function(e){
@@ -14056,25 +14272,29 @@
       for (var i = 0; i < P.colliders.length; i++){
         var p = P.colliders[i];
         if (p.behavior || p.canCollide === false) continue;
-        var ex = partExtents(p), m = 0.32;
+        var ex = partExtents(p), m = 0.4;
         if (x > p.x - ex.hx - m && x < p.x + ex.hx + m && z > p.z - ex.hz - m && z < p.z + ex.hz + m &&
             y > p.y - p.sy/2 - m && y < p.y + p.sy/2 + m) return true;
       }
       return false;
     }
     function clampCam46(hx, hy, hz, tx, ty, tz){
+      /* .47: finer march (0.15 steps) + the result carries how far along
+         the ray the camera actually got, so playLoop can hide the avatar
+         when a wall forced the camera into the head's space instead of
+         filling the screen with the inside of the head */
       var dx = tx - hx, dy = ty - hy, dz = tz - hz;
       var dist = Math.hypot(dx, dy, dz);
-      if (dist < 0.001) return { x: tx, y: ty, z: tz };
-      var steps = Math.max(2, Math.ceil(dist / 0.3));
-      var lx = hx, ly = hy, lz = hz;
+      if (dist < 0.001) return { x: tx, y: ty, z: tz, dist: 0 };
+      var steps = Math.max(2, Math.ceil(dist / 0.15));
+      var lx = hx, ly = hy, lz = hz, ld = 0;
       for (var s = 1; s <= steps; s++){
         var f = s / steps;
         var x = hx + dx * f, y = hy + dy * f, z = hz + dz * f;
         if (camBlocked46(x, y, z)) break;
-        lx = x; ly = y; lz = z;
+        lx = x; ly = y; lz = z; ld = f * dist;
       }
-      return { x: lx, y: ly, z: lz };
+      return { x: lx, y: ly, z: lz, dist: ld };
     }
     function moveAxis(axis, amt){
       if (axis === "x") P.px += amt; else if (axis === "z") P.pz += amt; else P.py += amt;
@@ -14274,7 +14494,7 @@
         if (!P.test && P.time - (P.badgeT || 0) > 2){ P.badgeT = P.time; checkPlayBadges(); }
         /* bots */
         P.bots.forEach(function(b){
-          if (P.egg || P.mm || P.disaster || P.tycoon || P.tower || P.bloxburg || P.brainrot || P.horror || P.dad) return; /* Steal an Egg, Murder Mystery, Natural Disaster, Super Hero Tycoon, Tower of Hell, Bloxburg, Steal a Brainrot, Haunted Escape and Impress Your Dad drive their own bots — Rivals bots wander here like Arena bots, and updateRivals handles their shooting */
+          if (P.egg || P.mm || P.disaster || P.tycoon || P.tower || P.bloxburg || P.brainrot || P.horror || P.dad || P.nights) return; /* Steal an Egg, Murder Mystery, Natural Disaster, Super Hero Tycoon, Tower of Hell, Bloxburg, Steal a Brainrot, Haunted Escape, Impress Your Dad and 99 Nights drive their own bots — Rivals bots wander here like Arena bots, and updateRivals handles their shooting */
           b.wait -= dt;
           var dx = b.tx - b.x, dz = b.tz - b.z, dist = Math.hypot(dx, dz);
           var spd = 0;
@@ -14310,6 +14530,7 @@
       if (P.brainrot && !P.paused) updateBrainrot(dt);
       if (P.horror && !P.paused) updateHorror(dt);
       if (P.dad && !P.paused) updateDad(dt);
+      if (P.nights && !P.paused) update99Nights(dt);
       if (P.obby26 && !P.paused) obby26Tick(dt);
       if (MP) mpTick(dt);
       fadeMyBubble(dt);
@@ -14344,11 +14565,15 @@
         var cy = P.py + 1.6 + Math.sin(P.pitch) * cd;
         /* .46: clamp the camera against solid parts so it never sits
            inside a wall (the disaster shake below still applies after) */
-        var camPt46 = cd > 1.2 ? clampCam46(P.px, P.py + 1.7, P.pz, cx, Math.max(cy, P.py + 1.2), cz)
-                               : { x: cx, y: Math.max(cy, P.py + 1.2), z: cz };
+        var camPt46 = cd > 0.55 ? clampCam46(P.px, P.py + 1.7, P.pz, cx, Math.max(cy, P.py + 1.2), cz)
+                                : { x: cx, y: Math.max(cy, P.py + 1.2), z: cz, dist: cd };
         P.cam.position.set(camPt46.x, camPt46.y, camPt46.z);
         if (P.disaster && P.disaster.shaking){ P.cam.position.x += (Math.random() - 0.5) * 0.55; P.cam.position.y += (Math.random() - 0.5) * 0.45; }
         P.cam.lookAt(P.px, P.py + 1.7, P.pz);
+        /* .47: a wall (or a close zoom) put the camera inside the head's
+           space — hide the avatar, first-person style, rather than show
+           the inside of its head */
+        if (player && camPt46.dist < 1.5) player.visible = false;
       }
       P.renderer.render(P.scene, P.cam);
       } catch(frameErr40) {
@@ -15484,7 +15709,7 @@
       /* .46: the three indoor jobs — same system, inside the house */
       { id:"dishes",    name:"Wash the Dishes",     icon:"🍽️", short:"Dishes",    x:-13,   z:-27.9, work:5, approval:50, expire:60, indoor:true },
       { id:"vacuum",    name:"Vacuum the Living Room", icon:"🧹", short:"Vacuum", x:5.5,   z:-19.7, work:6, approval:55, expire:70, indoor:true },
-      { id:"laundry",   name:"Do the Laundry",      icon:"🧺", short:"Laundry",   x:-14.6, z:-19.4, work:5, approval:50, expire:60, indoor:true }
+      { id:"laundry",   name:"Do the Laundry",      icon:"🧺", short:"Laundry",   x:-14.45, z:-18.9, work:5, approval:50, expire:60, indoor:true }
     ];
     var DAD_TOOLS = [
       { at:100, id:"gloves", name:"🧤 Work Gloves",   line:"Here — my work gloves. You'll get more done with those." },
@@ -15677,7 +15902,7 @@
       var D = P.dad; if (!D) return;
       D.jobs.slice().forEach(function(j){ dadRemoveJob(j); });
       D.approval = 0; D.sighs = 0; D.streak = 0; D.mult = 1; D.dayT = 240; D.over = false;
-      D.toolsUnlocked = {}; D.workMult = 1; D.jobsDone = 0; D.jobSpawnT = 0; D.workTarget = null; D.workToggle = false; D.clickJob = null;
+      D.toolsUnlocked = {}; D.workMult = 1; D.jobsDone = 0; D.jobSpawnT = 0; D.workTarget = null; D.workToggle = false; D.clickJob = null; D.holdSupp47 = false;
       D.dadState = "sit"; D.dadWait = 14; D.dadWp = null;
       P.bots.forEach(function(b){ D.botApproval[b.def.name] = 0; b.dadJob = null; b.dadWp = null; });
       dadSpawnJob(); dadSpawnJob();
@@ -15777,7 +16002,7 @@
         dadMesh: null, dadBot: null, dadMood: "", dadMoodSprite: null, dadBubble: null, dadBubbleT: 0,
         dadState: "sit", dadWait: 14, dadSpot: null, boardT: 0, msgT: 0,
         dadWp: null, roofMeshes: null, upMeshes: null, roofVis: true, upVis: true, /* .46: indoor patrol route + dollhouse roof hiding */
-        workToggle: false, eWasDown: false, clickJob: null, actTap46: false, /* .46: tap-to-toggle work + click-targeted job */
+        workToggle: false, eWasDown: false, clickJob: null, actTap46: false, holdSupp47: false, /* .46: tap-to-toggle work + click-targeted job; .47: stop-latch */
         clickHeld: false, actHeld: false
       };
       var D = P.dad;
@@ -15885,10 +16110,21 @@
       if (D.clickHeld && D.clickJob && D.jobs.indexOf(D.clickJob) >= 0 &&
           Math.hypot(P.px - D.clickJob.def.x, P.pz - D.clickJob.def.z) < 4.5) target46 = D.clickJob;
       var eDown46 = !!keys["KeyE"];
-      if ((eDown46 && !D.eWasDown) || D.actTap46){ if (target46) D.workToggle = !D.workToggle; }
+      /* .47 fix: the second tap MUST stop the work. On the stop edge the
+         toggle flips off AND a hold-suppress latch engages until every
+         work input is released, so the tail of the same press (E still
+         physically down, the touch button still under the finger) can't
+         keep the job running or instantly restart it. The next fresh
+         press starts work again, exactly as the first tap did. */
+      var eEdge46 = (eDown46 && !D.eWasDown) || D.actTap46;
+      if (eEdge46 && target46){
+        if (D.workToggle){ D.workToggle = false; D.holdSupp47 = true; D.workTarget = null; }
+        else if (!D.holdSupp47) D.workToggle = true;
+      }
       D.eWasDown = eDown46; D.actTap46 = false;
+      if (!eDown46 && !D.actHeld && !D.clickHeld) D.holdSupp47 = false;
       if (!target46) D.workToggle = false;
-      var holding = eDown46 || D.clickHeld || D.actHeld || D.workToggle;
+      var holding = !D.holdSupp47 && (eDown46 || D.clickHeld || D.actHeld || D.workToggle);
       D.workTarget = null;
       if (target46 && holding){
         D.workTarget = target46; target46.touched = true;
@@ -15921,6 +16157,11 @@
            through the front door first — bots walk straight lines and
            would otherwise hug the wall until the job expires */
         var bIn46 = dadInside46(b.x, b.z), jIn46 = !!j.def.indoor;
+        /* .47: the laundry job sits inside its own little room — once a bot
+           is in the house, route it through the laundry door (east wall,
+           gap z -20.9..-18.9) instead of letting it hug the wall */
+        if (j.def.id === "laundry" && bIn46 && !(b.x < -9.75 && b.z < -17.4 && b.z > -22.1) && !b.dadWp)
+          b.dadWp = [{ x:-8.4, z:-19.9 }, { x:-11.5, z:-19.3 }];
         if (bIn46 !== jIn46 && !b.dadWp)
           b.dadWp = bIn46 ? [{ x:0, z:-19.5 }, { x:0, z:-13.5 }] : [{ x:0, z:-13.5 }, { x:0, z:-19.5 }];
         if (b.dadWp && b.dadWp.length){
@@ -15928,7 +16169,7 @@
           if (mmMoveBot(b, bw46.x, bw46.z, 5.2, dt) < 0.9) b.dadWp.shift();
           return;
         }
-        if (bIn46 === jIn46) b.dadWp = null;
+        if (bIn46 === jIn46 && !(j.def.id === "laundry" && !(b.x < -9.75 && b.z < -17.4 && b.z > -22.1))) b.dadWp = null; /* .47: don't wipe the laundry-door route early */
         var dx = j.def.x - b.x, dz = j.def.z - b.z, dist = Math.hypot(dx, dz);
         if (dist >= 2.4){ mmMoveBot(b, j.def.x, j.def.z, 5.2, dt); return; }
         b.faceYaw = Math.atan2(dx, dz);
@@ -15953,6 +16194,1103 @@
       if (D.boardT <= 0){ D.boardT = 0.25; renderDadBoard(); renderDadJobs(); renderDadHud(); }
     }
 
+    /* ================= 99 Nights in the Forest (.47) =================
+       Co-op survival horror, Blox style, modelled on Haunted Escape +
+       Impress Your Dad: P.nights is set only by init99Nights and playLoop
+       guards with P.nights &&. A 60s day / 45s night cycle (6s dawn and
+       dusk blends) drives the sky, fog and lights. The campfire is the
+       heart of camp: feed it wood or the dark gets in. Rescue Milo,
+       Poppy, Finn and Wren from the map edges — each child home cuts 25
+       nights off the 99 — while The Deer, cultists, wolves, bears, a ram
+       and swooping owls scale with the night number. */
+    var NIGHTS_CHILDREN47 = [
+      { name:"Milo", siteName:"the cave in the north", colors:{ head:"#f2c894", torso:"#0b7fd4", arms:"#f2c894", legs:"#3f9e4d" }, hairColor:"#7a4a21" },
+      { name:"Poppy", siteName:"the old cabin in the east", colors:{ head:"#f7d7b0", torso:"#e56bb1", arms:"#f7d7b0", legs:"#8b4fa8" }, hairColor:"#c23b2e" },
+      { name:"Finn", siteName:"the cultist camp in the south", colors:{ head:"#e8b98a", torso:"#3f9e4d", arms:"#e8b98a", legs:"#2b3446" }, hairColor:"#23252b" },
+      { name:"Wren", siteName:"the mushroom clearing in the west", colors:{ head:"#f2c894", torso:"#f5b301", arms:"#f2c894", legs:"#0b7fd4" }, hairColor:"#5b3a26" }
+    ];
+    var NIGHTS_CLASSES47 = ["hunter", "lumberjack", "medic"];
+    var NIGHTS_BOT_LINES47 = [ "i'll keep the fire fed!", "did you hear that? in the trees…", "chopping as fast as i can!", "stay in the light, trust me", "i think i saw antlers move…", "we're gonna make it to 99!" ];
+    var NIGHTS_CRAFT47 = {
+      axe:     { wood:3, food:0, scrap:2, max:1, label:"Axe" },
+      torch:   { wood:3, food:0, scrap:0, max:1, label:"Torch" },
+      spear:   { wood:4, food:0, scrap:2, max:1, label:"Spear" },
+      trap:    { wood:2, food:0, scrap:3, max:6, label:"Trap" },
+      wall:    { wood:5, food:0, scrap:0, max:3, label:"Wall" },
+      bigfire: { wood:6, food:0, scrap:3, max:3, label:"Bigger Fire" },
+      farm:    { wood:4, food:2, scrap:0, max:1, label:"Farm" }
+    };
+    function nightsMsg(text, secs){
+      var el = $("nightsMsg"); if (!el) return;
+      el.textContent = text; el.hidden = false;
+      var N = P.nights; if (N) N.msgT = secs || 2.6;
+    }
+    function nightsFlash(){
+      var el = $("nightsDmgFlash"); if (!el) return;
+      el.style.animation = "none"; void el.offsetWidth; el.style.animation = "";
+    }
+    function nightsLightRadius(){
+      var N = P.nights; if (!N) return 11;
+      return 11 + N.crafted.bigfire * 2 + ((!P.test && hasPass("99-nights", "lantern-of-light")) ? 6 : 0);
+    }
+    function nightsInLight(x, z){
+      var N = P.nights; if (!N || N.fuel <= 0) return false;
+      return Math.hypot(x, z) <= nightsLightRadius();
+    }
+    /* ---- creature meshes: dark forest things built from primitives ---- */
+    function nightsCreatureMesh(kind){
+      var g = new THREE.Group();
+      var M = THREE.MeshLambertMaterial;
+      function bx(w, h, d, color, x, y, z){
+        var m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new M({ color: color }));
+        m.position.set(x, y, z); g.add(m); return m;
+      }
+      function sph(r, color, x, y, z, sy){
+        var m = new THREE.Mesh(new THREE.SphereGeometry(r, 12, 10), new M({ color: color }));
+        m.position.set(x, y, z); if (sy) m.scale.y = sy; g.add(m); return m;
+      }
+      function eye(x, y, z, r, color){
+        var m = new THREE.Mesh(new THREE.SphereGeometry(r, 8, 8), new THREE.MeshBasicMaterial({ color: color }));
+        m.position.set(x, y, z); g.add(m); return m;
+      }
+      if (kind === "deer"){
+        var dk = 0x241a12;
+        bx(0.34, 2.3, 0.34, dk, -0.42, 1.15, 0.1); bx(0.34, 2.3, 0.34, dk, 0.42, 1.15, 0.1);   /* two long legs */
+        bx(0.3, 1.9, 0.3, dk, -0.4, 0.95, -0.55); bx(0.3, 1.9, 0.3, dk, 0.4, 0.95, -0.55);     /* back legs, bent low */
+        bx(1.15, 1.5, 1.9, dk, 0, 2.9, -0.2);                                                /* torso */
+        var neck = bx(0.5, 1.3, 0.5, dk, 0, 3.9, 0.55); neck.rotation.x = 0.5;               /* neck */
+        bx(0.72, 0.85, 1.05, dk, 0, 4.55, 0.85);                                             /* head */
+        bx(0.4, 0.4, 0.6, 0x171008, 0, 4.35, 1.35);                                          /* snout */
+        var aMat = new M({ color: 0xcfc4ae });
+        [-1, 1].forEach(function(sgn){
+          var a1 = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.09, 1.5, 6), aMat);
+          a1.position.set(sgn * 0.55, 5.35, 0.7); a1.rotation.z = sgn * -0.6; g.add(a1);
+          var a2 = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.07, 0.9, 6), aMat);
+          a2.position.set(sgn * 0.95, 5.6, 0.7); a2.rotation.z = sgn * -1.15; g.add(a2);
+          var a3 = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.06, 0.8, 6), aMat);
+          a3.position.set(sgn * 0.35, 5.75, 0.7); a3.rotation.z = sgn * 0.25; g.add(a3);
+        });
+        eye(-0.2, 4.62, 1.32, 0.09, 0xff2b2b); eye(0.2, 4.62, 1.32, 0.09, 0xff2b2b);          /* red eyes */
+        var dl = new THREE.PointLight(0xe5484d, 0.8, 9); dl.position.set(0, 4.4, 0.8); g.add(dl);
+        g.userData.topY = 5.6;
+      } else if (kind === "cultist"){
+        var robe = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.78, 1.9, 10), new M({ color: 0x3d1520 }));
+        robe.position.y = 0.95; g.add(robe);
+        sph(0.42, 0xe8e0cc, 0, 2.25, 0);                                                     /* pale mask */
+        var hood = new THREE.Mesh(new THREE.ConeGeometry(0.55, 0.9, 10), new M({ color: 0x2a0e16 }));
+        hood.position.y = 2.6; g.add(hood);
+        eye(-0.15, 2.3, 0.36, 0.06, 0xff2b2b); eye(0.15, 2.3, 0.36, 0.06, 0xff2b2b);
+        bx(0.16, 1.1, 0.16, 0x2a0e16, -0.62, 1.15, 0); bx(0.16, 1.1, 0.16, 0x2a0e16, 0.62, 1.15, 0);
+        g.userData.topY = 3.1;
+      } else if (kind === "wolf" || kind === "alpha"){
+        var wc = kind === "alpha" ? 0x2e3138 : 0x5d6672;
+        bx(0.85, 0.8, 1.7, wc, 0, 0.95, 0);
+        bx(0.62, 0.62, 0.7, wc, 0, 1.25, 1.05);                                              /* head */
+        bx(0.3, 0.28, 0.5, wc, 0, 1.05, 1.5);                                                /* snout */
+        var e1 = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.34, 5), new M({ color: wc })); e1.position.set(-0.22, 1.72, 0.95); g.add(e1);
+        var e2 = e1.clone(); e2.position.x = 0.22; g.add(e2);
+        [[-0.28, 0.6], [0.28, 0.6], [-0.28, -0.6], [0.28, -0.6]].forEach(function(l){ bx(0.2, 0.62, 0.2, wc, l[0], 0.31, l[1]); });
+        var tail = bx(0.16, 0.16, 0.8, wc, 0, 1.25, -1.15); tail.rotation.x = -0.5;
+        eye(-0.17, 1.36, 1.38, 0.055, kind === "alpha" ? 0xff2b2b : 0xffc93a); eye(0.17, 1.36, 1.38, 0.055, kind === "alpha" ? 0xff2b2b : 0xffc93a);
+        if (kind === "alpha") g.scale.setScalar(1.45);
+        g.userData.topY = kind === "alpha" ? 2.6 : 1.9;
+      } else if (kind === "bear"){
+        sph(1.25, 0x4a3421, 0, 1.35, 0, 0.82);
+        sph(0.62, 0x54391f, 0, 1.8, 1.15);
+        bx(0.4, 0.3, 0.4, 0x2c1e10, 0, 1.55, 1.65);
+        sph(0.2, 0x4a3421, -0.42, 2.35, 1.0); sph(0.2, 0x4a3421, 0.42, 2.35, 1.0);
+        [[-0.6, 0.65], [0.6, 0.65], [-0.6, -0.65], [0.6, -0.65]].forEach(function(l){ bx(0.42, 0.9, 0.42, 0x3d2a16, l[0], 0.45, l[1]); });
+        eye(-0.24, 1.95, 1.66, 0.07, 0xffc93a); eye(0.24, 1.95, 1.66, 0.07, 0xffc93a);
+        g.userData.topY = 2.9;
+      } else if (kind === "ram"){
+        bx(1.0, 0.95, 1.6, 0xb9bdc6, 0, 1.1, 0);
+        bx(0.6, 0.6, 0.6, 0x9aa0ab, 0, 1.45, 1.0);
+        [-1, 1].forEach(function(sgn){
+          var horn = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.1, 6, 10, Math.PI * 1.3), new M({ color: 0x8a6f4d }));
+          horn.position.set(sgn * 0.42, 1.62, 0.95); horn.rotation.y = Math.PI / 2; g.add(horn);
+        });
+        [[-0.3, 0.55], [0.3, 0.55], [-0.3, -0.55], [0.3, -0.55]].forEach(function(l){ bx(0.2, 0.66, 0.2, 0x6d7278, l[0], 0.33, l[1]); });
+        eye(-0.18, 1.55, 1.28, 0.055, 0x14161c); eye(0.18, 1.55, 1.28, 0.055, 0x14161c);
+        g.userData.topY = 2.1;
+      } else if (kind === "owl"){
+        sph(0.55, 0x6b5136, 0, 0.6, 0);
+        sph(0.4, 0x8a6f4d, 0, 1.05, 0.08);
+        eye(-0.17, 1.12, 0.42, 0.11, 0xffc93a); eye(0.17, 1.12, 0.42, 0.11, 0xffc93a);
+        var wgeo = new THREE.BoxGeometry(1.25, 0.07, 0.6);
+        var wl = new THREE.Mesh(wgeo, new M({ color: 0x54391f })); wl.position.set(-0.85, 0.85, 0); g.add(wl);
+        var wr = new THREE.Mesh(wgeo, new M({ color: 0x54391f })); wr.position.set(0.85, 0.85, 0); g.add(wr);
+        g.userData.wings = [wl, wr];
+        g.userData.topY = 1.6;
+      } else { /* bunny */
+        sph(0.42, 0xd8dce2, 0, 0.42, 0);
+        sph(0.28, 0xe8ebf0, 0, 0.72, 0.22);
+        bx(0.11, 0.5, 0.05, 0xd8dce2, -0.13, 1.15, 0.18); bx(0.11, 0.5, 0.05, 0xd8dce2, 0.13, 1.15, 0.18);
+        eye(-0.11, 0.78, 0.44, 0.045, 0x14161c); eye(0.11, 0.78, 0.44, 0.045, 0x14161c);
+        g.userData.topY = 1.3;
+      }
+      return g;
+    }
+    var NIGHTS_STATS47 = {
+      deer:    { hp:150, dmg:14, speed:8.6, name:"The Deer" },
+      cultist: { hp:42,  dmg:9,  speed:4.6, name:"Cultist" },
+      wolf:    { hp:30,  dmg:7,  speed:6.3, name:"Wolf" },
+      alpha:   { hp:95,  dmg:12, speed:6.9, name:"Alpha Wolf" },
+      bear:    { hp:170, dmg:20, speed:3.4, name:"Bear" },
+      ram:     { hp:55,  dmg:10, speed:5.0, name:"Ram" },
+      owl:     { hp:22,  dmg:8,  speed:7.5, name:"Owl" },
+      bunny:   { hp:10,  dmg:0,  speed:5.6, name:"Bunny" }
+    };
+    function nightsSpawnCreature(kind, x, z, opts){
+      opts = opts || {};
+      var N = P.nights; if (!N) return null;
+      var st = NIGHTS_STATS47[kind];
+      var scale = opts.hpScale || 1;
+      var mesh = nightsCreatureMesh(kind);
+      mesh.position.set(x, kind === "owl" ? 8 : 1, z);
+      P.scene.add(mesh);
+      var bar = null;
+      if (kind !== "bunny"){
+        bar = makeHealthBar();
+        bar.scale.set(kind === "deer" ? 2.6 : kind === "bear" || kind === "alpha" ? 2 : 1.5, kind === "deer" ? 0.36 : 0.22, 1);
+        P.scene.add(bar);
+      }
+      var c = { kind: kind, mesh: mesh, bar: bar, x: x, z: z, y: kind === "owl" ? 8 : 1,
+        hp: Math.round(st.hp * scale), maxHp: Math.round(st.hp * scale), dmg: st.dmg, speed: st.speed, name: st.name,
+        home: { x: x, z: z }, state: opts.state || "hunt", atkCd: 0, phase: Math.random() * 7,
+        wanderT: Math.random() * 3, tx: x, tz: z, swoopT: 3 + Math.random() * 3, swoop: 0, chargeT: 0, windup: 0, dead: false };
+      if (bar) drawBar(c);
+      N.creatures.push(c);
+      return c;
+    }
+    function nightsRemoveCreature(c){
+      var N = P.nights; if (!N) return;
+      var i = N.creatures.indexOf(c); if (i >= 0) N.creatures.splice(i, 1);
+      if (P.scene){ P.scene.remove(c.mesh); if (c.bar) P.scene.remove(c.bar); }
+      c.dead = true;
+    }
+    function nightsKillCreature(c, byBot){
+      var N = P.nights; if (!N || c.dead) return;
+      var kind = c.kind;
+      nightsRemoveCreature(c);
+      sfx(240, 0.18, "square", 0.13);
+      if (kind === "bunny"){ N.stock.food += 2; chatSys("🐰 Bunny caught — +2 food for the camp pot."); }
+      else if (kind === "wolf" || kind === "alpha"){ N.stock.food += kind === "alpha" ? 3 : 1; chatSys("🐺 " + c.name + " down! +" + (kind === "alpha" ? 3 : 1) + " food."); }
+      else if (kind === "bear"){ N.stock.food += 3; chatSys("🐻 The bear is down! +3 food — that was a FIGHT."); }
+      else if (kind === "cultist"){ N.stock.scrap += 1; chatSys("🥷 Cultist down! +1 scrap from their gear."); }
+      else if (kind === "ram"){ N.stock.food += 2; chatSys("🐏 Ram down! +2 food."); }
+      else if (kind === "owl"){ N.stock.food += 1; chatSys("🦉 Owl down! +1 food."); }
+      else if (kind === "deer"){
+        N.stock.food += 5; N.deerDown = true;
+        chatSys("🦌 THE DEER IS DOWN! +5 food. It won't stalk you again tonight… but it always comes back.");
+        nightsMsg("🦌 The Deer is down!", 3);
+        sfx(392, 0.2, "sine", 0.16); setTimeout(function(){ sfx(523, 0.2, "sine", 0.16); }, 130); setTimeout(function(){ sfx(659, 0.34, "sine", 0.16); }, 260);
+      }
+      renderNightsHud();
+    }
+    function nightsHitCreature(c, dmg){
+      var N = P.nights; if (!N || c.dead) return;
+      c.hp -= dmg;
+      spawnHitFx(c.x, c.y + 1.2, c.z, 0xffffff, false);
+      if (c.bar) drawBar(c);
+      if (c.hp <= 0){ nightsKillCreature(c, false); return; }
+      sfx(180, 0.07, "square", 0.11);
+      var kb = c.kind === "bear" || c.kind === "deer" ? 0.3 : 1.0;
+      var dx = c.x - P.px, dz = c.z - P.pz, dl = Math.sqrt(dx * dx + dz * dz) || 1;
+      if (c.kind !== "owl"){ c.x += dx / dl * kb; c.z += dz / dl * kb; }
+    }
+    /* raycast a screen press against the fire + waiting children, Dad-style */
+    var nightsRay47 = null;
+    function nightsPick47(e, canvas){
+      var N = P.nights; if (!N || !P.cam) return null;
+      var r = canvas.getBoundingClientRect();
+      if (!nightsRay47) nightsRay47 = new THREE.Raycaster();
+      var v = new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+      nightsRay47.setFromCamera(v, P.cam);
+      var meshes = [];
+      N.pickMeshes.forEach(function(pm){ meshes.push(pm.mesh); });
+      var hits = nightsRay47.intersectObjects(meshes, false);
+      if (!hits.length) return null;
+      for (var i = 0; i < N.pickMeshes.length; i++) if (N.pickMeshes[i].mesh === hits[0].object) return N.pickMeshes[i].target;
+      return null;
+    }
+    function nightsSetTree(tree, standing){
+      var N = P.nights; if (!N) return;
+      tree.standing = standing;
+      tree.meshes.forEach(function(m){ m.visible = standing; });
+      tree.parts.forEach(function(p){
+        var i = P.colliders.indexOf(p);
+        if (standing && i < 0) P.colliders.push(p);
+        if (!standing && i >= 0) P.colliders.splice(i, 1);
+      });
+      if (!standing) tree.respawnT = 75;
+    }
+    function nightsSetNode(node, up){
+      node.up = up;
+      node.meshes.forEach(function(m){ m.visible = up; });
+      node.parts.forEach(function(p){
+        var i = P.colliders.indexOf(p);
+        if (up && i < 0 && p.canCollide !== false) P.colliders.push(p);
+        if (!up && i >= 0) P.colliders.splice(i, 1);
+      });
+      if (!up) node.respawnT = 40;
+    }
+    function nightsChopTree(tree, power, byPlayer){
+      var N = P.nights; if (!N || !tree.standing) return;
+      tree.hp -= power;
+      spawnHitFx(tree.x, 3, tree.z, 0x9a6a38, false);
+      sfx(140, 0.08, "square", 0.1);
+      if (tree.hp > 0) return;
+      nightsSetTree(tree, false);
+      var wood = 3;
+      if (byPlayer){
+        if (N.cls === "lumberjack") wood += 1;
+        N.stock.wood += wood;
+        chatSys("🪵 Tree felled — +" + wood + " wood for camp.");
+      } else {
+        N.stock.wood += wood;
+        chatSys("🪵 A bot felled a tree — +" + wood + " wood for camp.");
+      }
+      renderNightsHud();
+    }
+    function nightsHarvestNode(node, byPlayer){
+      var N = P.nights; if (!N || !node.up) return;
+      nightsSetNode(node, false);
+      if (node.kind === "log"){ N.stock.wood += 2; chatSys("🪵 Fallen log chopped up — +2 wood."); }
+      else if (node.kind === "bush"){ N.stock.food += 2; chatSys("🫐 Berries picked — +2 food."); }
+      else { N.stock.scrap += 2; chatSys("🔩 Scrap pile salvaged — +2 scrap."); }
+      sfx(520, 0.12, "sine", 0.1);
+      renderNightsHud();
+    }
+    function nightsAttack(){
+      var N = P.nights; if (!N || P.paused || N.over) return;
+      if (P.time < (N.atkCdT || 0)) return;
+      N.atkCdT = P.time + 0.42;
+      swingArm(P.playerMesh, "melee", 0.3);
+      P.faceYaw = P.yaw;
+      sfx(300, 0.1, "sine", 0.03, 90);
+      var spear = N.crafted.spear > 0 || N.cls === "hunter";
+      var range = spear ? 4.4 : 3.3;
+      var dmg = 12 * (N.cls === "hunter" ? 1.5 : 1) * (spear ? 1.6 : 1);
+      var best = null, bestD = range * range;
+      N.creatures.forEach(function(c){
+        var dx = c.x - P.px, dz = c.z - P.pz, d = dx * dx + dz * dz;
+        if (d < bestD){ bestD = d; best = c; }
+      });
+      if (best){ nightsHitCreature(best, dmg); return; }
+      var chopPower = (N.crafted.axe ? 2 : 1) * (N.cls === "lumberjack" ? 2 : 1) * ((!P.test && hasPass("99-nights", "golden-axe")) ? 2 : 1);
+      var bt = null, btD = 3.1 * 3.1;
+      N.trees.forEach(function(tr){
+        if (!tr.standing) return;
+        var dx = tr.x - P.px, dz = tr.z - P.pz, d = dx * dx + dz * dz;
+        if (d < btD){ btD = d; bt = tr; }
+      });
+      if (bt){ nightsChopTree(bt, chopPower, true); return; }
+      var bn = null, bnD = 3.1 * 3.1;
+      N.nodes.forEach(function(nd){
+        if (!nd.up) return;
+        var dx = nd.x - P.px, dz = nd.z - P.pz, d = dx * dx + dz * dz;
+        if (d < bnD){ bnD = d; bn = nd; }
+      });
+      if (bn) nightsHarvestNode(bn, true);
+    }
+    function nightsSetClass(cls){
+      var N = P.nights; if (!N) return;
+      if (NIGHTS_CLASSES47.indexOf(cls) < 0) return;
+      if (N.cls === cls) return;
+      N.cls = cls;
+      chatSys("🎭 Class: " + (cls === "hunter" ? "🏹 Hunter — +50% damage, and you always count as spear-armed." : cls === "lumberjack" ? "🪓 Lumberjack — 2x chopping, +1 wood per tree." : "⛑️ Medic — you heal twice as fast in the firelight, and eating restores +40 HP."));
+      sfx(660, 0.12, "sine", 0.1);
+      renderNightsHud();
+    }
+    function nightsCraft(id){
+      var N = P.nights; if (!N || N.over) return;
+      if (id === "eat"){
+        if (N.stock.food < 2){ nightsMsg("🍖 Not enough food — need 2 in the camp stock.", 2); return; }
+        if (N.hp >= N.maxHp && N.hunger >= 100){ nightsMsg("🍖 You're full up already.", 2); return; }
+        N.stock.food -= 2;
+        var heal = N.cls === "medic" ? 40 : 25;
+        N.hp = Math.min(N.maxHp, N.hp + heal);
+        N.hunger = Math.min(100, N.hunger + 35);
+        sfx(520, 0.14, "sine", 0.12); setTimeout(function(){ sfx(660, 0.16, "sine", 0.1); }, 100);
+        chatSys("🍖 You eat from the camp pot — +" + heal + " HP.");
+        renderNightsHud();
+        return;
+      }
+      var def = NIGHTS_CRAFT47[id]; if (!def) return;
+      if ((N.crafted[id] || 0) >= def.max){ nightsMsg("✔️ " + def.label + " is maxed out.", 2); return; }
+      if (N.stock.wood < def.wood || N.stock.food < def.food || N.stock.scrap < def.scrap){
+        nightsMsg("🛠️ Not enough supplies for " + def.label + " — need " + def.wood + "🪵 " + def.food + "🍖 " + def.scrap + "🔩.", 2.4);
+        return;
+      }
+      N.stock.wood -= def.wood; N.stock.food -= def.food; N.stock.scrap -= def.scrap;
+      N.crafted[id] = (N.crafted[id] || 0) + 1;
+      sfx(720, 0.14, "sine", 0.12);
+      if (id === "torch" && N.torchLight) N.torchLight.intensity = 0.9;
+      if (id === "trap"){
+        var ti = N.trapMeshes.length;
+        var ta = ti / 6 * Math.PI * 2 + 0.5;
+        var tm = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.85, 0.22, 10), new THREE.MeshLambertMaterial({ color: 0x8f9bb0 }));
+        tm.position.set(Math.cos(ta) * 6.2, 1.12, Math.sin(ta) * 6.2);
+        P.scene.add(tm); N.trapMeshes.push(tm);
+        chatSys("🪤 Trap set by the campfire — anything prowling close gets snapped.");
+      } else if (id === "wall"){
+        var wi = N.crafted.wall - 1;
+        if (N.wallMeshes[wi]) N.wallMeshes[wi].visible = true;
+        chatSys("🧱 Wall raised — the camp takes 10% less damage (" + N.crafted.wall + "/3).");
+      } else if (id === "bigfire"){
+        chatSys("🔥 Bigger fire! The light pushes further into the trees (" + N.crafted.bigfire + "/3).");
+      } else if (id === "farm"){
+        chatSys("🌱 Farm plot planted — it grows +1 food every 15s of daylight.");
+      } else if (id === "axe") chatSys("🪓 Axe crafted — your swings chop twice as deep.");
+      else if (id === "torch") chatSys("🔦 Torch lit — the dark keeps off you personally, wherever you walk.");
+      else if (id === "spear") chatSys("🗡️ Spear crafted — longer reach, much harder hits.");
+      renderNightsHud();
+    }
+    function nightsLeft(){
+      var N = P.nights; if (!N) return 99;
+      return Math.max(0, 99 - 25 * N.rescued - N.nightsSurvived);
+    }
+    function renderNightsHud(){
+      var N = P.nights; if (!N) return;
+      var phaseTxt = N.phase === "day" ? "☀️ Day " + N.night : N.phase === "dusk" ? "🌇 Dusk — night " + N.night + " falls" : N.phase === "night" ? "🌙 Night " + N.night : "🌅 Dawn";
+      $("nightsPhase").textContent = phaseTxt;
+      $("nightsClock").textContent = fmtTime(Math.max(0, Math.ceil(N.phaseT)));
+      $("nightsHp").textContent = Math.max(0, Math.ceil(N.hp));
+      $("nightsHunger").textContent = Math.max(0, Math.ceil(N.hunger));
+      $("nightsFuel").textContent = Math.round(N.fuel);
+      $("nightsKids").textContent = N.rescued + "/4";
+      $("nightsWood").textContent = N.stock.wood;
+      $("nightsFood").textContent = N.stock.food;
+      $("nightsScrap").textContent = N.stock.scrap;
+      $("nightsLeft").textContent = nightsLeft();
+      document.querySelectorAll("#nightsClassBtns [data-nclass]").forEach(function(b){
+        b.classList.toggle("active", b.getAttribute("data-nclass") === N.cls);
+      });
+      document.querySelectorAll("#nightsCraftBtns [data-ncraft]").forEach(function(b){
+        var id = b.getAttribute("data-ncraft"), own = b.querySelector(".nc-own");
+        if (id === "eat"){ b.classList.toggle("cant", N.stock.food < 2); return; }
+        var def = NIGHTS_CRAFT47[id]; if (!def) return;
+        var n = N.crafted[id] || 0;
+        if (own) own.textContent = def.max > 1 ? "×" + n + "/" + def.max : (n ? "✔" : "");
+        b.classList.toggle("cant", n >= def.max || N.stock.wood < def.wood || N.stock.food < def.food || N.stock.scrap < def.scrap);
+      });
+    }
+    function renderNightsBoard(){
+      var N = P.nights; if (!N) return;
+      var h = '<div class="sb-title">🌲 99 Nights in the Forest</div>';
+      h += '<div class="sb-row"><span>🌙 Nights survived</span><b>' + N.nightsSurvived + " · " + nightsLeft() + ' to go</b></div>';
+      N.children.forEach(function(ch){
+        var st = ch.state === "home" ? "✅ HOME SAFE" : ch.state === "following" ? "🏃 following " + (ch.rescuer === "player" ? "you" : (ch.rescuer && ch.rescuer.def ? ch.rescuer.def.name : "")) : "🧒 lost — " + ch.def.siteName;
+        h += '<div class="sb-row"><span>' + ch.name + '</span><b>' + st + "</b></div>";
+      });
+      if (N.phase === "night" || N.phase === "dusk")
+        h += '<div class="sb-row"><span>🦌 The Deer</span><b>' + (N.deerDown ? "down tonight 😌" : N.deerRef ? "STALKING 👁️" : "in the trees…") + "</b></div>";
+      h += '<div class="sb-row"><span>🔥 Firelight radius</span><b>' + nightsLightRadius() + " studs</b></div>";
+      h += '<div class="sb-row"><span>🪤 Traps · 🧱 Walls</span><b>' + (N.crafted.trap || 0) + " · " + (N.crafted.wall || 0) + "</b></div>";
+      if (N.over) h += '<div class="sb-row"><span>⏱️ New run</span><b>' + Math.ceil(N.restartT) + "s</b></div>";
+      if (N.endless) h += '<div class="sb-row"><span>♾️ Endless mode</span><b>past night 99!</b></div>';
+      $("nightsBoard").innerHTML = h;
+    }
+    function init99Nights(scene, avatar, bots){
+      P.nights = {
+        phase: "day", phaseT: 60, night: 1, nightsSurvived: 0, rescued: 0,
+        over: false, won: false, endless: false, restartT: 0,
+        hp: 100, maxHp: 100, hunger: 100, fuel: 60, fireWasLit: true,
+        stock: { wood: 3, food: 2, scrap: 0 },
+        crafted: { axe: 0, torch: 0, spear: 0, trap: 0, wall: 0, bigfire: 0, farm: 0 },
+        cls: "lumberjack", children: [], creatures: [], trees: [], nodes: [], pickMeshes: [],
+        trapMeshes: [], wallMeshes: [], atkCdT: 0, boardT: 0, msgT: 0, invulnT: 0,
+        farmT: 0, feedT: 0, freeProg: 0, trapTickT: 0, chatT: 10,
+        workTarget: null, workToggle: false, eWasDown: false, actHeld: false, actTap: false,
+        clickHeld: false, clickTarget: null, deerDown: false, deerRef: null,
+        amb: null, sun: null, flames: [], fireLight: null, torchLight: null,
+        dayCol: new THREE.Color(0x87b5e0), nightCol: new THREE.Color(0x070b1a), tmpCol: new THREE.Color(0x000000)
+      };
+      var N = P.nights;
+      scene.traverse(function(o){
+        if (o.isAmbientLight && !N.amb) N.amb = o;
+        if (o.isDirectionalLight && !N.sun) N.sun = o;
+      });
+      /* ---- the campfire: three flame cones + the light that keeps you alive ---- */
+      var flameCols = [0xff5a1f, 0xff8c3a, 0xffd34d];
+      for (var fi = 0; fi < 3; fi++){
+        var fl = new THREE.Mesh(new THREE.ConeGeometry(0.85 - fi * 0.22, 2.1 - fi * 0.4, 8),
+          new THREE.MeshBasicMaterial({ color: flameCols[fi], transparent: true, opacity: 0.92 }));
+        fl.position.set((fi - 1) * 0.3, 2 + fi * 0.25, (fi % 2 ? 0.25 : -0.2));
+        scene.add(fl); N.flames.push(fl);
+      }
+      var fireLight = new THREE.PointLight(0xff8c3a, 1.7, 34);
+      fireLight.position.set(0, 3.2, 0); scene.add(fireLight);
+      N.fireLight = fireLight;
+      var fireHit = new THREE.Mesh(new THREE.CylinderGeometry(2.3, 2.3, 3.8, 10),
+        new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, colorWrite: false }));
+      fireHit.position.set(0, 1.9, 0); scene.add(fireHit);
+      N.pickMeshes.push({ mesh: fireHit, target: { kind: "fire" } });
+      /* the player's own torch light (off until crafted) */
+      var tl = new THREE.PointLight(0xffc98a, 0, 13);
+      tl.position.set(0, 2.3, 0); avatar.add(tl);
+      N.torchLight = tl;
+      /* craftable wall arcs around camp (hidden until built) */
+      [0.4, 2.5, 4.6].forEach(function(wa){
+        var wm = new THREE.Mesh(new THREE.BoxGeometry(7.5, 1.7, 0.5), new THREE.MeshLambertMaterial({ color: 0x6b4a2c }));
+        wm.position.set(Math.cos(wa) * 8.6, 1.85, Math.sin(wa) * 8.6);
+        wm.rotation.y = -wa + Math.PI / 2;
+        wm.visible = false; scene.add(wm); N.wallMeshes.push(wm);
+      });
+      /* ---- index the map's parts: meshes by id, trees + nodes by tag ---- */
+      var meshById = {};
+      scene.traverse(function(o){ if (o.userData && o.userData.part) meshById[o.userData.part.id] = o; });
+      var treeByIdx = {};
+      P.parts.forEach(function(p){
+        if (p.nTree != null){
+          var tr = treeByIdx[p.nTree];
+          if (!tr){ tr = treeByIdx[p.nTree] = { idx: p.nTree, x: p.x, z: p.z, hp: 4, standing: true, parts: [], meshes: [], respawnT: 0 }; N.trees.push(tr); }
+          tr.parts.push(p); if (meshById[p.id]) tr.meshes.push(meshById[p.id]);
+          if (p.type === "pillar"){ tr.x = p.x; tr.z = p.z; }
+        }
+        if (p.nNode){
+          var nd = null;
+          for (var ni = 0; ni < N.nodes.length; ni++) if (Math.hypot(N.nodes[ni].x - p.x, N.nodes[ni].z - p.z) < 3.5){ nd = N.nodes[ni]; break; }
+          if (!nd){ nd = { kind: p.nNode, x: p.x, z: p.z, up: true, parts: [], meshes: [], respawnT: 0 }; N.nodes.push(nd); }
+          nd.parts.push(p); if (meshById[p.id]) nd.meshes.push(meshById[p.id]);
+        }
+      });
+      /* ---- the four missing children, each under a gold beacon ---- */
+      var childHomes = [ { x: 0, z: -46.5 }, { x: 51, z: 0 }, { x: 0, z: 46.5 }, { x: -48, z: 0 } ];
+      var campSpots = [ [-5, -6.5], [5, -6.5], [-3, -7.5], [3, -7.5] ];
+      NIGHTS_CHILDREN47.forEach(function(def, i){
+        var home = childHomes[i];
+        var mesh = buildAvatarMesh({ name: def.name, colors: def.colors, face: "smile", hat: "none", hair: "bacon", hairColor: def.hairColor });
+        mesh.scale.setScalar(0.72);
+        mesh.position.set(home.x, 1, home.z);
+        scene.add(mesh);
+        var lab = labelSprite(def.name, "MISSING"); lab.position.y = 3.1; mesh.add(lab);
+        var beacon = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 30, 10, 1, true),
+          new THREE.MeshBasicMaterial({ color: 0xffd34d, transparent: true, opacity: 0.3, side: THREE.DoubleSide, depthWrite: false }));
+        beacon.position.set(home.x, 15, home.z); scene.add(beacon);
+        var bl = new THREE.PointLight(0xffd34d, 0.8, 11); bl.position.set(home.x, 3, home.z); scene.add(bl);
+        var hit = new THREE.Mesh(new THREE.CylinderGeometry(2.1, 2.1, 3.6, 10),
+          new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, colorWrite: false }));
+        hit.position.set(home.x, 1.8, home.z); scene.add(hit);
+        var child = { def: def, name: def.name, mesh: mesh, beacon: beacon, hitMesh: hit,
+          x: home.x, z: home.z, homePos: home, campSpot: campSpots[i], state: "waiting", rescuer: null, phase: Math.random() * 7 };
+        N.pickMeshes.push({ mesh: hit, target: { kind: "child", child: child } });
+        N.children.push(child);
+      });
+      /* ---- the locals: 2 territorial bears, a ram, and bunnies to hunt ---- */
+      nightsSpawnCreature("bear", -32, -30);
+      nightsSpawnCreature("bear", 34, 27);
+      nightsSpawnCreature("ram", 22, -36);
+      for (var bi = 0; bi < 5; bi++){
+        var ba = Math.random() * Math.PI * 2, br = 15 + Math.random() * 24;
+        nightsSpawnCreature("bunny", Math.cos(ba) * br, Math.sin(ba) * br);
+      }
+      /* ---- the bots: random classes, one child rescue each ---- */
+      bots.forEach(function(b, i){
+        b.nights = { cls: NIGHTS_CLASSES47[Math.floor(Math.random() * 3)], hp: 100, childIdx: i,
+          atkCd: 0, chopT: 0, feedT: 0, freeProg: 0, stun: 0, tx: b.x, tz: b.z };
+      });
+      renderNightsHud(); renderNightsBoard();
+    }
+    function nightsNightfall(){
+      var N = P.nights; if (!N) return;
+      N.deerDown = false;
+      var da = Math.random() * Math.PI * 2;
+      N.deerRef = nightsSpawnCreature("deer", Math.cos(da) * 30, Math.sin(da) * 30, { hpScale: 1 + N.night * 0.06, state: "circle" });
+      var nc = Math.min(2 + Math.floor(N.night / 2), 7);
+      for (var i = 0; i < nc; i++){
+        var ca = Math.random() * Math.PI * 2;
+        nightsSpawnCreature("cultist", Math.cos(ca) * 52, Math.sin(ca) * 52, { hpScale: 1 + N.night * 0.03 });
+      }
+      var nw = Math.min(1 + Math.floor(N.night / 4), 4);
+      for (var w = 0; w < nw; w++){
+        var wa = Math.random() * Math.PI * 2;
+        nightsSpawnCreature("wolf", Math.cos(wa) * 50, Math.sin(wa) * 50);
+      }
+      if (N.night % 5 === 0){
+        var aa = Math.random() * Math.PI * 2;
+        nightsSpawnCreature("alpha", Math.cos(aa) * 50, Math.sin(aa) * 50);
+        chatSys("🐺 A huge ALPHA WOLF is prowling tonight…");
+      }
+      nightsSpawnCreature("owl", 12, -10);
+      nightsSpawnCreature("owl", -14, 12);
+      chatSys("🌙 Night " + N.night + " falls. The trees go quiet. Keep the fire FED and stay in the light!");
+      nightsMsg("🌙 Night " + N.night + " — keep the fire alive!", 3.2);
+      sfx(196, 0.5, "sine", 0.12, 98);
+      if (P.bots.length) sayAsBot(P.bots[Math.floor(Math.random() * P.bots.length)], NIGHTS_BOT_LINES47[Math.floor(Math.random() * NIGHTS_BOT_LINES47.length)]);
+      renderNightsBoard();
+    }
+    function nightsDawn(){
+      var N = P.nights; if (!N) return;
+      N.creatures.slice().forEach(function(c){
+        if (c.kind === "cultist" || c.kind === "wolf" || c.kind === "alpha" || c.kind === "owl" || c.kind === "deer") nightsRemoveCreature(c);
+      });
+      N.deerRef = null;
+      N.nightsSurvived = N.night;
+      chatSys("🌅 Dawn breaks — you survived night " + N.night + "! " + nightsLeft() + " nights to go.");
+      if (!P.test && N.night === 1) earnBadge("99-nights", "first-night");
+      if (!N.won && nightsLeft() <= 0) nightsWin("survived");
+      renderNightsBoard();
+    }
+    function nightsWin(reason){
+      var N = P.nights; if (!N || N.over) return;
+      N.over = true; N.won = true; N.restartT = 10;
+      if (reason === "rescued"){
+        $("winTitle").textContent = "🏆 All Four Children Home!";
+        $("winText").textContent = "Milo, Poppy, Finn and Wren are all safe by the fire — you beat the forest! +10 Coins. Keep playing for endless nights, or a new run starts in a few seconds…";
+        chatSys("🏆 " + (S.user ? S.user.name : "You") + " rescued ALL FOUR children in 99 Nights in the Forest! +10 Coins");
+      } else {
+        $("winTitle").textContent = "🌲 You Survived 99 Nights!";
+        $("winText").textContent = "Dawn of the last morning — the forest lets you go. +10 Coins. Keep playing for endless nights, or a new run starts in a few seconds…";
+        chatSys("🏆 " + (S.user ? S.user.name : "You") + " survived to night 99 in 99 Nights in the Forest! +10 Coins");
+      }
+      if (!P.test){
+        gameStat("99-nights", "wins", 1);
+        P.earned += 10;
+        earnCoins(10);
+        if (N.nightsSurvived >= 99) earnBadge("99-nights", "nights-99");
+      }
+      sfx(523, 0.16, "sine", 0.16); setTimeout(function(){ sfx(659, 0.16, "sine", 0.16); }, 140); setTimeout(function(){ sfx(784, 0.34, "sine", 0.16); }, 280);
+      $("winBanner").hidden = false;
+      renderNightsBoard();
+    }
+    function nightsChildHome(child){
+      var N = P.nights; if (!N || child.state === "home") return;
+      child.state = "home";
+      child.beacon.visible = false;
+      child.hitMesh.visible = false;
+      child.x = child.campSpot[0]; child.z = child.campSpot[1];
+      child.mesh.position.set(child.x, 1, child.z);
+      N.rescued++;
+      if (!P.test){
+        gameStat("99-nights", "rescues", 1);
+        earnBadge("99-nights", "child-rescuer");
+        if (N.rescued >= 4) earnBadge("99-nights", "all-four-found");
+      }
+      sfx(659, 0.16, "sine", 0.15); setTimeout(function(){ sfx(880, 0.16, "sine", 0.15); }, 120); setTimeout(function(){ sfx(1174, 0.3, "sine", 0.15); }, 240);
+      chatSys("🎉 " + child.name + " is HOME SAFE by the fire! That's " + N.rescued + " of 4 — nights left cut to " + nightsLeft() + "!");
+      nightsMsg("🎉 " + child.name + " is home safe! (" + N.rescued + "/4)", 3.4);
+      spawnHitFx(child.x, 2.5, child.z, 0xffd34d, true);
+      if (N.rescued >= 4 && !N.won) nightsWin("rescued");
+      else if (!N.won && nightsLeft() <= 0) nightsWin("survived");
+      renderNightsHud(); renderNightsBoard();
+    }
+    function nightsPlayerDown(){
+      var N = P.nights; if (!N) return;
+      deathSound37();
+      chatSys("💀 The forest got you — you wake up by the campfire, shaken but alive.");
+      nightsMsg("💀 Knocked out! You wake at the fire…", 3);
+      P.px = P.respawn.x; P.py = P.respawn.y; P.pz = P.respawn.z; P.vy = 0;
+      N.hp = 55; N.hunger = Math.max(N.hunger, 50); N.invulnT = 4;
+    }
+    function nightsHurtPlayer(dmg, fromName){
+      var N = P.nights; if (!N || N.over || N.invulnT > 0) return;
+      var mult = N.fuel <= 0 ? 1.5 : 1;
+      var red = 1 - 0.1 * (N.crafted.wall || 0);
+      N.hp -= dmg * mult * red;
+      nightsFlash();
+      sfx(110, 0.3, "sawtooth", 0.16);
+      if (N.hp <= 0){ nightsPlayerDown(); return; }
+      nightsMsg("💥 " + fromName + " hit you! " + Math.ceil(N.hp) + " HP left", 1.6);
+    }
+    function nightsHurtBot(b, dmg, sx, sz){
+      var N = P.nights; if (!N || !b.nights) return;
+      var bn = b.nights;
+      bn.hp -= dmg * (N.fuel <= 0 ? 1.5 : 1);
+      var dx = -sx, dz = -sz, dl = Math.hypot(dx, dz) || 1;
+      b.x += (dx / dl) * 5; b.z += (dz / dl) * 5;
+      b.x = Math.max(-56, Math.min(56, b.x)); b.z = Math.max(-56, Math.min(56, b.z));
+      sfx(150, 0.2, "sawtooth", 0.1);
+      if (bn.hp <= 0){
+        b.x = (Math.random() * 6 - 3); b.z = 5 + Math.random() * 3;
+        bn.hp = 55; bn.stun = 2.5;
+        chatSys("🤖 " + b.def.name + " got knocked back to camp by the dark!");
+        sayAsBot(b, "ow… i'm okay! back at the fire!");
+      }
+      b.mesh.position.x = b.x; b.mesh.position.z = b.z;
+    }
+    function nightsMoveCreature(c, tx, tz, speed, dt){
+      var dx = tx - c.x, dz = tz - c.z, dist = Math.hypot(dx, dz);
+      if (dist > 0.05){
+        c.x += dx / dist * Math.min(dist, speed * dt);
+        c.z += dz / dist * Math.min(dist, speed * dt);
+        c.mesh.rotation.y = Math.atan2(dx, dz);
+      }
+      c.x = Math.max(-56.5, Math.min(56.5, c.x));
+      c.z = Math.max(-56.5, Math.min(56.5, c.z));
+      return dist;
+    }
+    function nightsNearestTarget(c){
+      var N = P.nights;
+      var best = null, bestD = 1e9;
+      if (!N.over){
+        var pd = Math.hypot(P.px - c.x, P.pz - c.z);
+        if (pd < bestD){ bestD = pd; best = { x: P.px, z: P.pz, player: true, dist: pd }; }
+      }
+      P.bots.forEach(function(b){
+        if (!b.nights || b.nights.hp <= 0 || b.nights.stun > 1) return;
+        var bd = Math.hypot(b.x - c.x, b.z - c.z);
+        if (bd < bestD){ bestD = bd; best = { x: b.x, z: b.z, bot: b, dist: bd }; }
+      });
+      return best;
+    }
+    function nightsCreatureAttack(c, t){
+      if (c.atkCd > 0) return;
+      c.atkCd = 1.1;
+      if (t.player) nightsHurtPlayer(c.dmg, c.name);
+      else if (t.bot) nightsHurtBot(t.bot, c.dmg, c.x, c.z);
+    }
+    function nightsCreatureAI(c, dt){
+      var N = P.nights;
+      var t = performance.now() / 1000;
+      c.atkCd -= dt;
+      var campD = Math.hypot(c.x, c.z);
+      var lightR = nightsLightRadius();
+      if (c.kind === "bunny"){
+        var near = nightsNearestTarget(c);
+        if (near && near.dist < 5){
+          nightsMoveCreature(c, c.x + (c.x - near.x), c.z + (c.z - near.z), c.speed, dt);
+          if (near.player && near.dist < 1.3){ nightsKillCreature(c, false); return; }
+        } else {
+          c.wanderT -= dt;
+          if (c.wanderT <= 0){ c.wanderT = 2 + Math.random() * 3; var a = Math.random() * Math.PI * 2, r = 12 + Math.random() * 30; c.tx = Math.cos(a) * r; c.tz = Math.sin(a) * r; }
+          nightsMoveCreature(c, c.tx, c.tz, 2.2, dt);
+        }
+      } else if (c.kind === "bear"){
+        var bt = nightsNearestTarget(c);
+        var homeD = Math.hypot(c.x - c.home.x, c.z - c.home.z);
+        if (bt && bt.dist < 11 && homeD < 24){
+          nightsMoveCreature(c, bt.x, bt.z, c.speed, dt);
+          if (bt.dist < 2.8) nightsCreatureAttack(c, bt);
+        } else if (homeD > 3) nightsMoveCreature(c, c.home.x, c.home.z, 2.2, dt);
+      } else if (c.kind === "ram"){
+        if (c.state === "windup"){
+          c.windup -= dt;
+          c.mesh.position.x = c.x + (Math.random() - 0.5) * 0.14;
+          if (c.windup <= 0){ c.state = "dash"; c.chargeT = 0.65; }
+        } else if (c.state === "dash"){
+          c.chargeT -= dt;
+          var nx = c.x + c.chargeDx * 13 * dt, nz = c.z + c.chargeDz * 13 * dt;
+          c.x = Math.max(-56, Math.min(56, nx)); c.z = Math.max(-56, Math.min(56, nz));
+          c.mesh.rotation.y = Math.atan2(c.chargeDx, c.chargeDz);
+          var rt = nightsNearestTarget(c);
+          if (rt && rt.dist < 2.1){
+            if (rt.player){ nightsHurtPlayer(c.dmg, "The Ram"); P.px += c.chargeDx * 3.5; P.pz += c.chargeDz * 3.5; }
+            else nightsHurtBot(rt.bot, c.dmg, c.x - c.chargeDx * 2, c.z - c.chargeDz * 2);
+            c.state = "wander"; c.chargeT = 3.5;
+          }
+          if (c.chargeT <= 0){ c.state = "wander"; c.chargeT = 3.5; }
+        } else {
+          c.chargeT -= dt;
+          var rt2 = nightsNearestTarget(c);
+          if (rt2 && rt2.player && rt2.dist < 13 && c.chargeT <= 0){
+            var dl = rt2.dist || 1;
+            c.chargeDx = (rt2.x - c.x) / dl; c.chargeDz = (rt2.z - c.z) / dl;
+            c.state = "windup"; c.windup = 0.6;
+            sfx(320, 0.2, "square", 0.08, 160);
+          } else {
+            c.wanderT -= dt;
+            if (c.wanderT <= 0){ c.wanderT = 3 + Math.random() * 3; var a2 = Math.random() * Math.PI * 2, r2 = 14 + Math.random() * 28; c.tx = Math.cos(a2) * r2; c.tz = Math.sin(a2) * r2; }
+            nightsMoveCreature(c, c.tx, c.tz, 2.4, dt);
+          }
+        }
+      } else if (c.kind === "owl"){
+        c.swoopT -= dt;
+        if (c.swoop === 1){
+          var od = nightsMoveCreature(c, c.tx, c.tz, 9.5, dt);
+          c.y += (1.7 - c.y) * Math.min(1, dt * 3.2);
+          var ot = nightsNearestTarget(c);
+          if (ot && ot.dist < 2.2 && c.y < 2.8){ nightsCreatureAttack(c, ot); c.swoop = 2; }
+          if (od < 1.2) c.swoop = 2;
+        } else if (c.swoop === 2){
+          c.y += (7.5 - c.y) * Math.min(1, dt * 2);
+          if (c.y > 7) { c.swoop = 0; c.swoopT = 4 + Math.random() * 3; }
+        } else {
+          c.phase += dt * 0.55;
+          c.x = Math.cos(c.phase) * 15; c.z = Math.sin(c.phase) * 15;
+          c.y += (7.5 - c.y) * Math.min(1, dt * 2);
+          c.mesh.rotation.y = Math.atan2(-Math.sin(c.phase), Math.cos(c.phase)) + Math.PI / 2;
+          if (c.swoopT <= 0 && (N.phase === "night")){ c.swoop = 1; c.tx = P.px; c.tz = P.pz; }
+        }
+        if (c.mesh.userData.wings){
+          var wf = Math.sin(t * 14 + c.phase) * 0.55;
+          c.mesh.userData.wings[0].rotation.z = wf; c.mesh.userData.wings[1].rotation.z = -wf;
+        }
+      } else if (c.kind === "deer"){
+        var fireOut = N.fuel <= 0;
+        var prey = null;
+        if (!N.over){
+          var pOut = Math.hypot(P.px, P.pz) > lightR + 1 && !(N.crafted.torch && Math.hypot(P.px - c.x, P.pz - c.z) < 7);
+          if (fireOut || pOut) prey = { x: P.px, z: P.pz, player: true, dist: Math.hypot(P.px - c.x, P.pz - c.z) };
+        }
+        if (!prey && fireOut) prey = nightsNearestTarget(c);
+        if (c.hp < c.maxHp * 0.3 && !fireOut){
+          c.state = "retreat";
+          var ra = Math.atan2(c.z, c.x);
+          nightsMoveCreature(c, Math.cos(ra) * 58, Math.sin(ra) * 58, 7.5, dt);
+          if (campD > 54){ N.deerRef = null; nightsRemoveCreature(c); chatSys("🦌 The Deer melts back into the trees… it will return tomorrow night."); }
+          return;
+        }
+        if (prey){
+          c.state = "charge";
+          nightsMoveCreature(c, prey.x, prey.z, c.speed, dt);
+          if (prey.dist < 2.9) nightsCreatureAttack(c, prey);
+        } else {
+          c.state = "circle";
+          c.phase += dt * 0.13;
+          var cr = lightR + 6.5;
+          var gx = Math.cos(c.phase) * cr, gz = Math.sin(c.phase) * cr;
+          var gd = Math.hypot(gx - c.x, gz - c.z);
+          if (gd > 1.2) nightsMoveCreature(c, gx, gz, 3.4, dt);
+          c.mesh.rotation.y = Math.atan2(-c.x, -c.z);
+        }
+      } else { /* cultist, wolf, alpha — the raid */
+        var t2 = nightsNearestTarget(c);
+        var holdR = lightR + (c.kind === "wolf" ? 0.7 : 1.5);
+        var targetInLight = t2 && Math.hypot(t2.x, t2.z) < lightR;
+        if (t2 && N.fuel > 0 && targetInLight && campD > holdR){
+          nightsMoveCreature(c, 0, 0, c.speed, dt);
+        } else if (t2 && N.fuel > 0 && targetInLight && campD <= holdR + 0.2){
+          c.phase += dt * 0.7;
+          nightsMoveCreature(c, Math.cos(c.phase) * holdR, Math.sin(c.phase) * holdR, 2.2, dt);
+          c.mesh.rotation.y = Math.atan2(-c.x, -c.z);
+          if (t2.dist < 3) nightsCreatureAttack(c, t2);
+        } else if (t2){
+          nightsMoveCreature(c, t2.x, t2.z, c.speed, dt);
+          if (t2.dist < 2.3) nightsCreatureAttack(c, t2);
+        }
+      }
+      /* ---- place the mesh + health bar ---- */
+      if (c.kind !== "owl"){
+        c.mesh.position.set(c.x, 1 + (c.kind === "bunny" ? Math.abs(Math.sin(t * 7 + c.phase)) * 0.22 : Math.sin(t * 2.2 + c.phase) * 0.05), c.z);
+      } else c.mesh.position.set(c.x, c.y, c.z);
+      if (c.bar){
+        var topY = (c.mesh.userData.topY || 2.4) + 0.7;
+        c.bar.position.set(c.x, (c.kind === "owl" ? c.y : 1) + topY, c.z);
+      }
+    }
+    function nightsBotAI(b, dt){
+      var N = P.nights; if (!N || !b.nights) return;
+      var bn = b.nights;
+      if (bn.stun > 0){
+        bn.stun -= dt;
+        b.mesh.position.x = b.x; b.mesh.position.z = b.z;
+        updateAvatarAnim(b.mesh, dt, { moving: false, sprint: false, grounded: true, vy: 0, baseYaw: b.faceYaw || 0, baseY: b.y, inGame: false });
+        return;
+      }
+      bn.atkCd -= dt;
+      if (N.fuel > 0 && Math.hypot(b.x, b.z) < nightsLightRadius()) bn.hp = Math.min(100, bn.hp + 3 * dt);
+      function standIdle(){
+        b.mesh.position.x = b.x; b.mesh.position.z = b.z;
+        updateAvatarAnim(b.mesh, dt, { moving: false, sprint: false, grounded: true, vy: 0, baseYaw: b.faceYaw || 0, baseY: b.y, inGame: false });
+      }
+      /* 1) fight anything close */
+      var foe = null, foeD = 7;
+      N.creatures.forEach(function(c){
+        if (c.kind === "bunny" || c.kind === "owl") return;
+        var d = Math.hypot(c.x - b.x, c.z - b.z);
+        if (d < foeD){ foeD = d; foe = c; }
+      });
+      if (foe){
+        if (foeD > 2.6) mmMoveBot(b, foe.x, foe.z, 5.6, dt);
+        else {
+          b.faceYaw = Math.atan2(foe.x - b.x, foe.z - b.z); standIdle();
+          if (bn.atkCd <= 0){
+            bn.atkCd = 0.55;
+            nightsHitCreature(foe, 10 * (bn.cls === "hunter" ? 1.5 : 1) * (bn.cls === "hunter" || bn.spear ? 1.6 : 1));
+          }
+        }
+        return;
+      }
+      /* 2) rescue duty: one bot per child */
+      var child = N.children[bn.childIdx];
+      if (child && child.state === "waiting"){
+        var cd = Math.hypot(child.x - b.x, child.z - b.z);
+        if (cd > 3) { mmMoveBot(b, child.x, child.z, 5.4, dt); bn.freeProg = 0; }
+        else {
+          b.faceYaw = Math.atan2(child.x - b.x, child.z - b.z); standIdle();
+          bn.freeProg += dt;
+          if (bn.freeProg >= 3.5){
+            child.state = "following"; child.rescuer = b;
+            sayAsBot(b, "got you, " + child.name + "! stay close — we're going home!");
+            chatSys("🤖 " + b.def.name + " freed " + child.name + " from " + child.def.siteName + "!");
+            sfx(880, 0.14, "sine", 0.1);
+          }
+        }
+        return;
+      }
+      if (child && child.state === "following" && child.rescuer === b){
+        if (Math.hypot(b.x, b.z) > 4) mmMoveBot(b, 0, 3, 5.2, dt); else standIdle();
+        return;
+      }
+      /* 3) night: the first bot tends the fire, the rest hold the light */
+      if (N.phase === "night" || N.phase === "dusk"){
+        if (b === P.bots[0] && N.fuel < 40 && N.stock.wood > 0){
+          if (Math.hypot(b.x, b.z) > 2.6) mmMoveBot(b, 0.8, 0.8, 5.2, dt);
+          else {
+            standIdle();
+            bn.feedT += dt;
+            if (bn.feedT >= 0.5){ bn.feedT = 0; if (N.stock.wood > 0 && N.fuel < 100){ N.stock.wood--; N.fuel = Math.min(100, N.fuel + 13); } }
+          }
+          return;
+        }
+        var ang = (bn.childIdx / 4) * Math.PI * 2 + 0.8;
+        var hx = Math.cos(ang) * 5, hz = Math.sin(ang) * 5;
+        if (Math.hypot(hx - b.x, hz - b.z) > 1.2) mmMoveBot(b, hx, hz, 5, dt); else standIdle();
+        return;
+      }
+      /* 4) day: chop the nearest tree, else gather the nearest node */
+      var tree = null, treeD = 45;
+      N.trees.forEach(function(tr){
+        if (!tr.standing) return;
+        var d = Math.hypot(tr.x - b.x, tr.z - b.z);
+        if (d < treeD){ treeD = d; tree = tr; }
+      });
+      if (tree){
+        if (treeD > 2.7) mmMoveBot(b, tree.x, tree.z, 5.2, dt);
+        else {
+          b.faceYaw = Math.atan2(tree.x - b.x, tree.z - b.z); standIdle();
+          bn.chopT += dt;
+          if (bn.chopT >= 0.7){ bn.chopT = 0; nightsChopTree(tree, bn.cls === "lumberjack" ? 2 : 1, false); }
+        }
+        return;
+      }
+      var node = null, nodeD = 45;
+      N.nodes.forEach(function(nd){
+        if (!nd.up) return;
+        var d = Math.hypot(nd.x - b.x, nd.z - b.z);
+        if (d < nodeD){ nodeD = d; node = nd; }
+      });
+      if (node){
+        if (nodeD > 2.6) mmMoveBot(b, node.x, node.z, 5.2, dt);
+        else { nightsHarvestNode(node, false); standIdle(); }
+        return;
+      }
+      standIdle();
+    }
+    function nightsResetRun(){
+      var N = P.nights; if (!N) return;
+      N.creatures.slice().forEach(function(c){ nightsRemoveCreature(c); });
+      N.deerRef = null; N.deerDown = false;
+      nightsSpawnCreature("bear", -32, -30);
+      nightsSpawnCreature("bear", 34, 27);
+      nightsSpawnCreature("ram", 22, -36);
+      for (var bi = 0; bi < 5; bi++){
+        var ba = Math.random() * Math.PI * 2, br = 15 + Math.random() * 24;
+        nightsSpawnCreature("bunny", Math.cos(ba) * br, Math.sin(ba) * br);
+      }
+      N.trees.forEach(function(tr){ tr.hp = 4; if (!tr.standing) nightsSetTree(tr, true); });
+      N.nodes.forEach(function(nd){ if (!nd.up) nightsSetNode(nd, true); });
+      N.children.forEach(function(ch){
+        ch.state = "waiting"; ch.rescuer = null;
+        ch.x = ch.homePos.x; ch.z = ch.homePos.z;
+        ch.mesh.position.set(ch.x, 1, ch.z);
+        ch.beacon.visible = true; ch.hitMesh.visible = true;
+      });
+      N.trapMeshes.forEach(function(m){ P.scene.remove(m); });
+      N.trapMeshes = [];
+      N.wallMeshes.forEach(function(m){ m.visible = false; });
+      N.phase = "day"; N.phaseT = 60; N.night = 1; N.nightsSurvived = 0; N.rescued = 0;
+      N.over = false; N.won = false; N.endless = false; N.restartT = 0;
+      N.hp = N.maxHp; N.hunger = 100; N.fuel = 60; N.fireWasLit = true;
+      N.stock = { wood: 3, food: 2, scrap: 0 };
+      N.crafted = { axe: 0, torch: 0, spear: 0, trap: 0, wall: 0, bigfire: 0, farm: 0 };
+      if (N.torchLight) N.torchLight.intensity = 0;
+      N.workToggle = false; N.freeProg = 0;
+      P.bots.forEach(function(b){ if (b.nights){ b.nights.hp = 100; b.nights.stun = 0; b.nights.freeProg = 0; } });
+      P.px = P.respawn.x; P.py = P.respawn.y; P.pz = P.respawn.z; P.vy = 0;
+      $("winBanner").hidden = true;
+      chatSys("🌲 A brand-new run — the forest resets, the fire is lit, and four children are still out there.");
+      renderNightsHud(); renderNightsBoard();
+    }
+    function update99Nights(dt){
+      var N = P.nights; if (!N) return;
+      var t = performance.now() / 1000;
+      if (N.msgT > 0){ N.msgT -= dt; if (N.msgT <= 0) $("nightsMsg").hidden = true; }
+      /* flame flicker, whatever the phase */
+      var fScale = N.fuel > 0 ? 0.45 + (N.fuel / 100) * 0.75 : 0;
+      N.flames.forEach(function(fl, i){
+        fl.visible = N.fuel > 0;
+        var s = fScale * (1 + Math.sin(t * 11 + i * 2.1) * 0.13);
+        fl.scale.set(s, s * (1 + Math.sin(t * 13 + i) * 0.1), s);
+        fl.rotation.y = t * (1 + i * 0.4);
+      });
+      if (N.fireLight){
+        N.fireLight.intensity = N.fuel > 0 ? 1.35 + Math.sin(t * 12) * 0.22 + N.crafted.bigfire * 0.3 : 0;
+        N.fireLight.distance = nightsLightRadius() * 2.4;
+      }
+      if (N.over){
+        /* "Keep playing" hides the banner — a hidden banner over a won
+           run means endless mode; otherwise a fresh run auto-starts */
+        if ($("winBanner").hidden){ N.over = false; N.endless = true; chatSys("♾️ Endless mode — the forest goes on past night 99. How long can you last?"); renderNightsBoard(); }
+        else {
+          N.restartT -= dt;
+          N.boardT -= dt; if (N.boardT <= 0){ N.boardT = 0.25; renderNightsBoard(); }
+          if (N.restartT <= 0) nightsResetRun();
+          return;
+        }
+      }
+      /* ---- the day/night cycle: 60s day, 6s dusk, 45s night, 6s dawn ---- */
+      N.phaseT -= dt;
+      if (N.phaseT <= 0){
+        if (N.phase === "day"){ N.phase = "dusk"; N.phaseT = 6; chatSys("🌇 Dusk… night " + N.night + " is coming. Get back to the fire!"); }
+        else if (N.phase === "dusk"){ N.phase = "night"; N.phaseT = 45; nightsNightfall(); }
+        else if (N.phase === "night"){ N.phase = "dawn"; N.phaseT = 6; nightsDawn(); if (N.over) return; }
+        else { N.phase = "day"; N.phaseT = 60; N.night = N.nightsSurvived + 1; chatSys("☀️ Day " + N.night + " — chop, gather, craft, and search for the children!"); }
+      }
+      var L = N.phase === "day" ? 1 : N.phase === "night" ? 0.05 : N.phase === "dusk" ? Math.max(0, N.phaseT / 6) : 1 - Math.max(0, N.phaseT / 6);
+      if (N.amb) N.amb.intensity = 0.15 + 0.6 * L;
+      if (N.sun) N.sun.intensity = 0.04 + 0.61 * L;
+      if (P.scene.background && P.scene.background.lerpColors){
+        P.scene.background.lerpColors(N.nightCol, N.dayCol, L);
+        if (P.scene.fog){ P.scene.fog.color.copy(P.scene.background); P.scene.fog.near = 9 + 81 * L; P.scene.fog.far = 68 + 152 * L; }
+      }
+      /* ---- the fire burns down (faster at night, slower when built up) ---- */
+      var drain = (N.phase === "night" || N.phase === "dusk" ? 0.55 : 0.3) * (1 - 0.1 * N.crafted.bigfire);
+      N.fuel = Math.max(0, N.fuel - drain * dt);
+      if (N.fuel <= 0 && N.fireWasLit){
+        N.fireWasLit = false;
+        chatSys("🔥 THE FIRE IS OUT! Everything in the dark can reach you now — feed it wood, FAST!");
+        nightsMsg("🔥 THE FIRE IS OUT!", 3.4);
+        sfx(90, 0.6, "sawtooth", 0.18);
+      }
+      if (N.fuel > 0) N.fireWasLit = true;
+      /* ---- the farm grows by day ---- */
+      if (N.crafted.farm && (N.phase === "day" || N.phase === "dawn")){
+        N.farmT += dt;
+        if (N.farmT >= 15){ N.farmT = 0; N.stock.food++; }
+      }
+      /* ---- hunger, healing in the light, and the dark ---- */
+      if (N.invulnT > 0) N.invulnT -= dt;
+      N.hunger = Math.max(0, N.hunger - dt * 0.4 * (P.sprintNow ? 1.5 : 1));
+      if (N.hunger <= 0) N.hp -= 2 * dt;
+      else if (nightsInLight(P.px, P.pz) && N.hunger > 20) N.hp = Math.min(N.maxHp, N.hp + (N.cls === "medic" ? 6.5 : 3.2) * dt);
+      if (N.hp <= 0){ nightsPlayerDown(); }
+      P.px = Math.max(-56.5, Math.min(56.5, P.px));
+      P.pz = Math.max(-56.5, Math.min(56.5, P.pz));
+      /* ---- the player works: feed the fire / free a child (Dad pattern) ---- */
+      var nearFire = Math.hypot(P.px, P.pz) < 3.4;
+      var nearChild = null;
+      N.children.forEach(function(ch){
+        if (ch.state === "waiting" && Math.hypot(ch.x - P.px, ch.z - P.pz) < 3.2) nearChild = ch;
+      });
+      var target = nearChild ? { kind: "child", child: nearChild } : nearFire ? { kind: "fire" } : null;
+      if (N.clickHeld && N.clickTarget){
+        var ct = N.clickTarget;
+        if (ct.kind === "fire" && nearFire) target = ct;
+        if (ct.kind === "child" && ct.child.state === "waiting" && Math.hypot(ct.child.x - P.px, ct.child.z - P.pz) < 4.5) target = ct;
+      }
+      var eDown = !!keys["KeyE"];
+      if ((eDown && !N.eWasDown) || N.actTap){ if (target) N.workToggle = !N.workToggle; }
+      N.eWasDown = eDown; N.actTap = false;
+      if (!target) N.workToggle = false;
+      var holding = eDown || N.clickHeld || N.actHeld || N.workToggle;
+      N.workTarget = null;
+      if (target && holding){
+        N.workTarget = target;
+        if (target.kind === "fire"){
+          if (N.stock.wood > 0 && N.fuel < 100){
+            N.feedT += dt;
+            if (N.feedT >= 0.45){ N.feedT = 0; N.stock.wood--; N.fuel = Math.min(100, N.fuel + 13); sfx(200, 0.1, "sine", 0.06, 320); }
+          }
+        } else {
+          N.freeProg += dt;
+          target.child.freeProg = N.freeProg;
+          if (N.freeProg >= 3){
+            var ch2 = target.child;
+            ch2.state = "following"; ch2.rescuer = "player";
+            N.freeProg = 0; N.workToggle = false; N.workTarget = null;
+            chatSys("🧒 You freed " + ch2.name + " from " + ch2.def.siteName + "! Get them home to the fire!");
+            nightsMsg("🧒 " + ch2.name + " is free — escort them home!", 3);
+            sfx(880, 0.16, "sine", 0.13);
+          }
+        }
+      } else if (!target || target.kind !== "child") N.freeProg = Math.max(0, N.freeProg - dt * 1.5);
+      /* prompts + work bar */
+      var prEl = $("nightsPrompt");
+      if (prEl){
+        if (target && !N.workTarget){
+          prEl.hidden = false;
+          prEl.textContent = target.kind === "fire"
+            ? (N.stock.wood > 0 ? "🖐️ Hold E (or tap E) to feed the fire — 1 wood per chunk" : "🔥 The fire needs wood — chop a tree!")
+            : "🖐️ Hold E (or tap E) to free " + target.child.name + "!";
+        } else if (N.workTarget && N.workToggle){
+          prEl.hidden = false;
+          prEl.textContent = N.workTarget.kind === "fire" ? "🔥 Feeding the fire… tap E to stop" : "🧒 Freeing " + N.workTarget.child.name + "… tap E to stop";
+        } else prEl.hidden = true;
+      }
+      var wEl = $("nightsWork");
+      if (N.workTarget){
+        wEl.hidden = false;
+        if (N.workTarget.kind === "fire"){
+          $("nightsWorkLabel").textContent = "🔥 Feeding the fire…";
+          $("nightsWorkFill").style.width = Math.round(N.fuel) + "%";
+        } else {
+          $("nightsWorkLabel").textContent = "🧒 Freeing " + N.workTarget.child.name + "…";
+          $("nightsWorkFill").style.width = Math.min(100, Math.round(N.freeProg / 3 * 100)) + "%";
+        }
+      } else wEl.hidden = true;
+      /* ---- trees + nodes grow back ---- */
+      N.trees.forEach(function(tr){ if (!tr.standing){ tr.respawnT -= dt; if (tr.respawnT <= 0){ tr.hp = 4; nightsSetTree(tr, true); } } });
+      N.nodes.forEach(function(nd){ if (!nd.up){ nd.respawnT -= dt; if (nd.respawnT <= 0) nightsSetNode(nd, true); } });
+      /* ---- the children follow their rescuer home ---- */
+      N.children.forEach(function(ch){
+        if (ch.state === "waiting"){
+          ch.beacon.material.opacity = 0.22 + 0.14 * Math.sin(t * 2.4 + ch.phase);
+          ch.mesh.position.set(ch.x, 1, ch.z);
+          updateAvatarAnim(ch.mesh, dt, { moving: false, sprint: false, grounded: true, vy: 0, baseYaw: Math.PI, baseY: 1, inGame: false });
+        } else if (ch.state === "following"){
+          var rp = ch.rescuer === "player" ? { x: P.px, z: P.pz } : ch.rescuer ? { x: ch.rescuer.x, z: ch.rescuer.z } : { x: 0, z: 0 };
+          var dx = rp.x - ch.x, dz = rp.z - ch.z, dd = Math.hypot(dx, dz);
+          var moving = dd > 2.4;
+          if (moving){
+            var sp = Math.min(dd, 6.2 * dt);
+            ch.x += dx / dd * sp; ch.z += dz / dd * sp;
+          }
+          ch.mesh.position.set(ch.x, 1, ch.z);
+          updateAvatarAnim(ch.mesh, dt, { moving: moving, sprint: dd > 6, grounded: true, vy: 0, baseYaw: Math.atan2(dx, dz), baseY: 1, inGame: false });
+          if (Math.hypot(ch.x, ch.z) < 7.5) nightsChildHome(ch);
+        } else {
+          ch.mesh.position.set(ch.x, 1, ch.z);
+          updateAvatarAnim(ch.mesh, dt, { moving: false, sprint: false, grounded: true, vy: 0, baseYaw: Math.PI, baseY: 1, inGame: false });
+        }
+      });
+      if (N.over) return;
+      /* ---- traps snap at anything prowling close to camp ---- */
+      if (N.trapMeshes.length){
+        N.trapTickT -= dt;
+        if (N.trapTickT <= 0){
+          N.trapTickT = 0.25;
+          var trapDmg = 2.5 * ((!P.test && hasPass("99-nights", "bear-trap-master")) ? 2 : 1);
+          N.creatures.slice().forEach(function(c){
+            if (c.kind === "bunny" || c.kind === "owl") return;
+            for (var ti = 0; ti < N.trapMeshes.length; ti++){
+              var tm = N.trapMeshes[ti];
+              if (Math.hypot(c.x - tm.position.x, c.z - tm.position.z) < 2.4){
+                c.hp -= trapDmg;
+                if (c.bar) drawBar(c);
+                if (c.hp <= 0) nightsKillCreature(c, false);
+                break;
+              }
+            }
+          });
+        }
+      }
+      /* ---- creatures + bots ---- */
+      N.creatures.slice().forEach(function(c){ if (!c.dead) nightsCreatureAI(c, dt); });
+      P.bots.forEach(function(b){ nightsBotAI(b, dt); });
+      if (N.over) return;
+      /* idle chatter on dark nights */
+      if (N.phase === "night"){
+        N.chatT -= dt;
+        if (N.chatT <= 0 && P.bots.length){
+          N.chatT = 13 + Math.random() * 8;
+          sayAsBot(P.bots[Math.floor(Math.random() * P.bots.length)], NIGHTS_BOT_LINES47[Math.floor(Math.random() * NIGHTS_BOT_LINES47.length)]);
+        }
+      }
+      N.boardT -= dt;
+      if (N.boardT <= 0){ N.boardT = 0.25; renderNightsHud(); renderNightsBoard(); }
+    }
     function initHorror(scene, avatar, bots){
       var bright = hasPass("haunted-horror", "bright-lantern");
       P.horror = {
