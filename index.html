@@ -169,6 +169,7 @@
       .home-profile .hp-sub{ color:var(--muted); font-size:.92rem; margin-top:.2rem; display:flex; align-items:center; gap:.45rem; flex-wrap:wrap; }
       .pfp-disc{ width:76px; height:76px; border-radius:50%; background:#fff; display:grid; place-items:center; overflow:hidden; flex:none; box-shadow:inset 0 -8px 16px rgba(10,15,30,.14), 0 4px 12px rgba(0,0,0,.3); position:relative; }
       .pfp-disc canvas{ width:100% !important; height:100% !important; display:block; }
+      .pfp-disc img{ width:100%!important; height:100%!important; display:block; object-fit:cover; }
       .pfp-disc .avatar-dot{ width:100%; height:100%; font-size:1.7rem; }
       .friend-circles{ display:flex; flex-wrap:wrap; gap:1rem .6rem; }
       .friend-pager{ display:flex; align-items:center; gap:.5rem; }
@@ -900,7 +901,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.42</p>
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.43</p>
         </div>
       </div>
     </section>
@@ -1462,7 +1463,7 @@
           <div class="place-grid" id="placeList"></div>
         </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.42</span></footer>
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.43</span></footer>
     </div>
 
     <!-- ======================= EDITOR ======================= -->
@@ -2295,7 +2296,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.42";
+    window.BLOX_VERSION = "2026-11-30.43";
     /* .40: visible game-error reporting. The black-screen bug died silently
        because an error somewhere in the play path left no trace anywhere.
        reportPlayErr40 writes the message into the red #playErr line in the
@@ -2620,11 +2621,11 @@
       { id:"tactical_beanie", name:"Tactical Beanie", price:30, shape:"beanie", color:"#3f4d2a" },
       /* .36 furry pack — animal ears on top of the head, in the Hat slot
          (the pink Cat Ears above complete the set) */
-      { id:"dogears", name:"Dog Ears", price:30, shape:"dogears", color:"#7a4a21" },
-      { id:"wolfears", name:"Wolf Ears", price:40, shape:"wolfears", color:"#8f9bb0" },
-      { id:"foxears", name:"Fox Ears", price:40, shape:"foxears", color:"#f2780c" },
-      { id:"bunnyears", name:"Bunny Ears", price:45, shape:"bunnyears", color:"#e56bb1" },
-      { id:"bearears", name:"Bear Ears", price:30, shape:"bearears", color:"#8a5a2b" },
+      { id:"dogears", name:"Dog Ears", price:30, color:"#7a4a21" },
+      { id:"wolfears", name:"Wolf Ears", price:40, color:"#8f9bb0" },
+      { id:"foxears", name:"Fox Ears", price:40, color:"#f2780c" },
+      { id:"bunnyears", name:"Bunny Ears", price:45, color:"#e56bb1" },
+      { id:"bearears", name:"Bear Ears", price:30, color:"#8a5a2b" },
       /* .37 pack — 50 more hats: existing shapes in new colors */
       { id:"h37_cap_crimson", name:"Crimson Cap", price:20, shape:"cap", color:"#e5484d" },
       { id:"h37_cap_ember", name:"Ember Cap", price:33, shape:"cap", color:"#f2780c" },
@@ -5148,6 +5149,7 @@
     /* Older in-session records (defensive): make sure shop fields exist */
     function ensureShopFields(u){
       if (!u) return;
+      if (!u.owned) u.owned = ["none"]; /* .43: the hats array — the one owned list this function was missing */
       if (!u.ownedFaces) u.ownedFaces = ["smile"];
       if (u.face && u.ownedFaces.indexOf(u.face) < 0) u.ownedFaces.push(u.face);
       if (!u.ownedGear) u.ownedGear = ["none"];
@@ -5569,6 +5571,10 @@
       if (!hasEverything(u)) return false;
       ensureShopFields(u);
       var changed = false;
+      /* .43: re-create any missing owned array first — unionAll silently
+         no-ops on a missing list, so a profile whose `owned` was deleted
+         never got its hats back from the grant. */
+      ["owned","ownedFaces","ownedGear","ownedShirts","ownedPants","ownedTshirts","ownedDresses","ownedArmory","ownedAcc","ownedDecals","ownedEmotes","ownedWalks","ownedPackages","ownedBodies","ownedHairs"].forEach(function(k){ if (!Array.isArray(u[k])){ u[k] = []; changed = true; } });
       function unionAll(list, items){
         if (!Array.isArray(list)) return;
         items.forEach(function(it){
@@ -6360,8 +6366,10 @@
     }
     var guestSaveTimer = null;
     function saveGuest(){
-      clearTimeout(guestSaveTimer);
-      guestSaveTimer = setTimeout(saveGuestNow, 300);
+      /* .43: save IMMEDIATELY (synchronous localStorage write) — the old
+         300ms debounce lost the write when the page reloaded inside the
+         window, which is exactly how guest body-color picks reverted. */
+      saveGuestNow();
     }
     /* .42: flush a pending avatar/profile save when the tab closes or the
        page unloads — the debounced save (300/350ms) is lost if the user
@@ -8108,22 +8116,46 @@
         show("profile");
         return;
       }
+      /* .43: the cached FRIEND_PROFILES entry is ONLY an instant placeholder.
+         The live profile doc is ALWAYS fetched; when it arrives it replaces
+         the placeholder and re-renders (only if this uid is still being
+         viewed). A missing doc or a failed fetch lands in an error state
+         with a Retry (plus one automatic retry after ~1.5s) — the synthetic
+         { username: fallbackName } default (1,200 coins) is NEVER shown as
+         if it were real data: while loading, the stats are masked. */
       var cached = (typeof FRIEND_PROFILES !== "undefined") ? FRIEND_PROFILES[uid] : null;
-      var done = function(data){
-        var look2 = userFromProfile(uid, data || { username: fallbackName || "player" });
-        S_VIEWING32 = { uid: uid, look: look2, raw: data || { username: fallbackName || "player" }, isBot: false, def: null };
-        show("profile");
+      var retried43 = false;
+      if (cached){
+        S_VIEWING32 = { uid: uid, look: userFromProfile(uid, cached), raw: cached, isBot: false, def: null, loading: true, error: false, hasReal: true };
+      } else {
+        S_VIEWING32 = { uid: uid, look: userFromProfile(uid, { username: fallbackName || "player" }), raw: { username: fallbackName || "player" }, isBot: false, def: null, loading: true, error: false, hasReal: false };
+      }
+      show("profile");
+      var fail43 = function(){
+        if (S_VIEWING32 && S_VIEWING32.uid === uid && !S_VIEWING32.isBot){
+          S_VIEWING32.loading = false; S_VIEWING32.error = true;
+          renderPublicProfile32();
+        }
+        if (!retried43){ retried43 = true; setTimeout(function(){ fetch43(); }, 1500); }
       };
-      if (cached){ done(cached); return; }
-      if (FB.ok) FB.db.collection("profiles").doc(uid).get().then(function(doc){
-        if (doc.exists){ FRIEND_PROFILES[uid] = doc.data(); done(doc.data()); }
-        else done({ username: fallbackName || "player" });
-      }).catch(function(){ done({ username: fallbackName || "player" }); });
-      else done({ username: fallbackName || "player" });
+      var fetch43 = function(){
+        if (!FB.ok){ fail43(); return; }
+        FB.db.collection("profiles").doc(uid).get().then(function(doc){
+          if (doc.exists){
+            FRIEND_PROFILES[uid] = doc.data();
+            if (S_VIEWING32 && S_VIEWING32.uid === uid && !S_VIEWING32.isBot){
+              S_VIEWING32 = { uid: uid, look: userFromProfile(uid, doc.data()), raw: doc.data(), isBot: false, def: null, loading: false, error: false, hasReal: true };
+              renderPublicProfile32();
+            }
+          } else fail43();
+        }).catch(function(){ fail43(); });
+      };
+      fetch43();
     }
     function renderPublicProfile32(){
       var v = S_VIEWING32;
       if (!v || !S.user){ S_VIEWING32 = null; renderProfile(); return; }
+      var oldRetry43 = document.getElementById("btnProfileRetry43"); if (oldRetry43 && oldRetry43.parentNode) oldRetry43.parentNode.removeChild(oldRetry43); /* .43: never duplicate the Retry button */
       var look = v.look;
       ensureShopFields(look);
       var disc = $("profileDisc");
@@ -8134,8 +8166,26 @@
       $("profCoins").textContent = fmtCoins(look.coins);
       $("profEarned").textContent = fmtCoins(look.earnedTotal || 0);
       $("profBeaten").textContent = Object.keys(look.beaten || {}).length;
+      /* .43: live-profile states — while loading, the numbers are masked so
+         a placeholder is never mistaken for real data; on error, say so and
+         offer a Retry. */
+      if (v.loading){
+        $("profCoins").textContent = "…"; $("profEarned").textContent = "…"; $("profBeaten").textContent = "…";
+        var hsLoad43 = $("profHeadSub"); if (hsLoad43) hsLoad43.textContent = "Loading live profile…";
+      }
+      if (v.error){
+        if (!v.hasReal){ $("profCoins").textContent = "…"; $("profEarned").textContent = "…"; $("profBeaten").textContent = "…"; }
+        var hsErr43 = $("profHeadSub");
+        if (hsErr43){
+          hsErr43.textContent = "Couldn't load this profile — check your connection.";
+          var rb43 = document.createElement("button");
+          rb43.id = "btnProfileRetry43"; rb43.className = "btn btn-blue sm"; rb43.textContent = "↻ Retry";
+          rb43.addEventListener("click", function(){ openPublicProfile32(v.uid, v.look.name); });
+          if (hsErr43.parentNode) hsErr43.parentNode.appendChild(rb43);
+        }
+      }
       var pcb = $("profCoinsBtn"); if (pcb) pcb.disabled = true; /* someone else's balance — the Coin list is always my own */
-      var hs = $("profHeadSub"); if (hs) hs.textContent = look.name + "'s Blox identity";
+      var hs = $("profHeadSub"); if (hs && !v.loading && !v.error) hs.textContent = look.name + "'s Blox identity"; /* .43: don't overwrite the loading/error line above */
       var ih = $("profInvHead"); if (ih) ih.textContent = "Inventory — everything they own";
       var bb = $("btnBackToMyProfile"); if (bb) bb.hidden = false;
       var cp = $("profCreatorPanel"); if (cp) cp.hidden = true;
@@ -8157,14 +8207,18 @@
         $("profPublished").textContent = games.length;
       };
       if (v.isBot){ done32([]); return; }
-      if (isOwnerUid(v.uid)){ done32(BUILTIN_GAMES.slice()); return; }
-      if (FB.ok) FB.db.collection("places").where("ownerUid", "==", v.uid).where("published", "==", true).get()
+      /* .43: single-field query + client-side published filter — the old
+         compound .where("ownerUid").where("published") needs a composite
+         index Firestore doesn't have, so it silently returned 0 games.
+         One code path for every uid: the owner also gets BUILTIN_GAMES. */
+      var baseGames43 = isOwnerUid(v.uid) ? BUILTIN_GAMES.slice() : [];
+      if (FB.ok) FB.db.collection("places").where("ownerUid", "==", v.uid).get()
         .then(function(snap){
-          var games = [];
-          snap.docs.forEach(function(d){ games.push(placeFromDoc(d)); });
+          var games = baseGames43.slice();
+          snap.docs.forEach(function(d){ var pl43 = placeFromDoc(d); if (pl43.published) games.push(pl43); });
           done32(games);
-        }).catch(function(){ done32([]); });
-      else done32([]);
+        }).catch(function(){ done32(baseGames43); });
+      else done32(baseGames43);
     }
     $("btnBackToMyProfile").addEventListener("click", function(){ S_VIEWING32 = null; show("profile"); });
     $("playerViewProfile").addEventListener("click", function(){
@@ -9922,7 +9976,7 @@
       var open = '<svg class="face-art" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">';
       if (!a || a.id === "none") return open + '<text x="50" y="58" text-anchor="middle" font-size="30" fill="#93a0c4">—</text></svg>';
       if (Array.isArray(a.parts) && a.parts.length) return accScratchSVG(a, open); /* .31: scratch-built accessory — draw its parts */
-      if (a.shape){ var _sout = accSVG(a.shape); var _scol = (accById(a.shape) || {}).color || "#23252b"; if (a.color) _sout = _sout.split(_scol).join(a.color); return _sout; } /* .26: a player-made accessory recolors its base shape */
+      if (a.shape && a.shape !== id){ var _sout = accSVG(a.shape); var _scol = (accById(a.shape) || {}).color || "#23252b"; if (a.color) _sout = _sout.split(_scol).join(a.color); return _sout; } /* .26: a player-made accessory recolors its base shape */
       var col = a.color || "#23252b", headBg = '<rect x="14" y="14" width="72" height="72" rx="14" fill="#f5cd30"/>';
       if (id === "glasses") return open + headBg + '<g fill="rgba(191,232,255,.5)" stroke="' + col + '" stroke-width="4"><circle cx="36" cy="48" r="12"/><circle cx="64" cy="48" r="12"/></g><path d="M48 46 L52 46 M24 46 L14 42 M76 46 L86 42" stroke="' + col + '" stroke-width="4"/></svg>';
       if (id === "shades") return open + headBg + '<rect x="22" y="38" width="56" height="17" rx="7" fill="' + col + '"/><rect x="28" y="42" width="18" height="5" rx="2.5" fill="#5b6b8c"/></svg>';
@@ -9965,7 +10019,7 @@
     var HAT_PRIMARY_3D = { cap:0xe5484d, beanie:0x0b7fd4, cone:0xf2780c, tophat:0x23252b, catears:0xe56bb1, horns:0xe5484d, halo:0xf5b301, party:0x8b4fa8, flower:0xe56bb1, headphones:0x23252b, pirate:0x23252b, wizard:0x274e8c, crown:0xf5b301, bow:0xe5484d, headband:0xe56bb1, sombrero:0xecd28a, chef:0xeef1f6, antlers:0x7a4a21, propeller:0x0b7fd4, tiara:0xb26ae0, santa:0xe5484d, dogears:0x7a4a21, wolfears:0x8f9bb0, foxears:0xf2780c, bunnyears:0xe56bb1, bearears:0x8a5a2b };
     function gearSVG(id){
       var gdef = gearById(id);
-      if (gdef.shape){ var gout = gearSVG(gdef.shape), gprim = GEAR_PRIMARY_SVG[gdef.shape]; if (gprim && gdef.color) gout = gout.split(gprim).join(gdef.color); return gout; }
+      if (gdef.shape && gdef.shape !== id){ var gout = gearSVG(gdef.shape), gprim = GEAR_PRIMARY_SVG[gdef.shape]; if (gprim && gdef.color) gout = gout.split(gprim).join(gdef.color); return gout; }
       var open = '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">';
       if (id==="none") return open + '<text x="50" y="58" text-anchor="middle" font-size="30" fill="#93a0c4">—</text></svg>';
       if (id==="sword") return open + '<rect x="46" y="52" width="8" height="22" rx="3" fill="#7a4a21"/><rect x="34" y="48" width="32" height="7" rx="3" fill="#f5b301"/><path d="M50 4 L58 48 L42 48 Z" fill="#dbe2f5" stroke="#93a0c4" stroke-width="2"/></svg>';
@@ -9999,7 +10053,7 @@
     function faceSVG(id){
       var fdef = faceById(id);
       if (fdef.emoji) return '<svg class="face-art" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="84" height="84" rx="14" fill="#f5cd30"/><text x="50" y="66" text-anchor="middle" font-size="52">' + esc(fdef.emoji) + '</text></svg>'; /* .26: emoji face */
-      if (fdef.shape){ var fout = faceSVG(fdef.shape); if (fdef.color) fout = fout.split("#26221f").join(fdef.color); return fout; }
+      if (fdef.shape && fdef.shape !== id){ var fout = faceSVG(fdef.shape); if (fdef.color) fout = fout.split("#26221f").join(fdef.color); return fout; }
       var ink = "#26221f", eye = '<circle cx="38" cy="42" r="5" fill="' + ink + '"/><circle cx="62" cy="42" r="5" fill="' + ink + '"/>';
       var inner = "";
       if (id==="smile") inner = eye + '<path d="M36 62 Q50 76 64 62" stroke="' + ink + '" stroke-width="4.5" fill="none" stroke-linecap="round"/>';
@@ -10023,7 +10077,7 @@
     }
     function hatSVG(id){
       var hdef = hatById(id);
-      if (hdef.shape){ var hout = hatSVG(hdef.shape), hprim = HAT_PRIMARY_SVG[hdef.shape]; if (hprim && hdef.color) hout = hout.split(hprim).join(hdef.color); return hout; }
+      if (hdef.shape && hdef.shape !== id){ var hout = hatSVG(hdef.shape), hprim = HAT_PRIMARY_SVG[hdef.shape]; if (hprim && hdef.color) hout = hout.split(hprim).join(hdef.color); return hout; }
       var base = '<svg class="face-art" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect x="26" y="52" width="48" height="42" rx="10" fill="#f5cd30"/>';
       var top = "";
       if (id==="none") top = '<text x="50" y="40" text-anchor="middle" font-size="26" fill="#93a0c4">—</text>';
@@ -12464,14 +12518,33 @@
            the WebGL context is released. A live animated stage per circle
            exhausted the browser's ~16-context budget, so later member
            circles (tom/zara in big communities) came out blank white.
-           preserveDrawingBuffer keeps the drawn frame on the canvas after
-           the context is lost; the dispose waits one frame so the frame
-           is composited first. */
+           preserveDrawingBuffer keeps the drawn frame readable long
+           enough for the synchronous toDataURL snapshot below (.43). */
         try { updateAvatarAnim(av, 0.016, { moving:false, sprint:false, grounded:true, vy:0, baseYaw:0, baseY:0, inGame:false, walkStyle: look.walkStyle || "default" }); } catch(e){}
         renderer.render(scene, cam);
-        requestAnimationFrame(function(){
-          try { renderer.dispose(); if (renderer.forceContextLoss) renderer.forceContextLoss(); } catch(e){}
-        });
+        /* .43: capture the frame as an <img> SYNCHRONOUSLY, in the same task
+           as render() — the .42 code deferred dispose()+forceContextLoss()
+           to the next animation frame, and forceContextLoss() destroys the
+           drawing buffer, so every circle (community members, the large
+           profile disc, friends list) went blank white. The snapshot <img>
+           survives the context release; if the capture fails, a bodySVG
+           fallback fills the circle so it NEVER renders blank or broken. */
+        var snap43 = null;
+        try { snap43 = renderer.domElement.toDataURL("image/png"); } catch(e){ snap43 = null; }
+        if (snap43 && snap43.length > 100){
+          var img43 = document.createElement("img");
+          img43.src = snap43; img43.alt = "";
+          img43.style.cssText = "width:100%;height:100%;display:block;object-fit:cover;";
+          try { container.removeChild(renderer.domElement); } catch(e){}
+          container.appendChild(img43);
+        } else {
+          try { container.removeChild(renderer.domElement); } catch(e){}
+          var fb43 = document.createElement("div");
+          fb43.style.cssText = "width:100%;height:100%;";
+          fb43.innerHTML = bodySVG(look.body || "classic");
+          container.appendChild(fb43);
+        }
+        try { renderer.dispose(); if (renderer.forceContextLoss) renderer.forceContextLoss(); } catch(e){}
         return renderer;
       }
       var t0 = performance.now(), lastStage = t0;
@@ -22557,10 +22630,12 @@
         cardInvLook36 = look; cardInvTab36 = "all"; /* .36: full inventory first; the card's tabs filter it */
         renderPlayerInv36();
         $("playerModal").hidden = false;
-        if (FB.ok) FB.db.collection("places").where("ownerUid", "==", fuid).where("published", "==", true).get()
+        if (FB.ok) FB.db.collection("places").where("ownerUid", "==", fuid).get()
           .then(function(snap){
-            $("playerGames").textContent = snap.empty ? "Published games: none yet." :
-              "Published games: " + snap.docs.map(function(d){ return d.data().name; }).join(", ");
+            /* .43: published filtered client-side (single-field query — see renderPublicProfile32) */
+            var pubDocs43 = snap.docs.filter(function(d){ return !!((d.data() || {}).published); });
+            $("playerGames").textContent = !pubDocs43.length ? "Published games: none yet." :
+              "Published games: " + pubDocs43.map(function(d){ return d.data().name; }).join(", ");
           }).catch(function(){ $("playerGames").textContent = ""; });
       };
       if (FRIEND_PROFILES[fuid]){ fill(FRIEND_PROFILES[fuid]); return; }
@@ -23374,7 +23449,7 @@
     syncTopBar();
     /* closing the tab mid-game: try to clear `playing` (the freshness window
        covers it if this write doesn't land before the tab dies) */
-    window.addEventListener("beforeunload", function(){ if (MY_PLAYING) clearPlayingPresence(); mpDeleteMine(); flushSave42(); });
+    window.addEventListener("beforeunload", function(){ try { if (MY_PLAYING) clearPlayingPresence(); } catch(e){} try { mpDeleteMine(); } catch(e){} flushSave42(); });
     window.addEventListener("pagehide", function(){ flushSave42(); });
     if (FB.ok){
       /* public homepage data, visible even while browsing signed-out */
