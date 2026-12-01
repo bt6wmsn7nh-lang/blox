@@ -900,7 +900,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.41</p>
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.42</p>
         </div>
       </div>
     </section>
@@ -1462,7 +1462,7 @@
           <div class="place-grid" id="placeList"></div>
         </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.41</span></footer>
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.42</span></footer>
     </div>
 
     <!-- ======================= EDITOR ======================= -->
@@ -2295,7 +2295,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.41";
+    window.BLOX_VERSION = "2026-11-30.42";
     /* .40: visible game-error reporting. The black-screen bug died silently
        because an error somewhere in the play path left no trace anywhere.
        reportPlayErr40 writes the message into the red #playErr line in the
@@ -2468,6 +2468,14 @@
       if (!game) return "";
       if (typeof game.build === "function" || isOwnerUid(game.ownerUid)) return nameHTML(gameAuthorName(game), OWNER_UID);
       return nameHTML(game.author || "", game.ownerUid || null);
+    }
+    /* .42: open a game's author public profile — built-ins and the owner's
+       games resolve to the owner account, anyone else's to their own UID */
+    function openAuthorProfile42(game){
+      if (!game) return;
+      var uid = (typeof game.build === "function" || isOwnerUid(game.ownerUid)) ? OWNER_UID : (game.ownerUid || null);
+      if (!uid) return;
+      openPublicProfile32(uid, gameAuthorName(game) || game.author || "player", null);
     }
 
     /* ================= Catalogs ================= */
@@ -3729,6 +3737,18 @@
       if (snap.colors) u.colors = Object.assign({}, snap.colors);
       if (snap.props) u.props = Object.assign({}, snap.props);
       if (snap.avatarHeight) u.avatarHeight = snap.avatarHeight;
+    }
+    /* .42: one-time outfit repair — if ALL 5 outfit slots are empty, save
+       the CURRENT look into slot 1 once so the look can't be lost. Additive
+       only: never touches a non-empty slot or any other field, and the
+       persisted flag keeps it from ever running again (even if the player
+       later empties all five slots on purpose). */
+    function repairOutfits42(u){
+      if (!u || !Array.isArray(u.outfits)) return;
+      if (u.outfitRepair42) return;
+      if (u.outfits.some(function(s){ return !!s; })) return;
+      u.outfits[0] = snapshotAvatar(u);
+      u.outfitRepair42 = true;
     }
     var PACKAGES = [
       { id:"korblox", name:"Korblox Deathspeaker", price:100000, desc:"The dark Deathspeaker — skull face with glowing cyan eyes, black horns tipped cyan, silver plate armor with a cyan gem, and no legs at all: it floats." },
@@ -5287,7 +5307,8 @@
         gamePasses: u.gamePasses || {}, gameBadges: u.gameBadges || {},
         likedGames: u.likedGames || [], favGames: u.favGames || [], gameStats: u.gameStats || {},
         stealEgg: u.stealEgg || null, bloxburg: u.bloxburg || null, sfxOn: u.sfxOn !== false,
-        toolbox: Array.isArray(u.toolbox) ? u.toolbox.slice(0, 12) : []
+        toolbox: Array.isArray(u.toolbox) ? u.toolbox.slice(0, 12) : [],
+        outfitRepair42: !!u.outfitRepair42
       };
     }
     var lastSavedSig = "";
@@ -5311,6 +5332,7 @@
       if (typeof data.hairColor === "string") u.hairColor = data.hairColor;
       if (data.bodyParts && typeof data.bodyParts === "object") u.bodyParts = bodyPartsFor(data); /* per-part picks, validated against BODY_PART_STYLES */
       if (Array.isArray(data.outfits)) { u.outfits = data.outfits.slice(0, 5); while (u.outfits.length < 5) u.outfits.push(null); }
+      if (typeof data.outfitRepair42 === "boolean") u.outfitRepair42 = data.outfitRepair42;
       if (data.props && typeof data.props === "object") u.props = normProps(data.props);
       u.creatorEarned = data.creatorEarned || 0;
       u.salesLog = Array.isArray(data.salesLog) ? data.salesLog : [];
@@ -5476,6 +5498,7 @@
         S.user.places = keepPlaces; S.user.guest = keepGuest;
         try { toast("🛡️ Your saved profile was protected — a reset was blocked and your real profile was restored."); } catch(e){}
       }
+      repairOutfits42(S.user); /* .42: one-time outfit repair — all-empty slots get the current look in slot 1 */
       return profileDocData(S.user);
     }
 
@@ -6330,6 +6353,7 @@
     }
     function saveGuestNow(){
       if (!S.user || !S.user.guest) return;
+      repairOutfits42(S.user); /* .42: one-time outfit repair (see safeProfileToSave) */
       try {
         localStorage.setItem(GUEST_KEY, JSON.stringify({ id: S.user.uid, profile: profileDocData(S.user), places: S.user.places || [] }));
       } catch(e){}
@@ -6338,6 +6362,18 @@
     function saveGuest(){
       clearTimeout(guestSaveTimer);
       guestSaveTimer = setTimeout(saveGuestNow, 300);
+    }
+    /* .42: flush a pending avatar/profile save when the tab closes or the
+       page unloads — the debounced save (300/350ms) is lost if the user
+       reloads right after picking a color, which is exactly how body
+       colors kept reverting. Guests write localStorage synchronously;
+       signed-in users fire the immediate Firestore write (best effort). */
+    function flushSave42(){
+      try {
+        if (!S.user) return;
+        if (S.user.guest) saveGuestNow();
+        else if (typeof saveProfileNow === "function") saveProfileNow();
+      } catch(e){}
     }
     function clearGuestSave(){
       try { localStorage.removeItem(GUEST_KEY); } catch(e){}
@@ -7199,6 +7235,8 @@
       $("detailThumb").innerHTML = thumbHTML(game, kind);
       $("detailTitle").textContent = game.name;
       $("detailByline").innerHTML = "by " + (game.author ? gameAuthorHTML(game) : nameHTML("Blox Team"));
+      /* .42: the author byline opens the author's public profile */
+      (function(){ var db = $("detailByline"); db.style.cursor = game.author ? "pointer" : ""; db.onclick = game.author ? function(){ openAuthorProfile42(game); } : null; })();
       var gd = gameDates(game);
       $("detailDates").textContent = (gd.created ? "📅 Created " + fmtGameDate(gd.created) : "") + (gd.updated ? (gd.created ? " · " : "") + "↻ Updated " + fmtGameDate(gd.updated) : "");
       $("detailDesc").textContent = descFor(game);
@@ -7414,6 +7452,9 @@
         e.stopPropagation();
         openGameDetail(game, kind);
       });
+      /* .42: the author byline opens the author's public profile (not the game) */
+      var by42 = el.querySelector(".byline");
+      if (by42){ by42.style.cursor = "pointer"; by42.addEventListener("click", function(e){ e.stopPropagation(); openAuthorProfile42(game); }); }
       el.addEventListener("click", function(){ openGameDetail(game, kind); });
       if (opts.edit){
         el.querySelector('[data-act="edit"]').addEventListener("click", function(e){ e.stopPropagation(); openEditor(game); });
@@ -8509,7 +8550,7 @@
         var b = document.createElement("button");
         b.type = "button"; b.className = "swatch" + (S.user.colors[S.apart]===c ? " sel" : "");
         b.style.background = c; b.setAttribute("aria-label", "Color " + c);
-        b.addEventListener("click", function(){ S.user.colors[S.apart] = c; $("userDot").style.background = S.user.colors.torso; renderAvatar(); });
+        b.addEventListener("click", function(){ S.user.colors[S.apart] = c; $("userDot").style.background = S.user.colors.torso; saveProfile(); renderAvatar(); });
         sg.appendChild(b);
       });
       /* faces — owned set is shared with the Shop */
@@ -8524,7 +8565,7 @@
            shopHint36(f.price));
         b.addEventListener("click", function(){
           if (S.user.face === f.id) return;
-          if (ownedF){ S.user.face = f.id; renderAvatar(); return; }
+          if (ownedF){ S.user.face = f.id; saveProfile(); renderAvatar(); return; }
           gotoShop36("faces");
         });
         fg.appendChild(b);
@@ -8543,9 +8584,9 @@
            ownedG ? '<span class="own">Owned — tap to equip</span>' :
            shopHint36(g.price));
         b.addEventListener("click", function(){
-          if (g.id === "none"){ S.user.gear = "none"; renderAvatar(); return; }
-          if (S.user.gear === g.id){ S.user.gear = "none"; renderAvatar(); toast(g.name + " removed."); return; }
-          if (ownedG){ S.user.gear = g.id; renderAvatar(); return; }
+          if (g.id === "none"){ S.user.gear = "none"; saveProfile(); renderAvatar(); return; }
+          if (S.user.gear === g.id){ S.user.gear = "none"; saveProfile(); renderAvatar(); toast(g.name + " removed."); return; }
+          if (ownedG){ S.user.gear = g.id; saveProfile(); renderAvatar(); return; }
           gotoShop36("gear");
         });
         gg.appendChild(b);
@@ -8567,8 +8608,8 @@
              ownedG2 ? '<span class="own">Owned — tap to equip</span>' :
              shopHint36(g.price));
           b2.addEventListener("click", function(){
-            if (S.user.gear === g.id){ S.user.gear = "none"; renderAvatar(); toast(g.name + " removed."); return; }
-            if (ownedG2){ S.user.gear = g.id; renderAvatar(); return; }
+            if (S.user.gear === g.id){ S.user.gear = "none"; saveProfile(); renderAvatar(); toast(g.name + " removed."); return; }
+            if (ownedG2){ S.user.gear = g.id; saveProfile(); renderAvatar(); return; }
             gotoShop36("armory");
           });
           ag.appendChild(b2);
@@ -8586,7 +8627,7 @@
            shopHint36(h.price));
         b.addEventListener("click", function(){
           if (S.user.hat === h.id) return;
-          if (owned){ S.user.hat = h.id; renderAvatar(); return; }
+          if (owned){ S.user.hat = h.id; saveProfile(); renderAvatar(); return; }
           gotoShop36("hats");
         });
         hg.appendChild(b);
@@ -8703,9 +8744,9 @@
            owned ? '<span class="own">Owned — tap to wear</span>' :
            shopHint36(it.price));
         b.addEventListener("click", function(){
-          if (it.id === "none"){ setFn("none"); renderAvatar(); return; }
-          if (curId === it.id){ setFn("none"); renderAvatar(); toast(it.name + " taken off."); return; }
-          if (owned){ setFn(it.id); renderAvatar(); return; }
+          if (it.id === "none"){ setFn("none"); saveProfile(); renderAvatar(); return; }
+          if (curId === it.id){ setFn("none"); saveProfile(); renderAvatar(); toast(it.name + " taken off."); return; }
+          if (owned){ setFn(it.id); saveProfile(); renderAvatar(); return; }
           gotoShop36(stab36 || "shirts");
         });
         gridEl.appendChild(b);
@@ -8726,8 +8767,8 @@
            owned ? '<span class="own">Owned — tap to equip</span>' :
            shopHint36(it.price));
         b.addEventListener("click", function(){
-          if (equippedArmory(S.user, slot) === it.id){ unequipArmory(S.user, slot); renderAvatar(); toast(it.name + " removed."); return; }
-          if (owned){ equipArmory(S.user, it); renderAvatar(); return; }
+          if (equippedArmory(S.user, slot) === it.id){ unequipArmory(S.user, slot); saveProfile(); renderAvatar(); toast(it.name + " removed."); return; }
+          if (owned){ equipArmory(S.user, it); saveProfile(); renderAvatar(); return; }
           gotoShop36("armory");
         });
         gridEl.appendChild(b);
@@ -8811,7 +8852,7 @@
         b.addEventListener("click", function(){
           if (equippedId(S.user, type) === it.id){ unequipItem(S.user, type); toast(it.name + " removed."); }
           else equipItem(S.user, type, it.id);
-          renderAvatar();
+          saveProfile(); renderAvatar();
         });
         gridEl.appendChild(b);
       });
@@ -8823,6 +8864,7 @@
       b.addEventListener("click", function(){
         if (!S.user) return;
         S.user.bodyType = b.getAttribute("data-btype");
+        saveProfile();
         renderAvatar();
         toast(S.user.bodyType === "girl" ? "Girl body equipped — everyone sees it in games." : "Boy body equipped.");
       });
@@ -12406,7 +12448,7 @@
     function makeAvatarStage(container, look, isMain){
       look = look || {}; /* .40: an empty/missing look (or skinTone = {}) must still stage — buildAvatarMesh fills the color defaults */
       var w = 250, h = 250;
-      var renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true });
+      var renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true, preserveDrawingBuffer: !isMain });
       renderer.setSize(w,h); renderer.setPixelRatio(Math.min(2, window.devicePixelRatio||1));
       container.appendChild(renderer.domElement);
       var scene = new THREE.Scene();
@@ -12417,6 +12459,21 @@
       var av = buildAvatarMesh(look); av.position.y = 0; scene.add(av);
       if (isMain) STAGE_AV = av;
       var cam = new THREE.PerspectiveCamera(38, 1, 0.1, 100); cam.position.set(0, 2.0, 5.4); cam.lookAt(0,1.15,0);
+      if (!isMain){
+        /* .42: list/profile circles are STATIC snapshots — one frame, then
+           the WebGL context is released. A live animated stage per circle
+           exhausted the browser's ~16-context budget, so later member
+           circles (tom/zara in big communities) came out blank white.
+           preserveDrawingBuffer keeps the drawn frame on the canvas after
+           the context is lost; the dispose waits one frame so the frame
+           is composited first. */
+        try { updateAvatarAnim(av, 0.016, { moving:false, sprint:false, grounded:true, vy:0, baseYaw:0, baseY:0, inGame:false, walkStyle: look.walkStyle || "default" }); } catch(e){}
+        renderer.render(scene, cam);
+        requestAnimationFrame(function(){
+          try { renderer.dispose(); if (renderer.forceContextLoss) renderer.forceContextLoss(); } catch(e){}
+        });
+        return renderer;
+      }
       var t0 = performance.now(), lastStage = t0;
       /* Kick off with requestAnimationFrame, NOT a synchronous call:
          pfpDisc builds the stage inside a detached div that the caller
@@ -22271,6 +22328,7 @@
     }
     function addBotFriend(def){
       if (!S.user || !FB.ok) return;
+      if (S.user.guest){ toast("Sign in to add friends — guest accounts can't add friends yet."); return; }
       var buid = "bot_" + def.name;
       if (FRIENDS.some(function(f){ return f.friendUid === buid; })){ toast(def.name + " is already your friend."); return; }
       FB.db.collection("friends").doc(S.user.uid).collection("list").doc(buid).set({
@@ -22280,6 +22338,7 @@
     }
     function sendFriendRequest(tuid, tname){
       if (!S.user || !FB.ok) return;
+      if (S.user.guest){ toast("Sign in to add friends — guest accounts can't send friend requests."); return; }
       if (tuid === S.user.uid){ toast("That's you!"); return; }
       if (FRIENDS.some(function(f){ return f.friendUid === tuid; })){ toast(tname + " is already your friend."); return; }
       if (REQ_OUT.some(function(r){ return r.toUid === tuid; })){ toast("Request already sent to " + tname + "."); return; }
@@ -22443,11 +22502,18 @@
             var pending = REQ_OUT.some(function(x){ return x.toUid === r.uid; });
             row.innerHTML = '<span class="avatar-dot" style="background:' + (r.bot ? r.def.colors.torso : "#5b6b8c") + '">' + esc(r.name.charAt(0).toUpperCase()) + '</span>' +
               '<span class="fname">' + nameHTML(r.name, r.uid) + '</span>' + (r.bot ? '<span class="tag-bot">BOT</span>' : '') + '<span style="flex:1"></span>';
+            /* .42: tap the row (name/avatar) to open that player's public profile */
+            row.style.cursor = "pointer";
+            row.addEventListener("click", function(){
+              if (r.bot) openPublicProfile32(r.uid, r.name, r.def);
+              else openPublicProfile32(r.uid, r.name, null);
+            });
             var b = document.createElement("button");
             b.type = "button"; b.className = "btn btn-green sm";
             b.textContent = already ? "Friends ✓" : pending ? "Request sent" : "Add friend";
             b.disabled = already || pending;
-            if (!b.disabled) b.addEventListener("click", function(){
+            if (!b.disabled) b.addEventListener("click", function(e){
+              e.stopPropagation();
               if (r.bot) addBotFriend(r.def); else sendFriendRequest(r.uid, r.name);
             });
             row.appendChild(b);
@@ -23308,7 +23374,8 @@
     syncTopBar();
     /* closing the tab mid-game: try to clear `playing` (the freshness window
        covers it if this write doesn't land before the tab dies) */
-    window.addEventListener("beforeunload", function(){ if (MY_PLAYING) clearPlayingPresence(); mpDeleteMine(); });
+    window.addEventListener("beforeunload", function(){ if (MY_PLAYING) clearPlayingPresence(); mpDeleteMine(); flushSave42(); });
+    window.addEventListener("pagehide", function(){ flushSave42(); });
     if (FB.ok){
       /* public homepage data, visible even while browsing signed-out */
       FB.db.collection("places").where("published", "==", true).onSnapshot(function(snap){
