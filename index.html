@@ -620,6 +620,8 @@
       .play-wrap.touch #btnShoot{ display:block; position:absolute; right:.9rem; bottom:10.2rem; z-index:6; border-radius:999px; padding:.8rem 1.1rem; }
       /* ---------- Murder Mystery ---------- */
       #btnBladeBlock, #btnBladeAbility{ display:none; }
+      #bladeBlockPill{ cursor:pointer; font-family:inherit; text-align:left; } /* .49: the Block status pill is a real button on desktop too — clicking it blocks */
+      #bladeBlockPill:hover{ border-color:rgba(255,255,255,.45); }
       .play-wrap.touch #btnBladeBlock{ display:block; position:absolute; right:.9rem; bottom:10.2rem; z-index:6; border-radius:999px; padding:.95rem 1.3rem; font-size:1.05rem; touch-action:none; }
       .play-wrap.touch #btnBladeAbility{ display:block; position:absolute; right:.9rem; bottom:15.6rem; z-index:6; border-radius:999px; padding:.8rem 1.1rem; touch-action:none; }
       #hotbar48{ position:absolute; left:50%; bottom:.55rem; transform:translateX(-50%); z-index:5; display:flex; gap:.45rem; pointer-events:auto; }
@@ -958,7 +960,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.48</p>
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.49</p>
         </div>
       </div>
     </section>
@@ -1252,7 +1254,7 @@
                 <p style="color:var(--muted);margin:.1rem 0 .9rem;font-size:.92rem;line-height:1.55">Tap an emote you own to preview it on your avatar. The ones marked FREE are yours from the start — the rest are bought with Coins, here or in the Shop's Animations tab, and then they join your emote bar in games too.</p>
                 <div class="face-grid" id="emoteGrid"></div>
                 <h3 class="sub-head">Walk styles</h3>
-                <p style="color:var(--muted);margin:.1rem 0 .9rem;font-size:.92rem;line-height:1.55">Pick a walk and it changes how you move in games — use the 🚶 Walk preview button by your avatar to see it here. The classic styles and March are free; Waddle and Moonwalk are bought with Coins, here or in the Shop. Running, jumping, falling and idling stay the same.</p>
+                <p style="color:var(--muted);margin:.1rem 0 .9rem;font-size:.92rem;line-height:1.55">Pick a walk and it changes how you move in games — use the 🚶 Walk preview button by your avatar to see it here. The classic styles and March are free; Waddle and Moonwalk are bought with Coins, here or in the Shop. Running follows your walk too — a bigger stride, pumping arms and a deeper lean in the same style — while jumping, falling and idling stay the same.</p>
                 <div class="face-grid" id="walkGrid"></div>
               </div>
             </div>
@@ -1523,7 +1525,7 @@
           <div class="place-grid" id="placeList"></div>
         </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.48</span></footer>
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.49</span></footer>
     </div>
 
     <!-- ======================= EDITOR ======================= -->
@@ -1947,7 +1949,7 @@
           <div class="arena-msg" id="bladeMsg" hidden></div>
           <div class="arena-bottom">
             <div class="ammo-box"><span id="bladeBallInfo">🏐 Ball speed 9</span></div>
-            <div class="ammo-box"><span id="bladeCdInfo">⚔️ Block ready</span></div>
+            <button class="ammo-box" id="bladeBlockPill" type="button" title="Block the ball (E / F)"><span id="bladeCdInfo">⚔️ Block ready</span></button>
           </div>
           <button class="btn btn-red" id="btnBladeBlock" type="button">⚔️ BLOCK</button>
           <button class="btn btn-blue" id="btnBladeAbility" type="button">✨ Ability</button>
@@ -2424,7 +2426,11 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.48"; /* .48: 🎒 Inventory (backpack) + Blade Ball (19th game) + full mobile touch controls in every game — joystick, Jump / Sprint / Interact and a game-action button everywhere, tappable hotbar.
+    window.BLOX_VERSION = "2026-11-30.49"; /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
+       .49 Dad fixes (from the .47 live play-test): the staircase is unmissable now (red-carpet steps, handrail, runner rug, glowing newel, floating STAIRS sign), the laundry doorway is widened to 2.8 with the washer + dryer facing it, and the camera raises over furniture / fades occluders / only hides the avatar inside-the-head close instead of filling the screen with wall.
+       .49 99 Nights fixes: bot rescues are paced (player finds a site first, or one bot rescue per day from day 2), rescued children's tags say HOME SAFE, holding E by a pine chops it down (with the chop prompt + progress), chop power respects axe/class again, owls are repelled by firelight, and the 99 Nights byline reads BLOX on the card and the detail page alike.
+       .49 Blade Ball fixes (from the .48 live play-test): the block window is widened and a block pressed while the ball closes in stays live until it arrives (deflect verified end-to-end), the Block READY pill is a real clickable button on desktop, a player elimination no longer ends the round — the bots play it out, the winner is named in chat + banner with +10 Coins to the winning player/team, then the eliminated player returns to the lobby instead of auto-starting the next round.
+       .48: 🎒 Inventory (backpack) + Blade Ball (19th game) + full mobile touch controls in every game — joystick, Jump / Sprint / Interact and a game-action button everywhere, tappable hotbar.
        .48 sound pass: per-game synthesized ambience (forest birds/wind, yard, arena crowd, coast, lava, towers, spooky, town, house), running footsteps faster + louder than walking, a falling whoosh that rises with fall speed, a landing thud scaled to the fall (silent for tiny drops), and swimming splashes + strokes in real water (the flood, the forest pond).
        .48 no-blue-box pass: tap highlight, button focus outline and long-press copy/selection box removed page-wide (one shared CSS rule set); text inputs keep selectable text and get a soft gold focus border. */
     /* .40: visible game-error reporting. The black-screen bug died silently
@@ -2592,7 +2598,12 @@
        author's account is the owner's. */
     function gameAuthorName(game){
       if (!game) return "";
-      if (typeof game.build === "function" || isOwnerUid(game.ownerUid)) return ownerNameNow || game.author || "";
+      /* .49: until the owner's current name has loaded (ownerNameNow is
+         still the launch-day placeholder), a built-in's SHIPPED byline
+         stands — the .47 play-test caught the 99 Nights home card saying
+         "jeffloftin11" while its own detail page already said "BLOX",
+         purely because the card painted before the profile fetch landed */
+      if (typeof game.build === "function" || isOwnerUid(game.ownerUid)) return (ownerNameNow && ownerNameNow !== OWNER_USERNAME) ? ownerNameNow : (game.author || ownerNameNow || "");
       return game.author || "";
     }
     function gameAuthorHTML(game){
@@ -4469,15 +4480,31 @@
       HN(-17.42, 1.22, -23.6, 0.12, 0.32, 12, "#ffffff"); HN(17.42, 1.22, -23.6, 0.12, 0.32, 12, "#ffffff");
       /* ---- ground-floor partitions: the laundry room (SW) ---- */
       HB(-13.5, 3.01, -22, 8, 3.9, 0.5, INWALL);                                        /* laundry north wall */
-      HB(-9.5, 3.01, -21.45, 0.5, 3.9, 1.1, INWALL);                                    /* laundry east wall, S of the door */
-      HB(-9.5, 3.01, -18.2, 0.5, 3.9, 1.4, INWALL);                                     /* laundry east wall, N of the door */
-      HB(-9.5, 4.38, -19.9, 0.5, 1.16, 2, INWALL);                                      /* .47: laundry door lintel, raised + widened (gap z -20.9..-18.9, clearance 2.74) */
+      HB(-9.5, 3.01, -21.65, 0.5, 3.9, 0.7, INWALL);                                    /* laundry east wall, S of the door */
+      HB(-9.5, 3.01, -18, 0.5, 3.9, 1, INWALL);                                         /* laundry east wall, N of the door */
+      HB(-9.5, 4.5, -19.9, 0.5, 1, 2.8, INWALL);                                        /* .49: laundry door lintel — the .47 raise left the gap at z -20.9..-18.9, and the .47 play-test avatar still wedged on the jamb approaching at an angle and slid along the wall; the gap is now z -21.3..-18.5 (2.8 wide) with 2.94 of head clearance, so you walk straight in */
       HN(-13.5, 1.22, -21.7, 7.6, 0.32, 0.12, "#ffffff"); HN(-9.2, 1.22, -19.75, 0.12, 0.32, 4.2, "#ffffff");
-      /* ---- the staircase: 8 solid steps up the east wall, rise 0.53 ---- */
+      /* ---- the staircase: 8 solid steps up the east wall, rise 0.53.
+         .49: the .47 play-test never FOUND these stairs — tan steps in a
+         tan corner read as furniture. Now they wear a red carpet (the
+         same red as the roof, impossible to miss against the cream
+         walls), a dark-wood handrail runs up the open side, a matching
+         runner rug leads in from the living room, a glowing newel ball
+         marks the bottom step, and initDad hangs a floating STAIRS sign
+         over the base. The rail is decor (canCollide=false) so it can
+         never block the climb or the step-assist headroom check. ---- */
       for (var si = 0; si < 8; si++){
         var sTop = 1.59 + si * 0.53;
-        HB(15.4, (sTop + 0.9) / 2, -20.6 - si * 1.15, 4.2, sTop - 0.9, 1.25, si % 2 ? "#c9a876" : "#bfa06c");
+        HB(15.4, (sTop + 0.9) / 2, -20.6 - si * 1.15, 4.2, sTop - 0.9, 1.25, si % 2 ? "#b3402f" : "#a53527");
+        if (si < 6){
+          HN(13.15, sTop + 0.5, -20.6 - si * 1.15, 0.18, 1.0, 0.18, "#7a4a21");       /* rail post */
+          HN(13.15, sTop + 1.03, -20.6 - si * 1.15, 0.16, 0.14, 1.3, "#8a5a2b");      /* rail segment */
+        }
       }
+      HN(13.1, 1.1, -19.7, 5.2, 0.06, 1.7, "#b3402f");                                 /* runner rug to the stair base */
+      HN(13.15, 1.6, -19.45, 0.24, 1.1, 0.24, "#7a4a21");                              /* newel post at the bottom step */
+      var stairGlow49 = mkPart("ball", 13.15, 2.5, -19.45, { sx:0.55, sy:0.55, sz:0.55, color:"#ffd34d" });
+      stairGlow49.material = "neon"; stairGlow49.canCollide = false; parts.push(stairGlow49); /* glowing newel ball */
       /* ---- upper floor slab (top 5.3) with the stairwell opening ---- */
       HT("up", -2.1, 5.12, -23.6, 30.8, 0.35, 12.2, "#a87f4f");                         /* main slab, x -17.5..13.3 */
       HT("up", 15.4, 5.12, -18.7, 4.2, 0.35, 2.4, "#a87f4f");                           /* SE strip, south of the opening */
@@ -4544,17 +4571,19 @@
       parts.push(mkPart("pillar", 12.3, 2.16, -18.3, { sx:0.16, sy:2.2, sz:0.16, color:"#39415a" }));  /* lamp pole */
       var lampShade = mkPart("ball", 12.3, 3.5, -18.3, { sx:0.85, sy:0.8, sz:0.85, color:"#ffd34d" }); lampShade.material = "neon"; lampShade.canCollide = false; parts.push(lampShade);
       HN(5, 3.5, -17.42, 2.2, 1.6, 0.12, "#5b3a8c"); HN(5, 3.5, -17.36, 1.8, 1.25, 0.06, "#69d66f");    /* living-room picture */
-      /* ---- LAUNDRY (SW): washer + dryer, side by side on the room's north
-         wall, facing the door (.47: they used to hug the west wall where
-         they were easy to miss; now they are the first thing you see
-         through the laundry door, deep inside the room) ---- */
-      HB(-15.6, 2, -20.75, 1.9, 1.9, 1.6, "#eef1f6");                                   /* washer */
-      HB(-13.3, 2, -20.75, 1.9, 1.9, 1.6, "#dfe8f2");                                   /* dryer */
-      HN(-15.6, 2, -19.92, 1.1, 1.1, 0.06, "#8f9bb0"); HN(-13.3, 2, -19.92, 1.1, 1.1, 0.06, "#5b6b8c"); /* machine doors, facing the room */
-      HN(-15.6, 2.75, -19.92, 1.5, 0.3, 0.06, "#39415a"); HN(-13.3, 2.75, -19.92, 1.5, 0.3, 0.06, "#39415a"); /* control panels */
-      HB(-13, 3.4, -21.6, 3.4, 0.14, 0.7, "#a87f4f");                                   /* shelf */
-      HB(-13.9, 3.75, -21.6, 0.5, 0.55, 0.5, "#e5484d"); HB(-13.1, 3.75, -21.6, 0.5, 0.55, 0.5, "#0b7fd4"); HB(-12.3, 3.75, -21.6, 0.5, 0.55, 0.5, "#f5b301"); /* detergent bottles */
-      HB(-11, 1.36, -18.3, 1.1, 0.6, 1.1, "#e56bb1");                                   /* laundry basket */
+      /* ---- LAUNDRY (SW): washer + dryer side by side on the WEST wall,
+         fronts facing the door in the east wall (.49: the .47 layout put
+         them on the north wall, where the .47 play-test could only see
+         one of them through the doorway; now both machine doors are the
+         first thing you see walking in, and the Laundry job spot stands
+         right in front of the washer, deep inside the room) ---- */
+      HB(-16.55, 2, -18.7, 1.7, 1.9, 1.8, "#eef1f6");                                  /* washer */
+      HB(-16.55, 2, -20.8, 1.7, 1.9, 1.8, "#dfe8f2");                                  /* dryer */
+      HN(-15.68, 2, -18.7, 0.06, 1.1, 1.1, "#8f9bb0"); HN(-15.68, 2, -20.8, 0.06, 1.1, 1.1, "#5b6b8c"); /* machine doors, facing the door */
+      HN(-15.68, 2.75, -18.7, 0.06, 0.3, 1.5, "#39415a"); HN(-15.68, 2.75, -20.8, 0.06, 0.3, 1.5, "#39415a"); /* control panels */
+      HB(-17.05, 3.4, -19.75, 0.7, 0.14, 3.4, "#a87f4f");                               /* shelf above the machines */
+      HB(-17.05, 3.75, -20.6, 0.5, 0.55, 0.5, "#e5484d"); HB(-17.05, 3.75, -19.75, 0.5, 0.55, 0.5, "#0b7fd4"); HB(-17.05, 3.75, -18.9, 0.5, 0.55, 0.5, "#f5b301"); /* detergent bottles */
+      HB(-10.9, 1.36, -21, 1.1, 0.6, 1.1, "#e56bb1");                                   /* laundry basket (.49: moved out of the door swing into the NE corner) */
       /* ---- BEDROOM (upstairs W) ---- */
       HT("up", -14.8, 5.75, -26.5, 3.4, 0.7, 5.4, "#7a4a21");                           /* bed base */
       HT("up", -14.8, 6.3, -26.5, 3.2, 0.45, 5.2, "#eef1f6");                           /* mattress */
@@ -5455,7 +5484,7 @@
       { id:"haunted-horror", name:"Haunted Escape", author:"jeffloftin11", createdAt: Date.UTC(2026,10,30), updatedAt: Date.UTC(2026,10,30), build:buildHaunted, plays:0, likes:318, goal:"Find all 6 pages and escape — don't get caught!", mode:"horror", desc:"A spooky survival horror, Blox style! Night has fallen on a haunted mansion in a dark pine forest, and something is hunting in the dark. Your flashlight is always on — explore the mansion, the forest and the graveyard to find the 6 lost pages. Collect them all and the exit gate at the south fence unlocks: run through it to escape for +10 Coins! The practice bots are fellow survivors… except one of them is the monster. If it catches you, you lose a heart — lose all 3 and the round is over. No gore, just goosebumps!" },
       { id:"impress-dad", name:"Impress Your Dad", author:"jeffloftin11", createdAt: Date.UTC(2026,10,30), updatedAt: Date.UTC(2026,10,30), build:buildImpressDad, plays:0, likes:0, goal:"Earn 600 approval before the day ends — make Dad proud!", mode:"dad", desc:"Your dad thinks you spend way too much time on your screen — time to prove him wrong! Run around the house and yard doing chores, building projects and fixing broken gear to earn Dad's approval. Finish jobs before their timers run out, build your streak for bonus approval, and unlock better tools as Dad warms up to you. Let 3 jobs fail and you'll get the full dad lecture. Reach 600 approval and Dad is officially proud — +10 Coins!" },
       { id:"bladeball", name:"Blade Ball", author:"jeffloftin11", createdAt: Date.UTC(2026,11,1), updatedAt: Date.UTC(2026,11,1), build:buildBladeBall, plays:0, likes:358, goal:"Be the last one standing — block the ball!", mode:"bladeball", desc:"A fast-paced dodgeball-style PvP, Blox style — based on the Roblox game by Wiggity. A homing ball hunts the arena: when it turns RED with a warning aura, it's coming for YOU. Press E, F or click (or tap ⚔️ BLOCK) at the right moment to block — your sword deflects the ball toward wherever you're facing, and it gets FASTER with every block. Miss, and you're out: the ball resets from the centre. Last player — or last team — standing wins +10 Coins! Pick your mode (Classic free-for-all, Two Teams or Four Teams) and one ability per round: Dash, Freeze, Pull or Force Field. Your equipped sword skin is the blade in your hand. Coins ring the arena at +5 each." },
-      { id:"99-nights", name:"99 Nights in the Forest", author:"jeffloftin11", createdAt: Date.UTC(2026,11,1), updatedAt: Date.UTC(2026,11,1), build:build99Nights, plays:0, likes:342, goal:"Survive 99 nights — or rescue all four missing children!", mode:"nights", desc:"A co-op survival horror, Blox style! You and the practice bots are stranded in a dark forest with one campfire between you and the night. By day: chop pines, gather wood, food and scrap, hunt bunnies, craft axes, spears, traps and walls, and search the cave, the old cabin, the cultist camp and the mushroom clearing for the four missing children — Milo, Poppy, Finn and Wren. By night: keep the fire fed or The Deer — tall, antlered, red-eyed — comes out of the trees, with cultist raids, wolves and swooping owls behind it. Every child you bring home cuts 25 nights off the 99. Survive to night 99 or rescue all four to win +10 Coins… then keep playing past 99 if you dare. Pick your class: Hunter, Lumberjack or Medic. Based on the Roblox game by Grandma's Favourite Games." }
+      { id:"99-nights", name:"99 Nights in the Forest", author:"BLOX", createdAt: Date.UTC(2026,11,1), updatedAt: Date.UTC(2026,11,1), build:build99Nights, plays:0, likes:342, goal:"Survive 99 nights — or rescue all four missing children!", mode:"nights", desc:"A co-op survival horror, Blox style! You and the practice bots are stranded in a dark forest with one campfire between you and the night. By day: chop pines, gather wood, food and scrap, hunt bunnies, craft axes, spears, traps and walls, and search the cave, the old cabin, the cultist camp and the mushroom clearing for the four missing children — Milo, Poppy, Finn and Wren. By night: keep the fire fed or The Deer — tall, antlered, red-eyed — comes out of the trees, with cultist raids, wolves and swooping owls behind it. Every child you bring home cuts 25 nights off the 99. Survive to night 99 or rescue all four to win +10 Coins… then keep playing past 99 if you dare. Pick your class: Hunter, Lumberjack or Medic. Based on the Roblox game by Grandma's Favourite Games." }
     ];
         /* .26: the 50 games added in .25 were deleted at Jeffery's request
        (Nov 30, 2026) — their defs, maps, card art, passes, badges and
@@ -9791,6 +9820,7 @@
     $("btnRivalsRematch").addEventListener("click", function(){ if (P && P.rivals) rivalsNewRound(); });
     /* .48 touch buttons — Blade Ball: BLOCK and Ability */
     $("btnBladeBlock").addEventListener("pointerdown", function(e){ e.preventDefault(); if (P && !P.paused) bladeBlock(); });
+    $("bladeBlockPill").addEventListener("click", function(){ if (P && !P.paused) bladeBlock(); }); /* .49: the Block READY pill is clickable on desktop (it was a dead status label in .48) */
     $("btnBladeAbility").addEventListener("pointerdown", function(e){ e.preventDefault(); if (P && !P.paused) bladeAbility(); });
     /* .48: REAL touch events (touchstart / touchend) mirror the pointer
        handlers on every hold-style touch button, so holding works like
@@ -12898,6 +12928,66 @@
        properly without a whole new pose block each. */
     var EMOTE_ALIAS = { salute:"wave", robotdance:"dance", jumpjoy:"cheer", shy:"bow", rockstar:"dance", e37_air_guitar:"wave", e37_backflip_twist:"dance", e37_ballet_twirl:"spin", e37_beat_drop:"cheer", e37_belly_laugh:"bow", e37_big_wave:"laugh", e37_blow_kiss:"clap", e37_boxing_jab:"sit", e37_cartwheel:"sleep", e37_cat_stretch:"nod", e37_chicken_dance:"shrug", e37_clown_honk:"thumbsup", e37_cowboy_tip:"facepalm", e37_curtsy:"dab", e37_disco_point:"flex", e37_dramatic_faint:"backflip", e37_drum_roll:"heropose", e37_eagle_wings:"swordflourish", e37_excited_jump:"bowdown", e37_fancy_bow:"victorydance", e37_finger_guns:"taunt", e37_floss:"wave", e37_ghost_float:"dance", e37_goofy_grin:"spin", e37_happy_hop:"cheer", e37_head_bang:"bow", e37_hula_dance:"laugh", e37_invisible_box:"clap", e37_jazz_hands:"sit", e37_karate_chop:"sleep", e37_knee_slide:"nod", e37_lasso_spin:"shrug", e37_moon_pose:"thumbsup", e37_ninja_vanish:"facepalm", e37_party_horn:"dab", e37_penguin_waddle:"flex", e37_pirate_arr:"backflip", e37_pogo_bounce:"heropose", e37_rain_dance:"swordflourish", e37_robot_boogie:"bowdown", e37_royal_wave:"victorydance", e37_salsa_step:"taunt", e37_scared_shake:"wave", e37_shimmy:"dance", e37_skateboard_trick:"spin", e37_sneeze:"cheer", e37_super_punch:"bow", e37_tiptoe_sneak:"laugh", e37_viking_roar:"clap", e37_yo_yo_trick:"sit" }; /* .37: new emotes reuse the closest existing pose */
     var WALK_ALIAS = { swagger:"herostrut", glide:"moonwalk", hopscotch:"skip", lumber:"stomp", w37_amble:"default", w37_ballet_walk:"bouncy", w37_bear_stroll:"skip", w37_bouncy_castle:"zombie", w37_cat_prowl:"sneaky", w37_crab_walk:"robot", w37_dainty_steps:"stomp", w37_duck_waddle:"floaty", w37_elegant_glide:"march", w37_frog_hop:"waddle", w37_gallop:"moonwalk", w37_giant_stomp:"herostrut", w37_groovy_strut:"tiptoe", w37_high_knees:"powerwalk", w37_ice_skater:"default", w37_jelly_wobble:"bouncy", w37_kangaroo_hop:"skip", w37_lazy_shuffle:"zombie", w37_marching_band:"sneaky", w37_ninja_creep:"robot", w37_oompa_stomp:"stomp", w37_peacock_strut:"floaty", w37_quickstep:"march", w37_runway_walk:"waddle", w37_sailor_swagger:"moonwalk", w37_scurry:"herostrut", w37_slinky_slide:"tiptoe", w37_soldier_march:"powerwalk", w37_space_float:"default", w37_speedy_gonzales:"bouncy", w37_stork_steps:"skip", w37_superhero_stride:"zombie", w37_swagger_walk:"sneaky", w37_tango_step:"robot", w37_tightrope_walk:"stomp", w37_toddler_toddle:"floaty", w37_trot:"march", w37_tumbleweed_roll:"waddle", w37_victory_march:"moonwalk", w37_waddle_waddle:"herostrut", w37_wizard_shuffle:"tiptoe", w37_zigzag_zest:"powerwalk", w37_zoom_zoom:"default", w37_ballet_pirouette:"bouncy", w37_cowboy_mosey:"skip", w37_elf_prance:"zombie", w37_goblin_scuttle:"sneaky", w37_hero_hike:"robot", w37_iguana_crawl:"stomp", w37_jolly_jaunt:"floaty" }; /* .37: new walks reuse the closest existing walk animation */
+    /* .49: EVERY walk style gets its OWN gait — a full parameter set, not
+       one animation with a speed multiplier. updateAvatarAnim reads this
+       table for both the in-game avatar and the Avatar-page preview, so
+       the two can never drift apart. Fields: stride (forward knee-lift
+       swing), legSwing (pendulum leg swing), kneeBend (trailing-leg
+       bend), armSwing / armBase (constant forward arm hold) / armZ (arms
+       held out to the sides), bob (bounce height) / bobBase (constant
+       height offset: negative = crouch, positive = hover), lean, head
+       (head tilt), sway (side-to-side rock), stepRate (steps speed).
+       Flags: armsForward (zombie arms), armsLocked (robot arms), jerky
+       (robot's stepped motion), crouch, hover (floaty glide), slide
+       (moonwalk), bobDip (stomp: the body drops as feet plant), hop
+       (skip: a hop on every other step), legBase (legs trail at a
+       constant angle), armRate / swayRate (half-speed channels). */
+    var GAITS49 = {
+      "default":   { stride:0.18, legSwing:0.62, kneeBend:0.10, armSwing:0.51, armBase:0,    armZ:0.05, bob:0.055, bobBase:0,     lean:0.07,  head:0,     sway:0,    stepRate:8.5 },
+      "bouncy":    { stride:0.30, legSwing:0.70, kneeBend:0.55, armSwing:0.75, armBase:0,    armZ:0.08, bob:0.17,  bobBase:0,     lean:0.10,  head:0,     sway:0,    stepRate:11 },
+      "robot":     { stride:0.06, legSwing:0.55, kneeBend:0.02, armSwing:0,    armBase:0,    armZ:0.02, bob:0.006, bobBase:0,     lean:0,     head:0,     sway:0,    stepRate:7.5, armsLocked:true, jerky:true },
+      "zombie":    { stride:0.05, legSwing:0.30, kneeBend:0.05, armSwing:0.07, armBase:1.48, armZ:0.12, bob:0.02,  bobBase:0,     lean:0.20,  head:0.14,  sway:0.05, stepRate:5.2, armsForward:true, armRate:0.5, swayRate:0.5 },
+      "sneaky":    { stride:0.12, legSwing:0.40, kneeBend:0.38, armSwing:0.30, armBase:0.25, armZ:0.32, bob:0.03,  bobBase:-0.17, lean:0.36,  head:-0.05, sway:0,    stepRate:6.5, crouch:true },
+      "skip":      { stride:0.15, legSwing:0.85, kneeBend:0.30, armSwing:0.80, armBase:0,    armZ:0.14, bob:0.19,  bobBase:0,     lean:0.13,  head:0,     sway:0,    stepRate:10.5, hop:0.13, headSway:0.04 },
+      "stomp":     { stride:0.85, legSwing:0.10, kneeBend:0.20, armSwing:0.35, armBase:0,    armZ:0.10, bob:0.045, bobBase:0,     lean:0.17,  head:0.06,  sway:0,    stepRate:6, bobDip:true },
+      "floaty":    { stride:0.04, legSwing:0.13, kneeBend:0.04, armSwing:0.12, armBase:0,    armZ:0.38, bob:0.045, bobBase:0.17,  lean:0.04,  head:0,     sway:0,    stepRate:7, hover:true, legBase:0.28, armRate:0.5 },
+      "march":     { stride:0.95, legSwing:0.08, kneeBend:0.15, armSwing:0.65, armBase:0,    armZ:0.03, bob:0.05,  bobBase:0,     lean:0.03,  head:0,     sway:0,    stepRate:9.5 },
+      "waddle":    { stride:0.08, legSwing:0.34, kneeBend:0.12, armSwing:0.18, armBase:0,    armZ:0.42, bob:0.045, bobBase:0,     lean:0.05,  head:0,     sway:0.15, stepRate:9.8, headSway:0.06 },
+      "moonwalk":  { stride:0.10, legSwing:0.42, kneeBend:0.03, armSwing:0.22, armBase:0,    armZ:0.16, bob:0.015, bobBase:0.03,  lean:-0.16, head:-0.06, sway:0,    stepRate:6, slide:true },
+      "herostrut": { stride:0.22, legSwing:0.72, kneeBend:0.14, armSwing:0.60, armBase:0,    armZ:0.10, bob:0.06,  bobBase:0,     lean:-0.05, head:-0.07, sway:0,    stepRate:8 },
+      "tiptoe":    { stride:0.10, legSwing:0.38, kneeBend:0.18, armSwing:0.20, armBase:0.30, armZ:0.50, bob:0.035, bobBase:0.13,  lean:0.12,  head:0.03,  sway:0,    stepRate:9.5 },
+      "powerwalk": { stride:0.26, legSwing:0.80, kneeBend:0.22, armSwing:0.95, armBase:0,    armZ:0.04, bob:0.07,  bobBase:0,     lean:0.20,  head:0.02,  sway:0,    stepRate:12.5 },
+      "swagger":   { stride:0.20, legSwing:0.55, kneeBend:0.12, armSwing:0.38, armBase:0,    armZ:0.12, bob:0.05,  bobBase:0,     lean:-0.02, head:-0.04, sway:0.09, stepRate:6.8 },
+      "glide":     { stride:0.05, legSwing:0.20, kneeBend:0.03, armSwing:0.16, armBase:0,    armZ:0.30, bob:0.03,  bobBase:0.10,  lean:0.02,  head:0,     sway:0,    stepRate:6.4, hover:true, legBase:0.18, armRate:0.5 },
+      "hopscotch": { stride:0.18, legSwing:0.78, kneeBend:0.34, armSwing:0.70, armBase:0,    armZ:0.16, bob:0.16,  bobBase:0,     lean:0.10,  head:0,     sway:0.05, stepRate:11.5, hop:0.09 },
+      "lumber":    { stride:0.78, legSwing:0.16, kneeBend:0.18, armSwing:0.42, armBase:0,    armZ:0.14, bob:0.05,  bobBase:0,     lean:0.14,  head:0.05,  sway:0.07, stepRate:5.4, bobDip:true }
+    };
+    var GAIT_CACHE49 = {};
+    function gaitFor49(id){
+      if (!id) id = "default";
+      if (GAIT_CACHE49[id]) return GAIT_CACHE49[id];
+      var g = GAITS49[id], fam;
+      if (!g){
+        fam = GAITS49[WALK_ALIAS[id] || "default"] || GAITS49["default"];
+        if (id.indexOf("w37_") !== 0){ g = fam; }
+        else {
+          /* .49: the fifty .37-pack walks keep their gait FAMILY (via
+             WALK_ALIAS) but each gets its own deterministic variation of
+             the family's numbers, so no two of them share a parameter
+             set either — buying a different walk visibly changes it. */
+          var h = 0; for (var i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0;
+          g = {}; for (var k in fam) g[k] = fam[k];
+          g.stride   = fam.stride   * (0.82 + (h % 5) * 0.11);
+          g.legSwing = fam.legSwing * (0.85 + ((h >> 3) % 5) * 0.09);
+          g.armSwing = fam.armSwing * (0.80 + ((h >> 5) % 5) * 0.12);
+          g.bob      = fam.bob      * (0.70 + ((h >> 7) % 5) * 0.18);
+          g.lean     = fam.lean + (((h >> 9) % 5) - 2) * 0.03;
+          g.stepRate = fam.stepRate * (0.86 + ((h >> 11) % 5) * 0.08);
+        }
+      }
+      GAIT_CACHE49[id] = g;
+      return g;
+    }
     function getAnim(grp){
       var ud = grp.userData;
       if (!ud.anim) ud.anim = { phase:0, t:0, emote:null, emoteT:0,
@@ -12948,10 +13038,12 @@
         if (!a.zzz){ a.zzz = bubbleSprite("💤 Zzz…"); a.zzz.scale.set(1.9, 0.57, 1); grp.add(a.zzz); }
         a.zzz.position.set(0.62, 2.05, 0.55 + Math.sin(a.t * 2.1) * 0.09);
       } else if (a.zzz){ grp.remove(a.zzz); a.zzz = null; }
-      /* --- advance walk/run cycle (walk speed depends on the equipped walk style) --- */
-      var ws = WALK_ALIAS[ctx.walkStyle] || ctx.walkStyle || "default";
-      if (state === "walk") a.phase += dt * (ws === "bouncy" ? 11 : ws === "skip" ? 10.5 : ws === "zombie" ? 5.2 : ws === "sneaky" ? 6.5 : ws === "robot" ? 7.5 : ws === "stomp" ? 6 : ws === "floaty" ? 7 : ws === "march" ? 9.5 : ws === "waddle" ? 7 : ws === "moonwalk" ? 6 : ws === "herostrut" ? 8 : ws === "tiptoe" ? 9.5 : ws === "powerwalk" ? 12.5 : 8.5);
-      else if (state === "run") a.phase += dt * 13;
+      /* --- advance walk/run cycle (.49: the step rate comes from the
+         equipped style's own gait parameters — GAITS49; running steps
+         half again as fast as the same style's walk) --- */
+      var G49 = gaitFor49(ctx.walkStyle || "default");
+      if (state === "walk") a.phase += dt * G49.stepRate;
+      else if (state === "run") a.phase += dt * G49.stepRate * 1.55;
       /* --- target pose --- */
       var T = { armLX:0, armLZ:0.06, armRX:0, armRZ:-0.06, legLX:0, legLZ:0, legRX:0, legRZ:0, bob:0, lean:0, tilt:0, spinYaw:0, headTilt:0, headYaw:0, lie:0 };
       var ph = a.phase, t = a.t;
@@ -12988,104 +13080,51 @@
           T.armLZ = 0.07 + 0.3 * se; T.armRZ = -0.07 - 0.3 * se;
           T.lean = -0.09 * se; T.bob += 0.035 * se;
         }
-      } else if (state === "run"){
-        var amp = 0.98, s = Math.sin(ph);
-        T.legLX = s*amp; T.legRX = -s*amp;
-        T.armLX = -s*amp*0.82; T.armRX = s*amp*0.82;
-        T.armLZ = 0.05; T.armRZ = -0.05;
-        T.bob = Math.abs(Math.cos(ph)) * 0.1;
-        T.lean = 0.24;
-      } else if (state === "walk"){
-        var s2 = Math.sin(ph);
-        if (ws === "bouncy"){
-          T.legLX = s2*0.7; T.legRX = -s2*0.7;
-          T.armLX = -s2*0.75; T.armRX = s2*0.75;
-          T.armLZ = 0.08; T.armRZ = -0.08;
-          T.bob = Math.abs(Math.cos(ph)) * 0.17; T.lean = 0.1;
-        } else if (ws === "robot"){
-          var rs = Math.tanh(s2*3.2);
-          T.legLX = rs*0.55; T.legRX = -rs*0.55;
-          T.armLX = -rs*0.5; T.armRX = rs*0.5;
-          T.armLZ = 0.02; T.armRZ = -0.02;
-          T.bob = 0.006; T.lean = 0; T.headTilt = 0;
-        } else if (ws === "zombie"){
-          T.legLX = s2*0.3; T.legRX = -s2*0.3;
-          T.armLX = -1.5 + Math.sin(ph*0.5)*0.07; T.armRX = -1.45 - Math.sin(ph*0.5)*0.07;
-          T.armLZ = 0.12; T.armRZ = -0.12;
-          T.bob = Math.abs(Math.cos(ph)) * 0.02;
-          T.lean = 0.2; T.tilt = Math.sin(ph*0.5)*0.05; T.headTilt = 0.14;
-        } else if (ws === "sneaky"){
-          T.legLX = s2*0.4; T.legRX = -s2*0.4;
-          T.armLX = -s2*0.3 - 0.25; T.armRX = s2*0.3 - 0.25;
-          T.armLZ = 0.32; T.armRZ = -0.32;
-          T.bob = -0.17 + Math.abs(Math.cos(ph)) * 0.03;
-          T.lean = 0.36; T.headTilt = -0.05;
-        } else if (ws === "skip"){
-          /* light skipping steps: big happy leg swings and a hop in every stride */
-          T.legLX = s2*0.85; T.legRX = -s2*0.85;
-          T.armLX = -s2*0.8; T.armRX = s2*0.8;
-          T.armLZ = 0.14; T.armRZ = -0.14;
-          T.bob = Math.abs(Math.cos(ph)) * 0.19; T.lean = 0.13; T.headTilt = s2 * 0.04;
-        } else if (ws === "stomp"){
-          /* heavy stomping steps: knees lift high, feet plant with a dip */
-          var liftL = Math.max(0, s2), liftR = Math.max(0, -s2);
-          T.legLX = -liftL * 0.85; T.legRX = -liftR * 0.85;
-          T.armLX = s2 * 0.35; T.armRX = -s2 * 0.35;
-          T.armLZ = 0.1; T.armRZ = -0.1;
-          T.bob = -Math.abs(Math.cos(ph)) * 0.045;
-          T.lean = 0.17; T.headTilt = 0.06;
-        } else if (ws === "floaty"){
-          /* gentle bobbing hover-walk: floats a little off the ground,
-             legs trailing, arms drifting at the sides */
-          var fw = Math.sin(ph * 0.5);
-          T.legLX = 0.28 + s2 * 0.13; T.legRX = 0.28 - s2 * 0.13;
-          T.armLX = fw * 0.12; T.armRX = -fw * 0.12;
-          T.armLZ = 0.38; T.armRZ = -0.38;
-          T.bob = 0.17 + Math.sin(ph) * 0.045; T.lean = 0.04; T.headTilt = fw * 0.04;
-        } else if (ws === "march"){
-          /* parade marching: knees lift high in turn, arms swing straight and smart */
-          var mLiftL = Math.max(0, s2), mLiftR = Math.max(0, -s2);
-          T.legLX = -mLiftL * 0.95; T.legRX = -mLiftR * 0.95;
-          T.armLX = -s2 * 0.65; T.armRX = s2 * 0.65;
-          T.armLZ = 0.03; T.armRZ = -0.03;
-          T.bob = Math.abs(Math.cos(ph)) * 0.05; T.lean = 0.03; T.headTilt = 0;
-        } else if (ws === "waddle"){
-          /* penguin waddle: short steps and a big side-to-side sway */
-          T.legLX = s2 * 0.34; T.legRX = -s2 * 0.34;
-          T.armLX = -s2 * 0.18; T.armRX = s2 * 0.18;
-          T.armLZ = 0.42; T.armRZ = -0.42;
-          T.tilt = Math.sin(ph) * 0.15;
-          T.bob = Math.abs(Math.cos(ph)) * 0.045; T.lean = 0.05; T.headTilt = Math.sin(ph) * 0.06;
-        } else if (ws === "moonwalk"){
-          /* leans back and glides: legs slide in long slow sweeps, arms loose */
-          T.legLX = s2 * 0.42; T.legRX = -s2 * 0.42;
-          T.armLX = s2 * 0.22; T.armRX = -s2 * 0.22;
-          T.armLZ = 0.16; T.armRZ = -0.16;
-          T.bob = 0.03 + Math.sin(ph * 0.5) * 0.015; T.lean = -0.16; T.headTilt = -0.06;
-        } else if (ws === "herostrut"){
-          /* chest out, chin up: proud long strides, arms swing with purpose */
-          T.legLX = s2 * 0.72; T.legRX = -s2 * 0.72;
-          T.armLX = -s2 * 0.6; T.armRX = s2 * 0.6;
-          T.armLZ = 0.1; T.armRZ = -0.1;
-          T.bob = Math.abs(Math.cos(ph)) * 0.06; T.lean = -0.05; T.headTilt = -0.07;
-        } else if (ws === "tiptoe"){
-          /* up on the toes: quick little steps, body lifted, arms float for balance */
-          T.legLX = s2 * 0.38; T.legRX = -s2 * 0.38;
-          T.armLX = -s2 * 0.2 - 0.3; T.armRX = s2 * 0.2 - 0.3;
-          T.armLZ = 0.5; T.armRZ = -0.5;
-          T.bob = 0.13 + Math.abs(Math.cos(ph)) * 0.035; T.lean = 0.12; T.headTilt = 0.03;
-        } else if (ws === "powerwalk"){
-          /* fast and purposeful: big arm pumps, forward drive, no time to waste */
-          T.legLX = s2 * 0.8; T.legRX = -s2 * 0.8;
-          T.armLX = -s2 * 0.95; T.armRX = s2 * 0.95;
-          T.armLZ = 0.04; T.armRZ = -0.04;
-          T.bob = Math.abs(Math.cos(ph)) * 0.07; T.lean = 0.2; T.headTilt = 0.02;
-        } else { /* default */
-          T.legLX = s2*0.62; T.legRX = -s2*0.62;
-          T.armLX = -s2*0.51; T.armRX = s2*0.51;
-          T.armLZ = 0.05; T.armRZ = -0.05;
-          T.bob = Math.abs(Math.cos(ph)) * 0.055; T.lean = 0.07;
+      } else if (state === "walk" || state === "run"){
+        /* .49: ONE gait engine for walk and run, driven entirely by the
+           style's GAITS49 parameters. Running stretches the SAME gait —
+           longer stride, harder arm pump, deeper lean, taller bounce,
+           knees driving higher — so a run is visibly a run (not the walk
+           sped up) while Robot still runs stiff, Zombie still drags with
+           its arms out, and Floaty still glides. */
+        var run49 = state === "run";
+        var st49 = G49.stride * (run49 ? 1.6 : 1);
+        var sw49 = G49.legSwing * (run49 ? 1.6 : 1);
+        var kb49 = G49.kneeBend * (run49 ? 1.35 : 1);
+        var as49 = G49.armSwing * (run49 ? 1.4 : 1);
+        var bb49 = (run49 && G49.bobBase < 0) ? G49.bobBase * 0.5 : G49.bobBase; /* a running crouch stands halfway up */
+        var ab49 = G49.armBase + (run49 && !G49.armsForward && !G49.armsLocked ? 0.3 : 0); /* run pump: arms carried bent-forward */
+        var az49 = G49.armZ * (run49 && !G49.armsForward && !G49.armsLocked ? 0.6 : 1);
+        var s49 = Math.sin(ph);
+        if (G49.jerky) s49 = Math.tanh(s49 * 3.2); /* robot: stepped, mechanical motion */
+        var liftL49 = Math.max(0, s49), liftR49 = Math.max(0, -s49);
+        T.legLX = (G49.legBase || 0) + s49 * sw49 - liftL49 * st49 + liftR49 * kb49 * 0.3;
+        T.legRX = (G49.legBase || 0) - s49 * sw49 - liftR49 * st49 + liftL49 * kb49 * 0.3;
+        if (G49.armsLocked){
+          T.armLX = 0; T.armRX = 0; /* locked straight at the sides — no swing at all */
+        } else if (G49.armsForward){
+          var fw49 = Math.sin(ph * (G49.armRate || 1));
+          T.armLX = -ab49 + fw49 * as49; T.armRX = -ab49 - fw49 * as49;
+        } else {
+          var sa49 = G49.armRate ? Math.sin(ph * G49.armRate) : s49;
+          T.armLX = -sa49 * as49 - ab49; T.armRX = sa49 * as49 - ab49;
         }
+        T.armLZ = az49; T.armRZ = -az49;
+        if (G49.hover) T.bob = bb49 + Math.sin(ph) * G49.bob * (run49 ? 1.5 : 1);
+        else if (G49.slide) T.bob = bb49 + Math.sin(ph * 0.5) * G49.bob;
+        else if (G49.bobDip) T.bob = bb49 - Math.abs(Math.cos(ph)) * G49.bob * (run49 ? 1.5 : 1);
+        else T.bob = bb49 + Math.abs(Math.cos(ph)) * G49.bob * (run49 ? 1.5 : 1);
+        if (G49.hop){
+          /* skip: every OTHER step is a hop — both feet leave the ground */
+          var cyc49 = ph % (Math.PI * 2); if (cyc49 < 0) cyc49 += Math.PI * 2;
+          var hopF49 = cyc49 > Math.PI ? Math.sin(cyc49 - Math.PI) : 0;
+          T.bob += hopF49 * G49.hop * (run49 ? 1.4 : 1);
+          T.legLX -= hopF49 * 0.3; T.legRX -= hopF49 * 0.3;
+          T.armLZ += hopF49 * 0.2; T.armRZ -= hopF49 * 0.2;
+        }
+        T.lean = G49.lean + (run49 ? G49.lean * 0.4 + 0.13 : 0);
+        T.tilt = Math.sin(ph * (G49.swayRate || 1)) * G49.sway;
+        T.headTilt = G49.head + (G49.headSway ? s49 * G49.headSway : 0);
       } else if (state === "jump"){
         T.legLX = 0.6; T.legRX = -0.3; T.legLZ = 0.05; T.legRZ = -0.05;
         T.armLX = -2.55; T.armRX = -2.55; T.armLZ = 0.35; T.armRZ = -0.35;
@@ -13377,7 +13416,12 @@
         var t = (now - t0)/1000;
         var dt = Math.min(0.05, (now - lastStage)/1000); lastStage = now;
         updateAvatarAnim(av, dt, { moving: isMain ? STAGE_WALK : false, sprint:false, grounded:true, vy:0,
-          baseYaw: Math.sin(t*0.6)*0.55, baseY:0, inGame:false, walkStyle: look.walkStyle || "default" });
+          baseYaw: Math.sin(t*0.6)*0.55, baseY:0, inGame:false,
+          /* .49: the main (Avatar page) stage previews the CURRENTLY
+             selected walk style's real gait from GAITS49 — the same
+             table the in-game avatar uses — read live from the profile
+             so switching styles in the grid replays the new gait at once */
+          walkStyle: (isMain && S.user && S.user.walkStyle) ? S.user.walkStyle : (look.walkStyle || "default") });
         if (isMain){
           /* keep the stage emote buttons in sync */
           document.querySelectorAll("[data-emote-stage]").forEach(function(b){
@@ -14608,6 +14652,66 @@
       }
       return { x: lx, y: ly, z: lz, dist: ld };
     }
+    /* .49: occlusion fade — a solid part standing between the camera and
+       the avatar (a wall, the dining table, the kitchen counter) goes
+       mostly transparent, so the avatar is never lost behind furniture.
+       The pull-in clamp handles most cases; this catches the rest (the
+       .47 play-test: screens full of flat wall colour, the avatar
+       invisible behind furniture, "walking south the avatar left the
+       frame"). Part materials are made fresh per part (partMaterial),
+       so fading one part never fades its twins. The floor being stood
+       on, the ground part, behaviour parts and Can-Collide-off parts
+       never fade. */
+    function fadeOccluders49(camPt){
+      if (!P || !P.scene) return;
+      if (!P.occMap49){
+        P.occMap49 = new Map();
+        P.scene.traverse(function(o){ if (o.isMesh && o.userData && o.userData.part) P.occMap49.set(o.userData.part, o); });
+        P.faded49 = [];
+      }
+      var hx = P.px, hy = P.py + 1.7, hz = P.pz;
+      var dx = camPt.x - hx, dy = camPt.y - hy, dz = camPt.z - hz;
+      var nowFaded = [];
+      if (Math.hypot(dx, dy, dz) > 1.2){
+        for (var i = 0; i < P.colliders.length; i++){
+          var p = P.colliders[i];
+          if (!p || p.behavior || p.canCollide === false || p === P.groundPart) continue;
+          if (p.y + p.sy / 2 <= P.py + 0.05) continue; /* the floor under your feet never fades */
+          var mesh = P.occMap49.get(p);
+          if (!mesh || !mesh.material) continue;
+          var ex = partExtents(p), m = 0.15;
+          /* segment vs AABB (slab test), middle stretch of the segment */
+          var t0 = 0.12, t1 = 0.95, hit = true;
+          var axes = [[hx, dx, p.x - ex.hx - m, p.x + ex.hx + m], [hy, dy, p.y - p.sy / 2 - m, p.y + p.sy / 2 + m], [hz, dz, p.z - ex.hz - m, p.z + ex.hz + m]];
+          for (var a2 = 0; a2 < 3 && hit; a2++){
+            var o = axes[a2][0], d = axes[a2][1], lo = axes[a2][2], hi = axes[a2][3];
+            if (Math.abs(d) < 1e-6){ if (o < lo || o > hi) hit = false; }
+            else {
+              var ta = (lo - o) / d, tb = (hi - o) / d;
+              if (ta > tb){ var tt = ta; ta = tb; tb = tt; }
+              if (ta > t0) t0 = ta;
+              if (tb < t1) t1 = tb;
+              if (t0 > t1) hit = false;
+            }
+          }
+          if (hit) nowFaded.push(p);
+        }
+      }
+      for (var r = P.faded49.length - 1; r >= 0; r--){
+        var f = P.faded49[r];
+        if (nowFaded.indexOf(f.p) < 0){
+          f.mesh.material.transparent = f.tr; f.mesh.material.opacity = f.op;
+          P.faded49.splice(r, 1);
+        }
+      }
+      nowFaded.forEach(function(p){
+        if (P.faded49.some(function(f){ return f.p === p; })) return;
+        var mesh2 = P.occMap49.get(p);
+        P.faded49.push({ p: p, mesh: mesh2, op: mesh2.material.opacity, tr: mesh2.material.transparent });
+        mesh2.material.transparent = true;
+        mesh2.material.opacity = Math.min(mesh2.material.opacity, 0.22);
+      });
+    }
     function moveAxis(axis, amt){
       if (axis === "x") P.px += amt; else if (axis === "z") P.pz += amt; else P.py += amt;
       for (var i=0;i<P.colliders.length;i++){
@@ -14872,6 +14976,7 @@
       if (P.rivals && P.rivals.dead) player.visible = false;
       if (P.blade && P.blade.playerOut && P.playerMesh) P.playerMesh.visible = false; /* .48 */
       if (fp){
+        fadeOccluders49({ x: P.px, y: P.py + 1.7, z: P.pz }); /* .49: first person — restore anything faded */
         var fx2 = Math.sin(P.yaw), fz2 = Math.cos(P.yaw), cp2 = Math.cos(P.pitch);
         P.cam.position.set(P.px + fx2 * 0.3, P.py + 1.95, P.pz + fz2 * 0.3);
         P.cam.lookAt(P.cam.position.x + fx2 * cp2 * 10, P.cam.position.y - Math.sin(P.pitch) * 10, P.cam.position.z + fz2 * cp2 * 10);
@@ -14883,13 +14988,27 @@
            inside a wall (the disaster shake below still applies after) */
         var camPt46 = cd > 0.55 ? clampCam46(P.px, P.py + 1.7, P.pz, cx, Math.max(cy, P.py + 1.2), cz)
                                 : { x: cx, y: Math.max(cy, P.py + 1.2), z: cz, dist: cd };
+        /* .49: if the clamp still squeezed the camera down to almost
+           nothing (furniture between you and the wall does that), retry
+           from a RAISED target — the camera looks down over the furniture
+           at the avatar instead of filling the screen with it */
+        if (cd > 0.55 && camPt46.dist < 3.2){
+          var raised49 = clampCam46(P.px, P.py + 1.7, P.pz, cx, Math.max(cy, P.py + 1.2) + (3.2 - camPt46.dist) * 1.6, cz);
+          if (raised49.dist > camPt46.dist) camPt46 = raised49;
+        }
         P.cam.position.set(camPt46.x, camPt46.y, camPt46.z);
         if (P.disaster && P.disaster.shaking){ P.cam.position.x += (Math.random() - 0.5) * 0.55; P.cam.position.y += (Math.random() - 0.5) * 0.45; }
         P.cam.lookAt(P.px, P.py + 1.7, P.pz);
+        /* .49: whatever solid geometry is STILL between the camera and
+           the avatar goes transparent — the avatar stays on screen */
+        fadeOccluders49(camPt46);
         /* .47: a wall (or a close zoom) put the camera inside the head's
            space — hide the avatar, first-person style, rather than show
-           the inside of its head */
-        if (player && camPt46.dist < 1.5) player.visible = false;
+           the inside of its head. .49: the threshold drops from 1.5 to
+           0.8 — at 1.5 every tight room (behind the dining table, in the
+           kitchen) hid the avatar completely; between the raised retry
+           and the fade, only a truly inside-the-head camera hides it */
+        if (player && camPt46.dist < 0.8) player.visible = false;
       }
       P.renderer.render(P.scene, P.cam);
       } catch(frameErr40) {
@@ -16480,6 +16599,11 @@
         var pl = new THREE.PointLight(0xffc98a, 0.85, 30);
         pl.position.set(lp[0], lp[1], lp[2]); scene.add(pl);
       });
+      /* .49: a floating sign over the staircase base — the way up should
+         be unmissable from the front door (see the staircase in
+         buildImpressDad: red-carpet steps + handrail + runner rug) */
+      var stairSign49 = labelSprite("⬆ STAIRS", "bedroom · bathroom");
+      stairSign49.position.set(15.3, 4.1, -18.8); scene.add(stairSign49);
       /* .46 play-test fix: avatars in Dad mode stand solidly ON the ground
          with opaque, fully visible legs and feet — scrub any transparency
          a body material may have picked up (a death-fade clone from an
@@ -16613,7 +16737,8 @@
         var bIn46 = dadInside46(b.x, b.z), jIn46 = !!j.def.indoor;
         /* .47: the laundry job sits inside its own little room — once a bot
            is in the house, route it through the laundry door (east wall,
-           gap z -20.9..-18.9) instead of letting it hug the wall */
+           gap z -21.3..-18.5 since the .49 widening) instead of letting
+           it hug the wall */
         if (j.def.id === "laundry" && bIn46 && !(b.x < -9.75 && b.z < -17.4 && b.z > -22.1) && !b.dadWp)
           b.dadWp = [{ x:-8.4, z:-19.9 }, { x:-11.5, z:-19.3 }];
         if (bIn46 !== jIn46 && !b.dadWp)
@@ -16893,7 +17018,12 @@
       tree.hp -= power;
       spawnHitFx(tree.x, 3, tree.z, 0x9a6a38, false);
       sfx(140, 0.08, "square", 0.1);
-      if (tree.hp > 0) return;
+      if (tree.hp > 0){
+        /* .49: a surviving tree TELLS the player the chop landed (the .47
+           play-test got silence and assumed chopping was broken) */
+        if (byPlayer) nightsMsg("🪓 Chop! The pine wobbles — " + tree.hp + " more hit" + (tree.hp > 1 ? "s" : "") + " to fell it.", 1.1);
+        return;
+      }
       nightsSetTree(tree, false);
       var wood = 3;
       if (byPlayer){
@@ -16931,15 +17061,20 @@
         if (d < bestD){ bestD = d; best = c; }
       });
       if (best){ nightsHitCreature(best, dmg); return; }
-      var chopPower = (N.crafted.axe ? 2 : 1) * (N.cls === "lumberjack" ? 2 : 1) * ((!P.test && hasPass("99-nights", "golden-axe")) ? 2 : 1);
-      var bt = null, btD = 3.1 * 3.1;
+      /* .49: the .47 line multiplied THROUGH its ternary (a * b * cond ?
+         2 : 1), so chop power collapsed to 1 for everyone without the
+         Golden Axe pass — the axe and Lumberjack bonuses never landed,
+         and every tree silently took four perfect clicks. Split up: */
+      var chopPower = (N.crafted.axe ? 2 : 1) * (N.cls === "lumberjack" ? 2 : 1);
+      if (!P.test && hasPass("99-nights", "golden-axe")) chopPower *= 2;
+      var bt = null, btD = 3.6 * 3.6; /* .49: a touch more chop reach (was 3.1) */
       N.trees.forEach(function(tr){
         if (!tr.standing) return;
         var dx = tr.x - P.px, dz = tr.z - P.pz, d = dx * dx + dz * dz;
         if (d < btD){ btD = d; bt = tr; }
       });
       if (bt){ nightsChopTree(bt, chopPower, true); return; }
-      var bn = null, bnD = 3.1 * 3.1;
+      var bn = null, bnD = 3.6 * 3.6; /* .49: same extra reach for gather nodes */
       N.nodes.forEach(function(nd){
         if (!nd.up) return;
         var dx = nd.x - P.px, dz = nd.z - P.pz, d = dx * dx + dz * dz;
@@ -17132,7 +17267,7 @@
       B.state = "count"; B.stateT = first ? 3 : 2.2;
       B.ballPos.x = 0; B.ballPos.z = 0; B.ballSpeed = 9; B.freezeT = 0;
       B.blockCd = 0; B.blockWin = 0; B.abilityCd = 0; B.shield = false; B.shieldUsed = false;
-      B.playerOut = false;
+      B.playerOut = false; B.toLobby49 = false; B.lastWinner49 = null; /* .49 */
       B.entrants.forEach(function(en, i){
         en.alive = true;
         var a = i / B.entrants.length * Math.PI * 2 + 0.5;
@@ -17146,7 +17281,20 @@
     }
     function bladeBlock(){
       var B = P && P.blade; if (!B || P.paused || B.playerOut || B.state !== "play" || B.blockCd > 0) return;
-      B.blockWin = 0.28; /* the brief active window — timing matters */
+      B.blockWin = 0.55; /* .49: widened from the .48 window of 0.28s — the
+         .48 play-test landed 7 blocks and scored ZERO deflections: real
+         input latency (let alone a cloud tester's 1–3s) ate the whole
+         window before the ball arrived, so timing read as "broken".
+         Timing still matters — swing way early and it still whiffs. */
+      /* .49: if the ball is already screaming at YOU, a block pressed
+         while it closes in stays live until it arrives (plus a beat) —
+         pressing with the ball visibly close now actually parries,
+         speeds the ball up and redirects it (see bladeDeflect48) */
+      if (B.ballTarget && B.ballTarget.kind === "player"){
+        var bd49 = Math.hypot(P.px - B.ballPos.x, P.pz - B.ballPos.z);
+        var eta49 = bd49 / Math.max(1, B.ballSpeed);
+        if (eta49 < 1.1) B.blockWin = Math.max(B.blockWin, eta49 + 0.18);
+      }
       B.blockCd = (!P.test && hasPass("bladeball", "swift-blade")) ? 0.55 : 0.9;
       swingArm(P.playerMesh, "block", 0.28);
       sfx(320, 0.08, "square", 0.06, 540);
@@ -17207,9 +17355,13 @@
       sfx(160, 0.4, "sawtooth", 0.1, 60);
       if (en.kind === "player"){
         B.playerOut = true;
-        bladeMsg("💥 You're out! The ball got you — new round starting fast…", 2.4);
-        chatSys("💥 You were eliminated! The ball resets from the centre next round.");
-        B.state = "over"; B.stateT = 2.2;
+        B.toLobby49 = true; /* .49: once this round resolves, an eliminated
+           player goes back to the lobby (the game page, Play button right
+           there) instead of being auto-dealt into the next round */
+        bladeMsg("💥 You're out! The bots play the round out — the winner gets announced, then it's back to the lobby…", 2.8);
+        chatSys("💥 You were eliminated! The round plays out to a real winner — then it's back to the lobby. (The ball resets from the centre at speed 9 next round.)");
+        if (P.playerMesh) P.playerMesh.visible = false;
+        bladeCheckEnd48(); /* .49: ends the round ONLY if one team is left standing — otherwise the bots fight it out while you spectate */
       } else {
         en.bot.mesh.visible = false;
         chatSys("💥 " + en.name + " is OUT!");
@@ -17227,23 +17379,31 @@
       var B = P.blade; if (!B || B.state !== "play") return;
       if (bladeTeamsAlive48() > 1) return;
       var winners = bladeAlive48();
-      var playerWon = winners.some(function(en){ return en.kind === "player"; });
+      /* .49: in team modes the win belongs to the TEAM — a player who was
+         eliminated but whose bot teammates carried the round still wins
+         (and still gets the +10 Coins); in Classic you must be standing */
+      var winTeam49 = winners.length ? winners[0].team : null;
+      var playerWon = B.mode === "classic"
+        ? winners.some(function(en){ return en.kind === "player"; })
+        : winTeam49 === B.entrants[0].team;
       B.state = "over"; B.stateT = 2.6;
       if (playerWon){
-        bladeMsg("🏆 YOU WIN! " + (B.mode === "classic" ? "Last one standing!" : bladeTeamName48(B, B.entrants[0].team) + " team wins!") + " +10 Coins!", 2.6);
-        chatSys("🏆 You won the round — +10 Coins!");
+        B.lastWinner49 = B.mode === "classic" ? "You" : bladeTeamName48(B, winTeam49) + " (your team)";
+        bladeMsg("🏆 " + (B.playerOut ? "Your team wins the round!" : "YOU WIN! " + (B.mode === "classic" ? "Last one standing!" : bladeTeamName48(B, winTeam49) + " team wins!")) + " +10 Coins!", 2.8);
+        chatSys("🏆 " + (B.playerOut ? "Your team won the round" : "You won the round") + " — +10 Coins!");
         if (!P.test){
           P.earned += 10; earnCoins(10);
-          earnBadge("bladeball", "last-standing");
+          if (!B.playerOut) earnBadge("bladeball", "last-standing");
           if (!B.shieldUsed) earnBadge("bladeball", "untouchable");
           if (B.mode !== "classic") earnBadge("bladeball", "team-champion");
-          if (S.user) startEmote(P.playerMesh, ownsEmote("victorydance") ? "victorydance" : "cheer"); /* your emote, on the win */
+          if (S.user && !B.playerOut) startEmote(P.playerMesh, ownsEmote("victorydance") ? "victorydance" : "cheer"); /* your emote, on the win */
         }
         sfx(660, 0.14, "sine", 0.1); setTimeout(function(){ sfx(880, 0.2, "sine", 0.1); }, 130);
       } else {
         var wn = winners.length ? winners[0].name : "A bot";
-        bladeMsg("🏆 " + wn + " wins the round — new round starting fast…", 2.4);
-        chatSys("🏆 " + wn + " won that round. Next round in a few seconds!");
+        B.lastWinner49 = wn;
+        bladeMsg("🏆 " + wn + " wins the round!", 2.6);
+        chatSys("🏆 " + wn + " won that round — last one standing!");
       }
       renderBladeHud48();
     }
@@ -17264,7 +17424,19 @@
         if (B.stateT <= 0){ B.state = "play"; bladeMsg("⚔️ GO! The ball is live!", 1.2); if (!B.ballTarget) bladePickTarget48(null); }
       } else if (B.state === "over"){
         B.stateT -= dt;
-        if (B.stateT <= 0){ B.round++; bladeResetRound48(false); }
+        if (B.stateT <= 0){
+          if (B.toLobby49){
+            /* .49: you were eliminated — back to the lobby (the game's
+               page, where the Play button rejoins in one tap) instead of
+               being auto-dealt into the next round. The winner was named
+               in chat + the banner when the round resolved. */
+            var lw49 = B.lastWinner49;
+            leavePlay();
+            toast("💥 You're out" + (lw49 ? " — " + lw49 + " took that round" : "") + ". Back at the lobby — hit ▶ Play to jump straight back in!");
+            return;
+          }
+          B.round++; bladeResetRound48(false);
+        }
       } else if (B.state === "play"){
         B.entrants.forEach(function(en){
           if (en.kind !== "bot" || !en.alive) return;
@@ -17283,14 +17455,16 @@
           var tp = bladePosOf48(B.ballTarget);
           var bdx = tp.x - B.ballPos.x, bdz = tp.z - B.ballPos.z, bd = Math.hypot(bdx, bdz) || 0.001;
           var step = B.ballSpeed * dt;
-          if (bd <= Math.max(step, 1.35)){
+          if (bd <= Math.max(step, 1.6)){ /* .49: a touch more reach on the arrival check (was 1.35) */
             var en2 = B.ballTarget;
             if (en2.kind === "player"){
               if (B.blockWin > 0){ B.blockWin = 0; bladeDeflect48(en2); }
               else if (B.shield){ B.shield = false; B.shieldUsed = true; bladeMsg("🛡️ Your Force Field blocked the hit!", 1.6); bladeDeflect48(en2); }
               else bladeEliminate48(en2);
             } else {
-              if (en2.blockCd <= 0 && Math.random() < 0.78) bladeDeflect48(en2);
+              /* .49: once you're spectating, the bots whiff more often so
+                 the round plays out to its winner briskly */
+              if (en2.blockCd <= 0 && Math.random() < (B.playerOut ? 0.5 : 0.78)) bladeDeflect48(en2);
               else bladeEliminate48(en2);
             }
             if (B.state === "play" && B.ballTarget && !B.ballTarget.alive) bladePickTarget48(null);
@@ -17328,8 +17502,8 @@
       $("bladeBallInfo").textContent = B.state === "play"
         ? "🏐 Ball speed " + Math.round(B.ballSpeed) + (B.ballTarget ? " → " + (B.ballTarget.kind === "player" ? "YOU!" : B.ballTarget.name) : "")
         : B.state === "count" ? "🏐 Get ready…" : "🏐 Round over";
-      $("bladeCdInfo").textContent = B.playerOut ? "💥 You're out — next round soon"
-        : (B.blockCd > 0 ? "⚔️ Block recharging " + B.blockCd.toFixed(1) + "s" : "⚔️ Block READY (E / F / tap)") +
+      $("bladeCdInfo").textContent = B.playerOut ? "💥 You're out — the bots are playing the round out…"
+        : (B.blockCd > 0 ? "⚔️ Block recharging " + B.blockCd.toFixed(1) + "s" : "⚔️ Block READY (click / E / F)") +
           (B.shield ? " · 🛡️ Shield up" : "") +
           (B.abilityCd > 0 ? " · ✨ Ability " + Math.ceil(B.abilityCd) + "s" : " · ✨ Ability ready (Q)");
     }
@@ -17416,7 +17590,7 @@
         var hit = new THREE.Mesh(new THREE.CylinderGeometry(2.1, 2.1, 3.6, 10),
           new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, colorWrite: false }));
         hit.position.set(home.x, 1.8, home.z); scene.add(hit);
-        var child = { def: def, name: def.name, mesh: mesh, beacon: beacon, hitMesh: hit,
+        var child = { def: def, name: def.name, mesh: mesh, beacon: beacon, hitMesh: hit, label: lab,
           x: home.x, z: home.z, homePos: home, campSpot: campSpots[i], state: "waiting", rescuer: null, phase: Math.random() * 7 };
         N.pickMeshes.push({ mesh: hit, target: { kind: "child", child: child } });
         N.children.push(child);
@@ -17503,6 +17677,15 @@
       child.state = "home";
       child.beacon.visible = false;
       child.hitMesh.visible = false;
+      /* .49: the name tag must stop saying MISSING the moment they're
+         home (the .47 play-test had rescued children standing at camp
+         still tagged "MILO MISSING" while the panel said HOME SAFE) */
+      if (child.label){
+        child.mesh.remove(child.label);
+        child.label = labelSprite(child.name, "HOME SAFE");
+        child.label.position.y = 3.1;
+        child.mesh.add(child.label);
+      }
       child.x = child.campSpot[0]; child.z = child.campSpot[1];
       child.mesh.position.set(child.x, 1, child.z);
       N.rescued++;
@@ -17643,9 +17826,12 @@
         if (c.swoop === 1){
           var od = nightsMoveCreature(c, c.tx, c.tz, 9.5, dt);
           c.y += (1.7 - c.y) * Math.min(1, dt * 3.2);
-          var ot = nightsNearestTarget(c);
-          if (ot && ot.dist < 2.2 && c.y < 2.8){ nightsCreatureAttack(c, ot); c.swoop = 2; }
-          if (od < 1.2) c.swoop = 2;
+          if (nightsInLight(c.x, c.z)){ c.swoop = 2; } /* .49: the firelight drives it off mid-swoop — no hits at the campfire */
+          else {
+            var ot = nightsNearestTarget(c);
+            if (ot && ot.dist < 2.2 && c.y < 2.8){ nightsCreatureAttack(c, ot); c.swoop = 2; }
+            if (od < 1.2) c.swoop = 2;
+          }
         } else if (c.swoop === 2){
           c.y += (7.5 - c.y) * Math.min(1, dt * 2);
           if (c.y > 7) { c.swoop = 0; c.swoopT = 4 + Math.random() * 3; }
@@ -17654,7 +17840,15 @@
           c.x = Math.cos(c.phase) * 15; c.z = Math.sin(c.phase) * 15;
           c.y += (7.5 - c.y) * Math.min(1, dt * 2);
           c.mesh.rotation.y = Math.atan2(-Math.sin(c.phase), Math.cos(c.phase)) + Math.PI / 2;
-          if (c.swoopT <= 0 && (N.phase === "night")){ c.swoop = 1; c.tx = P.px; c.tz = P.pz; }
+          if (c.swoopT <= 0 && (N.phase === "night")){
+            /* .49: firelight repels owls, same as the Deer and the raid —
+               an owl only stoops on a target standing OUTSIDE the light
+               (the .47 play-test took an owl hit at the campfire). When
+               the fire is out, nightsInLight is false and nowhere is safe */
+            var owT49 = nightsNearestTarget(c);
+            if (owT49 && !nightsInLight(owT49.x, owT49.z)){ c.swoop = 1; c.tx = owT49.x; c.tz = owT49.z; }
+            else c.swoopT = 1.2;
+          }
         }
         if (c.mesh.userData.wings){
           var wf = Math.sin(t * 14 + c.phase) * 0.55;
@@ -17746,9 +17940,17 @@
         }
         return;
       }
-      /* 2) rescue duty: one bot per child */
+      /* 2) rescue duty: one bot per child — .49 PACED: in .47 the four
+         bots beelined to the four sites at spawn and had every child home
+         in under a minute, ending Day 1 before the player could reach a
+         single site. Now a bot only heads out once the PLAYER has found
+         that child's site (come within 12 studs — the bots follow your
+         lead), or on its staggered morning: bot i's rescue unlocks on
+         day i+2, so the bots bring home at most one child per day and
+         the rescue is the player's job first. */
       var child = N.children[bn.childIdx];
-      if (child && child.state === "waiting"){
+      var rescueOk49 = !!child && (child.found49 || N.night >= bn.childIdx + 2);
+      if (child && child.state === "waiting" && rescueOk49){
         var cd = Math.hypot(child.x - b.x, child.z - b.z);
         if (cd > 3) { mmMoveBot(b, child.x, child.z, 5.4, dt); bn.freeProg = 0; }
         else {
@@ -17826,7 +18028,13 @@
       N.trees.forEach(function(tr){ tr.hp = 4; if (!tr.standing) nightsSetTree(tr, true); });
       N.nodes.forEach(function(nd){ if (!nd.up) nightsSetNode(nd, true); });
       N.children.forEach(function(ch){
-        ch.state = "waiting"; ch.rescuer = null;
+        ch.state = "waiting"; ch.rescuer = null; ch.found49 = false; /* .49: rescue pacing + tag reset for the fresh run */
+        if (ch.label){
+          ch.mesh.remove(ch.label);
+          ch.label = labelSprite(ch.name, "MISSING");
+          ch.label.position.y = 3.1;
+          ch.mesh.add(ch.label);
+        }
         ch.x = ch.homePos.x; ch.z = ch.homePos.z;
         ch.mesh.position.set(ch.x, 1, ch.z);
         ch.beacon.visible = true; ch.hitMesh.visible = true;
@@ -17924,6 +18132,30 @@
         if (ct.kind === "fire" && nearFire) target = ct;
         if (ct.kind === "child" && ct.child.state === "waiting" && Math.hypot(ct.child.x - P.px, ct.child.z - P.pz) < 4.5) target = ct;
       }
+      /* .49: a standing pine or a gather node is a work target too — the
+         .47 play-test chopped at trees and got no wood and no feedback.
+         Now standing by a pine raises the chop prompt (below), and
+         HOLDING E / tap-to-toggle / holding the press swings the axe
+         every 0.45s until the tree falls and the wood lands in the
+         camp stock (nightsChopTree does the adding, same as a click) */
+      if (!target){
+        var nearTree49 = null, btD49 = 3.4 * 3.4;
+        N.trees.forEach(function(tr){
+          if (!tr.standing) return;
+          var dx = tr.x - P.px, dz = tr.z - P.pz, d = dx * dx + dz * dz;
+          if (d < btD49){ btD49 = d; nearTree49 = tr; }
+        });
+        if (nearTree49) target = { kind: "tree", tree: nearTree49 };
+        else {
+          var nearNode49 = null, bnD49 = 3.4 * 3.4;
+          N.nodes.forEach(function(nd){
+            if (!nd.up) return;
+            var dx = nd.x - P.px, dz = nd.z - P.pz, d = dx * dx + dz * dz;
+            if (d < bnD49){ bnD49 = d; nearNode49 = nd; }
+          });
+          if (nearNode49) target = { kind: "node", node: nearNode49 };
+        }
+      }
       var eDown = !!keys["KeyE"];
       if ((eDown && !N.eWasDown) || N.actTap){ if (target) N.workToggle = !N.workToggle; }
       N.eWasDown = eDown; N.actTap = false;
@@ -17937,7 +18169,7 @@
             N.feedT += dt;
             if (N.feedT >= 0.45){ N.feedT = 0; N.stock.wood--; N.fuel = Math.min(100, N.fuel + 13); sfx(200, 0.1, "sine", 0.06, 320); }
           }
-        } else {
+        } else if (target.kind === "child") {
           N.freeProg += dt;
           target.child.freeProg = N.freeProg;
           if (N.freeProg >= 3){
@@ -17948,6 +18180,21 @@
             nightsMsg("🧒 " + ch2.name + " is free — escort them home!", 3);
             sfx(880, 0.16, "sine", 0.13);
           }
+        } else if (target.kind === "tree") {
+          /* .49: hold-to-chop — a swing every 0.45s at the same power a
+             click swing uses (see nightsAttack), wood lands in the camp
+             stock when the pine falls */
+          N.chopT49 = (N.chopT49 || 0) + dt;
+          if (N.chopT49 >= 0.45){
+            N.chopT49 = 0;
+            swingArm(P.playerMesh, "melee", 0.3);
+            var cp49 = (N.crafted.axe ? 2 : 1) * (N.cls === "lumberjack" ? 2 : 1);
+            if (!P.test && hasPass("99-nights", "golden-axe")) cp49 *= 2;
+            nightsChopTree(target.tree, cp49, true);
+          }
+        } else if (target.kind === "node") {
+          nightsHarvestNode(target.node, true);
+          N.workToggle = false;
         }
       } else if (!target || target.kind !== "child") N.freeProg = Math.max(0, N.freeProg - dt * 1.5);
       /* prompts + work bar */
@@ -17957,10 +18204,15 @@
           prEl.hidden = false;
           prEl.textContent = target.kind === "fire"
             ? (N.stock.wood > 0 ? "🖐️ Hold E (or tap E) to feed the fire — 1 wood per chunk" : "🔥 The fire needs wood — chop a tree!")
-            : "🖐️ Hold E (or tap E) to free " + target.child.name + "!";
+            : target.kind === "child" ? "🖐️ Hold E (or tap E) to free " + target.child.name + "!"
+            : target.kind === "tree" ? "🪓 Hold E (or tap E) to chop this pine — wood for the fire!"
+            : "🖐️ Hold E (or tap E) to gather!";
         } else if (N.workTarget && N.workToggle){
           prEl.hidden = false;
-          prEl.textContent = N.workTarget.kind === "fire" ? "🔥 Feeding the fire… tap E to stop" : "🧒 Freeing " + N.workTarget.child.name + "… tap E to stop";
+          prEl.textContent = N.workTarget.kind === "fire" ? "🔥 Feeding the fire… tap E to stop"
+            : N.workTarget.kind === "child" ? "🧒 Freeing " + N.workTarget.child.name + "… tap E to stop"
+            : N.workTarget.kind === "tree" ? "🪓 Chopping… tap E to stop"
+            : "🧺 Gathering…";
         } else prEl.hidden = true;
       }
       var wEl = $("nightsWork");
@@ -17969,6 +18221,9 @@
         if (N.workTarget.kind === "fire"){
           $("nightsWorkLabel").textContent = "🔥 Feeding the fire…";
           $("nightsWorkFill").style.width = Math.round(N.fuel) + "%";
+        } else if (N.workTarget.kind === "tree") {
+          $("nightsWorkLabel").textContent = "🪓 Chopping the pine…";
+          $("nightsWorkFill").style.width = Math.min(100, Math.round((4 - Math.max(0, N.workTarget.tree.hp)) / 4 * 100)) + "%";
         } else {
           $("nightsWorkLabel").textContent = "🧒 Freeing " + N.workTarget.child.name + "…";
           $("nightsWorkFill").style.width = Math.min(100, Math.round(N.freeProg / 3 * 100)) + "%";
@@ -17980,6 +18235,12 @@
       /* ---- the children follow their rescuer home ---- */
       N.children.forEach(function(ch){
         if (ch.state === "waiting"){
+          /* .49: the player finding a site unlocks the bots' rescue for
+             that child (see the pacing gate in nightsBotAI) */
+          if (!ch.found49 && Math.hypot(ch.x - P.px, ch.z - P.pz) < 12){
+            ch.found49 = true;
+            nightsMsg("🧒 You found " + ch.name + "'s hideout! Free them — the bots will pitch in on the others now.", 3.2);
+          }
           ch.beacon.material.opacity = 0.22 + 0.14 * Math.sin(t * 2.4 + ch.phase);
           ch.mesh.position.set(ch.x, 1, ch.z);
           updateAvatarAnim(ch.mesh, dt, { moving: false, sprint: false, grounded: true, vy: 0, baseYaw: Math.PI, baseY: 1, inGame: false });
