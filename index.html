@@ -441,10 +441,10 @@
       .emote-wheel-overlay{ position:absolute; inset:0; z-index:9; background:rgba(3,5,11,.55); display:grid; place-items:center; align-content:center; gap:.9rem; overflow:auto; padding:1rem; }
       .emote-wheel-overlay[hidden]{ display:none; }
       .emote-wheel-wrap{ position:relative; }
-      .emote-wheel{ position:relative; border-radius:50%; }
-      .emote-wheel button{ position:absolute; width:54px; height:54px; min-height:54px; border-radius:50%; border:2px solid rgba(255,255,255,.35); background:rgba(13,20,40,.92); color:#fff; font-size:1.5rem; cursor:pointer; transform:translate(-50%,-50%); padding:0; }
+      .emote-wheel{ position:relative; border-radius:50%; max-width:88vmin; max-height:88vmin; }
+      .emote-wheel button{ position:absolute; width:clamp(34px, 8.5vmin, 46px); height:clamp(34px, 8.5vmin, 46px); min-height:0; border-radius:50%; border:2px solid rgba(255,255,255,.35); background:rgba(13,20,40,.92); color:#fff; font-size:clamp(1rem, 3.2vmin, 1.25rem); cursor:pointer; transform:translate(-50%,-50%); padding:0; }
       .emote-wheel button:hover{ border-color:var(--gold); background:var(--gold); }
-      .emote-wheel-center{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); text-align:center; color:#fff; font-weight:800; font-size:.95rem; pointer-events:none; max-width:120px; }
+      .emote-wheel-center{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); text-align:center; color:#fff; font-weight:800; font-size:clamp(.8rem, 2.6vmin, .95rem); pointer-events:none; max-width:clamp(84px, 26vmin, 120px); }
       /* 3) In-game menu full screen: the pause menu only ever opens
          inside a game, so its card now covers the whole game view. The
          homepage ☰ dropdown is untouched. */
@@ -887,7 +887,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.32</p>
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.33</p>
         </div>
       </div>
     </section>
@@ -1430,7 +1430,7 @@
           <div class="place-grid" id="placeList"></div>
         </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.32</span></footer>
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.33</span></footer>
     </div>
 
     <!-- ======================= EDITOR ======================= -->
@@ -2223,7 +2223,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.32";
+    window.BLOX_VERSION = "2026-11-30.33";
     /* .31: NO PAGE ZOOM — the Blox tab itself must never zoom (Jeffery:
        the page zooms in and parts get cut off). The viewport meta
        (maximum-scale=1, user-scalable=no) does this in most browsers;
@@ -3107,8 +3107,11 @@
       if (wheel){
         wheel.innerHTML = "";
         var n32 = list.length;
-        var rad32 = Math.max(110, n32 * 11);
-        var size32 = rad32 * 2 + 80;
+        var rad32 = Math.max(72, n32 * 7.5);
+        var size32 = rad32 * 2 + 56;
+        var cap32 = Math.floor(Math.min(window.innerWidth || 0, window.innerHeight || 0) * 0.8);
+        if (cap32 > 120) size32 = Math.min(size32, cap32);
+        rad32 = Math.max(40, (size32 - 56) / 2);
         wheel.style.width = size32 + "px"; wheel.style.height = size32 + "px";
         list.forEach(function(e, i){
           var b = document.createElement("button");
@@ -3162,6 +3165,7 @@
       var em = emoteById(b.getAttribute("data-emote"));
       var cc = $("emoteWheelCenter"); if (cc) cc.textContent = em ? em.name : "Emotes";
     });
+    window.addEventListener("resize", function(){ if (emoteWheelOpen32()) renderEmoteBars(); });
 
     /* ================= Part types (Studio palette + world building) ================= */
     var PART_TYPES = {
