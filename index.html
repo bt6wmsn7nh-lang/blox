@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='16' y='16' width='68' height='68' rx='12' transform='rotate(12 50 50)' fill='%23ffffff'/%3E%3Crect x='37' y='37' width='26' height='26' rx='5' transform='rotate(12 50 50)' fill='%230a0f1e'/%3E%3C/svg%3E" />
     <title>Blox</title>
@@ -624,6 +624,7 @@
          Nothing may overflow the viewport horizontally.
          ============================================================ */
       html, body{ overflow-x:clip; }
+      html, body{ touch-action:manipulation; overscroll-behavior:none; } /* .31: no page zoom — no double-tap zoom, no pull-to-refresh scroll chaining */
       body{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
       img, svg, video, canvas{ max-width:100%; }
       input, select, textarea{ max-width:100%; }
@@ -841,7 +842,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.30</p>
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.31</p>
         </div>
       </div>
     </section>
@@ -1383,7 +1384,7 @@
           <div class="place-grid" id="placeList"></div>
         </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.30</span></footer>
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.31</span></footer>
     </div>
 
     <!-- ======================= EDITOR ======================= -->
@@ -1406,6 +1407,7 @@
               <button type="button" data-file="saveas">📄 Save As…</button>
               <button type="button" data-file="rename">✏️ Rename…</button>
               <button type="button" data-file="delete" class="danger">🗑️ Delete place</button>
+              <button type="button" data-file="rbxl">📥 Import .rbxl</button>
             </div>
           </div>
         </div>
@@ -1916,10 +1918,29 @@
             <button type="button" data-accslot="back">Back</button>
             <button type="button" data-accslot="hands">Hands</button>
           </div>
-          <div class="cr-label">Base shape — your item recolors this accessory</div>
-          <div class="face-grid" id="crAccShapeGrid"></div>
-          <div class="cr-label">Color</div>
-          <div class="swatches" id="crAccColorSwatches"></div>
+          <div class="cr-label">Build it — base shape or from scratch?</div>
+          <div class="part-btns" id="crAccModeBtns">
+            <button type="button" data-accmode="base" class="active">Base shape</button>
+            <button type="button" data-accmode="scratch">From scratch</button>
+          </div>
+          <div id="crAccBaseWrap">
+            <div class="cr-label">Base shape — your item recolors this accessory</div>
+            <div class="face-grid" id="crAccShapeGrid"></div>
+            <div class="cr-label">Color</div>
+            <div class="swatches" id="crAccColorSwatches"></div>
+          </div>
+          <div id="crAccScratchWrap" hidden>
+            <div class="cr-label">Parts — pick a shape to add one (up to 12)</div>
+            <div class="part-btns" id="crAccPartAddBtns">
+              <button type="button" data-accpartshape="box">Box</button>
+              <button type="button" data-accpartshape="sphere">Sphere</button>
+              <button type="button" data-accpartshape="cylinder">Cylinder</button>
+              <button type="button" data-accpartshape="wedge">Wedge</button>
+              <button type="button" data-accpartshape="torus">Torus</button>
+            </div>
+            <div id="crAccScratchList"></div>
+            <p class="prof-note" id="crAccScratchNote" style="margin:.3rem 0 0">Parts sit on the slot you picked above — positions are offsets from where that accessory normally sits. The preview on your avatar updates as you build.</p>
+          </div>
         </div>
         <div id="crFaceEmojiPanel" hidden>
           <div class="cr-label">Emoji face (optional — overrides the shape)</div>
@@ -2087,6 +2108,20 @@
       </div>
     </div>
 
+    <div class="bot-modal" id="rbxlModal" hidden>
+      <div class="bot-card creator-card">
+        <button class="btn sm bot-close" id="rbxlClose" type="button" aria-label="Close">✕</button>
+        <h3 style="margin-top:0;text-align:left" id="rbxlTitle">Import .rbxl</h3>
+        <div id="rbxlSummary" style="text-align:left"></div>
+        <p class="prof-note" style="margin:.4rem 0 0;text-align:left">Parts come in as normal Studio parts — move, rotate, delete and save them like any other part. Scripts, meshes, unions, decals, terrain and lighting don't come across.</p>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.7rem">
+          <button class="btn btn-green" id="rbxlAdd" type="button" hidden>Add parts to this place</button>
+          <button class="btn" id="rbxlCancel" type="button">Cancel</button>
+        </div>
+      </div>
+    </div>
+    <input type="file" id="rbxlFileInput" accept=".rbxl" hidden />
+
     <div class="bot-modal" id="saveImportModal" hidden>
       <div class="bot-card creator-card">
         <h3 style="margin-top:0;text-align:left">💾 Import progress?</h3>
@@ -2114,7 +2149,21 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.30";
+    window.BLOX_VERSION = "2026-11-30.31";
+    /* .31: NO PAGE ZOOM — the Blox tab itself must never zoom (Jeffery:
+       the page zooms in and parts get cut off). The viewport meta
+       (maximum-scale=1, user-scalable=no) does this in most browsers;
+       these guards cover the ones that ignore it. They ONLY block
+       browser-tab zoom — the in-game camera zoom (plain scroll wheel
+       over the 3D canvas, P.camDist / E.dist) is untouched, because
+       these handlers act only when ctrlKey is set (desktop Ctrl+scroll
+       browser zoom) or on iOS pinch gestures. */
+    ["gesturestart", "gesturechange", "gestureend"].forEach(function(ev){
+      document.addEventListener(ev, function(e){ e.preventDefault(); }, { passive: false });
+    });
+    document.addEventListener("wheel", function(e){
+      if (e.ctrlKey){ e.preventDefault(); e.stopPropagation(); }
+    }, { passive: false, capture: true });
     /* ================= Config (server.js / .env injection points) ================= */
     /* BLOX_CONFIG injected by server.js (PORT/HOST/APP_NAME/STARTING_ROBUX/SITE_URL from .env) */
     window.BLOX_ENV = window.BLOX_CONFIG || { APP_NAME: "Blox", STARTING_ROBUX: 1200, SITE_URL: "" };
@@ -4881,7 +4930,7 @@
       if (it.type === "shirt" || it.type === "pants"){ design.base = it.base; design.accent = it.accent; design.style = it.style; if (it.img) design.img = it.img; /* .27: uploaded picture */ }
       else if (it.type === "tshirt"){ design.bg = it.bg; if (it.img) design.img = it.img; if (it.emoji) design.emoji = it.emoji; if (it.text){ design.text = it.text; design.textColor = it.textColor; } if (it.decalImg) design.decalImg = it.decalImg; /* .27: an uploaded decal as the art */ if (!it.img && !it.emoji && !it.text && !it.decalImg){ design.decal = it.decal; design.decalColor = it.decalColor; } }
       else if (it.type === "decal"){ if (it.img) design.img = it.img; } /* .27 */
-      else { design.shape = it.shape; design.color = it.color; if (it.slot) design.slot = it.slot; if (it.emoji) design.emoji = it.emoji; }
+      else { if (it.shape) design.shape = it.shape; design.color = it.color; if (it.slot) design.slot = it.slot; if (it.emoji) design.emoji = it.emoji; if (it.parts) design.parts = it.parts; } /* .31: scratch-built accessory parts ride in the design, so they round-trip through Firestore like any other field (itemFromDoc copies every design key) */
       return { creatorUid: S.user ? S.user.uid : (it.creatorUid || ""), creatorUsername: it.creator || "",
                type: it.type, name: it.name, price: it.price, design: design, createdAt: fbTs() };
     }
@@ -7935,8 +7984,62 @@
                bg:"#eef1f6", decal:"star", decalColor:"#f5b301", img:null, clothImg:null, decalImg:null, /* .27 */
                shape:"cap", color:"#e5484d",
                artKind:"decal", emoji:null, text:"", textColor:"#26221f", drawColor:"#26221f",
-               accSlot:"face", accShape:"glasses", accColor:"#23252b" };
+               accSlot:"face", accShape:"glasses", accColor:"#23252b", accMode:"base", accParts:[], accSel:0 };
     var CR_TYPE_LABEL = { shirt:"Shirt", pants:"Pants", tshirt:"T-Shirt", decal:"Decal", hat:"Hat", face:"Face", gear:"Gear", acc:"Accessory" };
+    /* ================= .31 SCRATCH-BUILT ACCESSORIES =================
+       The Create accessory panel gains a "From scratch" mode: the user
+       composes an accessory from Studio-style primitives (box, sphere,
+       cylinder, wedge, torus) with per-part position / size / color /
+       rotation, previews it live on the avatar (the draft item flows
+       through the normal DRAFT_ITEM + buildAccessoryMeshes path), and
+       publishes it like any other custom accessory — same 25 Coin fee,
+       same 70% payout, type "acc", so the Shop, Player-made tab, Avatar
+       pickers, wardrobe and the owner grant all cover it with no extra
+       code. Parts are offsets from the slot anchor, in avatar units
+       (about the size of the head); each part's rotation is in degrees.
+       The item stores { parts: [{shape,x,y,z,sx,sy,sz,color,rx,ry,rz}] }
+       in its design, so it round-trips through Firestore unchanged. */
+    var ACC_PART_SHAPES = ["box", "sphere", "cylinder", "wedge", "torus"];
+    var ACC_PART_MAX = 12;
+    function defaultAccPart(shape){
+      return { shape: ACC_PART_SHAPES.indexOf(shape) >= 0 ? shape : "box",
+        x: 0, y: 0, z: 0, sx: 0.3, sy: 0.3, sz: 0.3,
+        color: (typeof CR !== "undefined" && CR.accColor) ? CR.accColor : "#e5484d",
+        rx: 0, ry: 0, rz: 0 };
+    }
+    function sanitizeAccParts(parts){
+      if (!Array.isArray(parts)) return [];
+      var out = [];
+      parts.forEach(function(p){
+        if (!p || typeof p !== "object" || out.length >= ACC_PART_MAX) return;
+        function num(v, d, lo, hi){ v = Number(v); if (!isFinite(v)) return d; return Math.max(lo, Math.min(hi, v)); }
+        out.push({ shape: ACC_PART_SHAPES.indexOf(p.shape) >= 0 ? p.shape : "box",
+          x: num(p.x, 0, -1, 1), y: num(p.y, 0, -1, 1), z: num(p.z, 0, -1, 1),
+          sx: num(p.sx, 0.3, 0.05, 1), sy: num(p.sy, 0.3, 0.05, 1), sz: num(p.sz, 0.3, 0.05, 1),
+          color: (typeof p.color === "string" && /^#[0-9a-fA-F]{6}$/.test(p.color)) ? p.color : "#e5484d",
+          rx: num(p.rx, 0, -180, 180), ry: num(p.ry, 0, -180, 180), rz: num(p.rz, 0, -180, 180) });
+      });
+      return out;
+    }
+    /* 2D preview for a scratch-built accessory: each part drawn as a
+       simple colored shape standing in for its primitive, projected
+       onto the 100x100 card (X across, Y up). */
+    function accScratchSVG(a, open){
+      var out = open;
+      sanitizeAccParts(a.parts).forEach(function(p){
+        var cx = Math.max(6, Math.min(94, 50 + p.x * 80));
+        var cy = Math.max(6, Math.min(94, 50 - p.y * 80));
+        var w = Math.max(5, Math.min(64, p.sx * 80)), h = Math.max(5, Math.min(64, p.sy * 80));
+        var stroke = ' stroke="rgba(0,0,0,.25)" stroke-width="1.5"';
+        if (p.shape === "sphere") out += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (w / 2) + '" fill="' + p.color + '"' + stroke + '/>';
+        else if (p.shape === "torus") out += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (w / 2) + '" fill="none" stroke="' + p.color + '" stroke-width="7"/>';
+        else if (p.shape === "wedge") out += '<path d="M' + (cx - w / 2) + ' ' + (cy + h / 2) + ' L' + (cx + w / 2) + ' ' + (cy + h / 2) + ' L' + (cx - w / 2) + ' ' + (cy - h / 2) + ' Z" fill="' + p.color + '"' + stroke + '/>';
+        else if (p.shape === "cylinder") out += '<rect x="' + (cx - w / 2) + '" y="' + (cy - h / 2) + '" width="' + w + '" height="' + h + '" rx="' + (w / 2) + '" fill="' + p.color + '"' + stroke + '/>';
+        else out += '<rect x="' + (cx - w / 2) + '" y="' + (cy - h / 2) + '" width="' + w + '" height="' + h + '" rx="3" fill="' + p.color + '"' + stroke + '/>';
+      });
+      return out + '</svg>';
+    }
+
     function draftItem(){
       var price = parseInt($("crPrice").value, 10);
       if (!isFinite(price)) price = 25;
@@ -7950,7 +8053,11 @@
         else if (CR.artKind === "image" && CR.img) it.img = CR.img;
         else { var _cd = customById(CR.decal); if (_cd && _cd.type === "decal" && _cd.img) it.decalImg = _cd.img; /* .27: an uploaded decal as the art */ else { it.decal = CR.decal; it.decalColor = CR.decalColor; } } }
       else if (CR.type === "decal"){ if (CR.decalImg) it.img = CR.decalImg; /* .27 */ }
-      else if (CR.type === "acc"){ it.shape = CR.accShape; it.color = CR.accColor; it.slot = CR.accSlot; }
+      else if (CR.type === "acc"){
+        it.slot = CR.accSlot;
+        if (CR.accMode === "scratch" && CR.accParts.length){ it.parts = sanitizeAccParts(CR.accParts); it.color = it.parts.length ? it.parts[0].color : CR.accColor; }
+        else { it.shape = CR.accShape; it.color = CR.accColor; }
+      }
       else { it.shape = CR.shape; it.color = CR.color; if (CR.type === "face" && CR.emoji) it.emoji = CR.emoji; }
       return it;
     }
@@ -7964,6 +8071,58 @@
         el.appendChild(b);
       });
     }
+    /* .31: the scratch-builder part list. Number/color inputs update
+       the draft in place while typing (no rebuild, so focus survives);
+       refreshCreator() runs on change, which re-renders the live
+       avatar preview. */
+    function renderCrAccScratch(){
+      var list = $("crAccScratchList"); if (!list) return;
+      list.innerHTML = "";
+      if (!CR.accParts.length){
+        list.innerHTML = '<p class="prof-note" style="margin:.3rem 0 0">No parts yet — pick a shape above to add the first one.</p>';
+        return;
+      }
+      CR.accParts.forEach(function(p, i){
+        var row = document.createElement("div");
+        row.style.cssText = "border:1px solid var(--line);border-radius:10px;padding:.45rem;margin-top:.45rem" + (CR.accSel === i ? ";outline:2px solid #f5b301" : "");
+        var head = document.createElement("div");
+        head.style.cssText = "display:flex;align-items:center;gap:.5rem";
+        var nm = document.createElement("b"); nm.textContent = "#" + (i + 1) + " " + p.shape;
+        var rm = document.createElement("button"); rm.type = "button"; rm.className = "btn sm"; rm.textContent = "✕ Remove"; rm.style.marginLeft = "auto";
+        rm.addEventListener("click", function(e){
+          e.stopPropagation();
+          CR.accParts.splice(i, 1);
+          if (CR.accSel >= CR.accParts.length) CR.accSel = Math.max(0, CR.accParts.length - 1);
+          refreshCreator();
+        });
+        head.appendChild(nm); head.appendChild(rm); row.appendChild(head);
+        var grid = document.createElement("div");
+        grid.style.cssText = "display:grid;grid-template-columns:repeat(3,1fr);gap:.3rem;margin-top:.4rem";
+        [["x", "X"], ["y", "Y"], ["z", "Z"], ["sx", "W"], ["sy", "H"], ["sz", "D"], ["rx", "RX°"], ["ry", "RY°"], ["rz", "RZ°"]].forEach(function(f){
+          var lab = document.createElement("label"); lab.style.cssText = "font-size:.78rem;color:var(--muted)";
+          lab.textContent = f[1];
+          var inp = document.createElement("input");
+          inp.type = "number"; inp.step = f[0].charAt(0) === "r" ? "5" : "0.1"; inp.value = p[f[0]]; inp.style.cssText = "width:100%";
+          inp.addEventListener("input", function(){ var v = parseFloat(inp.value); if (isFinite(v)) CR.accParts[i][f[0]] = v; });
+          inp.addEventListener("change", function(){ refreshCreator(); });
+          lab.appendChild(inp); grid.appendChild(lab);
+        });
+        var clab = document.createElement("label"); clab.style.cssText = "font-size:.78rem;color:var(--muted)"; clab.textContent = "Color";
+        var cinp = document.createElement("input"); cinp.type = "color";
+        cinp.value = /^#[0-9a-fA-F]{6}$/.test(p.color || "") ? p.color : "#e5484d";
+        cinp.style.cssText = "width:100%;height:2rem;padding:0;border:none;background:none";
+        cinp.addEventListener("input", function(){ CR.accParts[i].color = cinp.value; });
+        cinp.addEventListener("change", function(){ refreshCreator(); });
+        clab.appendChild(cinp); grid.appendChild(clab);
+        row.appendChild(grid);
+        row.addEventListener("click", function(e){
+          if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "BUTTON")) return;
+          if (CR.accSel !== i){ CR.accSel = i; refreshCreator(); }
+        });
+        list.appendChild(row);
+      });
+    }
+
     function refreshCreator(){
       if (!S.user) return;
       var cc3 = $("crCoinCount"); if (cc3) cc3.textContent = fmtCoins(S.user.coins);
@@ -8044,6 +8203,11 @@
         _b.addEventListener("click", function(){ CR.accShape = a.id; refreshCreator(); });
         _ag.appendChild(_b);
       });
+      /* .31: accessory build mode — base shape or from scratch */
+      document.querySelectorAll("[data-accmode]").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-accmode") === (CR.accMode || "base")); });
+      $("crAccBaseWrap").hidden = CR.type !== "acc" || CR.accMode === "scratch";
+      $("crAccScratchWrap").hidden = CR.type !== "acc" || CR.accMode !== "scratch";
+      if (CR.type === "acc" && CR.accMode === "scratch") renderCrAccScratch();
       bindCrDraw();
       /* live preview on the avatar stage */
       var look = Object.assign({}, S.user, { colors: Object.assign({}, S.user.colors) });
@@ -8089,6 +8253,21 @@
     document.querySelectorAll("[data-accslot]").forEach(function(b){
       b.addEventListener("click", function(){ CR.accSlot = b.getAttribute("data-accslot"); refreshCreator(); });
     });
+    document.querySelectorAll("[data-accmode]").forEach(function(b){
+      b.addEventListener("click", function(){
+        CR.accMode = b.getAttribute("data-accmode");
+        if (CR.accMode === "scratch" && !CR.accParts.length) CR.accParts = [defaultAccPart("box")];
+        refreshCreator();
+      });
+    });
+    document.querySelectorAll("[data-accpartshape]").forEach(function(b){
+      b.addEventListener("click", function(){
+        if (CR.accParts.length >= ACC_PART_MAX) return;
+        CR.accParts.push(defaultAccPart(b.getAttribute("data-accpartshape")));
+        CR.accSel = CR.accParts.length - 1;
+        refreshCreator();
+      });
+    });
     $("crText").addEventListener("input", refreshCreator);
     $("crFile").addEventListener("change", function(){
       var self = this;
@@ -8113,6 +8292,7 @@
       var price = parseInt($("crPrice").value, 10);
       if (!isFinite(price) || price < 5 || price > 500){ err.textContent = "Price must be between 5 and 500 Coins."; return; }
       if (CR.type === "decal" && !CR.decalImg){ err.textContent = "Upload a picture for your decal first."; return; }
+      if (CR.type === "acc" && CR.accMode === "scratch" && !CR.accParts.length){ err.textContent = "Add at least one part to your accessory first."; return; }
       if (!S.user){ err.textContent = "Log in first."; return; }
       if (S.user.coins < 25){ err.textContent = "Not enough Coins — play games to earn more (+5 per coin, +10 per win). Uploading costs 25 Coins and you have " + fmtCoins(S.user.coins) + "."; return; }
       err.textContent = "";
@@ -8332,6 +8512,7 @@
       var a = accById(id);
       var open = '<svg class="face-art" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">';
       if (!a || a.id === "none") return open + '<text x="50" y="58" text-anchor="middle" font-size="30" fill="#93a0c4">—</text></svg>';
+      if (Array.isArray(a.parts) && a.parts.length) return accScratchSVG(a, open); /* .31: scratch-built accessory — draw its parts */
       if (a.shape){ var _sout = accSVG(a.shape); var _scol = (accById(a.shape) || {}).color || "#23252b"; if (a.color) _sout = _sout.split(_scol).join(a.color); return _sout; } /* .26: a player-made accessory recolors its base shape */
       var col = a.color || "#23252b", headBg = '<rect x="14" y="14" width="72" height="72" rx="14" fill="#f5cd30"/>';
       if (id === "glasses") return open + headBg + '<g fill="rgba(191,232,255,.5)" stroke="' + col + '" stroke-width="4"><circle cx="36" cy="48" r="12"/><circle cx="64" cy="48" r="12"/></g><path d="M48 46 L52 46 M24 46 L14 42 M76 46 L86 42" stroke="' + col + '" stroke-width="4"/></svg>';
@@ -9311,10 +9492,32 @@
         var m = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color: color, emissive: em || 0x000000 }));
         m.position.set(x, y, z); (parent || R.grp).add(m); return m;
       }
+      /* .31: scratch-built accessories — one mesh per part, positioned
+         relative to the slot's anchor (parent + baseY). Part offsets and
+         sizes are in avatar units; rotations are degrees. A wedge uses
+         W for its radius and D for its length (same triangular-prism lay
+         as partMesh's wedge); a torus uses W for its ring and H for its
+         tube. Hands render on both arms (see the hands branch). */
+      function renderScratchAcc(acc, parent, baseY){
+        if (!acc || !Array.isArray(acc.parts) || !acc.parts.length || !parent) return false;
+        var deg = Math.PI / 180;
+        sanitizeAccParts(acc.parts).forEach(function(pt){
+          var geo;
+          if (pt.shape === "sphere") geo = new THREE.SphereGeometry(Math.max(pt.sx, pt.sy, pt.sz) / 2, 14, 10);
+          else if (pt.shape === "cylinder") geo = new THREE.CylinderGeometry(pt.sx / 2, pt.sx / 2, pt.sy, 14);
+          else if (pt.shape === "wedge") geo = new THREE.CylinderGeometry(Math.max(pt.sx, pt.sy) / 2, Math.max(pt.sx, pt.sy) / 2, pt.sz, 3, 1);
+          else if (pt.shape === "torus") geo = new THREE.TorusGeometry(pt.sx / 2, Math.max(0.02, pt.sy / 2), 8, 20);
+          else geo = new THREE.BoxGeometry(pt.sx, pt.sy, pt.sz);
+          var m = M(geo, pt.color, pt.x, (baseY || 0) + pt.y, pt.z, parent);
+          m.rotation.set(pt.rx * deg, pt.ry * deg, pt.rz * deg);
+          if (pt.shape === "wedge"){ m.rotation.x += Math.PI / 2; m.rotation.z += Math.PI / 6; }
+        });
+        return true;
+      }
       var headlessAcc = look.package === "headless"; /* .24: nothing may float where the head was */
       var f = headlessAcc ? { id:"none" } : accById(look.accFace || "none");
       var fId = f.shape || f.id;
-      if (fId === "glasses"){
+      if (renderScratchAcc(f, R.pivot, 0)){ /* .31: scratch-built accessory, rendered above */ } else if (fId === "glasses"){
         M(new THREE.BoxGeometry(0.21, 0.17, 0.04), f.color, -0.165, 0.03, 0.325, R.pivot);
         M(new THREE.BoxGeometry(0.21, 0.17, 0.04), f.color, 0.165, 0.03, 0.325, R.pivot);
         M(new THREE.BoxGeometry(0.13, 0.04, 0.04), f.color, 0, 0.05, 0.325, R.pivot);
@@ -9347,14 +9550,14 @@
       }
       var e = headlessAcc ? { id:"none" } : accById(look.accEars || "none");
       var eId = e.shape || e.id;
-      if (eId === "hoops" || eId === "silverhoops"){
+      if (renderScratchAcc(e, R.pivot, 0)){ /* .31 */ } else if (eId === "hoops" || eId === "silverhoops"){
         [-0.35, 0.35].forEach(function(x){ M(new THREE.TorusGeometry(0.055, 0.017, 8, 18), e.color, x, -0.15, 0, R.pivot, 0x443300); });
       } else if (eId === "studs"){
         [-0.345, 0.345].forEach(function(x){ M(new THREE.SphereGeometry(0.048, 10, 8), e.color, x, -0.06, 0, R.pivot, 0x113344); });
       }
       var n = accById(look.accNeck || "none");
       var nId = n.shape || n.id;
-      if (nId === "chain" || nId === "gempendant" || nId === "pearl" || nId === "dogtags" || nId === "rubynecklace"){
+      if (renderScratchAcc(n, R.grp, R.torsoY + R.torsoH / 2)){ /* .31 */ } else if (nId === "chain" || nId === "gempendant" || nId === "pearl" || nId === "dogtags" || nId === "rubynecklace"){
         var topY = R.torsoY + R.torsoH / 2;
         var ch = M(new THREE.TorusGeometry(0.16, 0.028, 8, 22), n.color, 0, topY - 0.17, R.torsoD / 2 - 0.01, R.grp, 0x443300);
         ch.rotation.x = 1.05;
@@ -9384,7 +9587,7 @@
       }
       var bk = accById(look.accBack || "none");
       var bkId = bk.shape || bk.id;
-      if (bkId === "backpack" || bkId === "tactical_pack" || bkId === "starpack"){
+      if (renderScratchAcc(bk, R.grp, R.torsoY)){ /* .31 */ } else if (bkId === "backpack" || bkId === "tactical_pack" || bkId === "starpack"){
         M(new THREE.BoxGeometry(0.6, 0.68, 0.26), bk.color, 0, R.torsoY + 0.02, -(R.torsoD / 2) - 0.15, R.grp);
         M(new THREE.BoxGeometry(0.44, 0.34, 0.08), bk.accent, 0, R.torsoY - 0.05, -(R.torsoD / 2) - 0.31, R.grp);
         M(new THREE.BoxGeometry(0.6, 0.14, 0.27), bk.accent, 0, R.torsoY + 0.4, -(R.torsoD / 2) - 0.15, R.grp);
@@ -9407,7 +9610,9 @@
       }
       var hv = accById(look.accHands || "none");
       var hvId = hv.shape || hv.id;
-      if (hvId === "gloves" || hvId === "mittens" || hvId === "leathergloves" || hvId === "camo_gloves"){
+      var _hvScratch = renderScratchAcc(hv, R.armL, -0.55);
+      if (renderScratchAcc(hv, R.armR, -0.55)) _hvScratch = true; /* .31: a hands-slot scratch accessory renders on both arms, like gloves */
+      if (_hvScratch){ /* rendered above */ } else if (hvId === "gloves" || hvId === "mittens" || hvId === "leathergloves" || hvId === "camo_gloves"){
         [R.armL, R.armR].forEach(function(arm){
           var gm = M(new THREE.BoxGeometry(0.42, hvId === "mittens" ? 0.36 : 0.3, 0.52), hv.color, 0, -0.66, 0, arm);
           gm.scale.x = gm.scale.z = R.armThickF || 1;
@@ -19673,6 +19878,493 @@
       else toast("Published! −100 Coins (non-refundable). “" + E.place.name + "” is now on the homepage — and it stays there, saved online.");
     });
 
+    /* ================= .31 RBXL IMPORT — begin =================
+       File -> Import .rbxl (Studio File menu only; no other Studio UI
+       changes). Parses a Roblox binary place file (.rbxl) entirely in
+       the browser — nothing is uploaded anywhere.
+
+       FORMAT (per the Roblox binary format spec / rbx_binary):
+       - Header: 14-byte magic "<roblox!\x89\xff\r\n\x1a\n", u16 version,
+         u32 class count, u32 instance count, 8 reserved bytes. A short
+         "<roblox!" + u32 version header is also accepted.
+       - Chunks: 4-byte type, u32 compressed size, u32 uncompressed size,
+         1 reserved byte (some writers use a 4-byte reserved field, so
+         both 13- and 16-byte chunk headers are tried), then data. A chunk
+         with compressed size 0 is raw; otherwise the data is one LZ4
+         block (ZSTD-compressed chunks are reported, not attempted).
+       - Values are INTERLEAVED fixed-width arrays (each value's bytes
+         are split across the array, big-endian per value), NOT varints:
+         Int32 = zigzag + interleaved, Float32 = Roblox float format
+         (sign bit rotated to the LSB) + interleaved, Enum/BrickColor =
+         interleaved u32, Vector3/Color3 = per-axis interleaved float
+         arrays, Color3uint8 = three sequential byte arrays (R, G, B),
+         Referent = zigzag + delta + interleaved. CFrame = one byte per
+         instance (0x00 = 9 plain LE floats follow; 0x02-0x23 = one of
+         the 24 standard orientations) then interleaved X/Y/Z position
+         arrays. SSTR entries are a 16-byte hash THEN the string.
+       - Anything that does not decode is skipped with a warning, never
+         a crash: unknown classes / property types / chunk types, scripts,
+         meshes, unions, decals, terrain and lighting. */
+    var RBXL_MAX_BYTES = 10 * 1024 * 1024; /* 10 MB file-size guard */
+    /* The 24 standard CFrame orientations, row-major 3x3, id -> matrix.
+       (Orientation ids 0x02-0x23; 0x00 means a full 9-float matrix.) */
+    var RBXL_ORIENTATIONS = {
+      0x02:[1,0,0,0,1,0,0,0,1], 0x03:[1,0,0,0,0,-1,0,1,0],
+      0x05:[1,0,0,0,-1,0,0,0,-1], 0x06:[1,0,0,0,0,1,0,-1,0],
+      0x07:[0,1,0,1,0,0,0,0,-1], 0x09:[0,0,1,1,0,0,0,1,0],
+      0x0a:[0,-1,0,1,0,0,0,0,1], 0x0c:[0,0,-1,1,0,0,0,-1,0],
+      0x0d:[0,1,0,0,0,1,1,0,0], 0x0e:[0,0,-1,0,1,0,1,0,0],
+      0x10:[0,-1,0,0,0,-1,1,0,0], 0x11:[0,0,1,0,-1,0,1,0,0],
+      0x14:[-1,0,0,0,1,0,0,0,-1], 0x15:[-1,0,0,0,0,1,0,1,0],
+      0x17:[-1,0,0,0,-1,0,0,0,1], 0x18:[-1,0,0,0,0,-1,0,-1,0],
+      0x19:[0,1,0,-1,0,0,0,0,1], 0x1b:[0,0,-1,-1,0,0,0,1,0],
+      0x1c:[0,-1,0,-1,0,0,0,0,-1], 0x1e:[0,0,1,-1,0,0,0,-1,0],
+      0x1f:[0,1,0,0,0,-1,-1,0,0], 0x20:[0,0,1,0,1,0,-1,0,0],
+      0x22:[0,-1,0,0,0,1,-1,0,0], 0x23:[0,0,-1,0,-1,0,-1,0,0]
+    };
+    /* Common Roblox BrickColor numbers -> hex (unknown numbers fall back
+       to the Blox block grey). */
+    var RBXL_BRICKCOLORS = {
+      1:"#F2F3F3", 5:"#C4281C", 9:"#0D69AC", 11:"#04AFEC", 18:"#CC8E69",
+      21:"#F5CD30", 23:"#4B974B", 24:"#DA8541", 26:"#1B2A35", 28:"#287F47",
+      29:"#6B327C", 38:"#A34D0F", 45:"#A4BD47", 101:"#A3A2A5", 107:"#111111",
+      141:"#635F62", 192:"#694028", 199:"#635F62", 205:"#A4BD47", 208:"#7C81A8",
+      217:"#7C81A8", 222:"#8A7867", 223:"#7C81A8", 226:"#F8E9C8", 1001:"#F8F8F8",
+      1002:"#CDCDCD", 1003:"#111111", 1004:"#C4281C", 1006:"#0D69AC",
+      1007:"#F5CD30", 1009:"#F8E9C8", 1010:"#4B974B", 1013:"#04AFEC"
+    };
+    /* Roblox Enum.Material values -> the closest Blox material name
+       (Blox materials: plastic, metal, wood, neon, glass, smooth). */
+    var RBXL_MATERIALS = {
+      256:"plastic", 272:"plastic", 288:"neon", 512:"wood", 528:"wood",
+      544:"smooth", 576:"smooth", 592:"smooth", 800:"smooth", 816:"smooth",
+      832:"metal", 848:"metal", 864:"metal", 880:"smooth", 896:"glass",
+      912:"smooth", 944:"smooth", 960:"glass", 1040:"metal", 1048:"smooth",
+      1056:"smooth", 1072:"smooth", 1088:"smooth", 1104:"smooth", 1120:"smooth"
+    };
+    function rbxlLz4Decompress(src, expectedSize){
+      var out = new Uint8Array(expectedSize);
+      var ip = 0, op = 0;
+      while (ip < src.length){
+        var token = src[ip++];
+        var litLen = token >> 4;
+        if (litLen === 15){ var b; do { if (ip >= src.length) throw new Error("Truncated LZ4 block"); b = src[ip++]; litLen += b; } while (b === 255); }
+        if (op + litLen > expectedSize || ip + litLen > src.length) throw new Error("LZ4 block overruns its output");
+        out.set(src.subarray(ip, ip + litLen), op); ip += litLen; op += litLen;
+        if (ip >= src.length) break;
+        if (ip + 2 > src.length) throw new Error("Truncated LZ4 block");
+        var offset = src[ip] | (src[ip + 1] << 8); ip += 2;
+        if (offset === 0 || offset > op) throw new Error("Bad LZ4 match offset");
+        var matchLen = token & 15;
+        if (matchLen === 15){ var b2; do { if (ip >= src.length) throw new Error("Truncated LZ4 block"); b2 = src[ip++]; matchLen += b2; } while (b2 === 255); }
+        matchLen += 4;
+        if (op + matchLen > expectedSize) throw new Error("LZ4 block overruns its output");
+        for (var i = 0; i < matchLen; i++){ out[op] = out[op - offset]; op++; }
+      }
+      if (op !== expectedSize) throw new Error("LZ4 block decompressed to the wrong size");
+      return out;
+    }
+    function RbxlReader(buf){
+      this.b = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
+      this.dv = new DataView(this.b.buffer, this.b.byteOffset, this.b.byteLength);
+      this.p = 0;
+    }
+    RbxlReader.prototype.need = function(n){ if (this.p + n > this.b.length) throw new Error("Unexpected end of file"); };
+    RbxlReader.prototype.u8 = function(){ this.need(1); return this.b[this.p++]; };
+    RbxlReader.prototype.u16 = function(){ this.need(2); var v = this.dv.getUint16(this.p, true); this.p += 2; return v; };
+    RbxlReader.prototype.u32 = function(){ this.need(4); var v = this.dv.getUint32(this.p, true); this.p += 4; return v; };
+    RbxlReader.prototype.i16 = function(){ this.need(2); var v = this.dv.getInt16(this.p, true); this.p += 2; return v; };
+    RbxlReader.prototype.f32 = function(){ this.need(4); var v = this.dv.getFloat32(this.p, true); this.p += 4; return v; };
+    RbxlReader.prototype.f64 = function(){ this.need(8); var v = this.dv.getFloat64(this.p, true); this.p += 8; return v; };
+    RbxlReader.prototype.bytes = function(n){ this.need(n); var s = this.b.subarray(this.p, this.p + n); this.p += n; return s; };
+    RbxlReader.prototype.str = function(){
+      var n = this.u32(); var bs = this.bytes(n);
+      try { return new TextDecoder("utf-8").decode(bs); }
+      catch (e){ var s2 = ""; for (var i = 0; i < bs.length; i++) s2 += String.fromCharCode(bs[i]); return s2; }
+    };
+    /* Interleaved arrays: n values of byteSize bytes, stored transposed
+       (byte j of every value, then byte j+1), big-endian per value. */
+    RbxlReader.prototype.interleaved = function(n, byteSize){
+      if (n === 0) return [];
+      var raw = this.bytes(n * byteSize);
+      var out = [];
+      for (var i = 0; i < n; i++){
+        var v = new Uint8Array(byteSize);
+        for (var j = 0; j < byteSize; j++) v[j] = raw[j * n + i];
+        out.push(v);
+      }
+      return out;
+    };
+    RbxlReader.prototype.u32be = function(bs){ return ((((bs[0] << 24) >>> 0) + (bs[1] << 16) + (bs[2] << 8) + bs[3]) >>> 0); };
+    RbxlReader.prototype.interleavedU32 = function(n){
+      var a = this.interleaved(n, 4), out = [];
+      for (var i = 0; i < n; i++) out.push(this.u32be(a[i]));
+      return out;
+    };
+    RbxlReader.prototype.interleavedI32 = function(n){
+      var u = this.interleavedU32(n), out = [];
+      for (var i = 0; i < n; i++){ var v = u[i]; out.push((v >>> 1) ^ (-(v & 1))); } /* zigzag */
+      return out;
+    };
+    RbxlReader.prototype.interleavedF32 = function(n){
+      var u = this.interleavedU32(n), out = [];
+      for (var i = 0; i < n; i++) out.push(rbxlRbxFloatToNumber(u[i]));
+      return out;
+    };
+    RbxlReader.prototype.referentArray = function(n){
+      var a = this.interleavedI32(n);
+      for (var i = 1; i < n; i++) a[i] += a[i - 1]; /* delta-encoded */
+      return a;
+    };
+    /* Roblox float format: the sign bit sits at the LSB instead of the
+       MSB, so rotating the bits right by one restores IEEE 754. */
+    function rbxlRbxFloatToNumber(rbx){
+      var ieee = ((rbx >>> 1) | ((rbx & 1) << 31)) >>> 0;
+      var ab = new ArrayBuffer(4); var dv = new DataView(ab);
+      dv.setUint32(0, ieee); return dv.getFloat32(0);
+    }
+    function rbxlWalkChunks(bytes, fileHeaderSize, chunkHdrLen){
+      var chunks = [];
+      var p = fileHeaderSize;
+      var dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+      while (p < bytes.length){
+        if (p + chunkHdrLen > bytes.length) throw new Error("Truncated chunk header");
+        var type = String.fromCharCode(bytes[p], bytes[p + 1], bytes[p + 2], bytes[p + 3]);
+        if (type === "END\0" || type === "END " || type.slice(0, 3) === "END") break;
+        if (!/^[A-Z0-9][A-Z0-9][A-Z0-9][A-Z0-9]$/.test(type)) throw new Error("Bad chunk type at offset " + p);
+        var comp = dv.getUint32(p + 4, true), uncomp = dv.getUint32(p + 8, true);
+        if (comp > 512 * 1024 * 1024 || uncomp > 512 * 1024 * 1024) throw new Error("Chunk size out of range");
+        var dataStart = p + chunkHdrLen;
+        var dataLen = comp !== 0 ? comp : uncomp;
+        if (dataStart + dataLen > bytes.length) throw new Error("Truncated " + type + " chunk");
+        var raw = bytes.subarray(dataStart, dataStart + dataLen);
+        var data;
+        if (comp === 0) data = raw;
+        else {
+          if (raw.length >= 4 && raw[0] === 0x28 && raw[1] === 0xb5 && raw[2] === 0x2f && raw[3] === 0xfd)
+            throw new Error("This file uses ZSTD compression, which this importer does not support yet");
+          data = rbxlLz4Decompress(raw, uncomp);
+        }
+        chunks.push({ type: type, data: data });
+        p = dataStart + dataLen;
+      }
+      if (p < bytes.length && chunks.length === 0) throw new Error("No chunks found");
+      return chunks;
+    }
+    function rbxlParseSstr(r){
+      r.u32(); /* version (0) */
+      var count = r.u32();
+      var start = r.p;
+      try {
+        var arr = [];
+        for (var i = 0; i < count; i++){ r.bytes(16); arr.push(r.str()); } /* 16-byte hash, then the string */
+        if (r.p !== r.b.length) throw new Error("length mismatch");
+        return arr;
+      } catch (e) {
+        r.p = start; /* older files without the hash */
+        var arr2 = [];
+        for (var j = 0; j < count; j++) arr2.push(r.str());
+        return arr2;
+      }
+    }
+    /* Property value arrays. Returns null for an unknown type id — the
+       caller then skips that PROP chunk (its length cannot be known). */
+    function rbxlReadPropValues(r, typeId, n, sharedStrings){
+      var i, j;
+      switch (typeId){
+        case 0x01: { var a = []; for (i = 0; i < n; i++) a.push(r.str()); return a; }
+        case 0x02: { var a = []; for (i = 0; i < n; i++) a.push(r.u8() !== 0); return a; }
+        case 0x03: return r.interleavedI32(n);
+        case 0x04: return r.interleavedF32(n);
+        case 0x05: { var a = []; for (i = 0; i < n; i++) a.push(r.f64()); return a; }
+        case 0x06: { var sc = r.interleavedF32(n), of = r.interleavedI32(n); return sc.map(function(s, k){ return { scale: s, offset: of[k] }; }); }
+        case 0x07: { var sx = r.interleavedF32(n), ox = r.interleavedI32(n), sy = r.interleavedF32(n), oy = r.interleavedI32(n); return sx.map(function(s, k){ return { x: { scale: s, offset: ox[k] }, y: { scale: sy[k], offset: oy[k] } }; }); }
+        case 0x08: { var a = []; for (i = 0; i < n; i++){ var o = { x: r.f32(), y: r.f32(), z: r.f32() }; var d = { x: r.f32(), y: r.f32(), z: r.f32() }; a.push({ origin: o, direction: d }); } return a; }
+        case 0x09: case 0x0a: { var a = []; for (i = 0; i < n; i++) a.push(r.u8()); return a; }
+        case 0x0b: return r.interleavedU32(n);
+        case 0x0c: { var rr = r.interleavedF32(n), gg = r.interleavedF32(n), bb = r.interleavedF32(n); return rr.map(function(v, k){ return { r: v, g: gg[k], b: bb[k] }; }); }
+        case 0x0d: { var xx = r.interleavedF32(n), yy = r.interleavedF32(n); return xx.map(function(v, k){ return { x: v, y: yy[k] }; }); }
+        case 0x0e: { var xx = r.interleavedF32(n), yy = r.interleavedF32(n), zz = r.interleavedF32(n); return xx.map(function(v, k){ return { x: v, y: yy[k], z: zz[k] }; }); }
+        case 0x0f: { var a = []; for (i = 0; i < n; i++) a.push({ x: r.i16(), y: r.i16() }); return a; }
+        case 0x10: {
+          var rots = [];
+          for (i = 0; i < n; i++){
+            var id = r.u8();
+            if (id === 0){ var m = []; for (j = 0; j < 9; j++) m.push(r.f32()); rots.push(m); }
+            else if (RBXL_ORIENTATIONS[id]) rots.push(RBXL_ORIENTATIONS[id].slice());
+            else rots.push([1, 0, 0, 0, 1, 0, 0, 0, 1]); /* unknown orientation id: identity, never crash */
+          }
+          var xs = r.interleavedF32(n), ys = r.interleavedF32(n), zs = r.interleavedF32(n);
+          return xs.map(function(v, k){ return { pos: { x: v, y: ys[k], z: zs[k] }, rot: rots[k] }; });
+        }
+        case 0x12: return r.interleavedU32(n); /* Enum */
+        case 0x13: return r.referentArray(n); /* Referent */
+        case 0x14: { var a = []; for (i = 0; i < n; i++) a.push({ x: r.i16(), y: r.i16(), z: r.i16() }); return a; }
+        case 0x15: { var a = []; for (i = 0; i < n; i++){ var kc = r.u32(); var kps = []; for (j = 0; j < kc; j++) kps.push({ time: r.f32(), value: r.f32(), envelope: r.f32() }); a.push(kps); } return a; }
+        case 0x16: { var a = []; for (i = 0; i < n; i++){ var kc = r.u32(); var kps = []; for (j = 0; j < kc; j++) kps.push({ time: r.f32(), r: r.f32(), g: r.f32(), b: r.f32(), envelope: r.f32() }); a.push(kps); } return a; }
+        case 0x17: { var a = []; for (i = 0; i < n; i++) a.push({ min: r.f32(), max: r.f32() }); return a; }
+        case 0x18: { var mnx = r.interleavedF32(n), mny = r.interleavedF32(n), mxx = r.interleavedF32(n), mxy = r.interleavedF32(n); return mnx.map(function(v, k){ return { min: { x: v, y: mny[k] }, max: { x: mxx[k], y: mxy[k] } }; }); }
+        case 0x19: { var a = []; for (i = 0; i < n; i++){ if (!r.u8()) a.push(null); else a.push({ density: r.f32(), friction: r.f32(), elasticity: r.f32(), frictionWeight: r.f32(), elasticityWeight: r.f32() }); } return a; }
+        case 0x1a: { var rv = r.bytes(n), gv = r.bytes(n), bv = r.bytes(n); var a = []; for (i = 0; i < n; i++) a.push({ r: rv[i], g: gv[i], b: bv[i] }); return a; } /* Color3uint8: three sequential byte arrays (R, G, B) */
+        case 0x1b: case 0x21: { r.bytes(n * 8); var a = []; for (i = 0; i < n; i++) a.push(null); return a; } /* Int64 / SecurityCapabilities: not needed here, just skip past them */
+        case 0x1c: { var idx = r.interleavedU32(n); return idx.map(function(ix){ return sharedStrings[ix] || ""; }); } /* SharedString */
+        case 0x1d: { var a = []; for (i = 0; i < n; i++) a.push(r.str()); return a; } /* Bytecode */
+        case 0x1e: { /* OptionalCFrame: CFrame data, a 0x02 separator, then one bool per instance */
+          var cfs = rbxlReadPropValues(r, 0x10, n, sharedStrings);
+          if (r.p < r.b.length) r.u8();
+          var a = [];
+          for (i = 0; i < n; i++){ var has = (r.p < r.b.length) ? (r.u8() !== 0) : true; a.push(has ? cfs[i] : null); }
+          return a;
+        }
+        case 0x1f: { r.bytes(n * 16); var a = []; for (i = 0; i < n; i++) a.push(null); return a; } /* UniqueId: skip */
+        case 0x20: { var a = []; for (i = 0; i < n; i++){ var fam = r.str(); var w = r.u16(); var st = r.u8(); var face = r.str(); a.push({ family: fam, weight: w, style: st, faceId: face }); } return a; } /* Font */
+        default: return null;
+      }
+    }
+    function parseRbxlFile(arrayBuffer){
+      var bytes = arrayBuffer instanceof Uint8Array ? arrayBuffer : new Uint8Array(arrayBuffer);
+      if (bytes.length < 14) throw new Error("That file is too small to be a Roblox place file.");
+      var magic14 = [60, 114, 111, 98, 108, 111, 120, 33, 137, 255, 13, 10, 26, 10];
+      var is14 = true, i;
+      for (i = 0; i < 14; i++) if (bytes[i] !== magic14[i]) is14 = false;
+      var fileHeaderSize = 0;
+      if (is14) fileHeaderSize = 32;
+      else if (bytes[0] === 60 && bytes[1] === 114 && bytes[2] === 111 && bytes[3] === 98 && bytes[4] === 108 && bytes[5] === 111 && bytes[6] === 120 && bytes[7] === 33) fileHeaderSize = 12;
+      else throw new Error("That file doesn't look like a Roblox place file — it doesn't start with the <roblox! signature.");
+      var chunks = null, lastErr = null;
+      try { chunks = rbxlWalkChunks(bytes, fileHeaderSize, 13); }
+      catch (e1){
+        if (e1 && /ZSTD/.test(e1.message || "")) throw e1; /* a real diagnosis beats a retry that would mask it */
+        try { chunks = rbxlWalkChunks(bytes, fileHeaderSize, 16); }
+        catch (e2){ lastErr = e2; }
+      }
+      if (!chunks) throw new Error("Couldn't read this file's chunks (" + (lastErr && lastErr.message ? lastErr.message : "unknown error") + "). It may be a newer Roblox format than this importer knows.");
+      var classes = {}, sharedStrings = [], parents = {}, warnings = [];
+      for (var ci = 0; ci < chunks.length; ci++){
+        var ch = chunks[ci];
+        var r = new RbxlReader(ch.data);
+        try {
+          if (ch.type === "META"){
+            var mn = r.u32();
+            for (var mi = 0; mi < mn; mi++){ r.str(); r.str(); }
+          } else if (ch.type === "SSTR"){
+            sharedStrings = rbxlParseSstr(r);
+          } else if (ch.type === "INST"){
+            var classId = r.u32();
+            var className = r.str();
+            var isService = r.u8();
+            var count = r.u32();
+            var refs = r.referentArray(count);
+            classes[classId] = { className: className, isService: !!isService, refs: refs, props: {} };
+          } else if (ch.type === "PROP"){
+            var pClassId = r.u32();
+            var propName = r.str();
+            var typeId = r.u8();
+            var cls = classes[pClassId];
+            if (!cls){ warnings.push("Skipped a property for an unknown class id " + pClassId + "."); continue; }
+            var vals = rbxlReadPropValues(r, typeId, cls.refs.length, sharedStrings);
+            if (vals === null) warnings.push("Skipped property " + cls.className + "." + propName + " (unknown value type " + typeId + ").");
+            else cls.props[propName] = vals;
+          } else if (ch.type === "PRNT"){
+            var startP = r.p;
+            var version = r.u8();
+            var pCount;
+            if (version === 0) pCount = r.u32();
+            else { r.p = startP; pCount = r.u32(); } /* older files without the version byte */
+            var children = r.referentArray(pCount);
+            var parr = r.referentArray(pCount);
+            for (var pi = 0; pi < pCount; pi++) parents[children[pi]] = parr[pi];
+          }
+          /* any other chunk type is ignored */
+        } catch (e){
+          warnings.push("Skipped a malformed " + ch.type + " chunk (" + (e && e.message ? e.message : "read error") + ").");
+        }
+      }
+      var instances = [], refToInst = {};
+      Object.keys(classes).forEach(function(cid){
+        var c = classes[cid];
+        c.refs.forEach(function(ref, idx){
+          var inst = { ref: ref, className: c.className, isService: c.isService, props: {} };
+          Object.keys(c.props).forEach(function(pn){ inst.props[pn] = c.props[pn][idx]; });
+          inst.parentRef = (typeof parents[ref] === "number") ? parents[ref] : null;
+          instances.push(inst); refToInst[ref] = inst;
+        });
+      });
+      return { instances: instances, sharedStrings: sharedStrings, warnings: warnings };
+    }
+    /* Blox parts only store a Y rotation (degrees), so a CFrame's 3x3
+       rotation is reduced to its yaw: the part's local +Z axis in the
+       world is (R02, R12, R22), and Three.js rotation.y = atan2(z, x)
+       of that axis. Pitch and roll are dropped — a part that leans in
+       Roblox comes in upright, facing the same way. */
+    function rbxlYawFromMatrix(m){
+      if (!m || m.length < 9) return 0;
+      return Math.atan2(m[2], m[8]) * 180 / Math.PI;
+    }
+    function rbxlByteHex(v){
+      var h = Math.round(Math.max(0, Math.min(255, v))).toString(16);
+      return h.length === 1 ? "0" + h : h;
+    }
+    function rbxlColorFromParts(inst){
+      var c8 = inst.props.Color3uint8;
+      if (c8 && typeof c8.r === "number") return "#" + rbxlByteHex(c8.r) + rbxlByteHex(c8.g) + rbxlByteHex(c8.b);
+      var bc = inst.props.BrickColor;
+      if (typeof bc === "number" && RBXL_BRICKCOLORS[bc]) return RBXL_BRICKCOLORS[bc];
+      var c3 = inst.props.Color3;
+      if (c3 && typeof c3.r === "number") return "#" + rbxlByteHex(c3.r * 255) + rbxlByteHex(c3.g * 255) + rbxlByteHex(c3.b * 255);
+      return "#a3aebb";
+    }
+    function rbxlMaterialToBlox(v){
+      if (typeof v !== "number") return "plastic";
+      return RBXL_MATERIALS[v] || "plastic";
+    }
+    /* Maps a parsed .rbxl to Blox parts. maxParts caps how many may be
+       added (the caller passes the free slots under the 500-part cap).
+       MeshPart is deliberately skipped, not faked as a block: a mesh
+       would come in as the wrong shape with no way to tell. */
+    function rbxlToBloxParts(parsed, maxParts){
+      var parts = [], skipped = {};
+      function skip(reason){ skipped[reason] = (skipped[reason] || 0) + 1; }
+      var byRef = {};
+      parsed.instances.forEach(function(inst){ byRef[inst.ref] = inst; });
+      function underSkippedService(inst){
+        var seen = {}, cur = inst;
+        while (cur && cur.parentRef !== null && cur.parentRef !== undefined && !seen[cur.parentRef]){
+          seen[cur.parentRef] = true;
+          var par = byRef[cur.parentRef];
+          if (!par) break;
+          if (par.className === "Lighting" || par.className === "Terrain" || par.className === "Camera" ||
+              par.className === "StarterGui" || par.className === "StarterPack" || par.className === "StarterPlayer" ||
+              par.className === "SoundService" || par.className === "Players") return par.className;
+          cur = par;
+        }
+        return null;
+      }
+      function clampNum(v, d, lo, hi){ v = Number(v); if (!isFinite(v)) return d; return Math.max(lo, Math.min(hi, v)); }
+      parsed.instances.forEach(function(inst){
+        var cls = inst.className;
+        if (cls === "Model" || cls === "Folder" || cls === "Workspace" || cls === "DataModel") return; /* containers only */
+        var mapType = null;
+        if (cls === "Part"){
+          var st = inst.props.Shape;
+          if (st === 0) mapType = "ball";
+          else if (st === 2) mapType = "cylinder";
+          else mapType = "block";
+        }
+        else if (cls === "WedgePart" || cls === "CornerWedgePart") mapType = "wedge";
+        else if (cls === "SpawnLocation") mapType = "spawn";
+        else if (cls === "MeshPart"){ skip("MeshPart (mesh data can't be rebuilt as a Blox part)"); return; }
+        else if (cls === "UnionOperation" || cls === "NegateOperation"){ skip("Union / negate (solid-modelled parts)"); return; }
+        else if (cls === "TrussPart"){ skip("TrussPart"); return; }
+        else if (cls === "Script" || cls === "LocalScript" || cls === "ModuleScript"){ skip("Script (scripts never import)"); return; }
+        else if (cls === "Decal" || cls === "Texture"){ skip("Decal / texture"); return; }
+        else if (cls === "Seat" || cls === "VehicleSeat"){ skip("Seat"); return; }
+        else { skip("Unsupported class " + cls); return; }
+        var svc = underSkippedService(inst);
+        if (svc){ skip("Inside " + svc + " (not part of the place)"); return; }
+        var pos = { x: 0, y: 1, z: 0 }, yaw = 0;
+        var cf = inst.props.CFrame;
+        if (cf && cf.pos && typeof cf.pos.x === "number"){
+          pos = { x: cf.pos.x, y: cf.pos.y, z: cf.pos.z };
+          if (cf.rot) yaw = rbxlYawFromMatrix(cf.rot);
+        } else {
+          var pp = inst.props.Position;
+          if (pp && typeof pp.x === "number") pos = { x: pp.x, y: pp.y, z: pp.z };
+          var rt = inst.props.Rotation;
+          if (rt && typeof rt.y === "number") yaw = rt.y;
+        }
+        if (!isFinite(pos.x) || !isFinite(pos.y) || !isFinite(pos.z)){ skip("Bad position"); return; }
+        var size = inst.props.Size;
+        var sx = clampNum(size && size.x, 4, 0.25, 500);
+        var sy = clampNum(size && size.y, 1, 0.25, 500);
+        var sz = clampNum(size && size.z, 4, 0.25, 500);
+        if (parts.length >= maxParts){ skip("Over the 500-part cap"); return; }
+        var p = { id: uid(), type: mapType,
+          x: Math.round(pos.x * 100) / 100, y: Math.round(pos.y * 100) / 100, z: Math.round(pos.z * 100) / 100,
+          sx: Math.round(sx * 100) / 100, sy: Math.round(sy * 100) / 100, sz: Math.round(sz * 100) / 100,
+          rot: Math.round(yaw * 10) / 10, color: rbxlColorFromParts(inst),
+          behavior: mapType === "spawn" ? "spawn" : null };
+        var tr = inst.props.Transparency;
+        if (typeof tr === "number" && isFinite(tr) && tr > 0) p.transparency = Math.max(0, Math.min(1, tr));
+        var mt = inst.props.Material;
+        if (typeof mt === "number") p.material = rbxlMaterialToBlox(mt);
+        if (inst.props.Anchored === true) p.anchored = true;
+        if (inst.props.CanCollide === false) p.canCollide = false;
+        parts.push(p);
+      });
+      return { parts: parts, imported: parts.length, skipped: skipped };
+    }
+    /* .31 RBXL IMPORT — end */
+
+    /* ================= .31 RBXL IMPORT — dialog wiring =================
+       One menu item (File -> Import .rbxl) opens a hidden file picker;
+       the file is read with FileReader and parsed locally. The dialog
+       shows the import summary (parts ready + what was skipped and why)
+       and only adds the parts when "Add parts" is pressed, so the user
+       can back out. Imported parts are normal placed parts: they get
+       meshes, save with the place, and count toward the 500-part cap. */
+    var rbxlPending = null; /* parsed import waiting in the dialog */
+    function openRbxlPicker(){
+      if (!E) return;
+      var inp = $("rbxlFileInput"); if (!inp) return;
+      inp.value = ""; inp.click();
+    }
+    function rbxlShowModal(title, summaryHTML, canAdd){
+      $("rbxlTitle").textContent = title;
+      $("rbxlSummary").innerHTML = summaryHTML;
+      $("rbxlAdd").hidden = !canAdd;
+      $("rbxlModal").hidden = false;
+    }
+    function rbxlCloseModal(){ $("rbxlModal").hidden = true; rbxlPending = null; }
+    function rbxlImportSummary(res){
+      var html = '<p style="text-align:left">Parts ready to add: <b>' + res.parts.length + '</b></p>';
+      var keys = Object.keys(res.skipped);
+      if (keys.length){
+        html += '<p style="text-align:left">Skipped:</p><ul style="text-align:left;margin:.2rem 0;padding-left:1.2rem">';
+        keys.forEach(function(k){ html += '<li>' + esc(k) + ' — ' + res.skipped[k] + '</li>'; });
+        html += '</ul>';
+      } else html += '<p style="text-align:left">Nothing was skipped.</p>';
+      return html;
+    }
+    $("rbxlFileInput").addEventListener("change", function(){
+      var f = this.files && this.files[0];
+      if (!f) return;
+      if (f.size > RBXL_MAX_BYTES){
+        rbxlShowModal("Import .rbxl", '<p style="text-align:left">That file is too big to import (' + Math.round(f.size / 1048576) + ' MB). Files up to 10 MB work.</p>', false);
+        return;
+      }
+      var reader = new FileReader();
+      reader.onload = function(){
+        var parsed;
+        try { parsed = parseRbxlFile(reader.result); }
+        catch (err){
+          rbxlShowModal("Import .rbxl", '<p style="text-align:left">Couldn\'t read that file: ' + esc(err && err.message ? err.message : "unknown error") + '</p>', false);
+          return;
+        }
+        var free = Math.max(0, 500 - placedPartsCount(E.place));
+        var res = rbxlToBloxParts(parsed, free);
+        rbxlPending = res;
+        var html = rbxlImportSummary(res);
+        if (parsed.warnings && parsed.warnings.length)
+          html += '<p style="text-align:left;color:var(--muted);font-size:.85rem">' + esc(parsed.warnings.slice(0, 3).join(" ")) + '</p>';
+        rbxlShowModal("Import .rbxl — " + f.name, html, res.parts.length > 0);
+        if (res.parts.length) $("rbxlAdd").textContent = "Add " + res.parts.length + " part" + (res.parts.length === 1 ? "" : "s") + " to this place";
+      };
+      reader.onerror = function(){ rbxlShowModal("Import .rbxl", '<p style="text-align:left">Couldn\'t read that file — try it again.</p>', false); };
+      reader.readAsArrayBuffer(f);
+    });
+    $("rbxlClose").addEventListener("click", rbxlCloseModal);
+    $("rbxlCancel").addEventListener("click", rbxlCloseModal);
+    $("rbxlAdd").addEventListener("click", function(){
+      if (!E || !rbxlPending || !rbxlPending.parts.length) return;
+      placeDefaults(E.place);
+      rbxlPending.parts.forEach(function(p){ E.place.parts.push(p); addEdMesh(p); });
+      var first = rbxlPending.parts[0];
+      updatePartsCount(); savePlace(E.place);
+      rbxlCloseModal();
+      if (first) selectPart(first);
+    });
+
     /* ================= Studio File menu (.24) =================
        Top-right of the Studio bar: New / Open / Save / Save As / Rename /
        Delete, all wired to the same place save/load/delete logic the rest
@@ -19766,6 +20458,8 @@
           });
         } else if (act === "delete"){
           askDeletePlace(E.place); /* the existing confirm + delete flow */
+        } else if (act === "rbxl"){
+          openRbxlPicker(); /* .31: File → Import .rbxl — the only .rbxl entry point; Studio UI is otherwise untouched */
         }
       });
     });
