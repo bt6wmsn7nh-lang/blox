@@ -400,7 +400,7 @@
       .menu-btn{ position:absolute; top:.6rem; left:.6rem; width:46px; height:46px; min-height:46px; background:rgba(10,15,30,.55); border:0; border-radius:12px; display:grid; place-items:center; z-index:5; }
       .menu-btn .logo-mark{ width:30px; height:30px; box-shadow:none; }
       .fs-btn{ position:absolute; top:.6rem; right:.6rem; z-index:5; background:rgba(10,15,30,.55); color:#fff; border:0; border-radius:12px; width:46px; height:46px; min-height:46px; font-size:1.15rem; }
-      .chatbox{ position:absolute; left:.7rem; top:4.95rem; width:min(304px,70vw); z-index:4; }
+      .chatbox{ position:absolute; left:.7rem; top:4.95rem; width:min(324px,72vw); z-index:4; }
       .chatlog{ max-height:158px; overflow-y:auto; display:flex; flex-direction:column; gap:.25rem; margin-bottom:.4rem; padding-right:.2rem; }
       .chatline{ background:rgba(4,6,13,.62); color:#e7ebfa; font-size:.81rem; line-height:1.4; padding:.29rem .5rem; border-radius:8px; width:fit-content; max-width:100%; }
       .chatline b{ color:#ffd34d; }
@@ -445,6 +445,16 @@
       .emote-wheel button{ position:absolute; width:clamp(34px, 8.5vmin, 46px); height:clamp(34px, 8.5vmin, 46px); min-height:0; border-radius:50%; border:2px solid rgba(255,255,255,.35); background:rgba(13,20,40,.92); color:#fff; font-size:clamp(1rem, 3.2vmin, 1.25rem); cursor:pointer; transform:translate(-50%,-50%); padding:0; }
       .emote-wheel button:hover{ border-color:var(--gold); background:var(--gold); }
       .emote-wheel-center{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); text-align:center; color:#fff; font-weight:800; font-size:clamp(.8rem, 2.6vmin, .95rem); pointer-events:none; max-width:clamp(84px, 26vmin, 120px); }
+      /* .36: wheel pages of 6 — rectangular gold arrows under the ring,
+         deliberately unlike the round emote buttons; navigation only */
+      .emote-wheel-pager{ display:flex; align-items:center; justify-content:center; gap:1rem; margin-top:.85rem; }
+      .emote-wheel-pager[hidden]{ display:none; }
+      .emote-wheel-arrow{ width:46px; height:36px; min-height:36px; border-radius:10px; border:2px solid var(--gold); background:rgba(13,20,40,.92); color:var(--gold); font-size:1rem; line-height:1; cursor:pointer; padding:0; }
+      .emote-wheel-arrow:hover{ background:var(--gold); color:#26221f; }
+      .emote-wheel-page{ color:#fff; font-weight:800; font-size:.92rem; min-width:2.6rem; text-align:center; }
+      /* .36: compact category tabs inside the profile cards */
+      .inv-card-tabs{ margin-bottom:.6rem; }
+      .inv-card-tabs button{ padding:.32rem .68rem; font-size:.8rem; }
       /* 3) In-game menu full screen: the pause menu only ever opens
          inside a game, so its card now covers the whole game view. The
          homepage ☰ dropdown is untouched. .35: the homepage ☰ items
@@ -798,7 +808,7 @@
         .emote-wheel-btn{ top:calc(.55rem + env(safe-area-inset-top, 0px)); right:calc(4.2rem + env(safe-area-inset-right, 0px)); }
         .hud{ left:calc(4.2rem + env(safe-area-inset-left, 0px)); top:calc(.65rem + env(safe-area-inset-top, 0px)); max-width:calc(100vw - 8.6rem); }
         .hud .gstats{ flex-wrap:wrap; gap:.2rem .7rem; font-size:.8rem; }
-        .chatbox{ left:calc(.6rem + env(safe-area-inset-left, 0px)); top:calc(4.75rem + env(safe-area-inset-top, 0px)); width:min(288px, calc(100vw - 7.5rem)); }
+        .chatbox{ left:calc(.6rem + env(safe-area-inset-left, 0px)); top:calc(4.75rem + env(safe-area-inset-top, 0px)); width:min(304px, calc(100vw - 7.5rem)); }
         .chat-show-btn{ left:calc(.6rem + env(safe-area-inset-left, 0px)); top:calc(4.75rem + env(safe-area-inset-top, 0px)); }
         .chatlog{ max-height:98px; }
         .chatline{ font-size:.77rem; }
@@ -887,7 +897,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.35</p>
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.36</p>
         </div>
       </div>
     </section>
@@ -927,6 +937,17 @@
       </header>
 
       <main>
+        <!-- ======================= MODERATION NOTICE (.36) ======================= -->
+        <section id="view-modnotice" class="view">
+          <div class="panel" style="max-width:580px;margin:2.2rem auto;text-align:left">
+            <h2 style="margin-top:0">🚫 Your content was removed</h2>
+            <p style="line-height:1.6">Your <span id="modNoticeKind">item</span> <b id="modNoticeName">—</b> was removed because it didn't match the appropriate content.</p>
+            <p style="line-height:1.6">Because of this, you are <b>banned for 1 hour</b>. While the ban is running you can't play, publish or use the rest of Blox — this page is all you see.</p>
+            <p style="line-height:1.6;font-size:1.05rem"><b>Time left: <span id="modNoticeLeft">—</span></b></p>
+            <p class="prof-note" style="margin:0">The ban lifts itself when the hour is up — no one needs to unban you. This page will let you back in on its own.</p>
+          </div>
+        </section>
+
         <!-- ======================= HOME ======================= -->
         <section id="view-home" class="view active">
           <div id="maintBanner" hidden style="background:#3a1416;border:1.5px solid var(--red);color:#ffd7d8;border-radius:12px;padding:.85rem 1.1rem;margin-bottom:1rem;font-weight:700;line-height:1.5">🛠️ <span id="maintBannerText">Blox is under maintenance — check back soon!</span></div>
@@ -1038,7 +1059,7 @@
               </div>
               <div id="atab-body">
                 <h3 class="sub-head" style="margin-top:0">Packages</h3>
-                <p style="color:var(--muted);margin:.1rem 0 .9rem;font-size:.92rem;line-height:1.55">Full-body packages from the Shop's Packages tab — one at a time. Headless hides your head completely (your face stays hidden too, but hair and hats still float where your head was). Korblox turns your torso skeletal with a glowing cyan gem, and your legs float below with a gap. Tap an owned package to equip it, tap again to take it off.</p>
+                <p style="color:var(--muted);margin:.1rem 0 .9rem;font-size:.92rem;line-height:1.55">Full-body packages from the Shop's Packages tab — one at a time. Headless hides your head completely (your face stays hidden too, but hair and hats still float where your head was). Korblox turns your torso skeletal with a glowing cyan gem, and removes your legs completely — you float. Tap an owned package to equip it, tap again to take it off.</p>
                 <div class="face-grid" id="packageGrid" style="margin-bottom:1rem"></div>
                 <h3 class="sub-head">Body type</h3>
                 <div class="part-btns" id="bodyTypeBtns">
@@ -1200,7 +1221,12 @@
             <button type="button" data-stab="bodies">Bodies</button>
             <button type="button" data-stab="made">Player-made</button>
           </div>
-          <div id="stab-hats"><div class="shop-grid" id="shopHatGrid"></div></div>
+          <div id="stab-hats">
+            <div class="shop-grid" id="shopHatGrid"></div>
+            <h3 class="sub-head">Hair</h3>
+            <p style="color:var(--muted);margin:0 0 1rem;line-height:1.55">Hairstyles are bought here and worn from the Avatar page's Hair tab — that's also where "No Hair" lives, if you want to take it all off.</p>
+            <div class="shop-grid" id="shopHairGrid"></div>
+          </div>
           <div id="stab-faces" hidden><div class="shop-grid" id="shopFaceGrid"></div></div>
           <div id="stab-gear" hidden><div class="shop-grid" id="shopGearGrid"></div></div>
           <div id="stab-armory" hidden>
@@ -1243,7 +1269,7 @@
             <div class="shop-grid" id="shopWalkGrid"></div>
           </div>
           <div id="stab-packages" hidden>
-            <p style="color:var(--muted);margin:0 0 1rem;line-height:1.55">Full-body packages — one at a time, worn over everything. <b>Headless Head</b> makes your head completely invisible and hides your face — but your hair and hats still float where your head was. <b>Korblox Deathspeaker</b> turns your torso dark and skeletal with bone ribs and a glowing cyan gem, and your legs hover below your body with a gap, muted purple with translucent light-blue feet. Equip them here or on the Avatar page.</p>
+            <p style="color:var(--muted);margin:0 0 1rem;line-height:1.55">Full-body packages — one at a time, worn over everything. <b>Headless Head</b> makes your head completely invisible and hides your face — but your hair and hats still float where your head was. <b>Korblox Deathspeaker</b> turns your torso dark and skeletal with bone ribs and a glowing cyan gem, and takes your legs away completely — the Deathspeaker has no legs and no feet, it just floats. Equip them here or on the Avatar page.</p>
             <div class="shop-grid" id="shopPackageGrid"></div>
           </div>
           <div id="stab-bodies" hidden>
@@ -1277,6 +1303,7 @@
                 </div>
                 <h3 class="sub-head" id="profInvHead">Inventory — everything you own</h3>
                 <div class="tabs" id="profTabs" role="tablist" style="margin-bottom:1rem">
+                  <button type="button" data-ptab="all">All</button>
                   <button type="button" data-ptab="passes">Passes</button>
                   <button type="button" data-ptab="clothing">Clothing</button>
                   <button type="button" data-ptab="hats">Hats</button>
@@ -1285,6 +1312,8 @@
                   <button type="button" data-ptab="armory">Armory</button>
                   <button type="button" data-ptab="accessories">Accessories</button>
                   <button type="button" data-ptab="badges">Badges</button>
+                  <button type="button" data-ptab="bodies">Bodies</button>
+                  <button type="button" data-ptab="hairs">Hairs</button>
                 </div>
                 <div id="profOwned"></div>
               </div>
@@ -1430,7 +1459,7 @@
           <div class="place-grid" id="placeList"></div>
         </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.35</span></footer>
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.36</span></footer>
     </div>
 
     <!-- ======================= EDITOR ======================= -->
@@ -1577,6 +1606,11 @@
           <div class="emote-wheel-wrap">
             <div class="emote-wheel" id="emoteWheelItems" role="menu" aria-label="Emotes"></div>
             <div class="emote-wheel-center" id="emoteWheelCenter">Emotes</div>
+            <div class="emote-wheel-pager" id="emoteWheelPager" hidden>
+              <button type="button" class="emote-wheel-arrow" id="emoteWheelPrev" aria-label="Previous emote page">◀</button>
+              <span class="emote-wheel-page" id="emoteWheelPageLabel">1/1</span>
+              <button type="button" class="emote-wheel-arrow" id="emoteWheelNext" aria-label="Next emote page">▶</button>
+            </div>
           </div>
           <button class="btn" id="btnEmoteWheelClose" type="button">✕ Close</button>
         </div>
@@ -1840,6 +1874,19 @@
         <p id="botGames">—</p>
         <p id="botMade">—</p>
         <p>Practice player — here so the world never feels empty. You can add them as a friend from the Friends page.</p>
+        <div class="tabs inv-card-tabs" id="botInvTabs" role="tablist">
+          <button type="button" data-binv="all" class="active">All</button>
+          <button type="button" data-binv="passes">Passes</button>
+          <button type="button" data-binv="clothing">Clothing</button>
+          <button type="button" data-binv="hats">Hats</button>
+          <button type="button" data-binv="faces">Faces</button>
+          <button type="button" data-binv="gear">Gear</button>
+          <button type="button" data-binv="armory">Armory</button>
+          <button type="button" data-binv="accessories">Accessories</button>
+          <button type="button" data-binv="badges">Badges</button>
+          <button type="button" data-binv="bodies">Bodies</button>
+          <button type="button" data-binv="hairs">Hairs</button>
+        </div>
         <div class="player-inv" id="botInv" aria-label="Full inventory"></div>
         <button class="btn btn-green" id="botViewProfile" type="button" style="width:100%;margin-top:.9rem">👤 View profile</button>
         <button class="btn btn-blue" id="botAddFriend" type="button" style="width:100%;margin-top:.9rem">Add as friend</button>
@@ -1857,6 +1904,19 @@
         <p id="playerStats">—</p>
         <p id="playerGames">—</p>
         <p id="playerMade">—</p>
+        <div class="tabs inv-card-tabs" id="playerInvTabs" role="tablist">
+          <button type="button" data-cinv="all" class="active">All</button>
+          <button type="button" data-cinv="passes">Passes</button>
+          <button type="button" data-cinv="clothing">Clothing</button>
+          <button type="button" data-cinv="hats">Hats</button>
+          <button type="button" data-cinv="faces">Faces</button>
+          <button type="button" data-cinv="gear">Gear</button>
+          <button type="button" data-cinv="armory">Armory</button>
+          <button type="button" data-cinv="accessories">Accessories</button>
+          <button type="button" data-cinv="badges">Badges</button>
+          <button type="button" data-cinv="bodies">Bodies</button>
+          <button type="button" data-cinv="hairs">Hairs</button>
+        </div>
         <div class="player-inv" id="playerInv" aria-label="Full inventory"></div>
         <button class="btn btn-green" id="playerViewProfile" type="button" style="width:100%;margin-top:.9rem">👤 View profile</button>
         <button class="btn btn-blue" id="playerMessage" type="button" style="width:100%;margin-top:.9rem" hidden>💬 Message</button>
@@ -2049,6 +2109,15 @@
           <button class="btn btn-blue sm" id="admAnnSet" type="button">Publish announcement</button>
           <button class="btn sm" id="admAnnClear" type="button">Clear announcement</button>
         </div>
+        <div class="cr-label">🧹 Remove published content — other players' games &amp; items</div>
+        <p class="prof-note" style="margin:0 0 .5rem;text-align:left">Removing someone else's game or item also sends the creator the removal notice page and bans them for 1 hour (it lifts itself). Your own content is marked “Yours” — removing it carries no ban. Players who already bought a removed item keep their copy; the item just leaves the Shop.</p>
+        <div class="field"><label for="admModSearch">Search by name or creator</label><input id="admModSearch" type="text" maxlength="40" placeholder="Filter the lists below…" /></div>
+        <div class="cr-label">🎮 Published games</div>
+        <div id="admGameList"><p class="prof-note" style="margin:0;text-align:left">Loading…</p></div>
+        <div class="cr-label">🎨 Created items</div>
+        <div id="admItemList"><p class="prof-note" style="margin:0;text-align:left">Loading…</p></div>
+        <div class="cr-label">⏱️ Timed bans right now (1 hour, from removals)</div>
+        <div id="admBanList"><p class="prof-note" style="margin:0;text-align:left">Loading…</p></div>
       </div>
     </div>
 
@@ -2217,7 +2286,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.35";
+    window.BLOX_VERSION = "2026-11-30.36";
     /* .31: NO PAGE ZOOM — the Blox tab itself must never zoom (Jeffery:
        the page zooms in and parts get cut off). The viewport meta
        (maximum-scale=1, user-scalable=no) does this in most browsers;
@@ -2383,7 +2452,10 @@
       { id:"rosycool", name:"Rosy Cool", price:30, shape:"cool", color:"#e56bb1" },
       { id:"mintwink", name:"Mint Wink", price:25, shape:"wink", color:"#3f9e4d" },
       { id:"sleepycat", name:"Sleepy Cat", price:35, shape:"catface", color:"#8b4fa8" },
-      { id:"camosmile", name:"Camo Smile", price:25, shape:"smile", color:"#5b6b3f" }
+      { id:"camosmile", name:"Camo Smile", price:25, shape:"smile", color:"#5b6b3f" },
+      /* .36 furry pack (the Cat Face above completes the set) */
+      { id:"dogface", name:"Dog Face", price:40 },
+      { id:"wolfface", name:"Wolf Face", price:45 }
     ];
     function faceById(id){ for (var i=0;i<FACES.length;i++) if (FACES[i].id===id) return FACES[i]; var c = customById(id); return (c && c.type==="face") ? c : FACES[0]; }
     /* Face builder pieces — pick eyes, mouth and brows separately on the
@@ -2446,7 +2518,14 @@
       { id:"greencrown", name:"Green Crown", price:60, shape:"crown", color:"#3f9e4d" },
       { id:"silverhalo", name:"Silver Halo", price:50, shape:"halo", color:"#dbe2f5" },
       { id:"camo_cap", name:"Camo Cap", price:30, shape:"cap", color:"#5b6b3f" },
-      { id:"tactical_beanie", name:"Tactical Beanie", price:30, shape:"beanie", color:"#3f4d2a" }
+      { id:"tactical_beanie", name:"Tactical Beanie", price:30, shape:"beanie", color:"#3f4d2a" },
+      /* .36 furry pack — animal ears on top of the head, in the Hat slot
+         (the pink Cat Ears above complete the set) */
+      { id:"dogears", name:"Dog Ears", price:30, shape:"dogears", color:"#7a4a21" },
+      { id:"wolfears", name:"Wolf Ears", price:40, shape:"wolfears", color:"#8f9bb0" },
+      { id:"foxears", name:"Fox Ears", price:40, shape:"foxears", color:"#f2780c" },
+      { id:"bunnyears", name:"Bunny Ears", price:45, shape:"bunnyears", color:"#e56bb1" },
+      { id:"bearears", name:"Bear Ears", price:30, shape:"bearears", color:"#8a5a2b" }
     ];
     function hatById(id){ for (var i=0;i<HATS.length;i++) if (HATS[i].id===id) return HATS[i]; var c = customById(id); return (c && c.type==="hat") ? c : HATS[0]; }
     var GEAR = [
@@ -2752,7 +2831,15 @@
       /* .25 military gear */
       { id:"dogtags", name:"Dog Tags", price:35, slot:"neck", color:"#c9cfda" },
       { id:"tactical_pack", name:"Tactical Backpack", price:65, slot:"back", color:"#5b6b3f", accent:"#3f4d2a" },
-      { id:"camo_gloves", name:"Camo Gloves", price:30, slot:"hands", color:"#5b6b3f" }
+      { id:"camo_gloves", name:"Camo Gloves", price:30, slot:"hands", color:"#5b6b3f" },
+      /* .36 furry pack — tails ride the Back spot, paws the Hands spot */
+      { id:"cattail", name:"Cat Tail", price:35, slot:"back", color:"#e56bb1", accent:"#f7c6dd" },
+      { id:"dogtail", name:"Dog Tail", price:30, slot:"back", color:"#7a4a21", accent:"#c2a878" },
+      { id:"wolftail", name:"Wolf Tail", price:40, slot:"back", color:"#8f9bb0", accent:"#e8e8e8" },
+      { id:"foxtail", name:"Fox Tail", price:45, slot:"back", color:"#f2780c", accent:"#eef1f6" },
+      { id:"bunnytail", name:"Bunny Tail", price:25, slot:"back", color:"#eef1f6", accent:"#f7c6dd" },
+      { id:"catpaws", name:"Cat Paws", price:30, slot:"hands", color:"#eef1f6", accent:"#e56bb1" },
+      { id:"dogpaws", name:"Dog Paws", price:30, slot:"hands", color:"#7a4a21", accent:"#c2a878" }
     ];
     function accById(id){ for (var i=0;i<ACCESSORIES.length;i++) if (ACCESSORIES[i].id===id) return ACCESSORIES[i]; var _c = customById(id); if (_c && _c.type === "acc") return _c; return { id:"none", name:"None", price:0, slot:"" }; }
     function accBySlot(slot){ return allAcc().filter(function(a){ return a.slot===slot; }); } /* .26: player-made accessories join the slot lists (Shop + Avatar pickers) */
@@ -2970,9 +3057,9 @@
        or on the Avatar page. Headless hides the whole head (face stays
        hidden, but hair and hats still float at the head spot — .25);
        Korblox restyles the avatar into the Deathspeaker (skull face, cyan
-       eyes, horns, maroon helm + cape, silver armor, cyan gem, floating
-       purple legs on light-blue feet) — the rendering lives in
-       buildAvatarMesh, so packages show in games too. */
+       eyes, horns, maroon helm + cape, silver armor, cyan gem, and — since
+       .36 — no legs at all: the Deathspeaker floats) — the rendering lives
+       in buildAvatarMesh, so packages show in games too. */
     /* .25 BODIES — whole-body packages. Each body defines a style per
        body part; styles mix and match through bodyPartsFor() below. */
     var BODIES = [
@@ -3043,7 +3130,7 @@
       if (snap.avatarHeight) u.avatarHeight = snap.avatarHeight;
     }
     var PACKAGES = [
-      { id:"korblox", name:"Korblox Deathspeaker", price:100000, desc:"The dark Deathspeaker — skull face with glowing cyan eyes, black horns tipped cyan, silver plate armor with a cyan gem, and legs that float below the torso." },
+      { id:"korblox", name:"Korblox Deathspeaker", price:100000, desc:"The dark Deathspeaker — skull face with glowing cyan eyes, black horns tipped cyan, silver plate armor with a cyan gem, and no legs at all: it floats." },
       { id:"headless", name:"Headless Head", price:2000000, desc:"The legendary invisible head. No head, no face — but your hair and hats still float where your head was." }
     ];
     function packageById(id){ for (var i=0;i<PACKAGES.length;i++) if (PACKAGES[i].id===id) return PACKAGES[i]; return { id:"none", name:"No Package", price:0, desc:"" }; }
@@ -3064,9 +3151,9 @@
           '<rect x="30" y="38" width="40" height="30" rx="3" fill="#9aa3b0"/>' +
           '<rect x="35" y="44" width="30" height="3.6" fill="#e8e8e8"/><rect x="35" y="52" width="30" height="3.6" fill="#e8e8e8"/><rect x="35" y="60" width="30" height="3.6" fill="#e8e8e8"/>' +
           '<path d="M50 44 L56 50 L50 58 L44 50 Z" fill="#19d3ff" stroke="#0a5a70" stroke-width="1.5"/>' +
-          '<rect x="31" y="76" width="17" height="20" rx="3" fill="#5e3a7a"/><rect x="52" y="76" width="17" height="20" rx="3" fill="#5e3a7a"/>' +
-          '<rect x="31" y="76" width="17" height="4" fill="#19d3ff"/><rect x="52" y="76" width="17" height="4" fill="#19d3ff"/>' +
-          '<rect x="31" y="94" width="17" height="5" rx="2" fill="#9fd8ff" opacity="0.75"/><rect x="52" y="94" width="17" height="5" rx="2" fill="#9fd8ff" opacity="0.75"/></svg>';
+          /* .36: no legs on the Deathspeaker — it floats, with a cyan hover glow where the legs would be */
+          '<path d="M38 74 Q42 82 38 90 M50 76 Q54 84 50 92 M62 74 Q66 82 62 90" stroke="#19d3ff" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.8"/>' +
+          '<ellipse cx="50" cy="95" rx="20" ry="3.5" fill="#19d3ff" opacity="0.35"/></svg>';
       }
       return '<svg class="face-art" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' + head + arms +
         '<rect x="30" y="38" width="40" height="30" rx="3" fill="#0b7fd4"/>' +
@@ -3088,6 +3175,13 @@
         '<rect x="31" y="70" width="17" height="26" rx="3" fill="' + col("legL", "#a4bd47") + '"/>' +
         '<rect x="52" y="70" width="17" height="26" rx="3" fill="' + col("legR", "#a4bd47") + '"/></svg>';
     }
+    /* .36: the wheel shows one page of 6 emotes at a time; the ◀ ▶ arrows
+       under the ring flip pages (wrapping around). The Avatar page stage
+       buttons below still list every owned emote. */
+    var emoteWheelPage36 = 0;
+    function emoteWheelPages36(){
+      return Math.max(1, Math.ceil(EMOTES.filter(function(e){ return ownsEmote(e.id); }).length / 6));
+    }
     /* Rebuild both emote bars from the catalog: only owned emotes appear.
        Called on login, after renderAvatar, and after buying an emote. */
     function renderEmoteBars(){
@@ -3100,14 +3194,18 @@
       var wheel = $("emoteWheelItems");
       if (wheel){
         wheel.innerHTML = "";
-        var n32 = list.length;
+        var pages36 = Math.max(1, Math.ceil(list.length / 6));
+        if (emoteWheelPage36 >= pages36) emoteWheelPage36 = pages36 - 1;
+        if (emoteWheelPage36 < 0) emoteWheelPage36 = 0;
+        var pageList36 = list.slice(emoteWheelPage36 * 6, emoteWheelPage36 * 6 + 6);
+        var n32 = pageList36.length;
         var rad32 = Math.max(72, n32 * 7.5);
         var size32 = rad32 * 2 + 56;
         var cap32 = Math.floor(Math.min(window.innerWidth || 0, window.innerHeight || 0) * 0.8);
         if (cap32 > 120) size32 = Math.min(size32, cap32);
         rad32 = Math.max(40, (size32 - 56) / 2);
         wheel.style.width = size32 + "px"; wheel.style.height = size32 + "px";
-        list.forEach(function(e, i){
+        pageList36.forEach(function(e, i){
           var b = document.createElement("button");
           b.type = "button"; b.setAttribute("data-emote", e.id); b.title = e.name;
           b.textContent = e.icon;
@@ -3117,6 +3215,11 @@
           wheel.appendChild(b);
         });
         var c32 = $("emoteWheelCenter"); if (c32) c32.textContent = "Emotes";
+        var pg36 = $("emoteWheelPager");
+        if (pg36){
+          pg36.hidden = pages36 <= 1; /* 6 or fewer owned — no arrows needed */
+          var pl36 = $("emoteWheelPageLabel"); if (pl36) pl36.textContent = (emoteWheelPage36 + 1) + "/" + pages36;
+        }
       }
       var sb = $("stageEmoteBtns");
       if (sb){
@@ -3145,6 +3248,7 @@
     function emoteWheelOpen32(){ var w = $("emoteWheel"); return !!(w && !w.hidden); }
     function openEmoteWheel32(){
       if (!P || P.paused) return;
+      emoteWheelPage36 = 0; /* .36: the wheel always opens on page 1 */
       renderEmoteBars();
       var w = $("emoteWheel"); if (w) w.hidden = false;
     }
@@ -3152,6 +3256,10 @@
     function toggleEmoteWheel32(){ if (emoteWheelOpen32()) closeEmoteWheel32(); else openEmoteWheel32(); }
     $("btnEmoteWheel").addEventListener("click", function(e){ e.stopPropagation(); toggleEmoteWheel32(); });
     $("btnEmoteWheelClose").addEventListener("click", function(){ closeEmoteWheel32(); });
+    /* .36: page arrows — navigation only, they never play an emote (no
+       data-emote attribute, and the click stays inside the wheel) */
+    $("emoteWheelPrev").addEventListener("click", function(e){ e.stopPropagation(); emoteWheelPage36 = (emoteWheelPage36 + emoteWheelPages36() - 1) % emoteWheelPages36(); renderEmoteBars(); });
+    $("emoteWheelNext").addEventListener("click", function(e){ e.stopPropagation(); emoteWheelPage36 = (emoteWheelPage36 + 1) % emoteWheelPages36(); renderEmoteBars(); });
     $("emoteWheel").addEventListener("click", function(e){ if (e.target === $("emoteWheel")) closeEmoteWheel32(); });
     $("emoteWheelItems").addEventListener("mouseover", function(e){
       var b = e.target.closest ? e.target.closest("[data-emote]") : null;
@@ -4575,6 +4683,10 @@
       u.uid = uid_; u.email = data.email || "";
       if (typeof data.coins === "number") u.coins = data.coins;
       u.banned = !!data.banned;
+      /* .36: the 1-hour moderation ban + what was removed (written by the
+         Admin removal flow onto the creator's profile) */
+      u.bannedUntil = (typeof data.bannedUntil === "number") ? data.bannedUntil : 0;
+      u.modRemoval = (data.modRemoval && typeof data.modRemoval === "object") ? data.modRemoval : null;
       u.earnedTotal = data.lifetimeEarned || 0;
       u.beaten = data.beaten || {};
       if (data.colors) u.colors = data.colors;
@@ -5055,14 +5167,18 @@
     function itemFromDoc(doc){
       var d = doc.data(), des = d.design || {};
       var it = { id: doc.id, type: d.type, name: d.name, price: d.price,
-                 creator: d.creatorUsername || "player", creatorUid: d.creatorUid || "", sales: 0 };
+                 creator: d.creatorUsername || "player", creatorUid: d.creatorUid || "", sales: 0,
+                 removed: !!d.removed }; /* .36: mod-removed items stay in the catalog data (buyers keep their copies) but leave every Shop shelf */
       Object.keys(des).forEach(function(k){ it[k] = des[k]; });
       return it;
     }
 
     /* ================= View switching ================= */
-    var VIEWS = ["auth","home","game","avatar","shop","profile","friends","communities","messages","studio","editor","play"];
+    var VIEWS = ["auth","home","game","avatar","shop","profile","friends","communities","messages","studio","editor","play","modnotice"];
     function show(view){
+      /* .36: an active 1-hour moderation ban replaces the whole app with
+         the notice page — every navigation lands there until it expires */
+      if (S.user && view !== "auth" && typeof isTimedBanned36 === "function" && isTimedBanned36(S.user) && !isOwnerUid(S.user.uid)) view = "modnotice";
       if (!S.user && !S.browsing && view !== "auth"){ view = "auth"; }
       if (!S.user && S.browsing && ["avatar","shop","profile","friends","communities","messages","studio","editor","play"].indexOf(view) >= 0){
         S.browsing = false;
@@ -5070,7 +5186,8 @@
         view = "auth";
       }
       VIEWS.forEach(function(v){ $("view-"+v).classList.toggle("active", v===view); });
-      $("appShell").hidden = (view==="auth" || view==="editor" || view==="play");
+      $("appShell").hidden = (view==="auth" || view==="editor" || view==="play"); /* .36: the notice page lives in the shell like every other view — the redirect above is what locks a timed-banned user onto it */
+      if (view==="modnotice" && typeof renderModNotice36 === "function") renderModNotice36();
       document.querySelectorAll(".nav button").forEach(function(b){
         b.classList.toggle("active", b.getAttribute("data-nav")===view || (view==="game" && b.getAttribute("data-nav")==="home"));
       });
@@ -5836,6 +5953,11 @@
         if (doc.metadata) PROFILE_FROM_CACHE = false; /* live server data arrived — saves may resume */
         var liveMs = (doc.updateTime && doc.updateTime.toMillis) ? doc.updateTime.toMillis() : 0;
         var fresh = userFromProfile(myUid, doc.data());
+        /* .36: moderation fields always land at once, whichever branch
+           below runs — the local client never edits them, so copying them
+           straight onto the live user can't clobber anything */
+        if (fresh.bannedUntil) S.user.bannedUntil = fresh.bannedUntil;
+        if (fresh.modRemoval) S.user.modRemoval = fresh.modRemoval;
         var granted = applyOwnerGrant(fresh);
         if (applyOwnerRestore(fresh)) granted = true; /* .26/.29: repair a reset owner doc the moment it is seen, then save the repair — .29 forces BLOX for ANY other name and floors Coins */
         if (pruneDeletedGamePasses(fresh).length) granted = true; /* .29: unconditional — the prune runs on the live doc even when nothing else changed */
@@ -6851,7 +6973,11 @@
         });
         own.appendChild(grid);
       }
-      if (S.ptab === "passes"){
+      if (S.ptab === "all"){
+        /* .36: the All tab is the one unfiltered, grouped inventory —
+           every other tab shows ONLY its own category */
+        own.appendChild(fullInventoryNode32(u));
+      } else if (S.ptab === "passes"){
         /* game passes owned, with the game each belongs to */
         var passRows = [];
         Object.keys(u.gamePasses || {}).forEach(function(gid){
@@ -6912,7 +7038,9 @@
           faces: wardrobeItems(allFaces(), u.ownedFaces, faceSVG, false),
           gear: wardrobeItems(allGear(), u.ownedGear, gearSVG, true),
           armory: wardrobeItems(ARMORY, u.ownedArmory, armorySVG, true),
-          accessories: wardrobeItems(allAcc(), u.ownedAcc, accSVG, false)
+          accessories: wardrobeItems(allAcc(), u.ownedAcc, accSVG, false),
+          bodies: wardrobeItems(BODIES, u.ownedBodies, bodySVG, true),
+          hairs: wardrobeItems(HAIRS, u.ownedHairs, hairSVG, true)
         };
         invItemGrid(catMap[S.ptab] || []);
       }
@@ -7023,9 +7151,23 @@
       var botMade = CUSTOM_ITEMS.filter(function(it){ return it.creatorUid === "bot_" + def.name || it.creator === def.name; });
       $("botMade").textContent = "Cosmetics made: " + (botMade.length ? botMade.map(function(it){ return it.name; }).join(", ") : "none yet.");
       $("botMessage").hidden = !isFriendUid("bot_" + def.name);
-      var bInv32 = $("botInv"); if (bInv32){ bInv32.innerHTML = ""; bInv32.appendChild(botInventoryNode32(def)); }
+      botInvTab36 = "all"; /* .36: the card opens on the full inventory; its tabs filter */
+      renderBotInv36();
       $("botModal").hidden = false;
     }
+    /* .36: profile-card inventory tabs — a clicked category shows ONLY
+       that category (the full grouped list is the "All" default) */
+    var botInvTab36 = "all";
+    function renderBotInv36(){
+      var host = $("botInv"); if (!host) return;
+      host.innerHTML = "";
+      document.querySelectorAll("#botInvTabs [data-binv]").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-binv") === botInvTab36); });
+      if (!currentBotDef) return;
+      host.appendChild(botInventoryNode32(currentBotDef, botInvTab36 === "all" ? null : botInvTab36));
+    }
+    document.querySelectorAll("#botInvTabs [data-binv]").forEach(function(b){
+      b.addEventListener("click", function(){ botInvTab36 = b.getAttribute("data-binv"); renderBotInv36(); });
+    });
     function closeBotCard(){
       $("botModal").hidden = true;
       $("botDisc").innerHTML = "";
@@ -7141,8 +7283,81 @@
       }
       return host;
     }
-    /* Practice bots don't own a wardrobe — their inventory is what they wear. */
-    function botInventoryNode32(def){
+    /* .36: ONE inventory category only — what a clicked tab shows on a
+       friend's profile (card + full screen). Same sections the full
+       inventory builds, but just the one that was asked for. */
+    function invCategoryNode32(u, cat){
+      var host = document.createElement("div");
+      if (!u){ host.innerHTML = "<p>Nothing here yet.</p>"; return host; }
+      if (cat === "passes"){
+        var passRows = [];
+        Object.keys(u.gamePasses || {}).forEach(function(gid){
+          var game = builtinById(gid) || findPlace(gid);
+          var defs = passesFor(game || { id: gid });
+          (u.gamePasses[gid] || []).forEach(function(pid){
+            var def = null;
+            defs.forEach(function(d2){ if (d2.id === pid) def = d2; });
+            passRows.push({ name: def ? def.name : pid, icon: def && def.icon ? def.icon : "🎟️", game: game ? game.name : gid });
+          });
+        });
+        if (passRows.length){
+          var hp = document.createElement("h4");
+          hp.textContent = "Passes (" + passRows.length + ")";
+          host.appendChild(hp);
+          var pg = document.createElement("div");
+          pg.className = "face-grid";
+          passRows.forEach(function(r){
+            var d = document.createElement("div");
+            d.className = "pick-card";
+            d.innerHTML = '<span style="font-size:1.7rem;line-height:1.15">' + esc(r.icon) + '</span><span class="nm">' + esc(r.name) + '</span><span style="color:var(--muted);font-size:.82rem">for ' + esc(r.game) + '</span>';
+            pg.appendChild(d);
+          });
+          host.appendChild(pg);
+        }
+      } else if (cat === "badges"){
+        var badgeRows = [];
+        Object.keys(u.gameBadges || {}).forEach(function(gid){
+          var game = builtinById(gid) || findPlace(gid);
+          var defs = badgesFor(game || { id: gid });
+          Object.keys(u.gameBadges[gid] || {}).forEach(function(bid){
+            var def = null;
+            defs.forEach(function(d2){ if (d2.id === bid) def = d2; });
+            badgeRows.push({ name: def ? def.name : bid, icon: def ? def.icon : "🏅", game: game ? game.name : gid });
+          });
+        });
+        if (badgeRows.length){
+          var hb = document.createElement("h4");
+          hb.textContent = "Badges (" + badgeRows.length + ")";
+          host.appendChild(hb);
+          var bg = document.createElement("div");
+          bg.className = "face-grid";
+          badgeRows.forEach(function(r){
+            var d = document.createElement("div");
+            d.className = "pick-card";
+            d.innerHTML = '<span style="font-size:1.7rem;line-height:1.15">' + esc(r.icon) + '</span><span class="nm">' + esc(r.name) + '</span><span style="color:var(--muted);font-size:.82rem">' + esc(r.game) + '</span>';
+            bg.appendChild(d);
+          });
+          host.appendChild(bg);
+        }
+      } else if (cat === "clothing") invSection32(host, "Clothing", invPairs32(allShirts(), u.ownedShirts, shirtSVG).concat(invPairs32(allPants(), u.ownedPants, pantsSVG)).concat(invPairs32(allTshirts(), u.ownedTshirts, tshirtSVG)).concat(invPairs32(DRESSES, u.ownedDresses, dressSVG)));
+      else if (cat === "hats") invSection32(host, "Hats", invPairs32(allHats(), u.owned, hatSVG));
+      else if (cat === "faces") invSection32(host, "Faces", invPairs32(allFaces(), u.ownedFaces, faceSVG));
+      else if (cat === "gear") invSection32(host, "Gear", invPairs32(allGear(), u.ownedGear, gearSVG));
+      else if (cat === "armory") invSection32(host, "Armory", invPairs32(ARMORY, u.ownedArmory, armorySVG));
+      else if (cat === "accessories") invSection32(host, "Accessories", invPairs32(allAcc(), u.ownedAcc, accSVG));
+      else if (cat === "bodies") invSection32(host, "Bodies", invPairs32(BODIES, u.ownedBodies, bodySVG));
+      else if (cat === "hairs") invSection32(host, "Hairs", invPairs32(HAIRS, u.ownedHairs, hairSVG));
+      if (!host.children.length){
+        var np = document.createElement("p");
+        np.textContent = "Nothing here yet.";
+        host.appendChild(np);
+      }
+      return host;
+    }
+    /* Practice bots don't own a wardrobe — their inventory is what they wear.
+       .36: an optional category filter (the clicked tab) keeps only its row. */
+    var BOT_CAT32 = { bodies: "Body", hairs: "Hair", hats: "Hat", faces: "Face", gear: "Gear" };
+    function botInventoryNode32(def, cat36){
       var host = document.createElement("div");
       var rows = [];
       if (def.bodyType) rows.push({ label: "Body", name: def.bodyType === "girl" ? "Girl body" : "Boy body" });
@@ -7150,6 +7365,7 @@
       if (def.hat) rows.push({ label: "Hat", name: hatById(def.hat).name });
       if (def.face) rows.push({ label: "Face", name: faceById(def.face).name });
       if (def.gear) rows.push({ label: "Gear", name: gearById(def.gear).name });
+      if (cat36) rows = rows.filter(function(r){ return BOT_CAT32[cat36] === r.label; });
       rows.forEach(function(r){
         var h = document.createElement("h4");
         h.textContent = r.label;
@@ -7168,6 +7384,7 @@
     }
     var S_VIEWING32 = null; /* { uid, look, raw, isBot, def } — the profile being viewed instead of my own */
     function openPublicProfile32(uid, fallbackName, botDef){
+      S.ptab = "all"; /* .36: a friend's profile opens on the full inventory; the tabs then filter it */
       if (botDef){
         var lookB = userFromProfile(uid, { username: botDef.name });
         ["face", "hat", "gear", "hair", "bodyType"].forEach(function(k){ if (botDef[k]) lookB[k] = botDef[k]; });
@@ -7212,7 +7429,11 @@
         b.classList.toggle("active", b.getAttribute("data-ptab") === S.ptab);
       });
       var own = $("profOwned"); own.innerHTML = "";
-      own.appendChild(v.isBot ? botInventoryNode32(v.def) : fullInventoryNode32(look));
+      /* .36: the full grouped inventory is only the starting view — once a
+         category tab is clicked, ONLY that category shows */
+      if (v.isBot) own.appendChild(botInventoryNode32(v.def, (!S.ptab || S.ptab === "all") ? null : S.ptab));
+      else if (!S.ptab || S.ptab === "all") own.appendChild(fullInventoryNode32(look));
+      else own.appendChild(invCategoryNode32(look, S.ptab));
       $("profileNoGames").textContent = look.name + " hasn't published any games yet.";
       var grid2 = $("profileGames"); grid2.innerHTML = "";
       var done32 = function(games){
@@ -7473,6 +7694,14 @@
         botBuyMine(item, bot.name);
       }, 17000);
     }
+    /* .36: on the Avatar page, a cosmetic you don't own is a doorway to the
+       Shop — tapping it opens the Shop on that item's tab, where the Buy
+       button lives. Owned items still equip right here, exactly as before. */
+    function gotoShop36(stab){
+      S.stab = stab;
+      show("shop");
+    }
+    function shopHint36(price){ return priceTag(price) + '<span class="own">Tap to buy in the Shop</span>'; }
     function renderAvatar(){
       ensureShopFields(S.user);
       if (applyBloxGrant(S.user)) saveProfile(); /* .24: BLOX / owner email owns everything */
@@ -7488,13 +7717,11 @@
           b.innerHTML = packageSVG(pk.id) + '<span class="nm">' + pk.name + '</span>' +
             (S.user.package===pk.id ? '<span class="own">Equipped — tap to take off</span>' :
              ownedPk ? '<span class="own">Owned — tap to equip</span>' :
-             priceTag(pk.price));
+             shopHint36(pk.price));
           b.addEventListener("click", function(){
             if (S.user.package === pk.id){ S.user.package = "none"; saveProfile(); renderAvatar(); toast(pk.name + " taken off."); return; }
             if (ownedPk){ S.user.package = pk.id; saveProfile(); renderAvatar(); toast(pk.name + " equipped!"); return; }
-            if (S.user.coins < pk.price){ toast("Not enough Coins — packages are in the Shop's Packages tab."); return; }
-            S.user.coins -= pk.price; recordSpend("Package: " + pk.name, pk.price); S.user.ownedPackages.push(pk.id); S.user.package = pk.id;
-            updateCoins(); renderAvatar(); toast("You got the " + pk.name + "!");
+            gotoShop36("packages");
           });
           pkgG.appendChild(b);
         });
@@ -7530,13 +7757,10 @@
           b.type = "button"; b.className = "pick-card" + (curB ? " sel" : "");
           b.innerHTML = bodySVG(bd.id) + '<span class="nm">' + bd.name + '</span>' +
             (curB ? '<span class="own">Wearing</span>' :
-             ownedB ? '<span class="own">Owned — tap to wear whole body</span>' : priceTag(bd.price));
+             ownedB ? '<span class="own">Owned — tap to wear whole body</span>' : shopHint36(bd.price));
           b.addEventListener("click", function(){
             if (curB) return;
-            if (!ownedB){
-              if (S.user.coins < bd.price){ toast("Not enough Coins — play games to earn more (+5 per coin, +10 per win)."); return; }
-              S.user.coins -= bd.price; recordSpend("Body: " + bd.name, bd.price); S.user.ownedBodies.push(bd.id); updateCoins(); toast("You got the " + bd.name + " body!");
-            }
+            if (!ownedB){ gotoShop36("bodies"); return; }
             S.user.body = bd.id;
             S.user.bodyParts = Object.assign({}, bd.parts);
             saveProfile(); renderAvatar();
@@ -7623,13 +7847,11 @@
         b.innerHTML = faceSVG(f.id) + '<span class="nm">' + f.name + '</span>' +
           (S.user.face===f.id ? '<span class="own">Wearing</span>' :
            ownedF ? '<span class="own">Owned — tap to wear</span>' :
-           priceTag(f.price));
+           shopHint36(f.price));
         b.addEventListener("click", function(){
           if (S.user.face === f.id) return;
           if (ownedF){ S.user.face = f.id; renderAvatar(); return; }
-          if (S.user.coins < f.price){ toast("Not enough Coins — play games to earn more (+5 per coin, +10 per win)."); return; }
-          S.user.coins -= f.price; recordSpend("Face: " + f.name, f.price); S.user.ownedFaces.push(f.id); S.user.face = f.id;
-          updateCoins(); renderAvatar(); toast("You got the " + f.name + " face!");
+          gotoShop36("faces");
         });
         fg.appendChild(b);
       });
@@ -7645,14 +7867,12 @@
           (S.user.gear===g.id && g.id!=="none" ? '<span class="own">Equipped — tap to remove</span>' :
            S.user.gear===g.id ? '<span class="own">Equipped</span>' :
            ownedG ? '<span class="own">Owned — tap to equip</span>' :
-           priceTag(g.price));
+           shopHint36(g.price));
         b.addEventListener("click", function(){
           if (g.id === "none"){ S.user.gear = "none"; renderAvatar(); return; }
           if (S.user.gear === g.id){ S.user.gear = "none"; renderAvatar(); toast(g.name + " removed."); return; }
           if (ownedG){ S.user.gear = g.id; renderAvatar(); return; }
-          if (S.user.coins < g.price){ toast("Not enough Coins — play games to earn more (+5 per coin, +10 per win)."); return; }
-          S.user.coins -= g.price; recordSpend("Gear: " + g.name, g.price); S.user.ownedGear.push(g.id); S.user.gear = g.id;
-          updateCoins(); renderAvatar(); toast("You got the " + g.name + "!");
+          gotoShop36("gear");
         });
         gg.appendChild(b);
       });
@@ -7671,13 +7891,11 @@
           b2.innerHTML = '<span class="art">' + gearSVG(g.id) + '</span><span class="nm">' + g.name + '</span>' +
             (S.user.gear===g.id ? '<span class="own">Equipped — tap to remove</span>' :
              ownedG2 ? '<span class="own">Owned — tap to equip</span>' :
-             priceTag(g.price));
+             shopHint36(g.price));
           b2.addEventListener("click", function(){
             if (S.user.gear === g.id){ S.user.gear = "none"; renderAvatar(); toast(g.name + " removed."); return; }
             if (ownedG2){ S.user.gear = g.id; renderAvatar(); return; }
-            if (S.user.coins < g.price){ toast("Not enough Coins — play games to earn more (+5 per coin, +10 per win)."); return; }
-            S.user.coins -= g.price; recordSpend("Gear: " + g.name, g.price); S.user.ownedGear.push(g.id); S.user.gear = g.id;
-            updateCoins(); renderAvatar(); toast("You got the " + g.name + "!");
+            gotoShop36("armory");
           });
           ag.appendChild(b2);
         });
@@ -7691,34 +7909,34 @@
         b.innerHTML = hatSVG(h.id) + '<span class="nm">' + h.name + '</span>' +
           (S.user.hat===h.id ? '<span class="own">Wearing</span>' :
            owned ? '<span class="own">Owned — tap to wear</span>' :
-           priceTag(h.price));
+           shopHint36(h.price));
         b.addEventListener("click", function(){
           if (S.user.hat === h.id) return;
           if (owned){ S.user.hat = h.id; renderAvatar(); return; }
-          if (S.user.coins < h.price){ toast("Not enough Coins — earn more by grabbing coins (+5) and beating games (+10)."); return; }
-          S.user.coins -= h.price; recordSpend("Hat: " + h.name, h.price); S.user.owned.push(h.id); S.user.hat = h.id;
-          updateCoins(); renderAvatar(); toast("You got the " + h.name + "!");
+          gotoShop36("hats");
         });
         hg.appendChild(b);
       });
-      /* hair — classics are free, the .25 styles cost Coins, like hats */
+      /* hair — classics are free, the .25 styles cost Coins, like hats.
+         .36: "No Hair" leads the list — picking it takes the hair off
+         completely (bald), free, and it saves like any other pick. */
       if (!S.user.ownedHairs) S.user.ownedHairs = ["bacon"];
       var hairG = $("hairGrid"); hairG.innerHTML = "";
-      HAIRS.forEach(function(h){
+      var hairList36 = [hairById("none")].concat(HAIRS.filter(function(hx){ return hx.id !== "none"; }));
+      hairList36.forEach(function(h){
         var ownedH = ownsHair(h.id);
         var b = document.createElement("button");
         b.type = "button"; b.className = "pick-card" + (S.user.hair===h.id ? " sel" : "");
         b.innerHTML = hairSVG(h.id) + '<span class="nm">' + h.name + '</span>' +
           (S.user.hair===h.id ? '<span class="own">Wearing</span>' :
+           h.id==="none" ? '<span class="own">Free — tap to take your hair off</span>' :
            ownedH ? '<span class="own">Owned — tap to wear</span>' :
            h.id==="bacon" ? '<span class="own">Free · the classic default</span>' :
-           priceTag(h.price));
+           shopHint36(h.price));
         b.addEventListener("click", function(){
           if (S.user.hair === h.id) return;
-          if (ownedH){ S.user.hair = h.id; renderAvatar(); return; }
-          if (S.user.coins < h.price){ toast("Not enough Coins — play games to earn more (+5 per coin, +10 per win)."); return; }
-          S.user.coins -= h.price; recordSpend("Hair: " + h.name, h.price); S.user.ownedHairs.push(h.id); S.user.hair = h.id;
-          updateCoins(); renderAvatar(); toast("You got the " + h.name + "!");
+          if (ownedH){ S.user.hair = h.id; saveProfile(); renderAvatar(); if (h.id === "none") toast("Hair off — you're bald! Hats still work."); return; }
+          gotoShop36("hats");
         });
         hairG.appendChild(b);
       });
@@ -7745,10 +7963,10 @@
         b.classList.toggle("active", b.getAttribute("data-ctab")===S.ctab);
       });
       ["shirts","pants","tshirts","dresses"].forEach(function(t){ $("ctab-"+t).hidden = S.ctab !== t; });
-      clothGrid($("shirtGrid"), allShirts(), S.user.ownedShirts, S.user.shirt, function(id){ S.user.shirt = id; }, shirtSVG);
-      clothGrid($("pantsGrid"), allPants(), S.user.ownedPants, S.user.pants, function(id){ S.user.pants = id; }, pantsSVG);
-      clothGrid($("tshirtGrid"), allTshirts(), S.user.ownedTshirts, S.user.tshirt, function(id){ S.user.tshirt = id; }, tshirtSVG);
-      clothGrid($("dressGrid"), DRESSES, S.user.ownedDresses, S.user.dress, function(id){ S.user.dress = id; }, dressSVG);
+      clothGrid($("shirtGrid"), allShirts(), S.user.ownedShirts, S.user.shirt, function(id){ S.user.shirt = id; }, shirtSVG, "shirts");
+      clothGrid($("pantsGrid"), allPants(), S.user.ownedPants, S.user.pants, function(id){ S.user.pants = id; }, pantsSVG, "pants");
+      clothGrid($("tshirtGrid"), allTshirts(), S.user.ownedTshirts, S.user.tshirt, function(id){ S.user.tshirt = id; }, tshirtSVG, "tshirts");
+      clothGrid($("dressGrid"), DRESSES, S.user.ownedDresses, S.user.dress, function(id){ S.user.dress = id; }, dressSVG, "dresses");
       /* owned player-made hats / faces / gear show up here too (the rest live in the Shop) */
       customPicks($("hatGrid"), "hat");
       customPicks($("faceGrid"), "face");
@@ -7765,14 +7983,10 @@
           var b = document.createElement("button");
           b.type = "button"; b.className = "pick-card";
           b.innerHTML = '<span style="font-size:1.9rem;line-height:1.15">' + e.icon + '</span><span class="nm">' + e.name + '</span>' +
-            (ownedE ? '<span class="own">Owned — tap to preview</span>' : priceTag(e.price));
+            (ownedE ? '<span class="own">Owned — tap to preview</span>' : shopHint36(e.price));
           b.addEventListener("click", function(){
             if (ownsEmote(e.id)){ if (STAGE_AV) startEmote(STAGE_AV, e.id); return; }
-            if (S.user.coins < e.price){ toast("Not enough Coins — play games to earn more (+5 per coin, +10 per win)."); return; }
-            S.user.coins -= e.price; recordSpend("Emote: " + e.name, e.price); S.user.ownedEmotes.push(e.id);
-            updateCoins(); saveProfile(); renderAvatar();
-            toast("You got the " + e.name + " emote!");
-            if (STAGE_AV) startEmote(STAGE_AV, e.id);
+            gotoShop36("anims");
           });
           emg.appendChild(b);
         });
@@ -7789,14 +8003,10 @@
           '<span style="color:var(--muted);font-size:.82rem;line-height:1.45">' + w.desc + '</span>' +
           (S.user.walkStyle===w.id ? '<span class="own">Equipped</span>' :
            ownedW ? '<span class="own">' + (!w.price ? "Free — tap to equip" : "Owned — tap to equip") + '</span>' :
-           priceTag(w.price));
+           shopHint36(w.price));
         b.addEventListener("click", function(){
           if (S.user.walkStyle === w.id) return;
-          if (!ownsWalk(w.id)){
-            if (S.user.coins < w.price){ toast("Not enough Coins — play games to earn more (+5 per coin, +10 per win)."); return; }
-            S.user.coins -= w.price; recordSpend("Walk: " + w.name, w.price); S.user.ownedWalks.push(w.id);
-            updateCoins(); toast("You got the " + w.name + " walk!");
-          }
+          if (!ownsWalk(w.id)){ gotoShop36("anims"); return; }
           S.user.walkStyle = w.id; STAGE_WALK = true; saveProfile(); renderAvatar();
         });
         wg.appendChild(b);
@@ -7804,8 +8014,9 @@
       /* the emote bars (stage + in-game) mirror what's owned */
       renderEmoteBars();
     }
-    /* shared clothing picker: buy with Coins, equip, or take off (one at a time) */
-    function clothGrid(gridEl, catalog, ownedList, curId, setFn, artFn){
+    /* shared clothing picker: equip or take off owned pieces (one at a
+       time); a piece you don't own opens the Shop on its tab (.36) */
+    function clothGrid(gridEl, catalog, ownedList, curId, setFn, artFn, stab36){
       if (!gridEl) return;
       gridEl.innerHTML = "";
       catalog.forEach(function(it){
@@ -7816,14 +8027,12 @@
           (curId===it.id && it.id!=="none" ? '<span class="own">Wearing — tap to take off</span>' :
            curId===it.id ? '<span class="own">Wearing</span>' :
            owned ? '<span class="own">Owned — tap to wear</span>' :
-           priceTag(it.price));
+           shopHint36(it.price));
         b.addEventListener("click", function(){
           if (it.id === "none"){ setFn("none"); renderAvatar(); return; }
           if (curId === it.id){ setFn("none"); renderAvatar(); toast(it.name + " taken off."); return; }
           if (owned){ setFn(it.id); renderAvatar(); return; }
-          if (S.user.coins < it.price){ toast("Not enough Coins — play games to earn more (+5 per coin, +10 per win)."); return; }
-          S.user.coins -= it.price; recordSpend("Item: " + it.name, it.price); ownedList.push(it.id); setFn(it.id);
-          updateCoins(); renderAvatar(); toast("You got the " + it.name + "!");
+          gotoShop36(stab36 || "shirts");
         });
         gridEl.appendChild(b);
       });
@@ -7841,13 +8050,11 @@
         b.innerHTML = '<span class="art">' + armorySVG(it.id) + '</span><span class="nm">' + it.name + '</span>' +
           (curId===it.id ? '<span class="own">Equipped — tap to remove</span>' :
            owned ? '<span class="own">Owned — tap to equip</span>' :
-           priceTag(it.price));
+           shopHint36(it.price));
         b.addEventListener("click", function(){
           if (equippedArmory(S.user, slot) === it.id){ unequipArmory(S.user, slot); renderAvatar(); toast(it.name + " removed."); return; }
           if (owned){ equipArmory(S.user, it); renderAvatar(); return; }
-          if (S.user.coins < it.price){ toast("Not enough Coins — play games to earn more (+5 per coin, +10 per win)."); return; }
-          S.user.coins -= it.price; recordSpend("Armory: " + it.name, it.price); S.user.ownedArmory.push(it.id); equipArmory(S.user, it);
-          updateCoins(); renderAvatar(); toast("You got the " + it.name + "!");
+          gotoShop36("armory");
         });
         gridEl.appendChild(b);
       });
@@ -7900,14 +8107,11 @@
         b.innerHTML = '<span class="art">' + accSVG(it.id) + '</span><span class="nm">' + it.name + '</span>' +
           (curId===it.id ? '<span class="own">Equipped — tap to remove</span>' :
            owned ? '<span class="own">Owned — tap to equip</span>' :
-           priceTag(it.price));
+           shopHint36(it.price));
         b.addEventListener("click", function(){
           if (equippedAcc(S.user, slot) === it.id){ unequipAcc(S.user, slot); saveProfile(); renderAvatar(); toast(it.name + " removed."); return; }
           if (owned){ equipAcc(S.user, it); saveProfile(); renderAvatar(); return; }
-          if (S.user.coins < it.price){ toast("Not enough Coins — play games to earn more (+5 per coin, +10 per win)."); return; }
-          S.user.coins -= it.price; recordSpend("Accessory: " + it.name, it.price); S.user.ownedAcc.push(it.id); equipAcc(S.user, it);
-          if (customById(it.id)) recordSale(it, S.user.name); /* .26: 70% creator payout for player-made accessories */
-          updateCoins(); saveProfile(); renderAvatar(); toast("You got the " + it.name + "!");
+          gotoShop36("accessories");
         });
         gridEl.appendChild(b);
       });
@@ -8143,7 +8347,27 @@
           onUnequip: function(){ S.user.hat = "none"; renderShop(); toast(h.name + " removed."); }
         }));
       });
-      customItems("hat").forEach(function(it){ hg.appendChild(customShopCard(it)); });
+      customItems("hat").forEach(function(it){ if (!it.removed) hg.appendChild(customShopCard(it)); });
+      /* .36: hairstyles sell here too (the Avatar page's Hair tab sends
+         buyers over); "No Hair" is free forever and stays off the shelf */
+      var hrG = $("shopHairGrid");
+      if (hrG){ hrG.innerHTML = "";
+        if (!Array.isArray(S.user.ownedHairs)) S.user.ownedHairs = ["bacon"];
+        HAIRS.forEach(function(h){
+          if (h.id === "none") return;
+          hrG.appendChild(shopCard({
+            artHTML: hairSVG(h.id), name: h.name, price: h.price || 0,
+            owned: ownsHair(h.id), equipped: S.user.hair === h.id,
+            onBuy: function(){
+              if (S.user.coins < (h.price || 0)) return;
+              S.user.coins -= (h.price || 0); recordSpend("Hair: " + h.name, h.price || 0); S.user.ownedHairs.push(h.id); S.user.hair = h.id;
+              updateCoins(); saveProfile(); renderShop(); toast("You got the " + h.name + " hair!");
+            },
+            onEquip: function(){ S.user.hair = h.id; saveProfile(); renderShop(); },
+            onUnequip: function(){ S.user.hair = "none"; saveProfile(); renderShop(); toast(h.name + " taken off — you're bald!"); }
+          }));
+        });
+      }
       /* faces */
       var fg2 = $("shopFaceGrid"); fg2.innerHTML = "";
       FACES.forEach(function(f){
@@ -8159,7 +8383,7 @@
           onUnequip: function(){ S.user.face = "smile"; renderShop(); toast("Back to the Smile face."); }
         }));
       });
-      customItems("face").forEach(function(it){ fg2.appendChild(customShopCard(it)); });
+      customItems("face").forEach(function(it){ if (!it.removed) fg2.appendChild(customShopCard(it)); });
       /* gear */
       var gg2 = $("shopGearGrid"); gg2.innerHTML = "";
       GEAR.forEach(function(g){
@@ -8175,7 +8399,7 @@
           onUnequip: function(){ S.user.gear = "none"; renderShop(); toast(g.name + " removed."); }
         }));
       });
-      customItems("gear").forEach(function(it){ gg2.appendChild(customShopCard(it)); });
+      customItems("gear").forEach(function(it){ if (!it.removed) gg2.appendChild(customShopCard(it)); });
       /* armory — armor slots (ownedArmory) + shields/weapons in the Gear slot */
       if (!S.user.ownedArmory) S.user.ownedArmory = [];
       [["helmet","shopArmHelmetGrid"],["chest","shopArmChestGrid"],["shoulders","shopArmShoulderGrid"],["gauntlets","shopArmGauntletGrid"],["boots","shopArmBootGrid"]].forEach(function(pair){
@@ -8226,7 +8450,7 @@
           onUnequip: function(){ S.user.shirt = "none"; renderShop(); toast(sh.name + " taken off."); }
         }));
       });
-      customItems("shirt").forEach(function(it){ sg2.appendChild(customShopCard(it)); });
+      customItems("shirt").forEach(function(it){ if (!it.removed) sg2.appendChild(customShopCard(it)); });
       /* pants */
       var pg2 = $("shopPantsGrid"); pg2.innerHTML = "";
       PANTS.forEach(function(pn){
@@ -8242,7 +8466,7 @@
           onUnequip: function(){ S.user.pants = "none"; renderShop(); toast(pn.name + " taken off."); }
         }));
       });
-      customItems("pants").forEach(function(it){ pg2.appendChild(customShopCard(it)); });
+      customItems("pants").forEach(function(it){ if (!it.removed) pg2.appendChild(customShopCard(it)); });
       /* t-shirts — decals for the front of the torso, layered over any shirt */
       var tg2 = $("shopTshirtGrid"); tg2.innerHTML = "";
       TSHIRTS.forEach(function(ts){
@@ -8258,7 +8482,7 @@
           onUnequip: function(){ S.user.tshirt = "none"; renderShop(); toast(ts.name + " taken off."); }
         }));
       });
-      customItems("tshirt").forEach(function(it){ tg2.appendChild(customShopCard(it)); });
+      customItems("tshirt").forEach(function(it){ if (!it.removed) tg2.appendChild(customShopCard(it)); });
       /* dresses & skirts — own slot, worn over the legs */
       var dg2 = $("shopDressGrid"); dg2.innerHTML = "";
       DRESSES.forEach(function(dr){
@@ -8281,6 +8505,7 @@
         if (!gridEl) return;
         gridEl.innerHTML = "";
         accBySlot(slot).forEach(function(it){
+          if (it.removed) return; /* .36: mod-removed player items leave the shelf; buyers keep theirs */
           gridEl.appendChild(shopCard({
             artHTML: accSVG(it.id), name: it.name, price: it.price,
             owned: S.user.ownedAcc.indexOf(it.id) >= 0, equipped: equippedAcc(S.user, slot) === it.id,
@@ -8380,8 +8605,9 @@
       }
       /* player-made — everything players designed, all in one place */
       var mg = $("shopMadeGrid"); mg.innerHTML = "";
-      CUSTOM_ITEMS.forEach(function(it){ mg.appendChild(customShopCard(it)); });
-      $("shopMadeEmpty").hidden = CUSTOM_ITEMS.length > 0;
+      var madeLive36 = CUSTOM_ITEMS.filter(function(it){ return !it.removed; });
+      madeLive36.forEach(function(it){ mg.appendChild(customShopCard(it)); });
+      $("shopMadeEmpty").hidden = madeLive36.length > 0;
     }
     /* ================= .26 CUSTOM AVATAR ITEMS — designer extras =================
        Jeffery: "make it so your able to make customized avatar items". The Create
@@ -9001,6 +9227,13 @@
       if (id === "heartshades") return open + headBg + '<g fill="' + col + '"><g transform="translate(19,22) scale(0.35)"><path d="M50 86 C18 64 12 46 12 33 C12 19 23 11 34 11 C43 11 49 16 50 25 C51 16 57 11 66 11 C77 11 88 19 88 33 C88 46 82 64 50 86 Z"/></g><g transform="translate(47,22) scale(0.35)"><path d="M50 86 C18 64 12 46 12 33 C12 19 23 11 34 11 C43 11 49 16 50 25 C51 16 57 11 66 11 C77 11 88 19 88 33 C88 46 82 64 50 86 Z"/></g></g><path d="M48 36 L52 36" stroke="' + col + '" stroke-width="5" stroke-linecap="round"/></svg>';
       if (id === "choker") return open + '<path d="M24 28 Q50 52 76 28" fill="none" stroke="' + col + '" stroke-width="10" stroke-linecap="round"/><path d="M50 42 L58 53 L50 66 L42 53 Z" fill="#e5484d" stroke="#ffffff" stroke-width="2"/></svg>';
       if (id === "sportband") return open + '<g fill="' + col + '"><rect x="14" y="38" width="28" height="24" rx="8"/><rect x="58" y="38" width="28" height="24" rx="8"/></g><g fill="#eef1f6"><rect x="14" y="47" width="28" height="5"/><rect x="58" y="47" width="28" height="5"/></g></svg>';
+      /* .36 furry pack — tails curl up behind, paws are paw prints */
+      if (id === "cattail") return open + '<path d="M50 92 Q30 70 38 44 Q44 24 62 26 Q74 28 72 40" fill="none" stroke="' + col + '" stroke-width="11" stroke-linecap="round"/><circle cx="71" cy="42" r="6" fill="' + (a.accent || "#f7c6dd") + '"/></svg>';
+      if (id === "dogtail") return open + '<path d="M46 90 Q34 62 48 40 Q56 28 68 30" fill="none" stroke="' + col + '" stroke-width="12" stroke-linecap="round"/><circle cx="68" cy="31" r="6.5" fill="' + (a.accent || "#c2a878") + '"/></svg>';
+      if (id === "wolftail") return open + '<path d="M50 88 Q62 64 56 40 Q52 24 62 16" fill="none" stroke="' + col + '" stroke-width="15" stroke-linecap="round"/><circle cx="62" cy="17" r="7" fill="' + (a.accent || "#e8e8e8") + '"/></svg>';
+      if (id === "foxtail") return open + '<path d="M48 92 Q28 66 40 42 Q50 22 68 28 Q82 33 78 48" fill="none" stroke="' + col + '" stroke-width="14" stroke-linecap="round"/><circle cx="78" cy="49" r="8" fill="' + (a.accent || "#eef1f6") + '"/></svg>';
+      if (id === "bunnytail") return open + '<g fill="' + col + '"><circle cx="50" cy="58" r="17"/><circle cx="38" cy="48" r="10"/><circle cx="62" cy="48" r="10"/><circle cx="50" cy="42" r="11"/></g><circle cx="44" cy="52" r="5" fill="' + (a.accent || "#f7c6dd") + '"/></svg>';
+      if (id === "catpaws" || id === "dogpaws") return open + '<g fill="' + col + '"><ellipse cx="30" cy="62" rx="13" ry="11"/><ellipse cx="70" cy="62" rx="13" ry="11"/></g><g fill="' + (a.accent || "#e56bb1") + '"><circle cx="21" cy="46" r="4.5"/><circle cx="31" cy="42" r="4.5"/><circle cx="40" cy="47" r="4.5"/><circle cx="61" cy="46" r="4.5"/><circle cx="70" cy="42" r="4.5"/><circle cx="79" cy="47" r="4.5"/><ellipse cx="30" cy="64" rx="6" ry="5"/><ellipse cx="70" cy="64" rx="6" ry="5"/></g></svg>';
       /* .25: slot-generic icon for newer accessories in their own color */
       if (a.slot === "face") return open + headBg + '<rect x="22" y="38" width="56" height="17" rx="7" fill="' + col + '"/><rect x="28" y="42" width="18" height="5" rx="2.5" fill="#5b6b8c"/></svg>';
       if (a.slot === "ears") return open + '<g fill="none" stroke="' + col + '" stroke-width="5"><circle cx="30" cy="52" r="14"/><circle cx="70" cy="52" r="14"/></g></svg>';
@@ -9011,9 +9244,9 @@
       return open + '<g fill="' + col + '"><path d="M18 66 L18 44 Q18 30 29 30 Q40 30 40 44 L40 66 Z"/><path d="M60 66 L60 44 Q60 30 71 30 Q82 30 82 44 L82 66 Z"/></g><g fill="#eef1f6"><rect x="16" y="62" width="26" height="10" rx="4"/><rect x="58" y="62" width="26" height="10" rx="4"/></g></svg>';
     }
     var GEAR_PRIMARY_SVG = { sword:"#dbe2f5", shield:"#0b7fd4", wings:"#e8e8e8", balloon:"#e5484d", kite_shield:"#0b7fd4", tower_shield:"#5b6b8c", battle_axe:"#dbe2f5", war_hammer:"#8f9bb0", katana:"#dbe2f5", trident:"#39c2e8", archer_bow:"#7a4a21", magic_staff:"#8b4fa8", guitar:"#f2780c", umbrella:"#e5484d", lantern:"#f5b301", blaster:"#39c2e8", slingshot:"#7a4a21", crossbow:"#8a5a2b", spear:"#dbe2f5", battle_hammer:"#f5b301", dual_daggers:"#39c2e8" };
-    var HAT_PRIMARY_SVG = { cap:"#e5484d", beanie:"#0b7fd4", cone:"#f2780c", tophat:"#23252b", catears:"#e56bb1", horns:"#e5484d", halo:"#f5b301", party:"#8b4fa8", flower:"#e56bb1", headphones:"#23252b", pirate:"#23252b", wizard:"#274e8c", crown:"#f5b301", bow:"#e5484d", headband:"#e56bb1", sombrero:"#ecd28a", chef:"#eef1f6", antlers:"#7a4a21", propeller:"#0b7fd4", tiara:"#b26ae0", santa:"#e5484d" };
+    var HAT_PRIMARY_SVG = { cap:"#e5484d", beanie:"#0b7fd4", cone:"#f2780c", tophat:"#23252b", catears:"#e56bb1", horns:"#e5484d", halo:"#f5b301", party:"#8b4fa8", flower:"#e56bb1", headphones:"#23252b", pirate:"#23252b", wizard:"#274e8c", crown:"#f5b301", bow:"#e5484d", headband:"#e56bb1", sombrero:"#ecd28a", chef:"#eef1f6", antlers:"#7a4a21", propeller:"#0b7fd4", tiara:"#b26ae0", santa:"#e5484d", dogears:"#7a4a21", wolfears:"#8f9bb0", foxears:"#f2780c", bunnyears:"#e56bb1", bearears:"#8a5a2b" };
     var GEAR_PRIMARY_3D = { sword:0xdbe2f5, shield:0x0b7fd4, wings:0xeef1f6, balloon:0xe5484d, kite_shield:0x0b7fd4, tower_shield:0x5b6b8c, battle_axe:0xdbe2f5, war_hammer:0x8f9bb0, katana:0xdbe2f5, trident:0x39c2e8, archer_bow:0x7a4a21, magic_staff:0x8b4fa8, guitar:0xf2780c, umbrella:0xe5484d, lantern:0xf5b301, blaster:0x39c2e8, slingshot:0x7a4a21, crossbow:0x8a5a2b, spear:0xdbe2f5, battle_hammer:0xf5b301, dual_daggers:0x39c2e8 };
-    var HAT_PRIMARY_3D = { cap:0xe5484d, beanie:0x0b7fd4, cone:0xf2780c, tophat:0x23252b, catears:0xe56bb1, horns:0xe5484d, halo:0xf5b301, party:0x8b4fa8, flower:0xe56bb1, headphones:0x23252b, pirate:0x23252b, wizard:0x274e8c, crown:0xf5b301, bow:0xe5484d, headband:0xe56bb1, sombrero:0xecd28a, chef:0xeef1f6, antlers:0x7a4a21, propeller:0x0b7fd4, tiara:0xb26ae0, santa:0xe5484d };
+    var HAT_PRIMARY_3D = { cap:0xe5484d, beanie:0x0b7fd4, cone:0xf2780c, tophat:0x23252b, catears:0xe56bb1, horns:0xe5484d, halo:0xf5b301, party:0x8b4fa8, flower:0xe56bb1, headphones:0x23252b, pirate:0x23252b, wizard:0x274e8c, crown:0xf5b301, bow:0xe5484d, headband:0xe56bb1, sombrero:0xecd28a, chef:0xeef1f6, antlers:0x7a4a21, propeller:0x0b7fd4, tiara:0xb26ae0, santa:0xe5484d, dogears:0x7a4a21, wolfears:0x8f9bb0, foxears:0xf2780c, bunnyears:0xe56bb1, bearears:0x8a5a2b };
     function gearSVG(id){
       var gdef = gearById(id);
       if (gdef.shape){ var gout = gearSVG(gdef.shape), gprim = GEAR_PRIMARY_SVG[gdef.shape]; if (gprim && gdef.color) gout = gout.split(gprim).join(gdef.color); return gout; }
@@ -9066,6 +9299,9 @@
       else if (id==="angryface") inner = '<path d="M29 30 L46 40 M71 30 L54 40" stroke="' + ink + '" stroke-width="5" stroke-linecap="round"/><circle cx="38" cy="48" r="5" fill="' + ink + '"/><circle cx="62" cy="48" r="5" fill="' + ink + '"/><path d="M36 74 Q50 62 64 74" stroke="' + ink + '" stroke-width="4.5" fill="none" stroke-linecap="round"/>';
       else if (id==="dizzy") inner = '<path d="M31 36 L45 50 M45 36 L31 50 M55 36 L69 50 M69 36 L55 50" stroke="' + ink + '" stroke-width="4.5" stroke-linecap="round"/><path d="M32 70 Q41 62 50 70 Q59 78 68 70" stroke="' + ink + '" stroke-width="4.5" fill="none" stroke-linecap="round"/>';
       else if (id==="catface") inner = eye + '<path d="M42 62 Q46 58 50 62 Q54 58 58 62" stroke="' + ink + '" stroke-width="4" fill="none" stroke-linecap="round"/><g stroke="' + ink + '" stroke-width="3" stroke-linecap="round"><line x1="14" y1="52" x2="28" y2="55"/><line x1="14" y1="64" x2="28" y2="62"/><line x1="86" y1="52" x2="72" y2="55"/><line x1="86" y1="64" x2="72" y2="62"/></g>';
+      /* .36 furry faces: a muzzle, nose and tongue / fangs over the standard eyes */
+      else if (id==="dogface") inner = eye + '<ellipse cx="50" cy="68" rx="21" ry="15" fill="#e8dcc3"/><ellipse cx="50" cy="60" rx="8" ry="6" fill="' + ink + '"/><path d="M50 66 L50 72 M50 72 Q42 79 36 73 M50 72 Q58 79 64 73" stroke="' + ink + '" stroke-width="3.5" fill="none" stroke-linecap="round"/><rect x="44" y="76" width="12" height="13" rx="5" fill="#e56bb1"/><ellipse cx="24" cy="34" rx="7" ry="11" fill="#7a4a21"/><ellipse cx="76" cy="34" rx="7" ry="11" fill="#7a4a21"/>';
+      else if (id==="wolfface") inner = '<path d="M29 32 L46 40 M71 32 L54 40" stroke="' + ink + '" stroke-width="4.5" stroke-linecap="round"/>' + eye + '<ellipse cx="50" cy="69" rx="20" ry="14" fill="#c9cfda"/><ellipse cx="50" cy="61" rx="7.5" ry="5.5" fill="' + ink + '"/><path d="M34 74 Q50 82 66 74" stroke="' + ink + '" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M38 76 L41 84 L44 77 Z" fill="#ffffff"/><path d="M56 77 L59 84 L62 76 Z" fill="#ffffff"/>';
       else inner = eye + '<ellipse cx="50" cy="66" rx="7" ry="9" fill="' + ink + '"/>';
       return '<svg class="face-art" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="84" height="84" rx="14" fill="#f5cd30"/>' + inner + '</svg>';
     }
@@ -9099,6 +9335,12 @@
       else if (id==="frog") top = '<path d="M26 52 A24 24 0 0 1 74 52 Z" fill="#3f9e4d"/><circle cx="34" cy="26" r="9" fill="#3f9e4d"/><circle cx="66" cy="26" r="9" fill="#3f9e4d"/><circle cx="34" cy="26" r="5.5" fill="#ffffff"/><circle cx="66" cy="26" r="5.5" fill="#ffffff"/><circle cx="34" cy="27" r="2.8" fill="#17181c"/><circle cx="66" cy="27" r="2.8" fill="#17181c"/><path d="M40 44 Q50 50 60 44" stroke="#2e6b34" stroke-width="3.5" fill="none" stroke-linecap="round"/>';
       else if (id==="bucket") top = '<path d="M30 50 L34 22 Q50 14 66 22 L70 50 Z" fill="#3f9e4d"/><ellipse cx="50" cy="50" rx="34" ry="7" fill="#35793d"/><rect x="33" y="38" width="34" height="6" fill="#f5b301"/>';
       else if (id==="cowboy") top = '<ellipse cx="50" cy="50" rx="44" ry="9" fill="#7a4a21"/><path d="M30 50 L34 26 Q50 34 66 26 L70 50 Q50 42 30 50 Z" fill="#8a5a2b"/><rect x="32" y="42" width="36" height="6" fill="#5f3713"/>';
+      /* .36 furry pack ears */
+      else if (id==="dogears") top = '<path d="M28 50 Q10 44 12 22 Q26 22 34 38 Q36 48 28 50 Z" fill="#7a4a21"/><path d="M72 50 Q90 44 88 22 Q74 22 66 38 Q64 48 72 50 Z" fill="#7a4a21"/><path d="M27 45 Q19 41 20 29 Q27 30 30 39 Z" fill="#c2a878"/><path d="M73 45 Q81 41 80 29 Q73 30 70 39 Z" fill="#c2a878"/><path d="M28 52 A24 22 0 0 1 72 52 Z" fill="#5f3713"/>';
+      else if (id==="wolfears") top = '<path d="M27 52 L24 10 L44 34 Z" fill="#8f9bb0"/><path d="M73 52 L76 10 L56 34 Z" fill="#8f9bb0"/><path d="M29 44 L28 24 L39 35 Z" fill="#e8e8e8"/><path d="M71 44 L72 24 L61 35 Z" fill="#e8e8e8"/>';
+      else if (id==="foxears") top = '<path d="M27 52 L25 8 L46 32 Z" fill="#f2780c"/><path d="M73 52 L75 8 L54 32 Z" fill="#f2780c"/><path d="M25 8 L29 22 L38 26 Z" fill="#23252b"/><path d="M75 8 L71 22 L62 26 Z" fill="#23252b"/><path d="M30 44 L30 27 L41 36 Z" fill="#eef1f6"/><path d="M70 44 L70 27 L59 36 Z" fill="#eef1f6"/>';
+      else if (id==="bunnyears") top = '<rect x="29" y="2" width="13" height="48" rx="6.5" fill="#e56bb1" transform="rotate(-7 35 50)"/><rect x="58" y="2" width="13" height="48" rx="6.5" fill="#e56bb1" transform="rotate(7 65 50)"/><rect x="33" y="10" width="6" height="32" rx="3" fill="#f7c6dd" transform="rotate(-7 35 50)"/><rect x="61" y="10" width="6" height="32" rx="3" fill="#f7c6dd" transform="rotate(7 65 50)"/>';
+      else if (id==="bearears") top = '<circle cx="28" cy="34" r="13" fill="#8a5a2b"/><circle cx="72" cy="34" r="13" fill="#8a5a2b"/><circle cx="28" cy="34" r="6.5" fill="#c2a878"/><circle cx="72" cy="34" r="6.5" fill="#c2a878"/>';
       return base + top + '</svg>';
     }
 
@@ -9227,6 +9469,28 @@
         g.lineWidth = 7; g.beginPath();
         g.moveTo(18,130); g.lineTo(58,140); g.moveTo(18,158); g.lineTo(58,152);
         g.moveTo(238,130); g.lineTo(198,140); g.moveTo(238,158); g.lineTo(198,152); g.stroke();
+      } else if (faceId==="dogface"){
+        /* .36: floppy ear patches, a cream muzzle, dark nose and a happy tongue */
+        eye(88,100); eye(168,100);
+        g.fillStyle = "#7a4a21";
+        g.beginPath(); g.ellipse(34,84,17,28,0.25,0,7); g.fill();
+        g.beginPath(); g.ellipse(222,84,17,28,-0.25,0,7); g.fill();
+        g.fillStyle = "#e8dcc3"; g.beginPath(); g.ellipse(128,172,54,38,0,0,7); g.fill();
+        g.fillStyle = ink; g.beginPath(); g.ellipse(128,152,20,14,0,0,7); g.fill();
+        g.lineWidth = 9; g.beginPath(); g.moveTo(128,166); g.lineTo(128,180); g.stroke();
+        g.beginPath(); g.arc(104,176,24,0.2,Math.PI-0.7); g.stroke(); g.beginPath(); g.arc(152,176,24,Math.PI+0.7,Math.PI*2-0.2); g.stroke();
+        g.fillStyle = "#e56bb1"; g.beginPath(); g.roundRect(114,188,28,32,10); g.fill(); g.fillStyle = ink;
+      } else if (faceId==="wolfface"){
+        /* .36: stern brows, a gray muzzle, dark nose and two little fangs */
+        g.lineWidth = 12; g.beginPath(); g.moveTo(62,72); g.lineTo(114,94); g.moveTo(194,72); g.lineTo(142,94); g.stroke();
+        eye(88,112); eye(168,112);
+        g.fillStyle = "#c9cfda"; g.beginPath(); g.ellipse(128,174,50,36,0,0,7); g.fill();
+        g.fillStyle = ink; g.beginPath(); g.ellipse(128,156,18,13,0,0,7); g.fill();
+        g.lineWidth = 9; g.beginPath(); g.arc(128,168,42,0.35,Math.PI-0.35); g.stroke();
+        g.fillStyle = "#ffffff";
+        g.beginPath(); g.moveTo(94,192); g.lineTo(106,192); g.lineTo(100,210); g.closePath(); g.fill();
+        g.beginPath(); g.moveTo(150,192); g.lineTo(162,192); g.lineTo(156,210); g.closePath(); g.fill();
+        g.fillStyle = ink;
       } else { eye(88,100); eye(168,100); smile(112); }
       var tex = new THREE.CanvasTexture(c); return tex;
     }
@@ -9641,39 +9905,24 @@
       var pantsTex = (pantsDef && pantsDef.base) ? pantsTexture(pantsDef, c.head) : null;
       function legMesh(x, sty){
         var stLeg = BODY_PART_STYLES[sty] || BODY_PART_STYLES.classic;
-        var mat = korblox ? new THREE.MeshLambertMaterial({ color: 0x5e3a7a })
-          : (pantsTex && sty === "classic") ? new THREE.MeshLambertMaterial({ map: pantsTex })
+        var mat = (pantsTex && sty === "classic") ? new THREE.MeshLambertMaterial({ map: pantsTex })
           : new THREE.MeshLambertMaterial({ color: stLeg.legs || c.legs }); /* missing legs key -> player's own color */
         var m = new THREE.Mesh(new THREE.BoxGeometry(legW, legH, legD), mat);
         m.position.set(x, legH, 0);
         m.geometry.translate(0, -legH/2, 0);
-        if (korblox){
-          /* .25: a cyan trim band at the top of each muted-purple leg, and a
-             translucent light-blue foot block at the bottom */
-          var trim = new THREE.Mesh(new THREE.BoxGeometry(legW + 0.03, 0.07, legD + 0.03),
-            new THREE.MeshLambertMaterial({ color: 0x19d3ff, emissive: 0x0a5a70 }));
-          trim.position.set(0, -0.055, 0);
-          m.add(trim);
-          var foot = new THREE.Mesh(new THREE.BoxGeometry(legW + 0.08, 0.16, legD + 0.12),
-            new THREE.MeshLambertMaterial({ color: 0x9fd8ff, transparent: true, opacity: 0.6 }));
-          foot.position.set(0, -legH + 0.08, 0.03);
-          m.add(foot);
-        }
         return m;
       }
-      var legL = legMesh(-legX, BP.legL);
-      var legR = legMesh( legX, BP.legR);
-      if (korblox){
-        /* .25: floating legs — shorter and dropped further, so a clear gap
-           opens between the leg tops and the bottom of the torso; the
-           translucent light-blue feet stay on the ground */
-        legL.scale.y = 0.68; legR.scale.y = 0.68;
-        legL.position.y = legH * 0.68; legR.position.y = legH * 0.68;
-      }
+      /* .36: Korblox has NO legs at all — no leg meshes, no feet; the body
+         simply ends at the torso and the avatar hovers above the ground.
+         Whichever leg parts are picked stay hidden while Korblox is worn. */
+      var legL = korblox ? null : legMesh(-legX, BP.legL);
+      var legR = korblox ? null : legMesh( legX, BP.legR);
       var shirtDef = shirtById(look.shirt || "none");
       var torso;
       if (korblox){
-        torso = box(torsoW,torsoH,torsoD, 0x9aa3b0, 0, torsoY, 0); /* .25: silver/gray plate armor */
+        /* .36: a picked torso part style recolors the Deathspeaker plate —
+           Classic keeps the silver plate (.25) */
+        torso = box(torsoW,torsoH,torsoD, BP.torso === "classic" ? 0x9aa3b0 : (BST("torso").torso || 0x9aa3b0), 0, torsoY, 0);
       } else if (shirtDef && shirtDef.base){
         torso = new THREE.Mesh(new THREE.BoxGeometry(torsoW, torsoH, torsoD),
           new THREE.MeshLambertMaterial({ map: shirtTexture(shirtDef) }));
@@ -9690,7 +9939,9 @@
         /* .25: dark gray arms, black hands with cyan claw tips, spiked gray
            pauldrons with cyan tips, cyan claw spikes on the forearms */
         [armL, armR].forEach(function(arm, ai){
-          arm.material.color.setHex(0x3a3f4a);
+          /* .36: a picked arm part style keeps its own color on the
+             Deathspeaker arm — only Classic arms take the dark gray */
+          if ((ai === 0 ? BP.armL : BP.armR) === "classic") arm.material.color.setHex(0x3a3f4a);
           var hand = new THREE.Mesh(new THREE.BoxGeometry(armW * 0.9, 0.16, armD * 0.95),
             new THREE.MeshLambertMaterial({ color: 0x17181c }));
           hand.position.set(0, -0.78, 0); arm.add(hand);
@@ -9721,7 +9972,7 @@
       headPivot.scale.setScalar(P.head);
       var head = null, face = null;
       if (!headless){
-        head = box(0.66 * (BST("head").w || 1),0.62,0.62, korblox ? 0x1b1c21 : (BP.head === "classic" ? c.head : BST("head").head), 0, 0, 0);
+        head = box(0.66 * (BST("head").w || 1),0.62,0.62, korblox ? (BP.head === "classic" ? 0x1b1c21 : (BST("head").head || 0x1b1c21)) : (BP.head === "classic" ? c.head : BST("head").head), 0, 0, 0); /* .36: a picked head part style recolors the Deathspeaker head too */
         if (korblox){
           /* .25: skull face — dark head, glowing cyan eyes and cyan nose slits,
              no normal face plane at all */
@@ -9749,7 +10000,8 @@
           headPivot.add(head, face);
         }
       }
-      grp.add(legL, legR, torso, armL, armR, headPivot);
+      if (legL && legR) grp.add(legL, legR); /* .36: Korblox floats — no legs are added at all */
+      grp.add(torso, armL, armR, headPivot);
       if (korblox){
         /* .25 Deathspeaker: white swirl/ribcage patterns on the silver plate,
            a central HEXAGONAL CYAN gem (never red), black horns tipped cyan,
@@ -10074,6 +10326,27 @@
           var tip = M(new THREE.ConeGeometry(0.045, 0.12, 4), bk.accent, dx, R.torsoY + 0.68, -(R.torsoD / 2) - 0.15, R.grp, 0x330000);
           tip.rotation.y = Math.PI / 4;
         });
+      } else if (bkId === "cattail" || bkId === "dogtail" || bkId === "wolftail" || bkId === "foxtail" || bkId === "bunnytail"){
+        /* .36 furry tails — chained segments curving up behind the torso,
+           out of the lower back; the bunny tail is just a fluffy puff */
+        var bz = -(R.torsoD / 2);
+        if (bkId === "bunnytail"){
+          M(new THREE.SphereGeometry(0.14, 10, 8), bk.color, 0, R.torsoY - 0.28, bz - 0.13, R.grp);
+          M(new THREE.SphereGeometry(0.09, 8, 8), bk.color, 0.08, R.torsoY - 0.18, bz - 0.12, R.grp);
+          M(new THREE.SphereGeometry(0.08, 8, 8), bk.accent || "#f7c6dd", -0.05, R.torsoY - 0.24, bz - 0.2, R.grp);
+        } else {
+          var thick = bkId === "wolftail" ? 0.13 : bkId === "foxtail" ? 0.12 : bkId === "dogtail" ? 0.1 : 0.07;
+          var segs = bkId === "wolftail"
+            ? [[0, -0.3, -0.1], [0.02, -0.08, -0.2], [0.03, 0.16, -0.24], [0.03, 0.36, -0.22]]
+            : bkId === "dogtail"
+            ? [[0, -0.3, -0.1], [0.03, -0.1, -0.2], [0.06, 0.12, -0.24], [0.08, 0.3, -0.22]]
+            : [[0, -0.3, -0.1], [0, -0.06, -0.19], [0, 0.18, -0.23], [0, 0.4, -0.2]];
+          segs.forEach(function(sg, si){
+            var last = si === segs.length - 1;
+            var sm = M(new THREE.SphereGeometry(thick * (last ? 0.95 : 1 + si * 0.08), 10, 8), (last && bkId === "foxtail") ? (bk.accent || "#eef1f6") : bk.color, sg[0], R.torsoY + sg[1], bz + sg[2], R.grp);
+            sm.scale.set(1, 1.25, 1);
+          });
+        }
       }
       var hv = accById(look.accHands || "none");
       var hvId = hv.shape || hv.id;
@@ -10097,6 +10370,17 @@
           var bd = M(new THREE.TorusGeometry(0.15, 0.05, 8, 20), hv.color, 0, -0.45, 0, arm);
           bd.rotation.x = Math.PI / 2;
           bd.scale.set(R.armThickF || 1, R.armThickF || 1, 1);
+        });
+      } else if (hvId === "catpaws" || hvId === "dogpaws"){
+        /* .36: a round furry paw over each hand, with little toe beans
+           riding on the front of the fist */
+        [R.armL, R.armR].forEach(function(arm){
+          var pw = M(new THREE.SphereGeometry(0.21, 12, 10), hv.color, 0, -0.68, 0, arm);
+          pw.scale.set(R.armThickF || 1, 1.05, R.armThickF || 1);
+          [-0.09, 0, 0.09].forEach(function(dx){
+            M(new THREE.SphereGeometry(0.045, 8, 8), hv.accent || "#e56bb1", dx, -0.6, 0.17, arm);
+          });
+          M(new THREE.SphereGeometry(0.06, 8, 8), hv.accent || "#e56bb1", 0, -0.74, 0.18, arm);
         });
       }
     }
@@ -10964,6 +11248,50 @@
         M(new THREE.CylinderGeometry(0.78, 0.82, 0.07, 20), "#7a4a21", 0, 2.29, 0);
         var cbw = M(new THREE.SphereGeometry(0.42, 18, 10, 0, Math.PI*2, 0, Math.PI/2), "#8a5a2b", 0, 2.28, 0); cbw.scale.z = 0.92;
         M(new THREE.CylinderGeometry(0.43, 0.45, 0.1, 18), "#5f3713", 0, 2.32, 0);
+      } else if (id==="dogears"){
+        /* .36: floppy ears that fold down over the sides of the head */
+        [-1, 1].forEach(function(sd){
+          var de = M(new THREE.BoxGeometry(0.17, 0.46, 0.09), "#7a4a21", sd * 0.3, 2.36, 0);
+          de.rotation.z = sd * 0.95;
+          var dt2 = M(new THREE.SphereGeometry(0.1, 8, 8), "#7a4a21", sd * 0.44, 2.18, 0);
+          var di = M(new THREE.BoxGeometry(0.09, 0.3, 0.03), "#c2a878", sd * 0.33, 2.34, 0.05);
+          di.rotation.z = sd * 0.95;
+        });
+        M(new THREE.BoxGeometry(0.58, 0.09, 0.24), "#5f3713", 0, 2.33, 0);
+      } else if (id==="wolfears"){
+        /* .36: tall pointed ears, pale inner ear */
+        [-1, 1].forEach(function(sd){
+          var we = M(new THREE.ConeGeometry(0.15, 0.52, 4), "#8f9bb0", sd * 0.23, 2.52, 0);
+          we.rotation.y = Math.PI / 4; we.rotation.z = -sd * 0.1;
+          var wi = M(new THREE.ConeGeometry(0.08, 0.3, 4), "#e8e8e8", sd * 0.23, 2.48, 0.07);
+          wi.rotation.y = Math.PI / 4; wi.rotation.z = -sd * 0.1;
+        });
+      } else if (id==="foxears"){
+        /* .36: pointed ears with dark tips and a pale inner ear */
+        [-1, 1].forEach(function(sd){
+          var fe = M(new THREE.ConeGeometry(0.17, 0.48, 4), "#f2780c", sd * 0.24, 2.5, 0);
+          fe.rotation.y = Math.PI / 4; fe.rotation.z = -sd * 0.08;
+          var ft = M(new THREE.ConeGeometry(0.09, 0.2, 4), "#23252b", sd * 0.26, 2.68, 0);
+          ft.rotation.y = Math.PI / 4; ft.rotation.z = -sd * 0.08;
+          var fi2 = M(new THREE.ConeGeometry(0.09, 0.28, 4), "#eef1f6", sd * 0.24, 2.46, 0.08);
+          fi2.rotation.y = Math.PI / 4; fi2.rotation.z = -sd * 0.08;
+        });
+      } else if (id==="bunnyears"){
+        /* .36: long upright ears with a pale inner strip */
+        [-1, 1].forEach(function(sd){
+          var be = M(new THREE.BoxGeometry(0.13, 0.58, 0.06), "#e56bb1", sd * 0.16, 2.62, 0);
+          be.rotation.z = -sd * 0.12;
+          var bi = M(new THREE.BoxGeometry(0.06, 0.4, 0.03), "#f7c6dd", sd * 0.19, 2.62, 0.04);
+          bi.rotation.z = -sd * 0.12;
+        });
+      } else if (id==="bearears"){
+        /* .36: round ears with a tan inner circle */
+        [-1, 1].forEach(function(sd){
+          var br3 = M(new THREE.SphereGeometry(0.14, 10, 8), "#8a5a2b", sd * 0.27, 2.44, 0);
+          br3.scale.set(1, 1, 0.55);
+          var bri = M(new THREE.SphereGeometry(0.075, 8, 8), "#c2a878", sd * 0.27, 2.44, 0.06);
+          bri.scale.set(1, 1, 0.4);
+        });
       }
       return g.children.length ? g : null;
     }
@@ -11671,6 +11999,7 @@
       opts = opts || {};
       if (!S.user){ S.browsing = false; toast("Log in or sign up to play — your progress saves online."); show("auth"); return; }
       if (S.user.banned){ toast("🚫 Your account is banned, so you can't play games right now. If you think this is a mistake, ask the owner to unban you."); return; }
+      if (typeof isTimedBanned36 === "function" && isTimedBanned36(S.user)){ show("modnotice"); return; } /* .36: a timed ban blocks play too — the notice page explains */
       if (S.user.deactivated){ toast("Your account is deactivated — reactivate it to play games again."); return; }
       if (game.visibility === "private" && game.author !== S.user.name){ toast("🔒 This game is private — only its creator can play it."); return; }
       if (!window.THREE){ toast("3D failed to load — check your connection and try again."); return; }
@@ -21235,6 +21564,19 @@
         })
         .catch(function(){ box.innerHTML = '<p class="prof-note" style="margin:0">Search hiccup — try again.</p>'; });
     });
+    /* .36: player-card inventory tabs — a clicked category shows ONLY that
+       category; "All" is the full grouped inventory the card opens on */
+    var cardInvLook36 = null, cardInvTab36 = "all";
+    function renderPlayerInv36(){
+      var host = $("playerInv"); if (!host) return;
+      host.innerHTML = "";
+      document.querySelectorAll("#playerInvTabs [data-cinv]").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-cinv") === cardInvTab36); });
+      if (!cardInvLook36) return;
+      host.appendChild(cardInvTab36 === "all" ? fullInventoryNode32(cardInvLook36) : invCategoryNode32(cardInvLook36, cardInvTab36));
+    }
+    document.querySelectorAll("#playerInvTabs [data-cinv]").forEach(function(b){
+      b.addEventListener("click", function(){ cardInvTab36 = b.getAttribute("data-cinv"); renderPlayerInv36(); });
+    });
     /* a real player's profile card, opened from the friends list */
     var currentPlayerUid = null, currentPlayerName = "";
     function openPlayerCard(fuid, fallbackName){
@@ -21254,7 +21596,8 @@
         $("playerMade").textContent = "Cosmetics made: " + (made.length ? made.map(function(it){ return it.name; }).join(", ") : "none yet.");
         $("playerMessage").hidden = !isFriendUid(fuid);
         $("playerRemove").hidden = !isFriendUid(fuid);
-        var pInv32 = $("playerInv"); if (pInv32){ pInv32.innerHTML = ""; pInv32.appendChild(fullInventoryNode32(look)); }
+        cardInvLook36 = look; cardInvTab36 = "all"; /* .36: full inventory first; the card's tabs filter it */
+        renderPlayerInv36();
         $("playerModal").hidden = false;
         if (FB.ok) FB.db.collection("places").where("ownerUid", "==", fuid).where("published", "==", true).get()
           .then(function(snap){
@@ -21816,6 +22159,9 @@
         $("admAnnState").textContent = d.message ? "Announcement showing: “" + d.message + "”" : "No announcement showing.";
         if (d.message && !$("admAnnMsg").value) $("admAnnMsg").value = d.message;
       }).catch(function(){ $("admAnnState").textContent = "Couldn't load the current state."; });
+      admConfirm36 = null; /* .36: moderation lists + live timed bans */
+      renderAdminMod36();
+      admLoadTimedBans36();
     }
     function closeAdmin(){ $("adminModal").hidden = true; }
     $("btnAdmin").addEventListener("click", openAdmin);
@@ -21881,6 +22227,187 @@
     }
     $("admAnnSet").addEventListener("click", function(){ admAnnAction(false); });
     $("admAnnClear").addEventListener("click", function(){ admAnnAction(true); });
+
+    /* ================= .36 Timed bans + the removal notice page =================
+       Removing another player's published game or created item (below)
+       writes two things onto the creator's profile doc: modRemoval (what
+       was removed — shown on the notice page) and bannedUntil (now + 1
+       hour). The ban is separate from the permanent `banned` flag: show()
+       forces a timed-banned user onto the notice page, the game-join path
+       refuses them, and the ban lifts itself when the clock passes
+       bannedUntil — no unban needed. */
+    function isTimedBanned36(u){ return !!u && (u.bannedUntil || 0) > Date.now(); }
+    function fmtLeft36(ms){
+      var s = Math.max(0, Math.ceil(ms / 1000));
+      var m = Math.floor(s / 60), ss = s % 60;
+      if (m >= 60) return Math.floor(m / 60) + " h " + (m % 60) + " min";
+      return m + " min " + (ss < 10 ? "0" : "") + ss + " s";
+    }
+    var modNoticeTimer36 = null;
+    function renderModNotice36(){
+      var u = S.user; if (!u) return;
+      var mr = u.modRemoval || {};
+      var kEl = $("modNoticeKind"); if (kEl) kEl.textContent = mr.kind === "game" ? "game" : "item";
+      var nEl = $("modNoticeName"); if (nEl) nEl.textContent = "“" + (mr.name || "—") + "”";
+      var leftEl = $("modNoticeLeft");
+      function tick(){
+        if (!S.user){ if (modNoticeTimer36){ clearInterval(modNoticeTimer36); modNoticeTimer36 = null; } return; }
+        var left = (S.user.bannedUntil || 0) - Date.now();
+        if (left <= 0){
+          if (modNoticeTimer36){ clearInterval(modNoticeTimer36); modNoticeTimer36 = null; }
+          toast("⏱️ Your 1-hour ban is over — welcome back!");
+          show("home");
+          return;
+        }
+        if (leftEl) leftEl.textContent = fmtLeft36(left);
+      }
+      tick();
+      if (!modNoticeTimer36) modNoticeTimer36 = setInterval(tick, 1000);
+    }
+    /* a timed ban that lands mid-session is caught here too (the profile
+       snapshot refreshes S.user, then the next check routes to the notice) */
+    setInterval(function(){
+      if (S.user && isTimedBanned36(S.user) && !isOwnerUid(S.user.uid)){
+        var av = document.querySelector(".view.active");
+        if (!av || av.id !== "view-modnotice") show("modnotice");
+      }
+    }, 15000);
+
+    /* ================= .36 Admin moderation — remove published content =================
+       Games are deleted from the places collection (gone from discovery
+       for everyone). Items are tombstoned (removed:true) instead of
+       hard-deleted, so the item leaves every Shop shelf and can't be
+       bought again, while players who already bought it keep their copy —
+       their owned lists resolve through the same catalog data. Both flows
+       use the app's normal Firestore paths; if the deployed rules refuse
+       the write, the panel says so plainly and nothing is punished. */
+    var admConfirm36 = null; /* { kind, id } — the row waiting on its Confirm tap */
+    function admPunish36(creatorUid, kind, name){
+      if (!creatorUid || isOwnerUid(creatorUid) || (typeof isBotUid === "function" && isBotUid(creatorUid))) return Promise.resolve(false);
+      var until = Date.now() + 60 * 60 * 1000; /* exactly 1 hour from the removal */
+      return FB.db.collection("profiles").doc(creatorUid).update({
+        bannedUntil: until,
+        modRemoval: { kind: kind, name: name, at: Date.now() },
+        timedBanBy: S.user ? S.user.name : ""
+      }).then(function(){ return true; });
+    }
+    function admModRow36(kind, obj){
+      var title = obj.name || "Untitled";
+      var byline = kind === "game" ? (obj.author || "player") : (obj.creator || "player");
+      var cuid = kind === "game" ? (obj.ownerUid || "") : (obj.creatorUid || "");
+      var mine = !!cuid && isOwnerUid(cuid);
+      var row = document.createElement("div");
+      row.style.cssText = "display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;padding:.45rem 0;border-bottom:1px solid var(--line)";
+      var info = document.createElement("div");
+      info.style.cssText = "flex:1;min-width:180px;text-align:left;line-height:1.45";
+      info.innerHTML = "<b>" + esc(title) + "</b> <span style=\"color:var(--muted)\">by " + esc(byline) + "</span>" +
+        (kind === "item" ? " <span style=\"color:var(--muted)\">· " + esc(obj.type || "item") + " · " + fmtCoins(obj.price || 0) + " Coins</span>" : "") +
+        (mine ? ' <span class="made-tag">YOURS</span>' : "");
+      row.appendChild(info);
+      var confirming = admConfirm36 && admConfirm36.kind === kind && admConfirm36.id === obj.id;
+      if (!confirming){
+        var rb = document.createElement("button");
+        rb.type = "button"; rb.className = "btn btn-red sm"; rb.textContent = "Remove";
+        rb.addEventListener("click", function(){ admConfirm36 = { kind: kind, id: obj.id }; renderAdminMod36(); });
+        row.appendChild(rb);
+      } else {
+        var warn = document.createElement("div");
+        warn.style.cssText = "flex-basis:100%;text-align:left;line-height:1.55;color:#ffd7d8";
+        warn.textContent = mine
+          ? "Remove your own " + (kind === "game" ? "game" : "item") + " “" + title + "”? " + (kind === "game" ? "It is deleted for everyone." : "It leaves the Shop; buyers keep their copies.")
+          : "Remove “" + title + "” by " + byline + "? The " + (kind === "game" ? "game" : "item") + " will be removed, " + byline + " will get the removal notice page, and they will be banned for 1 hour.";
+        row.appendChild(warn);
+        var cb = document.createElement("button");
+        cb.type = "button"; cb.className = "btn btn-red sm"; cb.textContent = "Confirm removal";
+        cb.addEventListener("click", function(){ if (kind === "game") admRemoveGame36(obj); else admRemoveItem36(obj); });
+        row.appendChild(cb);
+        var xb = document.createElement("button");
+        xb.type = "button"; xb.className = "btn sm"; xb.textContent = "Cancel";
+        xb.addEventListener("click", function(){ admConfirm36 = null; renderAdminMod36(); });
+        row.appendChild(xb);
+      }
+      return row;
+    }
+    function renderAdminMod36(){
+      if (!S.user || !isOwnerUid(S.user.uid)) return;
+      var q = (($("admModSearch") || {}).value || "").trim().toLowerCase();
+      function match(name, by){ return !q || ((name || "") + " " + (by || "")).toLowerCase().indexOf(q) >= 0; }
+      var gl = $("admGameList");
+      if (gl){
+        gl.innerHTML = "";
+        var games = (typeof PLACES_ALL !== "undefined" ? PLACES_ALL : []).filter(function(p){ return p && match(p.name, p.author); });
+        if (!games.length) gl.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">No published games match.</p>';
+        games.forEach(function(p){ gl.appendChild(admModRow36("game", p)); });
+      }
+      var il = $("admItemList");
+      if (il){
+        il.innerHTML = "";
+        var items = (typeof FIRE_ITEMS !== "undefined" ? FIRE_ITEMS : []).filter(function(it){ return it && !it.removed && match(it.name, it.creator); });
+        if (!items.length) il.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">No created items match.</p>';
+        items.forEach(function(it){ il.appendChild(admModRow36("item", it)); });
+      }
+    }
+    function admLoadTimedBans36(){
+      var host = $("admBanList"); if (!host) return;
+      if (!FB.ok){ host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">Offline — timed bans couldn\'t load.</p>'; return; }
+      FB.db.collection("profiles").where("bannedUntil", ">", Date.now()).get().then(function(snap){
+        if (snap.empty){ host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">Nobody is timed-banned right now.</p>'; return; }
+        host.innerHTML = "";
+        snap.docs.forEach(function(d){
+          var data = d.data() || {};
+          var row = document.createElement("p");
+          row.className = "prof-note";
+          row.style.cssText = "margin:0 0 .3rem;text-align:left";
+          row.textContent = "🚫 " + (data.username || "player") + " — " + fmtLeft36((data.bannedUntil || 0) - Date.now()) + " left" +
+            (data.modRemoval && data.modRemoval.name ? " · removed: “" + data.modRemoval.name + "”" : "");
+          host.appendChild(row);
+        });
+      }).catch(function(){ host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">Couldn\'t load timed bans.</p>'; });
+    }
+    function admRemoveGame36(place){
+      admConfirm36 = null;
+      if (!FB.ok){ admSay("Online data couldn't load — check your connection.", true); renderAdminMod36(); return; }
+      admSay("Working…");
+      var mine = isOwnerUid(place.ownerUid || "");
+      FB.db.collection("places").doc(place.id).delete().then(function(){
+        PLACES_ALL = PLACES_ALL.filter(function(p){ return p.id !== place.id; });
+        if ($("view-home").classList.contains("active")) renderHome();
+        if (mine){ admSay("✓ Your game “" + place.name + "” was removed."); renderAdminMod36(); return null; }
+        return admPunish36(place.ownerUid, "game", place.name).then(function(){
+          admSay("✓ “" + place.name + "” removed. " + (place.author || "The creator") + " got the removal notice and is banned for 1 hour.");
+          renderAdminMod36(); admLoadTimedBans36();
+        }, function(e){
+          admSay("✓ “" + place.name + "” was removed — but the notice + 1-hour ban couldn't be written to the creator's profile (" + ((e && e.message) || "error") + ").", true);
+          renderAdminMod36();
+        });
+      }).catch(function(e){
+        admSay("⚠️ Couldn't remove “" + place.name + "” — the database refused the delete (" + ((e && e.code) || "error") + "). If the Firestore rules only let a place's owner delete it, an owner exception has to be added to the rules before this works. Nothing was removed and nobody was banned.", true);
+        renderAdminMod36();
+      });
+    }
+    function admRemoveItem36(it){
+      admConfirm36 = null;
+      if (!FB.ok){ admSay("Online data couldn't load — check your connection.", true); renderAdminMod36(); return; }
+      admSay("Working…");
+      var mine = isOwnerUid(it.creatorUid || "");
+      FB.db.collection("createdItems").doc(it.id).update({ removed: true, removedAt: fbTs(), removedBy: S.user ? S.user.name : "" }).then(function(){
+        FIRE_ITEMS.forEach(function(f){ if (f.id === it.id) f.removed = true; });
+        rebuildCustomItems();
+        if ($("view-shop").classList.contains("active")) renderShop();
+        if (mine){ admSay("✓ Your item “" + it.name + "” left the Shop. Buyers keep their copies."); renderAdminMod36(); return null; }
+        return admPunish36(it.creatorUid, "item", it.name).then(function(){
+          admSay("✓ “" + it.name + "” removed from the Shop (buyers keep their copies). " + (it.creator || "The creator") + " got the removal notice and is banned for 1 hour.");
+          renderAdminMod36(); admLoadTimedBans36();
+        }, function(e){
+          admSay("✓ “" + it.name + "” was removed — but the notice + 1-hour ban couldn't be written to the creator's profile (" + ((e && e.message) || "error") + ").", true);
+          renderAdminMod36();
+        });
+      }).catch(function(e){
+        admSay("⚠️ Couldn't remove “" + it.name + "” — the database refused the update (" + ((e && e.code) || "error") + "). If the Firestore rules only let an item's creator edit it, an owner exception has to be added to the rules before this works. Nothing was removed and nobody was banned.", true);
+        renderAdminMod36();
+      });
+    }
+    $("admModSearch").addEventListener("input", function(){ renderAdminMod36(); });
 
     /* ================= Boot ================= */
     document.querySelectorAll(".blox-version").forEach(function(el){ el.textContent = "v" + (window.BLOX_VERSION || ""); });
