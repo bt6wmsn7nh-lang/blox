@@ -355,6 +355,12 @@
       .mode-row button.active{ background:var(--accent); color:#fff; border-color:var(--accent-dark); }
       #edCanvasWrap{ position:relative; min-width:0; background:#0a1122; }
       #edCanvasWrap canvas{ display:block; width:100%; height:100%; touch-action:none; }
+      /* .30: no blue text-selection highlight in Studio — dragging over the
+         editor's labels/buttons never paints a selection. Inputs keep working. */
+      #view-editor{ user-select:none; -webkit-user-select:none; }
+      #view-editor ::selection{ background:transparent; }
+      #view-editor input, #view-editor textarea, #view-editor select{ user-select:text; -webkit-user-select:text; }
+      #view-editor input::selection, #view-editor textarea::selection{ background:#2f6fed; color:#fff; }
       .ed-tabs{ margin-bottom:.7rem; flex-wrap:wrap; }
       .ed-colors.big button{ width:30px; height:30px; }
       #edUiPreview{ position:absolute; inset:0; pointer-events:none; z-index:5; }
@@ -835,7 +841,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.29</p>
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.30</p>
         </div>
       </div>
     </section>
@@ -1377,7 +1383,7 @@
           <div class="place-grid" id="placeList"></div>
         </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.29</span></footer>
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.30</span></footer>
     </div>
 
     <!-- ======================= EDITOR ======================= -->
@@ -2108,7 +2114,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.29";
+    window.BLOX_VERSION = "2026-11-30.30";
     /* ================= Config (server.js / .env injection points) ================= */
     /* BLOX_CONFIG injected by server.js (PORT/HOST/APP_NAME/STARTING_ROBUX/SITE_URL from .env) */
     window.BLOX_ENV = window.BLOX_CONFIG || { APP_NAME: "Blox", STARTING_ROBUX: 1200, SITE_URL: "" };
@@ -18114,6 +18120,57 @@
       });
       syncEdArrows();
     }
+    /* ---- Group rotation (.30): rotate a whole group around its center ----
+       Rotating a group by D degrees turns every member's position around
+       the group's center AND adds D to each member's own rot, so the group
+       turns as one rigid piece. Positions and rots are stored on the parts,
+       so the rotation saves with the place and shows in Test/play via partMesh. */
+    function groupCenter(members){
+      var cx = 0, cz = 0;
+      members.forEach(function(m){ cx += m.x; cz += m.z; });
+      return { x: cx / members.length, z: cz / members.length };
+    }
+    /* Rotate `members` by `deg` degrees around the center in `base`
+       (base = { center, members:[{x,z,rot}] } captured at drag start), or
+       from their current positions when base is null. */
+    function rotateMembers(members, deg, base){
+      if (!E || !members || !members.length) return;
+      var c = base ? base.center : groupCenter(members);
+      var r = (deg * Math.PI) / 180, cr = Math.cos(r), sr = Math.sin(r);
+      members.forEach(function(m, i){
+        var s = base ? base.members[i] : null;
+        var ox = (s ? s.x : m.x) - c.x, oz = (s ? s.z : m.z) - c.z;
+        m.x = c.x + ox * cr + oz * sr;
+        m.z = c.z - ox * sr + oz * cr;
+        m.rot = normRot((s ? s.rot : (m.rot || 0)) + deg);
+        var mesh = E.meshes.get(m.id);
+        if (mesh){ mesh.position.set(m.x, m.y, m.z); mesh.rotation.y = (m.rot * Math.PI) / 180; }
+      });
+      syncEdArrows();
+    }
+    function edRotateGroup(p, deg){
+      if (!E || !p) return;
+      rotateMembers(groupMembers(p), deg, null);
+    }
+    /* Reset a group to 0°: turn positions back by the selected part's rot
+       around the group center and set every member's rot to 0. For a single
+       ungrouped part this is identical to the old behaviour (rot = 0, no move). */
+    function edResetGroupRotation(p){
+      if (!E || !p) return;
+      var members = groupMembers(p);
+      if (!members.length) return;
+      var c = groupCenter(members);
+      var back = -((p.rot || 0) * Math.PI) / 180, cr = Math.cos(back), sr = Math.sin(back);
+      members.forEach(function(m){
+        var ox = m.x - c.x, oz = m.z - c.z;
+        m.x = c.x + ox * cr + oz * sr;
+        m.z = c.z - ox * sr + oz * cr;
+        m.rot = 0;
+        var mesh = E.meshes.get(m.id);
+        if (mesh){ mesh.position.set(m.x, m.y, m.z); mesh.rotation.y = 0; }
+      });
+      syncEdArrows();
+    }
     function syncGroupHelper(p){
       if (!E || !E.groupHelpers) return;
       Object.keys(E.groupHelpers).forEach(function(k){
@@ -18187,7 +18244,7 @@
     function updatePartsCount(){ if (E) $("edPartsCount").textContent = "Parts: " + placedPartsCount(E.place) + " / 500"; }
     function bindEditorInput(canvas){
       var ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
-      var dragMode = null, lx = 0, ly = 0, startSX = 0, startRot = 0, rotAcc = 0;
+      var dragMode = null, lx = 0, ly = 0, startSX = 0, startRot = 0, rotAcc = 0, rotBase = null, rotMembers = null;
       function pick(e){
         var r = canvas.getBoundingClientRect();
         ptr.x = ((e.clientX - r.left)/r.width)*2 - 1;
@@ -18301,7 +18358,7 @@
             moveGroup = groupMembers(E.selected).map(function(m){ return { m: m, x: m.x, z: m.z }; });
           }
           else if (E.mode === "scale"){ dragMode = "scale"; startSX = E.selected.sx; }
-          else if (E.mode === "rotate"){ dragMode = "rotate"; startRot = E.selected.rot || 0; rotAcc = 0; }
+          else if (E.mode === "rotate"){ dragMode = "rotate"; startRot = E.selected.rot || 0; rotAcc = 0; rotMembers = groupMembers(E.selected); rotBase = { center: groupCenter(rotMembers), members: rotMembers.map(function(m){ return { x: m.x, z: m.z, rot: m.rot || 0 }; }) }; }
           else dragMode = "maybe-orbit";
         } else { selectPart(null); dragMode = "orbit"; }
         canvas.setPointerCapture(e.pointerId);
@@ -18379,14 +18436,17 @@
           refreshEdMesh(E.selected);
         } else if (dragMode === "rotate" && E.selected){
           rotAcc += dx;
-          E.selected.rot = normRot(startRot + rotAcc * 0.5);
-          var rm = E.meshes.get(E.selected.id);
-          if (rm) rm.rotation.y = (E.selected.rot * Math.PI) / 180;
+          if (rotBase && rotMembers) rotateMembers(rotMembers, rotAcc * 0.5, rotBase);
+          else {
+            E.selected.rot = normRot(startRot + rotAcc * 0.5);
+            var rm = E.meshes.get(E.selected.id);
+            if (rm) rm.rotation.y = (E.selected.rot * Math.PI) / 180;
+          }
           renderSelPanel(true);
         }
         lx = e.clientX; ly = e.clientY;
       };
-      canvas.onpointerup = canvas.onpointercancel = function(){ if ((dragMode === "handle" || dragMode === "rotate" || dragMode === "arrow" || dragMode === "move") && E){ savePlace(E.place); renderSelPanel(); } dragMode = null; hnd = null; arrowAxis = null; arrowPt = null; arrowGroup = null; moveGroup = null; moveStart = null; };
+      canvas.onpointerup = canvas.onpointercancel = function(){ if ((dragMode === "handle" || dragMode === "rotate" || dragMode === "arrow" || dragMode === "move") && E){ savePlace(E.place); renderSelPanel(); } dragMode = null; hnd = null; arrowAxis = null; arrowPt = null; arrowGroup = null; moveGroup = null; moveStart = null; rotBase = null; rotMembers = null; };
       canvas.onwheel = function(e){ e.preventDefault(); E.dist = Math.max(10, Math.min(110, E.dist + e.deltaY * 0.05)); };
     }
     /* palette */
@@ -19190,11 +19250,11 @@
       if (hexPick) hexPick.addEventListener("change", function(){ savePlace(E.place); renderSelPanel(); });
       if (hexTxt) hexTxt.addEventListener("change", function(){ setHex(hexTxt.value.trim()); savePlace(E.place); renderSelPanel(); });
       $("btnRot90").addEventListener("click", function(){
-        p.rot = normRot((p.rot || 0) + 90);
+        edRotateGroup(p, 90);
         refreshEdMesh(p); renderSelPanel(); savePlace(E.place);
       });
       $("btnRotReset").addEventListener("click", function(){
-        p.rot = 0;
+        edResetGroupRotation(p);
         refreshEdMesh(p); renderSelPanel(); savePlace(E.place);
       });
       $("btnDup").addEventListener("click", duplicateSelected);
