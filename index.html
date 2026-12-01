@@ -394,13 +394,13 @@
       /* ---------- Play ---------- */
       .play-wrap{ position:fixed; inset:0; z-index:100; background:#000; }
       .play-wrap canvas.game3d{ position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none; }
-      .hud{ position:absolute; top:.7rem; left:4.4rem; color:#fff; text-shadow:0 1px 4px rgba(0,0,0,.7); pointer-events:none; }
+      .hud{ position:absolute; top:.7rem; left:4.4rem; color:#fff; text-shadow:0 1px 4px rgba(0,0,0,.7); pointer-events:none; max-width:calc(100vw - 12rem); } /* .37: keep the game title clear of the three top-right HUD buttons */
       .hud .gname{ font-weight:900; font-size:1.05rem; }
       .hud .gstats{ font-size:.88rem; color:#dbe2f5; display:flex; gap:1rem; margin-top:.15rem; }
       .menu-btn{ position:absolute; top:.6rem; left:.6rem; width:46px; height:46px; min-height:46px; background:rgba(10,15,30,.55); border:0; border-radius:12px; display:grid; place-items:center; z-index:5; }
       .menu-btn .logo-mark{ width:30px; height:30px; box-shadow:none; }
       .fs-btn{ position:absolute; top:.6rem; right:.6rem; z-index:5; background:rgba(10,15,30,.55); color:#fff; border:0; border-radius:12px; width:46px; height:46px; min-height:46px; font-size:1.15rem; }
-      .chatbox{ position:absolute; left:.7rem; top:4.95rem; width:min(324px,72vw); z-index:4; }
+      .chatbox{ position:absolute; left:.7rem; top:4.95rem; width:min(340px,74vw); z-index:4; }
       .chatlog{ max-height:158px; overflow-y:auto; display:flex; flex-direction:column; gap:.25rem; margin-bottom:.4rem; padding-right:.2rem; }
       .chatline{ background:rgba(4,6,13,.62); color:#e7ebfa; font-size:.81rem; line-height:1.4; padding:.29rem .5rem; border-radius:8px; width:fit-content; max-width:100%; }
       .chatline b{ color:#ffd34d; }
@@ -438,6 +438,8 @@
          dims the game and closes on a tap outside the ring; the ring
          grows with the number of owned emotes. */
       .emote-wheel-btn{ position:absolute; top:.6rem; right:4.2rem; z-index:5; background:rgba(10,15,30,.55); color:#fff; border:0; border-radius:12px; width:46px; height:46px; min-height:46px; font-size:1.25rem; cursor:pointer; }
+      /* .37: in-game music mute — a game control in the HUD row, never in the pause menu */
+      .music-btn{ position:absolute; top:.6rem; right:7.8rem; z-index:5; background:rgba(10,15,30,.55); color:#fff; border:0; border-radius:12px; width:46px; height:46px; min-height:46px; font-size:1.25rem; cursor:pointer; }
       .emote-wheel-overlay{ position:absolute; inset:0; z-index:9; background:rgba(3,5,11,.55); display:grid; place-items:center; align-content:center; gap:.9rem; overflow:auto; padding:1rem; }
       .emote-wheel-overlay[hidden]{ display:none; }
       .emote-wheel-wrap{ position:relative; }
@@ -806,9 +808,10 @@
         .menu-btn{ top:calc(.55rem + env(safe-area-inset-top, 0px)); left:calc(.55rem + env(safe-area-inset-left, 0px)); }
         .fs-btn{ top:calc(.55rem + env(safe-area-inset-top, 0px)); right:calc(.55rem + env(safe-area-inset-right, 0px)); }
         .emote-wheel-btn{ top:calc(.55rem + env(safe-area-inset-top, 0px)); right:calc(4.2rem + env(safe-area-inset-right, 0px)); }
-        .hud{ left:calc(4.2rem + env(safe-area-inset-left, 0px)); top:calc(.65rem + env(safe-area-inset-top, 0px)); max-width:calc(100vw - 8.6rem); }
+        .music-btn{ top:calc(.55rem + env(safe-area-inset-top, 0px)); right:calc(7.8rem + env(safe-area-inset-right, 0px)); } /* .37 */
+        .hud{ left:calc(4.2rem + env(safe-area-inset-left, 0px)); top:calc(.65rem + env(safe-area-inset-top, 0px)); max-width:calc(100vw - 11.5rem); } /* .37: room for the music button too */
         .hud .gstats{ flex-wrap:wrap; gap:.2rem .7rem; font-size:.8rem; }
-        .chatbox{ left:calc(.6rem + env(safe-area-inset-left, 0px)); top:calc(4.75rem + env(safe-area-inset-top, 0px)); width:min(304px, calc(100vw - 7.5rem)); }
+        .chatbox{ left:calc(.6rem + env(safe-area-inset-left, 0px)); top:calc(4.75rem + env(safe-area-inset-top, 0px)); width:min(320px, calc(100vw - 7rem)); }
         .chat-show-btn{ left:calc(.6rem + env(safe-area-inset-left, 0px)); top:calc(4.75rem + env(safe-area-inset-top, 0px)); }
         .chatlog{ max-height:98px; }
         .chatline{ font-size:.77rem; }
@@ -844,7 +847,7 @@
         .face-grid, .hat-grid, .gear-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); }
         .coin-pill{ font-size:.82rem; }
         .btn{ padding:.55rem .8rem; }
-        .chatbox{ width:calc(100vw - 6.5rem); }
+        .chatbox{ width:calc(100vw - 6rem); }
       }
 
       /* ---------- Wide desktop: 1280px and up ---------- */
@@ -897,7 +900,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.36</p>
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.37</p>
         </div>
       </div>
     </section>
@@ -1459,7 +1462,7 @@
           <div class="place-grid" id="placeList"></div>
         </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.36</span></footer>
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.37</span></footer>
     </div>
 
     <!-- ======================= EDITOR ======================= -->
@@ -1602,6 +1605,7 @@
         </div>
         <button class="fs-btn" id="btnFs" type="button" aria-label="Fullscreen">⛶</button>
         <button class="emote-wheel-btn" id="btnEmoteWheel" type="button" aria-label="Emotes">😀</button>
+        <button class="music-btn" id="btnMusicMute" type="button" aria-label="Mute game music">🎵</button>
         <div class="emote-wheel-overlay" id="emoteWheel" hidden>
           <div class="emote-wheel-wrap">
             <div class="emote-wheel" id="emoteWheelItems" role="menu" aria-label="Emotes"></div>
@@ -2136,6 +2140,11 @@
           <button class="btn sm" id="btnSfxToggle" type="button">🔊 Sound effects: On</button>
           <span class="prof-note" style="margin:0;text-align:left">The blips and booms in games. Saved to your profile.</span>
         </div>
+        <div class="cr-label">🎵 Background music</div>
+        <div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap">
+          <button class="btn sm" id="btnMusicToggle" type="button">🎵 Music: On</button>
+          <span class="prof-note" style="margin:0;text-align:left">The in-game music loop. Saved to your profile — you can also mute it with the 🎵 button while playing.</span>
+        </div>
         <div class="cr-label">💾 Save Code — move your progress between Blox links</div>
         <p style="text-align:left">Browsers don't share saved data between different websites, so guest progress lives on this device, on this link. Copy a Save Code (or a carry link) to move it to another Blox link — importing <b>merges</b>: Coins add up, items, passes and badges combine, stats keep the best. Signed in? The code merges into your online account too.</p>
         <textarea id="saveCodeBox" rows="3" placeholder="Your Save Code appears here — or paste a code from another link and tap Load" style="width:100%;box-sizing:border-box;border-radius:10px;border:1.5px solid var(--line);background:var(--panel-2);color:var(--ink);padding:.6rem;font-family:ui-monospace,monospace;font-size:.78rem"></textarea>
@@ -2286,7 +2295,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.36";
+    window.BLOX_VERSION = "2026-11-30.37";
     /* .31: NO PAGE ZOOM — the Blox tab itself must never zoom (Jeffery:
        the page zooms in and parts get cut off). The viewport meta
        (maximum-scale=1, user-scalable=no) does this in most browsers;
@@ -2455,7 +2464,58 @@
       { id:"camosmile", name:"Camo Smile", price:25, shape:"smile", color:"#5b6b3f" },
       /* .36 furry pack (the Cat Face above completes the set) */
       { id:"dogface", name:"Dog Face", price:40 },
-      { id:"wolfface", name:"Wolf Face", price:45 }
+      { id:"wolfface", name:"Wolf Face", price:45 },
+      /* .37 pack — 50 more faces: existing shapes in new colors */
+      { id:"f37_smile_crimson", name:"Crimson Smile", price:20, shape:"smile", color:"#e5484d" },
+      { id:"f37_smile_teal", name:"Teal Smile", price:31, shape:"smile", color:"#12808a" },
+      { id:"f37_smile_coral", name:"Coral Smile", price:42, shape:"smile", color:"#ff8a7a" },
+      { id:"f37_happy_violet", name:"Violet Happy", price:25, shape:"happy", color:"#8b4fa8" },
+      { id:"f37_happy_silver", name:"Silver Happy", price:36, shape:"happy", color:"#c9cfda" },
+      { id:"f37_happy_storm", name:"Storm Happy", price:47, shape:"happy", color:"#39415a" },
+      { id:"f37_grin_midnight", name:"Midnight Grin", price:30, shape:"grin", color:"#171c2c" },
+      { id:"f37_grin_frost", name:"Frost Grin", price:41, shape:"grin", color:"#bfe8ff" },
+      { id:"f37_grin_emerald", name:"Emerald Grin", price:21, shape:"grin", color:"#3f9e4d" },
+      { id:"f37_cool_copper", name:"Copper Cool", price:35, shape:"cool", color:"#b5722e" },
+      { id:"f37_cool_azure", name:"Azure Cool", price:46, shape:"cool", color:"#2f6fd0" },
+      { id:"f37_cool_ember", name:"Ember Cool", price:26, shape:"cool", color:"#f2780c" },
+      { id:"f37_wink_crimson", name:"Crimson Wink", price:40, shape:"wink", color:"#e5484d" },
+      { id:"f37_wink_teal", name:"Teal Wink", price:20, shape:"wink", color:"#12808a" },
+      { id:"f37_wink_coral", name:"Coral Wink", price:31, shape:"wink", color:"#ff8a7a" },
+      { id:"f37_wow_violet", name:"Violet Wow", price:45, shape:"wow", color:"#8b4fa8" },
+      { id:"f37_wow_silver", name:"Silver Wow", price:25, shape:"wow", color:"#c9cfda" },
+      { id:"f37_wow_storm", name:"Storm Wow", price:36, shape:"wow", color:"#39415a" },
+      { id:"f37_silly_midnight", name:"Midnight Silly", price:50, shape:"silly", color:"#171c2c" },
+      { id:"f37_silly_frost", name:"Frost Silly", price:30, shape:"silly", color:"#bfe8ff" },
+      { id:"f37_silly_emerald", name:"Emerald Silly", price:41, shape:"silly", color:"#3f9e4d" },
+      { id:"f37_stareyes_copper", name:"Copper Star Eyes", price:24, shape:"stareyes", color:"#b5722e" },
+      { id:"f37_stareyes_azure", name:"Azure Star Eyes", price:35, shape:"stareyes", color:"#2f6fd0" },
+      { id:"f37_stareyes_ember", name:"Ember Star Eyes", price:46, shape:"stareyes", color:"#f2780c" },
+      { id:"f37_laugh_crimson", name:"Crimson Laughing", price:29, shape:"laugh", color:"#e5484d" },
+      { id:"f37_laugh_teal", name:"Teal Laughing", price:40, shape:"laugh", color:"#12808a" },
+      { id:"f37_laugh_coral", name:"Coral Laughing", price:20, shape:"laugh", color:"#ff8a7a" },
+      { id:"f37_hearteyes_violet", name:"Violet Heart Eyes", price:34, shape:"hearteyes", color:"#8b4fa8" },
+      { id:"f37_hearteyes_silver", name:"Silver Heart Eyes", price:45, shape:"hearteyes", color:"#c9cfda" },
+      { id:"f37_hearteyes_storm", name:"Storm Heart Eyes", price:25, shape:"hearteyes", color:"#39415a" },
+      { id:"f37_sleepyface_midnight", name:"Midnight Sleepy", price:39, shape:"sleepyface", color:"#171c2c" },
+      { id:"f37_sleepyface_frost", name:"Frost Sleepy", price:50, shape:"sleepyface", color:"#bfe8ff" },
+      { id:"f37_sleepyface_emerald", name:"Emerald Sleepy", price:30, shape:"sleepyface", color:"#3f9e4d" },
+      { id:"f37_angryface_copper", name:"Copper Angry", price:44, shape:"angryface", color:"#b5722e" },
+      { id:"f37_angryface_azure", name:"Azure Angry", price:24, shape:"angryface", color:"#2f6fd0" },
+      { id:"f37_angryface_ember", name:"Ember Angry", price:35, shape:"angryface", color:"#f2780c" },
+      { id:"f37_dizzy_crimson", name:"Crimson Dizzy", price:49, shape:"dizzy", color:"#e5484d" },
+      { id:"f37_dizzy_teal", name:"Teal Dizzy", price:29, shape:"dizzy", color:"#12808a" },
+      { id:"f37_dizzy_coral", name:"Coral Dizzy", price:40, shape:"dizzy", color:"#ff8a7a" },
+      { id:"f37_catface_violet", name:"Violet Cat Face", price:23, shape:"catface", color:"#8b4fa8" },
+      { id:"f37_catface_silver", name:"Silver Cat Face", price:34, shape:"catface", color:"#c9cfda" },
+      { id:"f37_catface_storm", name:"Storm Cat Face", price:45, shape:"catface", color:"#39415a" },
+      { id:"f37_dogface_midnight", name:"Midnight Dog Face", price:28, shape:"dogface", color:"#171c2c" },
+      { id:"f37_dogface_frost", name:"Frost Dog Face", price:39, shape:"dogface", color:"#bfe8ff" },
+      { id:"f37_dogface_emerald", name:"Emerald Dog Face", price:50, shape:"dogface", color:"#3f9e4d" },
+      { id:"f37_wolfface_copper", name:"Copper Wolf Face", price:33, shape:"wolfface", color:"#b5722e" },
+      { id:"f37_wolfface_azure", name:"Azure Wolf Face", price:44, shape:"wolfface", color:"#2f6fd0" },
+      { id:"f37_wolfface_ember", name:"Ember Wolf Face", price:24, shape:"wolfface", color:"#f2780c" },
+      { id:"f37_smile_azure", name:"Azure Smile", price:25, shape:"smile", color:"#2f6fd0" },
+      { id:"f37_smile_rose", name:"Rose Smile", price:35, shape:"smile", color:"#e56bb1" },
     ];
     function faceById(id){ for (var i=0;i<FACES.length;i++) if (FACES[i].id===id) return FACES[i]; var c = customById(id); return (c && c.type==="face") ? c : FACES[0]; }
     /* Face builder pieces — pick eyes, mouth and brows separately on the
@@ -2525,7 +2585,58 @@
       { id:"wolfears", name:"Wolf Ears", price:40, shape:"wolfears", color:"#8f9bb0" },
       { id:"foxears", name:"Fox Ears", price:40, shape:"foxears", color:"#f2780c" },
       { id:"bunnyears", name:"Bunny Ears", price:45, shape:"bunnyears", color:"#e56bb1" },
-      { id:"bearears", name:"Bear Ears", price:30, shape:"bearears", color:"#8a5a2b" }
+      { id:"bearears", name:"Bear Ears", price:30, shape:"bearears", color:"#8a5a2b" },
+      /* .37 pack — 50 more hats: existing shapes in new colors */
+      { id:"h37_cap_crimson", name:"Crimson Cap", price:20, shape:"cap", color:"#e5484d" },
+      { id:"h37_cap_ember", name:"Ember Cap", price:33, shape:"cap", color:"#f2780c" },
+      { id:"h37_beanie_golden", name:"Golden Beanie", price:27, shape:"beanie", color:"#f5b301" },
+      { id:"h37_beanie_midnight", name:"Midnight Beanie", price:40, shape:"beanie", color:"#171c2c" },
+      { id:"h37_cone_teal", name:"Teal Cone Hat", price:34, shape:"cone", color:"#12808a" },
+      { id:"h37_cone_lime", name:"Lime Cone Hat", price:47, shape:"cone", color:"#a8d94e" },
+      { id:"h37_tophat_mint", name:"Mint Top Hat", price:41, shape:"tophat", color:"#7ed6a5" },
+      { id:"h37_tophat_frost", name:"Frost Top Hat", price:54, shape:"tophat", color:"#bfe8ff" },
+      { id:"h37_catears_coral", name:"Coral Cat Ears", price:48, shape:"catears", color:"#ff8a7a" },
+      { id:"h37_catears_forest", name:"Forest Cat Ears", price:20, shape:"catears", color:"#1f6b2a" },
+      { id:"h37_horns_copper", name:"Copper Horns", price:55, shape:"horns", color:"#b5722e" },
+      { id:"h37_horns_emerald", name:"Emerald Horns", price:27, shape:"horns", color:"#3f9e4d" },
+      { id:"h37_halo_blush", name:"Blush Halo", price:21, shape:"halo", color:"#f7c6dd" },
+      { id:"h37_halo_violet", name:"Violet Halo", price:34, shape:"halo", color:"#8b4fa8" },
+      { id:"h37_party_azure", name:"Azure Party Hat", price:28, shape:"party", color:"#2f6fd0" },
+      { id:"h37_party_sky", name:"Sky Party Hat", price:41, shape:"party", color:"#39c2e8" },
+      { id:"h37_flower_rose", name:"Rose Flower Crown", price:35, shape:"flower", color:"#e56bb1" },
+      { id:"h37_flower_silver", name:"Silver Flower Crown", price:48, shape:"flower", color:"#c9cfda" },
+      { id:"h37_headphones_ember", name:"Ember Headphones", price:42, shape:"headphones", color:"#f2780c" },
+      { id:"h37_headphones_royal", name:"Royal Headphones", price:55, shape:"headphones", color:"#5b2a86" },
+      { id:"h37_pirate_midnight", name:"Midnight Pirate Hat", price:49, shape:"pirate", color:"#171c2c" },
+      { id:"h37_pirate_storm", name:"Storm Pirate Hat", price:21, shape:"pirate", color:"#39415a" },
+      { id:"h37_wizard_lime", name:"Lime Wizard Hat", price:56, shape:"wizard", color:"#a8d94e" },
+      { id:"h37_wizard_crimson", name:"Crimson Wizard Hat", price:28, shape:"wizard", color:"#e5484d" },
+      { id:"h37_crown_frost", name:"Frost Crown", price:22, shape:"crown", color:"#bfe8ff" },
+      { id:"h37_crown_golden", name:"Golden Crown", price:35, shape:"crown", color:"#f5b301" },
+      { id:"h37_bow_forest", name:"Forest Bow", price:29, shape:"bow", color:"#1f6b2a" },
+      { id:"h37_bow_teal", name:"Teal Bow", price:42, shape:"bow", color:"#12808a" },
+      { id:"h37_headband_emerald", name:"Emerald Headband", price:36, shape:"headband", color:"#3f9e4d" },
+      { id:"h37_headband_mint", name:"Mint Headband", price:49, shape:"headband", color:"#7ed6a5" },
+      { id:"h37_sombrero_violet", name:"Violet Sombrero", price:43, shape:"sombrero", color:"#8b4fa8" },
+      { id:"h37_sombrero_coral", name:"Coral Sombrero", price:56, shape:"sombrero", color:"#ff8a7a" },
+      { id:"h37_chef_sky", name:"Sky Chef Hat", price:50, shape:"chef", color:"#39c2e8" },
+      { id:"h37_chef_copper", name:"Copper Chef Hat", price:22, shape:"chef", color:"#b5722e" },
+      { id:"h37_antlers_silver", name:"Silver Antlers", price:57, shape:"antlers", color:"#c9cfda" },
+      { id:"h37_antlers_blush", name:"Blush Antlers", price:29, shape:"antlers", color:"#f7c6dd" },
+      { id:"h37_propeller_royal", name:"Royal Propeller Cap", price:23, shape:"propeller", color:"#5b2a86" },
+      { id:"h37_propeller_azure", name:"Azure Propeller Cap", price:36, shape:"propeller", color:"#2f6fd0" },
+      { id:"h37_tiara_storm", name:"Storm Tiara", price:30, shape:"tiara", color:"#39415a" },
+      { id:"h37_tiara_rose", name:"Rose Tiara", price:43, shape:"tiara", color:"#e56bb1" },
+      { id:"h37_santa_crimson", name:"Crimson Santa Hat", price:37, shape:"santa", color:"#e5484d" },
+      { id:"h37_santa_ember", name:"Ember Santa Hat", price:50, shape:"santa", color:"#f2780c" },
+      { id:"h37_frog_golden", name:"Golden Frog Hat", price:44, shape:"frog", color:"#f5b301" },
+      { id:"h37_frog_midnight", name:"Midnight Frog Hat", price:57, shape:"frog", color:"#171c2c" },
+      { id:"h37_bucket_teal", name:"Teal Bucket Hat", price:51, shape:"bucket", color:"#12808a" },
+      { id:"h37_bucket_lime", name:"Lime Bucket Hat", price:23, shape:"bucket", color:"#a8d94e" },
+      { id:"h37_cowboy_mint", name:"Mint Cowboy Hat", price:58, shape:"cowboy", color:"#7ed6a5" },
+      { id:"h37_cowboy_frost", name:"Frost Cowboy Hat", price:30, shape:"cowboy", color:"#bfe8ff" },
+      { id:"h37_dogears_coral", name:"Coral Dog Ears", price:24, shape:"dogears", color:"#ff8a7a" },
+      { id:"h37_dogears_forest", name:"Forest Dog Ears", price:37, shape:"dogears", color:"#1f6b2a" },
     ];
     function hatById(id){ for (var i=0;i<HATS.length;i++) if (HATS[i].id===id) return HATS[i]; var c = customById(id); return (c && c.type==="hat") ? c : HATS[0]; }
     var GEAR = [
@@ -2568,7 +2679,58 @@
       /* .25 military gear — cosmetic, Coins only */
       { id:"assault_rifle", name:"Assault Rifle", price:110, shape:"blaster", color:"#5b6b3f" },
       { id:"combat_knife", name:"Combat Knife", price:70, shape:"dual_daggers", color:"#8f9bb0" },
-      { id:"riot_shield", name:"Riot Shield", price:80, shape:"tower_shield", color:"#5b6b3f" }
+      { id:"riot_shield", name:"Riot Shield", price:80, shape:"tower_shield", color:"#5b6b3f" },
+      /* .37 pack — 50 more gear: existing shapes in new colors */
+      { id:"g37_sword_crimson", name:"Crimson Sword", price:40, shape:"sword", color:"#e5484d" },
+      { id:"g37_sword_sky", name:"Sky Sword", price:57, shape:"sword", color:"#39c2e8" },
+      { id:"g37_shield_rose", name:"Rose Shield", price:51, shape:"shield", color:"#e56bb1" },
+      { id:"g37_shield_coral", name:"Coral Shield", price:68, shape:"shield", color:"#ff8a7a" },
+      { id:"g37_kite_shield_sky", name:"Sky Kite Shield", price:62, shape:"kite_shield", color:"#39c2e8" },
+      { id:"g37_kite_shield_frost", name:"Frost Kite Shield", price:79, shape:"kite_shield", color:"#bfe8ff" },
+      { id:"g37_tower_shield_coral", name:"Coral Tower Shield", price:73, shape:"tower_shield", color:"#ff8a7a" },
+      { id:"g37_tower_shield_crimson", name:"Crimson Tower Shield", price:90, shape:"tower_shield", color:"#e5484d" },
+      { id:"g37_battle_axe_frost", name:"Frost Battle Axe", price:84, shape:"battle_axe", color:"#bfe8ff" },
+      { id:"g37_battle_axe_rose", name:"Rose Battle Axe", price:101, shape:"battle_axe", color:"#e56bb1" },
+      { id:"g37_war_hammer_crimson", name:"Crimson War Hammer", price:95, shape:"war_hammer", color:"#e5484d" },
+      { id:"g37_war_hammer_sky", name:"Sky War Hammer", price:112, shape:"war_hammer", color:"#39c2e8" },
+      { id:"g37_katana_rose", name:"Rose Katana", price:106, shape:"katana", color:"#e56bb1" },
+      { id:"g37_katana_coral", name:"Coral Katana", price:123, shape:"katana", color:"#ff8a7a" },
+      { id:"g37_trident_sky", name:"Sky Trident", price:117, shape:"trident", color:"#39c2e8" },
+      { id:"g37_trident_frost", name:"Frost Trident", price:43, shape:"trident", color:"#bfe8ff" },
+      { id:"g37_archer_bow_coral", name:"Coral Archer Bow", price:128, shape:"archer_bow", color:"#ff8a7a" },
+      { id:"g37_archer_bow_crimson", name:"Crimson Archer Bow", price:54, shape:"archer_bow", color:"#e5484d" },
+      { id:"g37_magic_staff_frost", name:"Frost Magic Staff", price:48, shape:"magic_staff", color:"#bfe8ff" },
+      { id:"g37_magic_staff_rose", name:"Rose Magic Staff", price:65, shape:"magic_staff", color:"#e56bb1" },
+      { id:"g37_umbrella_crimson", name:"Crimson Umbrella", price:59, shape:"umbrella", color:"#e5484d" },
+      { id:"g37_umbrella_sky", name:"Sky Umbrella", price:76, shape:"umbrella", color:"#39c2e8" },
+      { id:"g37_lantern_rose", name:"Rose Lantern", price:70, shape:"lantern", color:"#e56bb1" },
+      { id:"g37_lantern_coral", name:"Coral Lantern", price:87, shape:"lantern", color:"#ff8a7a" },
+      { id:"g37_blaster_sky", name:"Sky Blaster", price:81, shape:"blaster", color:"#39c2e8" },
+      { id:"g37_blaster_frost", name:"Frost Blaster", price:98, shape:"blaster", color:"#bfe8ff" },
+      { id:"g37_slingshot_coral", name:"Coral Slingshot", price:92, shape:"slingshot", color:"#ff8a7a" },
+      { id:"g37_slingshot_crimson", name:"Crimson Slingshot", price:109, shape:"slingshot", color:"#e5484d" },
+      { id:"g37_crossbow_frost", name:"Frost Crossbow", price:103, shape:"crossbow", color:"#bfe8ff" },
+      { id:"g37_crossbow_rose", name:"Rose Crossbow", price:120, shape:"crossbow", color:"#e56bb1" },
+      { id:"g37_spear_crimson", name:"Crimson Spear", price:114, shape:"spear", color:"#e5484d" },
+      { id:"g37_spear_sky", name:"Sky Spear", price:40, shape:"spear", color:"#39c2e8" },
+      { id:"g37_dual_daggers_rose", name:"Rose Dual Daggers", price:125, shape:"dual_daggers", color:"#e56bb1" },
+      { id:"g37_dual_daggers_coral", name:"Coral Dual Daggers", price:51, shape:"dual_daggers", color:"#ff8a7a" },
+      { id:"g37_wings_sky", name:"Sky Wings", price:45, shape:"wings", color:"#39c2e8" },
+      { id:"g37_wings_frost", name:"Frost Wings", price:62, shape:"wings", color:"#bfe8ff" },
+      { id:"g37_balloon_coral", name:"Coral Balloon", price:56, shape:"balloon", color:"#ff8a7a" },
+      { id:"g37_balloon_crimson", name:"Crimson Balloon", price:73, shape:"balloon", color:"#e5484d" },
+      { id:"g37_sword_lime", name:"Lime Sword", price:45, shape:"sword", color:"#a8d94e" },
+      { id:"g37_shield_storm", name:"Storm Shield", price:58, shape:"shield", color:"#39415a" },
+      { id:"g37_kite_shield_azure", name:"Azure Kite Shield", price:71, shape:"kite_shield", color:"#2f6fd0" },
+      { id:"g37_tower_shield_violet", name:"Violet Tower Shield", price:84, shape:"tower_shield", color:"#8b4fa8" },
+      { id:"g37_battle_axe_mint", name:"Mint Battle Axe", price:97, shape:"battle_axe", color:"#7ed6a5" },
+      { id:"g37_war_hammer_lime", name:"Lime War Hammer", price:110, shape:"war_hammer", color:"#a8d94e" },
+      { id:"g37_katana_storm", name:"Storm Katana", price:123, shape:"katana", color:"#39415a" },
+      { id:"g37_trident_azure", name:"Azure Trident", price:50, shape:"trident", color:"#2f6fd0" },
+      { id:"g37_archer_bow_violet", name:"Violet Archer Bow", price:63, shape:"archer_bow", color:"#8b4fa8" },
+      { id:"g37_magic_staff_mint", name:"Mint Magic Staff", price:76, shape:"magic_staff", color:"#7ed6a5" },
+      { id:"g37_umbrella_lime", name:"Lime Umbrella", price:89, shape:"umbrella", color:"#a8d94e" },
+      { id:"g37_lantern_storm", name:"Storm Lantern", price:102, shape:"lantern", color:"#39415a" },
     ];
     function gearById(id){ for (var i=0;i<GEAR.length;i++) if (GEAR[i].id===id) return GEAR[i]; var c = customById(id); return (c && c.type==="gear") ? c : GEAR[0]; }
     var SHIRTS = [
@@ -2607,7 +2769,58 @@
       { id:"shadowjacket", name:"Shadow Jacket", price:50, base:"#17181c", style:"jacket" },
       { id:"emeraldroyal", name:"Emerald Royal Shirt", price:55, base:"#1f6b2a", accent:"#f5b301", style:"royal" },
       { id:"stormcamo", name:"Storm Camo Shirt", price:35, base:"#39415a", accent:"#5b6b8c", style:"camo" },
-      { id:"sunsetflame", name:"Sunset Flame Shirt", price:45, base:"#f2780c", accent:"#e5484d", style:"flame" }
+      { id:"sunsetflame", name:"Sunset Flame Shirt", price:45, base:"#f2780c", accent:"#e5484d", style:"flame" },
+      /* .37 pack — 50 more shirts: existing styles in new colors */
+      { id:"s37_solid_azure", name:"Azure Shirt", price:20, base:"#2f6fd0", style:"solid" },
+      { id:"s37_stripes_golden", name:"Golden Stripes Shirt", price:29, base:"#f5b301", style:"stripes", stripe:"#39c2e8" },
+      { id:"s37_hoodie_violet", name:"Violet Hoodie Shirt", price:38, base:"#8b4fa8", style:"hoodie", dark:"#171c2c" },
+      { id:"s37_jacket_ember", name:"Ember Jacket Shirt", price:47, base:"#f2780c", style:"jacket" },
+      { id:"s37_royal_mint", name:"Mint Royal Shirt", price:56, base:"#7ed6a5", style:"royal", accent:"#5b2a86" },
+      { id:"s37_jersey_silver", name:"Silver Jersey Shirt", price:24, base:"#c9cfda", style:"jersey", accent:"#bfe8ff" },
+      { id:"s37_galaxy_lime", name:"Lime Galaxy Shirt", price:33, base:"#a8d94e", style:"galaxy", accent:"#f7c6dd" },
+      { id:"s37_camo_copper", name:"Copper Camo Shirt", price:42, base:"#b5722e", style:"camo", accent:"#e5484d" },
+      { id:"s37_flame_storm", name:"Storm Flame Shirt", price:51, base:"#39415a", style:"flame", accent:"#3f9e4d" },
+      { id:"s37_dots_forest", name:"Forest Polka Dot Shirt", price:60, base:"#1f6b2a", style:"dots", accent:"#e56bb1" },
+      { id:"s37_checkered_azure", name:"Azure Checkered Shirt", price:28, base:"#2f6fd0", style:"checkered", accent:"#12808a" },
+      { id:"s37_tux_golden", name:"Golden Tuxedo Shirt", price:37, base:"#f5b301", style:"tux", accent:"#39c2e8" },
+      { id:"s37_solid_violet", name:"Violet Shirt", price:46, base:"#8b4fa8", style:"solid" },
+      { id:"s37_stripes_ember", name:"Ember Stripes Shirt", price:55, base:"#f2780c", style:"stripes", stripe:"#ff8a7a" },
+      { id:"s37_hoodie_mint", name:"Mint Hoodie Shirt", price:23, base:"#7ed6a5", style:"hoodie", dark:"#5b2a86" },
+      { id:"s37_jacket_silver", name:"Silver Jacket Shirt", price:32, base:"#c9cfda", style:"jacket" },
+      { id:"s37_royal_lime", name:"Lime Royal Shirt", price:41, base:"#a8d94e", style:"royal", accent:"#f7c6dd" },
+      { id:"s37_jersey_copper", name:"Copper Jersey Shirt", price:50, base:"#b5722e", style:"jersey", accent:"#e5484d" },
+      { id:"s37_galaxy_storm", name:"Storm Galaxy Shirt", price:59, base:"#39415a", style:"galaxy", accent:"#3f9e4d" },
+      { id:"s37_camo_forest", name:"Forest Camo Shirt", price:27, base:"#1f6b2a", style:"camo", accent:"#e56bb1" },
+      { id:"s37_flame_azure", name:"Azure Flame Shirt", price:36, base:"#2f6fd0", style:"flame", accent:"#12808a" },
+      { id:"s37_dots_golden", name:"Golden Polka Dot Shirt", price:45, base:"#f5b301", style:"dots", accent:"#39c2e8" },
+      { id:"s37_checkered_violet", name:"Violet Checkered Shirt", price:54, base:"#8b4fa8", style:"checkered", accent:"#171c2c" },
+      { id:"s37_tux_ember", name:"Ember Tuxedo Shirt", price:22, base:"#f2780c", style:"tux", accent:"#ff8a7a" },
+      { id:"s37_solid_mint", name:"Mint Shirt", price:31, base:"#7ed6a5", style:"solid" },
+      { id:"s37_stripes_silver", name:"Silver Stripes Shirt", price:40, base:"#c9cfda", style:"stripes", stripe:"#bfe8ff" },
+      { id:"s37_hoodie_lime", name:"Lime Hoodie Shirt", price:49, base:"#a8d94e", style:"hoodie", dark:"#f7c6dd" },
+      { id:"s37_jacket_copper", name:"Copper Jacket Shirt", price:58, base:"#b5722e", style:"jacket" },
+      { id:"s37_royal_storm", name:"Storm Royal Shirt", price:26, base:"#39415a", style:"royal", accent:"#3f9e4d" },
+      { id:"s37_jersey_forest", name:"Forest Jersey Shirt", price:35, base:"#1f6b2a", style:"jersey", accent:"#e56bb1" },
+      { id:"s37_galaxy_azure", name:"Azure Galaxy Shirt", price:44, base:"#2f6fd0", style:"galaxy", accent:"#12808a" },
+      { id:"s37_camo_golden", name:"Golden Camo Shirt", price:53, base:"#f5b301", style:"camo", accent:"#39c2e8" },
+      { id:"s37_flame_violet", name:"Violet Flame Shirt", price:21, base:"#8b4fa8", style:"flame", accent:"#171c2c" },
+      { id:"s37_dots_ember", name:"Ember Polka Dot Shirt", price:30, base:"#f2780c", style:"dots", accent:"#ff8a7a" },
+      { id:"s37_checkered_mint", name:"Mint Checkered Shirt", price:39, base:"#7ed6a5", style:"checkered", accent:"#5b2a86" },
+      { id:"s37_tux_silver", name:"Silver Tuxedo Shirt", price:48, base:"#c9cfda", style:"tux", accent:"#bfe8ff" },
+      { id:"s37_solid_lime", name:"Lime Shirt", price:57, base:"#a8d94e", style:"solid" },
+      { id:"s37_stripes_copper", name:"Copper Stripes Shirt", price:25, base:"#b5722e", style:"stripes", stripe:"#e5484d" },
+      { id:"s37_hoodie_storm", name:"Storm Hoodie Shirt", price:34, base:"#39415a", style:"hoodie", dark:"#3f9e4d" },
+      { id:"s37_jacket_forest", name:"Forest Jacket Shirt", price:43, base:"#1f6b2a", style:"jacket" },
+      { id:"s37_royal_azure", name:"Azure Royal Shirt", price:52, base:"#2f6fd0", style:"royal", accent:"#12808a" },
+      { id:"s37_jersey_golden", name:"Golden Jersey Shirt", price:20, base:"#f5b301", style:"jersey", accent:"#39c2e8" },
+      { id:"s37_galaxy_violet", name:"Violet Galaxy Shirt", price:29, base:"#8b4fa8", style:"galaxy", accent:"#171c2c" },
+      { id:"s37_camo_ember", name:"Ember Camo Shirt", price:38, base:"#f2780c", style:"camo", accent:"#ff8a7a" },
+      { id:"s37_flame_mint", name:"Mint Flame Shirt", price:47, base:"#7ed6a5", style:"flame", accent:"#5b2a86" },
+      { id:"s37_dots_silver", name:"Silver Polka Dot Shirt", price:56, base:"#c9cfda", style:"dots", accent:"#bfe8ff" },
+      { id:"s37_checkered_lime", name:"Lime Checkered Shirt", price:24, base:"#a8d94e", style:"checkered", accent:"#f7c6dd" },
+      { id:"s37_tux_copper", name:"Copper Tuxedo Shirt", price:33, base:"#b5722e", style:"tux", accent:"#e5484d" },
+      { id:"s37_solid_storm", name:"Storm Shirt", price:42, base:"#39415a", style:"solid" },
+      { id:"s37_stripes_forest", name:"Forest Stripes Shirt", price:51, base:"#1f6b2a", style:"stripes", stripe:"#e56bb1" },
     ];
     function shirtById(id){ for (var i=0;i<SHIRTS.length;i++) if (SHIRTS[i].id===id) return SHIRTS[i]; var c = customById(id); return (c && c.type==="shirt") ? c : SHIRTS[0]; }
     var PANTS = [
@@ -2645,7 +2858,58 @@
       { id:"shadowcamo", name:"Shadow Camo Pants", price:40, base:"#17181c", accent:"#39415a", style:"camo" },
       { id:"emeraldcargo", name:"Emerald Cargo Pants", price:35, base:"#1f6b2a", accent:"#3f9e4d", style:"cargo" },
       { id:"stormshorts", name:"Storm Shorts", price:30, base:"#39415a", accent:"#8f9bb0", style:"shorts" },
-      { id:"goldgalaxy", name:"Gold Galaxy Pants", price:45, base:"#8a6d1f", accent:"#ffe08a", style:"galaxy" }
+      { id:"goldgalaxy", name:"Gold Galaxy Pants", price:45, base:"#8a6d1f", accent:"#ffe08a", style:"galaxy" },
+      /* .37 pack — 50 more pants: existing styles in new colors */
+      { id:"p37_solid_emerald", name:"Emerald Pants", price:20, base:"#3f9e4d", style:"solid" },
+      { id:"p37_jeans_violet", name:"Violet Jeans Pants", price:28, base:"#8b4fa8", style:"jeans" },
+      { id:"p37_shorts_sky", name:"Sky Shorts Pants", price:36, base:"#39c2e8", style:"shorts", accent:"#5b2a86" },
+      { id:"p37_camo_silver", name:"Silver Camo Pants", price:44, base:"#c9cfda", style:"camo", accent:"#39415a" },
+      { id:"p37_cargo_royal", name:"Royal Cargo Pants", price:52, base:"#5b2a86", style:"cargo", accent:"#e5484d" },
+      { id:"p37_royal_storm", name:"Storm Royal Pants", price:24, base:"#39415a", style:"royal", accent:"#f5b301" },
+      { id:"p37_track_crimson", name:"Crimson Track Pants", price:32, base:"#e5484d", style:"track", accent:"#12808a" },
+      { id:"p37_galaxy_golden", name:"Golden Galaxy Pants", price:40, base:"#f5b301", style:"galaxy", accent:"#7ed6a5" },
+      { id:"p37_dots_teal", name:"Teal Polka Dot Pants", price:48, base:"#12808a", style:"dots", accent:"#ff8a7a" },
+      { id:"p37_solid_mint", name:"Mint Pants", price:20, base:"#7ed6a5", style:"solid" },
+      { id:"p37_jeans_coral", name:"Coral Jeans Pants", price:28, base:"#ff8a7a", style:"jeans" },
+      { id:"p37_shorts_copper", name:"Copper Shorts Pants", price:36, base:"#b5722e", style:"shorts", accent:"#2f6fd0" },
+      { id:"p37_camo_blush", name:"Blush Camo Pants", price:44, base:"#f7c6dd", style:"camo", accent:"#e56bb1" },
+      { id:"p37_cargo_azure", name:"Azure Cargo Pants", price:52, base:"#2f6fd0", style:"cargo", accent:"#f2780c" },
+      { id:"p37_royal_rose", name:"Rose Royal Pants", price:24, base:"#e56bb1", style:"royal", accent:"#171c2c" },
+      { id:"p37_track_ember", name:"Ember Track Pants", price:32, base:"#f2780c", style:"track", accent:"#a8d94e" },
+      { id:"p37_galaxy_midnight", name:"Midnight Galaxy Pants", price:40, base:"#171c2c", style:"galaxy", accent:"#bfe8ff" },
+      { id:"p37_dots_lime", name:"Lime Polka Dot Pants", price:48, base:"#a8d94e", style:"dots", accent:"#1f6b2a" },
+      { id:"p37_solid_frost", name:"Frost Pants", price:20, base:"#bfe8ff", style:"solid" },
+      { id:"p37_jeans_forest", name:"Forest Jeans Pants", price:28, base:"#1f6b2a", style:"jeans" },
+      { id:"p37_shorts_emerald", name:"Emerald Shorts Pants", price:36, base:"#3f9e4d", style:"shorts", accent:"#39c2e8" },
+      { id:"p37_camo_violet", name:"Violet Camo Pants", price:44, base:"#8b4fa8", style:"camo", accent:"#c9cfda" },
+      { id:"p37_cargo_sky", name:"Sky Cargo Pants", price:52, base:"#39c2e8", style:"cargo", accent:"#5b2a86" },
+      { id:"p37_royal_silver", name:"Silver Royal Pants", price:24, base:"#c9cfda", style:"royal", accent:"#39415a" },
+      { id:"p37_track_royal", name:"Royal Track Pants", price:32, base:"#5b2a86", style:"track", accent:"#e5484d" },
+      { id:"p37_galaxy_storm", name:"Storm Galaxy Pants", price:40, base:"#39415a", style:"galaxy", accent:"#f5b301" },
+      { id:"p37_dots_crimson", name:"Crimson Polka Dot Pants", price:48, base:"#e5484d", style:"dots", accent:"#12808a" },
+      { id:"p37_solid_golden", name:"Golden Pants", price:20, base:"#f5b301", style:"solid" },
+      { id:"p37_jeans_teal", name:"Teal Jeans Pants", price:28, base:"#12808a", style:"jeans" },
+      { id:"p37_shorts_mint", name:"Mint Shorts Pants", price:36, base:"#7ed6a5", style:"shorts", accent:"#b5722e" },
+      { id:"p37_camo_coral", name:"Coral Camo Pants", price:44, base:"#ff8a7a", style:"camo", accent:"#f7c6dd" },
+      { id:"p37_cargo_copper", name:"Copper Cargo Pants", price:52, base:"#b5722e", style:"cargo", accent:"#2f6fd0" },
+      { id:"p37_royal_blush", name:"Blush Royal Pants", price:24, base:"#f7c6dd", style:"royal", accent:"#e56bb1" },
+      { id:"p37_track_azure", name:"Azure Track Pants", price:32, base:"#2f6fd0", style:"track", accent:"#f2780c" },
+      { id:"p37_galaxy_rose", name:"Rose Galaxy Pants", price:40, base:"#e56bb1", style:"galaxy", accent:"#171c2c" },
+      { id:"p37_dots_ember", name:"Ember Polka Dot Pants", price:48, base:"#f2780c", style:"dots", accent:"#a8d94e" },
+      { id:"p37_solid_midnight", name:"Midnight Pants", price:20, base:"#171c2c", style:"solid" },
+      { id:"p37_jeans_lime", name:"Lime Jeans Pants", price:28, base:"#a8d94e", style:"jeans" },
+      { id:"p37_shorts_frost", name:"Frost Shorts Pants", price:36, base:"#bfe8ff", style:"shorts", accent:"#3f9e4d" },
+      { id:"p37_camo_forest", name:"Forest Camo Pants", price:44, base:"#1f6b2a", style:"camo", accent:"#8b4fa8" },
+      { id:"p37_cargo_emerald", name:"Emerald Cargo Pants", price:52, base:"#3f9e4d", style:"cargo", accent:"#39c2e8" },
+      { id:"p37_royal_violet", name:"Violet Royal Pants", price:24, base:"#8b4fa8", style:"royal", accent:"#c9cfda" },
+      { id:"p37_track_sky", name:"Sky Track Pants", price:32, base:"#39c2e8", style:"track", accent:"#5b2a86" },
+      { id:"p37_galaxy_silver", name:"Silver Galaxy Pants", price:40, base:"#c9cfda", style:"galaxy", accent:"#39415a" },
+      { id:"p37_dots_royal", name:"Royal Polka Dot Pants", price:48, base:"#5b2a86", style:"dots", accent:"#e5484d" },
+      { id:"p37_solid_storm", name:"Storm Pants", price:20, base:"#39415a", style:"solid" },
+      { id:"p37_jeans_crimson", name:"Crimson Jeans Pants", price:28, base:"#e5484d", style:"jeans" },
+      { id:"p37_shorts_golden", name:"Golden Shorts Pants", price:36, base:"#f5b301", style:"shorts", accent:"#7ed6a5" },
+      { id:"p37_camo_teal", name:"Teal Camo Pants", price:44, base:"#12808a", style:"camo", accent:"#ff8a7a" },
+      { id:"p37_cargo_mint", name:"Mint Cargo Pants", price:52, base:"#7ed6a5", style:"cargo", accent:"#b5722e" },
     ];
     function pantsById(id){ for (var i=0;i<PANTS.length;i++) if (PANTS[i].id===id) return PANTS[i]; var c = customById(id); return (c && c.type==="pants") ? c : PANTS[0]; }
     /* T-Shirts are just decals: a picture printed on the FRONT of the torso,
@@ -2700,7 +2964,58 @@
       { id:"ghostpink", name:"Ghost Pink Tee", price:25, bg:"#e56bb1", decal:"ghost", decalColor:"#ffffff" },
       { id:"rocketgold", name:"Rocket Gold Tee", price:30, bg:"#23252b", decal:"rocket", decalColor:"#f5b301" },
       { id:"pizzaparty", name:"Pizza Party Tee", price:25, bg:"#e5484d", decal:"pizza", decalColor:"#ffe08a" },
-      { id:"musicneon", name:"Music Neon Tee", price:25, bg:"#171c2c", decal:"music", decalColor:"#39c2e8" }
+      { id:"musicneon", name:"Music Neon Tee", price:25, bg:"#171c2c", decal:"music", decalColor:"#39c2e8" },
+      /* .37 pack — 50 more T-shirts: existing decal art on new backgrounds */
+      { id:"t37_star_midnight", name:"Star Midnight Tee", price:15, bg:"#171c2c", decal:"star", decalColor:"#e5484d" },
+      { id:"t37_star_cloud", name:"Star Cloud Tee", price:22, bg:"#eef1f6", decal:"star", decalColor:"#7ed6a5" },
+      { id:"t37_heart_shadow", name:"Heart Shadow Tee", price:21, bg:"#23252b", decal:"heart", decalColor:"#e56bb1" },
+      { id:"t37_heart_bubblegum", name:"Heart Bubblegum Tee", price:28, bg:"#e56bb1", decal:"heart", decalColor:"#a8d94e" },
+      { id:"t37_bolt_navy", name:"Lightning Bolt Navy Tee", price:27, bg:"#274e8c", decal:"bolt", decalColor:"#39c2e8" },
+      { id:"t37_bolt_sunny", name:"Lightning Bolt Sunny Tee", price:34, bg:"#f5b301", decal:"bolt", decalColor:"#39415a" },
+      { id:"t37_smiley_cloud", name:"Smiley Cloud Tee", price:33, bg:"#eef1f6", decal:"smiley", decalColor:"#ff8a7a" },
+      { id:"t37_smiley_mint", name:"Smiley Mint Tee", price:19, bg:"#3f9e4d", decal:"smiley", decalColor:"#2f6fd0" },
+      { id:"t37_flower_bubblegum", name:"Flower Bubblegum Tee", price:18, bg:"#e56bb1", decal:"flower", decalColor:"#bfe8ff" },
+      { id:"t37_flower_bronze", name:"Flower Bronze Tee", price:25, bg:"#8a6d1f", decal:"flower", decalColor:"#8b4fa8" },
+      { id:"t37_crown_sunny", name:"Crown Sunny Tee", price:24, bg:"#f5b301", decal:"crown", decalColor:"#e5484d" },
+      { id:"t37_crown_midnight", name:"Crown Midnight Tee", price:31, bg:"#171c2c", decal:"crown", decalColor:"#7ed6a5" },
+      { id:"t37_dragon_mint", name:"Dragon Mint Tee", price:30, bg:"#3f9e4d", decal:"dragon", decalColor:"#e56bb1" },
+      { id:"t37_dragon_shadow", name:"Dragon Shadow Tee", price:16, bg:"#23252b", decal:"dragon", decalColor:"#a8d94e" },
+      { id:"t37_skull_bronze", name:"Skull Bronze Tee", price:15, bg:"#8a6d1f", decal:"skull", decalColor:"#39c2e8" },
+      { id:"t37_skull_navy", name:"Skull Navy Tee", price:22, bg:"#274e8c", decal:"skull", decalColor:"#39415a" },
+      { id:"t37_blox_midnight", name:"Blox Logo Midnight Tee", price:21, bg:"#171c2c", decal:"blox", decalColor:"#ff8a7a" },
+      { id:"t37_blox_cloud", name:"Blox Logo Cloud Tee", price:28, bg:"#eef1f6", decal:"blox", decalColor:"#2f6fd0" },
+      { id:"t37_sword_shadow", name:"Sword Shadow Tee", price:27, bg:"#23252b", decal:"sword", decalColor:"#bfe8ff" },
+      { id:"t37_sword_bubblegum", name:"Sword Bubblegum Tee", price:34, bg:"#e56bb1", decal:"sword", decalColor:"#8b4fa8" },
+      { id:"t37_shield_navy", name:"Shield Navy Tee", price:33, bg:"#274e8c", decal:"shield", decalColor:"#e5484d" },
+      { id:"t37_shield_sunny", name:"Shield Sunny Tee", price:19, bg:"#f5b301", decal:"shield", decalColor:"#7ed6a5" },
+      { id:"t37_gem_cloud", name:"Gem Cloud Tee", price:18, bg:"#eef1f6", decal:"gem", decalColor:"#e56bb1" },
+      { id:"t37_gem_mint", name:"Gem Mint Tee", price:25, bg:"#3f9e4d", decal:"gem", decalColor:"#a8d94e" },
+      { id:"t37_rocket_bubblegum", name:"Rocket Bubblegum Tee", price:24, bg:"#e56bb1", decal:"rocket", decalColor:"#39c2e8" },
+      { id:"t37_rocket_bronze", name:"Rocket Bronze Tee", price:31, bg:"#8a6d1f", decal:"rocket", decalColor:"#39415a" },
+      { id:"t37_moon_sunny", name:"Moon Sunny Tee", price:30, bg:"#f5b301", decal:"moon", decalColor:"#ff8a7a" },
+      { id:"t37_moon_midnight", name:"Moon Midnight Tee", price:16, bg:"#171c2c", decal:"moon", decalColor:"#2f6fd0" },
+      { id:"t37_rainbow_mint", name:"Rainbow Mint Tee", price:15, bg:"#3f9e4d", decal:"rainbow", decalColor:"#bfe8ff" },
+      { id:"t37_rainbow_shadow", name:"Rainbow Shadow Tee", price:22, bg:"#23252b", decal:"rainbow", decalColor:"#8b4fa8" },
+      { id:"t37_paw_bronze", name:"Paw Print Bronze Tee", price:21, bg:"#8a6d1f", decal:"paw", decalColor:"#e5484d" },
+      { id:"t37_paw_navy", name:"Paw Print Navy Tee", price:28, bg:"#274e8c", decal:"paw", decalColor:"#7ed6a5" },
+      { id:"t37_music_midnight", name:"Music Note Midnight Tee", price:27, bg:"#171c2c", decal:"music", decalColor:"#e56bb1" },
+      { id:"t37_music_cloud", name:"Music Note Cloud Tee", price:34, bg:"#eef1f6", decal:"music", decalColor:"#a8d94e" },
+      { id:"t37_pizza_shadow", name:"Pizza Shadow Tee", price:33, bg:"#23252b", decal:"pizza", decalColor:"#39c2e8" },
+      { id:"t37_pizza_bubblegum", name:"Pizza Bubblegum Tee", price:19, bg:"#e56bb1", decal:"pizza", decalColor:"#39415a" },
+      { id:"t37_butterfly_navy", name:"Butterfly Navy Tee", price:18, bg:"#274e8c", decal:"butterfly", decalColor:"#ff8a7a" },
+      { id:"t37_butterfly_sunny", name:"Butterfly Sunny Tee", price:25, bg:"#f5b301", decal:"butterfly", decalColor:"#2f6fd0" },
+      { id:"t37_ghost_cloud", name:"Ghost Cloud Tee", price:24, bg:"#eef1f6", decal:"ghost", decalColor:"#bfe8ff" },
+      { id:"t37_ghost_mint", name:"Ghost Mint Tee", price:31, bg:"#3f9e4d", decal:"ghost", decalColor:"#8b4fa8" },
+      { id:"t37_planet_bubblegum", name:"Planet Bubblegum Tee", price:30, bg:"#e56bb1", decal:"planet", decalColor:"#e5484d" },
+      { id:"t37_planet_bronze", name:"Planet Bronze Tee", price:16, bg:"#8a6d1f", decal:"planet", decalColor:"#7ed6a5" },
+      { id:"t37_controller_sunny", name:"Game Controller Sunny Tee", price:15, bg:"#f5b301", decal:"controller", decalColor:"#e56bb1" },
+      { id:"t37_controller_midnight", name:"Game Controller Midnight Tee", price:22, bg:"#171c2c", decal:"controller", decalColor:"#a8d94e" },
+      { id:"t37_anchor_mint", name:"Anchor Mint Tee", price:21, bg:"#3f9e4d", decal:"anchor", decalColor:"#39c2e8" },
+      { id:"t37_anchor_shadow", name:"Anchor Shadow Tee", price:28, bg:"#23252b", decal:"anchor", decalColor:"#39415a" },
+      { id:"t37_mushroom_bronze", name:"Mushroom Bronze Tee", price:27, bg:"#8a6d1f", decal:"mushroom", decalColor:"#ff8a7a" },
+      { id:"t37_mushroom_navy", name:"Mushroom Navy Tee", price:34, bg:"#274e8c", decal:"mushroom", decalColor:"#2f6fd0" },
+      { id:"t37_wave_midnight", name:"Wave Midnight Tee", price:33, bg:"#171c2c", decal:"wave", decalColor:"#bfe8ff" },
+      { id:"t37_wave_cloud", name:"Wave Cloud Tee", price:19, bg:"#eef1f6", decal:"wave", decalColor:"#8b4fa8" },
     ];
     function tshirtById(id){ for (var i=0;i<TSHIRTS.length;i++) if (TSHIRTS[i].id===id) return TSHIRTS[i]; var c = customById(id); return (c && c.type==="tshirt") ? c : TSHIRTS[0]; }
     /* Dresses & skirts — their own clothing slot (u.dress / u.ownedDresses),
@@ -2839,7 +3154,58 @@
       { id:"foxtail", name:"Fox Tail", price:45, slot:"back", color:"#f2780c", accent:"#eef1f6" },
       { id:"bunnytail", name:"Bunny Tail", price:25, slot:"back", color:"#eef1f6", accent:"#f7c6dd" },
       { id:"catpaws", name:"Cat Paws", price:30, slot:"hands", color:"#eef1f6", accent:"#e56bb1" },
-      { id:"dogpaws", name:"Dog Paws", price:30, slot:"hands", color:"#7a4a21", accent:"#c2a878" }
+      { id:"dogpaws", name:"Dog Paws", price:30, slot:"hands", color:"#7a4a21", accent:"#c2a878" },
+      /* .37 pack — 50 more accessories: existing slots in new colors */
+      { id:"a37_shades_crimson", name:"Crimson Shades", price:25, slot:"face", color:"#e5484d" },
+      { id:"a37_shades_rose", name:"Rose Shades", price:34, slot:"face", color:"#e56bb1" },
+      { id:"a37_shades_sky", name:"Sky Shades", price:43, slot:"face", color:"#39c2e8" },
+      { id:"a37_shades_coral", name:"Coral Shades", price:52, slot:"face", color:"#ff8a7a" },
+      { id:"a37_shades_frost", name:"Frost Shades", price:61, slot:"face", color:"#bfe8ff" },
+      { id:"a37_glasses_violet", name:"Violet Glasses", price:31, slot:"face", color:"#8b4fa8" },
+      { id:"a37_glasses_mint", name:"Mint Glasses", price:40, slot:"face", color:"#7ed6a5" },
+      { id:"a37_glasses_lime", name:"Lime Glasses", price:49, slot:"face", color:"#a8d94e" },
+      { id:"a37_glasses_storm", name:"Storm Glasses", price:58, slot:"face", color:"#39415a" },
+      { id:"a37_glasses_azure", name:"Azure Glasses", price:67, slot:"face", color:"#2f6fd0" },
+      { id:"a37_earrings_midnight", name:"Midnight Earrings", price:37, slot:"ears", color:"#171c2c" },
+      { id:"a37_earrings_royal", name:"Royal Earrings", price:46, slot:"ears", color:"#5b2a86" },
+      { id:"a37_earrings_blush", name:"Blush Earrings", price:55, slot:"ears", color:"#f7c6dd" },
+      { id:"a37_earrings_emerald", name:"Emerald Earrings", price:64, slot:"ears", color:"#3f9e4d" },
+      { id:"a37_earrings_teal", name:"Teal Earrings", price:27, slot:"ears", color:"#12808a" },
+      { id:"a37_hoops_copper", name:"Copper Hoops", price:43, slot:"ears", color:"#b5722e" },
+      { id:"a37_hoops_forest", name:"Forest Hoops", price:52, slot:"ears", color:"#1f6b2a" },
+      { id:"a37_hoops_golden", name:"Golden Hoops", price:61, slot:"ears", color:"#f5b301" },
+      { id:"a37_hoops_ember", name:"Ember Hoops", price:70, slot:"ears", color:"#f2780c" },
+      { id:"a37_hoops_silver", name:"Silver Hoops", price:33, slot:"ears", color:"#c9cfda" },
+      { id:"a37_necklace_crimson", name:"Crimson Necklace", price:49, slot:"neck", color:"#e5484d" },
+      { id:"a37_necklace_rose", name:"Rose Necklace", price:58, slot:"neck", color:"#e56bb1" },
+      { id:"a37_necklace_sky", name:"Sky Necklace", price:67, slot:"neck", color:"#39c2e8" },
+      { id:"a37_necklace_coral", name:"Coral Necklace", price:30, slot:"neck", color:"#ff8a7a" },
+      { id:"a37_necklace_frost", name:"Frost Necklace", price:39, slot:"neck", color:"#bfe8ff" },
+      { id:"a37_chain_violet", name:"Violet Chain", price:55, slot:"neck", color:"#8b4fa8" },
+      { id:"a37_chain_mint", name:"Mint Chain", price:64, slot:"neck", color:"#7ed6a5" },
+      { id:"a37_chain_lime", name:"Lime Chain", price:27, slot:"neck", color:"#a8d94e" },
+      { id:"a37_chain_storm", name:"Storm Chain", price:36, slot:"neck", color:"#39415a" },
+      { id:"a37_chain_azure", name:"Azure Chain", price:45, slot:"neck", color:"#2f6fd0" },
+      { id:"a37_backpack_midnight", name:"Midnight Backpack", price:61, slot:"back", color:"#171c2c", accent:"#39415a" },
+      { id:"a37_backpack_royal", name:"Royal Backpack", price:70, slot:"back", color:"#5b2a86", accent:"#2f6fd0" },
+      { id:"a37_backpack_blush", name:"Blush Backpack", price:33, slot:"back", color:"#f7c6dd", accent:"#8b4fa8" },
+      { id:"a37_backpack_emerald", name:"Emerald Backpack", price:42, slot:"back", color:"#3f9e4d", accent:"#7ed6a5" },
+      { id:"a37_backpack_teal", name:"Teal Backpack", price:51, slot:"back", color:"#12808a", accent:"#a8d94e" },
+      { id:"a37_cape_copper", name:"Copper Cape", price:67, slot:"back", color:"#b5722e", accent:"#3f9e4d" },
+      { id:"a37_cape_forest", name:"Forest Cape", price:30, slot:"back", color:"#1f6b2a", accent:"#12808a" },
+      { id:"a37_cape_golden", name:"Golden Cape", price:39, slot:"back", color:"#f5b301", accent:"#171c2c" },
+      { id:"a37_cape_ember", name:"Ember Cape", price:48, slot:"back", color:"#f2780c", accent:"#5b2a86" },
+      { id:"a37_cape_silver", name:"Silver Cape", price:57, slot:"back", color:"#c9cfda", accent:"#f7c6dd" },
+      { id:"a37_gloves_crimson", name:"Crimson Gloves", price:27, slot:"hands", color:"#e5484d", accent:"#f2780c" },
+      { id:"a37_gloves_rose", name:"Rose Gloves", price:36, slot:"hands", color:"#e56bb1", accent:"#c9cfda" },
+      { id:"a37_gloves_sky", name:"Sky Gloves", price:45, slot:"hands", color:"#39c2e8", accent:"#b5722e" },
+      { id:"a37_gloves_coral", name:"Coral Gloves", price:54, slot:"hands", color:"#ff8a7a", accent:"#1f6b2a" },
+      { id:"a37_gloves_frost", name:"Frost Gloves", price:63, slot:"hands", color:"#bfe8ff", accent:"#f5b301" },
+      { id:"a37_mittens_violet", name:"Violet Mittens", price:33, slot:"hands", color:"#8b4fa8", accent:"#ff8a7a" },
+      { id:"a37_mittens_mint", name:"Mint Mittens", price:42, slot:"hands", color:"#7ed6a5", accent:"#bfe8ff" },
+      { id:"a37_mittens_lime", name:"Lime Mittens", price:51, slot:"hands", color:"#a8d94e", accent:"#e5484d" },
+      { id:"a37_mittens_storm", name:"Storm Mittens", price:60, slot:"hands", color:"#39415a", accent:"#e56bb1" },
+      { id:"a37_mittens_azure", name:"Azure Mittens", price:69, slot:"hands", color:"#2f6fd0", accent:"#39c2e8" },
     ];
     function accById(id){ for (var i=0;i<ACCESSORIES.length;i++) if (ACCESSORIES[i].id===id) return ACCESSORIES[i]; var _c = customById(id); if (_c && _c.type === "acc") return _c; return { id:"none", name:"None", price:0, slot:"" }; }
     function accBySlot(slot){ return allAcc().filter(function(a){ return a.slot===slot; }); } /* .26: player-made accessories join the slot lists (Shop + Avatar pickers) */
@@ -2953,6 +3319,57 @@
       { id:"waterfallbraid", name:"Waterfall Braid", price:35, kind:"braid", base:"#54341c", n:1, side:"left" },
       { id:"wolfcut", name:"Wolf Cut", price:35, kind:"shaggy", base:"#2e2a26", len:"long" },
       { id:"mintbob", name:"Mint Bob", price:30, kind:"bob", base:"#3f9e4d" },
+      /* .37 pack — 50 more hairstyles: existing kinds in new colors */
+      { id:"hr37_long_midnight", name:"Midnight Long Hair", price:20, kind:"long", base:"#2e2a26" },
+      { id:"hr37_long_brown", name:"Brown Long Hair", price:31, kind:"long", base:"#7c4a1e" },
+      { id:"hr37_bob_espresso", name:"Espresso Bob Cut", price:27, kind:"bob", base:"#54341c" },
+      { id:"hr37_bob_blue", name:"Blue Bob Cut", price:38, kind:"bob", base:"#2f6fd0" },
+      { id:"hr37_pony_auburn", name:"Auburn Ponytail", price:34, kind:"pony", base:"#b33a1f" },
+      { id:"hr37_pony_red", name:"Red Ponytail", price:45, kind:"pony", base:"#e5484d" },
+      { id:"hr37_tails_mint", name:"Mint Twin Tails", price:41, kind:"tails", base:"#3f9e4d" },
+      { id:"hr37_tails_honey", name:"Honey Twin Tails", price:26, kind:"tails", base:"#b5722e" },
+      { id:"hr37_braid_midnight", name:"Midnight Braid", price:22, kind:"braid", base:"#2e2a26" },
+      { id:"hr37_braid_brown", name:"Brown Braid", price:33, kind:"braid", base:"#7c4a1e" },
+      { id:"hr37_bun_espresso", name:"Espresso Hair Bun", price:29, kind:"bun", base:"#54341c" },
+      { id:"hr37_bun_blue", name:"Blue Hair Bun", price:40, kind:"bun", base:"#2f6fd0" },
+      { id:"hr37_mohawk_auburn", name:"Auburn Mohawk", price:36, kind:"mohawk", base:"#b33a1f" },
+      { id:"hr37_mohawk_red", name:"Red Mohawk", price:21, kind:"mohawk", base:"#e5484d" },
+      { id:"hr37_afro_mint", name:"Mint Afro", price:43, kind:"afro", base:"#3f9e4d" },
+      { id:"hr37_afro_honey", name:"Honey Afro", price:28, kind:"afro", base:"#b5722e" },
+      { id:"hr37_curly_midnight", name:"Midnight Curly Hair", price:24, kind:"curly", base:"#2e2a26" },
+      { id:"hr37_curly_brown", name:"Brown Curly Hair", price:35, kind:"curly", base:"#7c4a1e" },
+      { id:"hr37_dreads_espresso", name:"Espresso Dreadlocks", price:31, kind:"dreads", base:"#54341c" },
+      { id:"hr37_dreads_blue", name:"Blue Dreadlocks", price:42, kind:"dreads", base:"#2f6fd0" },
+      { id:"hr37_pixie_auburn", name:"Auburn Pixie Cut", price:38, kind:"pixie", base:"#b33a1f" },
+      { id:"hr37_pixie_red", name:"Red Pixie Cut", price:23, kind:"pixie", base:"#e5484d" },
+      { id:"hr37_bangs_mint", name:"Mint Bangs", price:45, kind:"bangs", base:"#3f9e4d" },
+      { id:"hr37_bangs_honey", name:"Honey Bangs", price:30, kind:"bangs", base:"#b5722e" },
+      { id:"hr37_wavy_midnight", name:"Midnight Wavy Hair", price:26, kind:"wavy", base:"#2e2a26" },
+      { id:"hr37_wavy_brown", name:"Brown Wavy Hair", price:37, kind:"wavy", base:"#7c4a1e" },
+      { id:"hr37_shaggy_espresso", name:"Espresso Shaggy Hair", price:33, kind:"shaggy", base:"#54341c" },
+      { id:"hr37_shaggy_blue", name:"Blue Shaggy Hair", price:44, kind:"shaggy", base:"#2f6fd0" },
+      { id:"hr37_mullet_auburn", name:"Auburn Mullet", price:40, kind:"mullet", base:"#b33a1f" },
+      { id:"hr37_mullet_red", name:"Red Mullet", price:25, kind:"mullet", base:"#e5484d" },
+      { id:"hr37_undercut_mint", name:"Mint Undercut", price:21, kind:"undercut", base:"#3f9e4d" },
+      { id:"hr37_undercut_honey", name:"Honey Undercut", price:32, kind:"undercut", base:"#b5722e" },
+      { id:"hr37_buzz_midnight", name:"Midnight Buzz Cut", price:28, kind:"buzz", base:"#2e2a26" },
+      { id:"hr37_buzz_brown", name:"Brown Buzz Cut", price:39, kind:"buzz", base:"#7c4a1e" },
+      { id:"hr37_flattop_espresso", name:"Espresso Flat Top", price:35, kind:"flattop", base:"#54341c" },
+      { id:"hr37_flattop_blue", name:"Blue Flat Top", price:20, kind:"flattop", base:"#2f6fd0" },
+      { id:"hr37_combover_auburn", name:"Auburn Comb Over", price:42, kind:"combover", base:"#b33a1f" },
+      { id:"hr37_combover_red", name:"Red Comb Over", price:27, kind:"combover", base:"#e5484d" },
+      { id:"hr37_slick_mint", name:"Mint Slicked Back", price:23, kind:"slick", base:"#3f9e4d" },
+      { id:"hr37_slick_honey", name:"Honey Slicked Back", price:34, kind:"slick", base:"#b5722e" },
+      { id:"hr37_pompadour_midnight", name:"Midnight Pompadour", price:30, kind:"pompadour", base:"#2e2a26" },
+      { id:"hr37_pompadour_brown", name:"Brown Pompadour", price:41, kind:"pompadour", base:"#7c4a1e" },
+      { id:"hr37_cornrows_espresso", name:"Espresso Cornrows", price:37, kind:"cornrows", base:"#54341c" },
+      { id:"hr37_cornrows_blue", name:"Blue Cornrows", price:22, kind:"cornrows", base:"#2f6fd0" },
+      { id:"hr37_topknot_auburn", name:"Auburn Top Knot", price:44, kind:"topknot", base:"#b33a1f" },
+      { id:"hr37_topknot_red", name:"Red Top Knot", price:29, kind:"topknot", base:"#e5484d" },
+      { id:"hr37_spiky_mint", name:"Mint Spiky Hair", price:25, kind:"spiky", base:"#3f9e4d" },
+      { id:"hr37_spiky_honey", name:"Honey Spiky Hair", price:36, kind:"spiky", base:"#b5722e" },
+      { id:"hr37_long_mint", name:"Mint Long Hair", price:30, kind:"long", base:"#3f9e4d" },
+      { id:"hr37_bob_chestnut", name:"Chestnut Bob Cut", price:35, kind:"bob", base:"#8a5a2b" },
       { id:"none", name:"No Hair" }
     ];
     /* .25: lookup for the generic hair builder (styles with a kind). */
@@ -2992,7 +3409,58 @@
       { id:"swagger", name:"Swagger", price:45, desc:"Slow, confident swagger — everyone watches you walk by." },
       { id:"glide", name:"Glide", price:50, desc:"Smooth, floating glide — barely touching the ground." },
       { id:"hopscotch", name:"Hopscotch", price:35, desc:"Bouncy little hops, one foot then the other." },
-      { id:"lumber", name:"Lumber", price:40, desc:"Big heavy lumbering steps, like a friendly giant." }
+      { id:"lumber", name:"Lumber", price:40, desc:"Big heavy lumbering steps, like a friendly giant." },
+      /* .37 pack — 50 more walks: each reuses an existing walk animation (see WALK_ALIAS) */
+      { id:"w37_amble", name:"Amble", price:25, desc:"A amble kind of walk — light on your feet." },
+      { id:"w37_ballet_walk", name:"Ballet Walk", price:31, desc:"A ballet walk kind of walk — with a little extra bounce." },
+      { id:"w37_bear_stroll", name:"Bear Stroll", price:37, desc:"A bear stroll kind of walk — like nobody is watching." },
+      { id:"w37_bouncy_castle", name:"Bouncy Castle", price:43, desc:"A bouncy castle kind of walk — slow and steady." },
+      { id:"w37_cat_prowl", name:"Cat Prowl", price:49, desc:"A cat prowl kind of walk — smooth as silk." },
+      { id:"w37_crab_walk", name:"Crab Walk", price:55, desc:"A crab walk kind of walk — with swagger to spare." },
+      { id:"w37_dainty_steps", name:"Dainty Steps", price:25, desc:"A dainty steps kind of walk — light on your feet." },
+      { id:"w37_duck_waddle", name:"Duck Waddle", price:31, desc:"A duck waddle kind of walk — with a little extra bounce." },
+      { id:"w37_elegant_glide", name:"Elegant Glide", price:37, desc:"A elegant glide kind of walk — like nobody is watching." },
+      { id:"w37_frog_hop", name:"Frog Hop", price:43, desc:"A frog hop kind of walk — slow and steady." },
+      { id:"w37_gallop", name:"Gallop", price:49, desc:"A gallop kind of walk — smooth as silk." },
+      { id:"w37_giant_stomp", name:"Giant Stomp", price:55, desc:"A giant stomp kind of walk — with swagger to spare." },
+      { id:"w37_groovy_strut", name:"Groovy Strut", price:25, desc:"A groovy strut kind of walk — light on your feet." },
+      { id:"w37_high_knees", name:"High Knees", price:31, desc:"A high knees kind of walk — with a little extra bounce." },
+      { id:"w37_ice_skater", name:"Ice Skater", price:37, desc:"A ice skater kind of walk — like nobody is watching." },
+      { id:"w37_jelly_wobble", name:"Jelly Wobble", price:43, desc:"A jelly wobble kind of walk — slow and steady." },
+      { id:"w37_kangaroo_hop", name:"Kangaroo Hop", price:49, desc:"A kangaroo hop kind of walk — smooth as silk." },
+      { id:"w37_lazy_shuffle", name:"Lazy Shuffle", price:55, desc:"A lazy shuffle kind of walk — with swagger to spare." },
+      { id:"w37_marching_band", name:"Marching Band", price:25, desc:"A marching band kind of walk — light on your feet." },
+      { id:"w37_ninja_creep", name:"Ninja Creep", price:31, desc:"A ninja creep kind of walk — with a little extra bounce." },
+      { id:"w37_oompa_stomp", name:"Oompa Stomp", price:37, desc:"A oompa stomp kind of walk — like nobody is watching." },
+      { id:"w37_peacock_strut", name:"Peacock Strut", price:43, desc:"A peacock strut kind of walk — slow and steady." },
+      { id:"w37_quickstep", name:"Quickstep", price:49, desc:"A quickstep kind of walk — smooth as silk." },
+      { id:"w37_runway_walk", name:"Runway Walk", price:55, desc:"A runway walk kind of walk — with swagger to spare." },
+      { id:"w37_sailor_swagger", name:"Sailor Swagger", price:25, desc:"A sailor swagger kind of walk — light on your feet." },
+      { id:"w37_scurry", name:"Scurry", price:31, desc:"A scurry kind of walk — with a little extra bounce." },
+      { id:"w37_slinky_slide", name:"Slinky Slide", price:37, desc:"A slinky slide kind of walk — like nobody is watching." },
+      { id:"w37_soldier_march", name:"Soldier March", price:43, desc:"A soldier march kind of walk — slow and steady." },
+      { id:"w37_space_float", name:"Space Float", price:49, desc:"A space float kind of walk — smooth as silk." },
+      { id:"w37_speedy_gonzales", name:"Speedy Gonzales", price:55, desc:"A speedy gonzales kind of walk — with swagger to spare." },
+      { id:"w37_stork_steps", name:"Stork Steps", price:25, desc:"A stork steps kind of walk — light on your feet." },
+      { id:"w37_superhero_stride", name:"Superhero Stride", price:31, desc:"A superhero stride kind of walk — with a little extra bounce." },
+      { id:"w37_swagger_walk", name:"Swagger Walk", price:37, desc:"A swagger walk kind of walk — like nobody is watching." },
+      { id:"w37_tango_step", name:"Tango Step", price:43, desc:"A tango step kind of walk — slow and steady." },
+      { id:"w37_tightrope_walk", name:"Tightrope Walk", price:49, desc:"A tightrope walk kind of walk — smooth as silk." },
+      { id:"w37_toddler_toddle", name:"Toddler Toddle", price:55, desc:"A toddler toddle kind of walk — with swagger to spare." },
+      { id:"w37_trot", name:"Trot", price:25, desc:"A trot kind of walk — light on your feet." },
+      { id:"w37_tumbleweed_roll", name:"Tumbleweed Roll", price:31, desc:"A tumbleweed roll kind of walk — with a little extra bounce." },
+      { id:"w37_victory_march", name:"Victory March", price:37, desc:"A victory march kind of walk — like nobody is watching." },
+      { id:"w37_waddle_waddle", name:"Waddle Waddle", price:43, desc:"A waddle waddle kind of walk — slow and steady." },
+      { id:"w37_wizard_shuffle", name:"Wizard Shuffle", price:49, desc:"A wizard shuffle kind of walk — smooth as silk." },
+      { id:"w37_zigzag_zest", name:"Zigzag Zest", price:55, desc:"A zigzag zest kind of walk — with swagger to spare." },
+      { id:"w37_zoom_zoom", name:"Zoom Zoom", price:25, desc:"A zoom zoom kind of walk — light on your feet." },
+      { id:"w37_ballet_pirouette", name:"Ballet Pirouette", price:31, desc:"A ballet pirouette kind of walk — with a little extra bounce." },
+      { id:"w37_cowboy_mosey", name:"Cowboy Mosey", price:37, desc:"A cowboy mosey kind of walk — like nobody is watching." },
+      { id:"w37_elf_prance", name:"Elf Prance", price:43, desc:"A elf prance kind of walk — slow and steady." },
+      { id:"w37_goblin_scuttle", name:"Goblin Scuttle", price:49, desc:"A goblin scuttle kind of walk — smooth as silk." },
+      { id:"w37_hero_hike", name:"Hero Hike", price:55, desc:"A hero hike kind of walk — with swagger to spare." },
+      { id:"w37_iguana_crawl", name:"Iguana Crawl", price:25, desc:"A iguana crawl kind of walk — light on your feet." },
+      { id:"w37_jolly_jaunt", name:"Jolly Jaunt", price:31, desc:"A jolly jaunt kind of walk — with a little extra bounce." },
     ];
     function walkById(id){ for (var i=0;i<WALK_STYLES.length;i++) if (WALK_STYLES[i].id===id) return WALK_STYLES[i]; return WALK_STYLES[0]; }
     /* ================= Emotes (.17 pack) =================
@@ -3029,7 +3497,58 @@
       { id:"robotdance", name:"Robot Dance", icon:"🤖", price:50 },
       { id:"jumpjoy", name:"Jump for Joy", icon:"🤩", price:40 },
       { id:"shy", name:"Shy", icon:"🙈", price:30 },
-      { id:"rockstar", name:"Rockstar", icon:"🤘", price:45 }
+      { id:"rockstar", name:"Rockstar", icon:"🤘", price:45 },
+      /* .37 pack — 50 more emotes: each reuses an existing pose (see EMOTE_ALIAS) */
+      { id:"e37_air_guitar", name:"Air Guitar", icon:"🎸", price:25 },
+      { id:"e37_backflip_twist", name:"Backflip Twist", icon:"🤸", price:32 },
+      { id:"e37_ballet_twirl", name:"Ballet Twirl", icon:"🩰", price:39 },
+      { id:"e37_beat_drop", name:"Beat Drop", icon:"🎧", price:46 },
+      { id:"e37_belly_laugh", name:"Belly Laugh", icon:"🤣", price:53 },
+      { id:"e37_big_wave", name:"Big Wave", icon:"👋", price:60 },
+      { id:"e37_blow_kiss", name:"Blow Kiss", icon:"😘", price:26 },
+      { id:"e37_boxing_jab", name:"Boxing Jab", icon:"🥊", price:33 },
+      { id:"e37_cartwheel", name:"Cartwheel", icon:"🤸", price:40 },
+      { id:"e37_cat_stretch", name:"Cat Stretch", icon:"🐱", price:47 },
+      { id:"e37_chicken_dance", name:"Chicken Dance", icon:"🐔", price:54 },
+      { id:"e37_clown_honk", name:"Clown Honk", icon:"🤡", price:61 },
+      { id:"e37_cowboy_tip", name:"Cowboy Tip", icon:"🤠", price:27 },
+      { id:"e37_curtsy", name:"Curtsy", icon:"👸", price:34 },
+      { id:"e37_disco_point", name:"Disco Point", icon:"🕺", price:41 },
+      { id:"e37_dramatic_faint", name:"Dramatic Faint", icon:"😵", price:48 },
+      { id:"e37_drum_roll", name:"Drum Roll", icon:"🥁", price:55 },
+      { id:"e37_eagle_wings", name:"Eagle Wings", icon:"🦅", price:62 },
+      { id:"e37_excited_jump", name:"Excited Jump", icon:"🤩", price:28 },
+      { id:"e37_fancy_bow", name:"Fancy Bow", icon:"🎩", price:35 },
+      { id:"e37_finger_guns", name:"Finger Guns", icon:"🔫", price:42 },
+      { id:"e37_floss", name:"Floss", icon:"🦷", price:49 },
+      { id:"e37_ghost_float", name:"Ghost Float", icon:"👻", price:56 },
+      { id:"e37_goofy_grin", name:"Goofy Grin", icon:"😜", price:63 },
+      { id:"e37_happy_hop", name:"Happy Hop", icon:"🐰", price:29 },
+      { id:"e37_head_bang", name:"Head Bang", icon:"🎸", price:36 },
+      { id:"e37_hula_dance", name:"Hula Dance", icon:"🌺", price:43 },
+      { id:"e37_invisible_box", name:"Invisible Box", icon:"📦", price:50 },
+      { id:"e37_jazz_hands", name:"Jazz Hands", icon:"👐", price:57 },
+      { id:"e37_karate_chop", name:"Karate Chop", icon:"🥋", price:64 },
+      { id:"e37_knee_slide", name:"Knee Slide", icon:"🛝", price:30 },
+      { id:"e37_lasso_spin", name:"Lasso Spin", icon:"🤠", price:37 },
+      { id:"e37_moon_pose", name:"Moon Pose", icon:"🌙", price:44 },
+      { id:"e37_ninja_vanish", name:"Ninja Vanish", icon:"🥷", price:51 },
+      { id:"e37_party_horn", name:"Party Horn", icon:"🎉", price:58 },
+      { id:"e37_penguin_waddle", name:"Penguin Waddle", icon:"🐧", price:65 },
+      { id:"e37_pirate_arr", name:"Pirate Arr", icon:"🏴‍☠️", price:31 },
+      { id:"e37_pogo_bounce", name:"Pogo Bounce", icon:"🦘", price:38 },
+      { id:"e37_rain_dance", name:"Rain Dance", icon:"🌧️", price:45 },
+      { id:"e37_robot_boogie", name:"Robot Boogie", icon:"🤖", price:52 },
+      { id:"e37_royal_wave", name:"Royal Wave", icon:"👑", price:59 },
+      { id:"e37_salsa_step", name:"Salsa Step", icon:"💃", price:25 },
+      { id:"e37_scared_shake", name:"Scared Shake", icon:"😨", price:32 },
+      { id:"e37_shimmy", name:"Shimmy", icon:"✨", price:39 },
+      { id:"e37_skateboard_trick", name:"Skateboard Trick", icon:"🛹", price:46 },
+      { id:"e37_sneeze", name:"Sneeze", icon:"🤧", price:53 },
+      { id:"e37_super_punch", name:"Super Punch", icon:"💥", price:60 },
+      { id:"e37_tiptoe_sneak", name:"Tiptoe Sneak", icon:"🤫", price:26 },
+      { id:"e37_viking_roar", name:"Viking Roar", icon:"🪓", price:33 },
+      { id:"e37_yo_yo_trick", name:"Yo-Yo Trick", icon:"🪀", price:40 },
     ];
     function emoteById(id){ for (var i=0;i<EMOTES.length;i++) if (EMOTES[i].id===id) return EMOTES[i]; return null; }
     function ownsHair(id){
@@ -3073,7 +3592,58 @@
       { id:"cyborg", name:"Cyborg", price:180, parts:{ head:"cyborg", torso:"cyborg", armL:"cyborg", armR:"cyborg", legL:"cyborg", legR:"cyborg" } },
       { id:"werewolf", name:"Werewolf", price:140, parts:{ head:"werewolf", torso:"werewolf", armL:"werewolf", armR:"werewolf", legL:"werewolf", legR:"werewolf" } },
       { id:"mummy", name:"Mummy", price:110, parts:{ head:"mummy", torso:"mummy", armL:"mummy", armR:"mummy", legL:"mummy", legR:"mummy" } },
-      { id:"vampire", name:"Vampire", price:130, parts:{ head:"vampire", torso:"vampire", armL:"vampire", armR:"vampire", legL:"vampire", legR:"vampire" } }
+      { id:"vampire", name:"Vampire", price:130, parts:{ head:"vampire", torso:"vampire", armL:"vampire", armR:"vampire", legL:"vampire", legR:"vampire" } },
+      /* .37 pack — 50 more bodies: mixes of the existing part styles */
+      { id:"b37_iron_guardian", name:"Iron Guardian", price:25, parts:{ head:"classic", torso:"knight", armL:"alien", armR:"alien", legL:"werewolf", legR:"werewolf" } },
+      { id:"b37_shadow_stalker", name:"Shadow Stalker", price:38, parts:{ head:"slim", torso:"zombie", armL:"skeleton", armR:"skeleton", legL:"mummy", legR:"mummy" } },
+      { id:"b37_golden_knight", name:"Golden Knight", price:51, parts:{ head:"robot", torso:"alien", armL:"cyborg", armR:"cyborg", legL:"vampire", legR:"vampire" } },
+      { id:"b37_crystal_warden", name:"Crystal Warden", price:64, parts:{ head:"knight", torso:"skeleton", armL:"werewolf", armR:"werewolf", legL:"classic", legR:"classic" } },
+      { id:"b37_storm_titan", name:"Storm Titan", price:77, parts:{ head:"zombie", torso:"cyborg", armL:"mummy", armR:"mummy", legL:"slim", legR:"slim" } },
+      { id:"b37_ember_ranger", name:"Ember Ranger", price:90, parts:{ head:"alien", torso:"werewolf", armL:"vampire", armR:"vampire", legL:"robot", legR:"robot" } },
+      { id:"b37_frost_sovereign", name:"Frost Sovereign", price:103, parts:{ head:"skeleton", torso:"mummy", armL:"classic", armR:"classic", legL:"knight", legR:"knight" } },
+      { id:"b37_royal_sentinel", name:"Royal Sentinel", price:116, parts:{ head:"cyborg", torso:"vampire", armL:"slim", armR:"slim", legL:"zombie", legR:"zombie" } },
+      { id:"b37_cosmic_warrior", name:"Cosmic Warrior", price:129, parts:{ head:"werewolf", torso:"classic", armL:"robot", armR:"robot", legL:"alien", legR:"alien" } },
+      { id:"b37_savage_phantom", name:"Savage Phantom", price:142, parts:{ head:"mummy", torso:"slim", armL:"knight", armR:"knight", legL:"skeleton", legR:"skeleton" } },
+      { id:"b37_noble_champion", name:"Noble Champion", price:155, parts:{ head:"vampire", torso:"robot", armL:"zombie", armR:"zombie", legL:"cyborg", legR:"cyborg" } },
+      { id:"b37_mystic_nomad", name:"Mystic Nomad", price:168, parts:{ head:"classic", torso:"knight", armL:"alien", armR:"alien", legL:"werewolf", legR:"werewolf" } },
+      { id:"b37_thunder_avenger", name:"Thunder Avenger", price:181, parts:{ head:"slim", torso:"zombie", armL:"skeleton", armR:"skeleton", legL:"mummy", legR:"mummy" } },
+      { id:"b37_lunar_mystic", name:"Lunar Mystic", price:194, parts:{ head:"robot", torso:"alien", armL:"cyborg", armR:"cyborg", legL:"vampire", legR:"vampire" } },
+      { id:"b37_solar_reaper", name:"Solar Reaper", price:31, parts:{ head:"knight", torso:"skeleton", armL:"werewolf", armR:"werewolf", legL:"classic", legR:"classic" } },
+      { id:"b37_venom_paladin", name:"Venom Paladin", price:44, parts:{ head:"zombie", torso:"cyborg", armL:"mummy", armR:"mummy", legL:"slim", legR:"slim" } },
+      { id:"b37_arctic_hunter", name:"Arctic Hunter", price:57, parts:{ head:"alien", torso:"werewolf", armL:"vampire", armR:"vampire", legL:"robot", legR:"robot" } },
+      { id:"b37_blazing_sage", name:"Blazing Sage", price:70, parts:{ head:"skeleton", torso:"mummy", armL:"classic", armR:"classic", legL:"knight", legR:"knight" } },
+      { id:"b37_silent_brute", name:"Silent Brute", price:83, parts:{ head:"cyborg", torso:"vampire", armL:"slim", armR:"slim", legL:"zombie", legR:"zombie" } },
+      { id:"b37_ancient_wraith", name:"Ancient Wraith", price:96, parts:{ head:"werewolf", torso:"classic", armL:"robot", armR:"robot", legL:"alien", legR:"alien" } },
+      { id:"b37_crimson_crusader", name:"Crimson Crusader", price:109, parts:{ head:"mummy", torso:"slim", armL:"knight", armR:"knight", legL:"skeleton", legR:"skeleton" } },
+      { id:"b37_azure_vanguard", name:"Azure Vanguard", price:122, parts:{ head:"vampire", torso:"robot", armL:"zombie", armR:"zombie", legL:"cyborg", legR:"cyborg" } },
+      { id:"b37_emerald_outlaw", name:"Emerald Outlaw", price:135, parts:{ head:"classic", torso:"knight", armL:"alien", armR:"alien", legL:"werewolf", legR:"werewolf" } },
+      { id:"b37_obsidian_monarch", name:"Obsidian Monarch", price:148, parts:{ head:"slim", torso:"zombie", armL:"skeleton", armR:"skeleton", legL:"mummy", legR:"mummy" } },
+      { id:"b37_radiant_drifter", name:"Radiant Drifter", price:161, parts:{ head:"robot", torso:"alien", armL:"cyborg", armR:"cyborg", legL:"vampire", legR:"vampire" } },
+      { id:"b37_iron_mystic", name:"Iron Mystic", price:174, parts:{ head:"knight", torso:"skeleton", armL:"werewolf", armR:"werewolf", legL:"classic", legR:"classic" } },
+      { id:"b37_shadow_reaper", name:"Shadow Reaper", price:187, parts:{ head:"zombie", torso:"cyborg", armL:"mummy", armR:"mummy", legL:"slim", legR:"slim" } },
+      { id:"b37_golden_paladin", name:"Golden Paladin", price:200, parts:{ head:"alien", torso:"werewolf", armL:"vampire", armR:"vampire", legL:"robot", legR:"robot" } },
+      { id:"b37_crystal_hunter", name:"Crystal Hunter", price:37, parts:{ head:"skeleton", torso:"mummy", armL:"classic", armR:"classic", legL:"knight", legR:"knight" } },
+      { id:"b37_storm_sage", name:"Storm Sage", price:50, parts:{ head:"cyborg", torso:"vampire", armL:"slim", armR:"slim", legL:"zombie", legR:"zombie" } },
+      { id:"b37_ember_brute", name:"Ember Brute", price:63, parts:{ head:"werewolf", torso:"classic", armL:"robot", armR:"robot", legL:"alien", legR:"alien" } },
+      { id:"b37_frost_wraith", name:"Frost Wraith", price:76, parts:{ head:"mummy", torso:"slim", armL:"knight", armR:"knight", legL:"skeleton", legR:"skeleton" } },
+      { id:"b37_royal_crusader", name:"Royal Crusader", price:89, parts:{ head:"vampire", torso:"robot", armL:"zombie", armR:"zombie", legL:"cyborg", legR:"cyborg" } },
+      { id:"b37_cosmic_vanguard", name:"Cosmic Vanguard", price:102, parts:{ head:"classic", torso:"knight", armL:"alien", armR:"alien", legL:"werewolf", legR:"werewolf" } },
+      { id:"b37_savage_outlaw", name:"Savage Outlaw", price:115, parts:{ head:"slim", torso:"zombie", armL:"skeleton", armR:"skeleton", legL:"mummy", legR:"mummy" } },
+      { id:"b37_noble_monarch", name:"Noble Monarch", price:128, parts:{ head:"robot", torso:"alien", armL:"cyborg", armR:"cyborg", legL:"vampire", legR:"vampire" } },
+      { id:"b37_mystic_drifter", name:"Mystic Drifter", price:141, parts:{ head:"knight", torso:"skeleton", armL:"werewolf", armR:"werewolf", legL:"classic", legR:"classic" } },
+      { id:"b37_thunder_guardian", name:"Thunder Guardian", price:154, parts:{ head:"zombie", torso:"cyborg", armL:"mummy", armR:"mummy", legL:"slim", legR:"slim" } },
+      { id:"b37_lunar_stalker", name:"Lunar Stalker", price:167, parts:{ head:"alien", torso:"werewolf", armL:"vampire", armR:"vampire", legL:"robot", legR:"robot" } },
+      { id:"b37_solar_knight", name:"Solar Knight", price:180, parts:{ head:"skeleton", torso:"mummy", armL:"classic", armR:"classic", legL:"knight", legR:"knight" } },
+      { id:"b37_venom_warden", name:"Venom Warden", price:193, parts:{ head:"cyborg", torso:"vampire", armL:"slim", armR:"slim", legL:"zombie", legR:"zombie" } },
+      { id:"b37_arctic_titan", name:"Arctic Titan", price:30, parts:{ head:"werewolf", torso:"classic", armL:"robot", armR:"robot", legL:"alien", legR:"alien" } },
+      { id:"b37_blazing_ranger", name:"Blazing Ranger", price:43, parts:{ head:"mummy", torso:"slim", armL:"knight", armR:"knight", legL:"skeleton", legR:"skeleton" } },
+      { id:"b37_silent_sovereign", name:"Silent Sovereign", price:56, parts:{ head:"vampire", torso:"robot", armL:"zombie", armR:"zombie", legL:"cyborg", legR:"cyborg" } },
+      { id:"b37_ancient_sentinel", name:"Ancient Sentinel", price:69, parts:{ head:"classic", torso:"knight", armL:"alien", armR:"alien", legL:"werewolf", legR:"werewolf" } },
+      { id:"b37_crimson_warrior", name:"Crimson Warrior", price:82, parts:{ head:"slim", torso:"zombie", armL:"skeleton", armR:"skeleton", legL:"mummy", legR:"mummy" } },
+      { id:"b37_azure_phantom", name:"Azure Phantom", price:95, parts:{ head:"robot", torso:"alien", armL:"cyborg", armR:"cyborg", legL:"vampire", legR:"vampire" } },
+      { id:"b37_emerald_champion", name:"Emerald Champion", price:108, parts:{ head:"knight", torso:"skeleton", armL:"werewolf", armR:"werewolf", legL:"classic", legR:"classic" } },
+      { id:"b37_obsidian_nomad", name:"Obsidian Nomad", price:121, parts:{ head:"zombie", torso:"cyborg", armL:"mummy", armR:"mummy", legL:"slim", legR:"slim" } },
+      { id:"b37_radiant_avenger", name:"Radiant Avenger", price:134, parts:{ head:"alien", torso:"werewolf", armL:"vampire", armR:"vampire", legL:"robot", legR:"robot" } },
     ];
     /* Per-part styles. A missing color key means "keep the player's own
        body color" (slim / classic); w is the part's width factor. */
@@ -3255,6 +3825,12 @@
     function closeEmoteWheel32(){ var w = $("emoteWheel"); if (w) w.hidden = true; }
     function toggleEmoteWheel32(){ if (emoteWheelOpen32()) closeEmoteWheel32(); else openEmoteWheel32(); }
     $("btnEmoteWheel").addEventListener("click", function(e){ e.stopPropagation(); toggleEmoteWheel32(); });
+    /* .37: in-game music mute — a game control in the HUD, never a pause-menu item */
+    syncMusicMuteBtn37();
+    $("btnMusicMute").addEventListener("click", function(){
+      if (!S.user) return;
+      musicSetOn37(S.user.musicOn === false);
+    });
     $("btnEmoteWheelClose").addEventListener("click", function(){ closeEmoteWheel32(); });
     /* .36: page arrows — navigation only, they never play an emote (no
        data-emote attribute, and the click stays inside the wheel) */
@@ -4508,7 +5084,7 @@
       ownedBodies:["classic"], ownedHairs:["bacon"], outfits:[null, null, null, null, null], avatarHeight:1,
         places:[], beaten:{}, earnedTotal:0, creatorEarned:0, salesLog:[], spendLog:[],
         gamePasses:{}, gameBadges:{}, likedGames:[], favGames:[], gameStats:{},
-        stealEgg: defaultStealEgg(), bloxburg: defaultBloxburg(), playing:null, sfxOn:true, toolbox:[]
+        stealEgg: defaultStealEgg(), bloxburg: defaultBloxburg(), playing:null, sfxOn:true, musicOn:true, toolbox:[]
       };
     }
     function newUser(name){ return defaultLook(name); }
@@ -4535,6 +5111,7 @@
       if (u.hair === undefined) u.hair = "none";
       if (!u.walkStyle) u.walkStyle = "default";
       if (u.sfxOn === undefined) u.sfxOn = true;
+      if (u.musicOn === undefined) u.musicOn = true; /* .37: music on by default */
       if (!u.shirt) u.shirt = "none";
       if (!u.pants) u.pants = "none";
       if (!u.ownedShirts) u.ownedShirts = [];
@@ -4711,6 +5288,7 @@
       if (data.bloxburg && typeof data.bloxburg === "object") u.bloxburg = data.bloxburg;
       if (Array.isArray(data.toolbox)) u.toolbox = data.toolbox;
       if (typeof data.sfxOn === "boolean") u.sfxOn = data.sfxOn;
+      if (typeof data.musicOn === "boolean") u.musicOn = data.musicOn; /* .37 */
       u.playing = (data.playing && typeof data.playing === "object") ? data.playing : null;
       u.places = S.user && S.user.uid === uid_ ? S.user.places : [];
       ensureShopFields(u);
@@ -4989,6 +5567,9 @@
       if (p.visibility !== "private") p.visibility = "public";
       if (typeof p.showOnHome !== "boolean") p.showOnHome = true;
       if (typeof p.respawnTime !== "number" || p.respawnTime < 0 || p.respawnTime > 30) p.respawnTime = 0;
+      if (typeof MUSIC_THEMES37 === "undefined" || !MUSIC_THEMES37[p.musicTheme]) p.musicTheme = "classic"; /* .37: per-game music, default Classic */
+      if (typeof p.musicClip !== "string") p.musicClip = "";
+      if (p.musicClip && p.musicClip.length > 900000) p.musicClip = ""; /* .37: an oversize clip is dropped, never saved */
       if (!Array.isArray(p.ui)) p.ui = [];
       if (!Array.isArray(p.scripts)) p.scripts = [];
       if (!Array.isArray(p.passes)) p.passes = []; /* creator game passes, made on the Create page */
@@ -5009,6 +5590,7 @@
         description: p.desc || "", thumb: p.thumb || "", thumbKind: p.thumbKind || "user",
         maxPlayers: p.maxPlayers || 20, visibility: p.visibility || "public",
         showOnHome: p.showOnHome !== false, respawnTime: p.respawnTime || 0,
+        musicTheme: p.musicTheme || "classic", musicClip: p.musicClip || "", /* .37 */
         ui: p.ui || [], scripts: p.scripts || [], passes: p.passes || []
       };
     }
@@ -5034,6 +5616,7 @@
                desc: d.description || "", thumb: d.thumb || "", thumbKind: d.thumbKind || "user",
                maxPlayers: d.maxPlayers || 20, visibility: d.visibility || "public",
                showOnHome: d.showOnHome !== false, respawnTime: d.respawnTime || 0,
+               musicTheme: d.musicTheme || "classic", musicClip: d.musicClip || "", /* .37 */
                ui: Array.isArray(d.ui) ? d.ui : [], scripts: Array.isArray(d.scripts) ? d.scripts : [],
                passes: Array.isArray(d.passes) ? d.passes : [] });
     }
@@ -5057,6 +5640,21 @@
         '<div class="field"><label for="' + px + 'SetVis">Who can see and play it</label><select id="' + px + 'SetVis"><option value="public">Public — everyone</option><option value="private">Private — only me</option></select></div>' +
         '<div class="field"><label for="' + px + 'SetHome">Show on the homepage</label><select id="' + px + 'SetHome"><option value="yes">Yes — list it on the homepage</option><option value="no">No — keep it off the homepage</option></select></div>' +
         '<div class="field"><label for="' + px + 'SetRespawn">Respawn time (seconds, 0 = instant)</label><input id="' + px + 'SetRespawn" type="number" min="0" max="30" step="1" /></div>' +
+        '<div class="cr-label">🎵 Game music</div>' +
+        '<div class="field"><label for="' + px + 'SetMusic">Music for this game — plays for everyone who joins</label><select id="' + px + 'SetMusic">' +
+          '<option value="classic">🎵 Classic — the built-in Blox theme</option>' +
+          '<option value="calm">🌙 Calm — slow and sleepy</option>' +
+          '<option value="adventure">🗺️ Adventure — bold and marching</option>' +
+          '<option value="spooky">👻 Spooky — low and eerie</option>' +
+          '<option value="upbeat">⚡ Upbeat — fast and bouncy</option>' +
+          '<option value="custom">🎧 My own clip — uploaded below</option>' +
+        '</select></div>' +
+        '<div style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-bottom:.6rem">' +
+          '<label class="btn sm" for="' + px + 'MusicFile" style="cursor:pointer">🎵 Upload your own clip (under 512 KB)</label>' +
+          '<input id="' + px + 'MusicFile" type="file" accept="audio/*" hidden />' +
+          '<button class="btn sm" id="' + px + 'MusicClear" type="button">Use theme instead</button>' +
+        '</div>' +
+        '<p class="prof-note" id="' + px + 'SetMusicNote" style="text-align:left;margin:0 0 .6rem">Default is the Classic theme. Your own clip plays instead of a theme for everyone who joins.</p>' +
         '<p class="auth-err" id="' + px + 'SetMsg" style="text-align:left"></p>' +
         '<button class="btn btn-green" id="' + px + 'SetSave" type="button">Save settings</button>';
     }
@@ -5071,6 +5669,8 @@
         $(px + "SetVis").value = pl.visibility || "public";
         $(px + "SetHome").value = pl.showOnHome === false ? "no" : "yes";
         $(px + "SetRespawn").value = pl.respawnTime || 0;
+        $(px + "SetMusic").value = pl.musicClip ? "custom" : (pl.musicTheme || "classic");
+        var mn37 = $(px + "SetMusicNote"); if (mn37) mn37.textContent = pl.musicClip ? "🎧 Your own clip is set — it plays instead of a theme." : "Default is the Classic theme. Your own clip plays instead of a theme for everyone who joins.";
         $(px + "ThumbPrev").innerHTML = thumbHTML(pl, "user");
       }
       $(px + "SetKind").addEventListener("change", function(){
@@ -5096,6 +5696,27 @@
         pl.thumb = "";
         $(px + "ThumbPrev").innerHTML = thumbHTML(pl, "user");
       });
+      /* .37: your own music clip — size-guarded so it fits with the place data */
+      $(px + "MusicFile").addEventListener("change", function(){
+        var f = this.files && this.files[0]; if (!f) return;
+        if (f.size > 512000){ $(px + "SetMsg").textContent = "That clip is too big — pick one under 512 KB so it fits with your place data."; return; }
+        var rd = new FileReader();
+        rd.onload = function(){
+          var pl = getPlace(); if (!pl) return;
+          pl.musicClip = String(rd.result || "");
+          $(px + "SetMusic").value = "custom";
+          var mn37b = $(px + "SetMusicNote"); if (mn37b) mn37b.textContent = "🎧 Your clip is ready — hit Save settings to use it.";
+          $(px + "SetMsg").textContent = "Clip ready — hit Save settings to use it.";
+        };
+        rd.readAsDataURL(f);
+        this.value = "";
+      });
+      $(px + "MusicClear").addEventListener("click", function(){
+        var pl = getPlace(); if (!pl) return;
+        pl.musicClip = "";
+        $(px + "SetMusic").value = pl.musicTheme || "classic";
+        var mn37c = $(px + "SetMusicNote"); if (mn37c) mn37c.textContent = "Default is the Classic theme. Your own clip plays instead of a theme for everyone who joins.";
+      });
       $(px + "SetSave").addEventListener("click", function(){
         var pl = getPlace(); if (!pl) return;
         var name = $(px + "SetName").value.trim();
@@ -5108,6 +5729,10 @@
         pl.showOnHome = $(px + "SetHome").value !== "no";
         var rs = parseInt($(px + "SetRespawn").value, 10);
         pl.respawnTime = isFinite(rs) ? Math.max(0, Math.min(30, rs)) : 0;
+        /* .37: per-game music — a theme, or your own clip if one was uploaded */
+        var mu37 = $(px + "SetMusic").value;
+        if (mu37 === "custom" && pl.musicClip){ pl.musicTheme = "custom"; }
+        else { pl.musicTheme = (typeof MUSIC_THEMES37 !== "undefined" && MUSIC_THEMES37[mu37]) ? mu37 : "classic"; if (mu37 !== "custom") pl.musicClip = ""; }
         savePlaceNow(pl);
         $(px + "SetMsg").textContent = "";
         toast("✅ Settings saved for “" + pl.name + "”.");
@@ -5383,11 +6008,19 @@
       var on = !S.user || S.user.sfxOn !== false;
       $("btnSfxToggle").textContent = on ? "🔊 Sound effects: On" : "🔇 Sound effects: Off";
     }
+    /* .37: music on/off — same shape as the sfx toggle, saved to the profile */
+    function syncMusicBtn37(){
+      var on = !S.user || S.user.musicOn !== false;
+      var b = $("btnMusicToggle"); if (b) b.textContent = on ? "🎵 Music: On" : "🔇 Music: Off";
+    }
+    function syncMusicMuteBtn37(){
+      var b = $("btnMusicMute"); if (b) b.textContent = (!S.user || S.user.musicOn !== false) ? "🎵" : "🔇";
+    }
     function openSettings(){
       if (!S.user){ toast("Log in to change your settings."); return; }
       $("setEmail").textContent = S.user.guest ? "guest mode — no email; your progress lives on this device" : (S.user.email || "your account email");
       $("setMsg").textContent = "";
-      syncSfxBtn();
+      syncSfxBtn(); syncMusicBtn37();
       $("settingsModal").hidden = false;
     }
     function closeSettings(){ $("settingsModal").hidden = true; }
@@ -5401,6 +6034,10 @@
       syncSfxBtn();
       if (S.user.sfxOn) sfx(880, 0.12, "sine", 0.05, 1320);
       toast(S.user.sfxOn ? "🔊 Sound effects on" : "🔇 Sound effects off");
+    });
+    $("btnMusicToggle").addEventListener("click", function(){
+      if (!S.user) return;
+      musicSetOn37(S.user.musicOn === false);
     });
     /* change password — the same Firebase reset-email flow as Forgot password,
        sent to the signed-in user's own email */
@@ -11303,11 +11940,11 @@
     var EMOTE_DUR = { wave:2.8, dance:4.0, spin:1.8, cheer:3.2, bow:2.6, laugh:3.4, clap:3.0, sit:5.0, sleep:6.0,
       nod:2.2, shrug:2.4, thumbsup:2.4, facepalm:2.8, dab:2.2, flex:3.0, backflip:1.6,
       heropose:3.0, swordflourish:2.6, bowdown:3.0, victorydance:4.0, taunt:2.6,
-      salute:2.8, robotdance:4.0, jumpjoy:3.2, shy:2.6, rockstar:4.0 };
+      salute:2.8, robotdance:4.0, jumpjoy:3.2, shy:2.6, rockstar:4.0, e37_air_guitar:2.2, e37_backflip_twist:2.5, e37_ballet_twirl:2.8, e37_beat_drop:3.1, e37_belly_laugh:3.4, e37_big_wave:3.7, e37_blow_kiss:4, e37_boxing_jab:4.3, e37_cartwheel:4.6, e37_cat_stretch:2.2, e37_chicken_dance:2.5, e37_clown_honk:2.8, e37_cowboy_tip:3.1, e37_curtsy:3.4, e37_disco_point:3.7, e37_dramatic_faint:4, e37_drum_roll:4.3, e37_eagle_wings:4.6, e37_excited_jump:2.2, e37_fancy_bow:2.5, e37_finger_guns:2.8, e37_floss:3.1, e37_ghost_float:3.4, e37_goofy_grin:3.7, e37_happy_hop:4, e37_head_bang:4.3, e37_hula_dance:4.6, e37_invisible_box:2.2, e37_jazz_hands:2.5, e37_karate_chop:2.8, e37_knee_slide:3.1, e37_lasso_spin:3.4, e37_moon_pose:3.7, e37_ninja_vanish:4, e37_party_horn:4.3, e37_penguin_waddle:4.6, e37_pirate_arr:2.2, e37_pogo_bounce:2.5, e37_rain_dance:2.8, e37_robot_boogie:3.1, e37_royal_wave:3.4, e37_salsa_step:3.7, e37_scared_shake:4, e37_shimmy:4.3, e37_skateboard_trick:4.6, e37_sneeze:2.2, e37_super_punch:2.5, e37_tiptoe_sneak:2.8, e37_viking_roar:3.1, e37_yo_yo_trick:3.4 };
     /* .25: new emotes reuse the closest existing pose so they animate
        properly without a whole new pose block each. */
-    var EMOTE_ALIAS = { salute:"wave", robotdance:"dance", jumpjoy:"cheer", shy:"bow", rockstar:"dance" };
-    var WALK_ALIAS = { swagger:"herostrut", glide:"moonwalk", hopscotch:"skip", lumber:"stomp" };
+    var EMOTE_ALIAS = { salute:"wave", robotdance:"dance", jumpjoy:"cheer", shy:"bow", rockstar:"dance", e37_air_guitar:"wave", e37_backflip_twist:"dance", e37_ballet_twirl:"spin", e37_beat_drop:"cheer", e37_belly_laugh:"bow", e37_big_wave:"laugh", e37_blow_kiss:"clap", e37_boxing_jab:"sit", e37_cartwheel:"sleep", e37_cat_stretch:"nod", e37_chicken_dance:"shrug", e37_clown_honk:"thumbsup", e37_cowboy_tip:"facepalm", e37_curtsy:"dab", e37_disco_point:"flex", e37_dramatic_faint:"backflip", e37_drum_roll:"heropose", e37_eagle_wings:"swordflourish", e37_excited_jump:"bowdown", e37_fancy_bow:"victorydance", e37_finger_guns:"taunt", e37_floss:"wave", e37_ghost_float:"dance", e37_goofy_grin:"spin", e37_happy_hop:"cheer", e37_head_bang:"bow", e37_hula_dance:"laugh", e37_invisible_box:"clap", e37_jazz_hands:"sit", e37_karate_chop:"sleep", e37_knee_slide:"nod", e37_lasso_spin:"shrug", e37_moon_pose:"thumbsup", e37_ninja_vanish:"facepalm", e37_party_horn:"dab", e37_penguin_waddle:"flex", e37_pirate_arr:"backflip", e37_pogo_bounce:"heropose", e37_rain_dance:"swordflourish", e37_robot_boogie:"bowdown", e37_royal_wave:"victorydance", e37_salsa_step:"taunt", e37_scared_shake:"wave", e37_shimmy:"dance", e37_skateboard_trick:"spin", e37_sneeze:"cheer", e37_super_punch:"bow", e37_tiptoe_sneak:"laugh", e37_viking_roar:"clap", e37_yo_yo_trick:"sit" }; /* .37: new emotes reuse the closest existing pose */
+    var WALK_ALIAS = { swagger:"herostrut", glide:"moonwalk", hopscotch:"skip", lumber:"stomp", w37_amble:"default", w37_ballet_walk:"bouncy", w37_bear_stroll:"skip", w37_bouncy_castle:"zombie", w37_cat_prowl:"sneaky", w37_crab_walk:"robot", w37_dainty_steps:"stomp", w37_duck_waddle:"floaty", w37_elegant_glide:"march", w37_frog_hop:"waddle", w37_gallop:"moonwalk", w37_giant_stomp:"herostrut", w37_groovy_strut:"tiptoe", w37_high_knees:"powerwalk", w37_ice_skater:"default", w37_jelly_wobble:"bouncy", w37_kangaroo_hop:"skip", w37_lazy_shuffle:"zombie", w37_marching_band:"sneaky", w37_ninja_creep:"robot", w37_oompa_stomp:"stomp", w37_peacock_strut:"floaty", w37_quickstep:"march", w37_runway_walk:"waddle", w37_sailor_swagger:"moonwalk", w37_scurry:"herostrut", w37_slinky_slide:"tiptoe", w37_soldier_march:"powerwalk", w37_space_float:"default", w37_speedy_gonzales:"bouncy", w37_stork_steps:"skip", w37_superhero_stride:"zombie", w37_swagger_walk:"sneaky", w37_tango_step:"robot", w37_tightrope_walk:"stomp", w37_toddler_toddle:"floaty", w37_trot:"march", w37_tumbleweed_roll:"waddle", w37_victory_march:"moonwalk", w37_waddle_waddle:"herostrut", w37_wizard_shuffle:"tiptoe", w37_zigzag_zest:"powerwalk", w37_zoom_zoom:"default", w37_ballet_pirouette:"bouncy", w37_cowboy_mosey:"skip", w37_elf_prance:"zombie", w37_goblin_scuttle:"sneaky", w37_hero_hike:"robot", w37_iguana_crawl:"stomp", w37_jolly_jaunt:"floaty" }; /* .37: new walks reuse the closest existing walk animation */
     function getAnim(grp){
       var ud = grp.userData;
       if (!ud.anim) ud.anim = { phase:0, t:0, emote:null, emoteT:0,
@@ -11350,6 +11987,7 @@
       else if (ctx.moving && ctx.sprint) state = "run";
       else if (ctx.moving) state = "walk";
       else state = "idle";
+      if (ctx.dead) state = "dead"; /* .37: death — fall over flat */
       grp.userData.animState = state;
       if (state !== "idle"){ a.idleVar = null; a.idleVarT = 0; } /* idle variations only ever run while standing still */
       /* --- Sleep's floating Zzz, in the chat-bubble sprite style --- */
@@ -11364,7 +12002,12 @@
       /* --- target pose --- */
       var T = { armLX:0, armLZ:0.06, armRX:0, armRZ:-0.06, legLX:0, legLZ:0, legRX:0, legRZ:0, bob:0, lean:0, tilt:0, spinYaw:0, headTilt:0, headYaw:0, lie:0 };
       var ph = a.phase, t = a.t;
-      if (state === "idle"){
+      if (state === "dead"){
+        /* .37: collapse — flat on the ground, arms splayed; the fade in
+           deathFade37() takes the avatar out over the respawn beat */
+        T.lie = 1; T.armLX = -2.4; T.armRX = -2.4; T.armLZ = 0.4; T.armRZ = -0.4;
+        T.legLX = 0.15; T.legRX = -0.15; T.lean = 0; T.bob = 0;
+      } else if (state === "idle"){
         var br = Math.sin(t*1.9);
         T.armLX = br*0.09; T.armRX = -br*0.09;
         T.armLZ = 0.07 + br*0.015; T.armRZ = -0.07 + br*0.015;
@@ -12066,6 +12709,7 @@
         serverId: srvId, serverIndex: srvIdx, joinedFriend: opts.joinedFriend || null,
         myBubble: null, myBubbleT: 0, dynParts: [], groundPart: null,
         coinsRun: 0, earned: 0, time: 0, won: false, paused: false, falls: 0, badgeT: 0,
+        dying37: false, deathT37: 0, stepT37: 0, stepAlt37: false, /* .37: death anim + footstep state */
         /* .23 gear-use state: gearId is the gear in hand THIS game (a weapon
            pickup swaps it; leaving restores your own, which never changes) */
         gearId: (S.user && S.user.gear) || "none", gearCdT: 0, gearSecondHit: null,
@@ -12178,6 +12822,8 @@
       mpJoin(game, srvId);
       if ("ontouchstart" in window) wrap.classList.add("touch");
       bindPlayInput(renderer.domElement);
+      musicStartForGame37(game); /* .37: the game's music starts with the game */
+      syncMusicMuteBtn37();
       P.raf = requestAnimationFrame(playLoop);
     }
     /* ================= Creator UI + scripts at play time =================
@@ -12914,6 +13560,20 @@
         chatSys("🪂 Safety Net! Caught you — back on solid ground. It works once per run.");
         return;
       }
+      /* .37: death sound + fall-over/fade animation. The avatar stays
+         where it died for a beat (the existing respawnWait countdown,
+         which calls doRespawn(true) when it ends); the teleport below
+         only runs on the forced call, which also restores the avatar.
+         Safety Net saves above return before this, so a save is silent. */
+      if (!force && !P.dying37){
+        deathSound37();
+        P.dying37 = true; P.deathT37 = 0.9;
+        var rt37 = (P.game && P.game.respawnTime) || 0;
+        P.respawnWait = Math.max(rt37, 0.9);
+        if (rt37 > 0) chatSys("⏳ Respawning in " + Math.ceil(rt37) + "…");
+        return;
+      }
+      if (P.dying37){ deathRestore37(); P.dying37 = false; P.deathT37 = 0; }
       var rt = (!force && P.game && P.game.respawnTime) || 0;
       if (rt > 0){ P.respawnWait = rt; chatSys("⏳ Respawning in " + Math.ceil(rt) + "…"); return; }
       P.px = P.respawn.x; P.py = P.respawn.y; P.pz = P.respawn.z; P.vy = 0; P.won = false;
@@ -13005,12 +13665,14 @@
         } else { P.slideX = 0; P.slideZ = 0; }
         var moving = Math.abs(f) + Math.abs(s) > 0.1;
         P.movingNow = moving;
+        stepSound37(moving, sprint, dt); /* .37: footsteps (movement math untouched) */
         if (moving) P.faceYaw = Math.atan2(mx, mz);
         if (!typing && keys["Space"] && P.grounded){
           var jumpV = (P.tycoon && P.tycoon.powers.jump) ? 17.5 : (towerFxActive("bouncy") ? 17.5 : 11.5);
           if (P.game && P.game.id && !P.test && hasPass(P.game.id, "high-jump")) jumpV *= 1.3; /* Higher Jump pass */
           if (gearShapeOf(curGearId()) === "balloon") jumpV *= 1.3; /* Balloon gear: a floaty jump boost while equipped */
           P.vy = jumpV; P.grounded = false;
+          jumpSound37(); /* .37: jump swoosh (movement math untouched) */
         }
         P.vy -= 30 * dt; if (P.vy < -40) P.vy = -40;
         /* Wings gear: hold a glide — falls slow right down while airborne */
@@ -13065,6 +13727,7 @@
         P.respawnWait -= dt;
         if (P.respawnWait <= 0){ P.respawnWait = 0; doRespawn(true); }
       }
+      if (P.dying37){ P.deathT37 = Math.max(0, (P.deathT37 || 0) - dt); deathFade37(); } /* .37: death fade while the respawn wait runs */
       if (P.scripts && !P.paused) updatePlaceScripts(dt);
       if (P.egg && !P.paused) updateEgg(dt);
       if (P.tycoon && !P.paused) updateTycoon(dt);
@@ -13083,7 +13746,7 @@
       if (player){
         player.position.x = P.px; player.position.z = P.pz;
         updateAvatarAnim(player, dt, { moving: !!P.movingNow, sprint: !!P.sprintNow,
-          grounded: P.grounded, vy: P.vy, baseYaw: P.faceYaw, baseY: P.py, inGame:true,
+          grounded: P.grounded, vy: P.vy, baseYaw: P.faceYaw, baseY: P.py, inGame:true, dead: !!P.dying37, /* .37 */
           carry: !!(P.brainrot && P.brainrot.carrying),
           walkStyle: S.user.walkStyle || "default" });
         var curEmote = getAnim(player).emote;
@@ -13132,6 +13795,168 @@
         gn.gain.exponentialRampToValueAtTime(0.001, AC.currentTime + dur);
         o.connect(gn); gn.connect(AC.destination);
         o.start(); o.stop(AC.currentTime + dur);
+
+    /* ================= .37 BACKGROUND MUSIC (Web Audio, no files) =================
+       Built-in themes are original, simple, nostalgic loops synthesized with
+       Web Audio — no audio files, no copyrighted music. A lookahead
+       scheduler (setInterval + schedule-ahead) plays the theme's 32-step
+       melody plus a soft bass line. musicOn (Settings + the in-game 🎵
+       button) gates it; the sfx toggle is separate and untouched. A
+       creator's own clip (place.musicClip, a short data-URL upload) plays
+       looped instead of a theme for everyone who joins that game. */
+    var MUSIC_THEMES37 = {
+      classic:   { name:"Classic", bpm:112, wave:"triangle", vol:0.16,
+                   notes:[72,0,76,0, 79,0,76,0, 81,0,79,0, 76,0,72,0, 74,0,77,0, 81,0,79,0, 77,0,74,0, 72,0,0,0],
+                   bass:[48,0,0,0, 55,0,0,0, 53,0,0,0, 55,0,0,0] },
+      calm:      { name:"Calm", bpm:72, wave:"sine", vol:0.14,
+                   notes:[69,0,0,72, 0,0,76,0, 0,74,0,0, 72,0,0,0, 67,0,0,71, 0,0,74,0, 0,72,0,0, 69,0,0,0],
+                   bass:[45,0,0,0, 41,0,0,0, 43,0,0,0, 43,0,0,0] },
+      adventure: { name:"Adventure", bpm:132, wave:"square", vol:0.07,
+                   notes:[72,76,79,76, 81,79,76,74, 72,76,79,81, 83,81,79,76, 77,81,79,77, 76,74,72,74, 76,0,79,0, 77,0,0,0],
+                   bass:[48,0,55,0, 50,0,55,0, 53,0,55,0, 55,0,52,0] },
+      spooky:    { name:"Spooky", bpm:88, wave:"sawtooth", vol:0.05,
+                   notes:[69,0,72,0, 68,0,72,0, 69,0,0,0, 67,0,68,0, 69,0,72,0, 75,0,72,0, 68,0,67,0, 64,0,0,0],
+                   bass:[45,0,0,0, 45,0,0,0, 41,0,0,0, 43,0,0,0] },
+      upbeat:    { name:"Upbeat", bpm:148, wave:"square", vol:0.07,
+                   notes:[76,79,81,79, 76,72,74,76, 79,81,83,81, 79,76,74,72, 74,76,79,76, 74,72,71,72, 74,76,79,0, 76,0,72,0],
+                   bass:[48,0,48,0, 55,0,55,0, 53,0,53,0, 55,0,55,0] }
+    };
+    var MUSIC37 = { timer:null, step:0, nextT:0, themeId:null, clip:"", clipSrc:null, clipBuf:null, clipKey:null };
+    var MUSIC_GAIN37 = null;
+    function musicAC37(){
+      if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)();
+      if (AC.state === "suspended") AC.resume();
+      return AC;
+    }
+    function musicGainNode37(){
+      var ac = musicAC37();
+      if (!MUSIC_GAIN37){ MUSIC_GAIN37 = ac.createGain(); MUSIC_GAIN37.gain.value = (S.user && S.user.musicOn === false) ? 0 : 0.13; MUSIC_GAIN37.connect(ac.destination); }
+      return MUSIC_GAIN37;
+    }
+    function musicMidi37(m){ return 440 * Math.pow(2, (m - 69) / 12); }
+    function musicNote37(freq, t, dur, type, vol){
+      try{
+        var ac = musicAC37();
+        var o = ac.createOscillator(), g = ac.createGain();
+        o.type = type; o.frequency.setValueAtTime(freq, t);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(Math.max(0.001, vol), t + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        o.connect(g); g.connect(musicGainNode37());
+        o.start(t); o.stop(t + dur + 0.05);
+      }catch(e){ /* no audio — the game still plays */ }
+    }
+    function musicTick37(){
+      var th = MUSIC_THEMES37[MUSIC37.themeId]; if (!th) return;
+      var ac = musicAC37(), stepDur = 60 / th.bpm / 2;
+      while (MUSIC37.nextT < ac.currentTime + 0.35){
+        var i = MUSIC37.step % 32, n = th.notes[i];
+        if (n) musicNote37(musicMidi37(n), MUSIC37.nextT, stepDur * 0.95, th.wave, th.vol || 0.14);
+        var b = th.bass[MUSIC37.step % 16];
+        if (b) musicNote37(musicMidi37(b), MUSIC37.nextT, stepDur * 1.8, "sine", 0.07);
+        MUSIC37.step++; MUSIC37.nextT += stepDur;
+      }
+    }
+    function musicStartClipBuf37(){
+      var ac = musicAC37();
+      var src = ac.createBufferSource(); src.buffer = MUSIC37.clipBuf; src.loop = true;
+      src.connect(musicGainNode37()); src.start(); MUSIC37.clipSrc = src;
+    }
+    function musicPlayClip37(dataUrl){
+      if (MUSIC37.clipKey === dataUrl && MUSIC37.clipBuf){ musicStartClipBuf37(); return; }
+      var ac = musicAC37();
+      fetch(dataUrl).then(function(r){ return r.arrayBuffer(); })
+        .then(function(buf){ return ac.decodeAudioData(buf); })
+        .then(function(dec){ MUSIC37.clipBuf = dec; MUSIC37.clipKey = dataUrl; if (MUSIC37.themeId === "custom") musicStartClipBuf37(); })
+        .catch(function(){ if (MUSIC37.themeId === "custom") musicStart37("classic", ""); });
+    }
+    function musicStart37(themeId, clip){
+      musicStop37();
+      MUSIC37.themeId = themeId; MUSIC37.clip = clip || "";
+      if (S.user && S.user.musicOn === false) return; /* remembered; toggling music on restarts it */
+      try{
+        var ac = musicAC37(); musicGainNode37();
+        if (themeId === "custom" && clip){ musicPlayClip37(clip); return; }
+        if (!MUSIC_THEMES37[themeId]) themeId = "classic";
+        MUSIC37.themeId = themeId; MUSIC37.step = 0; MUSIC37.nextT = ac.currentTime + 0.1;
+        musicTick37(); MUSIC37.timer = setInterval(musicTick37, 120);
+      }catch(e){ /* no audio — the game still plays */ }
+    }
+    function musicStop37(){
+      if (MUSIC37.timer){ clearInterval(MUSIC37.timer); MUSIC37.timer = null; }
+      if (MUSIC37.clipSrc){ try{ MUSIC37.clipSrc.stop(); }catch(e){} MUSIC37.clipSrc = null; }
+      MUSIC37.themeId = null; MUSIC37.clip = "";
+    }
+    function musicThemeForGame37(game){
+      if (!game) return "classic";
+      if (game.musicClip) return "custom";
+      return MUSIC_THEMES37[game.musicTheme] ? game.musicTheme : "classic";
+    }
+    function musicStartForGame37(game){
+      var th = musicThemeForGame37(game);
+      musicStart37(th, th === "custom" ? game.musicClip : "");
+    }
+    function musicSetOn37(on){
+      if (!S.user) return;
+      S.user.musicOn = !!on; saveProfile();
+      syncMusicBtn37(); syncMusicMuteBtn37();
+      if (on){ if (P) musicStartForGame37(P.game); toast("🎵 Music on"); }
+      else { musicStop37(); toast("🔇 Music off"); }
+    }
+
+    /* ================= .37 DEATH SOUND + ANIMATION =================
+       Original synthesized sounds only — no recorded "oof" (copyrighted),
+       no audio files. deathSound37 is a falling "womp" (sawtooth slide
+       down) plus a soft thud, played through sfx() so the sfx toggle
+       silences it. The animation reuses the animator's "lie" channel
+       (the same one Sleep uses): the avatar pitches back flat with arms
+       splayed, then fades out while the existing respawnWait countdown
+       runs; doRespawn(true) restores the avatar at the spawn point. */
+    function deathSound37(){
+      sfx(320, 0.5, "sawtooth", 0.11, 55);
+      sfx(150, 0.4, "sine", 0.09, 42);
+      setTimeout(function(){ sfx(90, 0.25, "sine", 0.08, 38); }, 120);
+    }
+    function deathFade37(){
+      if (!P || !P.playerMesh || !P.dying37) return;
+      var p = 1 - Math.max(0, P.deathT37 || 0) / 0.9;
+      P.playerMesh.traverse(function(m){
+        if (!m.isMesh || !m.material) return;
+        if (!m.userData.deathMat37){
+          m.userData.deathMat37 = m.material;
+          m.material = m.material.clone(); /* clone first — never fade a material another avatar shares */
+          m.userData.deathOp37 = m.material.opacity;
+        }
+        m.material.transparent = true;
+        m.material.opacity = Math.max(0.12, (m.userData.deathOp37 == null ? 1 : m.userData.deathOp37) * (1 - p * 0.85));
+      });
+    }
+    function deathRestore37(){
+      if (!P || !P.playerMesh) return;
+      P.playerMesh.traverse(function(m){
+        if (!m.isMesh || !m.material || !m.userData.deathMat37) return;
+        var cl = m.material;
+        m.material = m.userData.deathMat37; m.userData.deathMat37 = null;
+        if (cl && cl.dispose) cl.dispose();
+      });
+    }
+
+    /* ================= .37 MOVEMENT SOUNDS =================
+       Soft synthesized footsteps timed to the walk/run cycle, plus a
+       short swoosh on jump. All through sfx(), so the Settings sfx
+       toggle silences them and the volume stays modest. */
+    function stepSound37(moving, sprint, dt){
+      if (!P || P.over) return;
+      if (!moving || !P.grounded || P.dying37){ P.stepT37 = 0; return; }
+      P.stepT37 = (P.stepT37 || 0) + dt;
+      var interval = sprint ? 0.27 : 0.42;
+      if (P.stepT37 >= interval){
+        P.stepT37 = 0;
+        P.stepAlt37 = !P.stepAlt37;
+        sfx(P.stepAlt37 ? 150 : 130, 0.07, "sine", 0.02, 65);
+      }
+    }
+    function jumpSound37(){ sfx(280, 0.18, "sine", 0.035, 720); }
       }catch(e){ /* no audio — the game still plays */ }
     }
     function makeBlaster(color){
@@ -13343,6 +14168,7 @@
       sfx(130, 0.12, "sawtooth", 0.05, 70);
       if (A.hp <= 0){
         A.hp = 0; A.dead = true; A.respawnT = 1.8; A.deaths++;
+        deathSound37(); /* .37: Arena elimination */
         var bot = botByName(fromName); if (bot) bot.score++;
         chatSys(fromName + " eliminated you! Respawning…");
         arenaMsg("💥 " + fromName + " got you — respawning…", 1.8);
@@ -13708,6 +14534,7 @@
     function mmKillPlayer(cause){
       var M = P.mm; if (!M || M.dead) return;
       M.dead = true; M.firing = false;
+      deathSound37(); /* .37: Murder Mystery elimination */
       mmFlashDamage();
       sfx(130, 0.14, "sawtooth", 0.05, 70);
       if (M.role === "sheriff"){
@@ -14144,6 +14971,7 @@
       var H = P.horror; if (!H || H.over) return;
       H.hearts--; H.caught++;
       H.caughtT = 1.2; H.invulnT = 3.5;
+      deathSound37(); /* .37: caught by the monster */
       horrorFlash();
       sfx(90, 0.5, "sawtooth", 0.22);
       if (H.hearts <= 0){ horrorFail(); return; }
@@ -14455,6 +15283,7 @@
       ndFlashDamage();
       if (D.hp <= 0){
         D.hp = 0; D.dead = true;
+        deathSound37(); /* .37: Natural Disaster elimination */
         chatSys("💀 The " + D.disaster.name.toLowerCase() + " got you (" + cause + ")! You're spectating until the round ends.");
         ndBanner("💀 You didn't survive!<span class='nd-sub'>The " + esc(D.disaster.name.toLowerCase()) + " got you — watch the others until the round ends.</span>", 3.2);
         sfx(130, 0.25, "sawtooth", 0.06, 60);
@@ -16374,6 +17203,7 @@
     function leavePlay(){
       if (!P) return;
       closeEmoteWheel32(); /* .32: leaving closes the wheel */
+      musicStop37(); /* .37: the music stops when you leave the game */
       mpLeave();
       if (!P.test) clearPlayingPresence(); else MY_PLAYING = null;
       P.over = true; cancelAnimationFrame(P.raf);
@@ -17297,6 +18127,7 @@
       sfx(140, 0.1, "sawtooth", 0.12);
       if (V.hp <= 0){
         V.dead = true; V.respawnT = 2.2; V.deaths++;
+        deathSound37(); /* .37: Blox Rivals elimination */
         if (P.playerMesh) P.playerMesh.visible = false;
         if (byBot){
           byBot.elims = (byBot.elims || 0) + 1;
