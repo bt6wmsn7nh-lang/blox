@@ -400,14 +400,14 @@
       .menu-btn{ position:absolute; top:.6rem; left:.6rem; width:46px; height:46px; min-height:46px; background:rgba(10,15,30,.55); border:0; border-radius:12px; display:grid; place-items:center; z-index:5; }
       .menu-btn .logo-mark{ width:30px; height:30px; box-shadow:none; }
       .fs-btn{ position:absolute; top:.6rem; right:.6rem; z-index:5; background:rgba(10,15,30,.55); color:#fff; border:0; border-radius:12px; width:46px; height:46px; min-height:46px; font-size:1.15rem; }
-      .chatbox{ position:absolute; left:.7rem; top:4.7rem; width:min(320px,72vw); z-index:4; }
-      .chatlog{ max-height:168px; overflow-y:auto; display:flex; flex-direction:column; gap:.28rem; margin-bottom:.45rem; padding-right:.2rem; }
-      .chatline{ background:rgba(4,6,13,.62); color:#e7ebfa; font-size:.85rem; line-height:1.4; padding:.32rem .55rem; border-radius:8px; width:fit-content; max-width:100%; }
+      .chatbox{ position:absolute; left:.7rem; top:4.95rem; width:min(304px,70vw); z-index:4; }
+      .chatlog{ max-height:158px; overflow-y:auto; display:flex; flex-direction:column; gap:.25rem; margin-bottom:.4rem; padding-right:.2rem; }
+      .chatline{ background:rgba(4,6,13,.62); color:#e7ebfa; font-size:.81rem; line-height:1.4; padding:.29rem .5rem; border-radius:8px; width:fit-content; max-width:100%; }
       .chatline b{ color:#ffd34d; }
       .chatline .bot-tag{ background:#31456f; color:#bcd2ff; font-size:.62rem; font-weight:800; letter-spacing:.05em; padding:.05rem .32rem; border-radius:4px; vertical-align:1px; }
       .chatline.sys{ color:#9fb4dd; font-style:italic; }
       .chat-input-row{ display:flex; gap:.4rem; }
-      .chat-input-row input{ flex:1; background:rgba(4,6,13,.72); border:1.5px solid rgba(255,255,255,.25); border-radius:9px; padding:.5rem .7rem; color:#fff; min-height:2.5rem; }
+      .chat-input-row input{ flex:1; background:rgba(4,6,13,.72); border:1.5px solid rgba(255,255,255,.25); border-radius:9px; padding:.45rem .65rem; color:#fff; min-height:2.35rem; }
       .chat-input-row input::placeholder{ color:#9fb4dd; }
       .pause-menu{ position:absolute; inset:0; z-index:8; background:rgba(3,5,11,.66); display:grid; place-items:center; padding:1rem; }
       .pause-card{ background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:1.6rem 1.7rem; width:min(340px,100%); text-align:center; box-shadow:var(--shadow); }
@@ -432,7 +432,7 @@
       /* 1) Hide chat: the ✕ on the chat panel + the floating 💬 button
          that brings it back (with an unread count while hidden). */
       .chat-hide-btn{ position:absolute; top:-.55rem; right:-.55rem; width:26px; height:26px; min-height:26px; border-radius:50%; border:1.5px solid rgba(255,255,255,.35); background:rgba(10,15,30,.85); color:#fff; font-size:.7rem; font-weight:800; cursor:pointer; z-index:6; padding:0; }
-      .chat-show-btn{ position:absolute; left:.7rem; top:4.7rem; z-index:6; width:46px; height:46px; min-height:46px; border-radius:50%; border:1.5px solid rgba(255,255,255,.35); background:rgba(10,15,30,.85); color:#fff; font-size:1.25rem; cursor:pointer; }
+      .chat-show-btn{ position:absolute; left:.7rem; top:4.95rem; z-index:6; width:46px; height:46px; min-height:46px; border-radius:50%; border:1.5px solid rgba(255,255,255,.35); background:rgba(10,15,30,.85); color:#fff; font-size:1.25rem; cursor:pointer; }
       .chat-show-btn .chat-unread{ position:absolute; top:-6px; right:-6px; min-width:20px; height:20px; padding:0 .3rem; border-radius:999px; background:var(--red); color:#fff; font-size:.68rem; font-weight:800; display:grid; place-items:center; }
       /* 2) Emote wheel: radial picker, centred over the game. The overlay
          dims the game and closes on a tap outside the ring; the ring
@@ -592,7 +592,7 @@
       .site-footer{ text-align:center; color:var(--muted); font-size:.8rem; padding:.2rem 1rem 1.8rem; }
       @media (max-width:640px){ .arena-bottom{ bottom:13.5rem; } .scoreboard{ top:4rem; min-width:140px; font-size:.8rem; } }
       @media (max-width:640px){ .prof-stats{ grid-template-columns:1fr 1fr !important; } }
-      @media (max-width:640px){ .emote-bar{ bottom:9.5rem; } .chatbox{ top:4.35rem; } .chatlog{ max-height:128px; } }
+      @media (max-width:640px){ .emote-bar{ bottom:9.5rem; } .chatbox{ top:4.6rem; } .chatlog{ max-height:120px; } }
       .touch-ui{ position:absolute; inset:auto 0 0 0; z-index:4; display:none; pointer-events:none; }
       .play-wrap.touch .touch-ui{ display:block; }
       .joy{ position:absolute; right:.9rem; bottom:4.6rem; width:68px; height:68px; min-height:68px; border-radius:50%; background:rgba(34,197,94,.8); border:2px solid rgba(255,255,255,.5); color:#fff; font-size:1.3rem; pointer-events:auto; touch-action:none; }
@@ -798,10 +798,10 @@
         .emote-wheel-btn{ top:calc(.55rem + env(safe-area-inset-top, 0px)); right:calc(4.2rem + env(safe-area-inset-right, 0px)); }
         .hud{ left:calc(4.2rem + env(safe-area-inset-left, 0px)); top:calc(.65rem + env(safe-area-inset-top, 0px)); max-width:calc(100vw - 8.6rem); }
         .hud .gstats{ flex-wrap:wrap; gap:.2rem .7rem; font-size:.8rem; }
-        .chatbox{ left:calc(.6rem + env(safe-area-inset-left, 0px)); top:calc(4.5rem + env(safe-area-inset-top, 0px)); width:min(300px, calc(100vw - 7.5rem)); }
-        .chat-show-btn{ left:calc(.6rem + env(safe-area-inset-left, 0px)); top:calc(4.5rem + env(safe-area-inset-top, 0px)); }
-        .chatlog{ max-height:104px; }
-        .chatline{ font-size:.8rem; }
+        .chatbox{ left:calc(.6rem + env(safe-area-inset-left, 0px)); top:calc(4.75rem + env(safe-area-inset-top, 0px)); width:min(288px, calc(100vw - 7.5rem)); }
+        .chat-show-btn{ left:calc(.6rem + env(safe-area-inset-left, 0px)); top:calc(4.75rem + env(safe-area-inset-top, 0px)); }
+        .chatlog{ max-height:98px; }
+        .chatline{ font-size:.77rem; }
         .chat-input-row input{ min-width:0; }
         .scoreboard{ top:calc(4.1rem + env(safe-area-inset-top, 0px)); right:calc(.55rem + env(safe-area-inset-right, 0px)); min-width:0; max-width:47vw; font-size:.76rem; padding:.45rem .55rem; }
         .egg-hud{ top:calc(4.1rem + env(safe-area-inset-top, 0px)); right:calc(.55rem + env(safe-area-inset-right, 0px)); max-width:calc(100vw - 1.1rem); }
@@ -887,7 +887,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.33</p>
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.34</p>
         </div>
       </div>
     </section>
@@ -1430,7 +1430,7 @@
           <div class="place-grid" id="placeList"></div>
         </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.33</span></footer>
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.34</span></footer>
     </div>
 
     <!-- ======================= EDITOR ======================= -->
@@ -2223,7 +2223,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.33";
+    window.BLOX_VERSION = "2026-11-30.34";
     /* .31: NO PAGE ZOOM — the Blox tab itself must never zoom (Jeffery:
        the page zooms in and parts get cut off). The viewport meta
        (maximum-scale=1, user-scalable=no) does this in most browsers;
