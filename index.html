@@ -900,7 +900,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.39</p>
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.40</p>
         </div>
       </div>
     </section>
@@ -1462,7 +1462,7 @@
           <div class="place-grid" id="placeList"></div>
         </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.39</span></footer>
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.40</span></footer>
     </div>
 
     <!-- ======================= EDITOR ======================= -->
@@ -1603,6 +1603,7 @@
             <span id="hudGoal"></span>
           </div>
         </div>
+        <div id="playErr" hidden style="position:absolute;top:4.35rem;left:50%;transform:translateX(-50%);z-index:40;max-width:92%;background:rgba(60,10,10,.92);border:1.5px solid #e5484d;color:#ffd7d7;border-radius:.6rem;padding:.35rem .8rem;font-weight:700;font-size:.82rem;text-align:center;pointer-events:none"></div>
         <button class="fs-btn" id="btnFs" type="button" aria-label="Fullscreen">⛶</button>
         <button class="emote-wheel-btn" id="btnEmoteWheel" type="button" aria-label="Emotes">😀</button>
         <div class="emote-wheel-overlay" id="emoteWheel" hidden>
@@ -2294,7 +2295,38 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.39";
+    window.BLOX_VERSION = "2026-11-30.40";
+    /* .40: visible game-error reporting. The black-screen bug died silently
+       because an error somewhere in the play path left no trace anywhere.
+       reportPlayErr40 writes the message into the red #playErr line in the
+       game HUD (and, throttled, one chat line) so a failure is SEEN instead
+       of a silent black canvas. Everything here is guarded so the reporter
+       itself can never throw. */
+    var lastPlayErr40 = "", lastPlayErr40At = 0;
+    function reportPlayErr40(msg){
+      try {
+        msg = String(msg == null ? "unknown error" : msg);
+        var el = document.getElementById("playErr");
+        if (el){ el.textContent = "⚠ " + msg; el.hidden = false; }
+        var now = Date.now();
+        if (msg !== lastPlayErr40 || now - lastPlayErr40At > 5000){
+          lastPlayErr40 = msg; lastPlayErr40At = now;
+          try { if (typeof chatSys === "function") chatSys("⚠ " + msg); } catch(e2){}
+        }
+      } catch(e){}
+    }
+    /* .40: catch-all for uncaught errors, installed before Firebase init —
+       while the game screen is up, any uncaught error lands on the visible
+       error line instead of vanishing. */
+    window.onerror = function(message, source, lineno){
+      try {
+        var pv = document.getElementById("view-play");
+        if (pv && pv.classList.contains("active")){
+          reportPlayErr40("Error: " + message + (lineno ? " (line " + lineno + ")" : ""));
+        }
+      } catch(e){}
+      return false;
+    };
     /* .31: NO PAGE ZOOM — the Blox tab itself must never zoom (Jeffery:
        the page zooms in and parts get cut off). The viewport meta
        (maximum-scale=1, user-scalable=no) does this in most browsers;
@@ -5146,6 +5178,18 @@
       if (!Array.isArray(u.ownedHairs) || u.ownedHairs.length === 0) u.ownedHairs = ["bacon"];
       if (!Array.isArray(u.outfits)) u.outfits = [null, null, null, null, null];
       while (u.outfits.length < 5) u.outfits.push(null);
+      if (u.outfits.length > 5) u.outfits = u.outfits.slice(0, 5);
+      /* .40: a profile can arrive with colors missing entirely, missing
+         keys, or only an empty skinTone = {} map (seen on a live profile
+         whose outfit slots were also gone). Fill per-key bacon defaults in
+         memory so the top-bar dot, the Avatar page swatches and the 3D
+         renderer never read undefined. This only fills blanks — a saved
+         color is never overwritten. */
+      if (!u.colors || typeof u.colors !== "object") u.colors = {};
+      if (!u.colors.head) u.colors.head = "#f5cd30";
+      if (!u.colors.torso) u.colors.torso = "#0b7fd4";
+      if (!u.colors.arms) u.colors.arms = "#f5cd30";
+      if (!u.colors.legs) u.colors.legs = "#a4bd47";
       if (typeof u.avatarHeight !== "number" || !(u.avatarHeight >= 0.85 && u.avatarHeight <= 1.15)) u.avatarHeight = 1;
       if (u.deactivated === undefined) u.deactivated = false;
       if (u.creatorEarned == null) u.creatorEarned = 0;
@@ -10493,8 +10537,17 @@
       return tex;
     }
     function buildAvatarMesh(look){
+      look = look || {};
       var grp = new THREE.Group();
-      var c = look.colors;
+      /* .40: tolerate a look whose colors are missing entirely, missing
+         keys, or carried only in a skinTone map that is an empty {} (a
+         live profile can save skinTone = {} with the outfit slots gone).
+         Fall back per key to the classic bacon defaults — yellow head/arms,
+         blue torso, green legs — instead of reading undefined and dying. */
+      var cSrc40 = (look.colors && typeof look.colors === "object") ? look.colors
+        : ((look.skinTone && typeof look.skinTone === "object") ? look.skinTone : {});
+      var c = { head: cSrc40.head || "#f5cd30", torso: cSrc40.torso || "#0b7fd4",
+                arms: cSrc40.arms || "#f5cd30", legs: cSrc40.legs || "#a4bd47" };
       /* Body type: the girl body is slimmer through the torso and arms, with
          narrower shoulders and slightly longer, slimmer legs — same blocky
          Blox proportions otherwise, so every animation and part still fits. */
@@ -12351,6 +12404,7 @@
 
     var STAGE_AV = null;
     function makeAvatarStage(container, look, isMain){
+      look = look || {}; /* .40: an empty/missing look (or skinTone = {}) must still stage — buildAvatarMesh fills the color defaults */
       var w = 250, h = 250;
       var renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true });
       renderer.setSize(w,h); renderer.setPixelRatio(Math.min(2, window.devicePixelRatio||1));
@@ -12810,14 +12864,20 @@
       $("btnAct").style.display = game.mode === "brainrot" ? "" : "none";
       initPlaceScripts(game);
       show("play");
-      sizePlay();
-      if (!P.test) setPlayingPresence(game, srvId);
-      mpJoin(game, srvId);
-      if ("ontouchstart" in window) wrap.classList.add("touch");
-      bindPlayInput(renderer.domElement);
-      musicStartForGame37(game); /* .37: the game's music starts with the game */
-      syncMusicMuteBtn37();
+      /* .40: start the render loop FIRST, before any other tail call — if
+         anything below throws, the world still draws and the timer still
+         runs instead of a silent black screen. Each tail call is wrapped
+         on its own so one failure can't kill the rest, and reports to the
+         visible error line. */
+      var playErrEl40 = $("playErr"); if (playErrEl40){ playErrEl40.textContent = ""; playErrEl40.hidden = true; }
       P.raf = requestAnimationFrame(playLoop);
+      try { sizePlay(); } catch(e){ reportPlayErr40("Game setup (size): " + (e && e.message ? e.message : e)); }
+      try { if (!P.test) setPlayingPresence(game, srvId); } catch(e){ reportPlayErr40("Game setup (presence): " + (e && e.message ? e.message : e)); }
+      try { mpJoin(game, srvId); } catch(e){ reportPlayErr40("Game setup (multiplayer): " + (e && e.message ? e.message : e)); }
+      if ("ontouchstart" in window) wrap.classList.add("touch");
+      try { bindPlayInput(renderer.domElement); } catch(e){ reportPlayErr40("Game setup (controls): " + (e && e.message ? e.message : e)); }
+      try { musicStartForGame37(game); } catch(e){ reportPlayErr40("Game setup (music): " + (e && e.message ? e.message : e)); } /* .37: the game's music starts with the game */
+      try { syncMusicMuteBtn37(); } catch(e){ reportPlayErr40("Game setup (music button): " + (e && e.message ? e.message : e)); }
     }
     /* ================= Creator UI + scripts at play time =================
        A place's saved UI elements float over the game screen; its saved
@@ -13607,6 +13667,10 @@
     function playLoop(now){
       if (!P || P.over) return;
       P.raf = requestAnimationFrame(playLoop);
+      /* .40: the whole frame body runs in try/catch — a bad frame reports
+         itself on the visible error line and STILL renders, so one throwing
+         line can never black the canvas or freeze the timer silently. */
+      try {
       var dt = Math.min(0.05, (now - P.last)/1000); P.last = now;
       if (!P.paused){
         P.time += dt;
@@ -13768,6 +13832,10 @@
         P.cam.lookAt(P.px, P.py + 1.7, P.pz);
       }
       P.renderer.render(P.scene, P.cam);
+      } catch(frameErr40) {
+        reportPlayErr40("Game error: " + (frameErr40 && frameErr40.message ? frameErr40.message : frameErr40));
+        try { if (P && P.renderer && P.scene && P.cam) P.renderer.render(P.scene, P.cam); } catch(e){}
+      }
     }
 
     /* ================= Arena mode =================
