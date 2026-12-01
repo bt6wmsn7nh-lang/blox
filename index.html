@@ -962,7 +962,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.56</p>
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.57</p>
         </div>
       </div>
     </section>
@@ -1538,7 +1538,7 @@
           <div class="place-grid" id="placeList"></div>
         </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.56</span></footer>
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.57</span></footer>
     </div>
 
     <!-- ======================= EDITOR ======================= -->
@@ -2475,7 +2475,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.56"; /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
+    window.BLOX_VERSION = "2026-11-30.57"; /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
        .49 Dad fixes (from the .47 live play-test): the staircase is unmissable now (red-carpet steps, handrail, runner rug, glowing newel, floating STAIRS sign), the laundry doorway is widened to 2.8 with the washer + dryer facing it, and the camera raises over furniture / fades occluders / only hides the avatar inside-the-head close instead of filling the screen with wall.
        .49 99 Nights fixes: bot rescues are paced (player finds a site first, or one bot rescue per day from day 2), rescued children's tags say HOME SAFE, holding E by a pine chops it down (with the chop prompt + progress), chop power respects axe/class again, owls are repelled by firelight, and the 99 Nights byline reads BLOX on the card and the detail page alike.
        .49 Blade Ball fixes (from the .48 live play-test): the block window is widened and a block pressed while the ball closes in stays live until it arrives (deflect verified end-to-end), the Block READY pill is a real clickable button on desktop, a player elimination no longer ends the round — in Solo Practice the round ends there and the eliminated player returns to the lobby instead of auto-starting the next round; the winner is named in chat + banner with +10 Coins to the winning player/team.
@@ -4707,29 +4707,29 @@
       HB(-15, 3.75, -22.6, 0.5, 0.55, 0.5, "#e5484d"); HB(-13.9, 3.75, -22.6, 0.5, 0.55, 0.5, "#0b7fd4"); HB(-12.8, 3.75, -22.6, 0.5, 0.55, 0.5, "#f5b301"); /* detergent bottles */
       HB(-16.9, 1.36, -23.3, 1.1, 0.6, 1.1, "#e56bb1");                                 /* laundry basket, W end of the south wall (clear of the door at z -26.0..-23.1) (.54: was z -26.9..-24.0) */
       /* ---- BEDROOM (upstairs W) ---- */
-      HT("up", -14.8, 5.95, -26.5, 3.4, 1.1, 5.4, "#7a4a21");                           /* .52 FIX 1: bed base RAISED (sy 0.7 -> 1.1, top 6.5) — the old low slab read as a rug */
-      HT("up", -14.8, 6.75, -26.5, 3.2, 0.5, 5.2, "#eef1f6");                           /* mattress (raised with the frame) */
-      HT("up", -14.8, 6.9, -25, 3.25, 0.5, 3.2, "#e56bb1");                             /* blanket */
-      HT("up", -15.9, 7.0, -28.5, 1.3, 0.35, 1.2, "#ffffff");                           /* pillow 1 of 2 (.52: two pillows, side by side) */
-      HT("up", -13.9, 7.0, -28.5, 1.3, 0.35, 1.2, "#ffffff");                           /* pillow 2 of 2 */
-      HT("up", -14.8, 6.9, -29.3, 3.4, 2.6, 0.3, "#5b3a26");                             /* headboard (taller: sy 1.9 -> 2.6, top 8.2) */
+      HT("up", -7, 5.95, -25.4, 5.4, 1.1, 3.4, "#7a4a21");                               /* .52 FIX 1: bed base RAISED (sy 0.7 -> 1.1, top 6.5) — the old low slab read as a rug (.57: rotated 90 deg, long axis E-W, centre (-7,-25.4) on the door line) */
+      HT("up", -7, 6.75, -25.4, 5.2, 0.5, 3.2, "#eef1f6");                               /* mattress (raised with the frame) (.57: rotated with the bed) */
+      HT("up", -5.5, 6.9, -25.4, 3.2, 0.5, 3.25, "#e56bb1");                             /* blanket (.57: at the EAST (foot) end of the rotated bed — it drapes over the foot like the stock blanket did (0.5 overhang, stock was 0.4)) */
+      HT("up", -9.0, 7.0, -26.4, 1.2, 0.35, 1.3, "#ffffff");                             /* pillow 1 of 2 (.52: two pillows, side by side) (.57: at the WEST (head) end of the rotated bed, north of the pair — the tall headboard stands behind them, never between them and the door) */
+      HT("up", -9.0, 7.0, -24.4, 1.2, 0.35, 1.3, "#ffffff");                             /* pillow 2 of 2 (.57: at the WEST (head) end, south of the pair) */
+      HT("up", -9.8, 6.9, -25.4, 0.3, 2.6, 3.4, "#5b3a26");                              /* headboard (taller: sy 1.9 -> 2.6, top 8.2) (.57: at the WEST (head) end of the rotated bed — like stock, the head is at the far end; an east headboard eclipsed the pillows from the doorway camera) */
       HT("up", -6, 6.1, -29.15, 4.2, 1.6, 1.1, "#8a5a2b");                              /* dresser */
       HNT("up", -6, 6.1, -28.57, 3.8, 1.2, 0.06, "#a87f4f");                            /* dresser drawers */
       HT("up", -11.8, 5.75, -28.9, 1.1, 0.9, 1.1, "#8a5a2b");                           /* nightstand */
       var bedLamp = mkPart("ball", -11.8, 6.65, -28.9, { sx:0.55, sy:0.5, sz:0.55, color:"#ffd34d" }); bedLamp.material = "neon"; bedLamp.canCollide = false; bedLamp.tag46 = "up"; parts.push(bedLamp);
       HT("up", 0.8, 6.6, -28.9, 2.2, 2.6, 1.3, "#7a4a21");                              /* wardrobe */
-      HNT("up", -8, 5.36, -23, 7, 0.06, 5, "#5b8cc2");                                  /* bedroom rug */
+      HNT("up", -7, 5.36, -21.8, 7, 0.06, 5, "#5b8cc2");                                 /* bedroom rug (.57: south of the rotated bed, clear of it) */
       HNT("up", -17.42, 7.6, -26, 0.12, 1.6, 2.4, "#f2780c"); HNT("up", -17.36, 7.6, -26, 0.06, 1.25, 2, "#39c2e8"); /* bedroom picture */
       /* ---- BATHROOM (upstairs SE) ---- */
-      HT("up", 12.45, 5.85, -19.35, 1.7, 1.1, 3.8, "#eef1f6");                          /* .50: the tub — moved E and shrunk so it clears the bathroom door (was x 10.5..12.7, z -21.55..-16.95: its NW corner blocked the east 0.5 of the 1.6 door gap) */
-      HNT("up", 12.45, 6.34, -19.35, 1.3, 0.18, 3.4, "#39c2e8");                        /* bath water */
+      HT("up", 11.0, 5.85, -18.35, 3.8, 1.1, 1.7, "#eef1f6");                            /* .50: the tub — moved E and shrunk so it clears the bathroom door (was x 10.5..12.7, z -21.55..-16.95: its NW corner blocked the east 0.5 of the 1.6 door gap) (.57: onto the south wall, centred near the door — the old spot stood flush behind the door's east edge and blocked the east 0.4 of the gap) */
+      HNT("up", 11.0, 6.34, -18.35, 3.4, 0.18, 1.3, "#39c2e8");                          /* bath water (.57: moved with the tub) */
       HT("up", 4.2, 5.75, -20.2, 1.1, 0.9, 1.5, "#ffffff");                             /* toilet */
       HT("up", 4.2, 6.35, -20.85, 1.1, 1.1, 0.35, "#eef1f6");                            /* toilet tank */
       HNT("up", 4.2, 6.26, -20.1, 1.15, 0.12, 1.3, "#dfe8f2");                          /* toilet seat */
       HT("up", 7.5, 5.95, -20.5, 2.4, 1.3, 1, "#8f9bb0");                               /* vanity */
       HNT("up", 7.5, 6.66, -20.5, 1.4, 0.14, 0.7, "#ffffff");                           /* basin */
       HNT("up", 7.5, 7.6, -20.98, 1.6, 1.4, 0.08, "#bfe3f2");                           /* mirror */
-      HNT("up", 8.5, 5.36, -19, 2.6, 0.06, 1.4, "#69d66f");                             /* bath mat */
+      HNT("up", 10.4, 5.36, -20, 2.6, 0.06, 1.4, "#69d66f");                            /* bath mat (.57: on the entry path in front of the tub, not under its corner) */
       /* ---- the porch (z -15..-10) + Dad's recliner ---- */
       parts.push(mkPart("block", 0, 1.15, -12.5, { sx:18, sy:0.3, sz:5, color:"#9a6a38" }));
       parts.push(mkPart("pillar", -8, 2.9, -10.6, { sx:0.6, sy:3.2, sz:0.6, color:"#7a4a21" }));
@@ -14866,7 +14866,7 @@
       var ud = grp.userData;
       if (!ud.anim) ud.anim = { phase:0, t:0, emote:null, emoteT:0,
         armLX:0, armLZ:0.06, armRX:0, armRZ:-0.06, legLX:0, legLZ:0, legRX:0, legRZ:0,
-        bob:0, lean:0, tilt:0, spinYaw:0, headTilt:0, headYaw:0, lie:0,
+        bob:0, lean:0, tilt:0, spinYaw:0, headTilt:0, headYaw:0, lie:0, headPitch:0, headDip:0,
         idleVar:null, idleVarT:0, idleVarDur:0, idleNext:3.5, zzz:null };
       return ud.anim;
     }
@@ -14923,7 +14923,7 @@
       else if (state === "run") a.phase += dt * G49.stepRate * 1.55 * (P52.stepMul || 1);
       else if (state === "climb" || state === "swim") a.phase += dt * 6 * (P52.stepMul || 1);
       /* --- target pose --- */
-      var T = { armLX:0, armLZ:0.06, armRX:0, armRZ:-0.06, legLX:0, legLZ:0, legRX:0, legRZ:0, bob:0, lean:0, tilt:0, spinYaw:0, headTilt:0, headYaw:0, lie:0 };
+      var T = { armLX:0, armLZ:0.06, armRX:0, armRZ:-0.06, legLX:0, legLZ:0, legRX:0, legRZ:0, bob:0, lean:0, tilt:0, spinYaw:0, headTilt:0, headYaw:0, lie:0, headPitch:0, headDip:0 };
       var ph = a.phase, t = a.t;
       if (state === "dead"){
         /* .37: collapse — flat on the ground, arms splayed; the fade in
@@ -15074,6 +15074,33 @@
         if (G49.crouch && bb49 < 0){
           var bend53 = Math.acos(Math.max(-1, Math.min(1, 1 + (bb49 + (P52.bobAdd || 0)) / (ud.legLen || 0.8)))) * 0.5;
           T.legLX += bend53; T.legRX += bend53;
+        }
+        /* .57: the crouch reads from BEHIND — head bow + wide feet. The
+           .56 drop deepening (walk 0.44, phone gap 12-13px) produced
+           ZERO live change because the tester judges POSE, not height:
+           from the behind-camera the head is the upright cue and it is
+           a SIBLING of the torso (headPivot.rotation.x was never
+           written), so the 0.78-rad torso lean could not move it, and
+           the knee bend swings the feet toward/away from the lens.
+           The bow pitches the head (hair + hat ride headPivot) forward
+           with the lean — walk 0.32, run 0.22 (the run stands halfway
+           up, like its drop) — so the whole upper body reads as one
+           leaning unit from behind AND from above. The dip lowers the
+           pivot by 0.33 * the bow, cancelling the height a pitched
+           cube gains (its vertical extent grows as cos+sin): the .56
+           head-pitch trial (0.78 rad, no dip) made the avatar TALLER
+           by 0.10 studs and killed the screen gap. The head bottom is
+           flush on the torso top, so the dip sinks it into the torso
+           box — internal overlap, invisible from outside. The feet
+           plant wide (legL sits at -x, so its outward splay is
+           negative) — a wide base from behind, a wide footprint from
+           overhead, costing ~0.006 studs of foot height. Walk/run
+           only: the idle crouch is untouched, and every non-crouch
+           gait keeps headPitch/headDip 0. */
+        if (G49.crouch && bb49 < 0){
+          T.headPitch = run49 ? 0.22 : 0.32;
+          T.headDip = T.headPitch * 0.33;
+          T.legLZ = -0.18; T.legRZ = 0.18;
         }
       } else if (state === "jump"){
         T.legLX = 0.6; T.legRX = -0.3; T.legLZ = 0.05; T.legRZ = -0.05;
@@ -15309,7 +15336,7 @@
       /* --- ease current pose toward target (smooth, no snapping) --- */
       var k = 1 - Math.exp(-dt * (a.emote || !ctx.grounded ? 14 : 11));
       var kBob = 1 - Math.exp(-dt * 16);
-      ["armLX","armLZ","armRX","armRZ","legLX","legLZ","legRX","legRZ","lean","tilt","headTilt","headYaw","lie"].forEach(function(key){
+      ["armLX","armLZ","armRX","armRZ","legLX","legLZ","legRX","legRZ","lean","tilt","headTilt","headYaw","lie","headPitch","headDip"].forEach(function(key){
         a[key] += (T[key] - a[key]) * k;
       });
       a.bob += (T.bob - a.bob) * kBob;
@@ -15323,6 +15350,9 @@
       if (ud.head){ ud.head.rotation.z = a.headTilt; }
       if (ud.faceMesh){ ud.faceMesh.rotation.z = a.headTilt; }
       if (ud.headPivot) ud.headPivot.rotation.y = a.headYaw; /* Look Around: the whole head (hair + hat too) turns */
+      if (ud.headPivot){ if (a.headBaseY == null) a.headBaseY = ud.headPivot.position.y;
+        ud.headPivot.rotation.x = a.headPitch; /* .57: the crouch bows the head forward with the lean (P1) */
+        ud.headPivot.position.y = a.headBaseY - a.headDip * ((ud.headPivot.scale && ud.headPivot.scale.x) || 1); /* .57: the dip (P1b) */ }
       grp.rotation.z = a.tilt * 0.6;
       grp.rotation.y = (ctx.baseYaw || 0) + a.spinYaw;
       grp.rotation.x = -a.lie * 1.45; /* Sleep: pitch back until lying flat */
@@ -15712,6 +15742,12 @@
       wrap.querySelectorAll("canvas.game3d").forEach(function(c){ c.remove(); });
       var renderer = new THREE.WebGLRenderer({ antialias:true });
       renderer.setPixelRatio(Math.min(2, window.devicePixelRatio||1));
+      /* .57: size at creation, not only at the tail's sizePlay() — the
+         canvas used to sit at the default 300x150 until then, and a stale
+         innerWidth/innerHeight at that one instant left it wrong-sized
+         until the next window resize (99 Nights live .56: the 3D view
+         filled only the top ~55% on first load). */
+      renderer.setSize(window.innerWidth, window.innerHeight);
       renderer.domElement.className = "game3d";
       wrap.insertBefore(renderer.domElement, wrap.firstChild);
       var scene = new THREE.Scene();
@@ -15902,6 +15938,14 @@
       var playErrEl40 = $("playErr"); if (playErrEl40){ playErrEl40.textContent = ""; playErrEl40.hidden = true; }
       P.raf = requestAnimationFrame(playLoop);
       try { sizePlay(); } catch(e){ reportPlayErr40("Game setup (size): " + (e && e.message ? e.message : e)); }
+      /* .57: re-assert the size on the next two animation frames too — if
+         the viewport was still settling when startPlay sized the canvas,
+         the first sizePlay can read a stale innerWidth/innerHeight and
+         the canvas stays wrong until the next window resize (99 Nights
+         live .56: the 3D view filled only the top ~55% on first load).
+         sizePlay() no-ops once P is gone, so leaving mid-load is safe. */
+      try { requestAnimationFrame(function(){ try { sizePlay(); } catch(e){} }); } catch(e){}
+      try { requestAnimationFrame(function(){ try { sizePlay(); } catch(e){} }); } catch(e){}
       try { if (!P.test) setPlayingPresence(game, srvId); } catch(e){ reportPlayErr40("Game setup (presence): " + (e && e.message ? e.message : e)); }
       try { mpJoin(game, srvId); } catch(e){ reportPlayErr40("Game setup (multiplayer): " + (e && e.message ? e.message : e)); }
       if ("ontouchstart" in window || (window.matchMedia && window.matchMedia("(pointer: coarse)").matches)) wrap.classList.add("touch"); /* .48: phones, tablets and touch laptops all get the touch layer */
@@ -16553,6 +16597,10 @@
       P.renderer.setSize(w, h); P.cam.aspect = w/h; P.cam.updateProjectionMatrix();
     }
     window.addEventListener("resize", function(){ sizePlay(); if (E) sizeEditor(); });
+    /* .57: a mobile URL-bar show/hide changes the visual viewport (and
+       innerHeight) without a window resize event — the canvas used to stay
+       at the old size until the next window resize. */
+    if (window.visualViewport) window.visualViewport.addEventListener("resize", function(){ sizePlay(); });
 
     var joyVec = { x:0, y:0 };
     function bindPlayInput(canvas){
@@ -17565,6 +17613,29 @@
        inside the inflated zone and killed every ray sliding along a
        wall, even in free space; 0.3 still leaves >= 0.15 (one 0.15
        march step) between the lens and any face. */
+    /* .57: avatar occluders — Dad and the practice bots are full avatar
+       meshes, but they are NOT parts, so the camera march (camBlocked46)
+       and the free-space test (camFree53) used to pass straight through
+       them: the lens could stop 1.6 studs from Dad's head with him filling
+       the frame and the player hidden behind him (live .56 at the
+       recliner: Dad hid 95% of the avatar's surface, his head 0.76 x 0.5
+       of the frame). Each live avatar's body box counts as solid here.
+       Box: feet at the mesh's y, 2.7 tall, 0.7 half-width in x/z (the
+       avatar is 1.3 wide, so 0.7 covers it at any facing; a sitting Dad's
+       head is lower, still inside). The PLAYER's own avatar is never in
+       this list — the march starts at the player's head. */
+    function avatarBlocked57(x, y, z, m){
+      function hit57(mx, my, mz){
+        return x > mx - 0.7 - m && x < mx + 0.7 + m && z > mz - 0.7 - m && z < mz + 0.7 + m &&
+               y > my - m && y < my + 2.7 + m;
+      }
+      if (P.dad && P.dad.dadMesh && P.dad.dadMesh.position && hit57(P.dad.dadMesh.position.x, P.dad.dadMesh.position.y, P.dad.dadMesh.position.z)) return true;
+      if (P.bots) for (var i57 = 0; i57 < P.bots.length; i57++){
+        var b57 = P.bots[i57];
+        if (b57 && b57.mesh && b57.mesh.position && hit57(b57.mesh.position.x, b57.mesh.position.y, b57.mesh.position.z)) return true;
+      }
+      return false;
+    }
     function camBlocked46(x, y, z){
       for (var i = 0; i < P.colliders.length; i++){
         var p = P.colliders[i];
@@ -17573,6 +17644,7 @@
         if (x > p.x - ex.hx - m && x < p.x + ex.hx + m && z > p.z - ex.hz - m && z < p.z + ex.hz + m &&
             y > p.y - p.sy/2 - m && y < p.y + p.sy/2 + m) return true;
       }
+      if (avatarBlocked57(x, y, z, 0.3)) return true; /* .57: a live avatar's body box blocks the march, like a part */
       return false;
     }
     function clampCam46(hx, hy, hz, tx, ty, tz){
@@ -17605,6 +17677,26 @@
        old "Can-Collide-off parts never fade" rule is deleted — Dad
        furniture is built Can-Collide-off, so the .49 fade never saw
        the very furniture hiding the avatar. Furniture fades now.) */
+    /* .57: segment-vs-box slab test for the avatar fade (P3) — the same
+       whole-segment test the parts fade uses, over a box given by centre
+       + half-extents (plus margin m). Returns true when the segment from
+       (ox,oy,oz) to (cx,cy,cz) touches the box. */
+    function segHits57(ox, oy, oz, cx, cy, cz, bx, by, bz, hx, hy, hz, m){
+      var t057 = 0, t157 = 1;
+      var axes57 = [[ox, cx - ox, bx - hx - m, bx + hx + m], [oy, cy - oy, by - hy - m, by + hy + m], [oz, cz - oz, bz - hz - m, bz + hz + m]];
+      for (var a57 = 0; a57 < 3; a57++){
+        var o57 = axes57[a57][0], d57 = axes57[a57][1], lo57 = axes57[a57][2], hi57 = axes57[a57][3];
+        if (Math.abs(d57) < 1e-6){ if (o57 < lo57 || o57 > hi57) return false; }
+        else {
+          var ta57 = (lo57 - o57) / d57, tb57 = (hi57 - o57) / d57;
+          if (ta57 > tb57){ var tt57 = ta57; ta57 = tb57; tb57 = tt57; }
+          if (ta57 > t057) t057 = ta57;
+          if (tb57 < t157) t157 = tb57;
+          if (t057 > t157) return false;
+        }
+      }
+      return true;
+    }
     function fadeOccluders49(camPt){
       if (!P || !P.scene) return;
       if (!P.occMap49){
@@ -17615,6 +17707,7 @@
       var hx = P.px, hy = P.py + 1.7, hz = P.pz;
       var dx = camPt.x - hx, dy = camPt.y - hy, dz = camPt.z - hz;
       var nowFaded = [];
+      var nowFadedAv57 = []; /* .57: avatar roots faded this frame (see P3c/P3e) */
       if (Math.hypot(dx, dy, dz) > 0.05){ /* .53: was 1.2 — a squeezed camera (dist < 1.2) never faded anything, exactly when it most needed to */
         /* .52 FIX 3: iterate P.parts (ALL parts), not P.colliders — Dad furniture is built with HN/HNT (canCollide === false) and never entered P.colliders, so the .49 fade never saw the furniture that was actually hiding the avatar. Behaviour parts and the ground part still never fade; the floor-under-feet guard below still applies. */
         for (var i = 0; i < P.parts.length; i++){
@@ -17750,10 +17843,49 @@
           })();
           if (hit || camIn53 || nearLens56) nowFaded.push(p);
         }
+        /* .57: avatar occluders — Dad and the practice bots are not parts,
+           so the segment fade above never sees them; Dad standing between
+           the lens and the player hid the player with no fade at all (live
+           .56 at the recliner: Dad hid 95% of the avatar's surface). Test
+           the same nine lens->avatar segments (plus the near-lens rule)
+           against each live avatar's body box (feet at the mesh's y, 2.7
+           tall, 0.7 half-width — the same box avatarBlocked57 uses). The
+           backdrop shell is NOT applied to avatars: Dad standing behind
+           the player is a person, not a wall, and must stay solid. The
+           player's own avatar is never in this list. */
+        (function(){
+          var roots57 = [];
+          if (P.dad && P.dad.dadMesh) roots57.push(P.dad.dadMesh);
+          if (P.bots) for (var bi57 = 0; bi57 < P.bots.length; bi57++)
+            if (P.bots[bi57] && P.bots[bi57].mesh) roots57.push(P.bots[bi57].mesh);
+          var dirx57 = hx - camPt.x, dirz57 = hz - camPt.z;
+          var dl57 = Math.hypot(dirx57, dirz57) || 1;
+          var px57 = -dirz57 / dl57, pz57 = dirx57 / dl57;
+          var origins57 = [];
+          var heights57 = [hy, P.py + 1.0, P.py + 0.35];
+          for (var h57 = 0; h57 < 3; h57++) for (var l57 = -1; l57 <= 1; l57++)
+            origins57.push([P.px + px57 * 0.32 * l57, heights57[h57], P.pz + pz57 * 0.32 * l57]);
+          for (var ri57 = 0; ri57 < roots57.length; ri57++){
+            var root57 = roots57[ri57];
+            var mx57 = root57.position.x, my57 = root57.position.y, mz57 = root57.position.z;
+            var hit57 = false;
+            for (var oi57 = 0; oi57 < 9 && !hit57; oi57++)
+              if (segHits57(origins57[oi57][0], origins57[oi57][1], origins57[oi57][2], camPt.x, camPt.y, camPt.z, mx57, my57 + 1.35, mz57, 0.7, 1.35, 0.7, 0.15)) hit57 = true;
+            if (!hit57){
+              var nx57 = Math.max(mx57 - 0.7 - 0.15, Math.min(camPt.x, mx57 + 0.7 + 0.15));
+              var ny57 = Math.max(my57 - 0.15, Math.min(camPt.y, my57 + 2.7 + 0.15));
+              var nz57 = Math.max(mz57 - 0.7 - 0.15, Math.min(camPt.z, mz57 + 0.7 + 0.15));
+              if (Math.hypot(camPt.x - nx57, camPt.y - ny57, camPt.z - nz57) <= 1.5) hit57 = true;
+            }
+            if (hit57) nowFadedAv57.push(root57);
+          }
+        })();
       }
       for (var r = P.faded49.length - 1; r >= 0; r--){
         var f = P.faded49[r];
-        if (nowFaded.indexOf(f.p) < 0){
+        /* .57: avatar entries (f.av) restore when their root leaves
+           nowFadedAv57; part entries use nowFaded as before. */
+        if (f.av ? nowFadedAv57.indexOf(f.p) < 0 : nowFaded.indexOf(f.p) < 0){
           f.mesh.material.transparent = f.tr; f.mesh.material.opacity = f.op;
           P.faded49.splice(r, 1);
         }
@@ -17764,6 +17896,20 @@
         P.faded49.push({ p: p, mesh: mesh2, op: mesh2.material.opacity, tr: mesh2.material.transparent });
         mesh2.material.transparent = true;
         mesh2.material.opacity = Math.min(mesh2.material.opacity, 0.22);
+      });
+      /* .57: fade the avatars in nowFadedAv57 — every mesh under the
+         avatar's root (body, face, hair, hat, gear), each saving its own
+         opacity/transparent so the restore is exact. The nameplate sprite
+         is not a mesh and stays visible. Materials are fresh per avatar
+         (buildAvatarMesh), so fading Dad never fades the player. */
+      nowFadedAv57.forEach(function(root57){
+        if (P.faded49.some(function(f){ return f.av && f.p === root57; })) return;
+        root57.traverse(function(m57){
+          if (!m57.isMesh || !m57.material) return;
+          P.faded49.push({ p: root57, mesh: m57, op: m57.material.opacity, tr: m57.material.transparent, av: true });
+          m57.material.transparent = true;
+          m57.material.opacity = Math.min(m57.material.opacity, 0.22);
+        });
       });
     }
     /* .53: is this point in free space? — the camera guarantee. Tests
@@ -17781,6 +17927,7 @@
         if (x > p.x - ex.hx - m && x < p.x + ex.hx + m && z > p.z - ex.hz - m && z < p.z + ex.hz + m &&
             y > p.y - p.sy / 2 - m && y < p.y + p.sy / 2 + m) return false;
       }
+      if (avatarBlocked57(x, y, z, 0.05)) return false; /* .57: a live avatar's body box is not free space */
       return true;
     }
     /* .53: third-person camera resolver — replaces the .46 clamp +
@@ -17859,6 +18006,20 @@
            compared the claimed dist, then walked it down below best. */
         var overG56 = guarantee56(over);
         if (overG56.dist > best.dist) best = overG56;
+      }
+      if (best.dist < 2.5){ /* .57: LEVEL shot — a flat camera at head height
+           (py + 1.6) on the same yaw. The base / raised / swing marches
+           all climb away from the head, so under a beam (the front-door
+           lintel, the porch roof) they thread it with ~0.03 clearance:
+           any py / pitch / yaw wobble tips the line into the beam and the
+           march stops at 0.8-1.5 studs — live .56 at the doorway the whole
+           frame was the head (camHeadDist 0.55). A flat march threads
+           UNDER the beam with ~0.5 clearance and reaches the far side.
+           It runs LAST (after the overhead) so it never suppresses a good
+           overhead, and it is adopted on any improvement — same yaw, no
+           view flip. */
+        var level57 = tryAt(yaw, py + 1.6);
+        if (level57.dist > best.dist) best = level57;
       }
       /* guarantee: never inside a part — nudge toward the head until
          the lens is in free space. (The nudge walks the head-to-lens
@@ -19537,7 +19698,7 @@
       /* .46: the three indoor jobs — same system, inside the house */
       { id:"dishes",    name:"Wash the Dishes",     icon:"🍽️", short:"Dishes",    x:-13,   z:-27.9, work:5, approval:50, expire:60, indoor:true },
       { id:"vacuum",    name:"Vacuum the Living Room", icon:"🧹", short:"Vacuum", x:5.5,   z:-19.7, work:6, approval:55, expire:70, indoor:true },
-      { id:"laundry",   name:"Do the Laundry",      icon:"🧺", short:"Laundry",   x:-13.9, z:-25.6, work:5, approval:50, expire:60, indoor:true }
+      { id:"laundry",   name:"Do the Laundry",      icon:"🧺", short:"Laundry",   x:-13.9, z:-26.6, work:5, approval:50, expire:60, indoor:true } /* .57: 1.0 south — the ring cleared the washer (was -25.6: its north arc tucked under the washer's south face) */
     ];
     var DAD_TOOLS = [
       { at:100, id:"gloves", name:"🧤 Work Gloves",   line:"Here — my work gloves. You'll get more done with those." },
@@ -19877,7 +20038,7 @@
          lintel is above eye level, so an unlabelled gap reads as wall),
          plus a landing sign pointing WEST into the hall. */
       var bedSign50 = labelSprite("🛏 BEDROOM", "through here"); bedSign50.position.set(2.9, 7.6, -25.4); scene.add(bedSign50); /* .54: was x 1.4 — inside the bedroom, west of the wall face; the .50 comment says these labels hang on the HALL side of each gap (the bathroom label already does). Now over the gap as seen from the hall. */
-      var bedLabel52 = labelSprite("🛏 BED", "sleep here"); bedLabel52.position.set(-14.8, 8.8, -26.5); scene.add(bedLabel52); /* .52 FIX 1: floating BED label over the real bed — the .51 tester never confirmed the bed, so it is labelled now. */
+      var bedLabel52 = labelSprite("🛏 BED", "sleep here"); bedLabel52.position.set(-7, 8.8, -24.4); scene.add(bedLabel52); /* .52 FIX 1: floating BED label over the real bed — the .51 tester never confirmed the bed, so it is labelled now. (.57: over the rotated bed's south pillow, on the door line — the old z -26.5 sat 0.1 off the door gap's north edge and pulled landing players into the jamb.) */
       var bathSign50 = labelSprite("🛁 BATHROOM", "through here"); bathSign50.position.set(10.4, 7.6, -21.7); scene.add(bathSign50);
       var landSign50 = labelSprite("⬅ HALL", "bedroom · bathroom"); landSign50.position.set(13.2, 7.0, -28.5); scene.add(landSign50);
       var laundrySign50 = labelSprite("🧺 LAUNDRY", "washer · dryer"); laundrySign50.position.set(-13.9, 4.6, -22.4); scene.add(laundrySign50); /* .52 FIX 2: the sign was at (-8.8, 4.6, -25.5) — EAST of the room's east wall, i.e. in the kitchen. It now hangs inside the room, above the shelf, where you see it the moment you walk in. */
