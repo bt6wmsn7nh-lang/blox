@@ -660,6 +660,15 @@
       .egg-select{ width:100%; padding:.55rem .7rem; border-radius:10px; border:1.5px solid var(--line); background:var(--bg2); color:var(--ink); font-family:inherit; font-size:.93rem; min-height:2.7rem; margin-bottom:.6rem; }
       .egg-field-label{ font-weight:700; font-size:.85rem; color:#c9d2ee; margin:.4rem 0 .3rem; }
       @media (max-width:640px){ .egg-hud{ top:3.9rem; } .egg-stats{ font-size:.8rem; gap:.55rem; } }
+      /* .45 Impress Your Dad HUD: jobs list + work bar ride in the egg-hud column */
+      .dad-jobs{ background:rgba(4,6,13,.66); border:1px solid rgba(255,255,255,.16); border-radius:12px; padding:.5rem .75rem; color:#fff; font-size:.86rem; min-width:216px; max-width:82vw; }
+      .dad-jobs .dj-head{ font-weight:900; margin-bottom:.25rem; }
+      .dad-job{ display:flex; justify-content:space-between; align-items:baseline; gap:1rem; padding:.12rem 0; }
+      .dad-job .jt{ color:var(--gold-ink); font-weight:800; font-variant-numeric:tabular-nums; }
+      .dad-job .jp{ color:#bcd2ff; font-weight:700; font-size:.8rem; }
+      .dad-work{ background:rgba(4,6,13,.66); border:1px solid rgba(255,255,255,.16); border-radius:12px; padding:.5rem .75rem; color:#fff; font-size:.84rem; font-weight:700; display:flex; align-items:center; gap:.6rem; }
+      #dadHud .scoreboard{ position:static; }
+      @media (max-width:640px){ .dad-jobs{ font-size:.78rem; min-width:176px; padding:.4rem .55rem; } }
 
       @media (max-width:900px){
         .avatar-layout{ grid-template-columns:1fr; }
@@ -901,7 +910,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.44</p>
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.45</p>
         </div>
       </div>
     </section>
@@ -1463,7 +1472,7 @@
           <div class="place-grid" id="placeList"></div>
         </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.44</span></footer>
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.45</span></footer>
     </div>
 
     <!-- ======================= EDITOR ======================= -->
@@ -1647,6 +1656,22 @@
           <div class="dmg-flash" id="horrorDmgFlash"></div>
           <div class="scoreboard" id="horrorBoard"></div>
           <div class="arena-msg" id="horrorMsg" hidden></div>
+        </div>
+        <div id="dadHud" hidden>
+          <div class="egg-hud">
+            <div class="egg-stats">
+              <span>⭐ Approval <b id="dadApproval">0</b>/600</span>
+              <span>⏱ Day <b id="dadTimer">4:00</b></span>
+              <span>😮‍💨 Sighs <b id="dadSighs">0</b>/3</span>
+              <span>🔥 Streak <b id="dadStreak">x1.0</b></span>
+              <span>🧔 Dad: <b id="dadMood">Skeptical 😐</b></span>
+              <span>🧰 Tools <b id="dadTools">—</b></span>
+            </div>
+            <div class="dad-jobs" id="dadJobs"></div>
+            <div class="dad-work" id="dadWork" hidden><span>🔨 Working…</span><div class="hp-bar"><div class="hp-fill" id="dadWorkFill"></div></div></div>
+            <div class="scoreboard" id="dadBoard"></div>
+          </div>
+          <div class="arena-msg" id="dadMsg" hidden></div>
         </div>
         <div id="disasterHud" hidden>
           <div class="dmg-flash" id="ndDmgFlash"></div>
@@ -2296,7 +2321,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.44";
+    window.BLOX_VERSION = "2026-11-30.45";
     /* .40: visible game-error reporting. The black-screen bug died silently
        because an error somewhere in the play path left no trace anywhere.
        reportPlayErr40 writes the message into the red #playErr line in the
@@ -4162,6 +4187,79 @@
       [[0,-24],[-19,-36],[19,-36],[0,-40],[-20,-20],[20,-20],[-16,8],[-31,26],[30,19],[8,30]].forEach(function(c){ parts.push(mkPart("coin", c[0], 1.8, c[1])); });
       return parts;
     }
+    /* .45: Impress Your Dad — a sunny suburban yard: cream house with a red
+       roof on the north side, Dad's porch, a driveway with the family car,
+       garden beds west, and a picket fence all round. Job stations in
+       DAD_JOBS sit on these props. */
+    function buildImpressDad(){
+      var parts = [];
+      parts.push(mkPart("block", 0, 0.5, 0, { sx:100, sy:1, sz:100, color:"#57a639" })); /* the lawn */
+      parts.push(mkPart("spawn", 0, 1.25, 10));
+      parts.push(mkPart("block", 0, 1.04, -1, { sx:4, sy:0.08, sz:18, color:"#cfc4ae" })); /* path: spawn to porch */
+      /* ---- the house (north, z -30.5..-16) ---- */
+      parts.push(mkPart("block", 0, 4.5, -24, { sx:36, sy:7, sz:13, color:"#f2e3c2" }));
+      parts.push(mkPart("block", -10.5, 4.5, -16.8, { sx:15, sy:7, sz:1.4, color:"#f2e3c2" })); /* front wall L — door gap x -3..3 */
+      parts.push(mkPart("block", 10.5, 4.5, -16.8, { sx:15, sy:7, sz:1.4, color:"#f2e3c2" }));  /* front wall R */
+      parts.push(mkPart("block", 0, 6.8, -16.8, { sx:6, sy:2.4, sz:1.4, color:"#f2e3c2" }));     /* lintel over the door gap */
+      parts.push(mkPart("block", -10.5, 5, -15.95, { sx:4, sy:2.4, sz:0.3, color:"#bfe3f2" }));
+      parts.push(mkPart("block", 10.5, 5, -15.95, { sx:4, sy:2.4, sz:0.3, color:"#bfe3f2" }));
+      parts.push(mkPart("block", 0, 8.5, -23.5, { sx:39, sy:1, sz:16.5, color:"#b3402f" }));    /* roof */
+      parts.push(mkPart("block", 0, 9.4, -23.5, { sx:24, sy:0.9, sz:11, color:"#a53527" }));
+      parts.push(mkPart("block", 0, 1.06, -15.2, { sx:3, sy:0.1, sz:1.6, color:"#b3402f" }));   /* welcome mat */
+      /* ---- the porch (z -15..-10) + Dad's recliner ---- */
+      parts.push(mkPart("block", 0, 1.15, -12.5, { sx:18, sy:0.3, sz:5, color:"#9a6a38" }));
+      parts.push(mkPart("pillar", -8, 2.9, -10.6, { sx:0.6, sy:3.2, sz:0.6, color:"#7a4a21" }));
+      parts.push(mkPart("pillar", 8, 2.9, -10.6, { sx:0.6, sy:3.2, sz:0.6, color:"#7a4a21" }));
+      parts.push(mkPart("block", 0, 4.7, -12.5, { sx:19, sy:0.5, sz:6, color:"#b3402f" }));
+      parts.push(mkPart("block", 5, 1.55, -12.3, { sx:2.6, sy:0.5, sz:2.4, color:"#a83232" })); /* recliner seat */
+      parts.push(mkPart("block", 5, 2.5, -13.3, { sx:2.6, sy:2.4, sz:0.6, color:"#93302c" }));  /* recliner back */
+      parts.push(mkPart("block", 3.5, 1.95, -12.3, { sx:0.5, sy:0.8, sz:2.4, color:"#93302c" }));
+      parts.push(mkPart("block", 6.5, 1.95, -12.3, { sx:0.5, sy:0.8, sz:2.4, color:"#93302c" }));
+      /* ---- the leak: a drippy pipe on the west wall ---- */
+      parts.push(mkPart("pillar", -18.7, 1.8, -20, { sx:0.7, sy:1.6, sz:0.7, color:"#8f9bb0" }));
+      parts.push(mkPart("cylinder", -17.6, 1.06, -18.6, { sx:2.6, sy:0.12, sz:2.6, color:"#39c2e8" }));
+      /* ---- driveway (east) + the family car ---- */
+      parts.push(mkPart("block", 30, 1.04, 0, { sx:18, sy:0.12, sz:34, color:"#9aa3ad" }));
+      parts.push(mkPart("block", 30, 1.75, -6, { sx:5.4, sy:1.1, sz:9, color:"#c23b2e" }));
+      parts.push(mkPart("block", 30, 2.7, -6.5, { sx:4.4, sy:0.9, sz:4.6, color:"#8f2a20" }));
+      [[27.4,-9.6],[32.6,-9.6],[27.4,-2.4],[32.6,-2.4]].forEach(function(w){ parts.push(mkPart("ball", w[0], 1.35, w[1], { sx:1.3, sy:1.3, sz:1.3, color:"#23252b" })); });
+      /* ---- trash cans by the driveway ---- */
+      parts.push(mkPart("cylinder", 24.5, 1.8, 8, { sx:1.6, sy:1.6, sz:1.6, color:"#5b6b8c" }));
+      parts.push(mkPart("cylinder", 24.5, 2.68, 8, { sx:1.8, sy:0.18, sz:1.8, color:"#39415a" }));
+      parts.push(mkPart("cylinder", 26.4, 1.7, 8.7, { sx:1.4, sy:1.4, sz:1.4, color:"#4a5878" }));
+      /* ---- garden beds (west) ---- */
+      [10, 18].forEach(function(gz){
+        parts.push(mkPart("block", -30, 1.25, gz, { sx:8, sy:0.5, sz:5, color:"#5b3a26" }));
+        for (var gi = 0; gi < 4; gi++) parts.push(mkPart("ball", -33 + gi * 2, 1.85, gz + (gi % 2 ? 1 : -1), { sx:0.95, sy:0.95, sz:0.95, color: gi % 2 ? "#3f9e4d" : "#57a639" }));
+      });
+      /* ---- the birdhouse tree ---- */
+      parts.push(mkPart("pillar", -20, 2.6, 4, { sx:0.9, sy:3.2, sz:0.9, color:"#7a4a21" }));
+      parts.push(mkPart("ball", -20, 5.4, 4, { sx:4.4, sy:4.2, sz:4.4, color:"#3f9e4d" }));
+      parts.push(mkPart("block", -18.6, 2.6, 4, { sx:1.4, sy:1.6, sz:1.4, color:"#c98a4b" }));
+      parts.push(mkPart("block", -18.6, 3.6, 4, { sx:1.7, sy:0.4, sz:1.7, color:"#b3402f" }));
+      /* ---- the grill, just off the porch ---- */
+      parts.push(mkPart("block", 7, 1.6, -9.5, { sx:2.2, sy:0.9, sz:1.4, color:"#23252b" }));
+      parts.push(mkPart("block", 7, 2.2, -9.5, { sx:2.2, sy:0.35, sz:1.4, color:"#39415a" }));
+      /* ---- the mower, mid-lawn ---- */
+      parts.push(mkPart("block", 8, 1.35, 18, { sx:1.8, sy:0.5, sz:2.4, color:"#c23b2e" }));
+      parts.push(mkPart("ball", 7.3, 1.2, 17.2, { sx:0.7, sy:0.7, sz:0.7, color:"#23252b" }));
+      parts.push(mkPart("ball", 8.7, 1.2, 18.8, { sx:0.7, sy:0.7, sz:0.7, color:"#23252b" }));
+      /* ---- a few more trees ---- */
+      [[-32,-20],[24,26],[-8,30],[34,-24]].forEach(function(tr){
+        parts.push(mkPart("pillar", tr[0], 2.6, tr[1], { sx:0.9, sy:3.2, sz:0.9, color:"#7a4a21" }));
+        parts.push(mkPart("ball", tr[0], 5.4, tr[1], { sx:4.4, sy:4.2, sz:4.4, color:"#3f9e4d" }));
+      });
+      /* ---- picket fence all round, gap at the south spawn path ---- */
+      parts.push(mkPart("block", 0, 1.8, -38, { sx:76, sy:1.6, sz:0.6, color:"#e8e2d2" }));
+      parts.push(mkPart("block", -20.5, 1.8, 38, { sx:35, sy:1.6, sz:0.6, color:"#e8e2d2" }));
+      parts.push(mkPart("block", 20.5, 1.8, 38, { sx:35, sy:1.6, sz:0.6, color:"#e8e2d2" }));
+      parts.push(mkPart("block", -38, 1.8, 0, { sx:0.6, sy:1.6, sz:76, color:"#e8e2d2" }));
+      parts.push(mkPart("block", 38, 1.8, 0, { sx:0.6, sy:1.6, sz:76, color:"#e8e2d2" }));
+      parts.push(mkPart("block", -14, 1.5, 37.5, { sx:4, sy:1.3, sz:0.5, color:"#c9bda2", rot:0.35 })); /* the broken bit to mend */
+      /* coins scattered round the yard — +5 each, same as everywhere */
+      [[-14,20],[12,-2],[20,16],[-24,26],[4,32],[-34,-8],[16,-20],[-16,-6],[28,30],[-4,22]].forEach(function(c){ parts.push(mkPart("coin", c[0], 1.8, c[1])); });
+      return parts;
+    }
     /* spots the horror bots wander between, and where pages can hide */
     function horrorSpots(){
       return [ [0,-20],[0,-34],[-19,-36],[19,-36],[-19,-20],[19,-20],[0,-14],[-14,6],[14,10],[-31,25],[30,19],[4,28],[-10,36],[24,38] ];
@@ -4952,11 +5050,13 @@
       { id:"blox-quest-rpg", name:"Blox Quest RPG", author:"jeffloftin11", createdAt: Date.UTC(2026,10,30), updatedAt: Date.UTC(2026,10,30), build:buildBloxQuest, plays:0, likes:289, goal:"Finish the quest line — defeat the Dungeon Boss!", mode:"rpg", desc:"A classic adventure RPG, Blox style! Start in a friendly village, talk to Elder Bram (look for the gold !) and take on the quest line: clear the Forest Slimes out of the woods, drive the Cave Bats out of the cave, then face the Dungeon Boss in his arena. Fight with whatever gear you have equipped — swords swing, bows and blasters shoot — earn XP, level up for more damage and health, and grab the Coins monsters drop. Beat the boss to win +10 Coins!" },
       { id:"blox-rivals", name:"Blox Rivals", author:"jeffloftin11", createdAt: Date.UTC(2026,10,30), updatedAt: Date.UTC(2026,10,30), build:buildBloxRivals, plays:0, likes:296, goal:"First to 10 eliminations wins the round!", mode:"rivals", desc:"A fast, round-based arena shooter in the style of Rivals! Pick your loadout — Blaster, Crossbow, Archer Bow or Slingshot — then battle the practice bots across a tight arena of cover blocks and ramps. Glowing pickups swap your weapon mid-round, eliminations fly up the feed, and the first to 10 eliminations (or the leader when the 3:00 timer ends) wins the round for +10 Coins. Quick rematch, straight back in!" },
       { id:"steal-a-brainrot", name:"Steal a Brainrot", author:"jeffloftin11", createdAt: Date.UTC(2026,10,30), updatedAt: Date.UTC(2026,10,30), build:buildBrainrot, plays:0, likes:312, goal:"First to 1,000 Coins earned wins!", mode:"brainrot", desc:"The meme sensation, Blox-flavored! Brainrots — Tung Tung Tung Sahur, Tralalero Tralala, Bombardiro Crocodilo and more — ride the conveyor belt in Common, Rare, Epic, Legendary, Mythic and Secret flavors. Buy them for your base and they earn you Coins every second… or sneak into a bot's base, hoist their best brainrot over your head and run it home! Lock your base to protect your collection, watch out — the bots steal too, and they chase thieves. First to 1,000 Coins earned wins +10 Coins!" },
-      { id:"haunted-horror", name:"Haunted Escape", author:"jeffloftin11", createdAt: Date.UTC(2026,10,30), updatedAt: Date.UTC(2026,10,30), build:buildHaunted, plays:0, likes:318, goal:"Find all 6 pages and escape — don't get caught!", mode:"horror", desc:"A spooky survival horror, Blox style! Night has fallen on a haunted mansion in a dark pine forest, and something is hunting in the dark. Your flashlight is always on — explore the mansion, the forest and the graveyard to find the 6 lost pages. Collect them all and the exit gate at the south fence unlocks: run through it to escape for +10 Coins! The practice bots are fellow survivors… except one of them is the monster. If it catches you, you lose a heart — lose all 3 and the round is over. No gore, just goosebumps!" }
+      { id:"haunted-horror", name:"Haunted Escape", author:"jeffloftin11", createdAt: Date.UTC(2026,10,30), updatedAt: Date.UTC(2026,10,30), build:buildHaunted, plays:0, likes:318, goal:"Find all 6 pages and escape — don't get caught!", mode:"horror", desc:"A spooky survival horror, Blox style! Night has fallen on a haunted mansion in a dark pine forest, and something is hunting in the dark. Your flashlight is always on — explore the mansion, the forest and the graveyard to find the 6 lost pages. Collect them all and the exit gate at the south fence unlocks: run through it to escape for +10 Coins! The practice bots are fellow survivors… except one of them is the monster. If it catches you, you lose a heart — lose all 3 and the round is over. No gore, just goosebumps!" },
+      { id:"impress-dad", name:"Impress Your Dad", author:"jeffloftin11", createdAt: Date.UTC(2026,10,30), updatedAt: Date.UTC(2026,10,30), build:buildImpressDad, plays:0, likes:0, goal:"Earn 600 approval before the day ends — make Dad proud!", mode:"dad", desc:"Your dad thinks you spend way too much time on your screen — time to prove him wrong! Run around the house and yard doing chores, building projects and fixing broken gear to earn Dad's approval. Finish jobs before their timers run out, build your streak for bonus approval, and unlock better tools as Dad warms up to you. Let 3 jobs fail and you'll get the full dad lecture. Reach 600 approval and Dad is officially proud — +10 Coins!" }
     ];
         /* .26: the 50 games added in .25 were deleted at Jeffery's request
        (Nov 30, 2026) — their defs, maps, card art, passes, badges and
-       hooks are all gone. Only the original built-in games remain. */
+       hooks are all gone. Only the original built-in games remain.
+       .45: Impress Your Dad joins as the 17th built-in game. */
     function builtinById(id){ for (var i=0;i<BUILTIN_GAMES.length;i++) if (BUILTIN_GAMES[i].id===id) return BUILTIN_GAMES[i]; return null; }
 
     /* ================= Card art (inline SVG scenes) ================= */
@@ -5004,6 +5104,18 @@
         '<g fill="#cfd6e4" opacity="0.92"><ellipse cx="66" cy="96" rx="11" ry="13"/><rect x="55" y="96" width="22" height="16"/><circle cx="62" cy="94" r="2.2" fill="#070812"/><circle cx="70" cy="94" r="2.2" fill="#070812"/><ellipse cx="254" cy="120" rx="8" ry="10"/><rect x="246" y="120" width="16" height="12"/><circle cx="251" cy="118" r="1.7" fill="#070812"/><circle cx="257" cy="118" r="1.7" fill="#070812"/></g>' +
         '<g fill="#8f9bb0"><rect x="36" y="140" width="10" height="20" rx="4"/><rect x="52" y="146" width="8" height="14" rx="3"/></g>' +
         '<rect x="146" y="170" width="4" height="22" fill="#39415a"/><rect x="170" y="170" width="4" height="22" fill="#39415a"/><rect x="140" y="166" width="40" height="5" fill="#39415a"/></svg>';
+      if (kind==="impress-dad") return '<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="200" fill="#8ec9ee"/>' +
+        '<circle cx="284" cy="28" r="17" fill="#ffd34d"/><circle cx="284" cy="28" r="24" fill="#ffd34d" opacity="0.25"/>' +
+        '<rect y="128" width="320" height="72" fill="#57a639"/>' +
+        '<rect x="86" y="52" width="148" height="80" fill="#f2e3c2"/><polygon points="74,54 160,14 246,54" fill="#b3402f"/>' +
+        '<rect x="148" y="94" width="24" height="38" fill="#5b3a26"/><rect x="102" y="68" width="22" height="18" fill="#bfe3f2"/><rect x="196" y="68" width="22" height="18" fill="#bfe3f2"/>' +
+        '<rect x="70" y="124" width="180" height="8" fill="#9a6a38"/>' +
+        '<rect x="192" y="86" width="32" height="28" fill="#93302c"/><rect x="192" y="110" width="32" height="10" fill="#a83232"/>' +
+        '<circle cx="208" cy="74" r="9" fill="#f2c894"/><rect x="199" y="63" width="18" height="6" fill="#e8e8e8"/><rect x="201" y="82" width="14" height="18" fill="#a83232"/>' +
+        '<rect x="238" y="146" width="66" height="30" fill="#9aa3ad"/>' +
+        '<rect x="248" y="120" width="42" height="17" fill="#c23b2e"/><rect x="257" y="108" width="24" height="13" fill="#8f2a20"/><circle cx="255" cy="139" r="5.5" fill="#23252b"/><circle cx="283" cy="139" r="5.5" fill="#23252b"/>' +
+        '<rect x="28" y="106" width="7" height="28" fill="#7a4a21"/><circle cx="31" cy="92" r="20" fill="#3f9e4d"/>' +
+        '<rect x="52" y="150" width="26" height="10" fill="#5b3a26"/><circle cx="58" cy="144" r="5" fill="#3f9e4d"/><circle cx="66" cy="142" r="5" fill="#57a639"/><circle cx="73" cy="144" r="5" fill="#3f9e4d"/></svg>';
       if (kind==="natural-disaster") return '<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">' + sky +
         '<rect y="150" width="320" height="50" fill="#6f7f5e"/>' +
         '<rect x="146" y="66" width="28" height="88" fill="#8f9bb0"/><ellipse cx="160" cy="62" rx="52" ry="12" fill="#c9cfda"/><ellipse cx="160" cy="58" rx="52" ry="12" fill="#f5b301"/>' +
@@ -6911,6 +7023,11 @@
         { id:"bright-lantern", name:"Bright Lantern", desc:"A wider, brighter flashlight beam that reaches much further into the dark in Haunted Escape.", price:250 },
         { id:"swift-boots", name:"Swift Boots", desc:"Run 15% faster in Haunted Escape — outrun the monster.", price:180 },
         { id:"second-wind", name:"Second Wind", desc:"Start every round of Haunted Escape with 4 hearts instead of 3.", price:300 }
+      ],
+      "impress-dad": [
+        { id:"power-tools", name:"Power Tools", desc:"Work 50% faster on every job in Impress Your Dad.", price:250 },
+        { id:"speed-boots", name:"Running Shoes", desc:"Run 20% faster in Impress Your Dad.", price:180 },
+        { id:"golden-wrench", name:"Golden Wrench", desc:"+50% approval from every job you finish in Impress Your Dad.", price:200 }
       ]
     };
         /* .26: the .25 games' passes were deleted with the games. */
@@ -7026,6 +7143,12 @@
         { id:"untouchable", icon:"👻", name:"Untouchable", desc:"Escape a round without being caught once." },
         { id:"page-finder", icon:"📄", name:"Page Finder", desc:"Collect 30 lost pages across all your rounds." },
         { id:"survivor-5", icon:"🕯️", name:"True Survivor", desc:"Escape 5 rounds of Haunted Escape." }
+      ],
+      "impress-dad": [
+        { id:"first-chore", icon:"🧹", name:"First Chore Done", desc:"Complete your first job for Dad." },
+        { id:"dads-favorite", icon:"🏆", name:"Dad's Favorite", desc:"Reach 600 approval and make Dad proud." },
+        { id:"no-sighs", icon:"😌", name:"No Sighs", desc:"Win a round of Impress Your Dad with zero sighs." },
+        { id:"master-builder", icon:"🔨", name:"Master Builder", desc:"Finish building the birdhouse." }
       ]
     };
         /* .26: the .25 games' badges were deleted with the games. */
@@ -9033,6 +9156,10 @@
     $("btnAct").addEventListener("pointerdown", function(e){
       e.preventDefault();
       if (P && !P.paused && P.brainrot) brainrotInteract();
+      if (P && P.dad) P.dad.actHeld = true; /* .45: the touch E button works a Dad job station while held */
+    });
+    ["pointerup","pointerleave","pointercancel"].forEach(function(ev){
+      $("btnAct").addEventListener(ev, function(){ if (P && P.dad) P.dad.actHeld = false; });
     });
     $("btnRivalsShoot").addEventListener("pointerdown", function(e){
       e.preventDefault();
@@ -12903,7 +13030,7 @@
         playerMesh: avatar,
         yaw: Math.PI, pitch: 0.32, faceYaw: Math.PI, camDist: 10.5,
         arena: null, gunMesh: null, fpGun: null, arenaSpawns: null, egg: null, mm: null, disaster: null, tycoon: null, tower: null, bloxburg: null,
-        rpg: null, rivals: null, brainrot: null, obby26: null,
+        rpg: null, rivals: null, brainrot: null, obby26: null, dad: null,
         serverId: srvId, serverIndex: srvIdx, joinedFriend: opts.joinedFriend || null,
         myBubble: null, myBubbleT: 0, dynParts: [], groundPart: null,
         coinsRun: 0, earned: 0, time: 0, won: false, paused: false, falls: 0, badgeT: 0,
@@ -12950,6 +13077,7 @@
       $("rivalsHud").hidden = game.mode !== "rivals";
       $("brainrotHud").hidden = game.mode !== "brainrot";
       $("horrorHud").hidden = game.mode !== "horror";
+      $("dadHud").hidden = game.mode !== "dad";
       if (game.mode === "arena"){
         P.botHome = { x:0, y:spawnPoint.y, z:0 };
         initArena(scene, avatar, bots);
@@ -13007,12 +13135,17 @@
         chatSys("👻 Haunted Escape! Night has fallen and your flashlight is always on. Find the 6 lost pages hidden around the mansion, the forest and the graveyard.");
         chatSys("📄 Collect all 6 pages and the exit gate in the south fence unlocks — run through it to escape for +10 Coins. One of the bots is the monster: if it catches you, you lose a heart. Lose all your hearts and the round is over!");
       }
+      if (game.mode === "dad"){
+        initDad(scene, avatar, bots);
+        chatSys("👨 Impress Your Dad! Dad is watching from the porch. Do the jobs before their timers run out — hold E (or click / tap E) near a glowing station to work.");
+        chatSys("⭐ Earn 600 approval to make Dad proud (+10 Coins). 3 sighs and you get the full dad lecture!");
+      }
       if (P.gearId && P.gearId !== "none" && !game.mode){
         chatSys("⚔️ Click or press F to use your " + gearById(P.gearId).name + "!");
       }
       buildPlayUi(game);
       updateGearButton();
-      $("btnAct").style.display = game.mode === "brainrot" ? "" : "none";
+      $("btnAct").style.display = (game.mode === "brainrot" || game.mode === "dad") ? "" : "none";
       initPlaceScripts(game);
       show("play");
       /* .40: start the render loop FIRST, before any other tail call — if
@@ -13412,6 +13545,7 @@
         if (P && P.arena && !P.paused){ P.arena.firing = true; if (P.arena.cool <= 0) tryShoot(); }
         if (P && P.mm && !P.paused && e.pointerType === "mouse"){ P.mm.firing = true; mmAttack(); }
         if (P && P.rivals && !P.paused && e.pointerType === "mouse"){ P.rivals.firing = true; if (P.rivals.cool <= 0) rivalsTryShoot(); }
+        if (P && P.dad && !P.paused && e.pointerType === "mouse" && e.button === 0) P.dad.clickHeld = true; /* .45: holding click works a Dad job station, like holding E */
       };
       canvas.onpointermove = function(e){
         if (dragId !== e.pointerId || !P || P.pointerLocked) return;
@@ -13425,12 +13559,15 @@
         if (P && P.arena) P.arena.firing = false;
         if (P && P.mm) P.mm.firing = false;
         if (P && P.rivals) P.rivals.firing = false;
+        if (P && P.dad) P.dad.clickHeld = false;
         /* .23: a quick click/tap that wasn't a camera drag uses your gear —
            except in Arena / Murder Mystery, where the click already fires
-           the mode's own weapon (F still swings your gear there) */
+           the mode's own weapon (F still swings your gear there).
+           .45: in Impress Your Dad, a click near a job station is work,
+           not gear — the gear shortcut only fires away from stations. */
         if (P && !P.paused && e.pointerType === "mouse" && e.button === 0 &&
             performance.now() - tapT < 350 && tapMoved < 6 && !P.arena && !P.mm){
-          useGear();
+          if (!(P.dad && dadNearestJob(3.5))) useGear();
         }
       };
       canvas.addEventListener("pointerup", function(e){
@@ -13855,6 +13992,7 @@
           if (!P.test && hasPass("steal-a-brainrot", "swift-feet")) speed *= 1.2; /* Swift Feet pass */
           if (P.brainrot.carrying) speed *= 0.82; /* hauling a brainrot overhead slows you down — that's the risk */
         }
+        if (P.dad && P.dad.toolsUnlocked && P.dad.toolsUnlocked.shoes && sprint) speed *= 1.15; /* .45: the Running Shoes tool Dad hands over at 250 approval */
         var sin = Math.sin(P.yaw), cos = Math.cos(P.yaw);
         var mx = (f * sin - s * cos) * speed * dt;
         var mz = (f * cos + s * sin) * speed * dt;
@@ -13911,7 +14049,7 @@
         if (!P.test && P.time - (P.badgeT || 0) > 2){ P.badgeT = P.time; checkPlayBadges(); }
         /* bots */
         P.bots.forEach(function(b){
-          if (P.egg || P.mm || P.disaster || P.tycoon || P.tower || P.bloxburg || P.brainrot || P.horror) return; /* Steal an Egg, Murder Mystery, Natural Disaster, Super Hero Tycoon, Tower of Hell, Bloxburg, Steal a Brainrot and Haunted Escape drive their own bots — Rivals bots wander here like Arena bots, and updateRivals handles their shooting */
+          if (P.egg || P.mm || P.disaster || P.tycoon || P.tower || P.bloxburg || P.brainrot || P.horror || P.dad) return; /* Steal an Egg, Murder Mystery, Natural Disaster, Super Hero Tycoon, Tower of Hell, Bloxburg, Steal a Brainrot, Haunted Escape and Impress Your Dad drive their own bots — Rivals bots wander here like Arena bots, and updateRivals handles their shooting */
           b.wait -= dt;
           var dx = b.tx - b.x, dz = b.tz - b.z, dist = Math.hypot(dx, dz);
           var spd = 0;
@@ -13946,6 +14084,7 @@
       if (P.rivals && !P.paused) updateRivals(dt);
       if (P.brainrot && !P.paused) updateBrainrot(dt);
       if (P.horror && !P.paused) updateHorror(dt);
+      if (P.dad && !P.paused) updateDad(dt);
       if (P.obby26 && !P.paused) obby26Tick(dt);
       if (MP) mpTick(dt);
       fadeMyBubble(dt);
@@ -15097,6 +15236,377 @@
         if (H.gateMesh) H.gateMesh.visible = true;
       }
     }
+    /* ================= Impress Your Dad (.45) =================
+       Dad watches from the porch recliner while you (and the practice bots)
+       race the clock on household jobs. Finish jobs before their timers run
+       out to earn approval; three expired jobs earn you the full dad
+       lecture. 600 approval before the 4-minute day ends and Dad is
+       officially proud. Modelled on Haunted Escape: P.dad is set only by
+       initDad, and playLoop guards with P.dad &&. */
+    var DAD_JOBS = [
+      { id:"trash",     name:"Take Out the Trash",  icon:"🗑️", short:"Trash",     x:25.4,  z:5.8,   work:4, approval:40, expire:55 },
+      { id:"mow",       name:"Mow the Lawn",        icon:"🌱", short:"Mow",       x:8,     z:18,    work:6, approval:55, expire:70 },
+      { id:"car",       name:"Fix the Car",         icon:"🚗", short:"Car",       x:26.8,  z:-6,    work:7, approval:70, expire:80 },
+      { id:"leak",      name:"Fix the Leak",        icon:"🔧", short:"Leak",      x:-17.4, z:-18.8, work:5, approval:50, expire:60 },
+      { id:"birdhouse", name:"Build a Birdhouse",   icon:"🐦", short:"Birdhouse", x:-18.6, z:4,     work:8, approval:80, expire:90 },
+      { id:"grill",     name:"Grill the Burgers",   icon:"🍔", short:"Grill",     x:7,     z:-9.5,  work:5, approval:55, expire:65 },
+      { id:"fence",     name:"Mend the Fence",      icon:"🪵", short:"Fence",     x:-14,   z:36.6,  work:6, approval:60, expire:75 },
+      { id:"weeds",     name:"Weed the Garden",     icon:"🌿", short:"Weeds",     x:-30,   z:14,    work:5, approval:45, expire:60 }
+    ];
+    var DAD_TOOLS = [
+      { at:100, id:"gloves", name:"🧤 Work Gloves",   line:"Here — my work gloves. You'll get more done with those." },
+      { at:250, id:"shoes",  name:"👟 Running Shoes", line:"Fine, take the running shoes. Just don't scuff 'em." },
+      { at:400, id:"power",  name:"🔌 Power Tools",   line:"Okay. You can use my power tools. Carefully." },
+      { at:550, id:"wrench", name:"🔧 Golden Wrench", line:"That's my golden wrench. Earned it. Just like you earned today." }
+    ];
+    var DAD_PRAISE = [ "Not bad, kid.", "That's my boy!", "Okay… I'm impressed.", "Huh. Look at you go.", "Your mother is gonna hear about this one.", "Now THAT is how it's done." ];
+    var DAD_SIGHS = [ "*sigh* …really?", "I just fixed that yesterday.", "*sigh* Back in my day…", "Unbelievable. Just unbelievable.", "*sigh* The screen wins again, huh?" ];
+    var DAD_BOT_LINES = [ "done! dad saw that, right?", "another one finished!", "i'm dad's favorite now, sorry", "chores are weirdly fun??", "did it! what's next?" ];
+    var DAD_YARD_SPOTS = [ [-12,16],[14,22],[-24,-2],[20,8],[0,26],[-6,-6],[26,20] ];
+    var DAD_SEAT = { x:5, z:-12.2, y:1.45 };
+    function dadMsg(text, secs){
+      var el = $("dadMsg"); if (!el) return;
+      el.textContent = text; el.hidden = false;
+      var D = P.dad; if (D) D.msgT = secs || 2.6;
+    }
+    function dadMoodFor(a){
+      return a >= 600 ? "PROUD 🥹" : a >= 450 ? "Impressed 😊" : a >= 300 ? "Warming up 🙂" : a >= 150 ? "Watching 👀" : "Skeptical 😐";
+    }
+    function dadSetMood(force){
+      var D = P.dad; if (!D) return;
+      var m = dadMoodFor(D.approval);
+      if (!force && m === D.dadMood) return;
+      D.dadMood = m;
+      var el = $("dadMood"); if (el) el.textContent = m;
+      if (D.dadMesh){
+        if (D.dadMoodSprite) D.dadMesh.remove(D.dadMoodSprite);
+        D.dadMoodSprite = labelSprite(m); D.dadMoodSprite.position.y = 3.62; D.dadMesh.add(D.dadMoodSprite);
+      }
+    }
+    function dadSay(text){
+      var D = P.dad; if (!D || !D.dadMesh) return;
+      if (D.dadBubble) D.dadMesh.remove(D.dadBubble);
+      D.dadBubble = bubbleSprite(text); D.dadBubble.position.y = 4.4; D.dadMesh.add(D.dadBubble);
+      D.dadBubbleT = Math.min(6, 2.4 + String(text).length * 0.045);
+      chatLine("Dad", text, true);
+    }
+    function dadNearestJob(r){
+      var D = P.dad; if (!D) return null;
+      var best = null, bestD = r * r;
+      D.jobs.forEach(function(j){
+        var dx = P.px - j.def.x, dz = P.pz - j.def.z, d = dx * dx + dz * dz;
+        if (d < bestD){ bestD = d; best = j; }
+      });
+      return best;
+    }
+    function dadSpawnJob(){
+      var D = P.dad; if (!D || D.jobs.length >= 3) return;
+      var free = DAD_JOBS.filter(function(d){ return !D.jobs.some(function(j){ return j.def.id === d.id; }); });
+      if (!free.length) return;
+      var def = free[Math.floor(Math.random() * free.length)];
+      var grp = new THREE.Group(); grp.position.set(def.x, 0, def.z);
+      var ring = new THREE.Mesh(
+        new THREE.RingGeometry(1.45, 1.85, 40),
+        new THREE.MeshBasicMaterial({ color: 0xffd34d, transparent: true, opacity: 0.85, side: THREE.DoubleSide, depthWrite: false })
+      );
+      ring.rotation.x = -Math.PI / 2; ring.position.y = 1.12; grp.add(ring);
+      var tring = new THREE.Mesh(
+        new THREE.RingGeometry(2.02, 2.3, 40),
+        new THREE.MeshBasicMaterial({ color: 0x3f9e4d, transparent: true, opacity: 0.9, side: THREE.DoubleSide, depthWrite: false })
+      );
+      tring.rotation.x = -Math.PI / 2; tring.position.y = 1.12; grp.add(tring);
+      var lab = labelSprite(def.icon + " " + def.short); lab.position.y = 3.2; grp.add(lab);
+      P.scene.add(grp);
+      D.jobs.push({ def: def, timeLeft: def.expire, prog: 0, grp: grp, ring: ring, timerRing: tring, phase: Math.random() * 7, touched: false });
+      chatSys("🧔 Dad wants: " + def.icon + " " + def.name + " — " + def.expire + "s on the clock!");
+    }
+    function dadRemoveJob(job){
+      var D = P.dad; if (!D) return;
+      var i = D.jobs.indexOf(job); if (i >= 0) D.jobs.splice(i, 1);
+      if (job.grp && P.scene) P.scene.remove(job.grp);
+      if (D.workTarget === job) D.workTarget = null;
+      P.bots.forEach(function(b){ if (b.dadJob === job) b.dadJob = null; });
+    }
+    function dadCheckTools(){
+      var D = P.dad; if (!D) return;
+      DAD_TOOLS.forEach(function(t){
+        if (D.approval >= t.at && !D.toolsUnlocked[t.id]){
+          D.toolsUnlocked[t.id] = true;
+          D.workMult = (D.toolsUnlocked.gloves ? 1.15 : 1) * (D.toolsUnlocked.power ? 1.35 : 1);
+          chatSys("🧰 Tool unlocked: " + t.name + "!");
+          dadMsg("🧰 Unlocked: " + t.name, 2.6);
+          dadSay(t.line);
+          sfx(720, 0.16, "sine", 0.14);
+        }
+      });
+    }
+    function dadCompleteJob(job, bot){
+      var D = P.dad; if (!D) return;
+      dadRemoveJob(job);
+      D.jobSpawnT = 4;
+      if (bot){
+        D.botApproval[bot.def.name] = (D.botApproval[bot.def.name] || 0) + job.def.approval;
+        sayAsBot(bot, DAD_BOT_LINES[Math.floor(Math.random() * DAD_BOT_LINES.length)]);
+        chatSys("🤖 " + bot.def.name + " finished " + job.def.name + " (+" + job.def.approval + " approval for them).");
+        sfx(700, 0.12, "sine", 0.09);
+      } else {
+        var mult = 1 + Math.min(D.streak, 10) * 0.1;
+        var gain = Math.round(job.def.approval * mult * (hasPass("impress-dad", "golden-wrench") ? 1.5 : 1) * (D.toolsUnlocked.wrench ? 1.25 : 1));
+        D.approval += gain; D.streak++; D.jobsDone++;
+        D.mult = 1 + Math.min(D.streak, 10) * 0.1;
+        if (!P.test){
+          if (D.jobsDone === 1) earnBadge("impress-dad", "first-chore");
+          if (job.def.id === "birdhouse") earnBadge("impress-dad", "master-builder");
+        }
+        sfx(880, 0.14, "sine", 0.15); setTimeout(function(){ sfx(1174, 0.2, "sine", 0.13); }, 120);
+        dadSay(DAD_PRAISE[Math.floor(Math.random() * DAD_PRAISE.length)]);
+        chatSys("✅ " + job.def.name + " done! +" + gain + " approval (streak x" + D.mult.toFixed(1) + ").");
+        dadMsg("✅ " + job.def.icon + " " + job.def.name + " — +" + gain + " approval!", 2.2);
+        dadCheckTools();
+        dadSetMood();
+        if (D.approval >= D.goal) dadWin("proud");
+      }
+      renderDadBoard(); renderDadJobs(); renderDadHud();
+    }
+    function dadExpireJob(job){
+      var D = P.dad; if (!D || D.over) return;
+      dadRemoveJob(job);
+      D.sighs++; D.streak = 0; D.mult = 1; D.jobSpawnT = 4;
+      sfx(160, 0.45, "sine", 0.14, 90);
+      dadSay(DAD_SIGHS[Math.floor(Math.random() * DAD_SIGHS.length)]);
+      chatSys("😮‍💨 Dad sighs… " + job.def.name + " didn't get done in time. (" + D.sighs + "/3 sighs)");
+      dadMsg("😮‍💨 Dad sighs… (" + D.sighs + "/3)", 2.4);
+      if (D.sighs >= 3) dadLecture();
+      renderDadBoard(); renderDadJobs(); renderDadHud();
+    }
+    function dadWin(kind){
+      var D = P.dad; if (!D || D.over) return;
+      D.over = true;
+      if (kind === "proud"){
+        $("winTitle").textContent = "🏆 Dad's Proud!";
+        $("winText").textContent = "You did it — Dad is officially proud of you!";
+        dadSay("Okay… I'm actually proud of you, kid. 🥹");
+        chatSys("🏆 " + (S.user ? S.user.name : "You") + " made Dad PROUD in Impress Your Dad!");
+        if (!P.test){
+          earnBadge("impress-dad", "dads-favorite");
+          if (D.sighs === 0) earnBadge("impress-dad", "no-sighs");
+        }
+      } else {
+        $("winTitle").textContent = "🙂 Mildly Impressed";
+        $("winText").textContent = "Dad's not saying he's proud… but he's not sighing either.";
+        dadSay("Not bad. Not bad at all.");
+        chatSys("🙂 The day ends and Dad is mildly impressed — " + D.approval + " approval.");
+      }
+      if (!P.test){
+        if (!S.user.beaten) S.user.beaten = {};
+        if (!S.user.beaten["impress-dad"]){ S.user.beaten["impress-dad"] = true; P.earned += 10; earnCoins(10); }
+      }
+      sfx(523, 0.16, "sine", 0.16); setTimeout(function(){ sfx(659, 0.16, "sine", 0.16); }, 140); setTimeout(function(){ sfx(784, 0.34, "sine", 0.16); }, 280);
+      $("winBanner").hidden = false;
+      renderDadBoard();
+    }
+    function dadLecture(){
+      var D = P.dad; if (!D || D.over) return;
+      D.over = true;
+      sfx(110, 0.7, "sawtooth", 0.16);
+      dadSay("Sit down. We need to talk about screens…");
+      $("winTitle").textContent = "😮‍💨 The Dad Lecture";
+      $("winText").textContent = "Dad sits you down for the full lecture about screens, chores, and 'when I was your age…'. No Coins this time — try again!";
+      $("winBanner").hidden = false;
+      chatSys("😮‍💨 Too many sighs — " + (S.user ? S.user.name : "you") + " got the full dad lecture.");
+      renderDadBoard();
+    }
+    function dadResetDay(){
+      var D = P.dad; if (!D) return;
+      D.jobs.slice().forEach(function(j){ dadRemoveJob(j); });
+      D.approval = 0; D.sighs = 0; D.streak = 0; D.mult = 1; D.dayT = 240; D.over = false;
+      D.toolsUnlocked = {}; D.workMult = 1; D.jobsDone = 0; D.jobSpawnT = 0; D.workTarget = null;
+      D.dadState = "sit"; D.dadWait = 14;
+      P.bots.forEach(function(b){ D.botApproval[b.def.name] = 0; b.dadJob = null; });
+      dadSpawnJob(); dadSpawnJob();
+      dadSetMood(true);
+      dadSay("Alright — new day. Show me what you've got.");
+      chatSys("🌅 A new day in Impress Your Dad — earn 600 approval before the day ends!");
+      renderDadBoard(); renderDadJobs(); renderDadHud();
+    }
+    function renderDadHud(){
+      var D = P.dad; if (!D) return;
+      $("dadApproval").textContent = D.approval;
+      $("dadTimer").textContent = fmtTime(Math.max(0, Math.ceil(D.dayT)));
+      $("dadSighs").textContent = D.sighs;
+      $("dadStreak").textContent = "x" + (1 + Math.min(D.streak, 10) * 0.1).toFixed(1);
+      $("dadMood").textContent = D.dadMood || dadMoodFor(D.approval);
+      var tools = DAD_TOOLS.filter(function(t){ return D.toolsUnlocked[t.id]; }).map(function(t){ return t.name; });
+      $("dadTools").textContent = tools.length ? tools.join(", ") : "—";
+    }
+    function renderDadJobs(){
+      var D = P.dad; if (!D) return;
+      var h = '<div class="dj-head">🧔 Dad\'s jobs</div>';
+      if (!D.jobs.length) h += '<div class="dad-job"><span>No jobs right now…</span></div>';
+      D.jobs.forEach(function(j){
+        h += '<div class="dad-job"><span>' + j.def.icon + " " + j.def.name + '</span><span><span class="jp">' + Math.round(j.prog * 100) + '%</span> <span class="jt">' + Math.max(0, Math.ceil(j.timeLeft)) + 's</span></span></div>';
+      });
+      $("dadJobs").innerHTML = h;
+    }
+    function renderDadBoard(){
+      var D = P.dad; if (!D) return;
+      var rows = [{ name: (S.user ? S.user.name : "You") + " (You)", val: D.approval, you: true }];
+      P.bots.forEach(function(b){ rows.push({ name: b.def.name, val: D.botApproval[b.def.name] || 0, you: false }); });
+      rows.sort(function(a, b){ return b.val - a.val; });
+      var h = '<div class="sb-title">👨 Approval race</div>';
+      rows.forEach(function(r){
+        h += '<div class="sb-row' + (r.you ? " you" : "") + '"><span>' + esc(r.name) + '</span><b>' + r.val + "</b></div>";
+      });
+      h += '<div class="sb-row"><span>🎯 Dad proud at</span><b>600</b></div>';
+      h += '<div class="sb-row"><span>⏱ Day left</span><b>' + fmtTime(Math.max(0, Math.ceil(D.dayT))) + "</b></div>";
+      $("dadBoard").innerHTML = h;
+    }
+    function dadAnimateNpc(dt){
+      var D = P.dad; if (!D || !D.dadMesh) return;
+      var dm = D.dadMesh, db = D.dadBot;
+      if (D.over || D.dadState === "sit"){
+        if (!D.over){ D.dadWait -= dt; }
+        dm.position.set(DAD_SEAT.x, DAD_SEAT.y, DAD_SEAT.z);
+        dm.rotation.set(-0.12, 0, 0);
+        if (!D.over && D.dadWait <= 0){
+          var sp = DAD_YARD_SPOTS[Math.floor(Math.random() * DAD_YARD_SPOTS.length)];
+          D.dadSpot = sp; D.dadState = "out";
+          db.x = DAD_SEAT.x; db.z = -8.6; db.y = 1; db.tx = sp[0]; db.tz = sp[1];
+          dm.position.set(db.x, 1, db.z); dm.rotation.set(0, 0, 0);
+        }
+        return;
+      }
+      if (D.dadState === "out"){
+        var d1 = mmMoveBot(db, D.dadSpot[0], D.dadSpot[1], 4.6, dt);
+        if (d1 < 0.7){ D.dadState = "watch"; D.dadWait = 3.5; }
+        return;
+      }
+      if (D.dadState === "watch"){
+        D.dadWait -= dt;
+        dm.position.x = db.x; dm.position.z = db.z;
+        updateAvatarAnim(dm, dt, { moving: false, sprint: false, grounded: true, vy: 0, baseYaw: Math.PI, baseY: 1, inGame: false });
+        if (D.dadWait <= 0) D.dadState = "back";
+        return;
+      }
+      if (D.dadState === "back"){
+        var d2 = mmMoveBot(db, DAD_SEAT.x, -8.6, 4.6, dt);
+        if (d2 < 0.7){ D.dadState = "sit"; D.dadWait = 16 + Math.random() * 10; }
+        return;
+      }
+    }
+    function initDad(scene, avatar, bots){
+      P.dad = {
+        approval: 0, goal: 600, sighs: 0, streak: 0, mult: 1, dayT: 240, over: false,
+        jobs: [], jobSpawnT: 0, workTarget: null, workProg: 0,
+        toolsUnlocked: {}, workMult: 1, botApproval: {}, jobsDone: 0,
+        dadMesh: null, dadBot: null, dadMood: "", dadMoodSprite: null, dadBubble: null, dadBubbleT: 0,
+        dadState: "sit", dadWait: 14, dadSpot: null, boardT: 0, msgT: 0,
+        clickHeld: false, actHeld: false
+      };
+      var D = P.dad;
+      /* Dad himself: grey buzz cut, plaid-red torso, "cool" face, parked on
+         the porch recliner with a DAD nameplate and a live mood sprite */
+      var dadDef = { name: "Dad", colors: { head: "#f2c894", torso: "#a83232", arms: "#f2c894", legs: "#2b3446" }, face: "cool", hat: "none", hair: "buzz", hairColor: "#e8e8e8" };
+      var dm = buildAvatarMesh(dadDef); scene.add(dm);
+      var lab = labelSprite("DAD"); lab.position.y = 2.92; dm.add(lab);
+      dm.position.set(DAD_SEAT.x, DAD_SEAT.y, DAD_SEAT.z);
+      dm.rotation.set(-0.12, 0, 0);
+      D.dadMesh = dm;
+      D.dadBot = { def: dadDef, mesh: dm, x: DAD_SEAT.x, z: DAD_SEAT.z, y: 1, tx: DAD_SEAT.x, tz: DAD_SEAT.z, wait: 0, bubble: null, bubbleT: 0, faceYaw: 0, phase: 0 };
+      dadSetMood(true);
+      bots.forEach(function(b){ D.botApproval[b.def.name] = 0; b.dadJob = null; b.y = 1; });
+      dadSpawnJob(); dadSpawnJob();
+      renderDadBoard(); renderDadJobs(); renderDadHud();
+      dadSay("Hmph. Let's see you do something besides staring at that screen today.");
+    }
+    function updateDad(dt){
+      var D = P.dad; if (!D) return;
+      var t = performance.now() / 1000;
+      if (D.msgT > 0){ D.msgT -= dt; if (D.msgT <= 0) $("dadMsg").hidden = true; }
+      /* speech bubbles fade (Dad's here; the bots' too — the generic bot
+         loop in playLoop skips dad mode, so updateDad owns them) */
+      if (D.dadBubbleT > 0){ D.dadBubbleT -= dt; if (D.dadBubbleT <= 0 && D.dadBubble){ D.dadMesh.remove(D.dadBubble); D.dadBubble = null; } }
+      P.bots.forEach(function(b){
+        if (b.bubbleT > 0){ b.bubbleT -= dt; if (b.bubbleT <= 0 && b.bubble){ b.mesh.remove(b.bubble); b.bubble = null; } }
+      });
+      /* job markers: gold ring pulses, timer ring shrinks + reddens */
+      D.jobs.forEach(function(j){
+        var frac = Math.max(0, j.timeLeft / j.def.expire);
+        j.ring.material.opacity = 0.62 + 0.3 * Math.sin(t * 3.4 + j.phase);
+        var rs = 1 + 0.05 * Math.sin(t * 3.4 + j.phase);
+        j.ring.scale.set(rs, rs, 1);
+        j.timerRing.scale.set(0.35 + 0.65 * frac, 0.35 + 0.65 * frac, 1);
+        j.timerRing.material.color.setHSL(frac * 0.33, 0.85, 0.55);
+        j.touched = false;
+      });
+      if (D.over){
+        dadAnimateNpc(dt);
+        D.boardT -= dt; if (D.boardT <= 0){ D.boardT = 0.25; renderDadBoard(); renderDadHud(); }
+        /* "Keep playing" just hides the banner — a hidden banner over a
+           finished day means start a fresh one */
+        if ($("winBanner").hidden) dadResetDay();
+        return;
+      }
+      /* ---- the day clock ---- */
+      D.dayT -= dt;
+      if (D.dayT <= 0){
+        D.dayT = 0;
+        if (D.approval >= 300) dadWin("mild"); else dadLecture();
+        renderDadHud();
+        return;
+      }
+      /* ---- keep up to 3 jobs on the board ---- */
+      if (D.jobs.length < 3){
+        D.jobSpawnT -= dt;
+        if (D.jobSpawnT <= 0){ dadSpawnJob(); D.jobSpawnT = 4; }
+      }
+      /* ---- job timers ---- */
+      D.jobs.slice().forEach(function(j){
+        if (D.over) return;
+        j.timeLeft -= dt;
+        if (j.timeLeft <= 0) dadExpireJob(j);
+      });
+      if (D.over) return;
+      /* ---- the player works: near a station + E / held click / touch E ---- */
+      var near = dadNearestJob(3.5);
+      var holding = !!keys["KeyE"] || D.clickHeld || D.actHeld;
+      D.workTarget = null;
+      if (near && holding){
+        D.workTarget = near; near.touched = true;
+        near.prog += dt * D.workMult * (hasPass("impress-dad", "power-tools") ? 1.5 : 1) / near.def.work;
+        if (near.prog >= 1) dadCompleteJob(near, null);
+      }
+      if (D.over) return;
+      /* ---- the bots do jobs too, for their own approval ---- */
+      P.bots.forEach(function(b){
+        if (D.over) return;
+        if (!b.dadJob || D.jobs.indexOf(b.dadJob) < 0)
+          b.dadJob = D.jobs.length ? D.jobs[Math.floor(Math.random() * D.jobs.length)] : null;
+        var j = b.dadJob; if (!j) return;
+        var dx = j.def.x - b.x, dz = j.def.z - b.z, dist = Math.hypot(dx, dz);
+        if (dist >= 2.4){ mmMoveBot(b, j.def.x, j.def.z, 5.2, dt); return; }
+        b.faceYaw = Math.atan2(dx, dz);
+        b.mesh.position.x = b.x; b.mesh.position.z = b.z;
+        updateAvatarAnim(b.mesh, dt, { moving: false, sprint: false, grounded: true, vy: 0, baseYaw: b.faceYaw, baseY: b.y, inGame: false });
+        j.touched = true;
+        j.prog += dt * 0.5 / j.def.work;
+        if (j.prog >= 1) dadCompleteJob(j, b);
+      });
+      if (D.over) return;
+      /* ---- untouched work-in-progress slowly slips ---- */
+      D.jobs.forEach(function(j){ if (!j.touched && j.prog > 0) j.prog = Math.max(0, j.prog - dt * 0.04); });
+      /* ---- Dad patrols the yard now and then ---- */
+      dadAnimateNpc(dt);
+      /* ---- work bar + HUD (jobs/board throttled to ~4x/sec, like horror) ---- */
+      var wEl = $("dadWork");
+      if (D.workTarget && D.jobs.indexOf(D.workTarget) >= 0){
+        wEl.hidden = false;
+        $("dadWorkFill").style.width = Math.min(100, Math.round(D.workTarget.prog * 100)) + "%";
+      } else wEl.hidden = true;
+      D.boardT -= dt;
+      if (D.boardT <= 0){ D.boardT = 0.25; renderDadBoard(); renderDadJobs(); renderDadHud(); }
+    }
+
     function initHorror(scene, avatar, bots){
       var bright = hasPass("haunted-horror", "bright-lantern");
       P.horror = {
