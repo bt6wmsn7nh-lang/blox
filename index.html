@@ -900,7 +900,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.38</p>
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.39</p>
         </div>
       </div>
     </section>
@@ -1462,7 +1462,7 @@
           <div class="place-grid" id="placeList"></div>
         </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.38</span></footer>
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.39</span></footer>
     </div>
 
     <!-- ======================= EDITOR ======================= -->
@@ -1605,7 +1605,6 @@
         </div>
         <button class="fs-btn" id="btnFs" type="button" aria-label="Fullscreen">⛶</button>
         <button class="emote-wheel-btn" id="btnEmoteWheel" type="button" aria-label="Emotes">😀</button>
-        <button class="music-btn" id="btnMusicMute" type="button" aria-label="Mute game music">🎵</button>
         <div class="emote-wheel-overlay" id="emoteWheel" hidden>
           <div class="emote-wheel-wrap">
             <div class="emote-wheel" id="emoteWheelItems" role="menu" aria-label="Emotes"></div>
@@ -2143,7 +2142,7 @@
         <div class="cr-label">🎵 Background music</div>
         <div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap">
           <button class="btn sm" id="btnMusicToggle" type="button">🎵 Music: On</button>
-          <span class="prof-note" style="margin:0;text-align:left">The in-game music loop. Saved to your profile — you can also mute it with the 🎵 button while playing.</span>
+          <span class="prof-note" style="margin:0;text-align:left">The in-game music loop. Saved to your profile.</span>
         </div>
         <div class="cr-label">💾 Save Code — move your progress between Blox links</div>
         <p style="text-align:left">Browsers don't share saved data between different websites, so guest progress lives on this device, on this link. Copy a Save Code (or a carry link) to move it to another Blox link — importing <b>merges</b>: Coins add up, items, passes and badges combine, stats keep the best. Signed in? The code merges into your online account too.</p>
@@ -2295,7 +2294,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.38";
+    window.BLOX_VERSION = "2026-11-30.39";
     /* .31: NO PAGE ZOOM — the Blox tab itself must never zoom (Jeffery:
        the page zooms in and parts get cut off). The viewport meta
        (maximum-scale=1, user-scalable=no) does this in most browsers;
@@ -3825,12 +3824,6 @@
     function closeEmoteWheel32(){ var w = $("emoteWheel"); if (w) w.hidden = true; }
     function toggleEmoteWheel32(){ if (emoteWheelOpen32()) closeEmoteWheel32(); else openEmoteWheel32(); }
     $("btnEmoteWheel").addEventListener("click", function(e){ e.stopPropagation(); toggleEmoteWheel32(); });
-    /* .37: in-game music mute — a game control in the HUD, never a pause-menu item */
-    syncMusicMuteBtn37();
-    $("btnMusicMute").addEventListener("click", function(){
-      if (!S || !S.user) return;
-      musicSetOn37(S.user.musicOn === false);
-    });
     $("btnEmoteWheelClose").addEventListener("click", function(){ closeEmoteWheel32(); });
     /* .36: page arrows — navigation only, they never play an emote (no
        data-emote attribute, and the click stays inside the wheel) */
