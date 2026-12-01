@@ -667,6 +667,8 @@
       .dad-job .jt{ color:var(--gold-ink); font-weight:800; font-variant-numeric:tabular-nums; }
       .dad-job .jp{ color:#bcd2ff; font-weight:700; font-size:.8rem; }
       .dad-work{ background:rgba(4,6,13,.66); border:1px solid rgba(255,255,255,.16); border-radius:12px; padding:.5rem .75rem; color:#fff; font-size:.84rem; font-weight:700; display:flex; align-items:center; gap:.6rem; }
+      .dad-prompt{ background:rgba(90,64,4,.88); border:2px solid var(--gold); border-radius:12px; padding:.55rem .8rem; color:#ffe9ad; font-size:.95rem; font-weight:900; text-align:center; animation:dadPromptPulse 1s ease-in-out infinite alternate; }
+      @keyframes dadPromptPulse{ from{ transform:scale(1); } to{ transform:scale(1.035); } }
       #dadHud .scoreboard{ position:static; }
       @media (max-width:640px){ .dad-jobs{ font-size:.78rem; min-width:176px; padding:.4rem .55rem; } }
 
@@ -910,7 +912,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.45</p>
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.46</p>
         </div>
       </div>
     </section>
@@ -1072,7 +1074,7 @@
               </div>
               <div id="atab-body">
                 <h3 class="sub-head" style="margin-top:0">Packages</h3>
-                <p style="color:var(--muted);margin:.1rem 0 .9rem;font-size:.92rem;line-height:1.55">Full-body packages from the Shop's Packages tab — one at a time. Headless hides your head completely (your face stays hidden too, but hair and hats still float where your head was). Korblox turns your torso skeletal with a glowing cyan gem, and removes your legs completely — you float. Tap an owned package to equip it, tap again to take it off.</p>
+                <p style="color:var(--muted);margin:.1rem 0 .9rem;font-size:.92rem;line-height:1.55">Full-body packages from the Shop's Packages tab — one at a time. Headless hides your head completely (your face stays hidden too, but hair and hats still float where your head was). Korblox turns your torso skeletal with a glowing cyan gem, and removes your legs completely — you float. Tap an owned package to equip it, tap again to take it off. Own the Korblox Deathspeaker and its head, torso, arms and legs also appear in the Bodies part picker, so you can wear just one piece at a time.</p>
                 <div class="face-grid" id="packageGrid" style="margin-bottom:1rem"></div>
                 <h3 class="sub-head">Body type</h3>
                 <div class="part-btns" id="bodyTypeBtns">
@@ -1282,7 +1284,7 @@
             <div class="shop-grid" id="shopWalkGrid"></div>
           </div>
           <div id="stab-packages" hidden>
-            <p style="color:var(--muted);margin:0 0 1rem;line-height:1.55">Full-body packages — one at a time, worn over everything. <b>Headless Head</b> makes your head completely invisible and hides your face — but your hair and hats still float where your head was. <b>Korblox Deathspeaker</b> turns your torso dark and skeletal with bone ribs and a glowing cyan gem, and takes your legs away completely — the Deathspeaker has no legs and no feet, it just floats. Equip them here or on the Avatar page.</p>
+            <p style="color:var(--muted);margin:0 0 1rem;line-height:1.55">Full-body packages — one at a time, worn over everything. <b>Headless Head</b> makes your head completely invisible and hides your face — but your hair and hats still float where your head was. <b>Korblox Deathspeaker</b> turns your torso dark and skeletal with bone ribs and a glowing cyan gem, and takes your legs away completely — the Deathspeaker has no legs and no feet, it just floats. Equip them here or on the Avatar page. Korblox owners can also mix single Deathspeaker pieces — head, torso, arms or legs — with any other body parts in the Avatar page's Bodies picker.</p>
             <div class="shop-grid" id="shopPackageGrid"></div>
           </div>
           <div id="stab-bodies" hidden>
@@ -1472,7 +1474,7 @@
           <div class="place-grid" id="placeList"></div>
         </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.45</span></footer>
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.46</span></footer>
     </div>
 
     <!-- ======================= EDITOR ======================= -->
@@ -1668,6 +1670,7 @@
               <span>🧰 Tools <b id="dadTools">—</b></span>
             </div>
             <div class="dad-jobs" id="dadJobs"></div>
+            <div class="dad-prompt" id="dadPrompt" hidden></div>
             <div class="dad-work" id="dadWork" hidden><span>🔨 Working…</span><div class="hp-bar"><div class="hp-fill" id="dadWorkFill"></div></div></div>
             <div class="scoreboard" id="dadBoard"></div>
           </div>
@@ -2321,7 +2324,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.45";
+    window.BLOX_VERSION = "2026-11-30.46";
     /* .40: visible game-error reporting. The black-screen bug died silently
        because an error somewhere in the play path left no trace anywhere.
        reportPlayErr40 writes the message into the red #playErr line in the
@@ -3723,7 +3726,13 @@
       cyborg:   { head:"#8f9bb0", torso:"#5b5d61", arms:"#8f9bb0", legs:"#5b5d61", w:1.05 },
       werewolf: { head:"#7a4a21", torso:"#5f3713", arms:"#7a4a21", legs:"#5f3713", w:1.1 },
       mummy:    { head:"#e8dcc3", torso:"#e8dcc3", arms:"#e8dcc3", legs:"#d9cba8", w:1 },
-      vampire:  { head:"#f2c894", torso:"#23252b", arms:"#f2c894", legs:"#23252b", w:1 }
+      vampire:  { head:"#f2c894", torso:"#23252b", arms:"#f2c894", legs:"#23252b", w:1 },
+      /* .46: the Korblox Deathspeaker's own part style — unlocked for every
+         slot by owning the korblox PACKAGE (see bodyPartOptions), never by
+         a body. buildAvatarMesh renders the full Deathspeaker pieces for
+         any slot set to "korblox" (skull head, plate torso, claw arms,
+         floating legs). */
+      korblox:  { head:"#1b1c21", torso:"#9aa3b0", arms:"#3a3f4a", legs:"#1b1c21", w:1 }
     };
     function bodyById(id){ for (var i = 0; i < BODIES.length; i++) if (BODIES[i].id === id) return BODIES[i]; return BODIES[0]; }
     function bodyPartsFor(look){
@@ -3743,6 +3752,14 @@
         var b = bodyById(bid), st = (b.parts || {})[slot];
         if (st && st !== "classic" && !seen[st]){ seen[st] = true; out.push({ style: st, from: b.name, fromId: bid }); }
       });
+      /* .46: owning the Korblox Deathspeaker package unlocks its part for
+         EVERY slot (head / torso / either arm / either leg) at no extra
+         charge — the package's owned state is the only key, and the owner
+         grant (hasEverything) covers it like everything else. */
+      if (u && ((u.ownedPackages || []).indexOf("korblox") >= 0 || hasEverything(u)) && !seen.korblox){
+        seen.korblox = true;
+        out.push({ style:"korblox", from:"Korblox Deathspeaker", fromId:"korblox" });
+      }
       return out;
     }
     /* .25 outfit snapshots — a full avatar in one object (saved outfits). */
@@ -4190,22 +4207,150 @@
     /* .45: Impress Your Dad — a sunny suburban yard: cream house with a red
        roof on the north side, Dad's porch, a driveway with the family car,
        garden beds west, and a picket fence all round. Job stations in
-       DAD_JOBS sit on these props. */
+       DAD_JOBS sit on these props.
+       .46: the house is rebuilt as a furnished 2-story with a walkable
+       interior (see the house section below) and three indoor jobs. */
     function buildImpressDad(){
       var parts = [];
       parts.push(mkPart("block", 0, 0.5, 0, { sx:100, sy:1, sz:100, color:"#57a639" })); /* the lawn */
       parts.push(mkPart("spawn", 0, 1.25, 10));
       parts.push(mkPart("block", 0, 1.04, -1, { sx:4, sy:0.08, sz:18, color:"#cfc4ae" })); /* path: spawn to porch */
-      /* ---- the house (north, z -30.5..-16) ---- */
-      parts.push(mkPart("block", 0, 4.5, -24, { sx:36, sy:7, sz:13, color:"#f2e3c2" }));
-      parts.push(mkPart("block", -10.5, 4.5, -16.8, { sx:15, sy:7, sz:1.4, color:"#f2e3c2" })); /* front wall L — door gap x -3..3 */
-      parts.push(mkPart("block", 10.5, 4.5, -16.8, { sx:15, sy:7, sz:1.4, color:"#f2e3c2" }));  /* front wall R */
-      parts.push(mkPart("block", 0, 6.8, -16.8, { sx:6, sy:2.4, sz:1.4, color:"#f2e3c2" }));     /* lintel over the door gap */
-      parts.push(mkPart("block", -10.5, 5, -15.95, { sx:4, sy:2.4, sz:0.3, color:"#bfe3f2" }));
-      parts.push(mkPart("block", 10.5, 5, -15.95, { sx:4, sy:2.4, sz:0.3, color:"#bfe3f2" }));
-      parts.push(mkPart("block", 0, 8.5, -23.5, { sx:39, sy:1, sz:16.5, color:"#b3402f" }));    /* roof */
-      parts.push(mkPart("block", 0, 9.4, -23.5, { sx:24, sy:0.9, sz:11, color:"#a53527" }));
-      parts.push(mkPart("block", 0, 1.06, -15.2, { sx:3, sy:0.1, sz:1.6, color:"#b3402f" }));   /* welcome mat */
+      /* ---- the house (.46): a proper 2-STORY house with a walkable,
+         furnished interior. Footprint and front door gap are the .45 ones
+         (x -18..18, z -30.5..-16.1, door gap x -3..3 in the front wall),
+         so the porch, path and Dad's seat all line up as before. Ground
+         floor: kitchen (NW, open plan), living room (SE), laundry room
+         (SW, doored). A staircase climbs the east wall to the upper
+         floor: bedroom (W) + bathroom (SE) off a hall. Parts tagged
+         tag46 "roof" / "up" are hidden by updateDad while the player is
+         inside (dollhouse view) so the camera can see the rooms; the
+         dad-only step assist in moveAxis makes the 0.53-rise stairs,
+         the porch and the path walkable. Decorative flat parts (rugs,
+         pictures, window glass, baseboards) are canCollide=false. ---- */
+      var HB = function(x, y, z, sx, sy, sz, color){ parts.push(mkPart("block", x, y, z, { sx:sx, sy:sy, sz:sz, color:color })); };
+      var HT = function(tag, x, y, z, sx, sy, sz, color){ var p = mkPart("block", x, y, z, { sx:sx, sy:sy, sz:sz, color:color }); p.tag46 = tag; parts.push(p); };
+      var HN = function(x, y, z, sx, sy, sz, color, mat){ var p = mkPart("block", x, y, z, { sx:sx, sy:sy, sz:sz, color:color }); p.canCollide = false; if (mat) p.material = mat; parts.push(p); };
+      var HNT = function(tag, x, y, z, sx, sy, sz, color, mat){ var p = mkPart("block", x, y, z, { sx:sx, sy:sy, sz:sz, color:color }); p.tag46 = tag; p.canCollide = false; if (mat) p.material = mat; parts.push(p); };
+      var WALL = "#f2e3c2", INWALL = "#efe6d0";
+      /* shell: floor slab, four exterior walls (y 1..9.2), door gap kept */
+      HB(0, 0.99, -23.6, 35, 0.14, 12.2, "#b08954");                                    /* interior wood floor, top 1.06 */
+      HB(-10.5, 5.1, -16.8, 15, 8.2, 1.4, WALL);                                        /* front wall L — door gap x -3..3 */
+      HB(10.5, 5.1, -16.8, 15, 8.2, 1.4, WALL);                                         /* front wall R */
+      HB(0, 6.4, -16.8, 6, 5.6, 1.4, WALL);                                             /* lintel over the door gap (gap floor..3.6) */
+      HB(-3.25, 2.3, -16.8, 0.5, 2.6, 1.5, "#7a4a21"); HB(3.25, 2.3, -16.8, 0.5, 2.6, 1.5, "#7a4a21"); /* door frame posts */
+      HB(0, 5.1, -30.1, 36.8, 8.2, 0.8, WALL);                                          /* back wall */
+      HB(-17.9, 5.1, -23.3, 0.8, 8.2, 14.4, WALL);                                      /* west wall */
+      HB(17.9, 5.1, -23.3, 0.8, 8.2, 14.4, WALL);                                       /* east wall */
+      /* windows: glass panes sitting proud of the walls (no collision) */
+      HN(-10.5, 3.1, -15.95, 4, 2.2, 0.3, "#bfe3f2", "glass"); HN(10.5, 3.1, -15.95, 4, 2.2, 0.3, "#bfe3f2", "glass");
+      HN(-10.5, 7.3, -15.95, 4, 2.2, 0.3, "#bfe3f2", "glass"); HN(10.5, 7.3, -15.95, 4, 2.2, 0.3, "#bfe3f2", "glass");
+      HN(-9, 3.1, -30.6, 4.4, 2.2, 0.3, "#bfe3f2", "glass"); HN(9, 3.1, -30.6, 4.4, 2.2, 0.3, "#bfe3f2", "glass");
+      HN(-9, 7.3, -30.6, 4.4, 2.2, 0.3, "#bfe3f2", "glass"); HN(9, 7.3, -30.6, 4.4, 2.2, 0.3, "#bfe3f2", "glass");
+      HN(-18.4, 3.1, -23, 0.3, 2.2, 3.6, "#bfe3f2", "glass"); HN(-18.4, 7.3, -23, 0.3, 2.2, 3.6, "#bfe3f2", "glass");
+      HN(18.4, 3.1, -25, 0.3, 2.2, 3.6, "#bfe3f2", "glass"); HN(18.4, 7.3, -21, 0.3, 2.2, 3.6, "#bfe3f2", "glass");
+      /* baseboards along the ground-floor walls (decoration, no collision) */
+      HN(-10.5, 1.22, -17.42, 14.6, 0.32, 0.12, "#ffffff"); HN(10.5, 1.22, -17.42, 14.6, 0.32, 0.12, "#ffffff");
+      HN(0, 1.22, -29.62, 34.6, 0.32, 0.12, "#ffffff");
+      HN(-17.42, 1.22, -23.6, 0.12, 0.32, 12, "#ffffff"); HN(17.42, 1.22, -23.6, 0.12, 0.32, 12, "#ffffff");
+      /* ---- ground-floor partitions: the laundry room (SW) ---- */
+      HB(-13.5, 3.01, -22, 8, 3.9, 0.5, INWALL);                                        /* laundry north wall */
+      HB(-9.5, 3.01, -21.35, 0.5, 3.9, 1.3, INWALL);                                    /* laundry east wall, S of the door */
+      HB(-9.5, 3.01, -18.25, 0.5, 3.9, 1.5, INWALL);                                    /* laundry east wall, N of the door */
+      HB(-9.5, 4.08, -19.85, 0.5, 1.76, 1.7, INWALL);                                   /* laundry door lintel (gap z -20.7..-19) */
+      HN(-13.5, 1.22, -21.7, 7.6, 0.32, 0.12, "#ffffff"); HN(-9.2, 1.22, -19.75, 0.12, 0.32, 4.2, "#ffffff");
+      /* ---- the staircase: 8 solid steps up the east wall, rise 0.53 ---- */
+      for (var si = 0; si < 8; si++){
+        var sTop = 1.59 + si * 0.53;
+        HB(15.4, (sTop + 0.9) / 2, -20.6 - si * 1.15, 4.2, sTop - 0.9, 1.25, si % 2 ? "#c9a876" : "#bfa06c");
+      }
+      /* ---- upper floor slab (top 5.3) with the stairwell opening ---- */
+      HT("up", -2.1, 5.12, -23.6, 30.8, 0.35, 12.2, "#a87f4f");                         /* main slab, x -17.5..13.3 */
+      HT("up", 15.4, 5.12, -18.7, 4.2, 0.35, 2.4, "#a87f4f");                           /* SE strip, south of the opening */
+      HT("up", 15.4, 5.12, -28.85, 4.2, 0.35, 1.7, "#a87f4f");                          /* landing, north of the opening */
+      /* stairwell railings: posts + a continuous top rail (the rail blocks) */
+      HT("up", 13.15, 6.42, -23.95, 0.34, 0.14, 8.1, "#7a4a21");
+      [-21, -24, -27].forEach(function(rz){ HT("up", 13.15, 5.82, rz, 0.3, 1.05, 0.3, "#7a4a21"); });
+      HT("up", 15.4, 6.42, -19.8, 4.2, 0.14, 0.34, "#7a4a21");
+      [13.8, 16.9].forEach(function(rx){ HT("up", rx, 5.82, -19.8, 0.3, 1.05, 0.3, "#7a4a21"); });
+      /* ---- upper partitions: bedroom (W) / bathroom (SE) off the hall ---- */
+      HT("up", 2, 7.17, -27.95, 0.5, 3.75, 3.5, INWALL);
+      HT("up", 2, 7.17, -22.15, 0.5, 3.75, 4.9, INWALL);
+      HT("up", 2, 7.17, -17.8, 0.5, 3.75, 0.6, INWALL);
+      HT("up", 2, 8.22, -25.4, 0.5, 1.65, 1.6, INWALL);                                 /* bedroom door lintel */
+      HT("up", 2, 8.22, -18.9, 0.5, 1.65, 1.6, INWALL);                                 /* bathroom door lintel */
+      HT("up", 7.65, 7.17, -21, 11.3, 3.75, 0.5, INWALL);                               /* bathroom north wall */
+      HNT("up", 0, 5.46, -29.62, 34.6, 0.32, 0.12, "#ffffff"); HNT("up", 2.32, 5.46, -23.6, 0.12, 0.32, 12, "#ffffff");
+      /* ---- roof (hidden from inside) + chimney ---- */
+      HT("roof", 0, 9.55, -23.3, 39, 0.9, 16.5, "#b3402f");
+      HT("roof", 0, 10.4, -23.3, 24, 0.9, 11, "#a53527");
+      HT("roof", 10, 10.6, -27, 1.6, 2.2, 1.6, "#8f9bb0");
+      HB(0, 1.06, -15.2, 3, 0.1, 1.6, "#b3402f");                                       /* welcome mat */
+      /* ================= furnished rooms ================= */
+      /* ---- KITCHEN (NW): counters, stove, sink, fridge, table ---- */
+      HB(-10.75, 1.53, -29.05, 11.5, 0.94, 1.3, "#7a4a21");                             /* counter run along the back wall */
+      HB(-10.75, 2.05, -29.05, 11.9, 0.12, 1.6, "#e8e2d2");                             /* counter top */
+      HB(-13, 2.08, -29.05, 2.2, 0.14, 1.0, "#8f9bb0");                                 /* the sink basin — Wash the Dishes here */
+      parts.push(mkPart("pillar", -13, 2.45, -29.45, { sx:0.18, sy:0.7, sz:0.18, color:"#c9cfda" })); /* faucet */
+      HN(-13, 2.78, -29.2, 0.16, 0.14, 0.6, "#c9cfda");
+      HB(-6.5, 1.53, -29.05, 2.2, 0.94, 1.3, "#23252b");                                /* stove */
+      [[-7.1,-29.35],[-5.9,-29.35],[-7.1,-28.75],[-5.9,-28.75]].forEach(function(bn){ parts.push(mkPart("cylinder", bn[0], 2.14, bn[1], { sx:0.55, sy:0.06, sz:0.55, color:"#39415a" })); });
+      HN(-6.5, 1.5, -28.36, 1.8, 0.7, 0.06, "#39415a");                                 /* oven door */
+      HB(-16.3, 2.7, -27.4, 2.2, 3.3, 1.6, "#dfe8f2");                                  /* fridge */
+      HN(-15.35, 2.9, -27.4, 0.08, 1.6, 0.18, "#8f9bb0");                               /* fridge handle */
+      HB(-3.2, 2.02, -26.3, 3.6, 0.16, 2.4, "#a87f4f");                                 /* kitchen table */
+      [[-4.7,-27.2],[-1.7,-27.2],[-4.7,-25.4],[-1.7,-25.4]].forEach(function(lg){ parts.push(mkPart("pillar", lg[0], 1.5, lg[1], { sx:0.22, sy:0.88, sz:0.22, color:"#7a4a21" })); });
+      [[-3.2,-28.3,0],[-3.2,-24.3,0],[-5.4,-26.3,1],[-1,-26.3,1]].forEach(function(ch){
+        if (ch[2]){ HB(ch[0], 1.5, ch[1], 0.9, 0.9, 0.9, "#c23b2e"); HB(ch[0] + (ch[0] < -3.2 ? -0.35 : 0.35), 2.2, ch[1], 0.2, 1.4, 0.9, "#a83232"); }
+        else { HB(ch[0], 1.5, ch[1], 0.9, 0.9, 0.9, "#c23b2e"); HB(ch[0], 2.2, ch[1] + (ch[1] < -26.3 ? -0.35 : 0.35), 0.9, 1.4, 0.2, "#a83232"); }
+      });
+      HN(-12, 3.4, -29.6, 2, 1.4, 0.12, "#e56bb1"); HN(-12, 3.4, -29.52, 1.6, 1.05, 0.06, "#ffd34d"); /* kitchen picture */
+      HN(-12, 1.1, -27.3, 4, 0.06, 1.6, "#3f9e4d");                                     /* kitchen mat */
+      HB(-4.75, 1.53, -22, 6.5, 0.94, 1.1, "#8a5a2b");                                  /* peninsula counter between kitchen and hall */
+      HB(-4.75, 2.05, -22, 6.9, 0.12, 1.4, "#e8e2d2");
+      /* ---- LIVING ROOM (SE): sofa, TV, rug, lamp ---- */
+      HB(8, 1.36, -18, 4.4, 0.6, 0.9, "#5b3a26");                                       /* TV stand */
+      HB(8, 2.6, -18.05, 3.8, 1.9, 0.18, "#17181c");                                    /* the TV */
+      HN(8, 2.6, -17.93, 3.4, 1.55, 0.05, "#39c2e8");                                   /* TV screen */
+      HB(8, 1.45, -21.3, 4.6, 0.8, 1.5, "#2f6fb2");                                     /* sofa seat */
+      HB(8, 2.1, -22.15, 4.6, 1.7, 0.45, "#285f99");                                    /* sofa back */
+      HB(5.85, 1.85, -21.3, 0.5, 1.5, 1.5, "#285f99"); HB(10.15, 1.85, -21.3, 0.5, 1.5, 1.5, "#285f99"); /* sofa arms */
+      HN(6.9, 1.92, -21.25, 2, 0.18, 1.3, "#57a6e8"); HN(9.1, 1.92, -21.25, 2, 0.18, 1.3, "#57a6e8");   /* cushions */
+      HB(8, 1.35, -19.6, 2.4, 0.5, 1.2, "#a87f4f");                                     /* coffee table */
+      HN(7, 1.1, -20.5, 7, 0.06, 4.6, "#b3402f"); HN(7, 1.12, -20.5, 5.6, 0.06, 3.4, "#e8b04b");        /* rugs */
+      parts.push(mkPart("pillar", 12.3, 2.16, -18.3, { sx:0.16, sy:2.2, sz:0.16, color:"#39415a" }));  /* lamp pole */
+      var lampShade = mkPart("ball", 12.3, 3.5, -18.3, { sx:0.85, sy:0.8, sz:0.85, color:"#ffd34d" }); lampShade.material = "neon"; lampShade.canCollide = false; parts.push(lampShade);
+      HN(5, 3.5, -17.42, 2.2, 1.6, 0.12, "#5b3a8c"); HN(5, 3.5, -17.36, 1.8, 1.25, 0.06, "#69d66f");    /* living-room picture */
+      /* ---- LAUNDRY (SW): washer + dryer ---- */
+      HB(-16.4, 2, -20.4, 1.9, 1.9, 1.7, "#eef1f6");                                    /* washer */
+      HB(-16.4, 2, -18.4, 1.9, 1.9, 1.7, "#dfe8f2");                                    /* dryer */
+      HN(-15.42, 2, -20.4, 0.06, 1.1, 1.1, "#8f9bb0"); HN(-15.42, 2, -18.4, 0.06, 1.1, 1.1, "#5b6b8c"); /* machine doors */
+      HN(-15.42, 2.75, -20.4, 0.06, 0.3, 1.5, "#39415a"); HN(-15.42, 2.75, -18.4, 0.06, 0.3, 1.5, "#39415a"); /* control panels */
+      HB(-13, 3.4, -21.6, 3.4, 0.14, 0.7, "#a87f4f");                                   /* shelf */
+      HB(-13.9, 3.75, -21.6, 0.5, 0.55, 0.5, "#e5484d"); HB(-13.1, 3.75, -21.6, 0.5, 0.55, 0.5, "#0b7fd4"); HB(-12.3, 3.75, -21.6, 0.5, 0.55, 0.5, "#f5b301"); /* detergent bottles */
+      HB(-11, 1.36, -18.3, 1.1, 0.6, 1.1, "#e56bb1");                                   /* laundry basket */
+      /* ---- BEDROOM (upstairs W) ---- */
+      HT("up", -14.8, 5.75, -26.5, 3.4, 0.7, 5.4, "#7a4a21");                           /* bed base */
+      HT("up", -14.8, 6.3, -26.5, 3.2, 0.45, 5.2, "#eef1f6");                           /* mattress */
+      HT("up", -14.8, 6.45, -25, 3.25, 0.5, 3.2, "#e56bb1");                            /* blanket */
+      HT("up", -14.8, 6.55, -28.5, 2.2, 0.35, 1.2, "#ffffff");                          /* pillow */
+      HT("up", -14.8, 6.3, -29.3, 3.4, 1.9, 0.3, "#5b3a26");                             /* headboard */
+      HT("up", -6, 6.1, -29.15, 4.2, 1.6, 1.1, "#8a5a2b");                              /* dresser */
+      HNT("up", -6, 6.1, -28.57, 3.8, 1.2, 0.06, "#a87f4f");                            /* dresser drawers */
+      HT("up", -11.8, 5.75, -28.9, 1.1, 0.9, 1.1, "#8a5a2b");                           /* nightstand */
+      var bedLamp = mkPart("ball", -11.8, 6.65, -28.9, { sx:0.55, sy:0.5, sz:0.55, color:"#ffd34d" }); bedLamp.material = "neon"; bedLamp.canCollide = false; bedLamp.tag46 = "up"; parts.push(bedLamp);
+      HT("up", 0.8, 6.6, -28.9, 2.2, 2.6, 1.3, "#7a4a21");                              /* wardrobe */
+      HNT("up", -8, 5.36, -23, 7, 0.06, 5, "#5b8cc2");                                  /* bedroom rug */
+      HNT("up", -17.42, 7.6, -26, 0.12, 1.6, 2.4, "#f2780c"); HNT("up", -17.36, 7.6, -26, 0.06, 1.25, 2, "#39c2e8"); /* bedroom picture */
+      /* ---- BATHROOM (upstairs SE) ---- */
+      HT("up", 11.6, 5.85, -19.25, 2.2, 1.1, 4.6, "#eef1f6");                           /* the tub */
+      HNT("up", 11.6, 6.34, -19.25, 1.8, 0.18, 4.2, "#39c2e8");                         /* bath water */
+      HT("up", 4.2, 5.75, -20.2, 1.1, 0.9, 1.5, "#ffffff");                             /* toilet */
+      HT("up", 4.2, 6.35, -20.85, 1.1, 1.1, 0.35, "#eef1f6");                            /* toilet tank */
+      HNT("up", 4.2, 6.26, -20.1, 1.15, 0.12, 1.3, "#dfe8f2");                          /* toilet seat */
+      HT("up", 7.5, 5.95, -20.5, 2.4, 1.3, 1, "#8f9bb0");                               /* vanity */
+      HNT("up", 7.5, 6.66, -20.5, 1.4, 0.14, 0.7, "#ffffff");                           /* basin */
+      HNT("up", 7.5, 7.6, -20.98, 1.6, 1.4, 0.08, "#bfe3f2");                           /* mirror */
+      HNT("up", 8.5, 5.36, -19, 2.6, 0.06, 1.4, "#69d66f");                             /* bath mat */
       /* ---- the porch (z -15..-10) + Dad's recliner ---- */
       parts.push(mkPart("block", 0, 1.15, -12.5, { sx:18, sy:0.3, sz:5, color:"#9a6a38" }));
       parts.push(mkPart("pillar", -8, 2.9, -10.6, { sx:0.6, sy:3.2, sz:0.6, color:"#7a4a21" }));
@@ -4215,9 +4360,10 @@
       parts.push(mkPart("block", 5, 2.5, -13.3, { sx:2.6, sy:2.4, sz:0.6, color:"#93302c" }));  /* recliner back */
       parts.push(mkPart("block", 3.5, 1.95, -12.3, { sx:0.5, sy:0.8, sz:2.4, color:"#93302c" }));
       parts.push(mkPart("block", 6.5, 1.95, -12.3, { sx:0.5, sy:0.8, sz:2.4, color:"#93302c" }));
-      /* ---- the leak: a drippy pipe on the west wall ---- */
-      parts.push(mkPart("pillar", -18.7, 1.8, -20, { sx:0.7, sy:1.6, sz:0.7, color:"#8f9bb0" }));
-      parts.push(mkPart("cylinder", -17.6, 1.06, -18.6, { sx:2.6, sy:0.12, sz:2.6, color:"#39c2e8" }));
+      /* ---- the leak: a drippy pipe on the back wall (.46: moved from the
+         west wall — that corner is the laundry room now) ---- */
+      parts.push(mkPart("pillar", -6, 1.8, -31.4, { sx:0.7, sy:1.6, sz:0.7, color:"#8f9bb0" }));
+      parts.push(mkPart("cylinder", -6, 1.06, -31, { sx:2.6, sy:0.12, sz:2.6, color:"#39c2e8" }));
       /* ---- driveway (east) + the family car ---- */
       parts.push(mkPart("block", 30, 1.04, 0, { sx:18, sy:0.12, sz:34, color:"#9aa3ad" }));
       parts.push(mkPart("block", 30, 1.75, -6, { sx:5.4, sy:1.1, sz:9, color:"#c23b2e" }));
@@ -4258,6 +4404,9 @@
       parts.push(mkPart("block", -14, 1.5, 37.5, { sx:4, sy:1.3, sz:0.5, color:"#c9bda2", rot:0.35 })); /* the broken bit to mend */
       /* coins scattered round the yard — +5 each, same as everywhere */
       [[-14,20],[12,-2],[20,16],[-24,26],[4,32],[-34,-8],[16,-20],[-16,-6],[28,30],[-4,22]].forEach(function(c){ parts.push(mkPart("coin", c[0], 1.8, c[1])); });
+      /* .46: two more coins inside the house — kitchen + upstairs bedroom */
+      parts.push(mkPart("coin", -11, 1.9, -25.5));
+      parts.push(mkPart("coin", -14, 6.1, -21.5));
       return parts;
     }
     /* spots the horror bots wander between, and where pages can hide */
@@ -8693,12 +8842,13 @@
           var curP = parts25[S.bpart] === opt.style;
           var b = document.createElement("button");
           b.type = "button"; b.className = "pick-card" + (curP ? " sel" : "");
-          b.innerHTML = bodySVG(opt.fromId) + '<span class="nm">' + (opt.style === "classic" ? "Classic" : opt.style) + '</span><span class="own">' + (curP ? "Wearing" : "from " + esc(opt.from)) + '</span>';
+          /* .46: the Korblox part wears the package's own art, not a body silhouette */
+          b.innerHTML = (opt.style === "korblox" ? packageSVG("korblox") : bodySVG(opt.fromId)) + '<span class="nm">' + (opt.style === "classic" ? "Classic" : opt.style === "korblox" ? "Korblox" : opt.style) + '</span><span class="own">' + (curP ? "Wearing" : "from " + esc(opt.from)) + '</span>';
           b.addEventListener("click", function(){
             var bp = bodyPartsFor(S.user); bp[S.bpart] = opt.style;
             S.user.bodyParts = bp;
             saveProfile(); renderAvatar();
-            toast(slotNames25[S.bpart] + " set to " + opt.style + ".");
+            toast(slotNames25[S.bpart] + " set to " + (opt.style === "korblox" ? "Korblox" : opt.style) + ".");
           });
           bpG.appendChild(b);
         });
@@ -9156,7 +9306,7 @@
     $("btnAct").addEventListener("pointerdown", function(e){
       e.preventDefault();
       if (P && !P.paused && P.brainrot) brainrotInteract();
-      if (P && P.dad) P.dad.actHeld = true; /* .45: the touch E button works a Dad job station while held */
+      if (P && P.dad){ P.dad.actHeld = true; P.dad.actTap46 = true; } /* .45: the touch E button works a Dad job station while held; .46: a tap also flips the work toggle in updateDad */
     });
     ["pointerup","pointerleave","pointercancel"].forEach(function(ev){
       $("btnAct").addEventListener(ev, function(){ if (P && P.dad) P.dad.actHeld = false; });
@@ -10817,6 +10967,15 @@
       var pkgId = look.package || "none";
       var headless = pkgId === "headless";
       var korblox = pkgId === "korblox";
+      /* .46: Korblox per-part — a slot set to the "korblox" part style
+         renders that slot's Deathspeaker piece on its own (the package
+         still forces all four at once, exactly as before). Legs float
+         when either leg slot is Korblox: the Deathspeaker has no legs. */
+      var kbHead = korblox || BP.head === "korblox";
+      var kbTorso = korblox || BP.torso === "korblox";
+      var kbArmL = korblox || BP.armL === "korblox";
+      var kbArmR = korblox || BP.armR === "korblox";
+      var kbLegs = korblox || BP.legL === "korblox" || BP.legR === "korblox";
       var legHBase = girl ? 0.88 : 0.8, legWBase = girl ? 0.36 : 0.42;
       var legH = legHBase * P.legLen;
       var legW = legWBase * P.legThick, legD = (girl ? 0.46 : 0.5) * P.legThick;
@@ -10841,14 +11000,17 @@
       }
       /* .36: Korblox has NO legs at all — no leg meshes, no feet; the body
          simply ends at the torso and the avatar hovers above the ground.
-         Whichever leg parts are picked stay hidden while Korblox is worn. */
-      var legL = korblox ? null : legMesh(-legX, BP.legL);
-      var legR = korblox ? null : legMesh( legX, BP.legR);
+         Whichever leg parts are picked stay hidden while Korblox is worn.
+         .46: the same float now comes from the Korblox LEG part alone —
+         pick it with any torso and the avatar floats with that torso. */
+      var legL = kbLegs ? null : legMesh(-legX, BP.legL);
+      var legR = kbLegs ? null : legMesh( legX, BP.legR);
       var shirtDef = shirtById(look.shirt || "none");
       var torso;
-      if (korblox){
+      if (kbTorso){
         /* .36: a picked torso part style recolors the Deathspeaker plate —
-           Classic keeps the silver plate (.25) */
+           Classic keeps the silver plate (.25); .46: the Korblox torso
+           part on its own is the silver plate too */
         torso = box(torsoW,torsoH,torsoD, BP.torso === "classic" ? 0x9aa3b0 : (BST("torso").torso || 0x9aa3b0), 0, torsoY, 0);
       } else if (shirtDef && shirtDef.base){
         torso = new THREE.Mesh(new THREE.BoxGeometry(torsoW, torsoH, torsoD),
@@ -10862,10 +11024,13 @@
       armL.geometry.translate(0,-0.32,0); armL.position.y = armY;
       armR.geometry.translate(0,-0.32,0); armR.position.y = armY;
       armL.scale.y = P.armLen; armR.scale.y = P.armLen;
-      if (korblox){
+      if (kbArmL || kbArmR){
         /* .25: dark gray arms, black hands with cyan claw tips, spiked gray
-           pauldrons with cyan tips, cyan claw spikes on the forearms */
+           pauldrons with cyan tips, cyan claw spikes on the forearms.
+           .46: each arm renders its Deathspeaker pieces on its own — a
+           Korblox left arm with a normal right arm works. */
         [armL, armR].forEach(function(arm, ai){
+          if (!(ai === 0 ? kbArmL : kbArmR)) return;
           /* .36: a picked arm part style keeps its own color on the
              Deathspeaker arm — only Classic arms take the dark gray */
           if ((ai === 0 ? BP.armL : BP.armR) === "classic") arm.material.color.setHex(0x3a3f4a);
@@ -10882,7 +11047,8 @@
           spike.position.set(ai === 0 ? -0.12 : 0.12, -0.45, armD / 2 + 0.04);
           spike.rotation.x = Math.PI / 2 - 0.5; arm.add(spike);
         });
-        [-armX, armX].forEach(function(px){
+        [-armX, armX].forEach(function(px, ai){
+          if (!(ai === 0 ? kbArmL : kbArmR)) return;
           var pau = new THREE.Mesh(new THREE.SphereGeometry(0.26, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2),
             new THREE.MeshLambertMaterial({ color: 0x9aa3b0 }));
           pau.position.set(px, armY + 0.32, 0); grp.add(pau);
@@ -10899,8 +11065,8 @@
       headPivot.scale.setScalar(P.head);
       var head = null, face = null;
       if (!headless){
-        head = box(0.66 * (BST("head").w || 1),0.62,0.62, korblox ? (BP.head === "classic" ? 0x1b1c21 : (BST("head").head || 0x1b1c21)) : (BP.head === "classic" ? c.head : BST("head").head), 0, 0, 0); /* .36: a picked head part style recolors the Deathspeaker head too */
-        if (korblox){
+        head = box(0.66 * (BST("head").w || 1),0.62,0.62, kbHead ? (BP.head === "classic" ? 0x1b1c21 : (BST("head").head || 0x1b1c21)) : (BP.head === "classic" ? c.head : BST("head").head), 0, 0, 0); /* .36: a picked head part style recolors the Deathspeaker head too; .46: the Korblox head part alone is the dark skull */
+        if (kbHead){
           /* .25: skull face — dark head, glowing cyan eyes and cyan nose slits,
              no normal face plane at all */
           headPivot.add(head);
@@ -10929,11 +11095,11 @@
       }
       if (legL && legR) grp.add(legL, legR); /* .36: Korblox floats — no legs are added at all */
       grp.add(torso, armL, armR, headPivot);
-      if (korblox){
-        /* .25 Deathspeaker: white swirl/ribcage patterns on the silver plate,
-           a central HEXAGONAL CYAN gem (never red), black horns tipped cyan,
-           a maroon helmet with white trim + white top stripe, a dark-purple
-           hooded cape with white trim, and a tattered maroon cape behind. */
+      if (kbTorso){
+        /* .25 Deathspeaker torso: white swirl/ribcage patterns on the silver
+           plate, a central HEXAGONAL CYAN gem (never red), a dark-purple
+           hooded cape with white trim, and a tattered maroon cape behind.
+           .46: the horns + helmet below belong to the HEAD piece instead. */
         var ribMat = new THREE.MeshLambertMaterial({ color: 0xe8e8e8 });
         [-0.2, -0.02, 0.16].forEach(function(off){
           var ribF = new THREE.Mesh(new THREE.BoxGeometry(torsoW * 0.8, 0.07, 0.03), ribMat);
@@ -10958,7 +11124,7 @@
         var gemRing = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.02, 8, 20),
           new THREE.MeshLambertMaterial({ color: 0xe8e8e8 }));
         gemRing.position.set(0, torsoY + 0.02, torsoD / 2 + 0.05); grp.add(gemRing);
-        if (!headless){
+        if (kbHead && !headless){
           /* horns: two large curved black horns rising from the head, cyan tips */
           [-1, 1].forEach(function(sd){
             var horn = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.55, 10),
@@ -10985,13 +11151,16 @@
             var trimS = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.62, 0.06), trimMat);
             trimS.position.set(tx2, 0, 0.32); headPivot.add(trimS);
           });
-          /* dark-purple hooded cape with white trim, over the shoulders */
-          var hood = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.2, 0.72),
-            new THREE.MeshLambertMaterial({ color: 0x3a2358 }));
-          hood.position.set(0, torsoY + torsoH / 2 - 0.02, 0); grp.add(hood);
-          var hoodTrim = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.05, 0.74), trimMat);
-          hoodTrim.position.set(0, torsoY + torsoH / 2 - 0.13, 0); grp.add(hoodTrim);
         }
+        /* dark-purple hooded cape with white trim, over the shoulders —
+           .46: the hood belongs to the TORSO piece (this block only runs
+           for a Korblox torso); the horns + helmet above belong to the head */
+        var hoodTrimMat = new THREE.MeshLambertMaterial({ color: 0xe8e8e8 });
+        var hood = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.2, 0.72),
+          new THREE.MeshLambertMaterial({ color: 0x3a2358 }));
+        hood.position.set(0, torsoY + torsoH / 2 - 0.02, 0); grp.add(hood);
+        var hoodTrim = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.05, 0.74), hoodTrimMat);
+        hoodTrim.position.set(0, torsoY + torsoH / 2 - 0.13, 0); grp.add(hoodTrim);
         /* tattered maroon cape hanging behind, pointed/tattered bottom edge */
         var capeMat = new THREE.MeshLambertMaterial({ color: 0x7a2436 });
         var capeTop = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.9, 0.06), capeMat);
@@ -11027,7 +11196,7 @@
             wrap.position.set(0, 0.28, 0); headPivot.add(wrap);
           }
         }
-        if (!korblox){
+        if (!kbTorso){
           if (BP.torso === "skeleton"){
             [-0.14, 0.04, 0.2].forEach(function(off){
               var rb = new THREE.Mesh(new THREE.BoxGeometry(torsoW * 0.7, 0.06, 0.03), new THREE.MeshLambertMaterial({ color: 0xffffff }));
@@ -11065,7 +11234,7 @@
       })();
       /* T-Shirt: a flat decal patch on the torso front (over a shirt) */
       var tsDef = tshirtById(look.tshirt || "none");
-      if (!korblox && tsDef && (tsDef.decal || tsDef.img)){
+      if (!kbTorso && tsDef && (tsDef.decal || tsDef.img)){
         var tee = new THREE.Mesh(new THREE.PlaneGeometry(0.68, 0.68),
           new THREE.MeshBasicMaterial({ map: tshirtTexture(tsDef), transparent:true }));
         tee.position.set(0, torsoY + 0.02, torsoD/2 + 0.013);
@@ -13545,7 +13714,15 @@
         if (P && P.arena && !P.paused){ P.arena.firing = true; if (P.arena.cool <= 0) tryShoot(); }
         if (P && P.mm && !P.paused && e.pointerType === "mouse"){ P.mm.firing = true; mmAttack(); }
         if (P && P.rivals && !P.paused && e.pointerType === "mouse"){ P.rivals.firing = true; if (P.rivals.cool <= 0) rivalsTryShoot(); }
-        if (P && P.dad && !P.paused && e.pointerType === "mouse" && e.button === 0) P.dad.clickHeld = true; /* .45: holding click works a Dad job station, like holding E */
+        if (P && P.dad && !P.paused && (e.pointerType !== "mouse" || e.button === 0)){
+          /* .46 play-test fix: ANY press on the canvas holds work (the .45
+             code only listened to the mouse, so touch/pen/automated holds
+             never registered), and pressing a job station's marker targets
+             that job directly */
+          P.dad.clickHeld = true;
+          var dj46 = dadPickJob46(e, canvas);
+          if (dj46) P.dad.clickJob = dj46;
+        }
       };
       canvas.onpointermove = function(e){
         if (dragId !== e.pointerId || !P || P.pointerLocked) return;
@@ -13559,7 +13736,7 @@
         if (P && P.arena) P.arena.firing = false;
         if (P && P.mm) P.mm.firing = false;
         if (P && P.rivals) P.rivals.firing = false;
-        if (P && P.dad) P.dad.clickHeld = false;
+        if (P && P.dad){ P.dad.clickHeld = false; P.dad.clickJob = null; }
         /* .23: a quick click/tap that wasn't a camera drag uses your gear —
            except in Arena / Murder Mystery, where the click already fires
            the mode's own weapon (F still swings your gear there).
@@ -13857,6 +14034,48 @@
              pz + hw > p.z - ex.hz && pz - hw < p.z + ex.hz &&
              py < p.y + p.sy/2 && py + h > p.y - p.sy/2;
     }
+    /* .46: headroom check for the dad-mode step assist in moveAxis — the
+       player may only step up onto a part if they FIT standing on top of
+       it (no wall, lintel or ceiling in the way at the new height). */
+    function dadStepUp46(step){
+      var top = step.y + step.sy/2;
+      for (var i = 0; i < P.colliders.length; i++){
+        var q = P.colliders[i];
+        if (q === step || q.behavior === "coin") continue;
+        if (aabbHit(P.px, top, P.pz, q)) return false;
+      }
+      return true;
+    }
+    /* .46: keep the third-person camera out of solid geometry — walk the
+       head-to-camera segment and stop at the last point that isn't inside
+       a collider (inflated a touch), so pushing against a wall pulls the
+       camera in toward the player instead of clipping inside the wall
+       and filling the screen with wall color. Behavior parts (coins,
+       checkpoints, lava…) and Can-Collide-off parts never block it. */
+    function camBlocked46(x, y, z){
+      for (var i = 0; i < P.colliders.length; i++){
+        var p = P.colliders[i];
+        if (p.behavior || p.canCollide === false) continue;
+        var ex = partExtents(p), m = 0.32;
+        if (x > p.x - ex.hx - m && x < p.x + ex.hx + m && z > p.z - ex.hz - m && z < p.z + ex.hz + m &&
+            y > p.y - p.sy/2 - m && y < p.y + p.sy/2 + m) return true;
+      }
+      return false;
+    }
+    function clampCam46(hx, hy, hz, tx, ty, tz){
+      var dx = tx - hx, dy = ty - hy, dz = tz - hz;
+      var dist = Math.hypot(dx, dy, dz);
+      if (dist < 0.001) return { x: tx, y: ty, z: tz };
+      var steps = Math.max(2, Math.ceil(dist / 0.3));
+      var lx = hx, ly = hy, lz = hz;
+      for (var s = 1; s <= steps; s++){
+        var f = s / steps;
+        var x = hx + dx * f, y = hy + dy * f, z = hz + dz * f;
+        if (camBlocked46(x, y, z)) break;
+        lx = x; ly = y; lz = z;
+      }
+      return { x: lx, y: ly, z: lz };
+    }
     function moveAxis(axis, amt){
       if (axis === "x") P.px += amt; else if (axis === "z") P.pz += amt; else P.py += amt;
       for (var i=0;i<P.colliders.length;i++){
@@ -13875,6 +14094,12 @@
             if (p.behavior === "bounce"){ P.py = p.y + p.sy/2; P.vy = 17; P.grounded = false; }
             else { P.py = p.y + p.sy/2; P.vy = 0; P.grounded = true; P.groundPart = p; }
           } else { P.py = p.y - p.sy/2 - 1.9; P.vy = Math.min(P.vy, 0); }
+        } else if (P.game && P.game.mode === "dad" && P.vy <= 0.01 && (p.y + p.sy/2) - P.py > 0.001 && (p.y + p.sy/2) - P.py <= 0.56 && dadStepUp46(p)){
+          /* .46 (Impress Your Dad only): a low step — a stair tread, the
+             porch edge, the path slab — is walked UP instead of blocking.
+             Every other game keeps the classic bump-into-it physics, and
+             the movement math in playLoop is untouched. */
+          P.py = p.y + p.sy/2;
         } else if (axis === "x"){ var exx = partExtents(p); P.px = amt > 0 ? p.x - exx.hx - 0.39 : p.x + exx.hx + 0.39; }
         else { var exz = partExtents(p); P.pz = amt > 0 ? p.z - exz.hz - 0.39 : p.z + exz.hz + 0.39; }
       }
@@ -14117,7 +14342,11 @@
         var cx = P.px - Math.sin(P.yaw) * Math.cos(P.pitch) * cd;
         var cz = P.pz - Math.cos(P.yaw) * Math.cos(P.pitch) * cd;
         var cy = P.py + 1.6 + Math.sin(P.pitch) * cd;
-        P.cam.position.set(cx, Math.max(cy, P.py + 1.2), cz);
+        /* .46: clamp the camera against solid parts so it never sits
+           inside a wall (the disaster shake below still applies after) */
+        var camPt46 = cd > 1.2 ? clampCam46(P.px, P.py + 1.7, P.pz, cx, Math.max(cy, P.py + 1.2), cz)
+                               : { x: cx, y: Math.max(cy, P.py + 1.2), z: cz };
+        P.cam.position.set(camPt46.x, camPt46.y, camPt46.z);
         if (P.disaster && P.disaster.shaking){ P.cam.position.x += (Math.random() - 0.5) * 0.55; P.cam.position.y += (Math.random() - 0.5) * 0.45; }
         P.cam.lookAt(P.px, P.py + 1.7, P.pz);
       }
@@ -15247,11 +15476,15 @@
       { id:"trash",     name:"Take Out the Trash",  icon:"🗑️", short:"Trash",     x:25.4,  z:5.8,   work:4, approval:40, expire:55 },
       { id:"mow",       name:"Mow the Lawn",        icon:"🌱", short:"Mow",       x:8,     z:18,    work:6, approval:55, expire:70 },
       { id:"car",       name:"Fix the Car",         icon:"🚗", short:"Car",       x:26.8,  z:-6,    work:7, approval:70, expire:80 },
-      { id:"leak",      name:"Fix the Leak",        icon:"🔧", short:"Leak",      x:-17.4, z:-18.8, work:5, approval:50, expire:60 },
+      { id:"leak",      name:"Fix the Leak",        icon:"🔧", short:"Leak",      x:-6,    z:-30.9, work:5, approval:50, expire:60 },
       { id:"birdhouse", name:"Build a Birdhouse",   icon:"🐦", short:"Birdhouse", x:-18.6, z:4,     work:8, approval:80, expire:90 },
       { id:"grill",     name:"Grill the Burgers",   icon:"🍔", short:"Grill",     x:7,     z:-9.5,  work:5, approval:55, expire:65 },
       { id:"fence",     name:"Mend the Fence",      icon:"🪵", short:"Fence",     x:-14,   z:36.6,  work:6, approval:60, expire:75 },
-      { id:"weeds",     name:"Weed the Garden",     icon:"🌿", short:"Weeds",     x:-30,   z:14,    work:5, approval:45, expire:60 }
+      { id:"weeds",     name:"Weed the Garden",     icon:"🌿", short:"Weeds",     x:-30,   z:14,    work:5, approval:45, expire:60 },
+      /* .46: the three indoor jobs — same system, inside the house */
+      { id:"dishes",    name:"Wash the Dishes",     icon:"🍽️", short:"Dishes",    x:-13,   z:-27.9, work:5, approval:50, expire:60, indoor:true },
+      { id:"vacuum",    name:"Vacuum the Living Room", icon:"🧹", short:"Vacuum", x:5.5,   z:-19.7, work:6, approval:55, expire:70, indoor:true },
+      { id:"laundry",   name:"Do the Laundry",      icon:"🧺", short:"Laundry",   x:-14.6, z:-19.4, work:5, approval:50, expire:60, indoor:true }
     ];
     var DAD_TOOLS = [
       { at:100, id:"gloves", name:"🧤 Work Gloves",   line:"Here — my work gloves. You'll get more done with those." },
@@ -15316,9 +15549,33 @@
       );
       tring.rotation.x = -Math.PI / 2; tring.position.y = 1.12; grp.add(tring);
       var lab = labelSprite(def.icon + " " + def.short); lab.position.y = 3.2; grp.add(lab);
+      /* .46 play-test fix: a floating "Hold E" prompt over the station
+         (updateDad shows it while the player is near) and a fat invisible
+         click cylinder — pressing the station itself starts work, not
+         just pressing somewhere on the screen */
+      var prm = labelSprite("🖐️ Hold E to work!"); prm.position.y = 2.35; prm.visible = false; grp.add(prm);
+      var hit = new THREE.Mesh(new THREE.CylinderGeometry(2.1, 2.1, 3.6, 10),
+        new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, colorWrite: false }));
+      hit.position.y = 1.8; grp.add(hit);
       P.scene.add(grp);
-      D.jobs.push({ def: def, timeLeft: def.expire, prog: 0, grp: grp, ring: ring, timerRing: tring, phase: Math.random() * 7, touched: false });
+      var job46 = { def: def, timeLeft: def.expire, prog: 0, grp: grp, ring: ring, timerRing: tring, phase: Math.random() * 7, touched: false, prompt: prm, hitMesh: hit };
+      hit.userData.dadJob = job46;
+      D.jobs.push(job46);
       chatSys("🧔 Dad wants: " + def.icon + " " + def.name + " — " + def.expire + "s on the clock!");
+    }
+    /* .46: raycast a screen press against the active job stations' hit
+       cylinders — returns the job that was pressed, if any */
+    var dadRay46 = null;
+    function dadPickJob46(e, canvas){
+      var D = P.dad; if (!D || !D.jobs.length || !P.cam) return null;
+      var r = canvas.getBoundingClientRect();
+      if (!dadRay46) dadRay46 = new THREE.Raycaster();
+      var v = new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+      dadRay46.setFromCamera(v, P.cam);
+      var meshes = [];
+      D.jobs.forEach(function(j){ if (j.hitMesh) meshes.push(j.hitMesh); });
+      var hits = dadRay46.intersectObjects(meshes, false);
+      return hits.length ? (hits[0].object.userData.dadJob || null) : null;
     }
     function dadRemoveJob(job){
       var D = P.dad; if (!D) return;
@@ -15420,9 +15677,9 @@
       var D = P.dad; if (!D) return;
       D.jobs.slice().forEach(function(j){ dadRemoveJob(j); });
       D.approval = 0; D.sighs = 0; D.streak = 0; D.mult = 1; D.dayT = 240; D.over = false;
-      D.toolsUnlocked = {}; D.workMult = 1; D.jobsDone = 0; D.jobSpawnT = 0; D.workTarget = null;
-      D.dadState = "sit"; D.dadWait = 14;
-      P.bots.forEach(function(b){ D.botApproval[b.def.name] = 0; b.dadJob = null; });
+      D.toolsUnlocked = {}; D.workMult = 1; D.jobsDone = 0; D.jobSpawnT = 0; D.workTarget = null; D.workToggle = false; D.clickJob = null;
+      D.dadState = "sit"; D.dadWait = 14; D.dadWp = null;
+      P.bots.forEach(function(b){ D.botApproval[b.def.name] = 0; b.dadJob = null; b.dadWp = null; });
       dadSpawnJob(); dadSpawnJob();
       dadSetMood(true);
       dadSay("Alright — new day. Show me what you've got.");
@@ -15461,6 +15718,10 @@
       h += '<div class="sb-row"><span>⏱ Day left</span><b>' + fmtTime(Math.max(0, Math.ceil(D.dayT))) + "</b></div>";
       $("dadBoard").innerHTML = h;
     }
+    /* .46: spots inside the house Dad patrols too (living room, kitchen,
+       front hall) — he routes through the front door both ways */
+    var DAD_HOME_SPOTS = [ [8,-21.5],[-10,-26],[0,-20.5] ];
+    function dadInside46(x, z){ return Math.abs(x) < 17 && z < -17 && z > -30.5; }
     function dadAnimateNpc(dt){
       var D = P.dad; if (!D || !D.dadMesh) return;
       var dm = D.dadMesh, db = D.dadBot;
@@ -15469,14 +15730,22 @@
         dm.position.set(DAD_SEAT.x, DAD_SEAT.y, DAD_SEAT.z);
         dm.rotation.set(-0.12, 0, 0);
         if (!D.over && D.dadWait <= 0){
-          var sp = DAD_YARD_SPOTS[Math.floor(Math.random() * DAD_YARD_SPOTS.length)];
+          var indoor46 = Math.random() < 0.4;
+          var sp = indoor46 ? DAD_HOME_SPOTS[Math.floor(Math.random() * DAD_HOME_SPOTS.length)]
+                            : DAD_YARD_SPOTS[Math.floor(Math.random() * DAD_YARD_SPOTS.length)];
           D.dadSpot = sp; D.dadState = "out";
+          D.dadWp = indoor46 ? [{ x:0, z:-13.5 }, { x:0, z:-19.5 }] : null;
           db.x = DAD_SEAT.x; db.z = -8.6; db.y = 1; db.tx = sp[0]; db.tz = sp[1];
           dm.position.set(db.x, 1, db.z); dm.rotation.set(0, 0, 0);
         }
         return;
       }
       if (D.dadState === "out"){
+        if (D.dadWp && D.dadWp.length){
+          var w1 = D.dadWp[0];
+          if (mmMoveBot(db, w1.x, w1.z, 4.6, dt) < 0.9) D.dadWp.shift();
+          return;
+        }
         var d1 = mmMoveBot(db, D.dadSpot[0], D.dadSpot[1], 4.6, dt);
         if (d1 < 0.7){ D.dadState = "watch"; D.dadWait = 3.5; }
         return;
@@ -15489,6 +15758,12 @@
         return;
       }
       if (D.dadState === "back"){
+        if (dadInside46(db.x, db.z) && !D.dadWp) D.dadWp = [{ x:0, z:-19.5 }, { x:0, z:-13.5 }];
+        if (D.dadWp && D.dadWp.length){
+          var w2 = D.dadWp[0];
+          if (mmMoveBot(db, w2.x, w2.z, 4.6, dt) < 0.9) D.dadWp.shift();
+          return;
+        }
         var d2 = mmMoveBot(db, DAD_SEAT.x, -8.6, 4.6, dt);
         if (d2 < 0.7){ D.dadState = "sit"; D.dadWait = 16 + Math.random() * 10; }
         return;
@@ -15501,6 +15776,8 @@
         toolsUnlocked: {}, workMult: 1, botApproval: {}, jobsDone: 0,
         dadMesh: null, dadBot: null, dadMood: "", dadMoodSprite: null, dadBubble: null, dadBubbleT: 0,
         dadState: "sit", dadWait: 14, dadSpot: null, boardT: 0, msgT: 0,
+        dadWp: null, roofMeshes: null, upMeshes: null, roofVis: true, upVis: true, /* .46: indoor patrol route + dollhouse roof hiding */
+        workToggle: false, eWasDown: false, clickJob: null, actTap46: false, /* .46: tap-to-toggle work + click-targeted job */
         clickHeld: false, actHeld: false
       };
       var D = P.dad;
@@ -15513,8 +15790,31 @@
       dm.rotation.set(-0.12, 0, 0);
       D.dadMesh = dm;
       D.dadBot = { def: dadDef, mesh: dm, x: DAD_SEAT.x, z: DAD_SEAT.z, y: 1, tx: DAD_SEAT.x, tz: DAD_SEAT.z, wait: 0, bubble: null, bubbleT: 0, faceYaw: 0, phase: 0 };
+      /* .46: collect the tagged house meshes (roof / upper story) for the
+         dollhouse hiding in updateDad, and hang two warm lights inside */
+      D.roofMeshes = []; D.upMeshes = [];
+      scene.traverse(function(o){
+        if (o.userData && o.userData.part && o.userData.part.tag46 === "roof") D.roofMeshes.push(o);
+        else if (o.userData && o.userData.part && o.userData.part.tag46 === "up") D.upMeshes.push(o);
+      });
+      [[0, 4.2, -23.5], [-6, 8.4, -23.5]].forEach(function(lp){
+        var pl = new THREE.PointLight(0xffc98a, 0.85, 30);
+        pl.position.set(lp[0], lp[1], lp[2]); scene.add(pl);
+      });
+      /* .46 play-test fix: avatars in Dad mode stand solidly ON the ground
+         with opaque, fully visible legs and feet — scrub any transparency
+         a body material may have picked up (a death-fade clone from an
+         earlier fall can leave a mesh see-through) off the player, the
+         bots and Dad. Face / T-shirt planes are MeshBasicMaterial, not
+         Lambert, so their real alpha is untouched. */
+      [avatar, dm].concat(bots.map(function(b){ return b.mesh; })).forEach(function(root){
+        if (!root || !root.traverse) return;
+        root.traverse(function(m){
+          if (m.isMesh && m.material && m.material.isMeshLambertMaterial){ m.material.transparent = false; m.material.opacity = 1; }
+        });
+      });
       dadSetMood(true);
-      bots.forEach(function(b){ D.botApproval[b.def.name] = 0; b.dadJob = null; b.y = 1; });
+      bots.forEach(function(b){ D.botApproval[b.def.name] = 0; b.dadJob = null; b.dadWp = null; b.y = 1; });
       dadSpawnJob(); dadSpawnJob();
       renderDadBoard(); renderDadJobs(); renderDadHud();
       dadSay("Hmph. Let's see you do something besides staring at that screen today.");
@@ -15523,6 +15823,15 @@
       var D = P.dad; if (!D) return;
       var t = performance.now() / 1000;
       if (D.msgT > 0){ D.msgT -= dt; if (D.msgT <= 0) $("dadMsg").hidden = true; }
+      /* .46: dollhouse view — the camera has no collision of its own, so
+         while the player is inside the house the roof hides; on the
+         ground floor the whole upper story hides too, and the room the
+         player is standing in is always visible. Outside, all is back. */
+      var inHouse46 = Math.abs(P.px) < 17.4 && P.pz < -16.2 && P.pz > -30.8;
+      var roofVis46 = !inHouse46;
+      var upVis46 = !(inHouse46 && P.py < 3.4);
+      if (D.roofMeshes && D.roofVis !== roofVis46){ D.roofVis = roofVis46; D.roofMeshes.forEach(function(m){ m.visible = roofVis46; }); }
+      if (D.upMeshes && D.upVis !== upVis46){ D.upVis = upVis46; D.upMeshes.forEach(function(m){ m.visible = upVis46; }); }
       /* speech bubbles fade (Dad's here; the bots' too — the generic bot
          loop in playLoop skips dad mode, so updateDad owns them) */
       if (D.dadBubbleT > 0){ D.dadBubbleT -= dt; if (D.dadBubbleT <= 0 && D.dadBubble){ D.dadMesh.remove(D.dadBubble); D.dadBubble = null; } }
@@ -15541,6 +15850,7 @@
       });
       if (D.over){
         dadAnimateNpc(dt);
+        var prOver46 = $("dadPrompt"); if (prOver46) prOver46.hidden = true; /* .46: no work prompt over the end-of-day banner */
         D.boardT -= dt; if (D.boardT <= 0){ D.boardT = 0.25; renderDadBoard(); renderDadHud(); }
         /* "Keep playing" just hides the banner — a hidden banner over a
            finished day means start a fresh one */
@@ -15567,22 +15877,58 @@
         if (j.timeLeft <= 0) dadExpireJob(j);
       });
       if (D.over) return;
-      /* ---- the player works: near a station + E / held click / touch E ---- */
+      /* ---- the player works: near a station + hold E / hold click /
+         hold touch-E — or TAP E once to toggle working on and off (.46,
+         for players who can't hold a key down) ---- */
       var near = dadNearestJob(3.5);
-      var holding = !!keys["KeyE"] || D.clickHeld || D.actHeld;
+      var target46 = near;
+      if (D.clickHeld && D.clickJob && D.jobs.indexOf(D.clickJob) >= 0 &&
+          Math.hypot(P.px - D.clickJob.def.x, P.pz - D.clickJob.def.z) < 4.5) target46 = D.clickJob;
+      var eDown46 = !!keys["KeyE"];
+      if ((eDown46 && !D.eWasDown) || D.actTap46){ if (target46) D.workToggle = !D.workToggle; }
+      D.eWasDown = eDown46; D.actTap46 = false;
+      if (!target46) D.workToggle = false;
+      var holding = eDown46 || D.clickHeld || D.actHeld || D.workToggle;
       D.workTarget = null;
-      if (near && holding){
-        D.workTarget = near; near.touched = true;
-        near.prog += dt * D.workMult * (hasPass("impress-dad", "power-tools") ? 1.5 : 1) / near.def.work;
-        if (near.prog >= 1) dadCompleteJob(near, null);
+      if (target46 && holding){
+        D.workTarget = target46; target46.touched = true;
+        target46.prog += dt * D.workMult * (hasPass("impress-dad", "power-tools") ? 1.5 : 1) / target46.def.work;
+        if (target46.prog >= 1){ D.workToggle = false; dadCompleteJob(target46, null); }
       }
+      /* .46: the prompts — a gold HUD banner + the station's floating
+         label — whenever the player is near a job and not already working */
+      var prEl = $("dadPrompt");
+      if (prEl){
+        if (target46 && !D.workTarget && !D.over){
+          prEl.hidden = false;
+          prEl.textContent = "🖐️ Hold E (or tap E) to work: " + target46.def.icon + " " + target46.def.name;
+        } else if (D.workTarget && D.workToggle){
+          prEl.hidden = false;
+          prEl.textContent = "🔨 Working… tap E to stop";
+        } else prEl.hidden = true;
+      }
+      D.jobs.forEach(function(j){ if (j.prompt) j.prompt.visible = (j === target46 && !D.workTarget && !D.over); });
       if (D.over) return;
       /* ---- the bots do jobs too, for their own approval ---- */
       P.bots.forEach(function(b){
         if (D.over) return;
-        if (!b.dadJob || D.jobs.indexOf(b.dadJob) < 0)
+        if (!b.dadJob || D.jobs.indexOf(b.dadJob) < 0){
           b.dadJob = D.jobs.length ? D.jobs[Math.floor(Math.random() * D.jobs.length)] : null;
+          b.dadWp = null;
+        }
         var j = b.dadJob; if (!j) return;
+        /* .46: if the job is on the other side of the house wall, route
+           through the front door first — bots walk straight lines and
+           would otherwise hug the wall until the job expires */
+        var bIn46 = dadInside46(b.x, b.z), jIn46 = !!j.def.indoor;
+        if (bIn46 !== jIn46 && !b.dadWp)
+          b.dadWp = bIn46 ? [{ x:0, z:-19.5 }, { x:0, z:-13.5 }] : [{ x:0, z:-13.5 }, { x:0, z:-19.5 }];
+        if (b.dadWp && b.dadWp.length){
+          var bw46 = b.dadWp[0];
+          if (mmMoveBot(b, bw46.x, bw46.z, 5.2, dt) < 0.9) b.dadWp.shift();
+          return;
+        }
+        if (bIn46 === jIn46) b.dadWp = null;
         var dx = j.def.x - b.x, dz = j.def.z - b.z, dist = Math.hypot(dx, dz);
         if (dist >= 2.4){ mmMoveBot(b, j.def.x, j.def.z, 5.2, dt); return; }
         b.faceYaw = Math.atan2(dx, dz);
@@ -20614,27 +20960,40 @@
         { axis:"z", color:0x0b7fd4, dir:new THREE.Vector3(0, 0, 1) }
       ];
       var reach = Math.max(p.sx, p.sy, p.sz) / 2;
+      /* .46: much easier to grab — thicker shafts, bigger cone tips, and a
+         fat INVISIBLE hit cylinder around each arrow (in E.arrowMeshes,
+         so pickArrow finds it first) that forgives clicks landing near
+         the arrow instead of exactly on it. The whole gizmo also scales
+         up: a bit everywhere, more on touch / small screens. Drag math,
+         axis locking and the 0.5 snap are untouched. */
+      var coarse46 = (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) || ("ontouchstart" in window && window.innerWidth < 900);
+      grp.scale.setScalar(coarse46 || window.innerWidth < 760 ? 1.65 : 1.3);
+      var hitMat46 = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, colorWrite: false, side: THREE.DoubleSide });
       defs.forEach(function(d){
         var mat = new THREE.MeshBasicMaterial({ color: d.color });
         var shaftLen = reach + 1.9;
-        var shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, shaftLen, 10), mat);
+        var shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, shaftLen, 10), mat);
         shaft.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.dir);
         shaft.position.copy(d.dir).multiplyScalar(shaftLen / 2);
         shaft.userData.arrowAxis = d.axis;
-        var tip = new THREE.Mesh(new THREE.ConeGeometry(0.3, 0.85, 12), mat);
+        var tip = new THREE.Mesh(new THREE.ConeGeometry(0.5, 1.15, 12), mat);
         tip.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.dir);
-        tip.position.copy(d.dir).multiplyScalar(shaftLen + 0.42);
+        tip.position.copy(d.dir).multiplyScalar(shaftLen + 0.55);
         tip.userData.arrowAxis = d.axis;
-        var tail = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 1.1, 10), mat);
+        var tail = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 1.1, 10), mat);
         tail.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.dir);
         tail.position.copy(d.dir).multiplyScalar(-0.55);
         tail.userData.arrowAxis = d.axis;
-        var tip2 = new THREE.Mesh(new THREE.ConeGeometry(0.3, 0.85, 12), mat);
+        var tip2 = new THREE.Mesh(new THREE.ConeGeometry(0.5, 1.15, 12), mat);
         tip2.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), d.dir);
-        tip2.position.copy(d.dir).multiplyScalar(-(1.1 + 0.42));
+        tip2.position.copy(d.dir).multiplyScalar(-(1.1 + 0.55));
         tip2.userData.arrowAxis = d.axis;
-        grp.add(shaft, tip, tail, tip2);
-        E.arrowMeshes.push(shaft, tip, tail, tip2);
+        var hit = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, shaftLen + 3.4, 8), hitMat46);
+        hit.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.dir);
+        hit.position.copy(d.dir).multiplyScalar((shaftLen - 1.1) / 2);
+        hit.userData.arrowAxis = d.axis;
+        grp.add(shaft, tip, tail, tip2, hit);
+        E.arrowMeshes.push(shaft, tip, tail, tip2, hit);
       });
       grp.position.set(p.x, p.y, p.z);
       E.scene.add(grp);
