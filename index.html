@@ -962,7 +962,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.52</p>
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.53</p>
         </div>
       </div>
     </section>
@@ -1021,7 +1021,7 @@
           <div id="guestBanner" hidden style="background:#2a2110;border:1.5px solid #8a6d1f;color:var(--gold-ink);border-radius:12px;padding:.85rem 1.1rem;margin-bottom:1rem;font-weight:700;line-height:1.5;gap:.8rem;align-items:center;flex-wrap:wrap"><span style="flex:1;min-width:220px">👋 You're playing as a <b>guest</b> — your progress saves on this device. Use a Save Code or carry link (in Settings) to move it to another Blox link, or sign in to carry it everywhere automatically. Nothing is lost — your account is exactly where you left it.</span><button class="btn btn-gold sm" id="btnGuestSignIn" type="button">Sign in with Google</button></div>
           <div class="greet">
             <h1>Hey, <span id="greetName">friend</span> 👋 — Jump into a game</h1>
-            <p>Eight worlds to play, and a studio to build your own.</p>
+            <p>20 games to play, and a studio to build your own.</p>
           </div>
           
           <div class="play-online" id="playOnlineWrap" hidden>
@@ -1538,7 +1538,7 @@
           <div class="place-grid" id="placeList"></div>
         </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.52</span></footer>
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.53</span></footer>
     </div>
 
     <!-- ======================= EDITOR ======================= -->
@@ -2447,7 +2447,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.52"; /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
+    window.BLOX_VERSION = "2026-11-30.53"; /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
        .49 Dad fixes (from the .47 live play-test): the staircase is unmissable now (red-carpet steps, handrail, runner rug, glowing newel, floating STAIRS sign), the laundry doorway is widened to 2.8 with the washer + dryer facing it, and the camera raises over furniture / fades occluders / only hides the avatar inside-the-head close instead of filling the screen with wall.
        .49 99 Nights fixes: bot rescues are paced (player finds a site first, or one bot rescue per day from day 2), rescued children's tags say HOME SAFE, holding E by a pine chops it down (with the chop prompt + progress), chop power respects axe/class again, owls are repelled by firelight, and the 99 Nights byline reads BLOX on the card and the detail page alike.
        .49 Blade Ball fixes (from the .48 live play-test): the block window is widened and a block pressed while the ball closes in stays live until it arrives (deflect verified end-to-end), the Block READY pill is a real clickable button on desktop, a player elimination no longer ends the round — in Solo Practice the round ends there and the eliminated player returns to the lobby instead of auto-starting the next round; the winner is named in chat + banner with +10 Coins to the winning player/team.
@@ -2460,17 +2460,34 @@
        game HUD (and, throttled, one chat line) so a failure is SEEN instead
        of a silent black canvas. Everything here is guarded so the reporter
        itself can never throw. */
-    var lastPlayErr40 = "", lastPlayErr40At = 0;
+    var lastPlayErr40 = "", lastPlayErr40At = 0, lastPlayErr40GameT = -1e9;
     function reportPlayErr40(msg){
       try {
         msg = String(msg == null ? "unknown error" : msg);
         var el = document.getElementById("playErr");
         if (el){ el.textContent = "⚠ " + msg; el.hidden = false; }
         var now = Date.now();
+        if (typeof P !== "undefined" && P && isFinite(P.time)) lastPlayErr40GameT = P.time;
         if (msg !== lastPlayErr40 || now - lastPlayErr40At > 30000){
           lastPlayErr40 = msg; lastPlayErr40At = now;
           try { if (typeof chatSys === "function") chatSys("⚠ " + msg); } catch(e2){}
         }
+      } catch(e){}
+    }
+    /* .53: a recovered error must not leave the red banner up forever —
+       the node-harvest error was one bad frame per gather, but the banner
+       stayed for the rest of the run. playLoop calls this after a clean
+       frame; the banner only drops once 5 game-seconds have passed with no
+       new error (or game time jumps back, i.e. a fresh run), so a
+       genuinely recurring error keeps showing. */
+    function clearPlayErr40(){
+      try {
+        if (!lastPlayErr40) return;
+        var gt = (typeof P !== "undefined" && P && isFinite(P.time)) ? P.time : -1e9;
+        if (gt >= lastPlayErr40GameT && gt - lastPlayErr40GameT <= 5) return;
+        lastPlayErr40 = "";
+        var el = document.getElementById("playErr");
+        if (el){ el.textContent = ""; el.hidden = true; }
       } catch(e){}
     }
     /* .40: catch-all for uncaught errors, installed before Firebase init —
@@ -4546,18 +4563,26 @@
          runner rug leads in from the living room, a glowing newel ball
          marks the bottom step, and initDad hangs a floating STAIRS sign
          over the base. The rail is decor (canCollide=false) so it can
-         never block the climb or the step-assist headroom check. ---- */
+         never block the climb or the step-assist headroom check.
+         .53: the steps are NARROWED (x 14.5..17.5, centre 16.0, sx 3.0 —
+         was 13.3..17.5): the old west edge sat flush with the upstairs
+         slab's east edge (x 13.3), so any climb line west of 13.68 had
+         its head under the slab from step 3 up and dadStepUp46 denied
+         every step — the .52 tester stuck at step 2 / wedged under the
+         slab. Now the lowest px that can touch a step (14.12) clears
+         the slab edge (13.68) by 0.44, and the rug/newel/rail move east
+         with the steps so the signage points at the real climb line. ---- */
       for (var si = 0; si < 8; si++){
         var sTop = 1.59 + si * 0.53;
-        HB(15.4, (sTop + 0.9) / 2, -20.6 - si * 1.15, 4.2, sTop - 0.9, 1.25, si % 2 ? "#b3402f" : "#a53527");
+        HB(16.0, (sTop + 0.9) / 2, -20.6 - si * 1.15, 3.0, sTop - 0.9, 1.25, si % 2 ? "#b3402f" : "#a53527"); /* .53: sx 4.2 -> 3.0, centre 15.4 -> 16.0 — steps x 14.5..17.5, clear of the upstairs slab edge (see comment above) */
         if (si < 6){
-          HN(13.15, sTop + 0.5, -20.6 - si * 1.15, 0.18, 1.0, 0.18, "#7a4a21");       /* rail post */
-          HN(13.15, sTop + 1.03, -20.6 - si * 1.15, 0.16, 0.14, 1.3, "#8a5a2b");      /* rail segment */
+          HN(14.35, sTop + 0.5, -20.6 - si * 1.15, 0.18, 1.0, 0.18, "#7a4a21");       /* rail post (.53: was 13.15, on the steps' open west side) */
+          HN(14.35, sTop + 1.03, -20.6 - si * 1.15, 0.16, 0.14, 1.3, "#8a5a2b");      /* rail segment (.53: was 13.15) */
         }
       }
-      HN(13.1, 1.1, -19.7, 5.2, 0.06, 1.7, "#b3402f");                                 /* runner rug to the stair base */
-      HN(13.15, 1.6, -19.45, 0.24, 1.1, 0.24, "#7a4a21");                              /* newel post at the bottom step */
-      var stairGlow49 = mkPart("ball", 13.15, 2.5, -19.45, { sx:0.55, sy:0.55, sz:0.55, color:"#ffd34d" });
+      HN(15.0, 1.1, -19.7, 4.6, 0.06, 1.7, "#b3402f");                                 /* runner rug to the stair base (.53: was centred 13.1 — dead centre of the old trap band; now centred on the climb line) */
+      HN(14.35, 1.6, -19.45, 0.24, 1.1, 0.24, "#7a4a21");                              /* newel post at the bottom step (.53: was 13.15) */
+      var stairGlow49 = mkPart("ball", 14.35, 2.5, -19.45, { sx:0.55, sy:0.55, sz:0.55, color:"#ffd34d" }); /* .53: was 13.15 */
       stairGlow49.material = "neon"; stairGlow49.canCollide = false; parts.push(stairGlow49); /* glowing newel ball */
       /* ---- upper floor slab (top 5.3) with the stairwell opening ---- */
       HT("up", -2.1, 5.12, -23.6, 30.8, 0.35, 12.2, "#a87f4f");                         /* main slab, x -17.5..13.3 */
@@ -4593,7 +4618,7 @@
          downstairs, which is what the .49 tester kept hitting). */
       HNT("up", 2, 5.32, -25.4, 0.9, 0.05, 2.6, "#e56bb1");                            /* .50: bedroom door threshold */
       HNT("up", 10.4, 5.32, -21, 2.6, 0.05, 0.9, "#39c2e8");                           /* .50: bathroom door threshold */
-      HNT("up", 9, 5.36, -28.5, 10, 0.06, 1.6, "#b3402f");                              /* .50: landing runner, top step west into the hall */
+      HNT("up", 9.25, 5.36, -28.5, 10.5, 0.06, 1.6, "#b3402f");                         /* .50: landing runner, top step west into the hall (.53: east end now meets the narrowed top step at x 14.5) */
       HT("up", 7.5, 5.9, -29.2, 2.4, 1.1, 0.9, "#8a5a2b");                              /* .47: hall console table against the back wall */
       HNT("up", 0, 5.46, -29.62, 34.6, 0.32, 0.12, "#ffffff"); HNT("up", 2.32, 5.46, -23.6, 0.12, 0.32, 12, "#ffffff");
       /* ---- roof (hidden from inside) + chimney ---- */
@@ -4709,8 +4734,8 @@
       parts.push(mkPart("block", -18.6, 2.6, 4, { sx:1.4, sy:1.6, sz:1.4, color:"#c98a4b" }));
       parts.push(mkPart("block", -18.6, 3.6, 4, { sx:1.7, sy:0.4, sz:1.7, color:"#b3402f" }));
       /* ---- the grill, just off the porch ---- */
-      parts.push(mkPart("block", 7, 1.6, -9.5, { sx:2.2, sy:0.9, sz:1.4, color:"#23252b" }));
-      parts.push(mkPart("block", 7, 2.2, -9.5, { sx:2.2, sy:0.35, sz:1.4, color:"#39415a" }));
+      parts.push(mkPart("block", 11.5, 1.6, -9.5, { sx:2.2, sy:0.9, sz:1.4, color:"#23252b" })); /* .53: was x 7 — the grill spanned x 5.9..8.1 in front of the porch and blocked every W-only approach at x 6..7.5 (never reached the porch slab; only a sprint-jump cleared it). Now east of the porch span, still just off the porch. */
+      parts.push(mkPart("block", 11.5, 2.2, -9.5, { sx:2.2, sy:0.35, sz:1.4, color:"#39415a" }));
       /* ---- the mower, mid-lawn ---- */
       parts.push(mkPart("block", 8, 1.35, 18, { sx:1.8, sy:0.5, sz:2.4, color:"#c23b2e" }));
       parts.push(mkPart("ball", 7.3, 1.2, 17.2, { sx:0.7, sy:0.7, sz:0.7, color:"#23252b" }));
@@ -5993,7 +6018,11 @@
       var G = P.garden; if (!G || P.paused) return;
       var st = gardenState();
       var best = -1, bestD = 4.5 * 4.5;
-      for (var i = 0; i < st.plots; i++){
+      /* .53: scan ALL 24 plots, not just the owned ones — a locked front
+         (grey) plot must register too, so E on it answers with the locked
+         prompt instead of silently doing nothing. gardenPlotAction below
+         already handles the locked case. */
+      for (var i = 0; i < 24; i++){
         var pos = gardenPlotPos(i);
         var d = (P.px - pos.x) * (P.px - pos.x) + (P.pz - pos.z) * (P.pz - pos.z);
         if (d < bestD){ bestD = d; best = i; }
@@ -6020,7 +6049,7 @@
       var st = gardenState();
       var pl = st.plotState[i];
       if (!pl) return;
-      if (i >= st.plots){ gardenPrompt("🔒 Plot " + (i + 1) + " is locked — buy more plots (➕ Buy Plot) to farm it.", 3); return; }
+      if (i >= st.plots){ gardenPrompt("🔒 Plot " + (i + 1) + " is locked — ➕ Buy Plot costs " + gardenPlotCost() + " Sheckles (you have " + (st.sheckles || 0) + ").", 3); return; }
       if (pl.crop && pl.mature){ gardenHarvestPlot(i, false); return; }
       if (pl.crop){
         /* growing: water it if you own the can and have not yet */
@@ -6236,6 +6265,10 @@
         });
         h += "<div class=\"dad-job\"><span>🎉 " + gardenEvent().name + ": " + gardenEvent().desc + "</span></div>";
       }
+      /* .53: every panel gets an ✕ Close button — the Seed Shop (and Gear /
+         Eggs / Quests) could only be opened, never closed. gardenHudClick
+         handles data-gclose. */
+      h += "<div class=\"dad-job\"><button class=\"btn sm\" type=\"button\" data-gclose=\"1\">✕ Close</button></div>";
       panel.innerHTML = h;
       panel.hidden = false;
     }
@@ -6296,15 +6329,28 @@
       }
       return uGarden;
     }
+    /* .53: hide the garden panel and forget which tab was open, so the
+       stock timer (updateGarden) cannot re-open a panel the player
+       closed, and the Seeds tab can toggle it. */
+    function gardenClosePanel(){
+      var G = P.garden; if (!G) return;
+      var panel = $("gardenPanel"); if (panel) panel.hidden = true;
+      G.panelTab = null;
+    }
     /* One delegated listener for the whole garden HUD (tabs + panel
        buttons), in the same style as the 99 Nights listener. */
     function gardenHudClick(e){
-      var b = e.target && e.target.closest ? e.target.closest("[data-gtab],[data-gseed],[data-gsel],[data-ggear],[data-gegg]") : null;
+      var b = e.target && e.target.closest ? e.target.closest("[data-gtab],[data-gseed],[data-gsel],[data-ggear],[data-gegg],[data-gclose]") : null;
       if (!b || !P || !P.garden || P.paused) return;
+      /* .53: the ✕ Close button inside the panel closes it, and so does
+         the tab button of the panel that is already open (Seeds toggles
+         the Seed Shop open and closed). */
+      if (b.getAttribute("data-gclose")){ gardenClosePanel(); return; }
       if (b.getAttribute("data-gtab")){
         var tab = b.getAttribute("data-gtab");
         if (tab === "sell") gardenSellAll();
         else if (tab === "plots") gardenBuyPlot();
+        else if (P.garden.panelTab === tab && $("gardenPanel") && !$("gardenPanel").hidden) gardenClosePanel();
         else renderGardenPanel(tab);
         return;
       }
@@ -6920,6 +6966,16 @@
        copies always lose to live data), and pruned pass keys are removed
        with a FieldValue.delete() update. */
     var DELETED_50_IDS = ["pet-paradise", "bloxhaven", "hotel-doors", "piggy-escape", "bed-wars", "pet-sim", "blox-fruits", "blade-ball", "arsenal", "jailbreak", "bee-swarm", "fisching", "grow-a-garden", "dress-to-impress", "evade", "rainbow-friends", "break-in", "the-mimic", "slap-battles", "pizza-place", "meepcity", "royale-high", "speed-run", "color-block", "hide-and-seek", "build-a-boat", "bomb-survival", "sharkbite", "flicker", "zombie-rush", "vehicle-sim", "ghoul-city", "anime-fighters", "strongman", "muscle-legends", "blox-defense", "raft-survival", "restaurant-tycoon", "theme-park-tycoon", "prison-escape", "fashion-famous", "epic-minigames", "floor-is-lava", "draw-it", "trading-plaza", "camping", "slender-hunt", "dusty-trip", "red-light-green-light", "bike-obby"];
+    /* .53 — the 45 games added in .50 and removed in .51 (Jeffery's
+       reversal). Derived from extract-50.js: the G50_CFG keys, confirmed
+       identical to the BUILTIN_GAMES ids present in .50 but absent in .52
+       (64 - 20 = 45, incl. all 9 slugs the .52 play-test saw in BLOX's
+       Inventory). Kept as a SEPARATE list on purpose — these ids are NOT
+       added to DELETED_50_IDS (the .26 list, which stays byte-identical):
+       the .50 games were a different removal round, and their passes and
+       badges are pruned by pruneRemovedG50Games below. Zero overlap with
+       DELETED_50_IDS. */
+    var REMOVED_G50_IDS = ["brookhaven-rp", "adopt-me", "blox-fruits-islands", "rivals-fps", "jujutsu-shenanigans", "dress-to-impress-2", "doors-hotel", "the-mimic-chapters", "apeirophobia", "pressure-facility", "rainbow-friends-park", "piggy-horror", "flee-the-facility", "evade-nextbots", "forsaken", "dandys-world", "strongest-battlegrounds", "anime-adventures", "peroxide-rpg", "type-soul", "bedwars", "jailbreak-city", "arsenal-arena", "untitled-boxing", "berry-avenue", "livetopia", "royale-high-school", "meep-city", "club-roblox", "emergency-response", "pizza-place-jobs", "catalog-avatar-creator", "restaurant-tycoon-2", "pet-simulator-99", "bee-swarm-sim", "fisch", "fish-it", "grow-a-garden-2", "sols-rng", "driving-empire", "car-crushers-2", "volleyball-legends", "build-a-boat-treasure", "3008-survival", "theme-park-tycoon-2"];
     var PROFILE_FROM_CACHE = false; /* true while the loaded profile came from the on-device cache because the server was unreachable — saves stay blocked until live data arrives */
     var LAST_GOOD_DOC = null; /* profileDocData() of the last known-real profile; the repair source if a reset ever slips through again */
     var OWNER_COINS_FLOOR = 6.501458707140651e+37; /* .29: verified pre-reset balance — the owner's Coins never go below this */
@@ -6963,7 +7019,13 @@
        the user object and flushPrunedPassDeletes() sends them as a
        dot-path update ("gamePasses.<id>": delete). */
     function pruneDeletedGamePasses(u){
-      if (!u || !u.gamePasses || typeof u.gamePasses !== "object") return [];
+      /* .53: the 45 removed .50 games' passes AND badges come off here too
+         (pruneRemovedG50Games below) — it runs first so a profile with no
+         gamePasses map at all still gets its badges pruned. Its pass
+         removals join this function's return value, so the existing
+         `.length` checks at the call sites fire for them as well. */
+      var removed53 = pruneRemovedG50Games(u);
+      if (!u || !u.gamePasses || typeof u.gamePasses !== "object") return removed53.passes.slice();
       var removed = [];
       DELETED_50_IDS.forEach(function(gid){
         if (u.gamePasses[gid]){ delete u.gamePasses[gid]; removed.push(gid); }
@@ -6972,20 +7034,58 @@
         if (!Array.isArray(u._prunedPassIds)) u._prunedPassIds = [];
         removed.forEach(function(gid){ if (u._prunedPassIds.indexOf(gid) < 0) u._prunedPassIds.push(gid); });
       }
+      if (removed53.passes.length) removed = removed.concat(removed53.passes);
       return removed;
+    }
+    /* .53 — prune passes AND badges for the 45 .50 games (REMOVED_G50_IDS).
+       Same pattern as the .26 DELETED_50_IDS prune above, separate list.
+       Passes are { gid: [passId, ...] }; badges are { gid: { badgeId: date } }
+       — both keyed by game id, so both drop by deleting the whole gid key.
+       Removed pass keys ride the same _prunedPassIds queue as the .26
+       prune; removed badge keys queue on _prunedBadgeIds for the same
+       FieldValue.delete() flush (a merge-set can never remove a nested-map
+       key). Coins are never touched here — this only deletes map keys. */
+    function pruneRemovedG50Games(u){
+      var out = { passes: [], badges: [] };
+      if (!u) return out;
+      if (u.gamePasses && typeof u.gamePasses === "object"){
+        REMOVED_G50_IDS.forEach(function(gid){
+          if (u.gamePasses[gid]){ delete u.gamePasses[gid]; out.passes.push(gid); }
+        });
+        if (out.passes.length){
+          if (!Array.isArray(u._prunedPassIds)) u._prunedPassIds = [];
+          out.passes.forEach(function(gid){ if (u._prunedPassIds.indexOf(gid) < 0) u._prunedPassIds.push(gid); });
+        }
+      }
+      if (u.gameBadges && typeof u.gameBadges === "object"){
+        REMOVED_G50_IDS.forEach(function(gid){
+          if (u.gameBadges[gid]){ delete u.gameBadges[gid]; out.badges.push(gid); }
+        });
+        if (out.badges.length){
+          if (!Array.isArray(u._prunedBadgeIds)) u._prunedBadgeIds = [];
+          out.badges.forEach(function(gid){ if (u._prunedBadgeIds.indexOf(gid) < 0) u._prunedBadgeIds.push(gid); });
+        }
+      }
+      return out;
     }
     function flushPrunedPassDeletes(u){
       if (!u || !u.uid || !FB.ok) return;
       var ids = u._prunedPassIds;
-      if (!Array.isArray(ids) || !ids.length) return;
+      var badgeIds = u._prunedBadgeIds;
+      if ((!Array.isArray(ids) || !ids.length) && (!Array.isArray(badgeIds) || !badgeIds.length)) return;
       var del = null;
       try { del = window.firebase.firestore.FieldValue.delete(); } catch(e){}
       if (!del) return;
       var upd = {}, i;
-      for (i = 0; i < ids.length; i++) upd["gamePasses." + ids[i]] = del;
-      var pending = ids.slice();
+      for (i = 0; i < (ids || []).length; i++) upd["gamePasses." + ids[i]] = del;
+      /* .53: pruned badge keys need the same FieldValue.delete() — a
+         merge-set can never remove a nested-map key either. */
+      for (i = 0; i < (badgeIds || []).length; i++) upd["gameBadges." + badgeIds[i]] = del;
+      var pending = (ids || []).slice();
+      var pendingBadges = (badgeIds || []).slice();
       FB.db.collection("profiles").doc(u.uid).update(upd).then(function(){
         if (Array.isArray(u._prunedPassIds)) u._prunedPassIds = u._prunedPassIds.filter(function(id){ return pending.indexOf(id) < 0; });
+        if (Array.isArray(u._prunedBadgeIds)) u._prunedBadgeIds = u._prunedBadgeIds.filter(function(id){ return pendingBadges.indexOf(id) < 0; });
       }).catch(function(){ /* keep the ids queued — the next flush retries them */ });
     }
     /* .29 STALE-LOCAL GUARD (pure, so it can be unit-tested): is the
@@ -7218,6 +7318,11 @@
       saveProfile();
       if (P){
         P.gearId = "none";
+        /* .53: stow the first-person viewmodel too — the per-frame gate
+           (fpGunVisible52) keeps it hidden until a gun is held again, so
+           it can no longer stick around after an unequip, in any view. */
+        P.fpGunStowed52 = true;
+        if (P.fpGun) P.fpGun.visible = false;
         if (P.playerMesh) swapPlayerGear("none");
         updateGearButton();
         renderHotbar48();
@@ -8108,6 +8213,10 @@
     function enterGuestMode(){
       detachListeners();
       var u = makeGuestUser();
+      /* .53: a resumed guest save can still carry the 45 removed .50
+         games' passes/badges (a .50-era local save) — prune them on load,
+         like the signed-in path; the saveGuestNow() below persists it. */
+      pruneDeletedGamePasses(u);
       S.user = u;
       S.browsing = false;
       seedCustomItems();
@@ -9569,6 +9678,12 @@
       return BUILTIN_GAMES.slice();
     }
     function renderHome(){
+      /* .53: the homepage subtitle counts the live games — the static HTML
+         still said "Eight worlds" with 20 games on the page. Derived from
+         BUILTIN_GAMES at render time, so it stays right when games are
+         added or removed. */
+      var sub53 = document.querySelector(".greet p");
+      if (sub53) sub53.textContent = BUILTIN_GAMES.length + (BUILTIN_GAMES.length === 1 ? " game" : " games") + " to play, and a studio to build your own.";
       renderStatusBanners();
       renderHomeProfile();
       var row = $("popularRow"); row.innerHTML = "";
@@ -14737,6 +14852,22 @@
           T.armLZ = 0.12; T.armRZ = -0.12;
         }
         if (P52.armsLocked){ T.armLX = 0; T.armRX = 0; T.armLZ = 0.02; T.armRZ = -0.02; }
+        /* .53: knees forward on a crouch gait (Sneaky). The .52 gait only
+           dropped the whole group (bobBase -0.24), so the feet sank ~0.25
+           under the floor and the measured height never changed — a
+           translation moves the head-top and the feet down together. The
+           bend is half the angle that would lift the feet by the full
+           drop; the leg-shorten in the apply section below does the real
+           planting, this is the visible knee bend. It is derived from the
+           CONSTANT part of the drop (the gait's bb49 plus a crouch pack's
+           bobAdd) — NOT from the oscillating per-frame bob, so the bend
+           holds steady through the stride instead of fighting the leg
+           scale's easing. Runs halve the drop via bb49, so the bend
+           halves with them. */
+        if (G49.crouch && bb49 < 0){
+          var bend53 = Math.acos(Math.max(-1, Math.min(1, 1 + (bb49 + (P52.bobAdd || 0)) / (ud.legLen || 0.8)))) * 0.5;
+          T.legLX += bend53; T.legRX += bend53;
+        }
       } else if (state === "jump"){
         T.legLX = 0.6; T.legRX = -0.3; T.legLZ = 0.05; T.legRZ = -0.05;
         T.armLX = -2.55; T.armRX = -2.55; T.armLZ = 0.35; T.armRZ = -0.35;
@@ -14989,6 +15120,29 @@
       grp.rotation.y = (ctx.baseYaw || 0) + a.spinYaw;
       grp.rotation.x = -a.lie * 1.45; /* Sleep: pitch back until lying flat */
       grp.position.y = (ctx.baseY || 0) + a.bob + a.lie * 0.34; /* …and rest on the ground, not in it */
+      /* .53: crouch gaits (Sneaky) shorten the legs by the same amount the
+         body drops, so the feet stay planted instead of sinking under the
+         floor — a dropped group alone moves the head-top and the feet down
+         together, so the measured height never changed (201 px walking =
+         201 px idle). A leg of length L bent/shortened by the drop D keeps
+         its foot on the ground, and the head-top drops by the full D, so
+         the avatar is genuinely ~10% shorter mid-stride. The drop is the
+         CONSTANT part (the gait's bb49 plus a crouch pack's bobAdd) — the
+         per-frame bob oscillates, and a scale chasing it lags a quarter
+         stride behind and lets a foot dip under the floor. The scale rides
+         its own eased value (same 16/s rate as the bob), so it blends in
+         and out smoothly when the walk starts or stops and never snaps;
+         it is 1 for every other gait and state, and a missing leg
+         (Korblox) is skipped. */
+      var targetScale53 = 1;
+      if ((state === "walk" || state === "run") && G49.crouch){
+        var drop53 = ((state === "run" && G49.bobBase < 0) ? G49.bobBase * 0.5 : G49.bobBase) + (P52.bobAdd || 0);
+        targetScale53 = Math.max(0.5, Math.min(1, 1 + drop53 / (ud.legLen || 0.8)));
+      }
+      if (a.legScale == null) a.legScale = 1;
+      a.legScale += (targetScale53 - a.legScale) * (1 - Math.exp(-dt * 16));
+      if (ud.legL) ud.legL.scale.y = a.legScale;
+      if (ud.legR) ud.legR.scale.y = a.legScale;
       return state;
     }
 
@@ -15384,7 +15538,7 @@
         /* .23 gear-use state: gearId is the gear in hand THIS game (a weapon
            pickup swaps it; leaving restores your own, which never changes) */
         gearId: (S.user && S.user.gear) || "none", gearCdT: 0, gearSecondHit: null,
-        projectiles: [], fx: [], gunTracers52: [], gunFloats52: [], pickups: pickups, blockT: 0, blockMsgT: 0,
+        projectiles: [], fx: [], gunTracers52: [], gunFloats52: [], fpGunStowed52: false, pickups: pickups, blockT: 0, blockMsgT: 0,
         raf: 0, last: performance.now(), chatTimer: 4, over: false
       };
       P.dynParts = dynParts;
@@ -15810,6 +15964,25 @@
        pay for a bot elim, so a real-player elim pays exactly like a bot one
        used to. Guns never spend ammo and never reload. */
     function isGun52(id){ var sh = gearShapeOf(id); return sh === "pistol" || sh === "rifle" || sh === "shotgun" || sh === "sniper"; }
+    /* .53: the first-person viewmodel is shown only while a gun is actually
+       in hand. The old per-frame line re-showed it in Arena / as Sheriff
+       every frame no matter what was held, so unequipping a gun left the
+       big red viewmodel stuck on screen (it survived view switches too,
+       because the frame loop kept re-showing it). Now: a Shop gun in hand
+       shows it; the Sheriff's gun shows it (P.gunMesh is set only while
+       the living Sheriff holds it, and mmKillPlayer nulls it when the gun
+       drops); the Arena blaster shows it too — UNLESS this session's
+       unequip stowed it (P.fpGunStowed52, set by unequipGear48, cleared
+       by swapPlayerGear when a gun comes back into hand). */
+    function fpGunVisible52(fp){
+      if (!fp || !P || !P.fpGun) return false;
+      if (P.arena && P.arena.dead) return false;
+      if (P.mm && P.mm.dead) return false;
+      if (P.mm && P.mm.role === "sheriff" && P.gunMesh) return true;
+      if (P.arena && isGun52(curGearId())) return true;
+      if (P.arena && !P.fpGunStowed52) return true;
+      return false;
+    }
     function gunHitmarker52(){
       var h = $("hitmarker"); if (!h) return;
       h.classList.add("show");
@@ -16098,6 +16271,9 @@
     function swapPlayerGear(id){
       if (!P || !P.playerMesh) return;
       P.gearId = id;
+      /* .53: a gun back in hand unstows the first-person viewmodel
+         (covers equip, weapon pickups and loadout/respawn swaps alike). */
+      if (isGun52(id)) P.fpGunStowed52 = false;
       var look = Object.assign({}, S.user, { gear: id });
       look.colors = Object.assign({}, S.user.colors || {});
       var old = P.playerMesh;
@@ -16516,11 +16692,16 @@
        camera in toward the player instead of clipping inside the wall
        and filling the screen with wall color. Behavior parts (coins,
        checkpoints, lava…) and Can-Collide-off parts never block it. */
+    /* .53: the march keeps the lens 0.3 off solid faces (was 0.4).
+       The player stands 0.39 off a wall, so 0.4 put the head itself
+       inside the inflated zone and killed every ray sliding along a
+       wall, even in free space; 0.3 still leaves >= 0.15 (one 0.15
+       march step) between the lens and any face. */
     function camBlocked46(x, y, z){
       for (var i = 0; i < P.colliders.length; i++){
         var p = P.colliders[i];
         if (p.behavior || p.canCollide === false) continue;
-        var ex = partExtents(p), m = 0.4;
+        var ex = partExtents(p), m = 0.3;
         if (x > p.x - ex.hx - m && x < p.x + ex.hx + m && z > p.z - ex.hz - m && z < p.z + ex.hz + m &&
             y > p.y - p.sy/2 - m && y < p.y + p.sy/2 + m) return true;
       }
@@ -16566,17 +16747,27 @@
       var hx = P.px, hy = P.py + 1.7, hz = P.pz;
       var dx = camPt.x - hx, dy = camPt.y - hy, dz = camPt.z - hz;
       var nowFaded = [];
-      if (Math.hypot(dx, dy, dz) > 1.2){
+      if (Math.hypot(dx, dy, dz) > 0.05){ /* .53: was 1.2 — a squeezed camera (dist < 1.2) never faded anything, exactly when it most needed to */
         /* .52 FIX 3: iterate P.parts (ALL parts), not P.colliders — Dad furniture is built with HN/HNT (canCollide === false) and never entered P.colliders, so the .49 fade never saw the furniture that was actually hiding the avatar. Behaviour parts and the ground part still never fade; the floor-under-feet guard below still applies. */
         for (var i = 0; i < P.parts.length; i++){
           var p = P.parts[i];
           if (!p || p.behavior || p === P.groundPart) continue;
-          if (p.y + p.sy / 2 <= P.py + 0.05) continue; /* the floor under your feet never fades */
           var mesh = P.occMap49.get(p);
           if (!mesh || !mesh.material) continue;
           var ex = partExtents(p), m = 0.15;
-          /* segment vs AABB (slab test), middle stretch of the segment */
-          var t0 = 0.12, t1 = 0.95, hit = true;
+          /* .53: the lens itself sitting inside this part fades it, even
+             when the floor-under-feet guard below would skip it — the
+             old guard skipped the very slab the camera was wedged in
+             (the step you stand on, the bed, the porch roof). */
+          var camIn53 = camPt.x > p.x - ex.hx - m && camPt.x < p.x + ex.hx + m &&
+                        camPt.z > p.z - ex.hz - m && camPt.z < p.z + ex.hz + m &&
+                        camPt.y > p.y - p.sy / 2 - m && camPt.y < p.y + p.sy / 2 + m;
+          if (p.y + p.sy / 2 <= P.py + 0.05 && !camIn53) continue; /* the floor under your feet never fades */
+          /* segment vs AABB (slab test) over the WHOLE segment — the old
+             [0.12, 0.95] window missed a part the segment only clips
+             near the lens end, which is exactly the camera-inside-a-part
+             case the fade is the backup for. */
+          var t0 = 0, t1 = 1, hit = true;
           var axes = [[hx, dx, p.x - ex.hx - m, p.x + ex.hx + m], [hy, dy, p.y - p.sy / 2 - m, p.y + p.sy / 2 + m], [hz, dz, p.z - ex.hz - m, p.z + ex.hz + m]];
           for (var a2 = 0; a2 < 3 && hit; a2++){
             var o = axes[a2][0], d = axes[a2][1], lo = axes[a2][2], hi = axes[a2][3];
@@ -16589,7 +16780,7 @@
               if (t0 > t1) hit = false;
             }
           }
-          if (hit) nowFaded.push(p);
+          if (hit || camIn53) nowFaded.push(p);
         }
       }
       for (var r = P.faded49.length - 1; r >= 0; r--){
@@ -16606,6 +16797,93 @@
         mesh2.material.transparent = true;
         mesh2.material.opacity = Math.min(mesh2.material.opacity, 0.22);
       });
+    }
+    /* .53: is this point in free space? — the camera guarantee. Tests
+       the point against EVERY part's real bounds (P.parts, not just the
+       colliders: Can-Collide-off decor like window glass and rails can
+       swallow the lens too), with a 0.05 skin so the lens never rests
+       on a surface. Behaviour parts (coins, spawn pads) are not solid
+       and never count. */
+    function camFree53(x, y, z){
+      if (!P || !P.parts) return true;
+      for (var i = 0; i < P.parts.length; i++){
+        var p = P.parts[i];
+        if (!p || p.behavior) continue;
+        var ex = partExtents(p), m = 0.05;
+        if (x > p.x - ex.hx - m && x < p.x + ex.hx + m && z > p.z - ex.hz - m && z < p.z + ex.hz + m &&
+            y > p.y - p.sy / 2 - m && y < p.y + p.sy / 2 + m) return false;
+      }
+      return true;
+    }
+    /* .53: third-person camera resolver — replaces the .46 clamp +
+       .49 raised retry + .52 swing/fallback chain in playLoop. It
+       tries the camera the player asked for first, then a raised shot,
+       then same-side swings, then a steep overhead — every candidate
+       is validated by the clampCam46 march, so the winner is always a
+       point the march proved is outside solid geometry, and its dist
+       is the REAL head-to-camera distance, never a fabricated number.
+       (The .52 fallback hard-placed the camera 0.6 studs behind the
+       player at +3.4 and claimed dist 1.4 — but the player stands
+       0.39 off a wall, so the 0.6 offset put the lens 0.21 INSIDE
+       any wall they were backed against, at every pitch and zoom.
+       The fade only veiled that wall to 0.22 instead of moving the
+       lens.) The search stops as soon as a candidate is good
+       (>= 2.0), so open play costs exactly one clamp, as today; only
+       a wedged camera pays for the extra tries. A final guarantee
+       pass then nudges the winner toward the head until camFree53
+       says the lens is in free space — the camera can NEVER end up
+       inside a part, whatever candidate won. No swing goes past
+       69 degrees: flipping the camera to the far side would invert
+       the view against P.yaw (W would drive the avatar toward the
+       lens), so the overhead — which keeps the view's horizontal
+       sense — is the last resort, not the flip. */
+    function camResolve53(px, py, pz, cd, yaw, pitch){
+      var hx = px, hy = py + 1.7, hz = pz;
+      var cp = Math.cos(pitch);
+      var baseY = Math.max(py + 1.6 + Math.sin(pitch) * cd, py + 1.2);
+      function tryAt(yaw2, y2){
+        var tx = px - Math.sin(yaw2) * cp * cd;
+        var tz = pz - Math.cos(yaw2) * cp * cd;
+        return clampCam46(hx, hy, hz, tx, y2, tz);
+      }
+      var best = tryAt(yaw, baseY);
+      if (best.dist < 2.0){
+        var raised = tryAt(yaw, baseY + 2.5);
+        if (raised.dist > best.dist) best = raised;
+      }
+      if (best.dist < 2.0){
+        var swings = [0.6, -0.6, 1.2, -1.2];
+        for (var s = 0; s < swings.length; s++){
+          var pt = tryAt(yaw + swings[s], baseY);
+          if (pt.dist > best.dist + 0.3) best = pt;
+          if (best.dist >= 2.0) break;
+        }
+      }
+      if (best.dist < 1.4){
+        /* steep overhead: almost straight up, a short offset toward
+           the camera side so the view keeps its horizontal sense (W
+           still drives the avatar away from the lens). Validated by
+           the guarantee pass below against REAL part bounds, not the
+           clamp's inflated ones — the inflated march would kill it
+           the moment the head is 0.39 off a wall. */
+        var ox = px - Math.sin(yaw) * 0.35, oz = pz - Math.cos(yaw) * 0.35;
+        var over = { x: ox, y: py + 3.4, z: oz, dist: Math.hypot(1.7, 0.35) };
+        if (over.dist > best.dist) best = over;
+      }
+      /* guarantee: never inside a part — nudge toward the head until
+         the lens is in free space. (The nudge walks the head-to-lens
+         segment, so it finds the free side even when the lens started
+         across a wall from the head.) */
+      if (!camFree53(best.x, best.y, best.z)){
+        var dx = best.x - hx, dy = best.y - hy, dz = best.z - hz;
+        var d = Math.hypot(dx, dy, dz);
+        for (var nd = d - 0.1; nd >= 0.35; nd -= 0.1){
+          var f = d > 0.001 ? nd / d : 0;
+          var nx = hx + dx * f, ny = hy + dy * f, nz = hz + dz * f;
+          if (camFree53(nx, ny, nz)){ best = { x: nx, y: ny, z: nz, dist: nd }; break; }
+        }
+      }
+      return best;
     }
     function moveAxis(axis, amt){
       if (axis === "x") P.px += amt; else if (axis === "z") P.pz += amt; else P.py += amt;
@@ -16705,7 +16983,11 @@
       }
       $("winBanner").hidden = false;
     }
-    $("btnWinContinue").addEventListener("click", function(){ $("winBanner").hidden = true; });
+    $("btnWinContinue").addEventListener("click", function(){
+      /* .53: a Blade Ball Solo Practice round that has ended restarts from this button ("🔄 Play again") — the .52 banner auto-restarted the round on its own. Every other game just dismisses the banner, as before. */
+      if (P && P.blade && P.blade.practice && P.blade.state === "over"){ P.blade.round++; bladeResetRound48(false); return; }
+      $("winBanner").hidden = true;
+    });
     $("btnWinLeave").addEventListener("click", function(){ leavePlay(); });
 
     function playLoop(now){
@@ -16853,7 +17135,7 @@
       var cd = P.camDist == null ? 10.5 : P.camDist;
       var fp = cd < 0.6;
       if (player) player.visible = !fp && !(P.arena && P.arena.dead) && !(P.mm && P.mm.dead) && !(P.disaster && P.disaster.dead);
-      if (P.fpGun) P.fpGun.visible = fp && (!!P.arena || (P.mm && P.mm.role === "sheriff")) && !(P.arena && P.arena.dead) && !(P.mm && P.mm.dead);
+      if (P.fpGun) P.fpGun.visible = fpGunVisible52(fp); /* .53: only while a gun is in hand — an unequip stows it (see unequipGear48) */
       if (P.rivals && P.rivals.dead && P.playerMesh) P.playerMesh.visible = false;
       if (P.rivals && P.rivals.dead) player.visible = false;
       if (P.blade && P.blade.playerOut && P.playerMesh) P.playerMesh.visible = false; /* .48 */
@@ -16863,48 +17145,20 @@
         P.cam.position.set(P.px + fx2 * 0.3, P.py + 1.95, P.pz + fz2 * 0.3);
         P.cam.lookAt(P.cam.position.x + fx2 * cp2 * 10, P.cam.position.y - Math.sin(P.pitch) * 10, P.cam.position.z + fz2 * cp2 * 10);
       } else {
-        var cx = P.px - Math.sin(P.yaw) * Math.cos(P.pitch) * cd;
-        var cz = P.pz - Math.cos(P.yaw) * Math.cos(P.pitch) * cd;
-        var cy = P.py + 1.6 + Math.sin(P.pitch) * cd;
-        /* .46: clamp the camera against solid parts so it never sits
-           inside a wall (the disaster shake below still applies after) */
-        var camPt46 = cd > 0.55 ? clampCam46(P.px, P.py + 1.7, P.pz, cx, Math.max(cy, P.py + 1.2), cz)
-                                : { x: cx, y: Math.max(cy, P.py + 1.2), z: cz, dist: cd };
-        /* .49: if the clamp still squeezed the camera down to almost
-           nothing (furniture between you and the wall does that), retry
-           from a RAISED target — the camera looks down over the furniture
-           at the avatar instead of filling the screen with it */
-        if (cd > 0.55 && camPt46.dist < 3.2){
-          var raised49 = clampCam46(P.px, P.py + 1.7, P.pz, cx, Math.max(cy, P.py + 1.2) + (3.2 - camPt46.dist) * 1.6, cz);
-          if (raised49.dist > camPt46.dist) camPt46 = raised49;
-        }
-        /* .52 FIX 3: if the clamp STILL squeezed the camera under 2.0 studs
-           (player backed against a wall — the first 0.15 step is already
-           blocked, so dist collapses to ~0 and the camera sits inside the
-           head, which is exactly the .51 failure: avatar hidden, flat tan
-           wall, camera ~0.5 m behind the head), swing the camera around
-           the avatar: try yaw ±55° and an overhead shot, keep the
-           farthest. If everything is under 1.4, force the overhead
-           fallback — the camera NEVER sits inside the head again. The
-           .49 fade (now over P.parts, P6) makes the upstairs slab/roof
-           between the overhead camera and the avatar transparent, and
-           updateDad already hides the roof/up meshes while you are
-           inside, so the overhead shot stays clear. */
-        if (cd > 0.55 && camPt46.dist < 2.0){
-          var best52 = camPt46;
-          var yaw52 = P.yaw;
-          [[yaw52 + 0.96, 0], [yaw52 - 0.96, 0], [yaw52, 3.4]].forEach(function(cand){
-            var cy2 = cand[1] ? P.py + cand[1] : Math.max(cy, P.py + 1.2);
-            var cx2 = P.px - Math.sin(cand[0]) * Math.cos(P.pitch) * cd;
-            var cz2 = P.pz - Math.cos(cand[0]) * Math.cos(P.pitch) * cd;
-            var pt = clampCam46(P.px, P.py + 1.7, P.pz, cx2, cy2, cz2);
-            if (pt.dist > best52.dist) best52 = pt;
-          });
-          if (best52.dist < 1.4){
-            best52 = { x: P.px - Math.sin(yaw52) * 0.6, y: P.py + 3.4, z: P.pz - Math.cos(yaw52) * 0.6, dist: 1.4 };
-          }
-          camPt46 = best52;
-        }
+        /* .53: the camera resolver — see camResolve53. It tries the
+           camera you asked for, a raised shot, same-side swings and a
+           steep overhead, every one validated by the clamp march, and
+           guarantees the lens never ends up inside a part. (The .46
+           clamp + .49 raised retry + .52 swing/fallback chain it
+           replaces is deleted: the .52 fallback hard-placed the camera
+           0.6 studs behind you at +3.4 with a fabricated dist 1.4,
+           which put the lens INSIDE any wall you were backed against.
+           A close zoom, cd <= 0.55, is near-first-person: the camera
+           sits at the raw target by the head, exactly as before.) */
+        var camPt46 = cd > 0.55 ? camResolve53(P.px, P.py, P.pz, cd, P.yaw, P.pitch)
+                                : { x: P.px - Math.sin(P.yaw) * Math.cos(P.pitch) * cd,
+                                    y: Math.max(P.py + 1.6 + Math.sin(P.pitch) * cd, P.py + 1.2),
+                                    z: P.pz - Math.cos(P.yaw) * Math.cos(P.pitch) * cd, dist: cd };
         P.cam.position.set(camPt46.x, camPt46.y, camPt46.z);
         if (P.disaster && P.disaster.shaking){ P.cam.position.x += (Math.random() - 0.5) * 0.55; P.cam.position.y += (Math.random() - 0.5) * 0.45; }
         P.cam.lookAt(P.px, P.py + 1.7, P.pz);
@@ -16920,6 +17174,7 @@
         if (player && camPt46.dist < 0.8) player.visible = false;
       }
       P.renderer.render(P.scene, P.cam);
+      clearPlayErr40(); /* .53: the frame ran clean — a stale error banner drops 5 game-seconds after the last error, so a recovered error never sits on screen for the rest of the run, while a recurring error keeps showing. */
       } catch(frameErr40) {
         reportPlayErr40("Game error: " + (frameErr40 && frameErr40.message ? frameErr40.message : frameErr40));
         try { if (P && P.renderer && P.scene && P.cam) P.renderer.render(P.scene, P.cam); } catch(e){}
@@ -17017,7 +17272,7 @@
     }
     /* .52: one-time first-gesture listeners — the browser only lets audio
        start after the user taps / presses a key, so the first gesture
-       unlocks it. startPlay (patch 11) and the sound prompt (patch 10)
+       unlocks it. startPlay (patch 11) and the sound prompt [patch 10]
        call audioUnlock52() again for gestures that arrive later. */
     document.addEventListener("pointerdown", function(){ audioUnlock52(); }, { once:true });
     document.addEventListener("keydown", function(){ audioUnlock52(); }, { once:true });
@@ -18750,6 +19005,50 @@
       });
       if (!standing) tree.respawnT = 75;
     }
+    /* .53: a falling pine — save / restore / step. The meshes are
+       absolute-positioned part meshes (trunk pillar + two foliage balls),
+       so the fall rotates each mesh about the tree's base (trunk foot,
+       y=1) around the horizontal axis perpendicular to the fall
+       direction, by an ease-in angle that reaches 90° at the end, so the
+       pine ends up lying flat on the ground away from the chopper.
+       Original transforms are saved at fall start and restored when the
+       fall finishes, so a regrown pine stands straight again. */
+    function nightsFallSave53(tree){
+      tree.meshes.forEach(function(m){
+        if (m.userData.fallOrig53) return;
+        m.userData.fallOrig53 = { x: m.position.x, y: m.position.y, z: m.position.z,
+          qx: m.quaternion.x, qy: m.quaternion.y, qz: m.quaternion.z, qw: m.quaternion.w };
+      });
+    }
+    function nightsFallRestore53(tree){
+      tree.meshes.forEach(function(m){
+        var o = m.userData.fallOrig53; if (!o) return;
+        m.position.set(o.x, o.y, o.z);
+        m.quaternion.set(o.qx, o.qy, o.qz, o.qw);
+        m.userData.fallOrig53 = null;
+      });
+    }
+    function nightsFallTree53(tree, dt){
+      var f = tree.falling; if (!f) return;
+      f.t += dt;
+      var k = Math.min(1, f.t / f.dur);
+      var ang = (k * k) * (Math.PI / 2); /* ease-in to 90°: slow tip, fast drop */
+      var ax = f.dz, az = -f.dx; /* unit horizontal axis: +90° about it tips +y onto the fall direction (a×up = fall dir), so the pine falls AWAY from the chopper */
+      var c = Math.cos(ang), s = Math.sin(ang), omc = 1 - c;
+      var bx = tree.x, by = 1, bz = tree.z;
+      var qf = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(ax, 0, az), ang);
+      tree.meshes.forEach(function(m){
+        var o = m.userData.fallOrig53; if (!o) return;
+        /* Rodrigues: v' = v*c + (a×v)*s + a*(a·v)*(1-c), a=(ax,0,az) */
+        var vx = o.x - bx, vy = o.y - by, vz = o.z - bz;
+        var dot = ax * vx + az * vz;
+        var cx = -az * vy, cy = az * vx - ax * vz, cz = ax * vy;
+        m.position.set(bx + vx * c + cx * s + ax * dot * omc,
+                       by + vy * c + cy * s,
+                       bz + vz * c + cz * s + az * dot * omc);
+        m.quaternion.copy(qf).multiply(new THREE.Quaternion(o.qx, o.qy, o.qz, o.qw));
+      });
+    }
     function nightsSetNode(node, up){
       node.up = up;
       node.meshes.forEach(function(m){ m.visible = up; });
@@ -18761,7 +19060,7 @@
       if (!up) node.respawnT = 40;
     }
     function nightsChopTree(tree, power, byPlayer){
-      var N = P.nights; if (!N || !tree.standing) return;
+      var N = P.nights; if (!N || !tree.standing || tree.falling) return; /* .53: a pine already tipping over can't be chopped again */
       tree.hp -= power;
       spawnHitFx(tree.x, 3, tree.z, 0x9a6a38, false);
       sfx(140, 0.08, "square", 0.1);
@@ -18771,7 +19070,14 @@
         if (byPlayer) nightsMsg("🪓 Chop! The pine wobbles — " + tree.hp + " more hit" + (tree.hp > 1 ? "s" : "") + " to fell it.", 1.1);
         return;
       }
-      nightsSetTree(tree, false);
+      /* .53: the pine FALLS — it tips away from the chopper over ~1.1s
+         (nightsFallTree53 steps it in update99Nights; the meshes hide and
+         the colliders drop only once it is down) instead of blinking out
+         the instant the last chop lands. The .52 play-test never SAW a
+         standing tree fall. Wood still lands the moment it is felled. */
+      var fdx53 = tree.x - P.px, fdz53 = tree.z - P.pz, fdl53 = Math.hypot(fdx53, fdz53) || 1;
+      tree.falling = { t: 0, dur: 1.1, dx: fdx53 / fdl53, dz: fdz53 / fdl53 };
+      nightsFallSave53(tree);
       var wood = 5; /* .52 SOLO REBALANCE: 3 -> 5 wood per tree (lumberjack +1 on top, so 6). Bots used to supply ~1.5-2 wood/sec; one tree now covers ~65-78 fuel vs ~35/day-cycle burn solo (see F9). */
       if (byPlayer){
         if (N.cls === "lumberjack") wood += 1;
@@ -18813,7 +19119,7 @@
       if (!P.test && hasPass("99-nights", "golden-axe")) chopPower *= 2;
       var bt = null, btD = 7.0 * 7.0; /* .52 FIX 4: chop reach 4.5 -> 7.0 — the .51 tester stood by gold-ringed pines and never got a chop; the trunk collider + 4.5 reach left almost no margin on touch, and the prompt scan used the same tight radius. */
       N.trees.forEach(function(tr){
-        if (!tr.standing) return;
+        if (!tr.standing || tr.falling) return; /* .53: a tipping pine is already felled */
         var dx = tr.x - P.px, dz = tr.z - P.pz, d = dx * dx + dz * dz;
         if (d < btD){ btD = d; bt = tr; }
       });
@@ -18994,7 +19300,8 @@
         mode: BLADE_SEL48.mode, ability: BLADE_SEL48.ability,
         state: "count", stateT: 3, round: 1,
         ballPos: { x:0, y:2.3, z:0 }, ballSpeed: 9, ballTarget: null, freezeT: 0,
-        blockCd: 0, blockWin: 0, abilityCd: 0, shield: false, shieldUsed: false,
+        blockCd: 0, blockWin: -1, abilityCd: 0, shield: false, shieldUsed: false,
+        manualBlocks: 0, /* .53: E/F/BLOCK presses that reach bladeBlock() while the round is live — the practice-win +10 only pays when this is >= 1 (see bladeDeflect48), so a round nobody played can never farm Coins. */
         playerOut: false, blocks: 0, hudT: 0, booms: [],
         golden: !P.test && hasPass("bladeball", "golden-sword")
       };
@@ -19003,7 +19310,7 @@
       B.auraMesh = new THREE.Mesh(new THREE.SphereGeometry(1.05, 18, 14), new THREE.MeshBasicMaterial({ color: 0xe5484d, transparent: true, opacity: 0.32 }));
       B.auraMesh.position.set(0, 2.3, 0); B.auraMesh.visible = false; scene.add(B.auraMesh);
       B.entrants = [{ kind:"player", name: S.user ? S.user.name : "You", team: bladeTeamOf48(B, 0), alive: true }];
-      B.practice = true; /* .52 SOLO PRACTICE: with no bots, Blade Ball is you vs the ball. The ball only ever targets you (see bladeDeflect48), 10 blocks wins the practice round, and being eliminated ends the round and sends you to the lobby. Real-player entrants (MP) will flip practice off when they land — that wiring is follow-up work (NOTES.md), never bots. */
+      B.practice = true; /* .52 SOLO PRACTICE: with no bots, Blade Ball is you vs the ball. The ball only ever targets you (see bladeDeflect48), 10 blocks wins the practice round. .53: being eliminated ends the round and the banner offers Play again or Return to lobby — no auto-restart, no forced leave. Real-player entrants (MP) will flip practice off when they land — that wiring is follow-up work (NOTES.md), never bots. */
       B.practiceWon52 = false;
       /* .52: deleted — the four bot entrants (kind:"bot", bot: b) that filled Classic/Two/Four Teams. */
       /* the Golden Sword pass puts the golden blade in your hand (cosmetic) */
@@ -19017,9 +19324,10 @@
       var B = P.blade; if (!B) return;
       B.state = "count"; B.stateT = first ? 3 : 2.2;
       B.ballPos.x = 0; B.ballPos.z = 0; B.ballSpeed = 9; B.freezeT = 0;
-      B.blockCd = 0; B.blockWin = 0; B.abilityCd = 0; B.shield = false; B.shieldUsed = false;
-      B.playerOut = false; B.toLobby49 = false; B.lastWinner49 = null; B.practiceWon52 = false; B.blocks = 0; /* .49 */ /* .52: practice win + block count reset with the round, or a 10-block win would re-fire on the first block of the next round. */
+      B.blockCd = 0; B.blockWin = -1; B.abilityCd = 0; B.shield = false; B.shieldUsed = false;
+      B.playerOut = false; B.toLobby49 = false; B.lastWinner49 = null; B.practiceWon52 = false; B.blocks = 0; B.manualBlocks = 0; /* .49 */ /* .52: practice win + block count reset with the round, or a 10-block win would re-fire on the first block of the next round. */ /* .53: blockWin starts at -1 (no live window — see updateBladeBall) and the manual-press count resets too. */
       $("winBanner").hidden = true; /* .50: the winner banner belongs to the round that just ended */
+      $("btnWinContinue").textContent = "Keep playing"; $("btnWinLeave").textContent = "Leave game"; /* .53: a Blade Ball round end relabels these two (Play again / Return to lobby) — restore the defaults for the next round, so no other game's banner inherits Blade Ball's labels. */
       B.entrants.forEach(function(en, i){
         en.alive = true;
         var a = i / B.entrants.length * Math.PI * 2 + 0.5;
@@ -19033,6 +19341,7 @@
     }
     function bladeBlock(){
       var B = P && P.blade; if (!B || P.paused || B.playerOut || B.state !== "play") return;
+      B.manualBlocks++; /* .53: a real E/F/BLOCK press while the round is live — the practice-win +10 only pays when this is >= 1 (see bladeDeflect48). A press on cooldown that only refreshes an already-live window counts too: it is still the player's own input. */
       /* .50: a press on cooldown no longer vanishes silently (the .48/.49
          failure mode — the HUD said "Block recharging" and the E press
          did nothing). It still can't double-block, but it now SAYS so,
@@ -19105,17 +19414,20 @@
         B.ballTarget = best || null;
         if (!B.ballTarget) bladePickTarget48(en);
         if (!B.ballTarget && B.practice) B.ballTarget = en; /* .52 SOLO PRACTICE: with no other entrant the ball comes straight back at you — that is the whole point of practice: block, it speeds up, it comes back, block again. */
+        if (B.practice && B.ballTarget === en){ B.ballPos.x = 0; B.ballPos.z = 0; } /* .53: after a practice deflect the ball resets to the centre and comes back at you — without this it sat ~1.6 from you and re-arrived on the very next frame (arrival threshold is max(step, 1.6)), before the 0.45s block cooldown had expired, so once the auto-block was gone no rally past the first block was possible. The centre reset is the same "ball resets from the centre" the game already describes. */
         if (B.practice && B.blocks >= 10 && !B.practiceWon52){
-          /* .52 SOLO PRACTICE WIN — 10 blocks: you win the practice round. Named in chat + the winner banner, +10 Coins, badges, then a fresh practice round (the same award path bladeCheckEnd48 uses for a real win). */
+          /* .53 SOLO PRACTICE WIN — 10 blocks: you win the practice round. Named in chat + the winner banner; the +10 Coins only pays when the player actually blocked (B.manualBlocks >= 1 — a round completed with zero manual input pays 0, so Solo Practice can no longer farm itself). The round does NOT auto-restart: the banner offers 🔄 Play again (btnWinContinue) or 🏠 Return to lobby (btnWinLeave) — see updateBladeBall. */
           B.practiceWon52 = true;
           B.state = "over"; B.stateT = 2.6; B.lastWinner49 = "You";
-          bladeMsg("🏆 PRACTICE COMPLETE — 10 blocks! +10 Coins!", 2.8);
-          chatSys("🏆 You blocked the ball 10 times — Solo Practice complete! +10 Coins!");
+          var paid53 = B.manualBlocks >= 1;
+          bladeMsg("🏆 PRACTICE COMPLETE — 10 blocks!" + (paid53 ? " +10 Coins!" : ""), 2.8);
+          chatSys("🏆 You blocked the ball 10 times — Solo Practice complete!" + (paid53 ? " +10 Coins!" : ""));
           $("winTitle").textContent = "🏆 Solo Practice complete!";
-          $("winText").textContent = "10 blocks — the ball never got past you. +10 Coins! A fresh practice round starts in a few seconds…";
+          $("winText").textContent = "10 blocks — the ball never got past you." + (paid53 ? " +10 Coins!" : "") + " Play again for another round, or return to the lobby.";
+          $("btnWinContinue").textContent = "🔄 Play again"; $("btnWinLeave").textContent = "🏠 Return to lobby";
           $("winBanner").hidden = false;
           if (!P.test){
-            P.earned += 10; earnCoins(10);
+            if (paid53){ P.earned += 10; earnCoins(10); }
             earnBadge("bladeball", "last-standing");
             if (!B.shieldUsed) earnBadge("bladeball", "untouchable");
             if (S.user) startEmote(P.playerMesh, ownsEmote("victorydance") ? "victorydance" : "cheer");
@@ -19154,12 +19466,13 @@
       if (bladeTeamsAlive48() > 1) return;
       var winners = bladeAlive48();
       if (B.practice && !winners.length){
-        /* .52 SOLO PRACTICE: you were eliminated and nobody is left — there is no winner, no +10, and no bot to crown. The round ends and the lobby flow (toLobby49, set in bladeEliminate48) sends you back. */
+        /* .53 SOLO PRACTICE: you were eliminated and nobody is left — there is no winner, no +10, and no bot to crown. The round ends HERE: no auto-restart and no forced auto-leave after 2.6s (the .52 flow left on its own). The banner offers 🔄 Play again or 🏠 Return to lobby — see updateBladeBall. */
         B.state = "over"; B.stateT = 2.6; B.lastWinner49 = null;
         bladeMsg("💥 You're out — practice round over!", 2.6);
-        chatSys("💥 The ball got past you in Solo Practice. Back to the lobby — hit ▶ Play to try again!");
+        chatSys("💥 The ball got past you in Solo Practice. Play again from the banner, or return to the lobby!");
         $("winTitle").textContent = "💥 You're out!";
-        $("winText").textContent = "The ball got past you. Solo Practice is about blocking — try again!";
+        $("winText").textContent = "The ball got past you. Solo Practice is about blocking — try again, or return to the lobby.";
+        $("btnWinContinue").textContent = "🔄 Play again"; $("btnWinLeave").textContent = "🏠 Return to lobby";
         $("winBanner").hidden = false;
         renderBladeHud48();
         return;
@@ -19211,7 +19524,7 @@
     function updateBladeBall(dt){
       var B = P.blade; if (!B) return;
       if (B.blockCd > 0) B.blockCd -= dt;
-      if (B.blockWin > 0) B.blockWin -= dt;
+      if (B.blockWin > -1) B.blockWin -= dt; /* .53: the window must be allowed to decay BELOW zero — the old `> 0` guard pinned it at 0, and 0 > -0.12, so the arrival check below auto-deflected on EVERY arrival with zero input (the .52 Solo Practice farm: 8 rounds, 80 Coins, no presses). -1 is the "no live window" floor (set at reset and consumed by a deflect). */
       if (B.abilityCd > 0) B.abilityCd -= dt;
       if (B.freezeT > 0) B.freezeT -= dt;
       for (var bi = B.booms.length - 1; bi >= 0; bi--){
@@ -19224,19 +19537,23 @@
         B.stateT -= dt;
         if (B.stateT <= 0){ B.state = "play"; bladeMsg("⚔️ GO! The ball is live!", 1.2); if (!B.ballTarget) bladePickTarget48(null); }
       } else if (B.state === "over"){
-        B.stateT -= dt;
-        if (B.stateT <= 0){
-          if (B.toLobby49){
-            /* .49: you were eliminated — back to the lobby (the game's
-               page, where the Play button rejoins in one tap) instead of
-               being auto-dealt into the next round. The winner was named
-               in chat + the banner when the round resolved. */
-            var lw49 = B.lastWinner49;
-            leavePlay();
-            toast("💥 You're out" + (lw49 ? " — " + lw49 + " took that round" : "") + ". Back at the lobby — hit ▶ Play to jump straight back in!");
-            return;
+        if (B.practice){
+          /* .53 SOLO PRACTICE: the round stays ended until the player picks on the banner — 🔄 Play again (btnWinContinue, see its handler) starts a fresh practice round, 🏠 Return to lobby (btnWinLeave) leaves. No auto-restart (the .52 farm) and no forced auto-leave after 2.6s: the countdown below only runs for real-player rounds. */
+        } else {
+          B.stateT -= dt;
+          if (B.stateT <= 0){
+            if (B.toLobby49){
+              /* .49: you were eliminated — back to the lobby (the game's
+                 page, where the Play button rejoins in one tap) instead of
+                 being auto-dealt into the next round. The winner was named
+                 in chat + the banner when the round resolved. */
+              var lw49 = B.lastWinner49;
+              leavePlay();
+              toast("💥 You're out" + (lw49 ? " — " + lw49 + " took that round" : "") + ". Back at the lobby — hit ▶ Play to jump straight back in!");
+              return;
+            }
+            B.round++; bladeResetRound48(false);
           }
-          B.round++; bladeResetRound48(false);
         }
       } else if (B.state === "play"){
       /* .52: deleted — the bot entrants loop (bot wandering, bot dodging the ball, bot block reactions). No bot entrants exist; the ball only targets you. */
@@ -19258,7 +19575,7 @@
                  early whose window lapsed an instant before arrival still
                  parries (blockWin decays per frame, so it reads just below
                  zero on the arrival frame). */
-              if (B.blockWin > -0.12){ B.blockWin = 0; bladeDeflect48(en2); }
+              if (B.blockWin > -0.12){ B.blockWin = -1; bladeDeflect48(en2); } /* .53: the window is CONSUMED by the deflect — the old `= 0` left blockWin sitting at 0, which is > -0.12, so the NEXT arrival would auto-deflect on the same stale window. Combined with the -1 floor, a deflect now always costs a fresh press. */
               else bladeEliminate48(en2);
             } else {
               /* .52: deleted — the bot arrival branch (bots deflecting or whiffing while you spectate). The ball only ever targets you now. */
@@ -19714,7 +20031,7 @@
         var ba = Math.random() * Math.PI * 2, br = 15 + Math.random() * 24;
         nightsSpawnCreature("bunny", Math.cos(ba) * br, Math.sin(ba) * br);
       }
-      N.trees.forEach(function(tr){ tr.hp = 4; if (!tr.standing) nightsSetTree(tr, true); });
+      N.trees.forEach(function(tr){ tr.hp = 4; if (tr.falling){ tr.falling = null; nightsFallRestore53(tr); } /* .53: a pine caught mid-fall by the reset stands straight again */ if (!tr.standing) nightsSetTree(tr, true); });
       N.nodes.forEach(function(nd){ if (!nd.up) nightsSetNode(nd, true); });
       N.children.forEach(function(ch){
         ch.state = "waiting"; ch.rescuer = null; ch.found49 = false; /* .49: rescue pacing + tag reset for the fresh run */
@@ -19831,7 +20148,7 @@
       if (!target){
         var nearTree49 = null, btD49 = 7.0 * 7.0; /* .52 FIX 4: prompt reach 4.5 -> 7.0, matching the swing (F9a). */
         N.trees.forEach(function(tr){
-          if (!tr.standing) return;
+          if (!tr.standing || tr.falling) return; /* .53: a tipping pine is already felled */
           var dx = tr.x - P.px, dz = tr.z - P.pz, d = dx * dx + dz * dz;
           if (d < btD49){ btD49 = d; nearTree49 = tr; }
         });
@@ -19847,7 +20164,7 @@
         }
       }
       /* .52 FIX 4 — NEARBY HINT: when no pine is in chop reach but one is
-         standing within 12 studs, remember it so the prompt (F9f) can
+         standing within 12 studs, remember it so the prompt [F9f] can
          point the player at it, and toast once per tree the first time
          one comes into that range. The .51 tester never saw the chop
          prompt at all — the toast is centre-screen (nightsMsg), so it
@@ -19857,7 +20174,7 @@
       if (!target){
         var hintD52 = 12 * 12;
         N.trees.forEach(function(tr){
-          if (!tr.standing) return;
+          if (!tr.standing || tr.falling) return; /* .53: a tipping pine is already felled */
           var dx = tr.x - P.px, dz = tr.z - P.pz, d = dx * dx + dz * dz;
           if (d < hintD52){ hintD52 = d; nearTreeHint52 = tr; }
         });
@@ -19960,11 +20277,22 @@
         } else if (N.workTarget.kind === "tree") {
           $("nightsWorkLabel").textContent = "🪓 Chopping the pine…";
           $("nightsWorkFill").style.width = Math.min(100, Math.round((4 - Math.max(0, N.workTarget.tree.hp)) / 4 * 100)) + "%";
-        } else {
+        } else if (N.workTarget.kind === "child") {
           $("nightsWorkLabel").textContent = "🧒 Freeing " + N.workTarget.child.name + "…";
           $("nightsWorkFill").style.width = Math.min(100, Math.round(N.freeProg / 3 * 100)) + "%";
+        } else { /* .53: a gather NODE — the old bare else read N.workTarget.child.name for it, and child is undefined on a node: "Cannot read properties of undefined (reading 'name')" on the frame a log / bush / scrap is gathered (the Night 2 red error, extract line 17518). Nodes gather in one swing, so the bar just fills. */
+          $("nightsWorkLabel").textContent = "🧺 Gathering…";
+          $("nightsWorkFill").style.width = "100%";
         }
       } else wEl.hidden = true;
+      /* ---- falling pines tip over (.53) — the meshes hide, the ring goes
+         and the colliders drop only once the pine is fully down ---- */
+      N.trees.forEach(function(tr){
+        if (tr.falling){
+          nightsFallTree53(tr, dt);
+          if (tr.falling.t >= tr.falling.dur){ tr.falling = null; nightsFallRestore53(tr); nightsSetTree(tr, false); }
+        }
+      });
       /* ---- trees + nodes grow back ---- */
       N.trees.forEach(function(tr){ if (!tr.standing){ tr.respawnT -= dt; if (tr.respawnT <= 0){ tr.hp = 4; nightsSetTree(tr, true); } } });
       N.nodes.forEach(function(nd){ if (!nd.up){ nd.respawnT -= dt; if (nd.respawnT <= 0) nightsSetNode(nd, true); } });
@@ -22059,6 +22387,11 @@
     document.addEventListener("fullscreenchange", sizePlay);
     function leavePlay(){
       if (!P) return;
+      /* .53: clear the first-person viewmodel on leaving — hide it and
+         detach it from the camera so nothing of the session's gun can
+         leak into the next game (a fresh P / camera is built per game,
+         but the viewmodel must never survive the session). */
+      if (P.fpGun){ P.fpGun.visible = false; if (P.cam) P.cam.remove(P.fpGun); }
       closeEmoteWheel32(); /* .32: leaving closes the wheel */
       musicStop37(); /* .37: the music stops when you leave the game */
       ambStop48(); /* .48: the background noise stops too */
