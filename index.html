@@ -962,7 +962,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.55</p>
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.56</p>
         </div>
       </div>
     </section>
@@ -1538,7 +1538,7 @@
           <div class="place-grid" id="placeList"></div>
         </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.55</span></footer>
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.56</span></footer>
     </div>
 
     <!-- ======================= EDITOR ======================= -->
@@ -2475,7 +2475,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.55"; /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
+    window.BLOX_VERSION = "2026-11-30.56"; /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
        .49 Dad fixes (from the .47 live play-test): the staircase is unmissable now (red-carpet steps, handrail, runner rug, glowing newel, floating STAIRS sign), the laundry doorway is widened to 2.8 with the washer + dryer facing it, and the camera raises over furniture / fades occluders / only hides the avatar inside-the-head close instead of filling the screen with wall.
        .49 99 Nights fixes: bot rescues are paced (player finds a site first, or one bot rescue per day from day 2), rescued children's tags say HOME SAFE, holding E by a pine chops it down (with the chop prompt + progress), chop power respects axe/class again, owls are repelled by firelight, and the 99 Nights byline reads BLOX on the card and the detail page alike.
        .49 Blade Ball fixes (from the .48 live play-test): the block window is widened and a block pressed while the ball closes in stays live until it arrives (deflect verified end-to-end), the Block READY pill is a real clickable button on desktop, a player elimination no longer ends the round — in Solo Practice the round ends there and the eliminated player returns to the lobby instead of auto-starting the next round; the winner is named in chat + banner with +10 Coins to the winning player/team.
@@ -4666,10 +4666,10 @@
       HN(-6.5, 1.5, -28.36, 1.8, 0.7, 0.06, "#39415a");                                 /* oven door */
       HB(-16.3, 2.7, -27.4, 2.2, 3.3, 1.6, "#dfe8f2");                                  /* fridge */
       HN(-15.35, 2.9, -27.4, 0.08, 1.6, 0.18, "#8f9bb0");                               /* fridge handle */
-      HB(-11.5, 2.02, -20.3, 3.6, 0.16, 2.4, "#a87f4f");                               /* kitchen table (.55: was (-3.2,-26.3) — dead in the only north lane east of the peninsula: its east face (-1.4) + east chair backrest (x -0.55) left a 0.17-stud slot past the centre line, so any westward drift wedged a W-holding player on the dining set (live .54 failure). Now in the west nook, 0.25 off the laundry south wall, 1.7 off the peninsula, clear of the centre lane and both laundry lanes; its east chair intercepts the peninsula slide — see P2.) */
-      [[-13.0,-21.2],[-10.0,-21.2],[-13.0,-19.4],[-10.0,-19.4]].forEach(function(lg){ parts.push(mkPart("pillar", lg[0], 1.5, lg[1], { sx:0.22, sy:0.88, sz:0.22, color:"#7a4a21" })); }); /* .55: same local offsets (+/-1.5, +/-0.9) around the new table centre (-11.5,-20.3); north legs 0.44 clear of the laundry south wall. */
-      /* .55: the dining set moves to the kitchen's west nook — table (-11.5,-20.3), chairs W/E/S (no north chairs: the table sits 0.25 off the laundry room's south wall). Same 4 chairs, same seat/backrest sizes and colours, same chair-to-table gaps (0.05 tuck on the sides, 0.35 gap on the south). Chairs now carry EXPLICIT backrest offsets [x, z, bdx, bdz] — the old positional rules (backrest north iff z < -26.3, west iff x < -3.2) were baked to the old table position and would face every backrest wrong here. The east chair (-9.3,-20.3) is the slide-stopper: its east face (-8.85) sits in the westward slide lane (z -20.91) just west of the peninsula's west end, so a drifting W-holder stops in the open hall at (-8.46,-20.91) instead of the NW pocket (see VERIFY.md). South chairs stay 0.35 clear of the front wall face (-17.5). */
-      [[-13.7,-20.3,-0.35,0],[-9.3,-20.3,0.35,0],[-12.6,-18.3,0,0.35],[-10.4,-18.3,0,0.35]].forEach(function(ch){
+      HB(-11.5, 2.02, -19.1, 3.6, 0.16, 2.4, "#a87f4f");                               /* kitchen table (.56: was (-11.5,-20.3) — its north face (-21.5) sat IN the z=-20.91 slide lane, so the table top hung over the stopped player (live .55 "under the table top"). Now (-11.5,-19.1): north face (-20.3) clears the lane by 0.24, south face (-17.9) 0.4 off the front wall. East chair stays at (-9.3,-20.3) as the slide-stop — see P6.) */
+      [[-13.0,-20.0],[-10.0,-20.0],[-13.0,-18.2],[-10.0,-18.2]].forEach(function(lg){ parts.push(mkPart("pillar", lg[0], 1.5, lg[1], { sx:0.22, sy:0.88, sz:0.22, color:"#7a4a21" })); }); /* .56: same local offsets (+/-1.5, +/-0.9) around the new table centre (-11.5,-19.1); north legs 1.75 south of the laundry south wall, south legs 0.7 north of the front wall. */
+      /* .56: the dining table moves 1.2 south — table (-11.5,-19.1), chairs W/E/N (no south chairs: the table now sits 0.4 off the front wall). Same 4 chairs, same seat/backrest sizes and colours, same chair-to-table gaps (0.05 tuck on the sides, 0.35 gap on the north). The EAST chair stays at (-9.3,-20.3) as the slide-stopper — its east face (-8.85) must stay east of -8.96 or a west-sliding player slips north past the peninsula's west end into the NW pocket (see VERIFY.md §1). The north chairs (-12.6,-21.1) / (-10.4,-21.1) carry bdz=-0.35 (backrest north); their backrest north faces (-21.55) sit 0.2 off the laundry south wall. Tradeoff: the north chairs sit in the z=-20.92 lane west of the set, so the direct eastward walk on that lane from west of the set is blocked by the west north-chair — the way past is north of the set (laundry-door lane, z=-24.55; see sim TEST W3). */
+      [[-13.7,-19.1,-0.35,0],[-9.3,-20.3,0.35,0],[-12.6,-21.1,0,-0.35],[-10.4,-21.1,0,-0.35]].forEach(function(ch){
         HB(ch[0], 1.5, ch[1], 0.9, 0.9, 0.9, "#c23b2e");
         if (ch[2]) HB(ch[0] + ch[2], 2.2, ch[1], 0.2, 1.4, 0.9, "#a83232"); else HB(ch[0], 2.2, ch[1] + ch[3], 0.9, 1.4, 0.2, "#a83232");
       });
@@ -4681,10 +4681,10 @@
       HB(8, 1.36, -18, 4.4, 0.6, 0.9, "#5b3a26");                                       /* TV stand */
       HB(8, 2.6, -18.05, 3.8, 1.9, 0.18, "#17181c");                                    /* the TV */
       HN(8, 2.6, -17.93, 3.4, 1.55, 0.05, "#39c2e8");                                   /* TV screen */
-      HB(8, 1.45, -21.3, 4.6, 0.8, 1.5, "#2f6fb2");                                     /* sofa seat */
-      HB(8, 2.1, -22.15, 4.6, 1.7, 0.45, "#285f99");                                    /* sofa back */
-      HB(5.85, 1.85, -21.3, 0.5, 1.5, 1.5, "#285f99"); HB(10.15, 1.85, -21.3, 0.5, 1.5, 1.5, "#285f99"); /* sofa arms */
-      HN(6.9, 1.92, -21.25, 2, 0.18, 1.3, "#57a6e8"); HN(9.1, 1.92, -21.25, 2, 0.18, 1.3, "#57a6e8");   /* cushions */
+      HB(8, 1.45, -23.3, 4.6, 0.8, 1.5, "#2f6fb2");                                     /* sofa seat (.56: was z -21.3 — the seat spanned the z=-20.91 slide lane (x 5.7..10.3, z -22.05..-20.55), so a W-holder turning east from the dining chair-stop was blocked at px=5.32 and never reached the stairs (live .55 failure). 2 studs north, the lane runs clear east to the stair base and the steps are visible from the hall.) */
+      HB(8, 2.1, -24.15, 4.6, 1.7, 0.45, "#285f99");                                    /* sofa back (.56: was z -22.15 — moved north with the seat; its top (2.95) hid the low red steps from the hall.) */
+      HB(5.85, 1.85, -23.3, 0.5, 1.5, 1.5, "#285f99"); HB(10.15, 1.85, -23.3, 0.5, 1.5, 1.5, "#285f99"); /* sofa arms (.56: was z -21.3 — moved north with the seat; the west arm stopped the eastward walk at px=5.32 and blocked the northward walk around the sofa.) */
+      HN(6.9, 1.92, -23.25, 2, 0.18, 1.3, "#57a6e8"); HN(9.1, 1.92, -23.25, 2, 0.18, 1.3, "#57a6e8");   /* cushions (.56: was z -21.25 — moved north with the seat.) */
       HB(8, 1.35, -19.6, 2.4, 0.5, 1.2, "#a87f4f");                                     /* coffee table */
       HN(7, 1.1, -20.5, 7, 0.06, 4.6, "#b3402f"); HN(7, 1.12, -20.5, 5.6, 0.06, 3.4, "#e8b04b");        /* rugs */
       parts.push(mkPart("pillar", 12.3, 2.16, -18.3, { sx:0.16, sy:2.2, sz:0.16, color:"#39415a" }));  /* lamp pole */
@@ -15003,9 +15003,9 @@
         var baseDrop55 = (run49 && G49.bobBase < 0) ? G49.bobBase * 0.5 : G49.bobBase;
         var deep55 = 0, lean55 = 0;
         if (G49.crouch && G49.bobBase < 0){
-          var room55 = 0.475 * (ud.legLen || 0.8) - Math.abs(baseDrop55 + (P52.bobAdd || 0));
-          deep55 = -Math.min(run49 ? 0.06 : 0.12, Math.max(0, room55));
-          lean55 = run49 ? 0.09 : 0.18;
+          var room55 = 0.55 * (ud.legLen || 0.8) - Math.abs(baseDrop55 + (P52.bobAdd || 0)); /* .56: the room factor 0.475 -> 0.55 — the total walk drop may now reach 0.44 studs (legScale 0.45, see P2). The cap structure is unchanged: the room still scales with legLen and with the pack's bobAdd, so short-legged bodies and the Ninja pack (already at the limit) still cannot sink their feet. */
+          deep55 = -Math.min(run49 ? 0.10 : 0.20, Math.max(0, room55)); /* .56: walk drops a further 0.20 (run 0.10, keeping the run's halfway-up rule) — total walk drop 0.44, legScale 0.45. The vertical drop is the one crouch cue the behind camera can see (see VERIFY.md), so it takes the full room. */
+          lean55 = run49 ? 0.15 : 0.30; /* .56: walk leans 0.78 vs idle 0.48 (run 0.95) — the lean foreshortens the torso on screen (torso axis 53.7 -> ~51.5 px) and reads fully in the preview's front view */
         }
         var bb49 = baseDrop55 + deep55; /* a running crouch stands halfway up (.55: + deep55 — the walk/run-only deepening above) */
         var ab49 = G49.armBase + (run49 && !G49.armsForward && !G49.armsLocked ? 0.3 : 0); /* run pump: arms carried bent-forward */
@@ -15344,7 +15344,7 @@
       var targetScale53 = 1;
       if ((state === "walk" || state === "run") && G49.crouch){
         var drop53 = ((state === "run" && G49.bobBase < 0) ? G49.bobBase * 0.5 : G49.bobBase) + (P52.bobAdd || 0) + (deep55 || 0); /* .55: the legs shorten by the deepened walk/run drop too (see P1), so the feet stay planted under the deeper walk crouch */
-        targetScale53 = Math.max(0.5, Math.min(1, 1 + drop53 / (ud.legLen || 0.8)));
+        targetScale53 = Math.max(0.45, Math.min(1, 1 + drop53 / (ud.legLen || 0.8))); /* .56: legScale floor 0.5 -> 0.45 for the walk/run crouch only (see P1/P2) — the deeper drop needs it, and the feet stay planted at exactly the floor */
       } else if (state === "idle" && G49.crouch){
         /* .54: the idle crouch (C1) drops the group by the gait's bobBase
            plus the pack's idleBobAdd — the legs shorten by the same total
@@ -17645,9 +17645,27 @@
              three segments hitting the part fades it; the
              floor-under-feet guard above still applies.) */
           var hit = false;
-          var origins55 = [[hx, hy, hz], [P.px, P.py + 1.0, P.pz], [P.px, P.py + 0.35, P.pz]];
-          for (var oi55 = 0; oi55 < 3 && !hit; oi55++){
-            var ox55 = origins55[oi55][0], oy55 = origins55[oi55][1], oz55 = origins55[oi55][2];
+          /* .56: nine origins — 3 heights x 3 lateral offsets. The .55
+             centre-line segments miss a part offset laterally from the
+             centre line (a chair backrest, the vanity, a table edge, the
+             east wall for the avatar's wall-side limbs): it hides the
+             limbs without ever touching a centre segment, so it never
+             faded. The lateral offsets run along the avatar's silhouette
+             edges (0.32 = half the avatar's width); the perpendicular is
+             taken from the horizontal camera direction, and falls back to
+             east-west when the camera is directly overhead. */
+          var origins56 = (function(){
+            var dirx56 = hx - camPt.x, dirz56 = hz - camPt.z;
+            var dl56 = Math.hypot(dirx56, dirz56) || 1;
+            var px56 = -dirz56 / dl56, pz56 = dirx56 / dl56;
+            var out56 = [];
+            var heights56 = [hy, P.py + 1.0, P.py + 0.35];
+            for (var h56 = 0; h56 < 3; h56++) for (var l56 = -1; l56 <= 1; l56++)
+              out56.push([P.px + px56 * 0.32 * l56, heights56[h56], P.pz + pz56 * 0.32 * l56]);
+            return out56;
+          })();
+          for (var oi55 = 0; oi55 < 9 && !hit; oi55++){
+            var ox55 = origins56[oi55][0], oy55 = origins56[oi55][1], oz55 = origins56[oi55][2];
             var ddx55 = camPt.x - ox55, ddy55 = camPt.y - oy55, ddz55 = camPt.z - oz55;
             var t055 = 0, t155 = 1, hit55 = true;
             var axes55 = [[ox55, ddx55, p.x - ex.hx - m, p.x + ex.hx + m], [oy55, ddy55, p.y - p.sy / 2 - m, p.y + p.sy / 2 + m], [oz55, ddz55, p.z - ex.hz - m, p.z + ex.hz + m]];
@@ -17692,9 +17710,45 @@
                 if (t054 > t154) hit54 = false;
               }
             }
-            if (hit54) nowFaded.push(p);
+            /* .56: backdrop shell — the .54 ray above only covers the
+               single camera-away axis, so a wall 1-2 studs behind the
+               avatar but off-axis (the front wall at the dining table,
+               the back wall at the landing) never fades and fills
+               0.41-0.47 of the frame at full opacity. Fade any part whose
+               AABB comes within 3.0 studs of the head (the .54 ray
+               length) and whose nearest point is on the far side of the
+               head from the camera. The nearest point — not the centre —
+               is what matters: a wide wall's centre can be far off-axis
+               while its edge is right behind the avatar. A strictly
+               positive far-side test means parts directly above/below
+               the head (roof, upper slab) never fade. */
+            var shell56 = false;
+            (function(){
+              var nx56 = Math.max(p.x - ex.hx - m, Math.min(hx, p.x + ex.hx + m));
+              var ny56 = Math.max(p.y - p.sy / 2 - m, Math.min(hy, p.y + p.sy / 2 + m));
+              var nz56 = Math.max(p.z - ex.hz - m, Math.min(hz, p.z + ex.hz + m));
+              if (Math.hypot(hx - nx56, hy - ny56, hz - nz56) > 3.0) return;
+              var cdx56 = hx - camPt.x, cdz56 = hz - camPt.z;
+              var cdl56 = Math.hypot(cdx56, cdz56) || 1;
+              var vx56 = nx56 - hx, vz56 = nz56 - hz;
+              shell56 = (vx56 * cdx56 + vz56 * cdz56) / cdl56 > 0;
+            })();
+            if (hit54 || shell56) nowFaded.push(p);
           }
-          if (hit || camIn53) nowFaded.push(p);
+          /* .56: near-lens fade — a part within 1.5 studs of the lens
+             fills the frame even when it is not between the camera and
+             the avatar and not behind the avatar (the diagonal-yaw wall
+             beside the lens). The floor-under-feet guard above still
+             applies: a part whose top is at or below the avatar's feet
+             is skipped before this point unless the lens is inside it. */
+          var nearLens56 = false;
+          (function(){
+            var nx56 = Math.max(p.x - ex.hx - m, Math.min(camPt.x, p.x + ex.hx + m));
+            var ny56 = Math.max(p.y - p.sy / 2 - m, Math.min(camPt.y, p.y + p.sy / 2 + m));
+            var nz56 = Math.max(p.z - ex.hz - m, Math.min(camPt.z, p.z + ex.hz + m));
+            nearLens56 = Math.hypot(camPt.x - nx56, camPt.y - ny56, camPt.z - nz56) <= 1.5;
+          })();
+          if (hit || camIn53 || nearLens56) nowFaded.push(p);
         }
       }
       for (var r = P.faded49.length - 1; r >= 0; r--){
@@ -17760,20 +17814,37 @@
         var tz = pz - Math.cos(yaw2) * cp * cd;
         return clampCam46(hx, hy, hz, tx, y2, tz);
       }
+      /* .56: guarantee56 — the guarantee pass as a helper. Nudges a
+         candidate toward the head until camFree53 says the lens is in
+         free space, and returns the REAL (post-nudge) distance. Returns
+         the point unchanged when it is already free, and also unchanged
+         (still inside a part) when the walk finds no free point — the
+         old inline guarantee did the same in that case. */
+      function guarantee56(pt){
+        if (camFree53(pt.x, pt.y, pt.z)) return pt;
+        var dx56 = pt.x - hx, dy56 = pt.y - hy, dz56 = pt.z - hz;
+        var d56 = Math.hypot(dx56, dy56, dz56);
+        for (var nd56 = d56 - 0.1; nd56 >= 0.35; nd56 -= 0.1){
+          var f56 = d56 > 0.001 ? nd56 / d56 : 0;
+          var nx56 = hx + dx56 * f56, ny56 = hy + dy56 * f56, nz56 = hz + dz56 * f56;
+          if (camFree53(nx56, ny56, nz56)) return { x: nx56, y: ny56, z: nz56, dist: nd56 };
+        }
+        return pt;
+      }
       var best = tryAt(yaw, baseY);
-      if (best.dist < 2.0){
+      if (best.dist < 2.5){ /* .56: was 2.0 — a 2.09-stud swing was accepted as good, but at that distance the head is 0.47 of the frame height (0.68-0.95 of the width in portrait): the live "giant brown box". The head only drops to the 0.40 height bar at ~2.5 studs. */
         var raised = tryAt(yaw, baseY + 2.5);
         if (raised.dist > best.dist) best = raised;
       }
-      if (best.dist < 2.0){
+      if (best.dist < 2.5){
         var swings = [0.6, -0.6, 1.2, -1.2];
         for (var s = 0; s < swings.length; s++){
           var pt = tryAt(yaw + swings[s], baseY);
           if (pt.dist > best.dist + 0.3) best = pt;
-          if (best.dist >= 2.0) break;
+          if (best.dist >= 2.5) break;
         }
       }
-      if (best.dist < 2.0){ /* .55: was 1.4 — the pixel check found wedged cameras at dist 1.50-1.94 that the old threshold KEPT (the porch camera threading the door gap under the lintel at 1.94, avatar cut by the door frame; the landing/bedroom/table-north cameras at 1.50-1.74, head 17-18% of the frame). Every one is a worse shot than the overhead. 2.0 catches all of them while leaving the usable 2.24/2.39 shots alone. */
+      if (best.dist < 2.5){ /* .55: was 1.4, .56: 2.0 -> 2.5 — see the note on the raised trigger above. */
         /* steep overhead: almost straight up, a short offset toward
            the camera side so the view keeps its horizontal sense (W
            still drives the avatar away from the lens). Validated by
@@ -17782,21 +17853,19 @@
            the moment the head is 0.39 off a wall. */
         var ox = px - Math.sin(yaw) * 0.35, oz = pz - Math.cos(yaw) * 0.35;
         var over = { x: ox, y: py + 5.0, z: oz, dist: Math.hypot(3.3, 0.35) }; /* .55: was py + 3.4 / hypot(1.7, 0.35) — the old overhead put the lens 1.64 from the head, and in portrait the head alone filled 63% of the frame with the avatar overflowing it in both dimensions (the .54 live "huge head fills the screen"). At 3.3 above the head the whole avatar fits in frame; the guarantee pass still walks it down if a low ceiling blocks it. */
-        if (over.dist > best.dist) best = over;
+        /* .56: validate the overhead through the guarantee BEFORE
+           comparing it — its claimed 3.32 can walk down under a low
+           ceiling (roof2 upstairs caps it at ~2.9), and the old code
+           compared the claimed dist, then walked it down below best. */
+        var overG56 = guarantee56(over);
+        if (overG56.dist > best.dist) best = overG56;
       }
       /* guarantee: never inside a part — nudge toward the head until
          the lens is in free space. (The nudge walks the head-to-lens
          segment, so it finds the free side even when the lens started
-         across a wall from the head.) */
-      if (!camFree53(best.x, best.y, best.z)){
-        var dx = best.x - hx, dy = best.y - hy, dz = best.z - hz;
-        var d = Math.hypot(dx, dy, dz);
-        for (var nd = d - 0.1; nd >= 0.35; nd -= 0.1){
-          var f = d > 0.001 ? nd / d : 0;
-          var nx = hx + dx * f, ny = hy + dy * f, nz = hz + dz * f;
-          if (camFree53(nx, ny, nz)){ best = { x: nx, y: ny, z: nz, dist: nd }; break; }
-        }
-      }
+         across a wall from the head.) (.56: now guarantee56, defined
+         above — the same walk, shared with the overhead validation.) */
+      best = guarantee56(best);
       return best;
     }
     function moveAxis(axis, amt){
@@ -20883,6 +20952,14 @@
                  parries (blockWin decays per frame, so it reads just below
                  zero on the arrival frame). */
               if (B.blockWin > -0.12){ B.blockWin = -1; bladeDeflect48(en2); } /* .53: the window is CONSUMED by the deflect — the old `= 0` left blockWin sitting at 0, which is > -0.12, so the NEXT arrival would auto-deflect on the same stale window. Combined with the -1 floor, a deflect now always costs a fresh press. */
+              else if (B.shield){ /* .56: Force Field finally blocks one hit — it was set on use but never consulted on arrival, so it never saved anyone and shieldUsed could never become true (Untouchable was granted on every win). Consumed here and marked used, ball sent on to a new target without counting a block; if nobody else is alive the ball resets to the centre and comes back at you, like a deflect. A live block above still takes precedence, so a shield that is never needed still earns Untouchable. */
+                B.shield = false; B.shieldUsed = true;
+                bladeBoom48(B.ballPos.x, B.ballPos.z, 0x7dd3fc);
+                chatSys("🛡️ Force Field blocked the hit!");
+                bladePickTarget48(en2);
+                if (!B.ballTarget){ B.ballTarget = en2; B.ballPos.x = 0; B.ballPos.z = 0; }
+                renderBladeHud48();
+              }
               else bladeEliminate48(en2);
             } else {
               /* .49: once you're spectating, the bots whiff more often so
@@ -21129,7 +21206,7 @@
       child.x = child.campSpot[0]; child.z = child.campSpot[1];
       child.mesh.position.set(child.x, 1, child.z);
       N.rescued++;
-      if (!P.test){
+      if (!P.test && child.rescuer === "player"){ /* .56: only the PLAYER's rescue counts — a bot bringing a child home used to award the player Child Rescuer (and All Four Found, and the rescues stat). The child still comes home and N.rescued still counts for the run; only the player's badge/stat is gated, matching the .55 +10-win gate just below. */
         gameStat("99-nights", "rescues", 1);
         earnBadge("99-nights", "child-rescuer");
         if (N.rescued >= 4) earnBadge("99-nights", "all-four-found");
