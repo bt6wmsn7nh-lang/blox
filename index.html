@@ -900,7 +900,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.40</p>
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.41</p>
         </div>
       </div>
     </section>
@@ -1462,7 +1462,7 @@
           <div class="place-grid" id="placeList"></div>
         </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.40</span></footer>
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.41</span></footer>
     </div>
 
     <!-- ======================= EDITOR ======================= -->
@@ -2295,7 +2295,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.40";
+    window.BLOX_VERSION = "2026-11-30.41";
     /* .40: visible game-error reporting. The black-screen bug died silently
        because an error somewhere in the play path left no trace anywhere.
        reportPlayErr40 writes the message into the red #playErr line in the
@@ -2309,7 +2309,7 @@
         var el = document.getElementById("playErr");
         if (el){ el.textContent = "⚠ " + msg; el.hidden = false; }
         var now = Date.now();
-        if (msg !== lastPlayErr40 || now - lastPlayErr40At > 5000){
+        if (msg !== lastPlayErr40 || now - lastPlayErr40At > 30000){
           lastPlayErr40 = msg; lastPlayErr40At = now;
           try { if (typeof chatSys === "function") chatSys("⚠ " + msg); } catch(e2){}
         }
@@ -13856,6 +13856,8 @@
         gn.gain.exponentialRampToValueAtTime(0.001, AC.currentTime + dur);
         o.connect(gn); gn.connect(AC.destination);
         o.start(); o.stop(AC.currentTime + dur);
+      }catch(e){ /* no audio — the game still plays */ }
+    }
 
     /* ================= .37 BACKGROUND MUSIC (Web Audio, no files) =================
        Built-in themes are original, simple, nostalgic loops synthesized with
@@ -14018,8 +14020,6 @@
       }
     }
     function jumpSound37(){ sfx(280, 0.18, "sine", 0.035, 720); }
-      }catch(e){ /* no audio — the game still plays */ }
-    }
     function makeBlaster(color){
       var g = new THREE.Group();
       function M(geo, col, x, y, z, em){
