@@ -962,7 +962,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.54</p>
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.55</p>
         </div>
       </div>
     </section>
@@ -1538,7 +1538,7 @@
           <div class="place-grid" id="placeList"></div>
         </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.54</span></footer>
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.55</span></footer>
     </div>
 
     <!-- ======================= EDITOR ======================= -->
@@ -2475,7 +2475,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.54"; /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
+    window.BLOX_VERSION = "2026-11-30.55"; /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
        .49 Dad fixes (from the .47 live play-test): the staircase is unmissable now (red-carpet steps, handrail, runner rug, glowing newel, floating STAIRS sign), the laundry doorway is widened to 2.8 with the washer + dryer facing it, and the camera raises over furniture / fades occluders / only hides the avatar inside-the-head close instead of filling the screen with wall.
        .49 99 Nights fixes: bot rescues are paced (player finds a site first, or one bot rescue per day from day 2), rescued children's tags say HOME SAFE, holding E by a pine chops it down (with the chop prompt + progress), chop power respects axe/class again, owls are repelled by firelight, and the 99 Nights byline reads BLOX on the card and the detail page alike.
        .49 Blade Ball fixes (from the .48 live play-test): the block window is widened and a block pressed while the ball closes in stays live until it arrives (deflect verified end-to-end), the Block READY pill is a real clickable button on desktop, a player elimination no longer ends the round — in Solo Practice the round ends there and the eliminated player returns to the lobby instead of auto-starting the next round; the winner is named in chat + banner with +10 Coins to the winning player/team.
@@ -4666,11 +4666,12 @@
       HN(-6.5, 1.5, -28.36, 1.8, 0.7, 0.06, "#39415a");                                 /* oven door */
       HB(-16.3, 2.7, -27.4, 2.2, 3.3, 1.6, "#dfe8f2");                                  /* fridge */
       HN(-15.35, 2.9, -27.4, 0.08, 1.6, 0.18, "#8f9bb0");                               /* fridge handle */
-      HB(-3.2, 2.02, -26.3, 3.6, 0.16, 2.4, "#a87f4f");                                 /* kitchen table */
-      [[-4.7,-27.2],[-1.7,-27.2],[-4.7,-25.4],[-1.7,-25.4]].forEach(function(lg){ parts.push(mkPart("pillar", lg[0], 1.5, lg[1], { sx:0.22, sy:0.88, sz:0.22, color:"#7a4a21" })); });
-      [[-3.2,-28.3,0],[-1.8,-28.3,0],[-5.4,-26.3,1],[-1,-26.3,1]].forEach(function(ch){ /* .54: the south chair was (-3.2,-24.3) — dead in the laundry-door lane (see P2c). Now a second north chair beside (-3.2,-28.3). */
-        if (ch[2]){ HB(ch[0], 1.5, ch[1], 0.9, 0.9, 0.9, "#c23b2e"); HB(ch[0] + (ch[0] < -3.2 ? -0.35 : 0.35), 2.2, ch[1], 0.2, 1.4, 0.9, "#a83232"); }
-        else { HB(ch[0], 1.5, ch[1], 0.9, 0.9, 0.9, "#c23b2e"); HB(ch[0], 2.2, ch[1] + (ch[1] < -26.3 ? -0.35 : 0.35), 0.9, 1.4, 0.2, "#a83232"); }
+      HB(-11.5, 2.02, -20.3, 3.6, 0.16, 2.4, "#a87f4f");                               /* kitchen table (.55: was (-3.2,-26.3) — dead in the only north lane east of the peninsula: its east face (-1.4) + east chair backrest (x -0.55) left a 0.17-stud slot past the centre line, so any westward drift wedged a W-holding player on the dining set (live .54 failure). Now in the west nook, 0.25 off the laundry south wall, 1.7 off the peninsula, clear of the centre lane and both laundry lanes; its east chair intercepts the peninsula slide — see P2.) */
+      [[-13.0,-21.2],[-10.0,-21.2],[-13.0,-19.4],[-10.0,-19.4]].forEach(function(lg){ parts.push(mkPart("pillar", lg[0], 1.5, lg[1], { sx:0.22, sy:0.88, sz:0.22, color:"#7a4a21" })); }); /* .55: same local offsets (+/-1.5, +/-0.9) around the new table centre (-11.5,-20.3); north legs 0.44 clear of the laundry south wall. */
+      /* .55: the dining set moves to the kitchen's west nook — table (-11.5,-20.3), chairs W/E/S (no north chairs: the table sits 0.25 off the laundry room's south wall). Same 4 chairs, same seat/backrest sizes and colours, same chair-to-table gaps (0.05 tuck on the sides, 0.35 gap on the south). Chairs now carry EXPLICIT backrest offsets [x, z, bdx, bdz] — the old positional rules (backrest north iff z < -26.3, west iff x < -3.2) were baked to the old table position and would face every backrest wrong here. The east chair (-9.3,-20.3) is the slide-stopper: its east face (-8.85) sits in the westward slide lane (z -20.91) just west of the peninsula's west end, so a drifting W-holder stops in the open hall at (-8.46,-20.91) instead of the NW pocket (see VERIFY.md). South chairs stay 0.35 clear of the front wall face (-17.5). */
+      [[-13.7,-20.3,-0.35,0],[-9.3,-20.3,0.35,0],[-12.6,-18.3,0,0.35],[-10.4,-18.3,0,0.35]].forEach(function(ch){
+        HB(ch[0], 1.5, ch[1], 0.9, 0.9, 0.9, "#c23b2e");
+        if (ch[2]) HB(ch[0] + ch[2], 2.2, ch[1], 0.2, 1.4, 0.9, "#a83232"); else HB(ch[0], 2.2, ch[1] + ch[3], 0.9, 1.4, 0.2, "#a83232");
       });
       HN(-12, 3.4, -29.6, 2, 1.4, 0.12, "#e56bb1"); HN(-12, 3.4, -29.52, 1.6, 1.05, 0.06, "#ffd34d"); /* kitchen picture */
       HN(-12, 1.1, -27.3, 4, 0.06, 1.6, "#3f9e4d");                                     /* kitchen mat */
@@ -5759,6 +5760,50 @@
       return Math.min(1, (pl.growAcc || 0) / c.grow);
     }
     var gardenMsgTimer = null, gardenPromptTimer = null;
+    /* ---- .55 DEAD-END RESCUE (Grow a Garden soft-lock) ----
+       Live .54 play-test: a player who spends down to 10 Sheckles with
+       0 seeds and every plot empty can never earn again — the cheapest
+       seed (Carrot, 20) is unaffordable, there is no other Sheckles
+       income, and every quest needs a crop. gardenRescueCheck() gifts
+       ONE free Carrot seed, and only in that exact dead-end state (no
+       seeds at all, nothing growing, empty basket, fewer Sheckles than
+       the cheapest seed). It grants a SEED, never Sheckles: one seed
+       sells for 45 at most, and re-firing needs the player back in the
+       dead-end state — which costs a plot purchase (250+) or a full
+       spend-down through legitimate buys — so it cannot be farmed for
+       infinite Sheckles. Called on garden entry (initGarden), when a
+       seed buy fails for lack of money (gardenBuySeed), and when E is
+       pressed on an empty plot with no seeds (gardenPlotAction). */
+    function gardenTotalSeeds(st){
+      var n = 0;
+      Object.keys(st.seeds || {}).forEach(function(k){ n += st.seeds[k] || 0; });
+      return n;
+    }
+    function gardenCheapestSeed(){
+      var m = Infinity;
+      GARDEN_CROPS.forEach(function(c){ if (c.seed < m) m = c.seed; });
+      return m;
+    }
+    function gardenIsDeadEnd(st){
+      if ((st.sheckles || 0) >= gardenCheapestSeed()) return false;
+      if (gardenTotalSeeds(st) > 0) return false;
+      if ((st.basket || []).length) return false;
+      var ps = st.plotState || [];
+      for (var i = 0; i < 24; i++){ var pl = ps[i]; if (pl && pl.crop) return false; }
+      return true;
+    }
+    function gardenRescueCheck(){
+      var G = P.garden; if (!G) return false;
+      var st = gardenState();
+      if (!gardenIsDeadEnd(st)) return false;
+      if (!st.seeds) st.seeds = {};
+      st.seeds.carrot = (st.seeds.carrot || 0) + 1;
+      G.selSeed = "carrot";
+      toast("🌱 The Seed Shop gifts you 1 free Carrot seed — no gardener goes home empty-handed! Plant it (E) on an empty plot.");
+      chatSys("🌱 The Seed Shop gifts you 1 free Carrot seed — plant it and sell the harvest to get back on your feet!");
+      saveProfile(); renderGardenHud();
+      return true;
+    }
     function gardenMsg(text, secs){
       var m = $("gardenMsg"); if (!m) return;
       m.textContent = text; m.hidden = false;
@@ -5835,6 +5880,7 @@
       if (pick.id === G.weather) pick = GARDEN_WEATHERS[(GARDEN_WEATHERS.indexOf(pick) + 1) % GARDEN_WEATHERS.length];
       G.weather = pick.id; G.weatherT = 45;
       chatSys("🌦️ The weather turns " + pick.name + " — watch your crops for mutations!");
+      botEvent54("growagarden", "weather", { weather: pick.name }); /* .55 (d): garden bots react to the weather roll (mutations ride on it). */
       gardenWeatherMutate();
       renderGardenHud();
     }
@@ -5887,6 +5933,7 @@
          player's current growth rate (pets / gear / passes count). ---- */
       var now = Date.now();
       var offlineMatured = 0;
+      var offlineMaturedIdx = []; /* .55: WHICH plots finished while away — the delayed message re-checks these exact plots at fire time, so it can never report a crop that was already harvested, or a garden that is empty by then. */
       if (st.lastSeen && now > st.lastSeen){
         var elapsed = Math.min((now - st.lastSeen) / 1000, 8 * 3600);
         var rate = gardenGrowthRate();
@@ -5895,12 +5942,20 @@
           if (!pl || !pl.crop || pl.mature) continue;
           var wasMature = gardenProg(pl) >= 1;
           pl.growAcc = (pl.growAcc || 0) + elapsed * rate;
-          if (gardenProg(pl) >= 1 && !wasMature){ pl.mature = true; offlineMatured++; }
+          if (gardenProg(pl) >= 1 && !wasMature){ pl.mature = true; offlineMatured++; offlineMaturedIdx.push(i); }
         }
         if (offlineMatured){
-          setTimeout(function(){ if (P && P.garden) chatSys("🌙 While you were away, " + offlineMatured + (offlineMatured === 1 ? " crop finished growing" : " crops finished growing") + " — go harvest them!"); }, 1200);
+          /* .55: the old message was a fire-and-forget timeout whose only guard was `P && P.garden` — but cleanupGarden never cleared P.garden and never cancelled the timeout, so the line could land in chat AFTER the player had left the garden (and harvested), reading as "1 crop finished growing" over an empty garden (.54 live play-test). Now the timer id lives on G so cleanupGarden can cancel it, and the callback re-counts the very plots that matured offline: silent when none is still a mature crop, and the number it reports is the number still waiting to be harvested. */
+          G.offlineMsgT = setTimeout(function(){
+            if (!P || !P.garden) return;
+            var stillThere = 0;
+            offlineMaturedIdx.forEach(function(idx){ var q = st.plotState[idx]; if (q && q.crop && q.mature) stillThere++; });
+            if (!stillThere) return;
+            chatSys("🌙 While you were away, " + stillThere + (stillThere === 1 ? " crop finished growing" : " crops finished growing") + " — go harvest them!");
+          }, 1200);
         }
       }
+      gardenRescueCheck(); /* .55: dead-end rescue on entry — a returning player who spent down to <20 Sheckles with 0 seeds and empty plots gets 1 free Carrot seed (see gardenRescueCheck) instead of an unplayable garden. Runs after offline growth, so a crop that matured offline (a real income) correctly suppresses it. */
       st.lastSeen = now;
       /* collect the soil meshes the builder tagged with gardenPlot, and
          give each its own material so locked plots can go grey alone */
@@ -5938,6 +5993,9 @@
       var panel = $("gardenPanel"); if (panel) panel.hidden = true;
       var hud = $("gardenHud"); if (hud) hud.hidden = true;
       if (S.user && S.user.garden) S.user.garden.lastSeen = Date.now();
+      /* .55: cancel the delayed "while you were away" message (see initGarden) — without this it could fire after the player left the garden and land in chat over an empty garden. Clearing P.garden also makes the timeout's own `P && P.garden` guard meaningful again. */
+      if (P.garden && P.garden.offlineMsgT) clearTimeout(P.garden.offlineMsgT);
+      P.garden = null;
       GG = null;
       saveProfile();
     }
@@ -5954,6 +6012,15 @@
       }
       G.weatherT -= dt;
       if (G.weatherT <= 0) gardenRollWeather();
+      /* .55 (d): garden ambient chatter — one gardening line per ~60s through the gated path (the W2 pattern: a per-game timer in the update loop + the 10s/3s gate). Numbers come from live garden state at fire time. */
+      G.chatT54 = (G.chatT54 == null) ? (20 + Math.random() * 25) : (G.chatT54 - dt);
+      if (G.chatT54 <= 0){
+        G.chatT54 = 50 + Math.random() * 25;
+        var st55 = gardenState(), ripe55 = 0, pi55, pet55 = "";
+        for (pi55 = 0; pi55 < 24; pi55++){ var pl55 = st55.plotState[pi55]; if (pl55 && pl55.crop && pl55.mature) ripe55++; }
+        if (st55.pets && st55.pets[0]){ var petDef55 = gardenPetById(st55.pets[0]); if (petDef55) pet55 = petDef55.name; }
+        botEvent54("growagarden", "ambient", { sheckles: st55.sheckles || 0, plots: st55.plots || 0, weather: gardenWeatherById(G.weather).name, ripe: ripe55, planted: st55.planted || 0, harvested: st55.harvested || 0, pet: pet55 });
+      }
       G.stockT -= dt;
       if (G.stockT <= 0){ gardenRollStock(); if (G.panelTab === "seeds") renderGardenPanel("seeds"); }
       /* E (or the touch E button): one action per fresh press */
@@ -6087,6 +6154,7 @@
           pl.watered = true;
           if (gardenProg(pl) >= 1) pl.mature = true;
           gardenPrompt("💧 Watered! +" + Math.round(c.grow * 0.15) + "s of growth on your " + c.name + ".", 2.5);
+          botEvent54("growagarden", "water", { crop: c.name, boost: Math.round(c.grow * 0.15) }); /* .55 (d): bots react to a real watering. */
           sfx(520, 0.1, "sine", 0.08, 700);
           saveProfile(); renderGardenBoard();
           return;
@@ -6097,6 +6165,7 @@
         return;
       }
       /* empty plot: plant the selected seed */
+      gardenRescueCheck(); /* .55: pressing E with no seeds in a dead-end state gifts 1 free Carrot seed and selects it (see gardenRescueCheck), so the press below plants it right away instead of dead-ending on "No seeds left". A player who merely ran out of the SELECTED seed but owns another kind is untouched — the rescue only fires with zero seeds of any kind. */
       var seedId = G.selSeed || "carrot";
       var owned = (st.seeds && st.seeds[seedId]) || 0;
       if (owned <= 0){
@@ -6111,6 +6180,7 @@
       if (st.planted === 1) earnBadge("growagarden", "first-sprout");
       sfx(440, 0.1, "sine", 0.09, 620);
       gardenPrompt("🌱 Planted a " + gardenCropById(seedId).name + " seed on plot " + (i + 1) + "!", 2);
+      botEvent54("growagarden", "plant", { crop: gardenCropById(seedId).name, plot: i + 1 }); /* .55 (d): bots react to a real planting. */
       saveProfile(); renderGardenBoard(); renderGardenHud();
     }
     function gardenHarvestPlot(i, auto){
@@ -6130,6 +6200,7 @@
       if (st.harvested >= 1) earnBadge("growagarden", "first-harvest");
       if (!auto) sfx(760, 0.12, "sine", 0.1, 980);
       gardenPrompt("🧺 Harvested " + yieldN + " " + (c ? c.name : "crop") + (pl.mutation ? " (" + GARDEN_MUTS[pl.mutation].icon + " " + GARDEN_MUTS[pl.mutation].name + ")" : "") + " — sell them at the 💰 stand!", 2.5);
+      botEvent54("growagarden", "harvest", { crop: c ? c.name : "crop", count: yieldN, mut: pl.mutation ? " (" + GARDEN_MUTS[pl.mutation].icon + " " + GARDEN_MUTS[pl.mutation].name + ")" : "" }); /* .55 (d): bots react to a real harvest, with the real crop/mutation. */
       saveProfile(); renderGardenBoard(); renderGardenHud();
     }
     function gardenSellAll(){
@@ -6154,6 +6225,7 @@
       sfx(880, 0.14, "sine", 0.1, 1180);
       toast("💰 Sold " + n + (n === 1 ? " crop" : " crops") + " for " + total + " Sheckles!");
       chatSys("💰 Sold " + n + (n === 1 ? " crop" : " crops") + " for " + total + " Sheckles! (Balance: " + st.sheckles + ")");
+      botEvent54("growagarden", "sell", { n: n, total: total, sheckles: st.sheckles }); /* .55 (d): bots react to a real sale, with the real Sheckle total. */
       saveProfile(); renderGardenBoard(); renderGardenHud();
     }
     function gardenBuyPlot(){
@@ -6175,6 +6247,8 @@
       var st = gardenState();
       var c = gardenCropById(id);
       if (!c) return;
+      /* .55: dead-end rescue BEFORE the stock gate — if the player cannot afford this seed and is in the exact dead-end state, gift 1 free Carrot seed instead of turning them away. Before the stock check so an out-of-stock carrot cannot block the rescue (the gift is not a purchase); gardenRescueCheck itself re-checks affordability, so a player who CAN afford a seed never gets a free one. */
+      if ((st.sheckles || 0) < c.seed && gardenRescueCheck()) return;
       if (!G.stock[id]){ gardenMsg("📦 " + c.name + " seeds are OUT OF STOCK — the shop refreshes in " + Math.max(0, Math.ceil(G.stockT)) + "s.", 3); return; }
       if ((st.sheckles || 0) < c.seed){ gardenMsg("💵 " + c.name + " seeds cost " + c.seed + " Sheckles — you have " + (st.sheckles || 0) + ".", 3); return; }
       st.sheckles -= c.seed;
@@ -14925,7 +14999,15 @@
         var sw49 = G49.legSwing * (run49 ? 1.6 : 1);
         var kb49 = G49.kneeBend * (run49 ? 1.35 : 1);
         var as49 = G49.armSwing * (run49 ? 1.4 : 1);
-        var bb49 = (run49 && G49.bobBase < 0) ? G49.bobBase * 0.5 : G49.bobBase; /* a running crouch stands halfway up */
+        /* .55: a crouch gait (Sneaky) walks/runs DEEPER than it stands. The .54 persistent crouch gave walk and idle the SAME drop (bobBase -0.24) and the SAME lean (0.48), so in-game walking showed no crouch change vs standing — sim walk 2.218 vs idle 2.227 (0.009 apart) — and read as upright at game zoom in three live play-tests, while the preview (judged Sneaky-vs-Default) kept passing. The walk now drops a further 0.12 (run 0.06, keeping the run's halfway-up rule) and leans a further 0.18 in (run 0.09, see P2). The idle crouch is untouched, so the preview's idle is unchanged; walk and preview stay one function, one gait, and can never drift apart. The deepening is capped by the room the legs can absorb (legScale floor 0.5): a Ninja-pack crouch is already at that limit, so it deepens by 0 instead of sinking its feet — no pack combo regresses. */
+        var baseDrop55 = (run49 && G49.bobBase < 0) ? G49.bobBase * 0.5 : G49.bobBase;
+        var deep55 = 0, lean55 = 0;
+        if (G49.crouch && G49.bobBase < 0){
+          var room55 = 0.475 * (ud.legLen || 0.8) - Math.abs(baseDrop55 + (P52.bobAdd || 0));
+          deep55 = -Math.min(run49 ? 0.06 : 0.12, Math.max(0, room55));
+          lean55 = run49 ? 0.09 : 0.18;
+        }
+        var bb49 = baseDrop55 + deep55; /* a running crouch stands halfway up (.55: + deep55 — the walk/run-only deepening above) */
         var ab49 = G49.armBase + (run49 && !G49.armsForward && !G49.armsLocked ? 0.3 : 0); /* run pump: arms carried bent-forward */
         var az49 = G49.armZ * (run49 && !G49.armsForward && !G49.armsLocked ? 0.6 : 1);
         var s49 = Math.sin(ph);
@@ -14955,7 +15037,7 @@
           T.legLX -= hopF49 * 0.3; T.legRX -= hopF49 * 0.3;
           T.armLZ += hopF49 * 0.2; T.armRZ -= hopF49 * 0.2;
         }
-        T.lean = G49.lean + (run49 ? G49.lean * 0.4 + 0.13 : 0);
+        T.lean = G49.lean + (run49 ? G49.lean * 0.4 + 0.13 : 0) + lean55; /* .55: the walk/run-only lean deepening (see P1) — walk leans 0.66 vs idle 0.48, so the crouch reads while moving */
         T.tilt = Math.sin(ph * (G49.swayRate || 1)) * G49.sway;
         T.headTilt = G49.head + (G49.headSway ? s49 * G49.headSway : 0);
         /* .52: the pack reshapes the gait — every pack walks (and runs)
@@ -15261,7 +15343,7 @@
          (Korblox) is skipped. */
       var targetScale53 = 1;
       if ((state === "walk" || state === "run") && G49.crouch){
-        var drop53 = ((state === "run" && G49.bobBase < 0) ? G49.bobBase * 0.5 : G49.bobBase) + (P52.bobAdd || 0);
+        var drop53 = ((state === "run" && G49.bobBase < 0) ? G49.bobBase * 0.5 : G49.bobBase) + (P52.bobAdd || 0) + (deep55 || 0); /* .55: the legs shorten by the deepened walk/run drop too (see P1), so the feet stay planted under the deeper walk crouch */
         targetScale53 = Math.max(0.5, Math.min(1, 1 + drop53 / (ud.legLen || 0.8)));
       } else if (state === "idle" && G49.crouch){
         /* .54: the idle crouch (C1) drops the group by the gait's bobBase
@@ -15651,8 +15733,8 @@
       var dynParts = [];
       world.children.forEach(function(m){ var pp = m.userData && m.userData.part; if (pp && (pp.twrMove || pp.twrBlink)) dynParts.push({ part: pp, mesh: m }); });
       var avatar = buildAvatarMesh(S.user); scene.add(avatar);
-      /* bots */
-      var bots = BOT_DEFS.map(function(def, i){
+      /* bots — .55 W1: Blade Ball Solo Practice spawns NO bots at all. The old code built all four here, unconditionally, before initBladeBall ran — initBladeBall only gates B.entrants, so the four bot meshes stood in the practice world, the playLoop chat timer spoke through them, and the pause menu listed them, while every practice guard downstream (all of which check B.practice / entrants) saw nothing wrong. The mode is already picked on the game page (BLADE_SEL48) before Play is pressed, so it is known here. Classic/team modes spawn exactly as before. */
+      var bots = (game.mode === "bladeball" && typeof BLADE_SEL48 !== "undefined" && BLADE_SEL48.mode === "solo") ? [] : BOT_DEFS.map(function(def, i){
         var m = buildAvatarMesh(def); scene.add(m);
         var label = labelSprite(def.name, "BOT"); label.position.y = 2.85; m.add(label);
         var ang = i / BOT_DEFS.length * Math.PI * 2;
@@ -15684,6 +15766,8 @@
         raf: 0, last: performance.now(), chatTimer: 4, over: false
       };
       P.dynParts = dynParts;
+      /* .55 (a): queue the local-join greeting — botGreetTick54 runs it from playLoop (by the A6 timer). Retried through the normal 10s/3s gate until it speaks (or 20s pass), never past it. */
+      if (!P.test && !(BOT_GREET_LAST54[game.id] && Date.now() - BOT_GREET_LAST54[game.id] < 60000)) P.botGreet54 = { waited: 0, delay: 1.5, done: false };
       if (!P.test && game.id){
         var playsNow = gameStat(game.id, "plays", 1);
         if (!GAME_BADGES[game.id]) earnBadge(game.id, "first-play");
@@ -15702,7 +15786,7 @@
       $("chatLog").innerHTML = "";
       setChatHidden32(false); /* .32: a fresh game starts with chat shown */
       chatSys("Welcome to " + game.name + "! WASD or arrows to move, Space to jump, Shift to sprint. Esc opens the menu.");
-      chatSys("maya, leo, zara and tom are practice bots — they hang out here so the world never feels empty.");
+      if (!(game.mode === "bladeball" && typeof BLADE_SEL48 !== "undefined" && BLADE_SEL48.mode === "solo")) chatSys("maya, leo, zara and tom are practice bots — they hang out here so the world never feels empty."); /* .55 W1: not in Solo Practice — no bots hang out there. */
       chatSys("🖱️ Hold right-click to lock the mouse and look a full 360° — release the button to let go.");
       if (opts.joinedFriend) chatSys("🎮 You joined " + opts.joinedFriend + "'s server — " + serversFor(game)[srvIdx].name + " in " + game.name + ".");
       $("arenaHud").hidden = game.mode !== "arena";
@@ -16659,7 +16743,7 @@
       chatLine(S.user.name, v, false, false, S.user.uid);
       showMyBubble(v);
       mpSendChat(v);
-      botSay(S.user.name + ": " + v, true);
+      if (!(P.blade && P.blade.practice)) botSay(S.user.name + ": " + v, true); /* .55 W1: no bot auto-reply in Solo Practice — a player chatting in practice got a bot answer back through this path, which no practice guard covers. P1 empties P.bots in practice; this guard is the second line of defence. */
     });
     /* .54 W1: chat gate — per-bot >=10s since its last line AND global
        >=3s since ANY bot line. botChatOK54 is a PURE check (no mutation);
@@ -16694,7 +16778,7 @@
       if (!b) return false;
       if (typeof line !== "string" || !line){
         var lines = botLinesFor(P.game && P.game.id);
-        line = lines[Math.floor(Math.random() * lines.length)];
+        line = pickLine54(lines); /* .55 (c): the A6 timer's pick went through raw Math.random over 5 lines — the main "same 4-5 phrases" engine in 99 Nights. Route it through the no-repeat picker (same set, same gate, same path). */
       }
       /* the gate wraps botSay too (W4 contract): check here, then speak.
          sayAsBot re-checks (pure) and records — the single recording site.
@@ -16710,9 +16794,10 @@
     var BOT_LINES_BY_GAME = {
       "tower-of-hell": ["Race you to the top of the tower — first one up wins!", "I almost reached the next checkpoint before I slipped!", "This obby is brutal — the lava below is not forgiving.", "Stage after stage — I'm climbing higher every round!", "One wrong jump and I fall all the way back down!"],
       "impress-dad": ["Dad's watching — better grab a chore before he starts sighing!", "Just finished the dishes — that's more approval for me!", "The laundry won't fold itself — this job's mine!", "I fixed the vacuum — Dad better notice this one!", "Mowing the lawn is my favorite job — fresh lines every time!"],
-      "99-nights": ["Keep the campfire fed — the forest gets dark fast out here!", "Chopping pines all day — the fire eats wood like crazy!", "If you see the deer with antlers, run for the camp!", "One more child to rescue and we're done with this forest!", "Night falls soon — stay by the fire and watch for wolves!"],
+      "99-nights": ["Keep the campfire fed — the forest gets dark fast out here!", "Chopping pines all day — the fire eats wood like crazy!", "If you see the deer with antlers, run for the camp!", "One more child to rescue and we're done with this forest!", "Night falls soon — stay by the fire and watch for wolves!", "My axe is still sharp and the pines are still standing — good day.", "Berries in the pot, wood by the fire — camp life suits me.", "I heard a wolf last night. I did NOT go check. Smart, right?", "The cultist camp is south — I steer clear unless we're rescuing.", "A bunny hopped past camp. Lunch, if anyone's quick enough.", "Fuel's holding and the kids are counting on us — keep chopping!", "Rain would be nice for the berries. The Deer would not be nice, though."], /* .55 (c): 5 -> 12 templates — this 5-liner was the A6 timer's whole rotation in 99 Nights, the "same 4-5 phrases" the .54 play-test heard on loop. */
       "bladeball": ["Block that ball — deflect it right back at them!", "My dash is ready — the ball won't catch me off guard!", "Freeze! That rally is getting way too fast for me!", "Sword up — I'm not missing the next block!"],
       "hangout-plaza": ["Meet me by the fountain — the plaza is perfect right now!", "Just chilling by the trees — come hang with us!", "Found a coin near the fountain — this plaza is full of them!", "Hanging out with friends is the best part of the plaza!"],
+      "grow-a-garden": ["Just planted carrots — they'll be ripe before you know it!", "Watering my pumpkins — big ones sell for so many Sheckles!", "The weather changed! Watch the crops — a mutation is worth a fortune!", "Harvest day! My basket is full of strawberries and sunshine.", "Saved up for a new plot — the garden keeps growing!", "My Bunny helps the crops grow faster — best garden buddy!", "Sunflowers are tall today. The garden is thriving!", "Sold my whole harvest — Sheckles in the bank, seeds in the ground!"], /* .55 (d): Grow a Garden's own A6-timer lines — in .54 this game had no table and botLinesFor fell back to the plaza lines above, so garden bots talked about the fountain. */
       "arena": ["My blaster is warmed up — this arena round is mine!", "Nice shooting — that's another elim for me!", "Win this round and I'm top of the arena board!", "Keep moving and keep shooting — the arena rewards the bold!"],
       "blox-rivals": ["A duel against my rival — first to ten wins this round!", "My rival is quick — but my aim is quicker!", "Shoot straight, duel fair — that's how rivals settle it!", "One more round and I'll win this duel!"],
       "murder-mystery": ["The murderer is out there — stay close and watch for the knife!", "I found a clue — the detective in me says check the sheriff!", "Innocent for now — but I'm watching everyone in this round!", "If the sheriff drops the gun, grab it fast!"]
@@ -16727,6 +16812,7 @@
       if (k === "arena") return BOT_LINES_BY_GAME["arena"];
       if (k === "bloxrivals" || k === "rivals") return BOT_LINES_BY_GAME["blox-rivals"];
       if (k === "murdermystery" || k === "mm") return BOT_LINES_BY_GAME["murder-mystery"];
+      if (k === "growagarden" || k === "garden") return BOT_LINES_BY_GAME["grow-a-garden"]; /* .55 (d): was falling through to the plaza default — garden bots spoke fountain lines. */
       return BOT_LINES_BY_GAME["hangout-plaza"];
     }
     /* .54 W1: game-aware chat dispatcher (exact specified text). The chat
@@ -16826,25 +16912,26 @@
        Dad, towers or stages. ---- */
     var NIGHTS_CHAT54 = {
       chop: {
-        me: ["Chopping this pine!", "My axe is on this pine — timber soon!", "Chopping away — this pine is nearly down!"],
-        you: ["Nice chopping — that pine is wobbling!", "Keep swinging, that pine is almost down!"],
-        any: ["Heard chopping out there — a pine is coming down!", "Someone is on the pines — good, the fire eats wood fast."]
+        me: ["Chopping this pine!", "My axe is on this pine — timber soon!", "Chopping away — this pine is nearly down!", "My axe is doing the work on this pine — almost there!", "Chop chop chop — this pine is mine!"],
+        you: ["Nice chopping — that pine is wobbling!", "Keep swinging, that pine is almost down!", "Good swings — that pine is about to go!", "You're nearly through that pine — one more good chop!"],
+        any: ["Heard chopping out there — a pine is coming down!", "Someone is on the pines — good, the fire eats wood fast.", "An axe is ringing in the trees — timber soon!", "Chopping echoing through the forest — the fire will be happy."]
       },
       chopFelled: {
-        me: ["Timber! That pine is down — +{wood} wood for the fire, my axe did that!", "Felled it! +{wood} wood for camp!"],
-        you: ["Nice — that pine is down, +{wood} wood for the fire!", "Timber! +{wood} wood for camp, great chop!"],
-        any: ["A pine just came down — more wood for the fire!", "Timber! The forest is getting thinner and camp is getting warmer."]
+        /* .55 (b): the "me" lines quote the bot's OWN pack total ({wood} is the bot's post-fell stash, see B1/B2) and say so — never "for the fire" / "for camp", which the .54 lines claimed while the player's Wood never moved. The "you" lines still quote the player's real +5/+6 yield into camp stock. (c): 2 templates per set -> 4. */
+        me: ["Timber! That pine is down — my pack is up to {wood} wood now, my axe did that!", "Felled it! {wood} wood in my own pack now — I'll feed the fire with it tonight!", "That pine is mine — {wood} wood stashed in my pack and counting!", "Timber! Another pine down for me — {wood} wood in my pack!"],
+        you: ["Nice — that pine is down, +{wood} wood for the fire!", "Timber! +{wood} wood for camp, great chop!", "Great chop — +{wood} wood straight into the camp stock!", "That pine is down! +{wood} wood for the fire, keep them coming!"],
+        any: ["A pine just came down — the forest is getting thinner.", "Timber! Another pine down, the clearing grows.", "Heard a pine go over — the clearing is getting bigger!", "A pine fell somewhere out there — more light through the trees now."]
       },
-      fireLow: ["Fire's getting low — only {fuel} fuel left, it needs wood!", "The fire is down to {fuel} — chop a pine before it goes out!", "Fuel's at {fuel} and dropping — feed the fire!"],
+      fireLow: ["Fire's getting low — only {fuel} fuel left, it needs wood!", "The fire is down to {fuel} — chop a pine before it goes out!", "Fuel's at {fuel} and dropping — feed the fire!", "The flames are shrinking — {fuel} fuel left, somebody chop!", "Fire at {fuel}… that's the hungry kind of low. Wood, fast!"], /* .55 (c): 3 -> 5 templates */
       fireFed: ["Fire's back up to {fuel} — nice, we're safe for now.", "Good, the fire is burning strong again at {fuel}."],
       fireOut: ["THE FIRE IS OUT! Stay by the light — everything can reach us now!", "Fire's out! Get wood, fast — the dark is coming in!"],
       hungry: ["Your hunger is at {hunger} — eat something before you start fading!", "Hunger {hunger} — the berries won't pick themselves!"],
       ate: ["Good, you ate — you were looking shaky.", "Food from the pot does wonders. Back to work!"],
-      nightfall: ["Night {night} — The Deer is out there. Stay by the fire!", "Night {night} falls… keep the fire fed and don't wander off!", "Here comes night {night}. If you see red eyes, run to the light!"],
-      dusk: ["Dusk — night {night} is coming, get back to the fire!", "Sun's going down… night {night} soon. Finish chopping and head in!"],
-      dawn: ["Made it through Night {night}! {left} nights to go!", "Dawn! We survived night {night} — only {left} left!", "Morning! Night {night} is behind us, {rescued} of 4 kids home safe."],
-      dayStart: ["Day {night} — chop, gather, and let's find those kids!", "Morning of day {night}. Pines to chop, kids to find!"],
-      deerClose: ["The Deer is close, stay by the fire!", "Red eyes in the trees — The Deer is {dist} studs out, don't leave the light!", "The Deer is circling — everybody to the fire, NOW!"],
+      nightfall: ["Night {night} — The Deer is out there. Stay by the fire!", "Night {night} falls… keep the fire fed and don't wander off!", "Here comes night {night}. If you see red eyes, run to the light!", "Night {night} and the trees just went quiet. Light. Now.", "The Deer owns night {night} — we just borrow the firelight. Stay close!"], /* .55 (c): 3 -> 5 templates */
+      dusk: ["Dusk — night {night} is coming, get back to the fire!", "Sun's going down… night {night} soon. Finish chopping and head in!", "Light's fading — night {night} is on its way. Fire first, chopping later!", "Dusk already? Head for the fire, night {night} won't wait!"], /* .55 (c): 2 -> 4 templates */
+      dawn: ["Made it through Night {night}! {left} nights to go!", "Dawn! We survived night {night} — only {left} left!", "Morning! Night {night} is behind us, {rescued} of 4 kids home safe.", "Sun's up — night {night} couldn't get us! {left} to go!", "We lived through night {night}. Coffee would be nice. Berries will do."], /* .55 (c): 3 -> 5 templates */
+      dayStart: ["Day {night} — chop, gather, and let's find those kids!", "Morning of day {night}. Pines to chop, kids to find!", "Day {night}! Axes out, eyes open — the forest is ours till dusk.", "New day, day {night} — wood for the fire, food for the pot, kids to find!"], /* .55 (c): 2 -> 4 templates */
+      deerClose: ["The Deer is close, stay by the fire!", "Red eyes in the trees — The Deer is {dist} studs out, don't leave the light!", "The Deer is circling — everybody to the fire, NOW!", "Antlers in the dark, {dist} studs out — do NOT chase it!", "It's watching us from {dist} studs away. Firelight, everyone. Firelight."], /* .55 (c): 3 -> 5 templates */
       deerGone: ["The Deer finally backed off — I'm staying by the fire anyway.", "It melted back into the trees… it'll be back tomorrow night."],
       childFound: ["You found {child}'s hideout at {site}! Free them!", "{child} is at {site} — go free them!"],
       childFreed: ["{child} is free! Get them home to the fire!", "You freed {child} — escort them home, quick!"],
@@ -16857,8 +16944,8 @@
         survived: ["We survived all 99 nights! The forest finally lets us go!", "Night {nights} survived — 99 nights done. We made it!"]
       },
       playerDown: ["The forest got you — you wake up by the fire, shaken but alive. Stay close next time!", "Ouch — the forest knocked you down. Back at the fire, take a breath!"],
-      playerJoin: ["{player} just joined — welcome to the forest! Stay by the fire at night!", "Hey {player}, welcome to 99 Nights! Chop pines by day, mind The Deer by night!"],
-      ambient: ["Day {night} and the fire is at {fuel} — not bad.", "Only {left} nights to go and {rescued} kids home… we can do this.", "Quiet out here. Too quiet — The Deer likes it quiet.", "I could chop pines all day. The fire eats wood like I eat berries.", "Night {night} is coming… I can feel it in the trees."]
+      playerJoin: ["{player} just joined — welcome to the forest! Stay by the fire at night!", "Hey {player}, welcome to 99 Nights! Chop pines by day, mind The Deer by night!", "Hey {player}! New face by the fire — grab an axe, day's wasting!", "{player} is here! The forest just got one survivor stronger!"], /* .55 (c): 2 -> 4 templates */
+      ambient: ["Day {night} and the fire is at {fuel} — not bad.", "Only {left} nights to go and {rescued} kids home… we can do this.", "Quiet out here. Too quiet — The Deer likes it quiet.", "I could chop pines all day. The fire eats wood like I eat berries.", "Night {night} is coming… I can feel it in the trees.", "The fire is at {fuel} and my axe is still sharp — day {night} is ours.", "Berries, logs and scrap — the forest provides if you keep moving.", "I keep listening for wolves. So far it's just the wind and the fire.", "Day {night} — {rescued} of 4 kids home. We find the rest tomorrow.", "If The Deer shows its red eyes tonight, I'm not leaving the light."] /* .55 (c): 5 -> 10 templates */
     };
     /* ---- Impress Your Dad: jobs, approval, sighs, Dad's mood. Nothing
        in here mentions The Deer, pines, fire, nights or towers. ---- */
@@ -16948,7 +17035,21 @@
       sayAsBot(bot, line);
       return true;
     };
-    function pickLine54(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
+    var BOT54_PICK_LAST = {}; /* .55 (c): line-set contents -> last template PICKED from it. pickLine54 is the live line-picker for every handler (the W2 declaration above is shadowed by this W3 one — last declaration wins), so a contents-keyed no-repeat here covers all games with one change: the same line is never picked twice in a row from the same set, for any bot. Keyed on contents, not the array object, because W3 call sites build a fresh literal array on every call. */
+    function pickLine54(arr){ /* .55 (c): never pick the same line twice in a row from one set — the .54 rotation was pure random over 2-5 templates, so the same 4-5 phrases looped constantly in 99 Nights. Single-line sets still return their only line. */
+      if (!arr || !arr.length) return arr ? arr[0] : undefined;
+      if (arr.length === 1) return arr[0];
+      var key55 = arr.join("\n");
+      var last55 = BOT54_PICK_LAST[key55];
+      var pool55 = arr;
+      if (last55 != null){
+        var rest55 = arr.filter(function(l){ return l !== last55; });
+        if (rest55.length) pool55 = rest55;
+      }
+      var line55 = pool55[Math.floor(Math.random() * pool55.length)];
+      BOT54_PICK_LAST[key55] = line55;
+      return line55;
+    }
     function fill54(t, d){
       var out = String(t);
       if (d) Object.keys(d).forEach(function(k){ out = out.split("{" + k + "}").join(String(d[k] == null ? "" : d[k])); });
@@ -17000,7 +17101,12 @@
       if (!P || !P.blade || P.blade.practice) return; /* Solo Practice: bot-free, always. */
       data = data || {};
       var player = (S.user && S.user.name) || "You";
-      if (ev === "round-start") botSay54("bladeball", fill54(pickLine54([
+      /* .55 (a): Blade Ball "join" — the local-join greeting (and mpUpsertPlayer) now has something to say here. */
+      if (ev === "join") botSay54("bladeball", fill54(pickLine54([
+        "Hey {name}! Welcome to Blade Ball — eyes on the ball, block when it turns red!",
+        "{name} just joined! The ball is live — last one standing wins!"
+      ]), { name: data.name }));
+      else if (ev === "round-start") botSay54("bladeball", fill54(pickLine54([
         "Round {round} — the ball is live! Eyes on red, {player}!",
         "Here we go, round {round}! That ball starts at speed {speed} and only gets faster."
       ]), { round: data.round, speed: data.speed, player: player }));
@@ -17042,10 +17148,14 @@
     };
     BOT_CHAT54["hangout-plaza"] = function(ev, data){
       data = data || {};
+      /* .55 (a): every plaza welcome names a real next game to jump into — the .54 play-test heard neither a greeting nor a suggestion, and the join lines named no game at all. {suggest} is picked here, in the handler, so the local-join greet AND the mpUpsertPlayer greet both carry one. */
+      var suggest55 = ["Blade Ball", "Arena", "Grow a Garden", "99 Nights in the Forest"][Math.floor(Math.random() * 4)];
       if (ev === "join") botSay54("hangout-plaza", fill54(pickLine54([
-        "Hey {name}! Welcome to the plaza — grab a bench by the fountain!",
-        "{name} just showed up! The plaza's getting busy!"
-      ]), { name: data.name }));
+        "Hey {name}! Welcome to the plaza — grab a bench by the fountain! After this, let's jump into {suggest}!",
+        "{name} just showed up! The plaza's getting busy — who's up for {suggest} next?",
+        "Hey {name}, welcome! The fountain's the meetup spot — then we should all try {suggest}!",
+        "{name} is here! Quick hangout at the plaza, then {suggest} — who's in?"
+      ]), { name: data.name, suggest: suggest55 }));
       else if (ev === "coin") botSay54("hangout-plaza", fill54(pickLine54([
         "{name} grabbed a coin — that's {coins} so far, nice!",
         "Nice one {name}! Coins are +5 each around the plaza."
@@ -17181,6 +17291,82 @@
         "If we all stick together, nothing bad can happen. Probably.",
         "That portrait's eyes keep following me. Just saying."
       ]));
+    };
+    /* .55 (a): LOCAL-JOIN GREETING — botGreetLocal54 / botGreetTick54.
+       The .54 greeting lived only in mpUpsertPlayer (other real players
+       joining the session) and mpJoin returns early for guests, so the
+       joining player themself — guest or signed-in, solo or not — never
+       heard a welcome. These fire the same join events the handlers
+       already speak (W2 "playerJoin", W3/garden "join") for the LOCAL
+       player, through the NORMAL 10s/3s gate (botSayGated54 inside the
+       handlers; botGreetLocal54 returns true only when BOT_CHAT_GLOBAL54
+       actually moved, i.e. a line really spoke — sayAsBot is its sole
+       writer). The tick retries every frame after a 1.5s delay until the
+       gate lets a line through or 20s pass — retrying, never bypassing,
+       is what makes it reliable: at a fresh join the gate is usually
+       clear and it speaks at ~1.5s; if bots spoke moments before (rapid
+       game-hop) it waits for the next free window instead of vanishing.
+       Blade Ball Solo Practice stays silent (its handler refuses while
+       practicing); test mode never greets (checked both here and at
+       schedule time). */
+    var BOT_GREET_LAST54 = {}; /* gameId -> Date.now() ms the local greeting last SPOKE (anti-spam across rejoins) */
+    function botGreetLocal54(){
+      if (!P || P.test || !P.game || !P.bots || !P.bots.length) return false;
+      var gid = P.game.id || "";
+      var gk = (typeof gameKey54 === "function") ? gameKey54(gid) : null;
+      var before55 = (typeof BOT_CHAT_GLOBAL54 !== "undefined") ? BOT_CHAT_GLOBAL54 : 0;
+      if (gk) botEvent54(gk, "playerJoin", { player: (S.user && S.user.name) || "You" });
+      else botEvent54(gid, "join", { name: (S.user && S.user.name) || "You" });
+      return (typeof BOT_CHAT_GLOBAL54 !== "undefined") && BOT_CHAT_GLOBAL54 !== before55;
+    }
+    function botGreetTick54(dt){
+      if (!P || !P.botGreet54 || P.botGreet54.done) return;
+      P.botGreet54.waited += dt;
+      if (P.botGreet54.waited < P.botGreet54.delay) return;
+      if (botGreetLocal54()){ P.botGreet54.done = true; BOT_GREET_LAST54[P.game.id] = Date.now(); }
+      else if (P.botGreet54.waited > 20) P.botGreet54.done = true;
+    }
+    BOT_CHAT54["growagarden"] = function(ev, data){
+      /* .55 (d): Grow a Garden's own voice. In .54 it had NO handler and botLinesFor fell back to hangout-plaza, so garden bots talked about the fountain and benches while standing in a garden. Every line here is gardening — planting, watering, harvesting, Sheckles, weather/mutations, pets — and every line goes through botSay54 -> botSayGated54 (10s/3s), never raw sayAsBot. Numbers come from the real event data (plot, yield, Sheckles) or live garden state (ambient). */
+      data = data || {};
+      var player = (S.user && S.user.name) || "You";
+      if (ev === "join") botSay54("growagarden", fill54(pickLine54([
+        "Hey {name}! Welcome to the garden — grab a plot and plant something!",
+        "{name} just showed up! The garden's growing — want a tour of the stalls?"
+      ]), { name: data.name }));
+      else if (ev === "plant") botSay54("growagarden", fill54(pickLine54([
+        "{player} planted a {crop} seed on plot {plot} — water it and watch it grow!",
+        "A {crop} seed is in the ground on plot {plot}! Nice planting, {player}!",
+        "Fresh {crop} on plot {plot} — that one will be worth good Sheckles when it's ripe!"
+      ]), { player: player, crop: data.crop, plot: data.plot }));
+      else if (ev === "water") botSay54("growagarden", fill54(pickLine54([
+        "{player} watered the {crop} — that's +{boost}s of growth, looking good!",
+        "Nice watering! That {crop} is drinking it up."
+      ]), { player: player, crop: data.crop, boost: data.boost }));
+      else if (ev === "harvest") botSay54("growagarden", fill54(pickLine54([
+        "{player} harvested {count} {crop}{mut} — sell them at the 💰 stand for Sheckles!",
+        "Fresh {crop}{mut} in the basket! That's {count} more for the market, {player}!",
+        "Harvest time! {count} {crop}{mut} picked — the garden provides!"
+      ]), { player: player, count: data.count, crop: data.crop, mut: data.mut || "" }));
+      else if (ev === "sell") botSay54("growagarden", fill54(pickLine54([
+        "{player} sold {n} crops for {total} Sheckles — balance is {sheckles} now! Rich gardener!",
+        "Sold! {total} Sheckles for {n} crops — the garden pays, {player}!"
+      ]), { player: player, n: data.n, total: data.total, sheckles: data.sheckles }));
+      else if (ev === "weather") botSay54("growagarden", fill54(pickLine54([
+        "Weather's turning {weather} — watch for mutations on the growing crops!",
+        "{weather} weather! If your crops mutate, they're worth so much more!",
+        "The sky just went {weather} — my crops are going to love this!"
+      ]), { weather: data.weather }));
+      else if (ev === "ambient") {
+        var amb55 = [
+          "I've got {plots} plots and {sheckles} Sheckles — the garden is coming along!",
+          "{weather} skies over the garden, {ripe} crops ripe and ready. Good day to harvest!",
+          "Planted {planted} seeds and harvested {harvested} crops so far — the garden never stops!",
+          "Watering can in hand, sun on my back — this is the life, right {player}?"
+        ];
+        if (data.pet) amb55.push("My {pet} keeps me company while the crops grow — best garden helper!");
+        botSay54("growagarden", fill54(pickLine54(amb55), { plots: data.plots, sheckles: data.sheckles, weather: data.weather, ripe: data.ripe, planted: data.planted, harvested: data.harvested, player: player, pet: data.pet || "" }));
+      }
     };
     /* === BOT CHAT 54 END === */
     /* ================= Real multiplayer: live players + shared chat =================
@@ -17448,19 +17634,35 @@
           /* segment vs AABB (slab test) over the WHOLE segment — the old
              [0.12, 0.95] window missed a part the segment only clips
              near the lens end, which is exactly the camera-inside-a-part
-             case the fade is the backup for. */
-          var t0 = 0, t1 = 1, hit = true;
-          var axes = [[hx, dx, p.x - ex.hx - m, p.x + ex.hx + m], [hy, dy, p.y - p.sy / 2 - m, p.y + p.sy / 2 + m], [hz, dz, p.z - ex.hz - m, p.z + ex.hz + m]];
-          for (var a2 = 0; a2 < 3 && hit; a2++){
-            var o = axes[a2][0], d = axes[a2][1], lo = axes[a2][2], hi = axes[a2][3];
-            if (Math.abs(d) < 1e-6){ if (o < lo || o > hi) hit = false; }
-            else {
-              var ta = (lo - o) / d, tb = (hi - o) / d;
-              if (ta > tb){ var tt = ta; ta = tb; tb = tt; }
-              if (ta > t0) t0 = ta;
-              if (tb < t1) t1 = tb;
-              if (t0 > t1) hit = false;
+             case the fade is the backup for. (.55: the test runs from
+             THREE points on the avatar — head, chest and knees — not
+             just the head. A low slab (the dining table top, the kitchen
+             counter top, the sink) sits BELOW the head ray, so the
+             head-only segment cleared it while the slab still hid the
+             torso and legs: the .54 live table failure ("avatar vanishes
+             except a blue sliver") is exactly that — the table top was
+             never on the head segment, so it never faded. Any of the
+             three segments hitting the part fades it; the
+             floor-under-feet guard above still applies.) */
+          var hit = false;
+          var origins55 = [[hx, hy, hz], [P.px, P.py + 1.0, P.pz], [P.px, P.py + 0.35, P.pz]];
+          for (var oi55 = 0; oi55 < 3 && !hit; oi55++){
+            var ox55 = origins55[oi55][0], oy55 = origins55[oi55][1], oz55 = origins55[oi55][2];
+            var ddx55 = camPt.x - ox55, ddy55 = camPt.y - oy55, ddz55 = camPt.z - oz55;
+            var t055 = 0, t155 = 1, hit55 = true;
+            var axes55 = [[ox55, ddx55, p.x - ex.hx - m, p.x + ex.hx + m], [oy55, ddy55, p.y - p.sy / 2 - m, p.y + p.sy / 2 + m], [oz55, ddz55, p.z - ex.hz - m, p.z + ex.hz + m]];
+            for (var a55 = 0; a55 < 3 && hit55; a55++){
+              var o55 = axes55[a55][0], d55 = axes55[a55][1], lo55 = axes55[a55][2], hi55 = axes55[a55][3];
+              if (Math.abs(d55) < 1e-6){ if (o55 < lo55 || o55 > hi55) hit55 = false; }
+              else {
+                var ta55 = (lo55 - o55) / d55, tb55 = (hi55 - o55) / d55;
+                if (ta55 > tb55){ var tt55 = ta55; ta55 = tb55; tb55 = tt55; }
+                if (ta55 > t055) t055 = ta55;
+                if (tb55 < t155) t155 = tb55;
+                if (t055 > t155) hit55 = false;
+              }
             }
+            if (hit55) hit = true;
           }
           /* .54: BACKDROP fade — the wall BEHIND the avatar (past the head,
              away from the camera) fills the screen when the player is
@@ -17571,7 +17773,7 @@
           if (best.dist >= 2.0) break;
         }
       }
-      if (best.dist < 1.4){
+      if (best.dist < 2.0){ /* .55: was 1.4 — the pixel check found wedged cameras at dist 1.50-1.94 that the old threshold KEPT (the porch camera threading the door gap under the lintel at 1.94, avatar cut by the door frame; the landing/bedroom/table-north cameras at 1.50-1.74, head 17-18% of the frame). Every one is a worse shot than the overhead. 2.0 catches all of them while leaving the usable 2.24/2.39 shots alone. */
         /* steep overhead: almost straight up, a short offset toward
            the camera side so the view keeps its horizontal sense (W
            still drives the avatar away from the lens). Validated by
@@ -17579,7 +17781,7 @@
            clamp's inflated ones — the inflated march would kill it
            the moment the head is 0.39 off a wall. */
         var ox = px - Math.sin(yaw) * 0.35, oz = pz - Math.cos(yaw) * 0.35;
-        var over = { x: ox, y: py + 3.4, z: oz, dist: Math.hypot(1.7, 0.35) };
+        var over = { x: ox, y: py + 5.0, z: oz, dist: Math.hypot(3.3, 0.35) }; /* .55: was py + 3.4 / hypot(1.7, 0.35) — the old overhead put the lens 1.64 from the head, and in portrait the head alone filled 63% of the frame with the avatar overflowing it in both dimensions (the .54 live "huge head fills the screen"). At 3.3 above the head the whole avatar fits in frame; the guarantee pass still walks it down if a low ceiling blocks it. */
         if (over.dist > best.dist) best = over;
       }
       /* guarantee: never inside a part — nudge toward the head until
@@ -17821,7 +18023,8 @@
           if (b.bubbleT > 0){ b.bubbleT -= dt; if (b.bubbleT <= 0 && b.bubble){ b.mesh.remove(b.bubble); b.bubble = null; } }
         });
         P.chatTimer -= dt;
-        if (P.chatTimer <= 0){ P.chatTimer = 6 + Math.random()*8; if (P.bots.length) botSayGated54(P.bots[Math.floor(Math.random() * P.bots.length)]); } /* .54 W1: restored .51 A6 timer (6-14s); the ambient line is picked from botLinesFor(P.game.id) inside botSay and spoken through botSayGated54 — never raw sayAsBot. W3's P2 (botAmbient54 ticker) anchors on the .52 comment above; re-anchor it after this timer or drop it — this timer is the ambient driver. */
+        if (P.chatTimer <= 0){ P.chatTimer = 6 + Math.random()*8; if (P.bots.length && !(P.blade && P.blade.practice)) botSayGated54(P.bots[Math.floor(Math.random() * P.bots.length)]); } /* .54 W1: restored .51 A6 timer (6-14s); the ambient line is picked from botLinesFor(P.game.id) inside botSay and spoken through botSayGated54 — never raw sayAsBot. W3's P2 (botAmbient54 ticker) anchors on the .52 comment above; re-anchor it after this timer or drop it — this timer is the ambient driver. (.55 W1: never in Solo Practice — this timer was the chat leak: it bypassed the practice-gated botEvent54 path entirely, so bots chatted in practice every 6-14s. P1 empties P.bots in practice; this guard is the second line of defence.) */
+        botGreetTick54(dt); /* .55 (a): local-join greeting tick — retries the queued welcome through the normal 10s/3s gate until it speaks (or 20s pass). */
       }
       if (P.arena && !P.paused) updateArena(dt);
       if (P.mm && !P.paused) updateMM(dt);
@@ -19965,6 +20168,24 @@
       var kind = c.kind;
       nightsRemoveCreature(c);
       sfx(240, 0.18, "square", 0.13);
+      /* .55 (e): A BOT made this kill — its gains go to the BOT's own stash, never shared stock (see the what-text for the root cause: byBot was a dead param and every killer passed false). */
+      if (byBot && byBot.nights){
+        var bn55 = byBot.nights, nm55 = (byBot.def && byBot.def.name) || "a bot";
+        if (kind === "bunny"){ bn55.food = (bn55.food || 0) + 2; chatSys("🤖 " + nm55 + " caught a bunny — +2 food for their pack."); }
+        else if (kind === "wolf" || kind === "alpha"){ var f55 = kind === "alpha" ? 3 : 1; bn55.food = (bn55.food || 0) + f55; chatSys("🤖 " + nm55 + " took down " + c.name + " — +" + f55 + " food for their pack."); }
+        else if (kind === "bear"){ bn55.food = (bn55.food || 0) + 3; chatSys("🤖 " + nm55 + " took down the bear! +3 food for their pack — that was a FIGHT."); }
+        else if (kind === "cultist"){ bn55.scrap = (bn55.scrap || 0) + 1; chatSys("🥷 " + nm55 + " took down a cultist — +1 scrap for their pack."); }
+        else if (kind === "ram"){ bn55.food = (bn55.food || 0) + 2; chatSys("🤖 " + nm55 + " took down a ram — +2 food for their pack."); }
+        else if (kind === "owl"){ bn55.food = (bn55.food || 0) + 1; chatSys("🤖 " + nm55 + " took down an owl — +1 food for their pack."); }
+        else if (kind === "deer"){
+          bn55.food = (bn55.food || 0) + 5; N.deerDown = true;
+          chatSys("🦌 " + nm55 + " brought down THE DEER! +5 food for their pack. It won't stalk you again tonight… but it always comes back.");
+          nightsMsg("🦌 The Deer is down!", 3);
+          sfx(392, 0.2, "sine", 0.16); setTimeout(function(){ sfx(523, 0.2, "sine", 0.16); }, 130); setTimeout(function(){ sfx(659, 0.34, "sine", 0.16); }, 260);
+        }
+        renderNightsHud();
+        return;
+      }
       if (kind === "bunny"){ N.stock.food += 2; chatSys("🐰 Bunny caught — +2 food for the camp pot."); }
       else if (kind === "wolf" || kind === "alpha"){ N.stock.food += kind === "alpha" ? 3 : 1; chatSys("🐺 " + c.name + " down! +" + (kind === "alpha" ? 3 : 1) + " food."); }
       else if (kind === "bear"){ N.stock.food += 3; chatSys("🐻 The bear is down! +3 food — that was a FIGHT."); }
@@ -19979,12 +20200,12 @@
       }
       renderNightsHud();
     }
-    function nightsHitCreature(c, dmg){
+    function nightsHitCreature(c, dmg, byBot55){ /* .55 (e): 3rd param is the attacking bot (nightsBotAI passes b) — a bot kill credits the BOT's stash via nightsKillCreature, never shared stock (the G5b pattern). Player/trap hits pass nothing. */
       var N = P.nights; if (!N || c.dead) return;
       c.hp -= dmg;
       spawnHitFx(c.x, c.y + 1.2, c.z, 0xffffff, false);
       if (c.bar) drawBar(c);
-      if (c.hp <= 0){ nightsKillCreature(c, false); return; }
+      if (c.hp <= 0){ nightsKillCreature(c, byBot55 || false); return; }
       sfx(180, 0.07, "square", 0.11);
       var kb = c.kind === "bear" || c.kind === "deer" ? 0.3 : 1.0;
       var dx = c.x - P.px, dz = c.z - P.pz, dl = Math.sqrt(dx * dx + dz * dz) || 1;
@@ -20128,8 +20349,9 @@
         N.stock.wood += wood;
         chatSys("🪵 Tree felled — +" + wood + " wood for camp.");
       }
-      /* .54 W2: the pine is down — bots react to the fell, with the real wood count. */
-      botEvent54("nights", "chopFelled", { wood: wood, byPlayer: !!byPlayer, stock: N.stock.wood });
+      /* .55 (b): the pine is down — bots react to the fell, with the REAL wood count for the actor. A bot fell credits the bot's own pack (post-fell stash total, with data.bot so the handler picks the first-person pack lines); a player fell still quotes the player's +5/+6 yield that really lands in camp stock. Was { wood: wood } for everyone — the player's yield quoted on a bot's fell. */
+      if (!byPlayer && bot54 && bot54.nights) botEvent54("nights", "chopFelled", { wood: bot54.nights.wood || 0, byPlayer: false, stock: N.stock.wood, bot: bot54 });
+      else botEvent54("nights", "chopFelled", { wood: wood, byPlayer: !!byPlayer, stock: N.stock.wood });
       renderNightsHud();
     }
     function nightsHarvestNode(node, byPlayer, bot54){
@@ -21160,7 +21382,7 @@
           b.faceYaw = Math.atan2(foe.x - b.x, foe.z - b.z); standIdle();
           if (bn.atkCd <= 0){
             bn.atkCd = 0.55;
-            nightsHitCreature(foe, 10 * (bn.cls === "hunter" ? 1.5 : 1) * (bn.cls === "hunter" || bn.spear ? 1.6 : 1));
+            nightsHitCreature(foe, 10 * (bn.cls === "hunter" ? 1.5 : 1) * (bn.cls === "hunter" || bn.spear ? 1.6 : 1), b); /* .55 (e): pass the acting bot — its kills credit its own stash now (E1/E2), never shared stock. */
           }
         }
         return;
@@ -21238,7 +21460,7 @@
           bn.chopT += dt;
           if (bn.chopT >= 0.7){ bn.chopT = 0; var _pow54 = bn.cls === "lumberjack" ? 2 : 1;
             /* .54 W1: thread the acting bot through the chop — the pre-call emit carries data.bot so W2's handler speaks first-person as THIS bot (W2 P02/P03 emit without bot from inside nightsChopTree and are gate-dropped on bot chops). */
-            if (tree.hp - _pow54 <= 0) botEvent54("nights", "chopFelled", { wood: 3, byPlayer: false, stock: N.stock.wood, bot: b });
+            if (tree.hp - _pow54 <= 0) botEvent54("nights", "chopFelled", { wood: (b.nights.wood || 0) + 3, byPlayer: false, stock: N.stock.wood, bot: b }); /* .55 (b): the number is the bot's REAL post-fell pack total — the +3 lands in the bot's own stash inside nightsChopTree (never shared stock), so the line must quote the pack, not a flat 3 the player reads against their own Wood. */
             else botEvent54("nights", "chop", { hp: tree.hp, felled: false, byPlayer: false, bot: b });
             nightsChopTree(tree, _pow54, false, b); }
         }
@@ -23892,7 +24114,8 @@
           pp.appendChild(b);
         });
         /* .54 W1: the bots actually spawned in this session, as clickable players with BOT tags (restored .51 O53 shape, but P.bots — the bots really here — not all BOT_DEFS; the real-MP list above is kept). */
-        P.bots.forEach(function(b){
+        /* .55 W1: NOT in Blade Ball Solo Practice — this loop listed every P.bots entry with no practice check, so it was the Esc player-list leak (all four bots). P1 spawns no bots in practice; this guard is the second line of defence. */
+        if (!(P.blade && P.blade.practice)) P.bots.forEach(function(b){
           var bb = document.createElement("button");
           bb.type = "button"; bb.className = "btn btn-ghost sm";
           bb.innerHTML = esc(b.def.name) + ' <span class="tag-bot">BOT</span>';
@@ -30302,6 +30525,17 @@
     function openRbxlPicker(){
       if (!E) return;
       var inp = $("rbxlFileInput"); if (!inp) return;
+      /* .55: open the importer dialog FIRST (the same modal the summary
+         uses), then trigger the file picker. The picker is a native OS
+         dialog: in a real browser it opens on top of this modal, and
+         picking a file replaces this prompt with the import summary,
+         exactly as in .53. But when the native dialog cannot appear (an
+         automated/headless browser swallows it), the click used to end
+         in silence -- the menu closed and nothing at all was visible
+         (.54 live play-test). Now the importer screen is always open,
+         with the existing Cancel button to back out. No new controls:
+         same modal, same picker, same File menu item. */
+      rbxlShowModal("Import .rbxl", '<p style="text-align:left">Choose a Roblox place file (.rbxl) to import — the file picker should open now. If it does not appear, close this with Cancel and choose File &gt; Import .rbxl again. Parts come in as normal Studio parts, up to 500 at a time, nearest the spawn first.</p>', false);
       inp.value = ""; inp.click();
     }
     function rbxlShowModal(title, summaryHTML, canAdd){
@@ -30465,11 +30699,11 @@
         if (first) selectPart(first);
         return;
       }
-      rbxlCloseModal();
       toast("Import finished — " + rbxlPending.addedSoFar + " parts" +
         (rbxlPending.uiApplied && rbxlPending.ui.length ? " and " + rbxlPending.ui.length + " UI elements" : "") +
         (rbxlPending.scriptsApplied && rbxlPending.scripts.length ? " and " + rbxlPending.scripts.length + " hinge script" + (rbxlPending.scripts.length === 1 ? "" : "s") : "") +
         " added." + (remaining > 0 ? " " + remaining + " parts were left out (over the " + RBXL_TOTAL52 + "-part imported cap)." : ""));
+      rbxlCloseModal(); /* .55: was BEFORE the toast -- rbxlCloseModal nulls rbxlPending, so the toast's rbxlPending.addedSoFar threw (uncaught, on every finished import since .53) and "Import finished" never showed. Same toast text, same close, just ordered so the values are read first. */
       if (first) selectPart(first);
     });
 
