@@ -447,11 +447,11 @@
       .emote-wheel-center{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); text-align:center; color:#fff; font-weight:800; font-size:clamp(.8rem, 2.6vmin, .95rem); pointer-events:none; max-width:clamp(84px, 26vmin, 120px); }
       /* 3) In-game menu full screen: the pause menu only ever opens
          inside a game, so its card now covers the whole game view. The
-         homepage ☰ dropdown is untouched. */
+         homepage ☰ dropdown is untouched. .35: the homepage ☰ items
+         (Messages / Settings / Admin / Log Out) were removed from the
+         pause menu — game actions only (Continue / Respawn / Leave). */
       .pause-menu{ padding:0; }
       .pause-menu .pause-card{ width:100%; height:100%; max-width:none; border-radius:0; border-left:0; border-right:0; overflow-y:auto; display:flex; flex-direction:column; justify-content:center; }
-      .pm-menu-items{ display:flex; flex-direction:column; margin-top:.9rem; padding-top:.9rem; border-top:1px solid var(--line); }
-      .pm-menu-items .btn{ width:100%; margin-top:.45rem; }
       /* 4) Profile card: the full inventory is a scrollable list inside
          the card, same pick-cards as the profile page. */
       .player-inv{ max-height:240px; overflow-y:auto; text-align:left; margin-top:.9rem; padding-right:.2rem; }
@@ -887,7 +887,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.34</p>
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.35</p>
         </div>
       </div>
     </section>
@@ -1430,7 +1430,7 @@
           <div class="place-grid" id="placeList"></div>
         </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.34</span></footer>
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.35</span></footer>
     </div>
 
     <!-- ======================= EDITOR ======================= -->
@@ -1825,12 +1825,6 @@
             <button class="btn btn-green" id="btnContinue" type="button">Continue</button>
             <button class="btn" id="btnRespawn" type="button">Respawn</button>
             <button class="btn btn-red" id="btnLeave" type="button">Leave Game</button>
-            <div class="pm-menu-items">
-              <button class="btn" id="pmMessages" type="button">💬 Messages</button>
-              <button class="btn" id="pmSettings" type="button">⚙️ Settings</button>
-              <button class="btn" id="pmAdmin" type="button" hidden>🛡️ Admin</button>
-              <button class="btn btn-red" id="pmLogout" type="button">Log Out</button>
-            </div>
           </div>
         </div>
       </div>
@@ -2223,7 +2217,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.34";
+    window.BLOX_VERSION = "2026-11-30.35";
     /* .31: NO PAGE ZOOM — the Blox tab itself must never zoom (Jeffery:
        the page zooms in and parts get cut off). The viewport meta
        (maximum-scale=1, user-scalable=no) does this in most browsers;
@@ -16017,7 +16011,6 @@
       if (on){
         $("pmGame").innerHTML = esc(P.game.name) + " · by " + (P.game.author ? gameAuthorHTML(P.game) : nameHTML(S.user.name, S.user.uid));
         $("pmTime").textContent = fmtTime(P.time);
-        var pa32 = $("pmAdmin"); if (pa32) pa32.hidden = !(S.user && isOwnerUid(S.user.uid)); /* .32: Admin is owner-only, same as the header ☰ menu */
         $("pmCoins").textContent = P.earned;
         $("pmPlays").textContent = P.game.plays || 0;
         var pp = $("pmPlayers"); pp.innerHTML = "";
@@ -16037,15 +16030,12 @@
     $("btnContinue").addEventListener("click", function(){ togglePause(false); });
     $("btnRespawn").addEventListener("click", function(){ doRespawn(); togglePause(false); });
     $("btnLeave").addEventListener("click", function(){ leavePlay(); });
-    /* .32: the in-game menu carries the header ☰ menu's items too. The
-       game is left first for Messages / Log Out (they go to another
-       screen); Settings and Admin open their modals over the paused game
-       — the game stays paused behind them, and Esc / the logo menu button
-       brings the pause menu back. */
-    $("pmMessages").addEventListener("click", function(){ if (P) leavePlay(); show("messages"); });
-    $("pmSettings").addEventListener("click", function(){ $("pauseMenu").hidden = true; openSettings(); });
-    $("pmAdmin").addEventListener("click", function(){ $("pauseMenu").hidden = true; openAdmin(); });
-    $("pmLogout").addEventListener("click", function(){ $("btnLogout").click(); });
+    /* .35: the homepage ☰ items (Messages / Settings / Admin / Log Out)
+       were REMOVED from the in-game pause menu at Jeffery's request —
+       the pause menu is game actions only (Continue / Respawn / Leave).
+       A player who wants Messages, Settings, Admin or Log Out leaves
+       the game first and uses the homepage ☰ dropdown (menuDrop), which
+       is untouched. No handlers here open Settings/Admin over a game. */
     $("btnFs").addEventListener("click", function(){
       var el = $("playWrap");
       if (document.fullscreenElement) document.exitFullscreen();
