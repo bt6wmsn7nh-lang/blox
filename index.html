@@ -962,7 +962,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.57</p>
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.58</p>
         </div>
       </div>
     </section>
@@ -1538,7 +1538,7 @@
           <div class="place-grid" id="placeList"></div>
         </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.57</span></footer>
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.58</span></footer>
     </div>
 
     <!-- ======================= EDITOR ======================= -->
@@ -2475,7 +2475,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.57"; /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
+    window.BLOX_VERSION = "2026-11-30.58"; /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
        .49 Dad fixes (from the .47 live play-test): the staircase is unmissable now (red-carpet steps, handrail, runner rug, glowing newel, floating STAIRS sign), the laundry doorway is widened to 2.8 with the washer + dryer facing it, and the camera raises over furniture / fades occluders / only hides the avatar inside-the-head close instead of filling the screen with wall.
        .49 99 Nights fixes: bot rescues are paced (player finds a site first, or one bot rescue per day from day 2), rescued children's tags say HOME SAFE, holding E by a pine chops it down (with the chop prompt + progress), chop power respects axe/class again, owls are repelled by firelight, and the 99 Nights byline reads BLOX on the card and the detail page alike.
        .49 Blade Ball fixes (from the .48 live play-test): the block window is widened and a block pressed while the ball closes in stays live until it arrives (deflect verified end-to-end), the Block READY pill is a real clickable button on desktop, a player elimination no longer ends the round — in Solo Practice the round ends there and the eliminated player returns to the lobby instead of auto-starting the next round; the winner is named in chat + banner with +10 Coins to the winning player/team.
@@ -2590,6 +2590,14 @@
     function toast(msg){
       var t = $("toast"); t.textContent = msg; t.classList.add("show");
       clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 3200);
+    }
+    /* .58 W3: a toast is global UI, not per-game — a badge earned in the
+       last seconds of a game was still showing over the NEXT game's
+       opening (live .57: "Badge earned: Explorer!"). Both session
+       boundaries hide it (and cancel its timer). */
+    function hideToast(){
+      clearTimeout(toastTimer);
+      var t = $("toast"); if (t) t.classList.remove("show");
     }
     function fmtTime(s){ s = Math.max(0, Math.floor(s)); return Math.floor(s/60) + ":" + String(s%60).padStart(2,"0"); }
     function uid(){ return "id" + Math.random().toString(36).slice(2,9) + Date.now().toString(36); }
@@ -4612,6 +4620,8 @@
       HN(14.35, 1.6, -19.45, 0.24, 1.1, 0.24, "#7a4a21");                              /* newel post at the bottom step (.53: was 13.15) */
       var stairGlow49 = mkPart("ball", 14.35, 2.5, -19.45, { sx:0.55, sy:0.55, sz:0.55, color:"#ffd34d" }); /* .53: was 13.15 */
       stairGlow49.material = "neon"; stairGlow49.canCollide = false; parts.push(stairGlow49); /* glowing newel ball */
+      /* .58 (dad-stairs): STAIRWELL FUNNEL WALL — see VERIFY.md §1. The .57 live player reaches the steps' west face at px=14.11 on the z=-20.91 slide lane and pressing north slides them along the west faces to the back wall: the west step-up onto step 0 is denied by dadStepUp46 (their box overlaps step 1, z -22.375..-21.125, by 0.165) and the northward slide never meets a tread's south face, so it never steps up. The rail posts / newel at x=14.35 are HN (canCollide=false) and cannot block anything. This 0.5-thick partition (same build as the laundry walls) seals the ground-level strip west of the steps: an eastward walker hits its west face at px=12.91 and must round its south end (z -20.6), which puts them south of the denial edge (pz>-20.22; the edge is -20.745), where the west step-up is allowed and the northward walk meets step 0's south face. The 0.7 gap between the wall (east face 13.8) and the steps (west face 14.5) is sealed to northward walking (at the px=14.11 clamp the box overlaps the wall by 0.07), and the east face still clears the step-up box at px=14.24 (west edge 13.86) by 0.06, so the climb itself is untouched. No doorway, job, Dad patrol spot or coin sits in its footprint. */
+      HB(13.55, 1.83, -25.2, 0.5, 1.54, 9.2, INWALL);                                     /* .58: stairwell funnel wall (x 13.3..13.8, y 1.06..2.6, z -29.8..-20.6) */
       /* ---- upper floor slab (top 5.3) with the stairwell opening ---- */
       HT("up", -2.1, 5.12, -23.6, 30.8, 0.35, 12.2, "#a87f4f");                         /* main slab, x -17.5..13.3 */
       HT("up", 15.4, 5.12, -18.7, 4.2, 0.35, 2.4, "#a87f4f");                           /* SE strip, south of the opening */
@@ -15625,7 +15635,7 @@
       "i practiced this obby all morning", "oops. lava. again.", "gg!", "come hang out by the trees",
       "my avatar looks great today", "who wants to build a game together?", "that bounce pad sent me FLYING"
     ];
-    function labelSprite(text, sub){
+    function labelSprite(text, sub, fixed){
       var c = document.createElement("canvas"); c.width = 256; c.height = 80;
       var g = c.getContext("2d");
       g.font = "700 34px Rubik, sans-serif"; g.textAlign = "center";
@@ -15633,7 +15643,17 @@
       g.fillStyle = "#ffffff"; g.fillText(text, 128, 36);
       if (sub){ g.font = "800 20px Rubik, sans-serif"; g.fillStyle = "#bcd2ff"; g.fillText(sub, 128, 64); }
       var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map:new THREE.CanvasTexture(c), transparent:true, depthTest:false }));
-      sp.scale.set(2.6, 0.81, 1); return sp;
+      /* .58 W3: fixed=true -> constant screen size. A normal sprite is
+         world-size, so at 1.5 studs it is 45% of viewport height and
+         81% wide — room signs fill the screen when the camera is close
+         (live .57). With sizeAttenuation off, three multiplies the
+         scale by the camera distance, so the label keeps one screen
+         size at any distance: 0.24 x 0.075 is ~6% of viewport height,
+         the same as the old label seen from ~11 studs. Only the Dad
+         room signs opt in; other labels keep world size. */
+      if (fixed){ sp.material.sizeAttenuation = false; sp.scale.set(0.24, 0.075, 1); }
+      else sp.scale.set(2.6, 0.81, 1);
+      return sp;
     }
     function bubbleSprite(text){
       var c = document.createElement("canvas"); c.width = 320; c.height = 96;
@@ -15725,6 +15745,7 @@
       if (game.visibility === "private" && game.author !== S.user.name){ toast("🔒 This game is private — only its creator can play it."); return; }
       if (gamePrice(game) > 0 && !canPlayGame(game)){ toast("🔒 “" + (game.name || "This game") + "” costs " + fmtCoins(gamePrice(game)) + " Coins to play — open its game page to unlock it once, then it's yours forever."); openGameDetail(game, (typeof game.build === "function" ? game.id : "user")); return; }
       if (!window.THREE){ toast("3D failed to load — check your connection and try again."); return; }
+      hideToast(); /* .58 W3: a badge toast from the last game must not greet this one */
       /* which server I'm landing in — a friend join passes theirs, the game
          page passes the selected row, everything else takes Server 1 */
       var srvIdx = (opts.serverIndex != null) ? opts.serverIndex
@@ -17952,6 +17973,50 @@
        the view against P.yaw (W would drive the avatar toward the
        lens), so the overhead — which keeps the view's horizontal
        sense — is the last resort, not the flip. */
+    /* .58: segClear58 — is the whole segment from the head (hx,hy,hz) to
+       (tx,ty,tz) clear of VISIBLE solid parts? The camera resolver only
+       ever checked the lens POINT (camFree53 / guarantee56), so a diagonal
+       overhead lens could sit across a wall from the head: the endpoint is
+       free because it is OUTSIDE the house, but every ray to the avatar
+       crosses the wall (live .57 landing yaw=0: lens (15.4,8.9,-30.85)
+       north of the back wall, avatar visible only through the faded wall,
+       direct 0, surfEff 0.78). Samples the segment every 0.15 studs and
+       tests each sample like camFree53 (0.05 skin, behaviour parts never
+       solid, Dad/bots count as solid) — EXCEPT parts whose mesh is
+       currently invisible: the dollhouse hiding (updateDad) hides the
+       roof while the player is inside, and the whole upper story while
+       the player is downstairs, so those meshes never occlude the view
+       and must not fail the test (the stock steep overhead only worked
+       because its segment passes through the hidden roof). Builds
+       P.occMap49 the same way fadeOccluders49 does if it does not exist
+       yet, so the two share one map. */
+    function segClear58(hx, hy, hz, tx, ty, tz){
+      if (!P || !P.parts) return true;
+      if (!P.occMap49){
+        P.occMap49 = new Map();
+        P.scene.traverse(function(o){ if (o.isMesh && o.userData && o.userData.part) P.occMap49.set(o.userData.part, o); });
+        if (!P.faded49) P.faded49 = [];
+      }
+      var dx58 = tx - hx, dy58 = ty - hy, dz58 = tz - hz;
+      var dist58 = Math.hypot(dx58, dy58, dz58);
+      var steps58 = Math.max(1, Math.ceil(dist58 / 0.15));
+      for (var s58 = 1; s58 <= steps58; s58++){
+        var f58 = s58 / steps58;
+        var x58 = hx + dx58 * f58, y58 = hy + dy58 * f58, z58 = hz + dz58 * f58;
+        for (var i58 = 0; i58 < P.parts.length; i58++){
+          var p58 = P.parts[i58];
+          if (!p58 || p58.behavior) continue;
+          var mesh58 = P.occMap49.get(p58);
+          if (mesh58 && !mesh58.visible) continue; /* dollhouse-hidden: the renderer never draws it */
+          if (p58.sy <= 1.0) continue; /* .58: thin horizontal plane (roof/floor slab, step tread, tabletop) — it fades cleanly when it occludes the avatar (stock dadchair 48/48 shot straight up through the visible porch roof, sy 0.5); only TALL parts (walls sy 8.2 / partitions 3.9 / beams 2.4) mean the lens sits across a wall from the head. */
+          var ex58 = partExtents(p58), m58 = 0.05;
+          if (x58 > p58.x - ex58.hx - m58 && x58 < p58.x + ex58.hx + m58 && z58 > p58.z - ex58.hz - m58 && z58 < p58.z + ex58.hz + m58 &&
+              y58 > p58.y - p58.sy / 2 - m58 && y58 < p58.y + p58.sy / 2 + m58) return false;
+        }
+        if (avatarBlocked57(x58, y58, z58, 0.05)) return false;
+      }
+      return true;
+    }
     function camResolve53(px, py, pz, cd, yaw, pitch){
       var hx = px, hy = py + 1.7, hz = pz;
       var cp = Math.cos(pitch);
@@ -17979,11 +18044,25 @@
         return pt;
       }
       var best = tryAt(yaw, baseY);
-      if (best.dist < 2.5){ /* .56: was 2.0 — a 2.09-stud swing was accepted as good, but at that distance the head is 0.47 of the frame height (0.68-0.95 of the width in portrait): the live "giant brown box". The head only drops to the 0.40 height bar at ~2.5 studs. */
+      /* .58: blocked58 — was the base march actually STOPPED by geometry?
+         want58 is the distance the base march would reach unblocked
+         (horizontal cp*cd, vertical baseY - head height); only a march
+         that fell short of it was blocked, and only a blocked march gets
+         rescued. The rescue chain used to run whenever best.dist < 2.5,
+         even when the player ASKED for a close zoom: a requested cd of
+         0.7-2.5 delivered unblocked was "rescued" to the 3.32 overhead,
+         so scrolling in did nothing until cd < 0.55, where playLoop
+         snapped to first-person with the lens inside the head (live .57
+         kitchen counter: avatar vanished into flat wall/floor planes).
+         A delivered close zoom is honoured as-is now. */
+      var want58 = Math.hypot(cp * cd, baseY - (py + 1.7));
+      var blocked58 = best.dist < want58 - 0.05;
+      var overWon58 = false; /* .58: set true when the diagonal overhead is adopted — the steep fallback must never replace a good diagonal (topstep 2.26), only a short same-side march. */
+      if (blocked58 && best.dist < 2.5){ /* .56: was 2.0 — a 2.09-stud swing was accepted as good, but at that distance the head is 0.47 of the frame height (0.68-0.95 of the width in portrait): the live "giant brown box". The head only drops to the 0.40 height bar at ~2.5 studs. (.58: + blocked58 — see P1.) */
         var raised = tryAt(yaw, baseY + 2.5);
         if (raised.dist > best.dist) best = raised;
       }
-      if (best.dist < 2.5){
+      if (blocked58 && best.dist < 2.5){ /* .58: + blocked58 — see P1. */
         var swings = [0.6, -0.6, 1.2, -1.2];
         for (var s = 0; s < swings.length; s++){
           var pt = tryAt(yaw + swings[s], baseY);
@@ -17991,23 +18070,7 @@
           if (best.dist >= 2.5) break;
         }
       }
-      if (best.dist < 2.5){ /* .55: was 1.4, .56: 2.0 -> 2.5 — see the note on the raised trigger above. */
-        /* steep overhead: almost straight up, a short offset toward
-           the camera side so the view keeps its horizontal sense (W
-           still drives the avatar away from the lens). Validated by
-           the guarantee pass below against REAL part bounds, not the
-           clamp's inflated ones — the inflated march would kill it
-           the moment the head is 0.39 off a wall. */
-        var ox = px - Math.sin(yaw) * 0.35, oz = pz - Math.cos(yaw) * 0.35;
-        var over = { x: ox, y: py + 5.0, z: oz, dist: Math.hypot(3.3, 0.35) }; /* .55: was py + 3.4 / hypot(1.7, 0.35) — the old overhead put the lens 1.64 from the head, and in portrait the head alone filled 63% of the frame with the avatar overflowing it in both dimensions (the .54 live "huge head fills the screen"). At 3.3 above the head the whole avatar fits in frame; the guarantee pass still walks it down if a low ceiling blocks it. */
-        /* .56: validate the overhead through the guarantee BEFORE
-           comparing it — its claimed 3.32 can walk down under a low
-           ceiling (roof2 upstairs caps it at ~2.9), and the old code
-           compared the claimed dist, then walked it down below best. */
-        var overG56 = guarantee56(over);
-        if (overG56.dist > best.dist) best = overG56;
-      }
-      if (best.dist < 2.5){ /* .57: LEVEL shot — a flat camera at head height
+      if (blocked58 && best.dist < 2.5){ /* .57: LEVEL shot — a flat camera at head height
            (py + 1.6) on the same yaw. The base / raised / swing marches
            all climb away from the head, so under a beam (the front-door
            lintel, the porch roof) they thread it with ~0.03 clearance:
@@ -18015,12 +18078,37 @@
            march stops at 0.8-1.5 studs — live .56 at the doorway the whole
            frame was the head (camHeadDist 0.55). A flat march threads
            UNDER the beam with ~0.5 clearance and reaches the far side.
-           It runs LAST (after the overhead) so it never suppresses a good
-           overhead, and it is adopted on any improvement — same yaw, no
-           view flip. */
+           (.58: it runs BEFORE the overhead now — a good level shot
+           (eye-level, avatar fills the frame) must never be suppressed
+           by a merely-longer overhead: live .57 doorway, the reshaped
+           overhead's 2.76 beat the level's 9.97 and the level never ran.
+           The overhead still runs when the level is short (< 2.5). It is
+           adopted on any improvement — same yaw, no view flip.) */
         var level57 = tryAt(yaw, py + 1.6);
         if (level57.dist > best.dist) best = level57;
+      }      if (blocked58 && best.dist < 2.5){ /* .55: was 1.4, .56: 2.0 -> 2.5 — see the note on the raised trigger above. */
+        /* steep overhead: almost straight up, a short offset toward
+           the camera side so the view keeps its horizontal sense (W
+           still drives the avatar away from the lens). Validated by
+           the guarantee pass below against REAL part bounds, not the
+           clamp's inflated ones — the inflated march would kill it
+           the moment the head is 0.39 off a wall. */
+        var ox = px - Math.sin(yaw) * 2.0, oz = pz - Math.cos(yaw) * 2.0; /* .58: was 0.35 — see P3b */
+        var over = { x: ox, y: py + 3.6, z: oz, dist: Math.hypot(1.9, 2.0) }; /* .58: was py + 5.0 / hypot(3.3, 0.35) — the old steep overhead sat 3.3 above the head and 0.35 off the vertical (5 deg off vertical): lookAt went near-degenerate (tilted frame, giant head) and the avatar showed top-down as ~4% of the frame with its projected box 2/3 floor/steps/lawn (live .57 stairwell corner + landing, region 0.31). Now a diagonal high shot: 1.9 above the head, 2.0 out (43 deg elevation, dist 2.76) — the avatar is seen at an angle and fills the frame, and the view direction is far from vertical so lookAt stays stable. The guarantee pass still walks it down if a low ceiling blocks it. */
+        /* .56: validate the overhead through the guarantee BEFORE
+           comparing it — its claimed 2.76 can walk down under a low
+           ceiling (roof2 upstairs caps it at ~2.9), and the old code
+           compared the claimed dist, then walked it down below best. */
+        var overG56 = guarantee56(over);
+        if (overG56.dist > best.dist && segClear58(hx, hy, hz, overG56.x, overG56.y, overG56.z)){ best = overG56; if (overG56.dist >= 1.5) overWon58 = true; /* .58 P11: only a REAL diagonal counts — a lens that started inside a part (wallpress frontE: diagonal lens inside the main roof, guarantee walked it down to 0.46, lens inside the head box) must NOT block the steep fallback. */ } /* .58: + segClear58 — the lens must not sit across a wall from the head (live .57 landing: the diagonal lens ended up outside the house behind the back wall, the avatar visible only through the faded wall, surfEff 0.78, direct 0). */
       }
+      if (blocked58 && best.dist < 2.5 && !overWon58 && (best.dist < 1.5 || (best.y - hy) < 0.2 || (best.y - hy) / best.dist > 0.7)){ /* .58 P10: the steep only replaces a same-side shot that is actually bad — flat/at head height (lens within 0.2 of the head: the counter level 1.64, head 0.485), essentially at the head (< 1.5), or looking down so steeply at close range that the furniture hides the avatar's legs (elevation ratio > 0.7, ~44 deg: counter pitch 0.8/1.2, region 0.41). A slightly-down same-side shot (landing yaw 5.76 swing 1.72 at 17 deg, region 0.472, avatar 19% of frame) is kept. */ /* .58: STEEP fallback — the diagonal overhead was rejected by segClear58 (its segment crosses a wall) or came back short, and every same-side march is essentially at the head (best < 1.5): the avatar is wedged in a corner (landingE, best 0.45). The old steep overhead (0.35 off the vertical, py + 5.0) is the last resort: its segment goes nearly straight up through the roof, which the dollhouse hiding makes invisible while the player is inside, so segClear58 passes it; the avatar shows top-down, small but fully visible (stock .57 landingE: region 0.306, surf 1.0) — better than a 0.45-stud lens with the head filling the frame. The 2.0 gate + overWon58 keep it from replacing a good diagonal (topstep 2.26, adopted) or a good swing (landing 2.39, above 2.0); below 2.0 with no diagonal adopted, the best same-side march is a near-horizontal shot with the head 0.43-0.5 of the frame (counter yaw -1.57: level 1.64, head 0.485, region 0.41) — the steep 3.32 top-down (head 0.27, region >= 0.5) is the better shot there. */
+        var ox58 = px - Math.sin(yaw) * 0.35, oz58 = pz - Math.cos(yaw) * 0.35;
+        var over58 = { x: ox58, y: py + 5.0, z: oz58, dist: Math.hypot(3.3, 0.35) };
+        var overG58 = guarantee56(over58);
+        if (overG58.dist > best.dist && segClear58(hx, hy, hz, overG58.x, overG58.y, overG58.z)) best = overG58;
+      }
+
       /* guarantee: never inside a part — nudge toward the head until
          the lens is in free space. (The nudge walks the head-to-lens
          segment, so it finds the free side even when the lens started
@@ -18335,7 +18423,7 @@
            0.8 — at 1.5 every tight room (behind the dining table, in the
            kitchen) hid the avatar completely; between the raised retry
            and the fade, only a truly inside-the-head camera hides it */
-        if (player && camPt46.dist < 0.8) player.visible = false;
+        if (player && camPt46.dist < 0.45) player.visible = false; /* .58: was 0.8 — a user-requested close zoom (cd 0.7-2.5, delivered unblocked by the resolver) hid the avatar even though the lens sits ~0.4 studs OUTSIDE the head box (head half-depth 0.31; dist is from the lookAt point, 0.26 below the head centre, so 0.45 here is ~0.52 from the head centre). Only a genuinely inside-the-head lens (dist < 0.45) hides the avatar now; the cd <= 0.55 first-person branch still hides it by design. */
       }
       P.renderer.render(P.scene, P.cam);
       clearPlayErr40(); /* .53: the frame ran clean — a stale error banner drops 5 game-seconds after the last error, so a recovered error never sits on screen for the rest of the run, while a recurring error keeps showing. */
@@ -20032,18 +20120,18 @@
       /* .49: a floating sign over the staircase base — the way up should
          be unmissable from the front door (see the staircase in
          buildImpressDad: red-carpet steps + handrail + runner rug) */
-      var stairSign49 = labelSprite("⬆ STAIRS", "bedroom · bathroom");
+      var stairSign49 = labelSprite("⬆ STAIRS", "bedroom · bathroom", true);
       stairSign49.position.set(15.3, 4.1, -18.8); scene.add(stairSign49);
       /* .50: upstairs door labels, hung on the HALL side of each gap (the
          lintel is above eye level, so an unlabelled gap reads as wall),
          plus a landing sign pointing WEST into the hall. */
-      var bedSign50 = labelSprite("🛏 BEDROOM", "through here"); bedSign50.position.set(2.9, 7.6, -25.4); scene.add(bedSign50); /* .54: was x 1.4 — inside the bedroom, west of the wall face; the .50 comment says these labels hang on the HALL side of each gap (the bathroom label already does). Now over the gap as seen from the hall. */
-      var bedLabel52 = labelSprite("🛏 BED", "sleep here"); bedLabel52.position.set(-7, 8.8, -24.4); scene.add(bedLabel52); /* .52 FIX 1: floating BED label over the real bed — the .51 tester never confirmed the bed, so it is labelled now. (.57: over the rotated bed's south pillow, on the door line — the old z -26.5 sat 0.1 off the door gap's north edge and pulled landing players into the jamb.) */
-      var bathSign50 = labelSprite("🛁 BATHROOM", "through here"); bathSign50.position.set(10.4, 7.6, -21.7); scene.add(bathSign50);
-      var landSign50 = labelSprite("⬅ HALL", "bedroom · bathroom"); landSign50.position.set(13.2, 7.0, -28.5); scene.add(landSign50);
-      var laundrySign50 = labelSprite("🧺 LAUNDRY", "washer · dryer"); laundrySign50.position.set(-13.9, 4.6, -22.4); scene.add(laundrySign50); /* .52 FIX 2: the sign was at (-8.8, 4.6, -25.5) — EAST of the room's east wall, i.e. in the kitchen. It now hangs inside the room, above the shelf, where you see it the moment you walk in. */
-      var washerLabel52 = labelSprite("🧺 WASHER", ""); washerLabel52.position.set(-15, 4.3, -23.3); scene.add(washerLabel52); /* .52 FIX 2: floating labels on the two machines, inside the room */
-      var dryerLabel52 = labelSprite("🌀 DRYER", ""); dryerLabel52.position.set(-12.8, 4.3, -23.3); scene.add(dryerLabel52);
+      var bedSign50 = labelSprite("🛏 BEDROOM", "through here", true); bedSign50.position.set(2.9, 7.6, -25.4); scene.add(bedSign50); /* .54: was x 1.4 — inside the bedroom, west of the wall face; the .50 comment says these labels hang on the HALL side of each gap (the bathroom label already does). Now over the gap as seen from the hall. */
+      var bedLabel52 = labelSprite("🛏 BED", "sleep here", true); bedLabel52.position.set(-7, 8.8, -24.4); scene.add(bedLabel52); /* .52 FIX 1: floating BED label over the real bed — the .51 tester never confirmed the bed, so it is labelled now. (.57: over the rotated bed's south pillow, on the door line — the old z -26.5 sat 0.1 off the door gap's north edge and pulled landing players into the jamb.) */
+      var bathSign50 = labelSprite("🛁 BATHROOM", "through here", true); bathSign50.position.set(10.4, 7.6, -21.7); scene.add(bathSign50);
+      var landSign50 = labelSprite("⬅ HALL", "bedroom · bathroom", true); landSign50.position.set(13.2, 7.0, -28.5); scene.add(landSign50);
+      var laundrySign50 = labelSprite("🧺 LAUNDRY", "washer · dryer", true); laundrySign50.position.set(-13.9, 4.6, -22.4); scene.add(laundrySign50); /* .52 FIX 2: the sign was at (-8.8, 4.6, -25.5) — EAST of the room's east wall, i.e. in the kitchen. It now hangs inside the room, above the shelf, where you see it the moment you walk in. */
+      var washerLabel52 = labelSprite("🧺 WASHER", "", true); washerLabel52.position.set(-15.8, 3.35, -24.3); /* .58 W3: was (-15, 4.3, -23.3) — 0.3 under the LAUNDRY sign and spanning it, so all three labels overlapped from the doorway. Now just above the machine top (2.95), 0.8 west (still over the washer, which spans x -15.85..-14.15), and 1.0 south of the machine centre: from the east doorway the washer/dryer row is foreshortened (the dryer sits in front of the washer along the sightline), so depth separation is what keeps the two machine labels apart there. */ scene.add(washerLabel52); /* .52 FIX 2: floating labels on the two machines, inside the room */
+      var dryerLabel52 = labelSprite("🌀 DRYER", "", true); dryerLabel52.position.set(-12.0, 3.35, -23.3); /* .58 W3: was (-12.8, 4.3, -23.3) — see WASHER note. Now 3.8 studs from the washer label in x (was 2.2, under the 2.6 label width) and 1.0 north of it in z, so the pair separates from the doorway and from the far through-wall view as well as from the front. Dryer spans x -13.65..-11.95, so the label still sits over it. */ scene.add(dryerLabel52);
       /* .46 play-test fix: avatars in Dad mode stand solidly ON the ground
          with opaque, fully visible legs and feet — scrub any transparency
          a body material may have picked up (a death-fade clone from an
@@ -24379,6 +24467,7 @@
     });
     document.addEventListener("fullscreenchange", sizePlay);
     function leavePlay(){
+      hideToast(); /* .58 W3: leaving must not carry a toast into the next game */
       if (!P) return;
       /* .53: clear the first-person viewmodel on leaving — hide it and
          detach it from the camera so nothing of the session's gun can
@@ -26976,6 +27065,7 @@
     var ED_SNAP = true; /* .25 snap toggle: 0.5-stud snap when on, free placement when off */
     function openEditor(place){
       if (!window.THREE){ toast("3D failed to load — check your connection and try again."); return; }
+      hideToast(); /* .58 W3: same stale-toast bug at the Studio entry — a toast from the last game must not linger over the editor */
       closeEditor();
       S.editingId = place.id;
       $("edName").value = place.name;
