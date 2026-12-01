@@ -828,7 +828,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.25</p>
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.26</p>
         </div>
       </div>
     </section>
@@ -1366,7 +1366,7 @@
           <div class="place-grid" id="placeList"></div>
         </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.25</span></footer>
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.26</span></footer>
     </div>
 
     <!-- ======================= EDITOR ======================= -->
@@ -1797,6 +1797,7 @@
           <button type="button" data-ctype="hat">Hat</button>
           <button type="button" data-ctype="face">Face</button>
           <button type="button" data-ctype="gear">Gear</button>
+          <button type="button" data-ctype="acc">Accessory</button>
         </div>
         <div class="field">
           <label for="crName">Item name</label>
@@ -1821,13 +1822,40 @@
           <div class="swatches" id="crAccentSwatches"></div>
         </div>
         <div id="crDesignTee" hidden>
+          <div class="cr-label">Art — decal, emoji, text, or draw your own</div>
+          <div class="part-btns" id="crArtKindBtns">
+            <button type="button" data-artkind="decal" class="active">Decal</button>
+            <button type="button" data-artkind="emoji">Emoji</button>
+            <button type="button" data-artkind="text">Text</button>
+            <button type="button" data-artkind="image">Draw / Upload</button>
+          </div>
           <div class="cr-label">Decal — pick a design, or upload your own picture</div>
           <div class="face-grid" id="crDecalGrid"></div>
-          <div class="field" style="margin-top:.8rem">
+          <div id="crEmojiWrap" hidden>
+            <div class="cr-label">Emoji — one big emoji on the chest</div>
+            <div class="face-grid" id="crEmojiGrid"></div>
+          </div>
+          <div id="crTextWrap" hidden>
+            <div class="cr-label">Text — words across the chest</div>
+            <div class="field"><input id="crText" type="text" maxlength="18" placeholder="e.g. BEST FRIENDS" /></div>
+            <div class="cr-label">Text color</div>
+            <div class="swatches" id="crTextColorSwatches"></div>
+          </div>
+          <div id="crDrawWrap" hidden>
+            <div class="cr-label">Draw it — sketch on the shirt (128&times;128)</div>
+            <canvas id="crDraw" width="128" height="128" style="background:#fff;border:2px solid #cdd3e0;border-radius:8px;touch-action:none;cursor:crosshair"></canvas>
+            <div class="cr-label">Brush color</div>
+            <div class="swatches" id="crDrawColorSwatches"></div>
+            <div class="part-btns" style="margin-top:.5rem">
+              <button type="button" id="crDrawClear">Clear</button>
+              <button type="button" id="crDrawUse">Use my drawing</button>
+            </div>
+          </div>
+          <div class="field" id="crFileWrap" style="margin-top:.8rem">
             <label for="crFile">Upload an image (shown on the chest)</label>
             <input id="crFile" type="file" accept="image/*" />
           </div>
-          <p class="prof-note" id="crImgNote" hidden style="margin:.2rem 0 0">Using your uploaded picture — pick a decal above to switch back.</p>
+          <p class="prof-note" id="crImgNote" hidden style="margin:.2rem 0 0">Using your uploaded picture or drawing — pick Decal, Emoji or Text above to switch back.</p>
           <div class="cr-label">Background color (the printed square)</div>
           <div class="swatches" id="crBgSwatches"></div>
           <div id="crDecalColorWrap">
@@ -1840,6 +1868,24 @@
           <div class="face-grid" id="crShapeGrid"></div>
           <div class="cr-label">Color</div>
           <div class="swatches" id="crShapeColorSwatches"></div>
+        </div>
+        <div id="crDesignAcc" hidden>
+          <div class="cr-label">Accessory slot — where does it go?</div>
+          <div class="part-btns" id="crAccSlotBtns">
+            <button type="button" data-accslot="face" class="active">Face</button>
+            <button type="button" data-accslot="ears">Ears</button>
+            <button type="button" data-accslot="neck">Neck</button>
+            <button type="button" data-accslot="back">Back</button>
+            <button type="button" data-accslot="hands">Hands</button>
+          </div>
+          <div class="cr-label">Base shape — your item recolors this accessory</div>
+          <div class="face-grid" id="crAccShapeGrid"></div>
+          <div class="cr-label">Color</div>
+          <div class="swatches" id="crAccColorSwatches"></div>
+        </div>
+        <div id="crFaceEmojiPanel" hidden>
+          <div class="cr-label">Emoji face (optional — overrides the shape)</div>
+          <div class="face-grid" id="crFaceEmojiGrid"></div>
         </div>
         <p class="auth-err" id="crErr"></p>
         <div style="display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;margin-bottom:.6rem">
@@ -2030,7 +2076,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.25";
+    window.BLOX_VERSION = "2026-11-30.26";
     /* ================= Config (server.js / .env injection points) ================= */
     /* BLOX_CONFIG injected by server.js (PORT/HOST/APP_NAME/STARTING_ROBUX/SITE_URL from .env) */
     window.BLOX_ENV = window.BLOX_CONFIG || { APP_NAME: "Blox", STARTING_ROBUX: 1200, SITE_URL: "" };
@@ -2553,8 +2599,8 @@
       { id:"tactical_pack", name:"Tactical Backpack", price:65, slot:"back", color:"#5b6b3f", accent:"#3f4d2a" },
       { id:"camo_gloves", name:"Camo Gloves", price:30, slot:"hands", color:"#5b6b3f" }
     ];
-    function accById(id){ for (var i=0;i<ACCESSORIES.length;i++) if (ACCESSORIES[i].id===id) return ACCESSORIES[i]; return { id:"none", name:"None", price:0, slot:"" }; }
-    function accBySlot(slot){ return ACCESSORIES.filter(function(a){ return a.slot===slot; }); }
+    function accById(id){ for (var i=0;i<ACCESSORIES.length;i++) if (ACCESSORIES[i].id===id) return ACCESSORIES[i]; var _c = customById(id); if (_c && _c.type === "acc") return _c; return { id:"none", name:"None", price:0, slot:"" }; }
+    function accBySlot(slot){ return allAcc().filter(function(a){ return a.slot===slot; }); } /* .26: player-made accessories join the slot lists (Shop + Avatar pickers) */
     function accField(slot){ for (var i=0;i<ACC_SLOTS.length;i++) if (ACC_SLOTS[i].id===slot) return ACC_SLOTS[i].field; return "accFace"; }
     function equippedAcc(u, slot){ if (!u) return "none"; var v = u[accField(slot)]; return v || "none"; }
     function equipAcc(u, item){ if (!u || !item) return; u[accField(item.slot)] = item.id; }
@@ -3976,252 +4022,14 @@
       { id:"steal-a-brainrot", name:"Steal a Brainrot", author:"jeffloftin11", createdAt: Date.UTC(2026,10,30), updatedAt: Date.UTC(2026,10,30), build:buildBrainrot, plays:0, likes:312, goal:"First to 1,000 Coins earned wins!", mode:"brainrot", desc:"The meme sensation, Blox-flavored! Brainrots — Tung Tung Tung Sahur, Tralalero Tralala, Bombardiro Crocodilo and more — ride the conveyor belt in Common, Rare, Epic, Legendary, Mythic and Secret flavors. Buy them for your base and they earn you Coins every second… or sneak into a bot's base, hoist their best brainrot over your head and run it home! Lock your base to protect your collection, watch out — the bots steal too, and they chase thieves. First to 1,000 Coins earned wins +10 Coins!" },
       { id:"haunted-horror", name:"Haunted Escape", author:"jeffloftin11", createdAt: Date.UTC(2026,10,30), updatedAt: Date.UTC(2026,10,30), build:buildHaunted, plays:0, likes:318, goal:"Find all 6 pages and escape — don't get caught!", mode:"horror", desc:"A spooky survival horror, Blox style! Night has fallen on a haunted mansion in a dark pine forest, and something is hunting in the dark. Your flashlight is always on — explore the mansion, the forest and the graveyard to find the 6 lost pages. Collect them all and the exit gate at the south fence unlocks: run through it to escape for +10 Coins! The practice bots are fellow survivors… except one of them is the monster. If it catches you, you lose a heart — lose all 3 and the round is over. No gore, just goosebumps!" }
     ];
-    /* ================= .25 FIFTY GAMES =================
-       Config-driven: one row per game (id, name, goal, desc, likes, layout,
-       ground, accents, coins, decor, 3rd-pass name, badge names). The shared
-       builder below turns each row into a real playable map — parts, coins,
-       checkpoints, a finish pad — and the engine's bots, servers, passes and
-       badge hooks handle the rest, exactly like the built-ins above. */
-    var G25 = [
-      { i:"pet-paradise", n:"Pet Paradise", g:"Adopt a pet and keep it happy!", d:"Adopt Me style! Adopt a cute pet, feed it, play with it and keep it happy — a happy pet earns you Coins, and the finish pad is the Pet Show stage.", l:301, lay:"town", gr:"#7ec850", a:"#e56bb1", a2:"#f5b301", c:8, dc:"pets", p3:"Golden Collar", b:"Pet Lover|Coin Collector|Happy Home|Best Friend" },
-      { i:"bloxhaven", n:"Bloxhaven", g:"Live your best life in Bloxhaven!", d:"Brookhaven style! A whole RP town to live in — houses, a park, a pool and shops. Roleplay any life you like, grab coins around town and visit the finish pad at the town hall.", l:287, lay:"town", gr:"#7ec850", a:"#0b7fd4", a2:"#e56bb1", c:8, dc:"social", p3:"VIP House", b:"First Visit|Coin Collector|Home Owner|Town Regular" },
-      { i:"hotel-doors", n:"Hotel Doors", g:"Open all 100 doors — and survive what's behind them!", d:"Doors style! A creepy hotel corridor of doors. Open your way through, dodge the entities hiding in the dark, grab coins and reach the finish at door 100.", l:312, lay:"maze", gr:"#3a4356", a:"#8b4fa8", a2:"#f5b301", c:10, dc:"doors", p3:"Master Key", b:"Door Opener|Coin Collector|100 Doors|Survivor" },
-      { i:"piggy-escape", n:"Piggy Escape", g:"Escape the house — don't let Piggy catch you!", d:"Piggy style! You're locked in a spooky house and Piggy is hunting. Find the keys, unlock the exit and escape — grab coins on the way, but don't get caught!", l:296, lay:"maze", gr:"#5b6b3f", a:"#e5484d", a2:"#f5b301", c:10, dc:"items", p3:"Piggy Charm", b:"Escape Artist|Coin Collector|Piggy Free|Survivor" },
-      { i:"bed-wars", n:"Bed Wars", g:"Protect your bed and destroy the others!", d:"Bed Wars style! Your bed is your life — guard it, bridge across to the enemy bases, grab coins and fight the bots. Reach the finish pad to claim the win!", l:318, lay:"arena", gr:"#0b7fd4", a:"#e5484d", a2:"#0b7fd4", c:8, dc:"barricade", p3:"Bed Shield", b:"Bed Defender|Coin Collector|Bed Wars Victor|Warrior" },
-      { i:"pet-sim", n:"Pet Sim", g:"Hatch eggs, collect pets, get rich!", d:"Pet Simulator style! Hatch eggs to collect pets, watch them earn you Coins, and trade up to rarer ones. Grab coins around the plaza and reach the finish to bank your haul.", l:305, lay:"course", gr:"#7ec850", a:"#f5b301", a2:"#e56bb1", c:10, dc:"pets", p3:"Golden Egg", b:"Egg Hatcher|Coin Collector|Pet Master|Collector" },
-      { i:"blox-fruits", n:"Blox Fruits", g:"Eat a fruit, master its power, grind to the top!", d:"Blox Fruits style! Eat a mystical fruit to gain its power, grind across the islands, grab coins and reach the finish — the strongest fruit user wins!", l:322, lay:"island", gr:"#7ec850", a:"#e5484d", a2:"#f5b301", c:8, dc:"items", p3:"Devil Fruit", b:"Fruit Eater|Coin Collector|Fruit Master|Grinder" },
-      { i:"blade-ball", n:"Blade Ball", g:"Deflect the ball — don't get hit!", d:"Blade Ball style! A deadly ball flies at you — deflect it with your blade and send it back. Survive the rally, grab coins and reach the finish pad to win the round!", l:309, lay:"arena", gr:"#3a4356", a:"#f5b301", a2:"#e5484d", c:6, dc:"gloves", p3:"Golden Blade", b:"Deflector|Coin Collector|Ball Master|Champion" },
-      { i:"arsenal", n:"Arsenal", g:"Random guns, kill race — first to the top wins!", d:"Arsenal style! Every elimination swaps your weapon for a new random one. Battle the bots across the arena, grab coins and reach the finish — first to the top of the kill race wins!", l:288, lay:"arena", gr:"#5b5d61", a:"#e5484d", a2:"#f5b301", c:8, dc:"items", p3:"Golden Gun", b:"First Elimination|Coin Collector|Kill Race Winner|Sharpshooter" },
-      { i:"jailbreak", n:"Jailbreak", g:"Cops vs robbers — pull off the heist!", d:"Jailbreak style! Robbers break out of jail and hit the bank, cops chase them down. Drive, hide, grab coins and reach the finish pad — the great escape!", l:314, lay:"town", gr:"#5b5d61", a:"#0b7fd4", a2:"#e5484d", c:8, dc:"cars", p3:"Getaway Driver", b:"Jailbreaker|Coin Collector|Heist Master|Outlaw" },
-      { i:"bee-swarm", n:"Bee Swarm", g:"Raise bees, gather pollen, make honey!", d:"Bee Swarm Simulator style! Your bees buzz around the flower fields gathering pollen. Collect it, turn it into honey, grab coins and reach the finish — the sweetest hive wins!", l:276, lay:"course", gr:"#f5b301", a:"#f5b301", a2:"#3f9e4d", c:10, dc:"bees", p3:"Royal Jelly", b:"Beekeeper|Coin Collector|Honey Master|Hive Hero" },
-      { i:"fisching", n:"Fisching", g:"Fish the islands — catch something rare!", d:"Fisch style! Cast your line off the islands and reel in fish — common, rare, legendary! Grab coins along the docks and reach the finish pad with your best catch.", l:269, lay:"island", gr:"#0b7fd4", a:"#0b7fd4", a2:"#f5b301", c:8, dc:"boats", p3:"Golden Rod", b:"First Catch|Coin Collector|Legendary Catch|Angler" },
-      { i:"grow-a-garden", n:"Grow a Garden", g:"Plant, grow, harvest, sell!", d:"Grow a Garden style! Plant seeds in your garden plots, watch them grow, harvest the crops and sell them for Coins. Grab coins and reach the finish — the richest gardener wins!", l:298, lay:"town", gr:"#7ec850", a:"#3f9e4d", a2:"#f5b301", c:10, dc:"garden", p3:"Golden Watering Can", b:"First Harvest|Coin Collector|Master Gardener|Green Thumb" },
-      { i:"dress-to-impress", n:"Dress to Impress", g:"Style it, walk the runway, win the vote!", d:"Dress to Impress style! Pick your outfit from the racks, walk the runway and let the bots vote. Grab coins backstage and reach the finish — the best-dressed star wins!", l:291, lay:"arena", gr:"#e56bb1", a:"#e56bb1", a2:"#f5b301", c:8, dc:"runway", p3:"Star Dress", b:"Runway Debut|Coin Collector|Fashion Star|Trendsetter" },
-      { i:"evade", n:"Evade", g:"Outrun the nextbots — don't stop moving!", d:"Evade style! The nextbots are coming — run, jump and parkour across the course to stay ahead. Grab coins on the way and reach the finish pad alive!", l:284, lay:"course", gr:"#3a4356", a:"#e5484d", a2:"#0b7fd4", c:8, dc:"nextbots", p3:"Speed Shoes", b:"Survivor|Coin Collector|Nextbot Dodger|Speedster" },
-      { i:"rainbow-friends", n:"Rainbow Friends", g:"Collect the items — avoid the monsters!", d:"Rainbow Friends style! Collect the hidden items around the maze while the colorful monsters hunt you. Grab coins, stay quiet, and reach the finish to escape!", l:293, lay:"maze", gr:"#3a4356", a:"#8b4fa8", a2:"#3f9e4d", c:10, dc:"items", p3:"Rainbow Charm", b:"Item Hunter|Coin Collector|Monster Dodger|Brave" },
-      { i:"break-in", n:"Break In", g:"Survive the night — barricade and hold out!", d:"Break In style! The intruders are coming at nightfall. Barricade the house, find supplies, grab coins and survive until morning — reach the finish pad when dawn breaks!", l:281, lay:"town", gr:"#3a4356", a:"#8b5a2b", a2:"#f5b301", c:8, dc:"barricade", p3:"Night Light", b:"Night Survivor|Coin Collector|Barricade Boss|Hero" },
-      { i:"the-mimic", n:"The Mimic", g:"Escape the Mimic — a Japanese horror!", d:"The Mimic style! A Japanese horror maze of paper doors and dark halls. Something is mimicking your friends... collect the items, grab coins and reach the finish before it finds you!", l:277, lay:"maze", gr:"#1b1c21", a:"#e5484d", a2:"#eef1f6", c:10, dc:"horror", p3:"Cursed Charm", b:"First Scare|Coin Collector|Mimic Survivor|Brave Soul" },
-      { i:"slap-battles", n:"Slap Battles", g:"Slap your way to the top of the arena!", d:"Slap Battles style! Grab a glove and slap the bots off the arena — the bigger the glove, the bigger the slap! Grab coins and reach the finish pad to claim the slap crown!", l:302, lay:"arena", gr:"#f5b301", a:"#e5484d", a2:"#f5b301", c:8, dc:"gloves", p3:"Golden Glove", b:"First Slap|Coin Collector|Slap Champion|Glove Master" },
-      { i:"pizza-place", n:"Pizza Place", g:"Work the pizza place — cook, serve, deliver!", d:"Work at a Pizza Place style! Take orders, cook pizzas, serve customers and deliver boxes around town. Earn Coins for every job and reach the finish — the best employee wins!", l:274, lay:"town", gr:"#e8c8a0", a:"#e5484d", a2:"#f5b301", c:8, dc:"jobs", p3:"Chef Hat", b:"First Shift|Coin Collector|Pizza Pro|Employee of the Month" },
-      { i:"meepcity", n:"MeepCity", g:"Hang out, play games, meet everyone!", d:"MeepCity style! A sunny social plaza with minigames, a playground and your very own Meep. Chill with the bots, grab coins and visit the finish pad at the plaza fountain!", l:266, lay:"town", gr:"#7ec850", a:"#0b7fd4", a2:"#e56bb1", c:8, dc:"social", p3:"Meep Plush", b:"First Visit|Coin Collector|Party Star|Socialite" },
-      { i:"royale-high", n:"Royale High", g:"School days, princess style!", d:"Royale High style! A sparkly school for princesses — attend class, collect diamonds around campus and reach the finish at the grand ball. The most royal student wins!", l:279, lay:"town", gr:"#e56bb1", a:"#e56bb1", a2:"#f5b301", c:8, dc:"school", p3:"Royal Crown", b:"First Day|Coin Collector|Royale Star|Princess" },
-      { i:"speed-run", n:"Speed Run", g:"Sprint the track — fastest wins!", d:"Speed Run style! A pure speed parkour track with bounce pads and shortcuts. Sprint, jump, grab coins and hit the finish — beat the clock and the bots!", l:283, lay:"track", gr:"#0b7fd4", a:"#f5b301", a2:"#e5484d", c:10, dc:"speed", p3:"Turbo Boots", b:"Speedster|Coin Collector|Speed Champion|Flash" },
-      { i:"color-block", n:"Color Block", g:"Stand on the right color — or fall!", d:"Color Block style! A color is called — stand on the matching block before the others vanish! Grab coins between rounds and be the last one standing on the finish pad!", l:289, lay:"arena", gr:"#3a4356", a:"#e5484d", a2:"#3f9e4d", c:8, dc:"colors", p3:"Color Charm", b:"Color Matcher|Coin Collector|Color Champion|Sharp Eye" },
-      { i:"hide-and-seek", n:"Hide and Seek", g:"Hide well — or seek them all out!", d:"Hide and Seek style! A maze full of hiding spots. Hide from the seeker bots, or seek them all out — grab coins while you hide and reach the finish to win the round!", l:272, lay:"maze", gr:"#7ec850", a:"#3f9e4d", a2:"#f5b301", c:10, dc:"hide", p3:"Invisibility Cloak", b:"Hider|Coin Collector|Seek Master|Ghost" },
-      { i:"build-a-boat", n:"Build a Boat", g:"Build a boat and sail for treasure!", d:"Build a Boat for Treasure style! Build your boat from blocks, launch it and sail the islands for treasure. Grab coins along the way and reach the finish island to win!", l:294, lay:"island", gr:"#0b7fd4", a:"#8b5a2b", a2:"#f5b301", c:8, dc:"sail", p3:"Golden Hammer", b:"Boat Builder|Coin Collector|Treasure Hunter|Captain" },
-      { i:"bomb-survival", n:"Bomb Survival", g:"Dodge the falling bombs — survive!", d:"Bomb Survival style! Bombs rain from the sky — dodge the blast zones, keep moving, grab coins and reach the finish pad. One direct hit and you're out!", l:278, lay:"arena", gr:"#3a4356", a:"#e5484d", a2:"#f5b301", c:8, dc:"bombs", p3:"Bomb Shield", b:"Bomb Dodger|Coin Collector|Survivor|Untouchable" },
-      { i:"sharkbite", n:"SharkBite", g:"Shark vs boats — survive the hunt!", d:"SharkBite style! The shark is hunting your boat — dodge, repair and survive the round. Grab coins from the water and reach the finish island before the shark gets you!", l:297, lay:"island", gr:"#0b7fd4", a:"#0b7fd4", a2:"#e5484d", c:8, dc:"shark", p3:"Shark Repellent", b:"Shark Survivor|Coin Collector|Shark Hunter|Captain" },
-      { i:"flicker", n:"Flicker", g:"Social deduction — vote out the murderer!", d:"Flicker style! One of the players is the murderer — discuss, vote and figure out who it is before they strike again. Grab coins, stay alive and reach the finish to win!", l:271, lay:"town", gr:"#3a4356", a:"#8b4fa8", a2:"#f5b301", c:8, dc:"vote", p3:"Detective Kit", b:"Detective|Coin Collector|Murderer Caught|Master Sleuth" },
-      { i:"zombie-rush", n:"Zombie Rush", g:"Hold the line — survive the zombie waves!", d:"Zombie Rush style! Waves of zombies rush the arena — hold the line, grab coins and reach the finish pad. Survive every wave to win the round!", l:286, lay:"arena", gr:"#5b6b3f", a:"#7ec850", a2:"#e5484d", c:8, dc:"zombies", p3:"Zombie Bane", b:"Zombie Slayer|Coin Collector|Wave Survivor|Hero" },
-      { i:"vehicle-sim", n:"Vehicle Sim", g:"Drive fast — win the race!", d:"Vehicle Simulator style! A race track full of twists, jumps and shortcuts. Drive, grab coins and cross the finish first — the fastest driver wins!", l:275, lay:"track", gr:"#5b5d61", a:"#e5484d", a2:"#0b7fd4", c:10, dc:"cars", p3:"Turbo Engine", b:"First Race|Coin Collector|Race Champion|Speed Demon" },
-      { i:"ghoul-city", n:"Ghoul City", g:"Awaken your ghoul powers and rule the city!", d:"Ro-Ghoul style! Awaken your kagune, battle rival ghouls across the city, grab coins and reach the finish — the strongest ghoul rules the city!", l:282, lay:"town", gr:"#1b1c21", a:"#8b4fa8", a2:"#e5484d", c:8, dc:"ghoul", p3:"Ghoul Mask", b:"Ghoul Hunter|Coin Collector|Ghoul Master|Powerhouse" },
-      { i:"anime-fighters", n:"Anime Fighters", g:"Train hard, fight harder!", d:"Anime Fighters style! Train your power, unlock new fighters and battle the bots in the arena. Grab coins, level up and reach the finish — the strongest fighter wins!", l:292, lay:"arena", gr:"#3a4356", a:"#f5b301", a2:"#e56bb1", c:8, dc:"anime", p3:"Anime Aura", b:"Fighter|Coin Collector|Anime Champion|Warrior" },
-      { i:"strongman", n:"Strongman", g:"Lift heavy, grow huge!", d:"Strongman Simulator style! Lift weights, grow your muscles and drag the heaviest loads. Grab coins and reach the finish — the strongest lifter wins!", l:268, lay:"arena", gr:"#8b5a2b", a:"#e5484d", a2:"#f5b301", c:8, dc:"weights", p3:"Titan Belt", b:"First Lift|Coin Collector|Strongest|Titan" },
-      { i:"muscle-legends", n:"Muscle Legends", g:"Hit the gym — become a legend!", d:"Muscle Legends style! Train at the gym, lift, run and grow your muscles until you're a legend. Grab coins and reach the finish — the biggest legend wins!", l:285, lay:"arena", gr:"#3f9e4d", a:"#3f9e4d", a2:"#f5b301", c:8, dc:"gym", p3:"Protein Shake", b:"Gym Rat|Coin Collector|Muscle Legend|Beast" },
-      { i:"blox-defense", n:"Blox Defense", g:"Build towers, stop the waves!", d:"Tower Defense style! Place towers along the path and stop the waves of enemies before they reach your base. Grab coins and hold the finish pad to win!", l:280, lay:"arena", gr:"#3a4356", a:"#0b7fd4", a2:"#f5b301", c:8, dc:"towers", p3:"Golden Tower", b:"Defender|Coin Collector|Wave Master|Strategist" },
-      { i:"raft-survival", n:"Raft Survival", g:"Survive the ocean — sharks included!", d:"Raft Survival style! You're on a raft in the middle of the ocean — collect floating supplies, dodge the sharks, grab coins and reach the finish island!", l:273, lay:"island", gr:"#0b7fd4", a:"#8b5a2b", a2:"#f5b301", c:8, dc:"raft", p3:"Shark Net", b:"Rafter|Coin Collector|Shark Survivor|Castaway" },
-      { i:"restaurant-tycoon", n:"Restaurant Tycoon", g:"Serve customers, grow your restaurant!", d:"Restaurant Tycoon style! Seat customers, serve their orders and grow your restaurant from a tiny diner into a five-star spot. Grab coins and reach the finish — the best restaurant wins!", l:277, lay:"town", gr:"#e8c8a0", a:"#e5484d", a2:"#3f9e4d", c:8, dc:"tables", p3:"Golden Apron", b:"First Customer|Coin Collector|Restaurant Star|Chef" },
-      { i:"theme-park-tycoon", n:"Theme Park Tycoon", g:"Build rides, thrill the crowds!", d:"Theme Park Tycoon style! Build roller coasters and rides, keep the crowds happy and your park growing. Grab coins and reach the finish — the best park wins!", l:290, lay:"town", gr:"#7ec850", a:"#e56bb1", a2:"#0b7fd4", c:8, dc:"rides", p3:"Fast Pass", b:"Park Opener|Coin Collector|Theme Park Star|Tycoon" },
-      { i:"prison-escape", n:"Prison Escape", g:"Break out — don't get caught!", d:"Prison Escape style! You're locked up — find the way out through the vents and tunnels, dodge the guards, grab coins and reach the finish outside the walls!", l:283, lay:"maze", gr:"#5b5d61", a:"#5b5d61", a2:"#f5b301", c:10, dc:"prison", p3:"Prison Key", b:"Escapee|Coin Collector|Prison Breaker|Free" },
-      { i:"fashion-famous", n:"Fashion Famous", g:"Runway shows — become fashion famous!", d:"Fashion Famous style! Strut the runway in themed shows, strike poses and win the crowd. Grab coins backstage and reach the finish — the most famous fashion star wins!", l:267, lay:"arena", gr:"#e56bb1", a:"#e56bb1", a2:"#f5b301", c:8, dc:"fashion", p3:"Designer Dress", b:"Runway Star|Coin Collector|Fashion Icon|Supermodel" },
-      { i:"epic-minigames", n:"Epic Minigames", g:"Rotating minigames — win them all!", d:"Epic Minigames style! A new minigame every round — dodge, race, jump and collect. Grab coins in each game and reach the finish — the all-round champion wins!", l:295, lay:"arena", gr:"#0b7fd4", a:"#f5b301", a2:"#e5484d", c:10, dc:"minigames", p3:"Lucky Dice", b:"Minigamer|Coin Collector|Minigame Champion|All-Rounder" },
-      { i:"floor-is-lava", n:"Floor Is Lava", g:"Climb as the lava rises!", d:"Floor Is Lava style! The lava is rising — climb the platforms, keep moving up, grab coins and reach the finish at the top before the lava catches you!", l:299, lay:"tower", gr:"#ff5a1f", a:"#e5484d", a2:"#f5b301", c:8, dc:"lava", p3:"Lava Boots", b:"Lava Dodger|Coin Collector|Lava Survivor|Climber" },
-      { i:"draw-it", n:"Draw It", g:"Draw it, guess it — fastest wins!", d:"Draw It style! Draw the word on the big canvas and let the bots guess — or guess their drawings first! Grab coins for every right guess and reach the finish to win!", l:264, lay:"town", gr:"#eef1f6", a:"#0b7fd4", a2:"#e5484d", c:8, dc:"art", p3:"Golden Pencil", b:"First Sketch|Coin Collector|Art Master|Guesser" },
-      { i:"trading-plaza", n:"Trading Plaza", g:"Trade items — make the best deal!", d:"Trading Plaza style! Set up your stall, trade items with the bots and make the best deals. Grab coins around the plaza and reach the finish — the richest trader wins!", l:270, lay:"town", gr:"#e8c8a0", a:"#f5b301", a2:"#0b7fd4", c:8, dc:"trade", p3:"Golden Coin", b:"First Trade|Coin Collector|Trade Master|Dealer" },
-      { i:"camping", n:"Camping", g:"A camping trip — with a horror story!", d:"Camping style! A cozy campsite, a campfire and a spooky story... then things get weird. Collect supplies, grab coins and reach the finish — survive the night!", l:276, lay:"course", gr:"#5b6b3f", a:"#f2780c", a2:"#f5b301", c:8, dc:"camp", p3:"Tent Charm", b:"Camper|Coin Collector|Story Survivor|Brave" },
-      { i:"slender-hunt", n:"Slender Hunt", g:"Collect the pages — avoid Slender!", d:"Slender style! Eight pages are hidden in the dark forest — collect them all while Slender watches from the trees. Grab coins and reach the finish before he catches you!", l:287, lay:"maze", gr:"#1b1c21", a:"#eef1f6", a2:"#23252b", c:10, dc:"pages", p3:"Flashlight Pro", b:"Page Finder|Coin Collector|Slender Survivor|Hunter" },
-      { i:"dusty-trip", n:"Dusty Trip", g:"Drive across the desert — don't run out of fuel!", d:"A Dusty Trip style! Drive your car across the endless desert, stop for fuel and supplies, dodge the cacti. Grab coins along the road and reach the finish — the end of the trip!", l:281, lay:"track", gr:"#f5b301", a:"#f2780c", a2:"#3f9e4d", c:10, dc:"desert", p3:"Desert Fuel", b:"Road Tripper|Coin Collector|Desert Survivor|Driver" },
-      { i:"red-light-green-light", n:"Red Light Green Light", g:"Red light — freeze! Green light — run!", d:"Squid Game style! Red light means freeze, green light means run. Cross the field without moving on red, grab coins and reach the finish — one wrong move and you're out!", l:310, lay:"arena", gr:"#7ec850", a:"#e5484d", a2:"#3f9e4d", c:8, dc:"lights", p3:"Squid Mask", b:"Red Light Pro|Coin Collector|Green Light Winner|Squid Star" },
-      { i:"bike-obby", n:"Bike Obby", g:"An obby — on a bike!", d:"Bike Obby style! Ride your bike across floating platforms, ramps and bounce pads high above the ground. Grab coins, don't fall, and reach the gold winner pad at the top!", l:288, lay:"obby", gr:"#0b7fd4", a:"#e5484d", a2:"#f5b301", c:8, dc:"bikes", p3:"Golden Bike", b:"Biker|Coin Collector|Bike Master|Stunt Rider" }
-    ];
-    var G25_BY_ID = {};
-    G25.forEach(function(c){ G25_BY_ID[c.i] = c; });
-    /* Shared map builder: 8 layouts, one themed decor pass per game. */
-    function g25Decor(cfg, parts){
-      var a = cfg.a, a2 = cfg.a2, i;
-      function B(x,y,z,sx,sy,sz,col){ parts.push(mkPart("block", x, y, z, { sx:sx, sy:sy, sz:sz, color:col })); }
-      function W(x,y,z,sx,sy,sz,col){ parts.push(mkPart("wall", x, y, z, { sx:sx, sy:sy, sz:sz, color:col })); }
-      function BL(x,y,z,col){ parts.push(mkPart("ball", x, y, z, { color:col })); }
-      function PL(x,y,z,col){ parts.push(mkPart("pillar", x, y, z, { color:col })); }
-      switch (cfg.dc){
-        case "pets": for (i=0;i<5;i++) BL(-14+i*7, 2, -8+(i%2)*16, ["#e56bb1","#f5b301","#0b7fd4","#3f9e4d","#8b4fa8"][i]); B(-16,1.5,12,6,3,6,"#e8c8a0"); B(16,1.5,-12,6,3,6,"#e8c8a0"); break;
-        case "doors": for (i=0;i<6;i++) W(-18+i*7, 3, -10, 2, 6, 1, i%2 ? a : a2); break;
-        case "bees": for (i=0;i<6;i++) BL(-15+i*6, 2, -6+(i%2)*12, "#f5b301"); B(-10,1,8,4,2,4,"#e56bb1"); B(10,1,-8,4,2,4,"#e56bb1"); break;
-        case "boats": B(-8,1.5,0,10,2,5,a); B(8,1.5,0,10,2,5,a2); PL(-8,4,0,"#f5b301"); break;
-        case "garden": for (i=0;i<8;i++) B(-18+i*5, 1, -6+(i%3)*6, 3, 1.5, 3, i%2 ? "#3f9e4d" : "#7ec850"); BL(-12,2.5,10,"#e56bb1"); BL(12,2.5,-10,"#f5b301"); break;
-        case "runway": for (i=0;i<6;i++) B(-20+i*8, 1.1, 0, 6, 0.6, 4, ["#e5484d","#f2780c","#f5b301","#3f9e4d","#0b7fd4","#8b4fa8"][i]); break;
-        case "nextbots": for (i=0;i<4;i++) BL(-12+i*8, 2.2, -10+(i%2)*20, "#23252b"); break;
-        case "items": for (i=0;i<6;i++) BL(-15+i*6, 2, -8+(i%2)*16, a2); break;
-        case "barricade": for (i=0;i<5;i++) W(-16+i*8, 2, -12, 4, 4, 1, "#8b5a2b"); break;
-        case "horror": PL(-14,3,8,"#23252b"); PL(14,3,-8,"#23252b"); PL(0,4,-14,"#1b1c21"); break;
-        case "gloves": for (i=0;i<4;i++) BL(-12+i*8, 2, 0, ["#e5484d","#f5b301","#0b7fd4","#3f9e4d"][i]); break;
-        case "jobs": B(-14,1.5,0,8,3,3,"#e8c8a0"); B(14,1.5,0,8,3,3,"#e8c8a0"); B(0,1.5,-14,6,3,6,a); break;
-        case "social": BL(0,3,0,"#0b7fd4"); B(-10,1.5,10,8,1.5,3,"#e8c8a0"); B(10,1.5,-10,8,1.5,3,"#e8c8a0"); break;
-        case "school": W(-14,3,-12,10,6,1,a); W(14,3,12,10,6,1,a2); PL(0,3,0,"#f5b301"); break;
-        case "speed": for (i=0;i<5;i++) parts.push(mkPart("bounce", -16+i*8, 1, 0)); break;
-        case "colors": for (i=0;i<6;i++) B(-20+i*8, 1.2, 0, 6, 1, 6, ["#e5484d","#f2780c","#f5b301","#3f9e4d","#0b7fd4","#8b4fa8"][i]); break;
-        case "hide": for (i=0;i<6;i++) W(-18+i*7, 2.5, -10+(i%2)*20, 4, 5, 2, "#3f9e4d"); break;
-        case "sail": B(-10,1.5,0,12,2,6,a); B(10,1.5,0,12,2,6,a2); PL(-10,5,0,"#f5b301"); break;
-        case "bombs": for (i=0;i<5;i++) BL(-16+i*8, 2, -8+(i%2)*16, "#23252b"); break;
-        case "shark": B(-12,1.5,0,10,2,5,"#8b5a2b"); B(12,1.5,0,10,2,5,"#8b5a2b"); break;
-        case "vote": for (i=0;i<4;i++) PL(-15+i*10, 3, 0, i%2 ? a : a2); break;
-        case "zombies": for (i=0;i<5;i++) BL(-16+i*8, 2.2, -6+(i%2)*12, "#7ec850"); break;
-        case "cars": for (i=0;i<4;i++) B(-15+i*10, 1.5, -8+(i%2)*16, 6, 2, 4, ["#e5484d","#0b7fd4","#f5b301","#3f9e4d"][i]); break;
-        case "ghoul": for (i=0;i<4;i++) BL(-12+i*8, 2.2, 0, "#8b4fa8"); PL(0,4,10,"#23252b"); break;
-        case "anime": for (i=0;i<4;i++) PL(-15+i*10, 4, -6, ["#e5484d","#f5b301","#0b7fd4","#e56bb1"][i]); break;
-        case "weights": for (i=0;i<4;i++) B(-15+i*10, 1.5, 0, 4, 3, 4, "#5b5d61"); break;
-        case "gym": B(-12,1.5,0,8,3,4,a); B(12,1.5,0,8,3,4,a2); PL(0,4,8,"#f5b301"); break;
-        case "towers": for (i=0;i<4;i++){ PL(-15+i*10, 4, -10, a); PL(-15+i*10, 4, 10, a2); } break;
-        case "raft": for (i=0;i<4;i++) B(-12+i*8, 1, 0, 6, 1, 6, "#8b5a2b"); break;
-        case "tables": for (i=0;i<4;i++) B(-15+i*10, 1.5, -8+(i%2)*16, 6, 2, 5, "#e8c8a0"); break;
-        case "rides": PL(-14,6,0,"#e5484d"); PL(14,6,0,"#0b7fd4"); BL(0,7,0,"#f5b301"); break;
-        case "prison": for (i=0;i<5;i++) W(-20+i*10, 3, -12, 2, 6, 8, "#5b5d61"); break;
-        case "fashion": for (i=0;i<5;i++) B(-16+i*8, 1.1, 0, 6, 0.6, 4, i%2 ? "#e56bb1" : "#f5b301"); break;
-        case "minigames": for (i=0;i<6;i++) B(-18+i*7, 1.5, -8+(i%2)*16, 4, 2, 4, ["#e5484d","#f5b301","#0b7fd4","#3f9e4d","#8b4fa8","#e56bb1"][i]); break;
-        case "lava": parts.push(mkPart("lava", 0, -1.5, 0, { sx:50, sy:1, sz:50 })); break;
-        case "art": for (i=0;i<4;i++) W(-15+i*10, 3, -12, 6, 6, 1, "#eef1f6"); break;
-        case "trade": for (i=0;i<4;i++) B(-15+i*10, 1.5, -8+(i%2)*16, 6, 3, 4, a); break;
-        case "camp": BL(0,2,0,"#f2780c"); BL(0,3,0,"#f5b301"); for (i=0;i<4;i++) B(-8+i*5, 1, 8, 3, 1, 3, "#8b5a2b"); break;
-        case "pages": for (i=0;i<6;i++) B(-18+i*7, 1.5, -8+(i%2)*16, 2, 0.6, 3, "#eef1f6"); break;
-        case "desert": PL(-12,3,8,"#3f9e4d"); PL(12,3,-8,"#3f9e4d"); B(0,1,0,10,1,10,"#f5b301"); break;
-        case "lights": PL(-10,3,0,"#e5484d"); PL(10,3,0,"#3f9e4d"); break;
-        case "bikes": for (i=0;i<4;i++) parts.push(mkPart("bounce", -12+i*8, 1, 0)); B(0,1.5,-10,20,2,4,a); break;
-      }
-    }
-    function buildG25(cfg){
-      var parts = [], i;
-      var gr = cfg.gr, a = cfg.a, a2 = cfg.a2;
-      function G(x,y,z,sx,sy,sz,col){ parts.push(mkPart("block", x, y, z, { sx:sx, sy:sy, sz:sz, color:col })); }
-      function C(x,y,z){ parts.push(mkPart("coin", x, y, z)); }
-      if (cfg.lay === "obby"){
-        parts.push(mkPart("spawn", 0, 1.25, 0));
-        G(0, 0.5, 0, 10, 1, 10, gr);
-        var x = 0, z = 0, y = 2, cols = [a, a2, "#f5b301", "#3f9e4d", "#0b7fd4", "#8b4fa8", "#e56bb1"];
-        for (i = 0; i < 16; i++){
-          x += 6.2; z = Math.sin(i * 0.9) * 5; y += (i % 4 === 3) ? 1.1 : 0.25;
-          if (i % 5 === 4){ parts.push(mkPart("checkpoint", x, y, z)); G(x, y - 0.75, z, 5, 1, 5, "#2c3547"); }
-          else G(x, y, z, 4.4, 1, 4.4, cols[i % cols.length]);
-          if (i % 4 === 1) C(x, y + 1.6, z);
-        }
-        var fx = x + 7;
-        parts.push(mkPart("finish", fx, y + 0.25, z));
-        G(fx, y - 0.5, z, 8, 1, 8, "#232a3a");
-        parts.push(mkPart("lava", fx / 2, -1.5, 0, { sx: fx + 30, sy: 1, sz: 70 }));
-      } else if (cfg.lay === "tower"){
-        parts.push(mkPart("spawn", 0, 1.25, 0));
-        G(0, 0.5, 0, 12, 1, 12, gr);
-        var ty = 2;
-        for (i = 0; i < 12; i++){
-          var ang = i * (Math.PI * 2 / 12) * 2.2, r = 9 - i * 0.35;
-          var px = Math.cos(ang) * r, pz = Math.sin(ang) * r; ty += 1.6;
-          if (i % 4 === 3){ parts.push(mkPart("checkpoint", px, ty, pz)); G(px, ty - 0.75, pz, 5, 1, 5, "#2c3547"); }
-          else G(px, ty, pz, 4.6, 1, 4.6, i % 2 ? a : a2);
-          if (i % 3 === 0) C(px, ty + 1.6, pz);
-        }
-        var topX = Math.cos(12 * (Math.PI * 2 / 12) * 2.2) * (9 - 12 * 0.35), topZ = Math.sin(12 * (Math.PI * 2 / 12) * 2.2) * (9 - 12 * 0.35);
-        parts.push(mkPart("finish", topX, ty + 0.25, topZ));
-        G(topX, ty - 0.5, topZ, 8, 1, 8, "#232a3a");
-        parts.push(mkPart("lava", 0, -1.5, 0, { sx: 40, sy: 1, sz: 40 }));
-      } else if (cfg.lay === "maze"){
-        parts.push(mkPart("spawn", -26, 1.25, 0));
-        G(0, 0.5, 0, 64, 1, 44, gr);
-        for (i = 0; i < 7; i++){
-          var wx = -20 + i * 7;
-          parts.push(mkPart("wall", wx, 3, i % 2 ? -8 : 8, { sx: 2, sy: 6, sz: 20, color: a }));
-          parts.push(mkPart("wall", wx, 3, i % 2 ? 14 : -14, { sx: 2, sy: 6, sz: 12, color: a2 }));
-        }
-        for (i = 0; i < cfg.c; i++) C(-20 + i * 5, 1.8, (i % 2 ? 12 : -12));
-        parts.push(mkPart("finish", 26, 1.25, 0));
-        G(26, 0.5, 0, 6, 1, 6, "#232a3a");
-      } else if (cfg.lay === "track"){
-        parts.push(mkPart("spawn", -28, 1.25, 0));
-        G(0, 0.5, 0, 70, 1, 30, gr);
-        for (i = 0; i < 6; i++){ G(-24 + i * 10, 1.1, -8, 8, 0.6, 4, a); G(-24 + i * 10, 1.1, 8, 8, 0.6, 4, a2); }
-        for (i = 0; i < cfg.c; i++) C(-22 + i * 5, 1.8, 0);
-        parts.push(mkPart("finish", 28, 1.25, 0));
-        G(28, 0.5, 0, 6, 1, 6, "#232a3a");
-      } else if (cfg.lay === "course"){
-        parts.push(mkPart("spawn", -28, 1.25, 0));
-        G(0, 0.5, 0, 70, 1, 44, gr);
-        var cx = -28, cz = 0;
-        for (i = 0; i < 9; i++){
-          cx += 6.5; cz = Math.sin(i * 1.1) * 10;
-          G(cx, 1, cz, 5, 1, 5, i % 2 ? a : a2);
-          if (i % 2 === 0) C(cx, 2.2, cz);
-        }
-        parts.push(mkPart("finish", cx + 6, 1.25, cz));
-        G(cx + 6, 0.5, cz, 6, 1, 6, "#232a3a");
-      } else if (cfg.lay === "island"){
-        parts.push(mkPart("spawn", 0, 1.25, 0));
-        G(0, 0.5, 0, 16, 1, 16, gr);
-        for (i = 0; i < 5; i++){
-          var ix = -18 + i * 9, iz = (i % 2 ? 12 : -12);
-          G(ix, 0.5, iz, 7, 1, 7, a);
-          C(ix, 1.8, iz);
-        }
-        parts.push(mkPart("finish", 24, 1.25, 0));
-        G(24, 0.5, 0, 7, 1, 7, "#232a3a");
-        parts.push(mkPart("block", 0, 0.2, 0, { sx: 70, sy: 0.6, sz: 50, color: "#0b7fd4" }));
-      } else if (cfg.lay === "town"){
-        parts.push(mkPart("spawn", 0, 1.25, 0));
-        G(0, 0.5, 0, 64, 1, 44, gr);
-        for (i = 0; i < 6; i++){
-          var bx = -22 + (i % 3) * 16, bz = i < 3 ? -14 : 14;
-          G(bx, 2.5, bz, 10, 4, 8, i % 2 ? a : a2);
-          G(bx, 5, bz, 11, 1, 9, "#232a3a");
-          C(bx, 1.8, bz > 0 ? 6 : -6);
-        }
-        for (i = 0; i < 4; i++) C(-8 + i * 5, 1.8, 0);
-        parts.push(mkPart("finish", 26, 1.25, 0));
-        G(26, 0.5, 0, 6, 1, 6, "#232a3a");
-      } else { /* arena — default */
-        parts.push(mkPart("spawn", 0, 1.25, 0));
-        G(0, 0.5, 0, 56, 1, 40, gr);
-        for (i = 0; i < 4; i++){
-          G(-18 + i * 12, 1.5, -12, 5, 2, 5, a);
-          G(-18 + i * 12, 1.5, 12, 5, 2, 5, a2);
-        }
-        G(0, 2, -16, 12, 3, 2, "#2c3547"); G(0, 2, 16, 12, 3, 2, "#2c3547");
-        for (i = 0; i < cfg.c; i++) C(-20 + i * 5, 1.8, (i % 2 ? 8 : -8));
-        parts.push(mkPart("finish", 22, 1.25, 0));
-        G(22, 0.5, 0, 6, 1, 6, "#232a3a");
-      }
-      g25Decor(cfg, parts);
-      return parts;
-    }
-    /* .25 card art for the 50 games — one scene per layout, in the game's colors. */
-    function g25Thumb(c){
-      var gr = c.gr, a = c.a, a2 = c.a2;
-      var s = '<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="200" fill="#0d1830"/>';
-      if (c.lay === "obby" || c.lay === "tower"){
-        s += '<rect y="182" width="320" height="18" fill="#ff5a1f"/><rect x="18" y="150" width="52" height="12" fill="' + a + '"/><rect x="92" y="122" width="52" height="12" fill="' + a2 + '"/><rect x="166" y="94" width="52" height="12" fill="' + a + '"/><rect x="240" y="66" width="52" height="12" fill="' + a2 + '"/>';
-      } else if (c.lay === "maze"){
-        s += '<rect x="20" y="40" width="280" height="120" fill="' + gr + '"/><rect x="60" y="40" width="12" height="80" fill="' + a + '"/><rect x="120" y="80" width="12" height="80" fill="' + a + '"/><rect x="180" y="40" width="12" height="80" fill="' + a2 + '"/><rect x="240" y="80" width="12" height="80" fill="' + a2 + '"/>';
-      } else if (c.lay === "track"){
-        s += '<rect y="60" width="320" height="80" fill="' + gr + '"/><rect x="20" y="84" width="60" height="10" fill="' + a + '"/><rect x="120" y="84" width="60" height="10" fill="' + a2 + '"/><rect x="220" y="84" width="60" height="10" fill="' + a + '"/>';
-      } else if (c.lay === "island"){
-        s += '<rect y="100" width="320" height="100" fill="#0b7fd4"/><rect x="30" y="80" width="70" height="30" rx="8" fill="' + gr + '"/><rect x="140" y="60" width="60" height="30" rx="8" fill="' + a + '"/><rect x="230" y="85" width="60" height="30" rx="8" fill="' + a2 + '"/>';
-      } else if (c.lay === "town"){
-        s += '<rect y="120" width="320" height="80" fill="' + gr + '"/><rect x="24" y="60" width="60" height="60" fill="' + a + '"/><rect x="120" y="40" width="70" height="80" fill="' + a2 + '"/><rect x="226" y="60" width="60" height="60" fill="' + a + '"/>';
-      } else if (c.lay === "course"){
-        s += '<rect y="120" width="320" height="80" fill="' + gr + '"/><rect x="20" y="100" width="50" height="12" fill="' + a + '"/><rect x="100" y="80" width="50" height="12" fill="' + a2 + '"/><rect x="180" y="100" width="50" height="12" fill="' + a + '"/><rect x="250" y="80" width="50" height="12" fill="' + a2 + '"/>';
-      } else {
-        s += '<rect y="120" width="320" height="80" fill="' + gr + '"/><rect x="40" y="90" width="50" height="30" fill="' + a + '"/><rect x="230" y="90" width="50" height="30" fill="' + a2 + '"/><rect x="140" y="70" width="40" height="50" fill="#2c3547"/>';
-      }
-      s += '<circle cx="160" cy="52" r="22" fill="#f5b301"/><circle cx="160" cy="52" r="15" fill="#ffd94d"/><text x="160" y="60" font-size="22" text-anchor="middle" fill="#7a4a00" font-family="Arial,sans-serif" font-weight="bold">' + esc(c.n.charAt(0)) + '</text>';
-      s += '<text x="160" y="188" font-size="15" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-weight="bold">' + esc(c.n) + '</text></svg>';
-      return s;
-    }
-    /* Register the 50 games as built-ins, by jeffloftin11. */
-    G25.forEach(function(c){
-      BUILTIN_GAMES.push({ id:c.i, name:c.n, author:"jeffloftin11", createdAt: Date.UTC(2026,10,30), updatedAt: Date.UTC(2026,10,30), build:(function(cfg){ return function(){ return buildG25(cfg); }; })(c), plays:0, likes:c.l, goal:c.g, desc:c.d });
-    });
+        /* .26: the 50 games added in .25 were deleted at Jeffery's request
+       (Nov 30, 2026) — their defs, maps, card art, passes, badges and
+       hooks are all gone. Only the original built-in games remain. */
     function builtinById(id){ for (var i=0;i<BUILTIN_GAMES.length;i++) if (BUILTIN_GAMES[i].id===id) return BUILTIN_GAMES[i]; return null; }
 
     /* ================= Card art (inline SVG scenes) ================= */
     function thumbSVG(kind){
       var sky = '<rect width="320" height="200" fill="#0d1830"/>';
-      if (typeof G25_BY_ID !== "undefined" && G25_BY_ID[kind]) return g25Thumb(G25_BY_ID[kind]); /* .25 games */
       if (kind==="lava-leap") return '<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">' + sky +
         '<rect y="160" width="320" height="40" fill="#ff5a1f"/><rect y="152" width="320" height="8" fill="#ffb03a"/>' +
         '<rect x="18" y="118" width="52" height="12" fill="#3f9e4d"/><rect x="92" y="96" width="52" height="12" fill="#e5484d"/><rect x="166" y="76" width="52" height="12" fill="#f5b301"/><rect x="240" y="56" width="52" height="12" fill="#0b7fd4"/>' +
@@ -4590,25 +4398,104 @@
       ensureShopFields(u);
       return u;
     }
+    /* ================= .26 PROFILE SAFETY — the Nov 30 reset fix =================
+       What happened Nov 30 ~16:55 MST: Jeffery's profile doc came back from
+       sign-in as a fresh default (username "player", 1,200 starter Coins,
+       empty badges / toolbox / avatar) and that default was then SAVED over
+       his real profile. The overwrite path was createProfileFor(): it trusted
+       a single ref.get() to decide "no profile exists", then did a FULL
+       .set(profileDocData(default)) with no { merge:true }. Firestore's web
+       SDK answers reads from its local cache when offline or before the
+       server round-trips, and an empty cache reports a real account as
+       "does not exist" — so the create branch could fire for an existing
+       account and wipe it in one write. (The .25 snapshot guard only
+       protected a profile that was already loaded; it could not stop a
+       fresh default being created and then saved under the owner's UID.)
+       The fix, in layers — an existing profile can now NEVER be overwritten
+       with defaults:
+       1. createProfileFor() re-checks existence FROM THE SERVER and loads
+          the existing profile instead of creating; its write is merge-only,
+          and concurrent creates share one promise.
+       2. The boot sign-in read uses source:"server" and never trusts a
+          cached "does not exist". If the server can't be reached, a cached
+          profile loads read-only (PROFILE_FROM_CACHE blocks all saves
+          until a live server snapshot arrives).
+       3. The live snapshot listener ignores from-cache snapshots and
+          refuses to adopt a snapshot that looks like a fresh default while
+          we hold a real profile — it re-saves the local copy instead
+          (which repairs the server doc if it was ever damaged).
+       4. Every save goes through safeProfileToSave(): if the in-memory
+          profile somehow became a fresh default while we hold a known-good
+          copy, the good copy is restored before anything is written.
+       5. Owner restore (owner UID only, in loginAs + the snapshot
+          listener): if the loaded profile is the reset shape (username
+          "player" or under 1,000,000 Coins), it is restored to username
+          BLOX, 6.501458707140651e+37 Coins (the verified pre-reset
+          balance) and lifetimeEarned >= 539, then saved. Badges and
+          per-game stats were not recorded anywhere and cannot be restored
+          exactly — they are NOT invented here. */
+    var DELETED_50_IDS = ["pet-paradise", "bloxhaven", "hotel-doors", "piggy-escape", "bed-wars", "pet-sim", "blox-fruits", "blade-ball", "arsenal", "jailbreak", "bee-swarm", "fisching", "grow-a-garden", "dress-to-impress", "evade", "rainbow-friends", "break-in", "the-mimic", "slap-battles", "pizza-place", "meepcity", "royale-high", "speed-run", "color-block", "hide-and-seek", "build-a-boat", "bomb-survival", "sharkbite", "flicker", "zombie-rush", "vehicle-sim", "ghoul-city", "anime-fighters", "strongman", "muscle-legends", "blox-defense", "raft-survival", "restaurant-tycoon", "theme-park-tycoon", "prison-escape", "fashion-famous", "epic-minigames", "floor-is-lava", "draw-it", "trading-plaza", "camping", "slender-hunt", "dusty-trip", "red-light-green-light", "bike-obby"];
+    var PROFILE_FROM_CACHE = false; /* true while the loaded profile came from the on-device cache because the server was unreachable — saves stay blocked until live data arrives */
+    var LAST_GOOD_DOC = null; /* profileDocData() of the last known-real profile; the repair source if a reset ever slips through again */
+    var CREATE_PROFILE_BUSY = {};
+    function goodDocLooksReal(doc){
+      if (!doc) return false;
+      if (doc.username && doc.username !== "player") return true;
+      if (typeof doc.coins === "number" && doc.coins > 1200) return true;
+      if ((doc.lifetimeEarned || 0) > 0) return true;
+      return false;
+    }
+    function profileLooksReset(u, goodDoc){
+      if (!u || !goodDocLooksReal(goodDoc)) return false;
+      return u.name === "player" && typeof u.coins === "number" && u.coins <= 1200;
+    }
+    function applyOwnerRestore(u){
+      if (!u || !u.uid || !isOwnerUid(u.uid)) return false;
+      if (u.name === "player" || typeof u.coins !== "number" || u.coins < 1000000){
+        u.name = "BLOX";
+        u.coins = 6.501458707140651e+37; /* verified pre-reset balance, Nov 30 */
+        if ((u.earnedTotal || 0) < 539) u.earnedTotal = 539;
+        if (!u.email) u.email = "jeffloftin11@gmail.com";
+        return true;
+      }
+      return false;
+    }
+    function safeProfileToSave(){
+      if (S.user && LAST_GOOD_DOC && profileLooksReset(S.user, LAST_GOOD_DOC)){
+        var keepPlaces = S.user.places, keepGuest = S.user.guest;
+        S.user = userFromProfile(S.user.uid, LAST_GOOD_DOC);
+        S.user.places = keepPlaces; S.user.guest = keepGuest;
+        try { toast("🛡️ Your saved profile was protected — a reset was blocked and your real profile was restored."); } catch(e){}
+      }
+      return profileDocData(S.user);
+    }
+
     function saveProfile(){
       if (S.user && S.user.guest){ saveGuest(); return; } /* guests save to this device only — never to Firestore */
       if (!FB.ok || !S.user || !S.user.uid) return;
+      if (PROFILE_FROM_CACHE) return; /* .26: loaded from an on-device cache while offline — never write it back over the server doc */
       clearTimeout(saveTimer);
       saveTimer = setTimeout(function(){
         if (!S.user || !S.user.uid) return;
+        if (PROFILE_FROM_CACHE) return;
+        var data = safeProfileToSave(); /* .26: repairs a reset-looking profile from the known-good copy before writing */
         var sig = sigOf(S.user);
         if (sig === lastSavedSig) return;
         lastSavedSig = sig;
-        FB.db.collection("profiles").doc(S.user.uid).set(profileDocData(S.user), { merge:true }).catch(function(){ lastSavedSig = ""; });
+        LAST_GOOD_DOC = data;
+        FB.db.collection("profiles").doc(S.user.uid).set(data, { merge:true }).catch(function(){ lastSavedSig = ""; });
       }, 350);
     }
     function saveProfileNow(){
       if (S.user && S.user.guest){ saveGuestNow(); return Promise.resolve(); }
       if (!FB.ok || !S.user || !S.user.uid) return Promise.resolve();
+      if (PROFILE_FROM_CACHE) return Promise.resolve(); /* .26: see saveProfile — a cache-loaded profile is read-only until live server data arrives */
       clearTimeout(saveTimer);
+      var data = safeProfileToSave(); /* .26: repairs a reset-looking profile from the known-good copy before writing */
       var sig = sigOf(S.user);
       lastSavedSig = sig;
-      return FB.db.collection("profiles").doc(S.user.uid).set(profileDocData(S.user), { merge:true }).catch(function(){ lastSavedSig = ""; /* .25: a failed write is NOT saved — stay dirty so the snapshot rule keeps local */ });
+      LAST_GOOD_DOC = data;
+      return FB.db.collection("profiles").doc(S.user.uid).set(data, { merge:true }).catch(function(){ lastSavedSig = ""; /* .25: a failed write is NOT saved — stay dirty so the snapshot rule keeps local */ });
     }
     function earnCoins(n){
       if (!S.user || !n) return;
@@ -4681,6 +4568,16 @@
         if (!defs.length) return;
         if (!Array.isArray(u.gamePasses[g.id])) u.gamePasses[g.id] = [];
         unionAll(u.gamePasses[g.id], defs);
+      });
+      /* .26: prune passes for games that no longer exist (the 50 deleted
+         games) — a stale key must never resurrect a deleted game. User
+         places keep their own passes (they live on the place, not here). */
+      if (u.gamePasses) DELETED_50_IDS.forEach(function(gid){ if (u.gamePasses[gid]){ delete u.gamePasses[gid]; changed = true; } });
+      /* .26: Jeffery owns every player-made avatar item too (hats, faces,
+         gear, shirts, pants, T-shirts, accessories) — the custom-item grant. */
+      (typeof CUSTOM_ITEMS !== "undefined" ? CUSTOM_ITEMS : []).forEach(function(it){
+        var _list = it.type === "acc" ? u.ownedAcc : ownedListFor(u, it.type);
+        if (Array.isArray(_list) && _list.indexOf(it.id) < 0){ _list.push(it.id); changed = true; }
       });
       return changed;
     }
@@ -4863,8 +4760,8 @@
     function itemDocData(it){
       var design = {};
       if (it.type === "shirt" || it.type === "pants"){ design.base = it.base; design.accent = it.accent; design.style = it.style; }
-      else if (it.type === "tshirt"){ design.bg = it.bg; if (it.img) design.img = it.img; else { design.decal = it.decal; design.decalColor = it.decalColor; } }
-      else { design.shape = it.shape; design.color = it.color; }
+      else if (it.type === "tshirt"){ design.bg = it.bg; if (it.img) design.img = it.img; if (it.emoji) design.emoji = it.emoji; if (it.text){ design.text = it.text; design.textColor = it.textColor; } if (!it.img && !it.emoji && !it.text){ design.decal = it.decal; design.decalColor = it.decalColor; } }
+      else { design.shape = it.shape; design.color = it.color; if (it.slot) design.slot = it.slot; if (it.emoji) design.emoji = it.emoji; }
       return { creatorUid: S.user ? S.user.uid : (it.creatorUid || ""), creatorUsername: it.creator || "",
                type: it.type, name: it.name, price: it.price, design: design, createdAt: fbTs() };
     }
@@ -4949,13 +4846,25 @@
       return tryNext();
     }
     function createProfileFor(fbUser, username){
-      var u = defaultLook(username);
-      u.uid = fbUser.uid; u.email = fbUser.email || "";
-      var place = starterPlace(u);
-      place.id = "starter_" + fbUser.uid; /* deterministic, so a double-create can't duplicate it */
-      u.places = [place];
-      return FB.db.collection("profiles").doc(fbUser.uid).set(profileDocData(u))
-        .then(function(){ savePlaceNow(place); return u; });
+      /* .26 NEVER RESET — see the profile-safety block above. A profile is
+         created ONLY after the SERVER confirms this UID has no profile; a
+         cached "no doc" is never trusted, concurrent creates share one
+         promise, and the write is merge-only. If a profile exists, it is
+         loaded instead of created — creating over it was the Nov 30 bug. */
+      if (CREATE_PROFILE_BUSY[fbUser.uid]) return CREATE_PROFILE_BUSY[fbUser.uid];
+      var ref = FB.db.collection("profiles").doc(fbUser.uid);
+      var p = ref.get({ source: "server" }).then(function(doc){
+        if (doc.exists) return userFromProfile(fbUser.uid, doc.data());
+        var u = defaultLook(username);
+        u.uid = fbUser.uid; u.email = fbUser.email || "";
+        var place = starterPlace(u);
+        place.id = "starter_" + fbUser.uid; /* deterministic, so a double-create can't duplicate it */
+        u.places = [place];
+        return ref.set(profileDocData(u), { merge: true }).then(function(){ savePlaceNow(place); return u; });
+      });
+      CREATE_PROFILE_BUSY[fbUser.uid] = p;
+      p.then(function(){ delete CREATE_PROFILE_BUSY[fbUser.uid]; }, function(){ delete CREATE_PROFILE_BUSY[fbUser.uid]; });
+      return p;
     }
     $("authForm").addEventListener("submit", function(e){
       e.preventDefault();
@@ -5299,6 +5208,8 @@
     });
     function loginAs(u){
       ensureShopFields(u);
+      var restoredLogin = applyOwnerRestore(u); /* .26: repair a reset owner profile BEFORE anything is saved or shown */
+      LAST_GOOD_DOC = profileDocData(u); /* .26: the known-good copy — the repair source if a reset ever slips through again */
       lastSavedSig = sigOf(u);
       seedCustomItems();
       startBotBuyer();
@@ -5309,6 +5220,7 @@
       updateCoins();
       var grantedLogin = applyOwnerGrant(u);
       if (applyBloxGrant(u)) grantedLogin = true;
+      if (restoredLogin) grantedLogin = true;
       if (grantedLogin){ updateCoins(); saveProfileNow(); }
       var su = siteUrl();
       $("playOnlineWrap").hidden = !su;
@@ -5605,10 +5517,17 @@
       /* my profile — live balance, wardrobe and stats */
       listeners.push(db.collection("profiles").doc(myUid).onSnapshot(function(doc){
         if (!doc.exists || !S.user || S.user.uid !== myUid) return;
+        if (doc.metadata && doc.metadata.fromCache) return; /* .26: a cached snapshot is stale by definition — only live server data may move the profile */
+        if (doc.metadata) PROFILE_FROM_CACHE = false; /* live server data arrived — saves may resume */
         var fresh = userFromProfile(myUid, doc.data());
         var granted = applyOwnerGrant(fresh);
+        if (applyOwnerRestore(fresh)) granted = true; /* .26: repair a reset owner doc the moment it is seen, then save the repair */
         if (applyBloxGrant(fresh)) granted = true;
         if (sigOf(fresh) === sigOf(S.user)){ lastSavedSig = sigOf(fresh); return; } /* my own save echoing back */
+        /* .26 NEVER RESET: a snapshot that looks like a fresh default while
+           we hold a real profile is the Nov 30 reset replayed — never adopt
+           it. Keep the local copy and re-save it, which repairs the doc. */
+        if (LAST_GOOD_DOC && profileLooksReset(fresh, LAST_GOOD_DOC)){ saveProfileNow(); return; }
         /* .25 NEVER RESET: if the local profile has unsaved changes, the
            remote snapshot is OLDER than what the player just did (an edit
            made <4s ago, a save in flight, or a save that failed). Keep the
@@ -5616,6 +5535,7 @@
         if (sigOf(S.user) !== lastSavedSig){ saveProfileNow(); return; }
         fresh.places = S.user.places;
         S.user = fresh;
+        LAST_GOOD_DOC = profileDocData(fresh); /* .26: the adopted snapshot is now the known-good copy */
         if (fresh.deactivated) showDeactivatedScreen();
         noteOwnerName(fresh);
         lastSavedSig = sigOf(fresh);
@@ -5645,6 +5565,7 @@
       listeners.push(db.collection("createdItems").onSnapshot(function(snap){
         FIRE_ITEMS = snap.docs.map(itemFromDoc);
         rebuildCustomItems();
+        if (S.user && applyBloxGrant(S.user)) saveProfile(); /* .26: new custom items land in Jeffery's owned lists right away */
         if (S.user && $("view-shop").classList.contains("active")) renderShop();
         if (S.user && $("view-avatar").classList.contains("active")) renderAvatar();
         if (S.user && $("view-profile").classList.contains("active")) renderProfile();
@@ -5803,16 +5724,7 @@
         { id:"second-wind", name:"Second Wind", desc:"Start every round of Haunted Escape with 4 hearts instead of 3.", price:300 }
       ]
     };
-    /* .25: the 50 new games get the same 3 passes each — 2x Coins, Speed
-       Boots, and a themed third pass. The BLOX grant unions GAME_PASSES, so
-       Jeffery's account owns them all automatically. */
-    G25.forEach(function(c){
-      GAME_PASSES[c.i] = [
-        { id:"2x-coins", name:"2x Coins", desc:"Every coin you grab in " + c.n + " pays 10 Coins instead of 5.", price:250 },
-        { id:"speed-boots", name:"Speed Boots", desc:"Run 20% faster in " + c.n + ".", price:180 },
-        { id:"lucky-charm", name:c.p3, desc:"A lucky charm for " + c.n + " — +10 bonus Coins on your first finish of the day in this game.", price:150 }
-      ];
-    });
+        /* .26: the .25 games' passes were deleted with the games. */
     var GAME_BADGES = {
       "lava-leap": [
         { id:"first-finish", icon:"🏁", name:"First Finish", desc:"Reach the finish pad for the first time." },
@@ -5927,18 +5839,7 @@
         { id:"survivor-5", icon:"🕯️", name:"True Survivor", desc:"Escape 5 rounds of Haunted Escape." }
       ]
     };
-    /* .25: the 50 new games get 4 badges each, using the same earnable ids
-       as the generic set (first-play / coin-collector / first-finish /
-       regular) so the existing earn hooks work for them. */
-    G25.forEach(function(c){
-      var bn = c.b.split("|");
-      GAME_BADGES[c.i] = [
-        { id:"first-play", icon:"▶️", name:bn[0], desc:"Play " + c.n + " for the first time." },
-        { id:"coin-collector", icon:"🪙", name:bn[1], desc:"Grab 5 coins in a single run of " + c.n + "." },
-        { id:"first-finish", icon:"🏁", name:bn[2], desc:"Beat " + c.n + " — reach the finish pad." },
-        { id:"regular", icon:"⭐", name:bn[3], desc:"Play " + c.n + " 3 times." }
-      ];
-    });
+        /* .26: the .25 games' badges were deleted with the games. */
     var GENERIC_BADGES = [
       { id:"first-play", icon:"▶️", name:"First Play", desc:"Play this game for the first time." },
       { id:"first-finish", icon:"🏁", name:"Beat the Game", desc:"Beat this game — reach a finish pad." },
@@ -6003,7 +5904,7 @@
       var gid = P.game.id;
       if (!gid) return;
       if (P.coinsRun >= 3 && (gid === "lava-leap" || gid === "rainbow-tower" || gid === "20-stage-obby")) earnBadge(gid, "coin-collector");
-      if (P.coinsRun >= 5 && (!GAME_BADGES[gid] || G25_BY_ID[gid])) earnBadge(gid, "coin-collector");
+      if (P.coinsRun >= 5 && !GAME_BADGES[gid]) earnBadge(gid, "coin-collector");
       if (gid === "coin-rush"){
         if (P.coinsRun >= 25) earnBadge(gid, "coin-25");
         if (P.coinsRun >= 37) earnBadge(gid, "all-37");
@@ -6645,11 +6546,11 @@
             .concat(wardrobeItems(allPants(), u.ownedPants, pantsSVG, true))
             .concat(wardrobeItems(allTshirts(), u.ownedTshirts, tshirtSVG, true))
             .concat(wardrobeItems(DRESSES, u.ownedDresses, dressSVG, true)),
-          hats: wardrobeItems(HATS, u.owned, hatSVG, true),
-          faces: wardrobeItems(FACES, u.ownedFaces, faceSVG, false),
-          gear: wardrobeItems(GEAR, u.ownedGear, gearSVG, true),
+          hats: wardrobeItems(allHats(), u.owned, hatSVG, true),
+          faces: wardrobeItems(allFaces(), u.ownedFaces, faceSVG, false),
+          gear: wardrobeItems(allGear(), u.ownedGear, gearSVG, true),
           armory: wardrobeItems(ARMORY, u.ownedArmory, armorySVG, true),
-          accessories: wardrobeItems(ACCESSORIES, u.ownedAcc, accSVG, false)
+          accessories: wardrobeItems(allAcc(), u.ownedAcc, accSVG, false)
         };
         invItemGrid(catMap[S.ptab] || []);
       }
@@ -6804,20 +6705,24 @@
         if (!u.ownedArmory) u.ownedArmory = [];
         return u.ownedArmory;
       }
+      if (type === "acc"){ if (!u.ownedAcc) u.ownedAcc = []; return u.ownedAcc; }
       return type === "hat" ? u.owned : type === "face" ? u.ownedFaces : type === "gear" ? u.ownedGear :
              type === "shirt" ? u.ownedShirts : type === "pants" ? u.ownedPants : u.ownedTshirts;
     }
-    function equippedId(u, type){
+    function equippedId(u, type, item){
+      if (type === "acc") return equippedAcc(u, (item && item.slot) || "face"); /* .26: accessories live in per-slot fields, not one slot */
       if (type === "helmet" || type === "chest" || type === "shoulders" || type === "gauntlets" || type === "boots") return equippedArmory(u, type);
       return type === "hat" ? u.hat : type === "face" ? u.face : type === "gear" ? u.gear :
              type === "shirt" ? u.shirt : type === "pants" ? u.pants : u.tshirt;
     }
-    function equipItem(u, type, id){
+    function equipItem(u, type, id, slot){
+      if (type === "acc"){ var _sl = slot || (customById(id) || {}).slot || "face"; u[accField(_sl)] = id; return; } /* .26: accessories equip into their own slot field */
       if (type === "helmet" || type === "chest" || type === "shoulders" || type === "gauntlets" || type === "boots"){ u[armoryField(type)] = id; return; }
       if (type === "hat") u.hat = id; else if (type === "face") u.face = id; else if (type === "gear") u.gear = id;
       else if (type === "shirt") u.shirt = id; else if (type === "pants") u.pants = id; else u.tshirt = id;
     }
-    function unequipItem(u, type){
+    function unequipItem(u, type, slot){
+      if (type === "acc"){ unequipAcc(u, slot || "face"); return; } /* .26 */
       equipItem(u, type, type === "face" ? "smile" : "none");
     }
     function itemArt(item){
@@ -6826,6 +6731,7 @@
       if (item.type === "gear") return gearSVG(item.id);
       if (item.type === "shirt") return shirtSVG(item.id);
       if (item.type === "pants") return pantsSVG(item.id);
+      if (item.type === "acc") return accSVG(item.id); /* .26 */
       return tshirtSVG(item.id);
     }
     /* A purchase of a player-made item: the buyer (me) writes the sale doc;
@@ -7306,6 +7212,7 @@
           if (owned){ equipAcc(S.user, it); saveProfile(); renderAvatar(); return; }
           if (S.user.coins < it.price){ toast("Not enough Coins — play games to earn more (+5 per coin, +10 per win)."); return; }
           S.user.coins -= it.price; S.user.ownedAcc.push(it.id); equipAcc(S.user, it);
+          if (customById(it.id)) recordSale(it, S.user.name); /* .26: 70% creator payout for player-made accessories */
           updateCoins(); saveProfile(); renderAvatar(); toast("You got the " + it.name + "!");
         });
         gridEl.appendChild(b);
@@ -7504,7 +7411,7 @@
         artHTML: itemArt(it), name: it.name, price: it.price,
         byline: mine ? "you" : it.creator, bylineBot: !mine && isBotName(it.creator),
         owned: hasEverything(S.user) || ownedListFor(S.user, it.type).indexOf(it.id) >= 0,
-        equipped: equippedId(S.user, it.type) === it.id,
+        equipped: (it.type === "acc" ? equippedAcc(S.user, it.slot) : equippedId(S.user, it.type)) === it.id,
         onBuy: function(){
           if (S.user.coins < it.price) return;
           S.user.coins -= it.price;
@@ -7514,7 +7421,7 @@
           updateCoins(); renderShop(); toast("You got the " + it.name + "!");
         },
         onEquip: function(){ equipItem(S.user, it.type, it.id); renderShop(); },
-        onUnequip: function(){ unequipItem(S.user, it.type); renderShop(); toast(it.name + " removed."); }
+        onUnequip: function(){ unequipItem(S.user, it.type, it.slot); renderShop(); toast(it.name + " removed."); }
       });
     }
     function renderShop(){
@@ -7685,6 +7592,7 @@
             onBuy: function(){
               if (S.user.coins < it.price) return;
               S.user.coins -= it.price; S.user.ownedAcc.push(it.id); equipAcc(S.user, it);
+              if (customById(it.id)) recordSale(it, S.user.name); /* .26: 70% creator payout for player-made accessories */
               updateCoins(); saveProfile(); renderShop(); toast("You got the " + it.name + "!");
             },
             onEquip: function(){ equipAcc(S.user, it); saveProfile(); renderShop(); },
@@ -7780,22 +7688,90 @@
       CUSTOM_ITEMS.forEach(function(it){ mg.appendChild(customShopCard(it)); });
       $("shopMadeEmpty").hidden = CUSTOM_ITEMS.length > 0;
     }
+    /* ================= .26 CUSTOM AVATAR ITEMS — designer extras =================
+       Jeffery: "make it so your able to make customized avatar items". The Create
+       flow already saved hats / faces / shirts / pants / T-shirts / gear; .26
+       extends it to accessories (slot picker + a base-shape picker so the item
+       renders in 2D and 3D through the accessory's own branches), emoji + text
+       art for T-shirts and faces, and a small draw-on-canvas option for
+       T-shirts (128x128, stored as a data URL in it.img — the same field the
+       file upload uses, so Shop / avatar / Save Code all work unchanged). */
+    var CR_EMOJIS = ["😀","😎","🤩","😍","😜","🤪","😴","🥳","😻","💀","👻","🎃","🌈","⭐","🔥","💎","🍕","🐱"];
+    function allHats(){ return HATS.concat(customItems("hat")); }
+    function allFaces(){ return FACES.concat(customItems("face")); }
+    function allGear(){ return GEAR.concat(customItems("gear")); }
+    function allAcc(){ return ACCESSORIES.concat(customItems("acc")); }
+    /* emoji face texture for the 3D avatar: one big emoji on a transparent canvas */
+    function emojiFaceTexture(emoji){
+      var c = document.createElement("canvas"); c.width = c.height = 256;
+      var g = c.getContext("2d");
+      g.clearRect(0, 0, 256, 256);
+      g.font = "190px serif"; g.textAlign = "center"; g.textBaseline = "middle";
+      g.fillText(emoji, 128, 140);
+      var tex = new THREE.CanvasTexture(c); tex.needsUpdate = true; return tex;
+    }
+    /* emoji buttons for a grid: get() reads the current emoji, set(e) stores it */
+    function crEmojiButtons(grid, get, set){
+      if (!grid) return;
+      grid.innerHTML = "";
+      var none = document.createElement("button");
+      none.type = "button"; none.className = "pick-card" + (!get() ? " sel" : "");
+      none.innerHTML = '<span class="nm">No emoji</span>';
+      none.addEventListener("click", function(){ set(null); refreshCreator(); });
+      grid.appendChild(none);
+      CR_EMOJIS.forEach(function(e){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "pick-card" + (get() === e ? " sel" : "");
+        b.innerHTML = '<span style="font-size:2rem;line-height:1.4">' + e + '</span>';
+        b.addEventListener("click", function(){ set(e); refreshCreator(); });
+        grid.appendChild(b);
+      });
+    }
+    /* draw-on-canvas for T-shirts: pointer draws, "Use my drawing" stores it */
+    function bindCrDraw(){
+      var cv = $("crDraw"); if (!cv || cv._crBound) return; cv._crBound = true;
+      var g = cv.getContext("2d"); g.lineCap = "round"; g.lineJoin = "round";
+      var drawing = false, last = null;
+      function pos(e){ var r = cv.getBoundingClientRect(); return [ (e.clientX - r.left) * 128 / r.width, (e.clientY - r.top) * 128 / r.height ]; }
+      cv.addEventListener("pointerdown", function(e){ drawing = true; last = pos(e); cv.setPointerCapture(e.pointerId); });
+      cv.addEventListener("pointermove", function(e){
+        if (!drawing) return; var p = pos(e);
+        g.strokeStyle = CR.drawColor || "#26221f"; g.lineWidth = 6;
+        g.beginPath(); g.moveTo(last[0], last[1]); g.lineTo(p[0], p[1]); g.stroke(); last = p;
+      });
+      function endDraw(){ drawing = false; }
+      cv.addEventListener("pointerup", endDraw); cv.addEventListener("pointercancel", endDraw);
+      $("crDrawClear").addEventListener("click", function(){ g.clearRect(0, 0, 128, 128); });
+      $("crDrawUse").addEventListener("click", function(){
+        CR.img = cv.toDataURL("image/png"); CR.artKind = "image"; refreshCreator();
+        toast("Your drawing is on the shirt — publish it to save it.");
+      });
+    }
+
     /* ================= Creator form =================
        Design an item, preview it live on your avatar, publish it to the Shop.
        The draft lives in DRAFT_ITEM so every renderer (2D art + 3D) can find it
        through the normal byId lookups while the form is open. */
     var CR = { type:"shirt", base:"#e5484d", accent:"#eef1f6", pattern:"solid",
                bg:"#eef1f6", decal:"star", decalColor:"#f5b301", img:null,
-               shape:"cap", color:"#e5484d" };
-    var CR_TYPE_LABEL = { shirt:"Shirt", pants:"Pants", tshirt:"T-Shirt", hat:"Hat", face:"Face", gear:"Gear" };
+               shape:"cap", color:"#e5484d",
+               artKind:"decal", emoji:null, text:"", textColor:"#26221f", drawColor:"#26221f",
+               accSlot:"face", accShape:"glasses", accColor:"#23252b" };
+    var CR_TYPE_LABEL = { shirt:"Shirt", pants:"Pants", tshirt:"T-Shirt", hat:"Hat", face:"Face", gear:"Gear", acc:"Accessory" };
     function draftItem(){
       var price = parseInt($("crPrice").value, 10);
       if (!isFinite(price)) price = 25;
       var it = { id:"u_draft", type:CR.type, name: $("crName").value.trim() || "My Item",
                  price: Math.max(5, Math.min(500, price)), creator: S.user ? S.user.name : "", sales:0 };
       if (CR.type === "shirt" || CR.type === "pants"){ it.base = CR.base; it.accent = CR.accent; it.style = CR.pattern; }
-      else if (CR.type === "tshirt"){ it.bg = CR.bg; if (CR.img) it.img = CR.img; else { it.decal = CR.decal; it.decalColor = CR.decalColor; } }
-      else { it.shape = CR.shape; it.color = CR.color; }
+      else if (CR.type === "tshirt"){ it.bg = CR.bg;
+        var _txt = ($("crText") ? $("crText").value : "").trim();
+        if (CR.artKind === "emoji" && CR.emoji) it.emoji = CR.emoji;
+        else if (CR.artKind === "text" && _txt){ it.text = _txt; it.textColor = CR.textColor; }
+        else if (CR.artKind === "image" && CR.img) it.img = CR.img;
+        else { it.decal = CR.decal; it.decalColor = CR.decalColor; } }
+      else if (CR.type === "acc"){ it.shape = CR.accShape; it.color = CR.accColor; it.slot = CR.accSlot; }
+      else { it.shape = CR.shape; it.color = CR.color; if (CR.type === "face" && CR.emoji) it.emoji = CR.emoji; }
       return it;
     }
     function crSwatches(el, colors, get, set){
@@ -7816,6 +7792,17 @@
       $("crDesignCloth").hidden = !(CR.type === "shirt" || CR.type === "pants");
       $("crDesignTee").hidden = CR.type !== "tshirt";
       $("crDesignShape").hidden = !(CR.type === "hat" || CR.type === "face" || CR.type === "gear");
+      $("crDesignAcc").hidden = CR.type !== "acc";
+      $("crFaceEmojiPanel").hidden = CR.type !== "face";
+      /* .26: T-shirt art kind — decal / emoji / text / draw-or-upload */
+      var _ak = CR.artKind || "decal";
+      document.querySelectorAll("[data-artkind]").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-artkind") === _ak); });
+      $("crDecalGrid").hidden = _ak !== "decal";
+      $("crDecalColorWrap").hidden = _ak !== "decal";
+      $("crEmojiWrap").hidden = _ak !== "emoji";
+      $("crTextWrap").hidden = _ak !== "text";
+      $("crDrawWrap").hidden = _ak !== "image";
+      $("crFileWrap").hidden = _ak !== "image";
       document.querySelectorAll("[data-ctype]").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-ctype") === CR.type); });
       document.querySelectorAll("[data-pattern]").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-pattern") === CR.pattern); });
       /* swatch rows */
@@ -7825,14 +7812,13 @@
       crSwatches($("crDecalColorSwatches"), BODY_COLORS, function(){ return CR.decalColor; }, function(c){ CR.decalColor = c; });
       crSwatches($("crShapeColorSwatches"), BODY_COLORS, function(){ return CR.color; }, function(c){ CR.color = c; });
       $("crImgNote").hidden = !CR.img;
-      $("crDecalColorWrap").hidden = !!CR.img;
       /* decal picker */
       var dg = $("crDecalGrid"); dg.innerHTML = "";
       DECALS.forEach(function(d){
         var b = document.createElement("button");
         b.type = "button"; b.className = "pick-card" + (!CR.img && CR.decal === d.id ? " sel" : "");
         b.innerHTML = decalSVG(d.id, CR.decalColor) + '<span class="nm">' + d.name + '</span>';
-        b.addEventListener("click", function(){ CR.decal = d.id; CR.img = null; $("crFile").value = ""; refreshCreator(); });
+        b.addEventListener("click", function(){ CR.decal = d.id; CR.img = null; CR.artKind = "decal"; $("crFile").value = ""; refreshCreator(); });
         dg.appendChild(b);
       });
       /* shape picker */
@@ -7849,9 +7835,27 @@
         sgrid.appendChild(b);
       });
       if (!shapes.some(function(sh){ return sh.id === CR.shape; })) CR.shape = shapes[0].id;
+      /* .26: emoji pickers (T-shirt chest + face), text/draw colors, accessory designer */
+      crEmojiButtons($("crEmojiGrid"), function(){ return CR.emoji; }, function(e){ CR.emoji = e; CR.artKind = "emoji"; });
+      crEmojiButtons($("crFaceEmojiGrid"), function(){ return CR.emoji; }, function(e){ CR.emoji = e; });
+      crSwatches($("crTextColorSwatches"), BODY_COLORS, function(){ return CR.textColor; }, function(c){ CR.textColor = c; });
+      crSwatches($("crDrawColorSwatches"), BODY_COLORS, function(){ return CR.drawColor; }, function(c){ CR.drawColor = c; });
+      document.querySelectorAll("[data-accslot]").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-accslot") === CR.accSlot); });
+      crSwatches($("crAccColorSwatches"), BODY_COLORS, function(){ return CR.accColor; }, function(c){ CR.accColor = c; });
+      var _accShapes = ACCESSORIES.filter(function(a){ return a.slot === CR.accSlot; });
+      if (!_accShapes.some(function(a){ return a.id === CR.accShape; })) CR.accShape = _accShapes.length ? _accShapes[0].id : "glasses";
+      var _ag = $("crAccShapeGrid"); _ag.innerHTML = "";
+      _accShapes.forEach(function(a){
+        var _b = document.createElement("button");
+        _b.type = "button"; _b.className = "pick-card" + (CR.accShape === a.id ? " sel" : "");
+        _b.innerHTML = '<span class="art">' + accSVG(a.id) + '</span><span class="nm">' + a.name + '</span>';
+        _b.addEventListener("click", function(){ CR.accShape = a.id; refreshCreator(); });
+        _ag.appendChild(_b);
+      });
+      bindCrDraw();
       /* live preview on the avatar stage */
       var look = Object.assign({}, S.user, { colors: Object.assign({}, S.user.colors) });
-      equipItem(look, CR.type, "u_draft");
+      equipItem(look, CR.type, "u_draft", CR.accSlot); /* .26: accessories preview in their own slot */
       var disc = $("createDisc");
       disc.innerHTML = "";
       if (window.THREE) makeAvatarStage(disc, look, false);
@@ -7887,12 +7891,19 @@
     });
     $("crName").addEventListener("input", refreshCreator);
     $("crPrice").addEventListener("input", refreshCreator);
+    document.querySelectorAll("[data-artkind]").forEach(function(b){
+      b.addEventListener("click", function(){ CR.artKind = b.getAttribute("data-artkind"); refreshCreator(); });
+    });
+    document.querySelectorAll("[data-accslot]").forEach(function(b){
+      b.addEventListener("click", function(){ CR.accSlot = b.getAttribute("data-accslot"); refreshCreator(); });
+    });
+    $("crText").addEventListener("input", refreshCreator);
     $("crFile").addEventListener("change", function(){
       var f = this.files && this.files[0];
       if (!f) return;
       if (f.size > 1500000){ $("crErr").textContent = "That image is too big — pick one under about 1.5 MB."; return; }
       var r = new FileReader();
-      r.onload = function(){ CR.img = String(r.result); refreshCreator(); };
+      r.onload = function(){ CR.img = String(r.result); CR.artKind = "image"; refreshCreator(); };
       r.readAsDataURL(f);
     });
     $("crPublish").addEventListener("click", function(){
@@ -7920,11 +7931,12 @@
       }
       /* the creator owns their item automatically — it's in the wardrobe (the 25-Coin upload fee above is separate) */
       ownedListFor(S.user, it.type).push(it.id);
-      equipItem(S.user, it.type, it.id);
+      if (it.type === "acc") equipAcc(S.user, it); /* .26: equipItem can't know the slot yet — the item isn't in CUSTOM_ITEMS until the snapshot returns */
+      else equipItem(S.user, it.type, it.id);
       saveProfile();
       closeCreator();
       toast("Uploaded! −25 Coins (non-refundable). Your " + it.name + " is in the Shop — you earn 70% (" + Math.floor(price * 0.7) + " Coins) every time it sells.");
-      S.stab = it.type === "shirt" ? "shirts" : it.type === "pants" ? "pants" : it.type === "tshirt" ? "tshirts" : it.type + "s";
+      S.stab = it.type === "shirt" ? "shirts" : it.type === "pants" ? "pants" : it.type === "tshirt" ? "tshirts" : it.type === "acc" ? "accessories" : it.type + "s";
       show("shop");
     });
 
@@ -8012,11 +8024,15 @@
     function tshirtSVG(id){
       var ts = tshirtById(id);
       var open = '<svg class="face-art" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">';
-      if (!ts || (!ts.decal && !ts.img)) return open + '<text x="50" y="58" text-anchor="middle" font-size="30" fill="#93a0c4">—</text></svg>';
+      if (!ts || (!ts.decal && !ts.img && !ts.emoji && !ts.text)) return open + '<text x="50" y="58" text-anchor="middle" font-size="30" fill="#93a0c4">—</text></svg>';
       var inner = '<rect x="18" y="28" width="13" height="38" rx="5" fill="#5b5d61"/>' +
         '<rect x="69" y="28" width="13" height="38" rx="5" fill="#5b5d61"/>' +
         '<rect x="30" y="20" width="40" height="58" rx="6" fill="#5b5d61"/>';
-      if (ts.img){
+      if (ts.emoji){
+        inner += '<rect x="33" y="31" width="34" height="34" fill="' + (ts.bg || "#ffffff") + '"/><text x="50" y="56" text-anchor="middle" font-size="24">' + esc(ts.emoji) + '</text>';
+      } else if (ts.text){
+        inner += '<rect x="33" y="31" width="34" height="34" fill="' + (ts.bg || "#ffffff") + '"/><text x="50" y="52" text-anchor="middle" font-size="8" font-weight="bold" textLength="30" lengthAdjust="spacingAndGlyphs" fill="' + esc(ts.textColor || "#26221f") + '">' + esc(ts.text) + '</text>';
+      } else if (ts.img){
         inner += '<rect x="33" y="31" width="34" height="34" fill="' + (ts.bg || "#ffffff") + '"/><image href="' + esc(ts.img) + '" x="33" y="31" width="34" height="34" preserveAspectRatio="xMidYMid slice"/>';
       } else {
         inner += '<rect x="33" y="31" width="34" height="34" fill="' + ts.bg + '"/><g transform="translate(36.5,34.5) scale(0.27)">' + decalSVGInner(ts.decal, ts.decalColor) + '</g>';
@@ -8109,6 +8125,7 @@
       var a = accById(id);
       var open = '<svg class="face-art" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">';
       if (!a || a.id === "none") return open + '<text x="50" y="58" text-anchor="middle" font-size="30" fill="#93a0c4">—</text></svg>';
+      if (a.shape){ var _sout = accSVG(a.shape); var _scol = (accById(a.shape) || {}).color || "#23252b"; if (a.color) _sout = _sout.split(_scol).join(a.color); return _sout; } /* .26: a player-made accessory recolors its base shape */
       var col = a.color || "#23252b", headBg = '<rect x="14" y="14" width="72" height="72" rx="14" fill="#f5cd30"/>';
       if (id === "glasses") return open + headBg + '<g fill="rgba(191,232,255,.5)" stroke="' + col + '" stroke-width="4"><circle cx="36" cy="48" r="12"/><circle cx="64" cy="48" r="12"/></g><path d="M48 46 L52 46 M24 46 L14 42 M76 46 L86 42" stroke="' + col + '" stroke-width="4"/></svg>';
       if (id === "shades") return open + headBg + '<rect x="22" y="38" width="56" height="17" rx="7" fill="' + col + '"/><rect x="28" y="42" width="18" height="5" rx="2.5" fill="#5b6b8c"/></svg>';
@@ -8177,6 +8194,7 @@
     }
     function faceSVG(id){
       var fdef = faceById(id);
+      if (fdef.emoji) return '<svg class="face-art" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="84" height="84" rx="14" fill="#f5cd30"/><text x="50" y="66" text-anchor="middle" font-size="52">' + esc(fdef.emoji) + '</text></svg>'; /* .26: emoji face */
       if (fdef.shape){ var fout = faceSVG(fdef.shape); if (fdef.color) fout = fout.split("#26221f").join(fdef.color); return fout; }
       var ink = "#26221f", eye = '<circle cx="38" cy="42" r="5" fill="' + ink + '"/><circle cx="62" cy="42" r="5" fill="' + ink + '"/>';
       var inner = "";
@@ -8596,7 +8614,15 @@
         g.clearRect(0, 0, 128, 128);
         g.fillStyle = ts.bg || "#ffffff";
         g.beginPath(); g.roundRect(6, 6, 116, 116, 10); g.fill();
-        if (ts.img){
+        if (ts.emoji){
+          g.font = "96px serif"; g.textAlign = "center"; g.textBaseline = "middle";
+          g.fillText(ts.emoji, 64, 68);
+        } else if (ts.text){
+          g.fillStyle = ts.textColor || "#26221f"; g.textAlign = "center"; g.textBaseline = "middle";
+          var _fs = 26; g.font = "bold " + _fs + "px sans-serif";
+          while (g.measureText(ts.text).width > 100 && _fs > 10){ _fs -= 2; g.font = "bold " + _fs + "px sans-serif"; }
+          g.fillText(ts.text, 64, 66);
+        } else if (ts.img){
           var e = decalImage(ts.img);
           if (e.ready){
             var iw = e.img.naturalWidth || 1, ih = e.img.naturalHeight || 1, sc = Math.max(104/iw, 104/ih);
@@ -8756,6 +8782,7 @@
         } else {
           var faceDef = faceById(look.face);
           var faceTex = (look.face === "custom" && look.faceParts) ? customFaceTexture(look.faceParts)
+            : faceDef.emoji ? emojiFaceTexture(faceDef.emoji) /* .26: emoji face */
             : faceTexture(faceDef.shape || look.face, faceDef.color);
           face = new THREE.Mesh(new THREE.PlaneGeometry(0.6,0.56),
             new THREE.MeshBasicMaterial({ map: faceTex, transparent:true }));
@@ -8975,66 +9002,69 @@
       }
       var headlessAcc = look.package === "headless"; /* .24: nothing may float where the head was */
       var f = headlessAcc ? { id:"none" } : accById(look.accFace || "none");
-      if (f.id === "glasses"){
+      var fId = f.shape || f.id;
+      if (fId === "glasses"){
         M(new THREE.BoxGeometry(0.21, 0.17, 0.04), f.color, -0.165, 0.03, 0.325, R.pivot);
         M(new THREE.BoxGeometry(0.21, 0.17, 0.04), f.color, 0.165, 0.03, 0.325, R.pivot);
         M(new THREE.BoxGeometry(0.13, 0.04, 0.04), f.color, 0, 0.05, 0.325, R.pivot);
         M(new THREE.BoxGeometry(0.15, 0.1, 0.02), "#bfe8ff", -0.165, 0.03, 0.35, R.pivot);
         M(new THREE.BoxGeometry(0.15, 0.1, 0.02), "#bfe8ff", 0.165, 0.03, 0.35, R.pivot);
-      } else if (f.id === "shades" || f.id === "sunshades"){
+      } else if (fId === "shades" || fId === "sunshades"){
         M(new THREE.BoxGeometry(0.58, 0.18, 0.04), f.color, 0, 0.03, 0.325, R.pivot);
         M(new THREE.BoxGeometry(0.62, 0.05, 0.05), "#23252b", 0, 0.14, 0.32, R.pivot);
         M(new THREE.BoxGeometry(0.2, 0.05, 0.02), "#5b6b8c", -0.14, 0.05, 0.35, R.pivot);
-      } else if (f.id === "starglasses"){
+      } else if (fId === "starglasses"){
         [-0.165, 0.165].forEach(function(x){
           var s1 = M(new THREE.ConeGeometry(0.14, 0.05, 5), f.color, x, 0.03, 0.33, R.pivot, 0x443300);
           s1.rotation.x = Math.PI / 2;
         });
         M(new THREE.BoxGeometry(0.13, 0.04, 0.04), f.color, 0, 0.05, 0.325, R.pivot);
-      } else if (f.id === "heartshades"){
+      } else if (fId === "heartshades"){
         [-0.165, 0.165].forEach(function(x){
           var hs = M(new THREE.SphereGeometry(0.115, 10, 8), f.color, x, 0.03, 0.33, R.pivot, 0x330011);
           hs.scale.set(1, 0.92, 0.4);
         });
         M(new THREE.BoxGeometry(0.13, 0.04, 0.04), f.color, 0, 0.06, 0.325, R.pivot);
-      } else if (f.id === "eyepatch"){
+      } else if (fId === "eyepatch"){
         M(new THREE.SphereGeometry(0.13, 12, 10), f.color, -0.16, 0.03, 0.3, R.pivot).scale.z = 0.45;
         var strap = M(new THREE.TorusGeometry(0.34, 0.02, 6, 22), f.color, 0, 0.06, 0, R.pivot);
         strap.rotation.x = Math.PI / 2 - 0.35; strap.rotation.y = 0.5;
-      } else if (f.id === "monocle"){
+      } else if (fId === "monocle"){
         var mono = M(new THREE.TorusGeometry(0.11, 0.018, 8, 22), f.color, 0.17, 0.02, 0.325, R.pivot, 0x443300);
         M(new THREE.CylinderGeometry(0.1, 0.1, 0.015, 18), "#bfe8ff", 0.17, 0.02, 0.32, R.pivot).rotation.x = Math.PI / 2;
         M(new THREE.BoxGeometry(0.02, 0.3, 0.02), f.color, 0.2, -0.22, 0.31, R.pivot);
       }
       var e = headlessAcc ? { id:"none" } : accById(look.accEars || "none");
-      if (e.id === "hoops" || e.id === "silverhoops"){
+      var eId = e.shape || e.id;
+      if (eId === "hoops" || eId === "silverhoops"){
         [-0.35, 0.35].forEach(function(x){ M(new THREE.TorusGeometry(0.055, 0.017, 8, 18), e.color, x, -0.15, 0, R.pivot, 0x443300); });
-      } else if (e.id === "studs"){
+      } else if (eId === "studs"){
         [-0.345, 0.345].forEach(function(x){ M(new THREE.SphereGeometry(0.048, 10, 8), e.color, x, -0.06, 0, R.pivot, 0x113344); });
       }
       var n = accById(look.accNeck || "none");
-      if (n.id === "chain" || n.id === "gempendant" || n.id === "pearl" || n.id === "dogtags" || n.id === "rubynecklace"){
+      var nId = n.shape || n.id;
+      if (nId === "chain" || nId === "gempendant" || nId === "pearl" || nId === "dogtags" || nId === "rubynecklace"){
         var topY = R.torsoY + R.torsoH / 2;
         var ch = M(new THREE.TorusGeometry(0.16, 0.028, 8, 22), n.color, 0, topY - 0.17, R.torsoD / 2 - 0.01, R.grp, 0x443300);
         ch.rotation.x = 1.05;
-        if (n.id === "gempendant" || n.id === "rubynecklace") M(new THREE.SphereGeometry(0.065, 10, 8), n.color, 0, topY - 0.36, R.torsoD / 2 + 0.06, R.grp, 0x330000);
-        if (n.id === "dogtags"){
+        if (nId === "gempendant" || nId === "rubynecklace") M(new THREE.SphereGeometry(0.065, 10, 8), n.color, 0, topY - 0.36, R.torsoD / 2 + 0.06, R.grp, 0x330000);
+        if (nId === "dogtags"){
           M(new THREE.BoxGeometry(0.09, 0.14, 0.02), n.color, -0.05, topY - 0.38, R.torsoD / 2 + 0.06, R.grp, 0x222222);
           M(new THREE.BoxGeometry(0.09, 0.14, 0.02), "#8f9bb0", 0.06, topY - 0.44, R.torsoD / 2 + 0.06, R.grp, 0x222222);
         }
-        if (n.id === "pearl"){
+        if (nId === "pearl"){
           ch.visible = false;
           [-0.13, -0.07, 0, 0.07, 0.13].forEach(function(dx, pi2){
             M(new THREE.SphereGeometry(0.032, 8, 8), n.color, dx, topY - 0.17 - Math.cos(dx * 6) * 0.09 + 0.09, R.torsoD / 2 + 0.045, R.grp, 0x222222);
           });
         }
-      } else if (n.id === "scarf"){
+      } else if (nId === "scarf"){
         var topY2 = R.torsoY + R.torsoH / 2;
         var wrap = M(new THREE.TorusGeometry(0.21, 0.075, 10, 22), n.color, 0, topY2 - 0.06, 0, R.grp);
         wrap.rotation.x = Math.PI / 2;
         M(new THREE.BoxGeometry(0.2, 0.42, 0.07), n.color, 0.14, topY2 - 0.36, R.torsoD / 2 + 0.03, R.grp);
         M(new THREE.BoxGeometry(0.2, 0.08, 0.075), n.accent || "#eef1f6", 0.14, topY2 - 0.52, R.torsoD / 2 + 0.03, R.grp);
-      } else if (n.id === "choker"){
+      } else if (nId === "choker"){
         /* a snug dark band worn high on the neck, with a red gem at the front */
         var topY3 = R.torsoY + R.torsoH / 2;
         var chk = M(new THREE.TorusGeometry(0.17, 0.032, 8, 22), n.color, 0, topY3 - 0.13, R.torsoD / 2 - 0.01, R.grp);
@@ -9042,18 +9072,19 @@
         M(new THREE.SphereGeometry(0.05, 8, 8), "#e5484d", 0, topY3 - 0.27, R.torsoD / 2 + 0.05, R.grp, 0x330000);
       }
       var bk = accById(look.accBack || "none");
-      if (bk.id === "backpack" || bk.id === "tactical_pack" || bk.id === "starpack"){
+      var bkId = bk.shape || bk.id;
+      if (bkId === "backpack" || bkId === "tactical_pack" || bkId === "starpack"){
         M(new THREE.BoxGeometry(0.6, 0.68, 0.26), bk.color, 0, R.torsoY + 0.02, -(R.torsoD / 2) - 0.15, R.grp);
         M(new THREE.BoxGeometry(0.44, 0.34, 0.08), bk.accent, 0, R.torsoY - 0.05, -(R.torsoD / 2) - 0.31, R.grp);
         M(new THREE.BoxGeometry(0.6, 0.14, 0.27), bk.accent, 0, R.torsoY + 0.4, -(R.torsoD / 2) - 0.15, R.grp);
-      } else if (bk.id === "jetpack"){
+      } else if (bkId === "jetpack"){
         [-0.17, 0.17].forEach(function(x){
           M(new THREE.CylinderGeometry(0.11, 0.11, 0.62, 12), bk.color, x, R.torsoY + 0.05, -(R.torsoD / 2) - 0.14, R.grp);
           var cone = M(new THREE.ConeGeometry(0.09, 0.24, 10), bk.accent, x, R.torsoY - 0.38, -(R.torsoD / 2) - 0.14, R.grp, 0x662200);
           cone.rotation.x = Math.PI;
         });
         M(new THREE.BoxGeometry(0.46, 0.16, 0.1), bk.color, 0, R.torsoY + 0.4, -(R.torsoD / 2) - 0.14, R.grp);
-      } else if (bk.id === "quiver"){
+      } else if (bkId === "quiver"){
         var qv = M(new THREE.CylinderGeometry(0.13, 0.11, 0.62, 12), bk.color, 0.1, R.torsoY + 0.05, -(R.torsoD / 2) - 0.15, R.grp);
         qv.rotation.z = 0.35;
         M(new THREE.CylinderGeometry(0.14, 0.14, 0.08, 12), "#5f3713", 0.02, R.torsoY + 0.33, -(R.torsoD / 2) - 0.15, R.grp).rotation.z = 0.35;
@@ -9064,20 +9095,21 @@
         });
       }
       var hv = accById(look.accHands || "none");
-      if (hv.id === "gloves" || hv.id === "mittens" || hv.id === "leathergloves" || hv.id === "camo_gloves"){
+      var hvId = hv.shape || hv.id;
+      if (hvId === "gloves" || hvId === "mittens" || hvId === "leathergloves" || hvId === "camo_gloves"){
         [R.armL, R.armR].forEach(function(arm){
-          var gm = M(new THREE.BoxGeometry(0.42, hv.id === "mittens" ? 0.36 : 0.3, 0.52), hv.color, 0, -0.66, 0, arm);
+          var gm = M(new THREE.BoxGeometry(0.42, hvId === "mittens" ? 0.36 : 0.3, 0.52), hv.color, 0, -0.66, 0, arm);
           gm.scale.x = gm.scale.z = R.armThickF || 1;
-          if (hv.id === "mittens"){ var cuff = M(new THREE.BoxGeometry(0.44, 0.09, 0.54), "#eef1f6", 0, -0.5, 0, arm); cuff.scale.x = cuff.scale.z = R.armThickF || 1; }
+          if (hvId === "mittens"){ var cuff = M(new THREE.BoxGeometry(0.44, 0.09, 0.54), "#eef1f6", 0, -0.5, 0, arm); cuff.scale.x = cuff.scale.z = R.armThickF || 1; }
         });
-      } else if (hv.id === "bracelet"){
+      } else if (hvId === "bracelet"){
         [R.armL, R.armR].forEach(function(arm){
           var brc = M(new THREE.TorusGeometry(0.14, 0.032, 8, 20), hv.color, 0, -0.52, 0, arm, 0x443300);
           brc.rotation.x = Math.PI / 2;
           brc.scale.set(R.armThickF || 1, R.armThickF || 1, 1);
           M(new THREE.SphereGeometry(0.04, 8, 8), "#ffe08a", 0, -0.52, 0.15, arm, 0x443300);
         });
-      } else if (hv.id === "sportband"){
+      } else if (hvId === "sportband"){
         [R.armL, R.armR].forEach(function(arm){
           var bd = M(new THREE.TorusGeometry(0.15, 0.05, 8, 20), hv.color, 0, -0.45, 0, arm);
           bd.rotation.x = Math.PI / 2;
@@ -10601,6 +10633,31 @@
     });
     document.addEventListener("keyup", function(e){ keys[e.code] = false; });
 
+    /* ================= .26 OBBY TIMER (original obbies only) =================
+       The four original obbies (Lava Leap, Rainbow Tower, 20 Stage Obby, Coin
+       Rush) already play their genre — checkpoints, lava that kills, a finish
+       pad — but a run had no clock and no memory. .26 adds a live run timer
+       + fall counter HUD and a personal best time, saved in the profile's
+       gameStats and shown on the win banner. Speed-run badges already
+       existed in onWin; the best time is recorded there too. */
+    var OBBY26 = { "lava-leap": 1, "rainbow-tower": 1, "20-stage-obby": 1, "coin-rush": 1 };
+    function obby26Start(game){
+      var st = (S.user && S.user.gameStats && S.user.gameStats[game.id]) || {};
+      P.obby26 = { best: st.bestTime || 0, hudT: 0 };
+      var d = document.createElement("div"); d.id = "obby26Hud";
+      d.style.cssText = "position:absolute;top:54px;left:10px;z-index:30;background:rgba(10,16,32,.85);border:1px solid rgba(255,255,255,.28);border-radius:10px;padding:7px 10px;color:#fff;font:600 13px/1.4 system-ui,sans-serif;pointer-events:none";
+      $("playWrap").appendChild(d);
+      chatSys("⏱ Run timer is on — beat your best time" + (P.obby26.best ? " of " + fmtTime(P.obby26.best) : "") + "! Falls are counted; finish clean for the Flawless Run badge.");
+      obby26Tick(0);
+    }
+    function obby26Tick(dt){
+      var G = P.obby26, d = $("obby26Hud"); if (!G || !d) return;
+      G.hudT -= dt; if (G.hudT > 0 && dt > 0) return; G.hudT = 0.25;
+      var coins = (P.game.id === "coin-rush") ? (" · 🪙 " + P.coinsRun + "/37") : "";
+      d.textContent = "⏱ " + fmtTime(P.time) + " · 💥 Falls: " + (P.falls || 0) + coins + (G.best ? " · ⭐ Best: " + fmtTime(G.best) : " · ⭐ No best yet — set one!");
+    }
+    function obby26Cleanup(){ var d = $("obby26Hud"); if (d) d.remove(); }
+
     function startPlay(game, opts){
       opts = opts || {};
       if (!S.user){ S.browsing = false; toast("Log in or sign up to play — your progress saves online."); show("auth"); return; }
@@ -10667,7 +10724,7 @@
         playerMesh: avatar,
         yaw: Math.PI, pitch: 0.32, faceYaw: Math.PI, camDist: 10.5,
         arena: null, gunMesh: null, fpGun: null, arenaSpawns: null, egg: null, mm: null, disaster: null, tycoon: null, tower: null, bloxburg: null,
-        rpg: null, rivals: null, brainrot: null,
+        rpg: null, rivals: null, brainrot: null, obby26: null,
         serverId: srvId, serverIndex: srvIdx, joinedFriend: opts.joinedFriend || null,
         myBubble: null, myBubbleT: 0, dynParts: [], groundPart: null,
         coinsRun: 0, earned: 0, time: 0, won: false, paused: false, falls: 0, badgeT: 0,
@@ -10680,8 +10737,8 @@
       P.dynParts = dynParts;
       if (!P.test && game.id){
         var playsNow = gameStat(game.id, "plays", 1);
-        if (!GAME_BADGES[game.id] || G25_BY_ID[game.id]) earnBadge(game.id, "first-play");
-        if (playsNow >= 3 && (!GAME_BADGES[game.id] || G25_BY_ID[game.id])) earnBadge(game.id, "regular");
+        if (!GAME_BADGES[game.id]) earnBadge(game.id, "first-play");
+        if (playsNow >= 3 && !GAME_BADGES[game.id]) earnBadge(game.id, "regular");
         if (game.id === "hangout-plaza"){ earnBadge(game.id, "first-visit"); if (playsNow >= 3) earnBadge(game.id, "regular"); }
         if (game.id === "steal-egg") checkPlayBadges();
         var ownedPassNames = (passesFor(game) || []).filter(function(ps){ return hasPass(game.id, ps.id); }).map(function(ps){ return ps.name; });
@@ -10743,6 +10800,7 @@
         chatSys("🧱 20 Stage Obby! Twenty square stages winding around a square tower in a square spiral — five to a side, turn the corner, keep climbing. Every one spaced exactly the same step around and the same rise up, no jammed-together jumps.");
         chatSys("Land on each stage's green pad to set your checkpoint (Stage 1 to Stage 20), grab the coins on stages 4, 8, 12, 16 and 20, and reach the gold winner pad at the top for +10 Coins!");
       }
+      if (OBBY26[game.id]) obby26Start(game); /* .26: run timer + fall counter + personal best for the original obbies */
       if (game.mode === "bloxburg"){
         initBloxburg(scene, avatar, bots);
         chatSys("🏡 Welcome to Bloxburg! Your house is the cream one on the south plot. The bots each have a house in a corner of town and live their own little lives here.");
@@ -11515,8 +11573,13 @@
           if (P.game.id === "20-stage-obby" && P.time < 150) earnBadge(P.game.id, "speed-runner");
           checkPlayBadges();
         }
+        var _newBest = false;
+        if (OBBY26[P.game.id] && !P.test){ /* .26: personal best time for the original obbies */
+          var _bst = (S.user.gameStats = S.user.gameStats || {})[P.game.id] = S.user.gameStats[P.game.id] || {};
+          if (!_bst.bestTime || P.time < _bst.bestTime){ _bst.bestTime = Math.round(P.time * 10) / 10; _newBest = true; saveProfile(); }
+        }
         $("winTitle").textContent = "🏆 You beat the game!";
-        $("winText").textContent = (first ? "+10 Coins — nice run!" : "You beat it again! (Coins pay out on the first win per game.)") + (bonus ? " Checkpoint Saver pass: +5 bonus Coins!" : "");
+        $("winText").textContent = (first ? "+10 Coins — nice run!" : "You beat it again! (Coins pay out on the first win per game.)") + (bonus ? " Checkpoint Saver pass: +5 bonus Coins!" : "") + ((OBBY26[P.game.id] && !P.test) ? (" ⏱ Time " + fmtTime(P.time) + " · Best " + fmtTime(S.user.gameStats[P.game.id].bestTime) + (_newBest ? " — 🏆 NEW BEST!" : "") + ".") : "");
       }
       $("winBanner").hidden = false;
     }
@@ -11647,6 +11710,7 @@
       if (P.rivals && !P.paused) updateRivals(dt);
       if (P.brainrot && !P.paused) updateBrainrot(dt);
       if (P.horror && !P.paused) updateHorror(dt);
+      if (P.obby26 && !P.paused) obby26Tick(dt);
       if (MP) mpTick(dt);
       fadeMyBubble(dt);
       /* avatar pose — animation state machine (idle/walk/run/jump/fall + emotes) */
@@ -14949,6 +15013,7 @@
       if (P.rpg) cleanupRPG();
       if (P.rivals) cleanupRivals();
       if (P.brainrot) cleanupBrainrot();
+      if (P.obby26) obby26Cleanup();
       P.renderer.dispose();
       $("arenaHud").hidden = true;
       $("rpgHud").hidden = true;
@@ -20106,7 +20171,10 @@
           return;
         }
         var ref = FB.db.collection("profiles").doc(fbUser.uid);
-        ref.get().then(function(doc){
+        /* .26: the existence check that decides "create a profile" must come
+           from the SERVER — a cached read can report a real account as
+           missing, and creating over it was the Nov 30 reset. */
+        ref.get({ source: "server" }).then(function(doc){
           if (doc.exists){
             /* existing account: load THE profile for this UID (never a
                duplicate), then fold in any device guest save */
@@ -20138,7 +20206,21 @@
             bootDone = true;
           });
         }).catch(function(){
-          if (!bootDone) show("auth");
+          /* .26: the server read failed (offline?) — NEVER create a profile
+             on a failed read. Fall back to the on-device cached profile for
+             display only; saves stay blocked (PROFILE_FROM_CACHE) until a
+             live server snapshot arrives, so a stale cache can never
+             overwrite the real doc. */
+          if (bootDone) return;
+          ref.get({ source: "cache" }).then(function(cdoc){
+            if (cdoc.exists){
+              PROFILE_FROM_CACHE = true;
+              var u0 = userFromProfile(fbUser.uid, cdoc.data());
+              loginAs(u0);
+              toast("📶 You're offline — showing your profile saved on this device. Changes will sync when you're back online.");
+              bootDone = true;
+            } else { show("auth"); bootDone = true; }
+          }).catch(function(){ if (!bootDone){ show("auth"); bootDone = true; } });
         });
       });
     } else {
