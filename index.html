@@ -835,7 +835,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.28</p>
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.29</p>
         </div>
       </div>
     </section>
@@ -1377,7 +1377,7 @@
           <div class="place-grid" id="placeList"></div>
         </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.28</span></footer>
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.29</span></footer>
     </div>
 
     <!-- ======================= EDITOR ======================= -->
@@ -2108,7 +2108,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.28";
+    window.BLOX_VERSION = "2026-11-30.29";
     /* ================= Config (server.js / .env injection points) ================= */
     /* BLOX_CONFIG injected by server.js (PORT/HOST/APP_NAME/STARTING_ROBUX/SITE_URL from .env) */
     window.BLOX_ENV = window.BLOX_CONFIG || { APP_NAME: "Blox", STARTING_ROBUX: 1200, SITE_URL: "" };
@@ -4431,7 +4431,7 @@
       ensureShopFields(u);
       return u;
     }
-    /* ================= .26 PROFILE SAFETY — the Nov 30 reset fix =================
+    /* ================= .26/.29 PROFILE SAFETY — the Nov 30 reset fix + the stale-local resurrection fix =================
        What happened Nov 30 ~16:55 MST: Jeffery's profile doc came back from
        sign-in as a fresh default (username "player", 1,200 starter Coins,
        empty badges / toolbox / avatar) and that default was then SAVED over
@@ -4461,15 +4461,34 @@
           profile somehow became a fresh default while we hold a known-good
           copy, the good copy is restored before anything is written.
        5. Owner restore (owner UID only, in loginAs + the snapshot
-          listener): if the loaded profile is the reset shape (username
-          "player" or under 1,000,000 Coins), it is restored to username
-          BLOX, 6.501458707140651e+37 Coins (the verified pre-reset
-          balance) and lifetimeEarned >= 539, then saved. Badges and
+          listener + the boot path + every save): the name is forced to
+          BLOX whenever it is anything else, Coins are floored at
+          6.501458707140651e+37 (the verified pre-reset balance),
+          lifetimeEarned at >= 539 — it no longer waits for a reset shape
+          (username "player" or under 1,000,000 Coins). Badges and
           per-game stats were not recorded anywhere and cannot be restored
-          exactly — they are NOT invented here. */
+          exactly — they are NOT invented here.
+       .29 STALE-LOCAL RESURRECTION (Nov 30 17:52): the .26 layers above
+       could not stop a STALE LOCAL COPY (an older session: name
+       jeffloftin11, spiky/boy avatar, 3.895e37 Coins) being re-saved over
+       the live doc. Two holes: (a) LAST_GOOD_DOC / lastSavedSig were
+       snapshotted in loginAs BEFORE the grants mutated the profile, so a
+       cache-loaded copy looked "dirty" and the snapshot listener's
+       local-wins branch re-saved it over the newer live doc; (b) the
+       DELETED_50_IDS prune never persisted, because set(...,{merge:true})
+       merges nested maps — a key deleted from the local map stays on the
+       server until FieldValue.delete() removes it. .29 fixes both: the
+       listener's local-wins / repair branches run only when the live doc
+       does NOT look real-and-newer (updateTime compared, cache-loaded
+       copies always lose to live data), and pruned pass keys are removed
+       with a FieldValue.delete() update. */
     var DELETED_50_IDS = ["pet-paradise", "bloxhaven", "hotel-doors", "piggy-escape", "bed-wars", "pet-sim", "blox-fruits", "blade-ball", "arsenal", "jailbreak", "bee-swarm", "fisching", "grow-a-garden", "dress-to-impress", "evade", "rainbow-friends", "break-in", "the-mimic", "slap-battles", "pizza-place", "meepcity", "royale-high", "speed-run", "color-block", "hide-and-seek", "build-a-boat", "bomb-survival", "sharkbite", "flicker", "zombie-rush", "vehicle-sim", "ghoul-city", "anime-fighters", "strongman", "muscle-legends", "blox-defense", "raft-survival", "restaurant-tycoon", "theme-park-tycoon", "prison-escape", "fashion-famous", "epic-minigames", "floor-is-lava", "draw-it", "trading-plaza", "camping", "slender-hunt", "dusty-trip", "red-light-green-light", "bike-obby"];
     var PROFILE_FROM_CACHE = false; /* true while the loaded profile came from the on-device cache because the server was unreachable — saves stay blocked until live data arrives */
     var LAST_GOOD_DOC = null; /* profileDocData() of the last known-real profile; the repair source if a reset ever slips through again */
+    var OWNER_COINS_FLOOR = 6.501458707140651e+37; /* .29: verified pre-reset balance — the owner's Coins never go below this */
+    var OWNER_EARNED_FLOOR = 539; /* .29: verified pre-reset lifetimeEarned floor */
+    var LOCAL_DOC_UPDATE_MS = 0; /* .29: server updateTime (ms) of the doc the in-memory profile was loaded from — the snapshot listener compares the live doc against it so a stale local copy can never win */
+    var LOCAL_FROM_CACHE = false; /* .29: true while the in-memory profile came from the on-device cache (offline boot) — any real live doc supersedes it */
     var CREATE_PROFILE_BUSY = {};
     function goodDocLooksReal(doc){
       if (!doc) return false;
@@ -4483,17 +4502,74 @@
       return u.name === "player" && typeof u.coins === "number" && u.coins <= 1200;
     }
     function applyOwnerRestore(u){
+      /* .29 STRONGER OWNER RESTORE: for the owner UID, the name is forced
+         to BLOX whenever it is ANYTHING else (not just "player" — the Nov
+         30 17:52 stale copy said jeffloftin11 with huge Coins, so the old
+         reset-shape check never fired). Coins only ever go UP to the
+         floor, lifetimeEarned only ever up to its floor, email is filled
+         if empty. Raise-only, owner-only, idempotent — safe to run on
+         every load, every snapshot and before every save. */
       if (!u || !u.uid || !isOwnerUid(u.uid)) return false;
-      if (u.name === "player" || typeof u.coins !== "number" || u.coins < 1000000){
-        u.name = "BLOX";
-        u.coins = 6.501458707140651e+37; /* verified pre-reset balance, Nov 30 */
-        if ((u.earnedTotal || 0) < 539) u.earnedTotal = 539;
-        if (!u.email) u.email = "jeffloftin11@gmail.com";
-        return true;
+      var changed = false;
+      if (u.name !== "BLOX"){ u.name = "BLOX"; changed = true; }
+      if (typeof u.coins !== "number" || u.coins < OWNER_COINS_FLOOR){ u.coins = OWNER_COINS_FLOOR; changed = true; }
+      if ((u.earnedTotal || 0) < OWNER_EARNED_FLOOR){ u.earnedTotal = OWNER_EARNED_FLOOR; changed = true; }
+      if (!u.email){ u.email = "jeffloftin11@gmail.com"; changed = true; }
+      return changed;
+    }
+    /* .29 — the DELETED_50_IDS prune, made to actually persist. Root cause
+       of the .26 prune never working: profile saves use
+       set(data, {merge:true}), and Firestore merges nested maps — a key
+       deleted from the local gamePasses map is simply absent from the
+       write, so the server keeps it forever. The only way to remove a map
+       key is FieldValue.delete(), so the prune queues the removed ids on
+       the user object and flushPrunedPassDeletes() sends them as a
+       dot-path update ("gamePasses.<id>": delete). */
+    function pruneDeletedGamePasses(u){
+      if (!u || !u.gamePasses || typeof u.gamePasses !== "object") return [];
+      var removed = [];
+      DELETED_50_IDS.forEach(function(gid){
+        if (u.gamePasses[gid]){ delete u.gamePasses[gid]; removed.push(gid); }
+      });
+      if (removed.length){
+        if (!Array.isArray(u._prunedPassIds)) u._prunedPassIds = [];
+        removed.forEach(function(gid){ if (u._prunedPassIds.indexOf(gid) < 0) u._prunedPassIds.push(gid); });
       }
+      return removed;
+    }
+    function flushPrunedPassDeletes(u){
+      if (!u || !u.uid || !FB.ok) return;
+      var ids = u._prunedPassIds;
+      if (!Array.isArray(ids) || !ids.length) return;
+      var del = null;
+      try { del = window.firebase.firestore.FieldValue.delete(); } catch(e){}
+      if (!del) return;
+      var upd = {}, i;
+      for (i = 0; i < ids.length; i++) upd["gamePasses." + ids[i]] = del;
+      var pending = ids.slice();
+      FB.db.collection("profiles").doc(u.uid).update(upd).then(function(){
+        if (Array.isArray(u._prunedPassIds)) u._prunedPassIds = u._prunedPassIds.filter(function(id){ return pending.indexOf(id) < 0; });
+      }).catch(function(){ /* keep the ids queued — the next flush retries them */ });
+    }
+    /* .29 STALE-LOCAL GUARD (pure, so it can be unit-tested): is the
+       in-memory copy stale next to the live doc that just arrived?
+       - freshLooksReal: the live doc is a real profile (username set,
+         Coins > 1200, or lifetimeEarned > 0 — goodDocLooksReal).
+       - fromCache: the in-memory profile was loaded from the on-device
+         cache, so ANY real live doc supersedes it.
+       - liveMs > localDocMs: the server doc was written after we loaded
+         ours (Firestore updateTime, ms) — ours is the older copy.
+       A live doc that is not real, or not newer, never marks local stale:
+       the .25/.26 local-wins behaviour is preserved for genuine unsaved
+       edits and in-flight saves. */
+    function localCopyIsStale(freshLooksReal, liveMs, localDocMs, fromCache){
+      if (!freshLooksReal) return false;
+      if (fromCache) return true;
+      if (liveMs && localDocMs && liveMs > localDocMs) return true;
       return false;
     }
     function safeProfileToSave(){
+      if (S.user) applyOwnerRestore(S.user); /* .29: no save ever writes a non-BLOX name or sub-floor Coins for the owner — the restore runs here, before every write, not just at load */
       if (S.user && LAST_GOOD_DOC && profileLooksReset(S.user, LAST_GOOD_DOC)){
         var keepPlaces = S.user.places, keepGuest = S.user.guest;
         S.user = userFromProfile(S.user.uid, LAST_GOOD_DOC);
@@ -4602,10 +4678,12 @@
         if (!Array.isArray(u.gamePasses[g.id])) u.gamePasses[g.id] = [];
         unionAll(u.gamePasses[g.id], defs);
       });
-      /* .26: prune passes for games that no longer exist (the 50 deleted
+      /* .29: prune passes for games that no longer exist (the 50 deleted
          games) — a stale key must never resurrect a deleted game. User
-         places keep their own passes (they live on the place, not here). */
-      if (u.gamePasses) DELETED_50_IDS.forEach(function(gid){ if (u.gamePasses[gid]){ delete u.gamePasses[gid]; changed = true; } });
+         places keep their own passes (they live on the place, not here).
+         The prune queues the removed ids for flushPrunedPassDeletes() —
+         a merge-set alone can never remove them from the server. */
+      if (pruneDeletedGamePasses(u).length) changed = true;
       /* .26: Jeffery owns every player-made avatar item too (hats, faces,
          gear, shirts, pants, T-shirts, accessories) — the custom-item grant.
          .27: decals ride the same loop through ownedListFor (ownedDecals). */
@@ -5244,9 +5322,9 @@
     });
     function loginAs(u){
       ensureShopFields(u);
-      var restoredLogin = applyOwnerRestore(u); /* .26: repair a reset owner profile BEFORE anything is saved or shown */
-      LAST_GOOD_DOC = profileDocData(u); /* .26: the known-good copy — the repair source if a reset ever slips through again */
-      lastSavedSig = sigOf(u);
+      if (PROFILE_FROM_CACHE) LOCAL_FROM_CACHE = true; /* .29: this copy came from the on-device cache — the snapshot listener must treat it as stale the moment live data arrives */
+      var restoredLogin = applyOwnerRestore(u); /* .26/.29: repair a reset owner profile BEFORE anything is saved or shown — .29 forces BLOX for ANY other name and floors Coins, it no longer waits for a reset shape */
+      var prunedLogin = pruneDeletedGamePasses(u); /* .29: unconditional — the deleted games' passes come off on every sign-in, even when nothing else changed */
       seedCustomItems();
       startBotBuyer();
       S.user = u;
@@ -5257,7 +5335,16 @@
       var grantedLogin = applyOwnerGrant(u);
       if (applyBloxGrant(u)) grantedLogin = true;
       if (restoredLogin) grantedLogin = true;
+      if (prunedLogin.length) grantedLogin = true;
+      /* .29: LAST_GOOD_DOC / lastSavedSig are snapshotted AFTER the restore,
+         prune and grants above. In .28 they were taken BEFORE the grants, so
+         a cache-loaded copy mutated by the grants looked "dirty" and the
+         snapshot listener re-saved the stale copy over the live doc. A
+         cache-loaded copy is never the known-good copy. */
+      if (!PROFILE_FROM_CACHE) LAST_GOOD_DOC = profileDocData(u); /* .26: the known-good copy — the repair source if a reset ever slips through again */
+      lastSavedSig = sigOf(u);
       if (grantedLogin){ updateCoins(); saveProfileNow(); }
+      flushPrunedPassDeletes(u); /* .29: actually delete the pruned pass keys from the server — a merge-set cannot remove them */
       var su = siteUrl();
       $("playOnlineWrap").hidden = !su;
       if (su) $("btnPlayOnline").href = su;
@@ -5408,6 +5495,10 @@
         if (JSON.stringify(u.bloxburg) === JSON.stringify(defaultBloxburg()) && JSON.stringify(g.bloxburg) !== JSON.stringify(defaultBloxburg())) u.bloxburg = g.bloxburg;
         if (JSON.stringify(u.stealEgg) === JSON.stringify(defaultStealEgg()) && JSON.stringify(g.stealEgg) !== JSON.stringify(defaultStealEgg())) u.stealEgg = g.stealEgg;
       } catch(e){}
+      /* .29: a merged save can carry passes for the 50 deleted games (the
+         union above re-adds them) — they come off again here, before
+         anything is saved. The caller still has to flush the deletes. */
+      pruneDeletedGamePasses(u);
       return Array.isArray(data.places) ? data.places : [];
     }
     function adoptPlaces(u, places, freshIds){
@@ -5462,7 +5553,10 @@
         saveGuestNow();
       } else {
         adoptPlaces(S.user, places, true);
+        pruneDeletedGamePasses(S.user); /* .29: an imported save can re-add the deleted games' passes — prune them again before saving */
+        applyBloxGrant(S.user);
         saveProfileNow();
+        flushPrunedPassDeletes(S.user); /* .29: actually delete the pruned keys — a merge-set cannot */
       }
       updateCoins(); syncTopBar();
       if ($("view-profile").classList.contains("active")) renderProfile();
@@ -5555,27 +5649,39 @@
         if (!doc.exists || !S.user || S.user.uid !== myUid) return;
         if (doc.metadata && doc.metadata.fromCache) return; /* .26: a cached snapshot is stale by definition — only live server data may move the profile */
         if (doc.metadata) PROFILE_FROM_CACHE = false; /* live server data arrived — saves may resume */
+        var liveMs = (doc.updateTime && doc.updateTime.toMillis) ? doc.updateTime.toMillis() : 0;
         var fresh = userFromProfile(myUid, doc.data());
         var granted = applyOwnerGrant(fresh);
-        if (applyOwnerRestore(fresh)) granted = true; /* .26: repair a reset owner doc the moment it is seen, then save the repair */
+        if (applyOwnerRestore(fresh)) granted = true; /* .26/.29: repair a reset owner doc the moment it is seen, then save the repair — .29 forces BLOX for ANY other name and floors Coins */
+        if (pruneDeletedGamePasses(fresh).length) granted = true; /* .29: unconditional — the prune runs on the live doc even when nothing else changed */
         if (applyBloxGrant(fresh)) granted = true;
-        if (sigOf(fresh) === sigOf(S.user)){ lastSavedSig = sigOf(fresh); return; } /* my own save echoing back */
+        if (sigOf(fresh) === sigOf(S.user)){ lastSavedSig = sigOf(fresh); if (liveMs && liveMs > LOCAL_DOC_UPDATE_MS) LOCAL_DOC_UPDATE_MS = liveMs; flushPrunedPassDeletes(fresh); return; } /* my own save echoing back */
         /* .26 NEVER RESET: a snapshot that looks like a fresh default while
            we hold a real profile is the Nov 30 reset replayed — never adopt
            it. Keep the local copy and re-save it, which repairs the doc. */
         if (LAST_GOOD_DOC && profileLooksReset(fresh, LAST_GOOD_DOC)){ saveProfileNow(); return; }
-        /* .25 NEVER RESET: if the local profile has unsaved changes, the
-           remote snapshot is OLDER than what the player just did (an edit
-           made <4s ago, a save in flight, or a save that failed). Keep the
-           local copy and re-save it — never let the server wipe it. */
-        if (sigOf(S.user) !== lastSavedSig){ saveProfileNow(); return; }
+        /* .29 STALE-LOCAL GUARD: the Nov 30 17:52 incident — a stale local
+           copy (an older session's name/avatar/Coins) was re-saved over the
+           live doc by the branch below, because ANY unsaved-looking local
+           state (including grant mutations on a cache-loaded copy) made the
+           listener trust local over live. That branch now runs ONLY when
+           the live doc is not newer/realer than local. When the live doc
+           is real and newer (or local came from the device cache), adopt
+           the live doc and DISCARD the stale local copy — including its
+           avatar (hair/bodyType/face/package/shirt/pants/hat/outfits/
+           skinTone), which the live doc's fields replace wholesale. */
+        var staleLocal = localCopyIsStale(goodDocLooksReal(fresh), liveMs, LOCAL_DOC_UPDATE_MS, LOCAL_FROM_CACHE);
+        if (sigOf(S.user) !== lastSavedSig && !staleLocal){ saveProfileNow(); return; } /* .25 NEVER RESET, gated by .29: local has unsaved changes and the server doc is NOT newer — keep local and re-save it */
         fresh.places = S.user.places;
         S.user = fresh;
+        LOCAL_FROM_CACHE = false; /* the live doc is adopted — local is no longer a cache copy */
+        if (liveMs) LOCAL_DOC_UPDATE_MS = liveMs; /* the adopted snapshot is the newest doc we have seen */
         LAST_GOOD_DOC = profileDocData(fresh); /* .26: the adopted snapshot is now the known-good copy */
         if (fresh.deactivated) showDeactivatedScreen();
         noteOwnerName(fresh);
         lastSavedSig = sigOf(fresh);
         if (granted) saveProfileNow();
+        flushPrunedPassDeletes(fresh); /* .29: actually delete the pruned pass keys from the server */
         syncTopBar(); updateCoins();
         if ($("view-avatar").classList.contains("active")) renderAvatar();
         if ($("view-profile").classList.contains("active")) renderProfile();
@@ -5602,6 +5708,7 @@
         FIRE_ITEMS = snap.docs.map(itemFromDoc);
         rebuildCustomItems();
         if (S.user && applyBloxGrant(S.user)) saveProfile(); /* .26: new custom items land in Jeffery's owned lists right away */
+        if (S.user) flushPrunedPassDeletes(S.user); /* .29: the grant's prune needs its FieldValue.delete flush — a merge-set alone never removes the keys */
         if (S.user && $("view-shop").classList.contains("active")) renderShop();
         if (S.user && $("view-avatar").classList.contains("active")) renderAvatar();
         if (S.user && $("view-profile").classList.contains("active")) renderProfile();
@@ -20556,8 +20663,12 @@
           if (doc.exists){
             /* existing account: load THE profile for this UID (never a
                duplicate), then fold in any device guest save */
+            if (doc.updateTime && doc.updateTime.toMillis) LOCAL_DOC_UPDATE_MS = doc.updateTime.toMillis(); /* .29: the server doc's age — the snapshot listener compares the live doc against it so a stale local copy can never win */
+            LOCAL_FROM_CACHE = false;
             var u0 = userFromProfile(fbUser.uid, doc.data());
+            applyOwnerRestore(u0); /* .29: the owner is BLOX with floored Coins on EVERY load, whichever path runs — before any merge or save */
             var guestPlaces = mergeGuestSaveInto(u0);
+            applyOwnerRestore(u0); /* .29: re-assert after the guest merge, before loginAs saves anything */
             loginAs(u0);
             if (guestPlaces) finishGuestMerge(u0, guestPlaces);
             bootDone = true;
@@ -20593,7 +20704,10 @@
           ref.get({ source: "cache" }).then(function(cdoc){
             if (cdoc.exists){
               PROFILE_FROM_CACHE = true;
+              LOCAL_FROM_CACHE = true; /* .29: this copy came from the on-device cache — the snapshot listener treats it as stale once live data arrives */
+              if (cdoc.updateTime && cdoc.updateTime.toMillis) LOCAL_DOC_UPDATE_MS = cdoc.updateTime.toMillis();
               var u0 = userFromProfile(fbUser.uid, cdoc.data());
+              applyOwnerRestore(u0); /* .29: even a cache-loaded owner profile shows BLOX with floored Coins — display-only until live data arrives, saves stay blocked */
               loginAs(u0);
               toast("📶 You're offline — showing your profile saved on this device. Changes will sync when you're back online.");
               bootDone = true;
