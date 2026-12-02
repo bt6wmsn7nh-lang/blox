@@ -938,6 +938,7 @@
       body.side62-collapsed #sideNav62 .side-link{ justify-content:center; padding:.6rem .2rem; }
       body.side62-collapsed #sideNav62 .side-logo{ justify-content:center; padding:.35rem 0 .7rem; }
       #appShell .topbar, #appShell main{ margin-left:232px; }
+      #appShell main{ width:auto; } /* W1: width:100% + margin-left:232px + max-width:1180px pushed main's right edge past the viewport below 1412px wide (margin-right -132px at 1280, -232px at 1024 expanded, -64px collapsed); width:auto fills the space beside the sidebar instead — identical geometry at 1920 */
       body.side62-collapsed #appShell .topbar, body.side62-collapsed #appShell main{ margin-left:64px; }
       .lb-row62{ display:flex; align-items:center; gap:.7rem; padding:.5rem .2rem; border-bottom:1px solid var(--line); }
       .lb-row62:last-child{ border-bottom:0; }
@@ -1013,7 +1014,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.62</p>
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.63</p>
         </div>
       </div>
     </section>
@@ -1665,8 +1666,69 @@
           <p style="color:var(--muted);margin:0 0 1.1rem">Your places. Open one in the Studio, test it, then publish it to the homepage.</p>
           <div class="place-grid" id="placeList"></div>
         </section>
+
+    <!-- ======================= DISCOVER (.62 W2 shell — content is W3) ======================= -->
+    <section id="view-discover" class="view">
+      <div class="section-head"><h2>Discover</h2><p>Find your next favorite game</p></div>
+      <div id="discoverHost62"><p class="empty-note">Discover is part of this update — search, categories and favorites land here.</p></div>
+    </section>
+
+    <!-- ======================= GAMES (.62 W2) ======================= -->
+    <section id="view-games" class="view">
+      <div class="section-head"><h2>Games</h2><p>Every game on Blox — built-ins and player-made</p></div>
+      <input id="gamesFilter62" type="search" placeholder="Search games by name or creator…" aria-label="Search games" style="width:100%;max-width:420px;margin-bottom:.8rem">
+      <p class="prof-note" id="gamesCount62"></p>
+      <div class="game-row" id="gamesGrid62"></div>
+      <p class="empty-note" id="gamesEmpty62" hidden>No games match that search.</p>
+    </section>
+
+    <!-- ======================= EVENTS (.62 W2) ======================= -->
+    <section id="view-events" class="view">
+      <div class="section-head"><h2>Events</h2><p>Timed happenings on Blox</p></div>
+      <div class="panel" id="eventsBody62">
+        <h3 style="margin-top:0">No events running right now</h3>
+        <p>There are no events stored on Blox yet, so there is nothing to join — no dates, no rewards, nothing to miss. When events launch, they will show up here with their dates, rewards and how to join.</p>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn btn-blue" type="button" data-nav62="discover">Browse Discover</button><button class="btn" type="button" data-nav62="home">Back Home</button></div>
+      </div>
+    </section>
+
+    <!-- ======================= TRADING (.62 W2) ======================= -->
+    <section id="view-trading" class="view">
+      <div class="section-head"><h2>Trading</h2><p>Swap items with other players</p></div>
+      <div class="panel">
+        <h3 style="margin-top:0">Trading isn't ready yet</h3>
+        <p>There is no trading backend on Blox yet — no offers, no pending trades, and nothing can change hands. This page will grow a real trading flow in a later round. For now, here is your own inventory, read-only — yours, not tradable yet. Backpack tools live on your Profile under Inventory.</p>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn btn-blue" type="button" data-nav62="inventory">Open full Inventory</button><button class="btn" type="button" data-nav62="shop">Visit the Shop</button></div>
+      </div>
+      <div id="tradingInv62" style="margin-top:1rem"></div>
+    </section>
+
+    <!-- ======================= LEADERBOARDS (.62 W2) ======================= -->
+    <section id="view-leaderboards" class="view">
+      <div class="section-head"><h2>Leaderboards</h2><p>Real numbers from Blox — nothing made up</p></div>
+      <div class="panel"><h3 style="margin-top:0">Top games</h3><div id="lbGames62"></div></div>
+      <div class="panel" style="margin-top:1rem"><h3 style="margin-top:0">Top players</h3><div id="lbPlayers62"></div></div>
+      <div class="panel" style="margin-top:1rem"><h3 style="margin-top:0">Your counts</h3><div id="lbOwn62"></div></div>
+    </section>
+
+    <!-- ======================= BADGES (.62 W2) ======================= -->
+    <section id="view-badges" class="view">
+      <div class="section-head"><h2>Badges</h2><p id="badgesSummary62"></p></div>
+      <div id="badgesEarned62"></div>
+      <div class="section-head"><h2>All badges</h2><p>Every badge in every game, with what it takes to earn it</p></div>
+      <div id="badgesAll62"></div>
+    </section>
+
+    <!-- ======================= CREATOR DASHBOARD (.62 W2) ======================= -->
+    <section id="view-creator" class="view">
+      <div class="section-head"><h2>Creator Dashboard</h2><p>Your games and what they've earned</p></div>
+      <p class="prof-note" id="creatorCount62"></p>
+      <div class="game-row" id="creatorGames62"></div>
+      <div class="panel" style="margin-top:1rem"><h3 style="margin-top:0">Creator earnings</h3><div id="creatorEarn62"></div></div>
+      <p style="margin-top:1rem"><button class="btn btn-blue" type="button" data-nav62="studio">Open Studio</button></p>
+    </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.62</span></footer>
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.63</span></footer>
     </div>
 
     <!-- ======================= EDITOR ======================= -->
@@ -1793,66 +1855,7 @@
       </div>
     </section>
 
-    <!-- ======================= DISCOVER (.62 W2 shell — content is W3) ======================= -->
-    <section id="view-discover" class="view">
-      <div class="section-head"><h2>Discover</h2><p>Find your next favorite game</p></div>
-      <div id="discoverHost62"><p class="empty-note">Discover is part of this update — search, categories and favorites land here.</p></div>
-    </section>
 
-    <!-- ======================= GAMES (.62 W2) ======================= -->
-    <section id="view-games" class="view">
-      <div class="section-head"><h2>Games</h2><p>Every game on Blox — built-ins and player-made</p></div>
-      <input id="gamesFilter62" type="search" placeholder="Search games by name or creator…" aria-label="Search games" style="width:100%;max-width:420px;margin-bottom:.8rem">
-      <p class="prof-note" id="gamesCount62"></p>
-      <div class="game-row" id="gamesGrid62"></div>
-      <p class="empty-note" id="gamesEmpty62" hidden>No games match that search.</p>
-    </section>
-
-    <!-- ======================= EVENTS (.62 W2) ======================= -->
-    <section id="view-events" class="view">
-      <div class="section-head"><h2>Events</h2><p>Timed happenings on Blox</p></div>
-      <div class="panel" id="eventsBody62">
-        <h3 style="margin-top:0">No events running right now</h3>
-        <p>There are no events stored on Blox yet, so there is nothing to join — no dates, no rewards, nothing to miss. When events launch, they will show up here with their dates, rewards and how to join.</p>
-        <div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn btn-blue" type="button" data-nav62="discover">Browse Discover</button><button class="btn" type="button" data-nav62="home">Back Home</button></div>
-      </div>
-    </section>
-
-    <!-- ======================= TRADING (.62 W2) ======================= -->
-    <section id="view-trading" class="view">
-      <div class="section-head"><h2>Trading</h2><p>Swap items with other players</p></div>
-      <div class="panel">
-        <h3 style="margin-top:0">Trading isn't ready yet</h3>
-        <p>There is no trading backend on Blox yet — no offers, no pending trades, and nothing can change hands. This page will grow a real trading flow in a later round. For now, here is your own inventory, read-only — yours, not tradable yet. Backpack tools live on your Profile under Inventory.</p>
-        <div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn btn-blue" type="button" data-nav62="inventory">Open full Inventory</button><button class="btn" type="button" data-nav62="shop">Visit the Shop</button></div>
-      </div>
-      <div id="tradingInv62" style="margin-top:1rem"></div>
-    </section>
-
-    <!-- ======================= LEADERBOARDS (.62 W2) ======================= -->
-    <section id="view-leaderboards" class="view">
-      <div class="section-head"><h2>Leaderboards</h2><p>Real numbers from Blox — nothing made up</p></div>
-      <div class="panel"><h3 style="margin-top:0">Top games</h3><div id="lbGames62"></div></div>
-      <div class="panel" style="margin-top:1rem"><h3 style="margin-top:0">Top players</h3><div id="lbPlayers62"></div></div>
-      <div class="panel" style="margin-top:1rem"><h3 style="margin-top:0">Your counts</h3><div id="lbOwn62"></div></div>
-    </section>
-
-    <!-- ======================= BADGES (.62 W2) ======================= -->
-    <section id="view-badges" class="view">
-      <div class="section-head"><h2>Badges</h2><p id="badgesSummary62"></p></div>
-      <div id="badgesEarned62"></div>
-      <div class="section-head"><h2>All badges</h2><p>Every badge in every game, with what it takes to earn it</p></div>
-      <div id="badgesAll62"></div>
-    </section>
-
-    <!-- ======================= CREATOR DASHBOARD (.62 W2) ======================= -->
-    <section id="view-creator" class="view">
-      <div class="section-head"><h2>Creator Dashboard</h2><p>Your games and what they've earned</p></div>
-      <p class="prof-note" id="creatorCount62"></p>
-      <div class="game-row" id="creatorGames62"></div>
-      <div class="panel" style="margin-top:1rem"><h3 style="margin-top:0">Creator earnings</h3><div id="creatorEarn62"></div></div>
-      <p style="margin-top:1rem"><button class="btn btn-blue" type="button" data-nav62="studio">Open Studio</button></p>
-    </section>
 
     <!-- ======================= PLAY ======================= -->
     <section id="view-play" class="view">
@@ -2664,7 +2667,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.62"; /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
+    window.BLOX_VERSION = "2026-11-30.63"; /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
        .49 Dad fixes (from the .47 live play-test): the staircase is unmissable now (red-carpet steps, handrail, runner rug, glowing newel, floating STAIRS sign), the laundry doorway is widened to 2.8 with the washer + dryer facing it, and the camera raises over furniture / fades occluders / only hides the avatar inside-the-head close instead of filling the screen with wall.
        .49 99 Nights fixes: bot rescues are paced (player finds a site first, or one bot rescue per day from day 2), rescued children's tags say HOME SAFE, holding E by a pine chops it down (with the chop prompt + progress), chop power respects axe/class again, owls are repelled by firelight, and the 99 Nights byline reads BLOX on the card and the detail page alike.
        .49 Blade Ball fixes (from the .48 live play-test): the block window is widened and a block pressed while the ball closes in stays live until it arrives (deflect verified end-to-end), the Block READY pill is a real clickable button on desktop, a player elimination no longer ends the round — in Solo Practice the round ends there and the eliminated player returns to the lobby instead of auto-starting the next round; the winner is named in chat + banner with +10 Coins to the winning player/team.
@@ -2791,10 +2794,15 @@
     function fmtTime(s){ s = Math.max(0, Math.floor(s)); return Math.floor(s/60) + ":" + String(s%60).padStart(2,"0"); }
     function uid(){ return "id" + Math.random().toString(36).slice(2,9) + Date.now().toString(36); }
     /* Short Coin amounts: full number with commas under 100,000; from 100,000
-       up, a suffix (100K, 250K, 1M, 1.5M, 1B, 1T, 1Qa, 1Qi, 1Sx, 1Sp, 1Oc…)
-       with one decimal place only when the value isn't whole. Display only —
-       the real amounts never change. Used for every Coin figure on the site. */
-    var COIN_SUFFIXES = ["", "K", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No", "Dc"];
+       up, a suffix (100K, 250K, 1M, 1.5M, 1B, 1T, 1Qa, 1Qi, 1Sx, 1Sp, 1Oc…
+       1Dc, 1Ud, 1Dd, 1Td … 1Vg) with one decimal place only when the value
+       isn't whole. .63 W3: the scale runs to Vg (10^63) so huge balances
+       stay in the same compact form instead of overflowing the top suffix
+       with a runaway mantissa (the .62 bug: 6.5e37 showed as "65014.6Dc").
+       A value that rounds up to 1000 rolls into the next suffix (999950 →
+       "1M", not "1000K"). Display only — the real amounts never change.
+       Used for every Coin figure on the site. */
+    var COIN_SUFFIXES = ["", "K", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No", "Dc", "Ud", "Dd", "Td", "Qad", "Qid", "Sxd", "Spd", "Ocd", "Nd", "Vg"];
     function fmtCoins(n){
       n = Math.floor(Math.abs(Number(n) || 0)) * (Number(n) < 0 ? -1 : 1);
       var neg = n < 0; n = Math.abs(n);
@@ -2802,7 +2810,9 @@
       var tier = Math.floor(Math.log10(n) / 3);
       if (tier >= COIN_SUFFIXES.length) tier = COIN_SUFFIXES.length - 1;
       var scaled = n / Math.pow(1000, tier);
-      var txt = (Math.round(scaled * 10) / 10).toFixed(1);
+      var rounded = Math.round(scaled * 10) / 10;
+      if (rounded >= 1000 && tier < COIN_SUFFIXES.length - 1){ tier++; scaled = scaled / 1000; rounded = Math.round(scaled * 10) / 10; }
+      var txt = rounded.toFixed(1);
       if (txt.slice(-2) === ".0") txt = txt.slice(0, -2);
       return (neg ? "-" : "") + txt + COIN_SUFFIXES[tier];
     }
@@ -8191,6 +8201,27 @@
        docs that actually have a number. lifetimeEarned and gamesBeaten are
        always present (0 by default), so those boards query straight. */
     var LB62_CACHE = null;
+    /* .63 W3: display-only player-name filter for the leaderboards. A name
+       whose letters (leet-speak normalised, punctuation stripped) contain a
+       listed profanity — or ARE one of the short ambiguous words (cock, ass,
+       sex, tit, cum, fag) — shows as "Guest" on the player boards. It never
+       deletes, bans or edits any profile and never writes to Firestore —
+       the stored username is untouched; only the rendered row is masked.
+       Short words are exact-match only so "peacock" / "Sussex" / "title"
+       stay visible; longer words are substring-matched so compounds like
+       "dickhead" are still caught. */
+    var LB_BAD_NAMES62 = ["fuck", "fck", "fvck", "shit", "bitch", "cunt", "whore", "slut", "bastard", "wank", "pussy", "porn", "asshole", "jackass", "dumbass", "dick", "cockhead", "cocksuck", "dildo", "blowjob", "handjob", "masturbat", "jizz", "cumshot", "boob", "tits", "titties", "nigger", "nigga", "faggot", "dyke", "chink", "kike", "retard", "shithead", "dipshit", "bullshit", "fucker", "motherfuck", "penis", "vagina", "piss"];
+    var LB_BAD_EXACT62 = ["cock", "ass", "sex", "tit", "cum", "fag"];
+    function lbSafeName62(name){
+      var s = String(name || "").trim();
+      if (!s) return "Guest";
+      var low = s.toLowerCase().replace(/[013457@$!]/g, function(c){ return {"0":"o", "1":"i", "3":"e", "4":"a", "5":"s", "7":"t", "@":"a", "$":"s", "!":"i"}[c]; }).replace(/[^a-z0-9]/g, "");
+      if (LB_BAD_EXACT62.indexOf(low) !== -1) return "Guest";
+      for (var i = 0; i < LB_BAD_NAMES62.length; i++){
+        if (low.indexOf(LB_BAD_NAMES62[i]) !== -1) return "Guest";
+      }
+      return s;
+    }
     function lbRow62(rank, name, val){
       var d = document.createElement("div"); d.className = "lb-row62";
       d.innerHTML = "<span class=\"lb-rank62\">" + rank + "</span><span class=\"lb-name62\">" + esc(name) + "</span><span class=\"lb-val62\">" + esc(val) + "</span>";
@@ -8201,7 +8232,7 @@
       function board(title, rows, note){
         var h = document.createElement("h3"); h.textContent = title; host.appendChild(h);
         if (!rows.length){ var p = document.createElement("p"); p.className = "empty-note"; p.textContent = note; host.appendChild(p); return; }
-        rows.forEach(function(r, i){ host.appendChild(lbRow62(i + 1, r.name, r.val)); });
+        rows.forEach(function(r, i){ host.appendChild(lbRow62(i + 1, lbSafeName62(r.name), r.val)); });
       }
       board("💰 Most Coins right now", cache.byCoins, "No player has a saved Coins balance yet.");
       board("📈 Most Coins earned all-time", cache.byEarned, "No earnings recorded yet.");
@@ -16968,6 +16999,8 @@
       try { mpJoin(game, srvId); } catch(e){ reportPlayErr40("Game setup (multiplayer): " + (e && e.message ? e.message : e)); }
       if ("ontouchstart" in window || (window.matchMedia && window.matchMedia("(pointer: coarse)").matches)) wrap.classList.add("touch"); /* .48: phones, tablets and touch laptops all get the touch layer */
       try { bindPlayInput(renderer.domElement); } catch(e){ reportPlayErr40("Game setup (controls): " + (e && e.message ? e.message : e)); }
+      /* .63 W4: focus the game canvas on start — until now the canvas was never focused and the Play button that launched the game kept DOM focus, so the first keys after Play went to a button, not the game surface. tabindex -1 keeps the canvas out of the Tab order. Shared by every game through startPlay. */
+      try { renderer.domElement.tabIndex = -1; renderer.domElement.focus(); } catch(e){}
       try { audioUnlock52(); } catch(e){} /* .52 SOUND FIX: Play is a user gesture — resume the AudioContext here so music + movement sounds can actually start */
       try { musicStartForGame37(game); } catch(e){ reportPlayErr40("Game setup (music): " + (e && e.message ? e.message : e)); } /* .37: the game's music starts with the game */
       try { ambStart48(game); } catch(e){ reportPlayErr40("Game setup (ambience): " + (e && e.message ? e.message : e)); } /* .48: the game's background noise starts with the game */
@@ -17707,7 +17740,7 @@
         var cd59 = (P.camDist == null ? 10.5 : P.camDist);
         var nx59 = cd59 + e.deltaY * 0.012;
         if (cd59 > 0.6 && nx59 < 0.6) nx59 = 0.6; /* .59 W1: stop at the closest third-person zoom instead of jumping 0.9 -> 0 (clamped) into first-person, where the avatar vanishes (live .58 kitchen counter: the room caps the camera at 3.59 for cd 10.5..4.5, so the user scrolls 5-6 notches with no feedback, then one more notch drops into first-person). */
-        P.camDist = Math.max(0, Math.min(16, nx59));
+        P.camDist = Math.max(0, Math.min(12, nx59)); /* .63 G63c: max zoom-out 16 -> 12 -- at cd 16 the avatar is a dot in any true open delivery (porch: projH 0.132, 0.3% of the frame); at 12 it stays a visible figure (porch projH 0.175). At the landing the resolver's answer is cd-independent, so this changes nothing there -- the live "scroll-out leaves the frame" did not reproduce in the sim at any landing yaw/pitch (worst projH 0.235 at the L4p steep), and this cap is the honest bound on the real effect: zoom-out distance in open space. The 0.6 close stop and first-person stage are untouched. */
       }, { passive: false });
       var stick = $("stick"), knob = $("stickKnob"), sid = null;
       stick.onpointerdown = function(e){ e.preventDefault(); sid = e.pointerId; try { stick.setPointerCapture(sid); } catch(err){} moveStick(e); };
@@ -19172,12 +19205,13 @@
         var overG60s = guarantee56(over60s);
         var steepFires60 = overG60s.dist > best.dist && segClear58(hx, hy, hz, overG60s.x, overG60s.y, overG60s.z);
         var floor61 = overG60s.dist >= 2.5 ? 1.6 : 2.0; /* .61 G61a: the swung-diagonal floor drops to 1.6 only when the steep it replaces is a FAR top-down (>= 2.5, the landing 3.32) -- a 1.66 diagonal at 43 deg beats it. When the steep is a walked-down CLOSE one (< 2.5, the bathroom 2.02) the .59/.60 floor 2.0 stands, so the bathroom guard is untouched. */
-        var swings59 = [0.6, -0.6, 1.2, -1.2];
+        var swings59 = [0.6, -0.6, 1.2, -1.2, 1.5, -1.5]; /* .63 G63a: WIDE swings -- a +-1.5 rad (86 deg) swing turns the lens far enough west/east that it stays in-room south of the back wall instead of landing inside it: at L3p yaw 0 the +1.5 swing clears at the full 2.76 (43 deg, head 0.31 of frame) where +1.2 walks down to 1.26; same at L4p/L8p yaw 0 and the NE corner yaw 0. The list is shared by the 43-deg loop below, the G61c walk-in and the G61d 60-deg loop, so all three try the wide swings. A wide swing is still a swing, not a flip: D2 runs only when the P10 steep would otherwise fire, and the camera keeps its horizontal sense (W still drives the avatar away from the lens, at most 86 deg off-axis). */
         for (var s59 = 0; s59 < swings59.length; s59++){
           var y59 = yaw + swings59[s59];
           var over59 = { x: px - Math.sin(y59) * 2.0, y: py + 3.6, z: pz - Math.cos(y59) * 2.0, dist: Math.hypot(1.9, 2.0) };
           var overG59 = guarantee56(over59);
-          if (overG59.dist > best.dist && overG59.dist >= floor61 && segClear58(hx, hy, hz, overG59.x, overG59.y, overG59.z) && (!steepFires60 || overG60s.dist < 2.0 || overG59.dist <= overG60s.dist * (overG59.dist >= 2.0 ? 1.15 : 1.0))){ best = overG59; overWon58 = true; }
+          var fl63 = (swings59[s59] === 1.5 || swings59[s59] === -1.5) ? 2.0 : floor61; /* .63 G63a: a WIDE swing must deliver a FULL diagonal (>= 2.0, the .59/.60 floor) -- a walked-down wide diagonal at 1.66-1.86 (L3 yaw 5.5, L4p yaw 4.97) must not pre-empt the 60-deg family, which reaches 2.36 there with a smaller head (0.44 vs 0.61 / 0.40 vs 0.50). The near swings keep floor61 (1.6 for a far steep): L3 yaw 0 keeps its 1.66, and the bathroom guard is untouched -- its wide swings are 2.76, blocked by the G60b guard (2.76 > 2.02 x 1.15) exactly like its near ones. */
+          if (overG59.dist > best.dist && overG59.dist >= fl63 && segClear58(hx, hy, hz, overG59.x, overG59.y, overG59.z) && (!steepFires60 || overG60s.dist < 2.0 || overG59.dist <= overG60s.dist * (overG59.dist >= 2.0 ? 1.15 : 1.0))){ best = overG59; overWon58 = true; }
         }
         /* .61 G61c: WALK-IN diagonal -- only when no swung diagonal adopted above. A swung lens can sit FREE outside the house (north/east of the landing walls) with its segment crossing the wall: guarantee56 never walks a free lens in, so D2 sees only seg-false 2.76s and the steep fires. Walk that lens toward the head in 0.15 steps and take the farthest point that is free AND whose segment clears (dist >= floor61, same steep guard). At the landing it fires nowhere: the in-room portion of any wall-crossing ray there is < 1.0 (the wall sits ~0.5 off the head), so no walk-in point >= floor61 can ever have a clear segment. It exists for door-gap rays elsewhere. Skipped for any swing whose guaranteed point already clears -- walking a seg-clear diagonal in would let the walk game the G60b distance guard (the bathroom 2.76 would walk down to 2.32 and pre-empt its guarded 2.02 steep). The corner stays steep: its walk-in ray stays across a wall at every dist >= floor61, so segClear never passes there. Runs only in the wedged D2 block, never in open play. */
         if (!overWon58){
@@ -22026,6 +22060,8 @@
       B.playerOut = false; B.toLobby49 = false; B.lastWinner49 = null; B.practiceWon52 = false; B.blocks = 0; B.manualBlocks = 0; /* .49 */ /* .52: practice win + block count reset with the round, or a 10-block win would re-fire on the first block of the next round. */ /* .53: blockWin starts at -1 (no live window — see updateBladeBall) and the manual-press count resets too. */
       $("winBanner").hidden = true; /* .50: the winner banner belongs to the round that just ended */
       $("btnWinContinue").textContent = "Keep playing"; $("btnWinLeave").textContent = "Leave game"; /* .53: a Blade Ball round end relabels these two (Play again / Return to lobby) — restore the defaults for the next round, so no other game's banner inherits Blade Ball's labels. */
+      /* .63 W4: Play again must hand keyboard focus back to the game canvas — the clicked button kept DOM focus, so the next keys went to a hidden button instead of the game surface. Blur it and focus the canvas (tabindex -1, set at startPlay). */
+      try { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); if (P && P.renderer && P.renderer.domElement) P.renderer.domElement.focus(); } catch(e){}
       B.entrants.forEach(function(en, i){
         en.alive = true;
         var a = i / B.entrants.length * Math.PI * 2 + 0.5;
