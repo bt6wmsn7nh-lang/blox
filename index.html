@@ -18,17 +18,20 @@
       * { box-sizing: border-box; }
       [hidden]{ display:none !important; }
       :root{
-        color-scheme:dark;
-        --bg:#05070f; --bg2:#080d1d; --surface:#0d1428; --surface2:#131e3a;
-        --ink:#eef1ff; --muted:#93a0c4; --line:#22304f;
+        color-scheme:light;
+        --bg:#ffffff; --bg2:#f5f6f8; --surface:#ffffff; --surface2:#f1f3f5;
+        --ink:#1a1d23; --muted:#5b6472; --line:#e2e5ea;
         --accent:#4f8ff7; --accent-dark:#2f6fd6;
-        --green:#22c55e; --green-dark:#16a34a;
-        --gold:#f5b301; --gold-ink:#ffe08a;
+        --green:#16a34a; --green-dark:#15803d;
+        --gold:#f5b301; --gold-ink:#8a6d1f;
         --red:#e5484d;
-        --header-bg:#04060d;
-        --shadow:0 12px 32px rgba(0,0,0,.55);
+        --header-bg:#ffffff;
+        --shadow:0 8px 24px rgba(16,24,40,.10);
         --radius:14px;
+        --panel:#ffffff; --panel2:#f1f3f5; --card:#ffffff; --panel-2:#f1f3f5;
       }
+      /* .62 W1: smooth transitions on interactive cards/buttons (visual only) */
+      .card,.btn,.nav button,.friend-card,.comm-card,.shop-card,.place-card,.pick-card,.tabs button,.part-btns button{ transition:border-color .15s ease, box-shadow .15s ease, background-color .15s ease; }
       html{ scroll-behavior:smooth; }
       body{ margin:0; font-family:"Rubik",system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); }
       button{ font-family:inherit; cursor:pointer; }
@@ -63,11 +66,11 @@
       h1,h2,h3{ margin:0; }
 
       /* ---------- Logo ---------- */
-      .logo-mark{ width:30px; height:30px; background:#fff; border-radius:7px; transform:rotate(12deg); display:grid; place-items:center; flex:none; box-shadow:0 2px 8px rgba(0,0,0,.35); }
+      .logo-mark{ width:30px; height:30px; background:#fff; border:1px solid #dfe3ea; border-radius:7px; transform:rotate(12deg); display:grid; place-items:center; flex:none; box-shadow:0 2px 8px rgba(16,24,40,.16); }
       .logo-mark::after{ content:""; width:12px; height:12px; background:#0a0f1e; border-radius:3px; }
       .logo-mark.big{ width:64px; height:64px; border-radius:15px; }
       .logo-mark.big::after{ width:26px; height:26px; border-radius:6px; }
-      .logo-word{ font-weight:900; letter-spacing:.16em; font-size:1.15rem; color:#fff; }
+      .logo-word{ font-weight:900; letter-spacing:.16em; font-size:1.15rem; color:var(--ink); }
 
       /* ---------- Top bar ---------- */
       .topbar{ position:sticky; top:0; z-index:60; background:var(--header-bg); border-bottom:1px solid var(--line); }
@@ -75,8 +78,8 @@
       .top-left{ display:flex; align-items:center; gap:.8rem; flex-wrap:wrap; min-width:0; }
       .logo-btn{ display:flex; align-items:center; gap:.6rem; background:none; border:0; padding:.2rem; }
       .nav{ display:flex; gap:.25rem; flex-wrap:wrap; }
-      .nav button{ background:transparent; border:0; color:#c3cbe4; font-weight:600; font-size:.95rem; padding:.45rem .85rem; border-radius:9px; min-height:2.5rem; }
-      .nav button:hover{ background:var(--surface2); color:#fff; }
+      .nav button{ background:transparent; border:0; color:var(--muted); font-weight:600; font-size:.95rem; padding:.45rem .85rem; border-radius:9px; min-height:2.5rem; }
+      .nav button:hover{ background:var(--surface2); color:var(--ink); }
       .nav button.active{ background:var(--accent); color:#fff; }
       .top-right{ margin-left:auto; display:flex; align-items:center; gap:.55rem; flex-wrap:wrap; }
       .menu-wrap{ position:relative; }
@@ -85,10 +88,10 @@
       .menu-item{ background:transparent; border:0; color:var(--ink); text-align:left; font-weight:700; font-size:.95rem; padding:.6rem .75rem; border-radius:8px; min-height:2.6rem; display:flex; align-items:center; gap:.5rem; width:100%; cursor:pointer; font-family:inherit; }
       .menu-item:hover{ background:var(--surface2); }
       .menu-item[hidden]{ display:none; }
-      .coin-pill{ display:inline-flex; align-items:center; gap:.45rem; background:#2a2110; border:1.5px solid #8a6d1f; color:var(--gold-ink); font-weight:800; padding:.38rem .8rem; border-radius:999px; font-size:.95rem; }
+      .coin-pill{ display:inline-flex; align-items:center; gap:.45rem; background:#fef3c7; border:1.5px solid #d9a406; color:var(--gold-ink); font-weight:800; padding:.38rem .8rem; border-radius:999px; font-size:.95rem; }
       .coin-ico{ width:17px; height:17px; border-radius:50%; background:radial-gradient(circle at 35% 32%, #ffe89a, var(--gold) 55%, #c78d00); border:2px solid #a87400; display:inline-block; flex:none; position:relative; }
       .coin-ico::after{ content:""; position:absolute; inset:3px; border-radius:50%; border:1.5px solid rgba(122,84,0,.55); }
-      .user-chip{ display:flex; align-items:center; gap:.5rem; background:var(--surface2); border:1px solid var(--line); color:#fff; border-radius:999px; padding:.28rem .8rem .28rem .3rem; font-weight:700; }
+      .user-chip{ display:flex; align-items:center; gap:.5rem; background:var(--surface2); border:1px solid var(--line); color:var(--ink); border-radius:999px; padding:.28rem .8rem .28rem .3rem; font-weight:700; }
       .avatar-dot{ width:30px; height:30px; border-radius:50%; display:grid; place-items:center; font-weight:900; color:#0a0f1e; font-size:.9rem; flex:none; }
       .btn{ border:0; border-radius:10px; font-weight:700; padding:.55rem 1.05rem; font-size:.95rem; display:inline-flex; align-items:center; justify-content:center; gap:.45rem; text-decoration:none; background:var(--surface2); color:var(--ink); border:1.5px solid var(--line); }
       .btn:hover{ border-color:var(--muted); }
@@ -97,12 +100,12 @@
       .btn-blue{ background:var(--accent); border-color:var(--accent-dark); color:#fff; }
       .btn-blue:hover{ background:var(--accent-dark); border-color:var(--accent-dark); }
       .btn-red{ background:var(--red); border-color:#b02a2e; color:#fff; }
-      .btn-ghost{ background:transparent; color:#dbe2f5; border-color:#3a4a75; }
-      .btn-ghost:hover{ border-color:#fff; color:#fff; }
+      .btn-ghost{ background:transparent; color:var(--ink); border-color:var(--line); }
+      .btn-ghost:hover{ border-color:var(--muted); color:var(--ink); }
       .btn:disabled{ opacity:.45; cursor:not-allowed; }
       .btn.sm{ padding:.35rem .7rem; font-size:.85rem; min-height:2rem; border-radius:8px; }
-      .btn-download{ background:#2a2110; border-color:#8a6d1f; color:var(--gold-ink); }
-      .btn-download:hover{ background:#3a2d12; border-color:var(--gold); color:#ffe9ad; }
+      .btn-download{ background:#fef3c7; border-color:#d9a406; color:var(--gold-ink); }
+      .btn-download:hover{ background:#fde68a; border-color:var(--gold); color:#8a6d1f; }
       .btn-download svg{ flex:none; }
 
       main{ max-width:1180px; margin:0 auto; padding:1.4rem 1rem 4rem; }
@@ -110,25 +113,25 @@
       .view.active{ display:block; }
 
       /* ---------- Auth ---------- */
-      .auth-wrap{ min-height:100dvh; display:grid; place-items:center; padding:1.2rem; background:radial-gradient(900px 480px at 50% -10%, #12224d 0%, var(--bg) 60%); }
+      .auth-wrap{ min-height:100dvh; display:grid; place-items:center; padding:1.2rem; background:radial-gradient(900px 480px at 50% -10%, #dbeafe 0%, var(--bg) 60%); }
       .auth-card{ width:min(400px,100%); background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:2rem 1.8rem; box-shadow:var(--shadow); text-align:center; }
       .auth-card .logo-mark{ margin:0 auto .8rem; }
       .auth-card h1{ font-size:1.6rem; font-weight:900; letter-spacing:.14em; }
       .auth-card .sub{ color:var(--muted); margin:.4rem 0 1.4rem; font-size:.95rem; }
       .auth-tabs{ display:grid; grid-template-columns:1fr 1fr; background:var(--bg2); border:1px solid var(--line); border-radius:11px; padding:4px; gap:4px; margin-bottom:1.1rem; }
       .auth-tabs button{ border:0; background:transparent; color:var(--muted); font-weight:700; border-radius:8px; padding:.5rem; }
-      .auth-tabs button.active{ background:var(--surface2); color:#fff; }
+      .auth-tabs button.active{ background:var(--surface2); color:var(--ink); }
       .field{ text-align:left; margin-bottom:.85rem; }
-      .field label{ display:block; font-weight:600; font-size:.88rem; margin-bottom:.35rem; color:#c9d2ee; }
+      .field label{ display:block; font-weight:600; font-size:.88rem; margin-bottom:.35rem; color:var(--ink); }
       .field input{ width:100%; padding:.65rem .8rem; border-radius:10px; border:1.5px solid var(--line); background:var(--bg2); min-height:2.7rem; }
       .field input:focus{ outline:none; border-color:#8a6d1f; } /* .48: soft gold, not the blue box */
-      .auth-err{ color:#ff9a9d; font-size:.9rem; min-height:1.2em; margin:.2rem 0 .6rem; text-align:left; }
+      .auth-err{ color:#d92d20; font-size:.9rem; min-height:1.2em; margin:.2rem 0 .6rem; text-align:left; }
       .auth-card .btn{ width:100%; }
       .auth-note{ color:var(--muted); font-size:.82rem; margin-top:1rem; line-height:1.5; }
       .auth-or{ display:flex; align-items:center; gap:.7rem; color:var(--muted); font-size:.8rem; margin:1rem 0; }
       .auth-or::before,.auth-or::after{ content:""; flex:1; height:1px; background:var(--line); }
       .btn-google{ width:100%; background:#fff; color:#1f2430; border-color:#d5d9e4; }
-      .btn-google:hover{ border-color:#fff; color:#1f2430; }
+      .btn-google:hover{ border-color:var(--muted); color:#1f2430; }
       .g-mark{ font-weight:900; color:#2f6fd6; }
       .link-btn{ background:none; border:0; color:var(--accent); font-weight:700; padding:.3rem; min-height:2rem; text-decoration:underline; text-underline-offset:3px; }
 
@@ -174,7 +177,7 @@
       .game-row{ display:grid; grid-template-columns:repeat(auto-fill,minmax(215px,1fr)); gap:.9rem; }
       .game-row[hidden]{ display:none; }
       .card{ cursor:pointer; }
-      .card:hover{ border-color:var(--muted); }
+      .card:hover{ border-color:var(--muted); box-shadow:var(--shadow); }
       .card-btns{ margin-top:auto; display:flex; gap:.5rem; }
       .card-btns .btn{ flex:1; }
       .game-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(215px,1fr)); gap:.9rem; }
@@ -185,7 +188,7 @@
       .friend-card .avatar-dot{ width:52px; height:52px; font-size:1.25rem; }
       .friend-card .fname{ font-weight:800; font-size:1rem; display:flex; align-items:center; gap:.4rem; flex-wrap:wrap; justify-content:center; }
       .friend-card .fstatus{ display:inline-flex; align-items:center; gap:.35rem; color:var(--muted); font-size:.88rem; font-weight:600; }
-      .friend-card .fplaying{ display:inline-flex; align-items:center; gap:.35rem; color:#6ee7a0; font-size:.88rem; font-weight:700; line-height:1.35; }
+      .friend-card .fplaying{ display:inline-flex; align-items:center; gap:.35rem; color:var(--green); font-size:.88rem; font-weight:700; line-height:1.35; }
       .friend-card .join-btn{ width:100%; margin-top:.15rem; }
       /* ---------- Home profile strip + friend circles ---------- */
       .home-profile{ display:flex; align-items:center; gap:1rem; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:.9rem 1.1rem; margin:1.6rem 0 0; cursor:pointer; width:100%; text-align:left; color:var(--ink); font-family:inherit; }
@@ -193,7 +196,7 @@
       .home-profile .hp-who{ flex:1; min-width:0; }
       .home-profile .hp-name{ font-weight:900; font-size:1.25rem; display:flex; align-items:center; gap:.4rem; flex-wrap:wrap; line-height:1.2; }
       .home-profile .hp-sub{ color:var(--muted); font-size:.92rem; margin-top:.2rem; display:flex; align-items:center; gap:.45rem; flex-wrap:wrap; }
-      .pfp-disc{ width:76px; height:76px; border-radius:50%; background:#fff; display:grid; place-items:center; overflow:hidden; flex:none; box-shadow:inset 0 -8px 16px rgba(10,15,30,.14), 0 4px 12px rgba(0,0,0,.3); position:relative; }
+      .pfp-disc{ width:76px; height:76px; border-radius:50%; background:#fff; border:1px solid var(--line); display:grid; place-items:center; overflow:hidden; flex:none; box-shadow:inset 0 -8px 16px rgba(16,24,40,.08), 0 4px 12px rgba(16,24,40,.18); position:relative; }
       .pfp-disc canvas{ width:100% !important; height:100% !important; display:block; }
       .pfp-disc img{ width:100%!important; height:100%!important; display:block; object-fit:cover; }
       .pfp-disc .avatar-dot{ width:100%; height:100%; font-size:1.7rem; }
@@ -210,10 +213,10 @@
       .friend-circle .pfp-disc{ width:68px; height:68px; }
       .friend-circle .fc-name{ font-weight:800; font-size:.9rem; line-height:1.2; overflow-wrap:anywhere; display:flex; align-items:center; gap:.3rem; flex-wrap:wrap; justify-content:center; }
       .friend-circle .fc-status{ font-size:.8rem; font-weight:600; color:var(--muted); line-height:1.3; overflow-wrap:anywhere; }
-      .friend-circle .fc-status.playing{ color:#6ee7a0; font-weight:700; }
+      .friend-circle .fc-status.playing{ color:var(--green); font-weight:700; }
       .friend-circle .fc-dot{ position:absolute; top:52px; left:calc(50% + 20px); width:15px; height:15px; border-radius:50%; background:#5b6b8c; border:2.5px solid var(--bg); z-index:2; }
       .friend-circle .fc-dot.on{ background:var(--green); box-shadow:0 0 6px rgba(34,197,94,.8); }
-      .friend-circle .fc-join{ position:absolute; top:20px; left:50%; transform:translateX(-50%); z-index:3; opacity:0; pointer-events:none; transition:opacity .15s; white-space:nowrap; box-shadow:0 4px 14px rgba(0,0,0,.45); }
+      .friend-circle .fc-join{ position:absolute; top:20px; left:50%; transform:translateX(-50%); z-index:3; opacity:0; pointer-events:none; transition:opacity .15s; white-space:nowrap; box-shadow:0 4px 14px rgba(16,24,40,.25); }
       .friend-circle:hover .fc-join, .friend-circle:focus-within .fc-join{ opacity:1; pointer-events:auto; }
       @media (hover:none){ .friend-circle .fc-join{ position:static; transform:none; opacity:1; pointer-events:auto; margin-top:.1rem; } }
       /* ---------- Communities ---------- */
@@ -226,7 +229,7 @@
       .comm-card .comm-by{ color:var(--muted); font-size:.82rem; }
       .comm-card .comm-desc{ color:var(--muted); font-size:.9rem; line-height:1.5; margin:0; flex:1; }
       .comm-card .comm-meta{ display:flex; align-items:center; gap:.6rem; flex-wrap:wrap; font-size:.88rem; font-weight:700; }
-      .joined-tag{ background:#0f2e1a; color:#6ee7a0; border:1px solid #1d5c36; font-size:.78rem; font-weight:800; padding:.16rem .55rem; border-radius:999px; }
+      .joined-tag{ background:#dcfce7; color:#15803d; border:1px solid #86efac; font-size:.78rem; font-weight:800; padding:.16rem .55rem; border-radius:999px; }
       .comm-members{ display:flex; flex-wrap:wrap; gap:.9rem .5rem; }
       .comm-member{ width:84px; display:flex; flex-direction:column; align-items:center; gap:.25rem; text-align:center; position:relative; background:none; border:0; color:var(--ink); font-family:inherit; cursor:pointer; padding:.2rem 0; border-radius:12px; }
       .comm-member:hover{ background:var(--bg2); }
@@ -237,9 +240,9 @@
       .comm-member .fc-dot.on{ background:var(--green); }
       .icon-pick{ display:flex; gap:.45rem; flex-wrap:wrap; }
       .icon-pick button{ width:46px; height:46px; border-radius:50%; border:2.5px solid var(--line); font-size:1.25rem; display:grid; place-items:center; padding:0; }
-      .icon-pick button.sel{ border-color:#fff; box-shadow:0 0 0 3px var(--accent); }
-      .playing-pill{ display:inline-flex; align-items:center; gap:.35rem; background:#0f2e1a; color:#6ee7a0; border:1px solid #1d5c36; font-size:.82rem; font-weight:800; padding:.22rem .6rem; border-radius:999px; }
-      .friend-here-tag{ display:inline-flex; align-items:center; gap:.3rem; background:#0f2e1a; color:#6ee7a0; border:1px solid #1d5c36; font-size:.78rem; font-weight:800; padding:.16rem .55rem; border-radius:999px; white-space:nowrap; }
+      .icon-pick button.sel{ border-color:var(--accent); box-shadow:0 0 0 3px var(--accent); }
+      .playing-pill{ display:inline-flex; align-items:center; gap:.35rem; background:#dcfce7; color:#15803d; border:1px solid #86efac; font-size:.82rem; font-weight:800; padding:.22rem .6rem; border-radius:999px; }
+      .friend-here-tag{ display:inline-flex; align-items:center; gap:.3rem; background:#dcfce7; color:#15803d; border:1px solid #86efac; font-size:.78rem; font-weight:800; padding:.16rem .55rem; border-radius:999px; white-space:nowrap; }
       /* ---------- Game detail ---------- */
       .detail-banner{ border-radius:16px; overflow:hidden; border:1px solid var(--line); margin:.8rem 0 1rem; }
       .detail-banner svg{ width:100%; height:auto; display:block; aspect-ratio:16/7; }
@@ -247,10 +250,10 @@
       .detail-head h1{ font-size:clamp(1.7rem,4vw,2.3rem); font-weight:900; line-height:1.1; }
       .detail-byline{ color:var(--muted); margin-top:.3rem; font-size:.98rem; }
       .detail-dates{ color:var(--muted); margin-top:.25rem; font-size:.88rem; font-weight:600; }
-      .detail-scroll-btn{ position:fixed; right:1.1rem; bottom:1.1rem; z-index:70; width:3rem; height:3rem; border-radius:50%; border:1px solid var(--line); background:var(--accent); color:#fff; font-size:1.35rem; font-weight:900; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.35); display:flex; align-items:center; justify-content:center; }
+      .detail-scroll-btn{ position:fixed; right:1.1rem; bottom:1.1rem; z-index:70; width:3rem; height:3rem; border-radius:50%; border:1px solid var(--line); background:var(--accent); color:#fff; font-size:1.35rem; font-weight:900; cursor:pointer; box-shadow:0 6px 18px rgba(16,24,40,.25); display:flex; align-items:center; justify-content:center; }
       .detail-scroll-btn:hover{ filter:brightness(1.12); }
       @media (max-width:700px){ .detail-scroll-btn{ bottom:4.8rem; } }
-      .detail-desc{ color:#c9d2ee; line-height:1.6; margin:.7rem 0 0; max-width:640px; }
+      .detail-desc{ color:var(--muted); line-height:1.6; margin:.7rem 0 0; max-width:640px; }
       .detail-meta{ display:flex; gap:1.1rem; flex-wrap:wrap; color:var(--muted); font-size:.92rem; margin-top:.7rem; font-weight:600; }
       .detail-actions{ background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:1rem; min-width:min(280px,100%); display:flex; flex-direction:column; gap:.6rem; }
       .detail-play{ font-size:1.15rem; padding:.85rem 1rem; width:100%; }
@@ -270,7 +273,7 @@
       .badge-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:.9rem; }
       .badge-card{ background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:1rem; display:flex; gap:.8rem; align-items:flex-start; }
       .badge-card.locked{ opacity:.62; }
-      .badge-ico{ width:46px; height:46px; border-radius:50%; display:grid; place-items:center; font-size:1.3rem; flex:none; background:#2a2110; border:2px solid #8a6d1f; }
+      .badge-ico{ width:46px; height:46px; border-radius:50%; display:grid; place-items:center; font-size:1.3rem; flex:none; background:#fef3c7; border:2px solid #d9a406; }
       .badge-card.locked .badge-ico{ background:var(--bg2); border-color:var(--line); filter:grayscale(1); }
       .badge-card h3{ font-size:.96rem; }
       .badge-card p{ margin:.2rem 0 0; color:var(--muted); font-size:.85rem; line-height:1.45; }
@@ -287,7 +290,7 @@
       /* ---------- Avatar ---------- */
       .avatar-layout{ display:grid; grid-template-columns:340px 1fr; gap:1.2rem; align-items:start; }
       .avatar-stage{ background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:1.4rem 1rem 1.1rem; text-align:center; }
-      .stage-disc{ width:250px; height:250px; max-width:78vw; aspect-ratio:1; margin:0 auto; background:#fff; border-radius:50%; display:grid; place-items:center; box-shadow:inset 0 -14px 30px rgba(10,15,30,.14), 0 10px 24px rgba(0,0,0,.35); overflow:hidden; }
+      .stage-disc{ width:250px; height:250px; max-width:78vw; aspect-ratio:1; margin:0 auto; background:#fff; border:1px solid var(--line); border-radius:50%; display:grid; place-items:center; box-shadow:inset 0 -14px 30px rgba(16,24,40,.08), 0 10px 24px rgba(16,24,40,.20); overflow:hidden; }
       .stage-disc canvas{ width:100% !important; height:100% !important; display:block; }
       .avatar-stage .who{ margin-top:.9rem; font-weight:800; font-size:1.05rem; }
       .avatar-stage .wearing{ color:var(--muted); font-size:.88rem; margin-top:.15rem; }
@@ -297,10 +300,10 @@
       .tabs button.active{ background:var(--accent); border-color:var(--accent-dark); color:#fff; }
       .part-btns{ display:flex; gap:.4rem; flex-wrap:wrap; margin-bottom:.9rem; }
       .part-btns button{ background:transparent; border:1.5px solid var(--line); color:var(--muted); font-weight:600; padding:.35rem .8rem; border-radius:8px; min-height:2.1rem; }
-      .part-btns button.active{ color:#fff; border-color:var(--gold); background:#2a2110; }
+      .part-btns button.active{ color:#8a6d1f; border-color:var(--gold); background:#fef3c7; }
       .swatches{ display:grid; grid-template-columns:repeat(auto-fill,44px); gap:.5rem; }
-      .swatch{ width:44px; height:44px; border-radius:10px; border:2.5px solid rgba(255,255,255,.14); padding:0; min-height:44px; }
-      .swatch.sel{ border-color:#fff; box-shadow:0 0 0 3px var(--accent); }
+      .swatch{ width:44px; height:44px; border-radius:10px; border:2.5px solid rgba(16,24,40,.18); padding:0; min-height:44px; }
+      .swatch.sel{ border-color:var(--ink); box-shadow:0 0 0 3px var(--accent); }
       .face-grid,.hat-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(104px,1fr)); gap:.7rem; }
       .pick-card{ background:var(--bg2); border:1.5px solid var(--line); border-radius:12px; padding:.7rem .5rem .6rem; text-align:center; color:var(--ink); display:flex; flex-direction:column; align-items:center; gap:.35rem; }
       .pick-card.sel{ border-color:var(--gold); }
@@ -322,7 +325,7 @@
       /* face builder (Faces tab) */
       .face-builder{ background:var(--bg2); border:1.5px solid var(--line); border-radius:14px; padding:1rem 1rem .9rem; margin-bottom:1.1rem; }
       .fb-top{ display:flex; gap:1rem; align-items:center; margin-bottom:.8rem; }
-      .fb-top canvas{ width:92px; height:92px; border-radius:16px; flex:none; box-shadow:0 4px 12px rgba(0,0,0,.35); }
+      .fb-top canvas{ width:92px; height:92px; border-radius:16px; flex:none; box-shadow:0 4px 12px rgba(16,24,40,.25); }
       .fb-top p{ color:var(--muted); font-size:.92rem; line-height:1.55; margin:0; }
       .fb-row{ display:flex; gap:.6rem; align-items:flex-start; margin:.5rem 0; }
       .fb-label{ font-weight:800; font-size:.88rem; width:4.2rem; flex:none; padding-top:.42rem; }
@@ -332,7 +335,7 @@
       .fb-state{ color:var(--green); font-weight:700; font-size:.88rem; margin:.7rem 0 0; }
 
       /* ---------- Shop ---------- */
-      .shop-balance{ display:inline-flex; align-items:center; gap:.5rem; background:#2a2110; border:1.5px solid #8a6d1f; color:var(--gold-ink); font-weight:800; padding:.5rem 1rem; border-radius:999px; font-size:1rem; }
+      .shop-balance{ display:inline-flex; align-items:center; gap:.5rem; background:#fef3c7; border:1.5px solid #d9a406; color:var(--gold-ink); font-weight:800; padding:.5rem 1rem; border-radius:999px; font-size:1rem; }
       .shop-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(158px,1fr)); gap:.8rem; }
       .shop-card{ background:var(--surface); border:1.5px solid var(--line); border-radius:14px; padding:1rem .75rem .85rem; text-align:center; display:flex; flex-direction:column; align-items:center; gap:.35rem; }
       .shop-card.equipped{ border-color:var(--gold); box-shadow:0 0 0 1px var(--gold); }
@@ -342,7 +345,7 @@
       .shop-card .pr{ color:var(--gold-ink); font-weight:700; font-size:.9rem; display:inline-flex; align-items:center; gap:.35rem; }
       .shop-card .pr .coin-ico{ width:14px; height:14px; }
       .shop-card .own-label{ color:var(--green); font-weight:700; font-size:.84rem; }
-      .shop-card .afford-msg{ color:#ffb3b5; font-size:.8rem; line-height:1.45; margin:0; }
+      .shop-card .afford-msg{ color:#d92d20; font-size:.8rem; line-height:1.45; margin:0; }
       .shop-card .btn{ width:100%; margin-top:auto; }
       .gear-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(104px,1fr)); gap:.7rem; }
       .gear-grid .pick-card .art{ width:52px; height:52px; }
@@ -354,16 +357,16 @@
       .place-card h3{ font-size:1.02rem; }
       .place-card .meta{ color:var(--muted); font-size:.85rem; }
       .place-card .row-btns{ display:flex; gap:.45rem; margin-top:.6rem; flex-wrap:wrap; }
-      .badge-pub{ display:inline-block; background:#0f2e1a; color:#6ee7a0; border:1px solid #1d5c36; font-size:.72rem; font-weight:800; letter-spacing:.06em; padding:.14rem .5rem; border-radius:999px; text-transform:uppercase; }
+      .badge-pub{ display:inline-block; background:#dcfce7; color:#15803d; border:1px solid #86efac; font-size:.72rem; font-weight:800; letter-spacing:.06em; padding:.14rem .5rem; border-radius:999px; text-transform:uppercase; }
 
       /* ---------- Editor ---------- */
       .editor-wrap{ display:flex; flex-direction:column; height:100dvh; background:var(--bg); }
       .ed-top{ display:flex; align-items:center; gap:.6rem; padding:.5rem .8rem; background:var(--header-bg); border-bottom:1px solid var(--line); flex-wrap:wrap; }
       .file-menu-wrap{ position:relative; }
-      .file-menu{ position:absolute; right:0; top:calc(100% + 6px); z-index:70; min-width:190px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:.35rem; box-shadow:0 14px 34px rgba(0,0,0,.35); display:flex; flex-direction:column; gap:2px; }
+      .file-menu{ position:absolute; right:0; top:calc(100% + 6px); z-index:70; min-width:190px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:.35rem; box-shadow:0 14px 34px rgba(16,24,40,.20); display:flex; flex-direction:column; gap:2px; }
       .file-menu button{ background:none; border:none; color:var(--ink); text-align:left; font:inherit; font-weight:600; padding:.5rem .65rem; border-radius:8px; cursor:pointer; min-height:2.4rem; }
       .file-menu button:hover{ background:var(--bg2); }
-      .file-menu button.danger{ color:#e5484d; }
+      .file-menu button.danger{ color:#d92d20; }
       .ed-top input{ background:var(--bg2); border:1.5px solid var(--line); border-radius:9px; padding:.45rem .7rem; font-weight:700; min-height:2.4rem; width:min(240px,48vw); }
       .parts-count{ color:var(--muted); font-weight:700; font-size:.9rem; }
       .ed-main{ flex:1; display:grid; grid-template-columns:172px 1fr 218px; min-height:0; }
@@ -373,7 +376,7 @@
       .palette{ display:grid; grid-template-columns:1fr 1fr; gap:.45rem; }
       .pal-btn{ display:flex; flex-direction:column; align-items:center; gap:.3rem; background:var(--bg2); border:1.5px solid var(--line); border-radius:10px; padding:.55rem .2rem .45rem; color:var(--ink); font-weight:600; font-size:.8rem; min-height:3.4rem; }
       .pal-btn:hover{ border-color:var(--accent); }
-      .pal-chip{ width:22px; height:22px; border-radius:6px; border:1px solid rgba(255,255,255,.25); }
+      .pal-chip{ width:22px; height:22px; border-radius:6px; border:1px solid rgba(16,24,40,.20); }
       .tb-ico{ font-size:1.35rem; line-height:1; }
       .tb-cat{ font-size:.78rem; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin:.85rem 0 .45rem; }
       .tb-list-row{ display:flex; gap:.45rem; align-items:center; justify-content:space-between; background:var(--panel2); border:1px solid var(--line); border-radius:10px; padding:.45rem .6rem; margin-bottom:.4rem; font-size:.88rem; }
@@ -414,8 +417,8 @@
       .nudge-grid button:hover,.mini-btn:hover{ border-color:var(--accent); }
       .side-label{ font-size:.8rem; color:var(--muted); font-weight:700; margin:.7rem 0 .35rem; }
       .ed-colors{ display:grid; grid-template-columns:repeat(6,1fr); gap:.35rem; }
-      .ed-colors button{ height:26px; min-height:26px; border-radius:6px; border:2px solid rgba(255,255,255,.15); padding:0; }
-      .ed-colors button.sel{ border-color:#fff; }
+      .ed-colors button{ height:26px; min-height:26px; border-radius:6px; border:2px solid rgba(16,24,40,.18); padding:0; }
+      .ed-colors button.sel{ border-color:var(--ink); }
       .scale-row{ display:grid; grid-template-columns:1fr 1fr; gap:.35rem; }
       .side-btns{ display:grid; gap:.4rem; margin-top:.8rem; }
 
@@ -473,7 +476,7 @@
       .emote-wheel-wrap{ position:relative; }
       .emote-wheel{ position:relative; border-radius:50%; max-width:88vmin; max-height:88vmin; }
       .emote-wheel button{ position:absolute; width:clamp(34px, 8.5vmin, 46px); height:clamp(34px, 8.5vmin, 46px); min-height:0; border-radius:50%; border:2px solid rgba(255,255,255,.35); background:rgba(13,20,40,.92); color:#fff; font-size:clamp(1rem, 3.2vmin, 1.25rem); cursor:pointer; transform:translate(-50%,-50%); padding:0; }
-      .emote-wheel button:hover{ border-color:var(--gold); background:var(--gold); }
+      .emote-wheel button:hover{ border-color:var(--gold); background:var(--gold); color:#231a00; }
       .emote-wheel-center{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); text-align:center; color:#fff; font-weight:800; font-size:clamp(.8rem, 2.6vmin, .95rem); pointer-events:none; max-width:clamp(84px, 26vmin, 120px); }
       /* .36: wheel pages of 6 — rectangular gold arrows under the ring,
          deliberately unlike the round emote buttons; navigation only */
@@ -551,7 +554,7 @@
       .shop-card .made-tag{ background:#31456f; color:#bcd2ff; font-size:.62rem; font-weight:800; letter-spacing:.05em; padding:.1rem .4rem; border-radius:4px; }
       .creator-card{ width:min(620px,100%); text-align:left; }
       .creator-card h3{ font-size:1.25rem; font-weight:900; }
-      .cr-label{ font-weight:700; font-size:.9rem; color:#c9d2ee; margin:.95rem 0 .45rem; }
+      .cr-label{ font-weight:700; font-size:.9rem; color:var(--muted); margin:.95rem 0 .45rem; }
       .creator-card input[type="file"]{ width:100%; padding:.55rem .7rem; border-radius:10px; border:1.5px solid var(--line); background:var(--bg2); min-height:2.7rem; }
       .sales-line{ display:flex; justify-content:space-between; gap:1rem; padding:.45rem 0; border-bottom:1px solid var(--line); font-size:.92rem; }
       .sales-line:last-child{ border-bottom:0; }
@@ -572,10 +575,10 @@
       .dmg-flash.show{ opacity:1; transition:opacity .05s; }
       .scoreboard{ position:absolute; top:4.3rem; right:.7rem; z-index:6; background:rgba(4,6,13,.66); border:1px solid rgba(255,255,255,.16); border-radius:12px; padding:.55rem .75rem; color:#fff; font-size:.86rem; min-width:168px; pointer-events:none; }
       .scoreboard .sb-head{ font-weight:900; display:flex; justify-content:space-between; gap:1.2rem; margin-bottom:.3rem; }
-      .scoreboard .sb-head .sb-time{ color:var(--gold-ink); }
+      .scoreboard .sb-head .sb-time{ color:#ffe08a; }
       .sb-row{ display:flex; justify-content:space-between; gap:1.2rem; padding:.12rem 0; color:#dbe2f5; }
       .sb-row.you{ color:#fff; font-weight:800; }
-      .sb-row .sb-k{ color:var(--gold-ink); font-weight:800; }
+      .sb-row .sb-k{ color:#ffe08a; font-weight:800; }
       .arena-msg{ position:absolute; top:21%; left:50%; transform:translateX(-50%); z-index:7; background:rgba(4,6,13,.78); border:1.5px solid var(--gold); color:#fff; font-weight:900; font-size:1.15rem; border-radius:14px; padding:.8rem 1.3rem; text-align:center; width:max-content; max-width:92vw; pointer-events:none; }
       .arena-bottom{ position:absolute; left:50%; bottom:4.4rem; transform:translateX(-50%); z-index:6; display:flex; align-items:center; gap:1.1rem; pointer-events:none; }
       .hp-wrap{ display:flex; align-items:center; gap:.5rem; background:rgba(4,6,13,.66); border:1px solid rgba(255,255,255,.16); padding:.45rem .7rem; border-radius:999px; color:#fff; }
@@ -615,7 +618,7 @@
       .hp-fill{ height:100%; width:100%; background:var(--green); border-radius:999px; transition:width .15s ease; }
       .hp-fill.low{ background:var(--red); }
       .ammo-box{ background:rgba(4,6,13,.66); border:1px solid rgba(255,255,255,.16); padding:.45rem .8rem; border-radius:999px; color:#fff; font-weight:900; font-size:1.05rem; display:flex; gap:.6rem; align-items:center; }
-      .reload-note{ color:var(--gold-ink); font-size:.78rem; letter-spacing:.07em; }
+      .reload-note{ color:#ffd34d; font-size:.78rem; letter-spacing:.07em; }
       #btnShoot{ display:none; }
       .play-wrap.touch #btnShoot{ display:block; position:absolute; right:.9rem; bottom:10.2rem; z-index:6; border-radius:999px; padding:.8rem 1.1rem; }
       /* ---------- Murder Mystery ---------- */
@@ -661,9 +664,9 @@
       /* ---------- Steal an Egg ---------- */
       .egg-hud{ position:absolute; top:4.3rem; right:.7rem; z-index:6; display:flex; flex-direction:column; gap:.45rem; align-items:flex-end; max-width:calc(100vw - 1.4rem); }
       .egg-stats{ background:rgba(4,6,13,.66); border:1px solid rgba(255,255,255,.16); border-radius:12px; padding:.5rem .75rem; color:#fff; font-size:.88rem; display:flex; gap:.9rem; flex-wrap:wrap; justify-content:flex-end; }
-      .egg-stats b{ color:var(--gold-ink); }
+      .egg-stats b{ color:#ffe08a; }
       .egg-btns{ display:flex; gap:.4rem; flex-wrap:wrap; justify-content:flex-end; }
-      .egg-btns .btn{ box-shadow:0 2px 8px rgba(0,0,0,.35); }
+      .egg-btns .btn{ box-shadow:0 2px 8px rgba(16,24,40,.18); }
       .egg-carry{ position:absolute; top:15%; left:50%; transform:translateX(-50%); z-index:7; background:rgba(4,6,13,.82); border:1.5px solid var(--gold); color:#fff; font-weight:800; border-radius:999px; padding:.5rem 1.1rem; pointer-events:none; text-align:center; max-width:92vw; }
       .egg-panel{ position:absolute; inset:0; z-index:9; display:grid; place-items:center; background:rgba(3,5,11,.55); padding:.8rem; }
       .egg-card{ background:var(--surface); border:1px solid var(--line); border-radius:18px; width:min(580px,100%); max-height:88%; display:flex; flex-direction:column; box-shadow:var(--shadow); position:relative; overflow:hidden; }
@@ -674,7 +677,7 @@
       .egg-tabs button{ border:1.5px solid var(--line); background:var(--bg2); color:var(--ink); font-weight:700; font-size:.88rem; padding:.45rem .85rem; border-radius:999px; min-height:2.3rem; cursor:pointer; font-family:inherit; }
       .egg-tabs button.active{ background:var(--gold); border-color:var(--gold); color:#231a00; }
       .egg-body{ overflow-y:auto; padding:.2rem 1.2rem 1.2rem; }
-      .egg-sec{ font-weight:800; font-size:.95rem; margin:1rem 0 .5rem; color:#c9d2ee; }
+      .egg-sec{ font-weight:800; font-size:.95rem; margin:1rem 0 .5rem; color:var(--muted); }
       .egg-sec:first-child{ margin-top:.2rem; }
       .egg-row{ display:flex; align-items:center; gap:.7rem; padding:.55rem .7rem; border:1px solid var(--line); border-radius:12px; margin-bottom:.45rem; background:var(--bg2); flex-wrap:wrap; }
       .egg-row .grow{ flex:1; min-width:120px; }
@@ -693,19 +696,19 @@
       .lb-row .amt{ font-weight:900; color:var(--gold-ink); white-space:nowrap; }
       /* ---------- Super Hero Tycoon ---------- */
       .tyc-board{ background:rgba(4,6,13,.66); border:1px solid rgba(255,255,255,.16); border-radius:12px; padding:.5rem .75rem; color:#fff; font-size:.84rem; min-width:190px; pointer-events:none; }
-      .tyc-board .tb-head{ font-weight:900; margin-bottom:.25rem; color:var(--gold-ink); }
+      .tyc-board .tb-head{ font-weight:900; margin-bottom:.25rem; color:#ffe08a; }
       .tyc-board .tb-row{ display:flex; justify-content:space-between; gap:1rem; padding:.08rem 0; }
-      .tyc-board .tb-row.you{ color:var(--gold-ink); font-weight:800; }
+      .tyc-board .tb-row.you{ color:#ffe08a; font-weight:800; }
       .tyc-board .tb-row .tb-amt{ font-weight:800; white-space:nowrap; }
       @media (max-width:640px){ .tyc-board{ min-width:0; font-size:.76rem; padding:.4rem .55rem; } }
       .egg-select{ width:100%; padding:.55rem .7rem; border-radius:10px; border:1.5px solid var(--line); background:var(--bg2); color:var(--ink); font-family:inherit; font-size:.93rem; min-height:2.7rem; margin-bottom:.6rem; }
-      .egg-field-label{ font-weight:700; font-size:.85rem; color:#c9d2ee; margin:.4rem 0 .3rem; }
+      .egg-field-label{ font-weight:700; font-size:.85rem; color:var(--muted); margin:.4rem 0 .3rem; }
       @media (max-width:640px){ .egg-hud{ top:3.9rem; } .egg-stats{ font-size:.8rem; gap:.55rem; } }
       /* .45 Impress Your Dad HUD: jobs list + work bar ride in the egg-hud column */
       .dad-jobs{ background:rgba(4,6,13,.66); border:1px solid rgba(255,255,255,.16); border-radius:12px; padding:.5rem .75rem; color:#fff; font-size:.86rem; min-width:216px; max-width:82vw; }
       .dad-jobs .dj-head{ font-weight:900; margin-bottom:.25rem; }
       .dad-job{ display:flex; justify-content:space-between; align-items:baseline; gap:1rem; padding:.12rem 0; }
-      .dad-job .jt{ color:var(--gold-ink); font-weight:800; font-variant-numeric:tabular-nums; }
+      .dad-job .jt{ color:#ffe08a; font-weight:800; font-variant-numeric:tabular-nums; }
       .dad-job .jp{ color:#bcd2ff; font-weight:700; font-size:.8rem; }
       .dad-work{ background:rgba(4,6,13,.66); border:1px solid rgba(255,255,255,.16); border-radius:12px; padding:.5rem .75rem; color:#fff; font-size:.84rem; font-weight:700; display:flex; align-items:center; gap:.6rem; }
       .dad-prompt{ background:rgba(90,64,4,.88); border:2px solid var(--gold); border-radius:12px; padding:.55rem .8rem; color:#ffe9ad; font-size:.95rem; font-weight:900; text-align:center; animation:dadPromptPulse 1s ease-in-out infinite alternate; }
@@ -811,7 +814,7 @@
         .nav{ position:fixed; left:0; right:0; bottom:0; z-index:80; flex-wrap:nowrap; gap:.15rem;
           background:var(--header-bg); border-top:1px solid var(--line);
           padding:.35rem max(.4rem, env(safe-area-inset-right)) calc(.35rem + env(safe-area-inset-bottom, 0px)) max(.4rem, env(safe-area-inset-left));
-          box-shadow:0 -8px 22px rgba(0,0,0,.4); }
+          box-shadow:0 -8px 22px rgba(16,24,40,.18); }
         .nav button{ flex:1 1 0; min-width:0; font-size:.72rem; font-weight:700; padding:.55rem .02rem; min-height:3rem; white-space:nowrap; border-radius:8px; }
 
         /* Home */
@@ -917,6 +920,54 @@
         main{ padding-top:1.6rem; }
         .game-row, .game-grid{ gap:1rem; }
       }
+      /* .62 W2 nav — collapsible sidebar + new-view helpers. Uses only
+         existing CSS variables; W1 owns the theme. */
+      #sideNav62{ position:fixed; top:0; left:0; bottom:0; width:232px; z-index:70;
+        background:var(--header-bg); border-right:1px solid var(--line);
+        display:flex; flex-direction:column; gap:.15rem; padding:.7rem .6rem;
+        overflow-y:auto; overflow-x:hidden; }
+      #sideNav62 .side-logo{ display:flex; align-items:center; gap:.6rem; background:none; border:0; padding:.35rem .4rem .7rem; }
+      #sideNav62 .side-sec{ color:var(--muted); font-size:.72rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; padding:.5rem .7rem .25rem; }
+      #sideNav62 .side-link{ display:flex; align-items:center; gap:.65rem; width:100%; background:transparent; border:0; color:var(--ink); font-weight:700; font-size:.95rem; padding:.6rem .7rem; border-radius:10px; min-height:2.75rem; text-align:left; }
+      #sideNav62 .side-link:hover{ background:var(--surface2); }
+      #sideNav62 .side-link.active{ background:var(--accent); color:var(--ink); }
+      #sideNav62 .side-collapse{ margin-top:auto; background:transparent; border:1px solid var(--line); color:var(--muted); font-weight:700; border-radius:10px; padding:.55rem .7rem; min-height:2.6rem; }
+      #sideNav62 .side-collapse:hover{ background:var(--surface2); color:var(--ink); }
+      body.side62-collapsed #sideNav62{ width:64px; }
+      body.side62-collapsed #sideNav62 .side-label, body.side62-collapsed #sideNav62 .side-sec, body.side62-collapsed #sideNav62 .side-logo .logo-word, body.side62-collapsed #sideNav62 .side-collapse{ display:none; }
+      body.side62-collapsed #sideNav62 .side-link{ justify-content:center; padding:.6rem .2rem; }
+      body.side62-collapsed #sideNav62 .side-logo{ justify-content:center; padding:.35rem 0 .7rem; }
+      #appShell .topbar, #appShell main{ margin-left:232px; }
+      body.side62-collapsed #appShell .topbar, body.side62-collapsed #appShell main{ margin-left:64px; }
+      .lb-row62{ display:flex; align-items:center; gap:.7rem; padding:.5rem .2rem; border-bottom:1px solid var(--line); }
+      .lb-row62:last-child{ border-bottom:0; }
+      .lb-rank62{ font-weight:900; color:var(--muted); min-width:1.6rem; }
+      .lb-name62{ flex:1; min-width:0; overflow-wrap:break-word; font-weight:700; }
+      .lb-val62{ color:var(--muted); font-weight:700; white-space:nowrap; }
+      #lbGames62 h3, #lbPlayers62 h3, #badgesAll62 h3, #badgesEarned62 h3, #creatorEarn62 h3{ margin:1rem 0 .3rem; }
+      #lbGames62 h3:first-child, #lbPlayers62 h3:first-child{ margin-top:0; }
+      @media (max-width:700px){
+        #appShell .topbar, #appShell main{ margin-left:0; }
+        #sideNav62{ width:min(280px, 84vw); transform:translateX(-105%); transition:transform .2s ease; z-index:90; box-shadow:var(--shadow); }
+        body.side62-drawer-open #sideNav62{ transform:none; }
+        #sideNav62 .side-collapse{ display:none; }
+      }
+      /* .62 W3 discover + homepage sections — existing CSS variables only,
+         no hardcoded colors (W1 owns the theme) */
+      .w3-search-bar{ display:flex; gap:.6rem; flex-wrap:wrap; margin:1.2rem 0 0; }
+      .w3-search-bar input{ flex:1; min-width:200px; padding:.6rem .8rem; border-radius:10px; border:1.5px solid var(--line); background:var(--bg2); color:var(--ink); min-height:2.7rem; }
+      .w3-search-bar select{ padding:.6rem .8rem; border-radius:10px; border:1.5px solid var(--line); background:var(--bg2); color:var(--ink); min-height:2.7rem; }
+      .w3-search-bar input:focus, .w3-search-bar select:focus{ outline:none; border-color:var(--gold); }
+      #discCats62{ display:flex; flex-wrap:wrap; gap:.5rem; margin:1rem 0 .4rem; }
+      .w3-dev-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(215px,1fr)); gap:.9rem; }
+      .w3-dev-card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:1rem; display:flex; flex-direction:column; gap:.3rem; }
+      .w3-dev-card span{ color:var(--muted); font-size:.9rem; font-weight:700; }
+      .w3-daily{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:1rem 1.1rem; display:flex; gap:1rem; align-items:flex-start; flex-wrap:wrap; }
+      .w3-daily-num{ font-size:1.5rem; font-weight:900; white-space:nowrap; }
+      .w3-daily-txt{ flex:1; min-width:220px; line-height:1.55; }
+      .w3-note{ color:var(--muted); font-size:.9rem; }
+      .card-btns [data-act="fav"].w3-fav-on{ border-color:var(--gold); color:var(--gold-ink); }
+      @media (max-width:700px){ .w3-search-bar{ flex-direction:column; } .w3-search-bar input, .w3-search-bar select{ width:100%; } }
     </style>
   </head>
   <body>
@@ -962,7 +1013,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.61</p>
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.62</p>
         </div>
       </div>
     </section>
@@ -972,6 +1023,7 @@
       <header class="topbar">
         <div class="topbar-in">
           <div class="top-left">
+            <button class="btn btn-ghost sm" id="btnSideNav62" type="button" aria-label="Navigation menu" aria-expanded="true">☰</button>
             <button class="logo-btn" id="logoHome" type="button" aria-label="Blox home">
               <span class="logo-mark" aria-hidden="true"></span>
               <span class="logo-word">BLOX</span>
@@ -1001,6 +1053,29 @@
           </div>
         </div>
       </header>
+
+      <aside id="sideNav62" aria-label="Site navigation">
+        <button class="side-logo" type="button" data-nav62="home" aria-label="Blox home"><span class="logo-mark" aria-hidden="true"></span><span class="logo-word">BLOX</span></button>
+        <div class="side-sec">Menu</div>
+        <button class="side-link" type="button" data-nav62="home"><span aria-hidden="true">🏠</span><span class="side-label">Home</span></button>
+        <button class="side-link" type="button" data-nav62="discover"><span aria-hidden="true">🔍</span><span class="side-label">Discover</span></button>
+        <button class="side-link" type="button" data-nav62="games"><span aria-hidden="true">🎮</span><span class="side-label">Games</span></button>
+        <button class="side-link" type="button" data-nav62="shop"><span aria-hidden="true">🛍️</span><span class="side-label">Marketplace</span></button>
+        <button class="side-link" type="button" data-nav62="avatar"><span aria-hidden="true">😀</span><span class="side-label">Avatar</span></button>
+        <button class="side-link" type="button" data-nav62="inventory"><span aria-hidden="true">🎒</span><span class="side-label">Inventory</span></button>
+        <button class="side-link" type="button" data-nav62="friends"><span aria-hidden="true">👥</span><span class="side-label">Friends</span></button>
+        <button class="side-link" type="button" data-nav62="messages"><span aria-hidden="true">💬</span><span class="side-label">Messages</span></button>
+        <button class="side-link" type="button" data-nav62="communities"><span aria-hidden="true">🏘️</span><span class="side-label">Groups</span></button>
+        <button class="side-link" type="button" data-nav62="events"><span aria-hidden="true">📅</span><span class="side-label">Events</span></button>
+        <button class="side-link" type="button" data-nav62="trading"><span aria-hidden="true">🔄</span><span class="side-label">Trading</span></button>
+        <button class="side-link" type="button" data-nav62="leaderboards"><span aria-hidden="true">🏆</span><span class="side-label">Leaderboards</span></button>
+        <button class="side-link" type="button" data-nav62="badges"><span aria-hidden="true">🏅</span><span class="side-label">Badges</span></button>
+        <button class="side-link" type="button" data-nav62="studio"><span aria-hidden="true">🛠️</span><span class="side-label">Studio</span></button>
+        <button class="side-link" type="button" data-nav62="creator"><span aria-hidden="true">📊</span><span class="side-label">Creator Dashboard</span></button>
+        <button class="side-link" type="button" data-nav62="profile"><span aria-hidden="true">👤</span><span class="side-label">Profile</span></button>
+        <button class="side-link" type="button" data-nav62="settings"><span aria-hidden="true">⚙️</span><span class="side-label">Settings</span></button>
+        <button class="side-collapse" id="btnSideCollapse62" type="button">◀ Collapse</button>
+      </aside>
 
       <main>
         <!-- ======================= MODERATION NOTICE (.36) ======================= -->
@@ -1040,8 +1115,61 @@
             <div class="empty-note" id="homeFriendsEmpty" hidden>No friends yet — add some on the Friends page<br><button class="btn btn-blue" id="btnHomeFriends" type="button" style="margin-top:.7rem">Go to Friends page</button></div>
           </div>
 
-          <div class="section-head"><h2>Popular games</h2><p>Most played first</p></div>
+          <div class="w3-search-bar"><input id="homeSearch62" type="search" placeholder="Search games by name or description…" aria-label="Search games"><select id="homeCat62" aria-label="Filter by category"><option>All</option><option>Simulator</option><option>Tycoon</option><option>Roleplay</option><option>Horror</option><option>Adventure</option><option>Fighting</option><option>Obby</option><option>Racing</option><option>Building</option><option>Survival</option><option>RPG</option><option>Sandbox</option><option>Story Games</option></select></div>
+          <div id="homeSearchWrap62" hidden>
+            <div class="section-head"><h2>Search results</h2><p id="homeSearchCount62"></p></div>
+            <div class="game-row" id="homeSearchRow62"></div>
+          </div>
+
+          <div class="section-head"><h2>Continue Playing</h2><p>Your recently played games, newest first</p></div>
+          <div class="game-row" id="continueRow62"></div>
+          <p class="empty-note" id="continueEmpty62" hidden>Nothing played yet — play a game and it will show up here.</p>
+
+          <div class="section-head"><h2>Your Favorites</h2><p>Games you starred with ☆ Favorite</p></div>
+          <div class="game-row" id="favRow62"></div>
+          <p class="empty-note" id="favEmpty62" hidden>No favorites yet — tap ☆ Favorite on any game card.</p>
+
+          <div class="section-head"><h2>Recommended For You</h2><p id="recoSub62">Based on games you liked, favorited and played</p></div>
+          <div class="game-row" id="recoRow62"></div>
+          <p class="empty-note" id="recoEmpty62" hidden>Like or favorite a game to get personal picks.</p>
+
+          <div class="section-head"><h2>Popular games</h2><p>Most liked first <button class="btn btn-blue sm" id="btnDiscover62" type="button">See all in Discover →</button></p></div>
           <div class="game-row" id="popularRow"></div>
+
+          <div class="section-head"><h2>Trending</h2><p>Most likes per day since release</p></div>
+          <div class="game-row" id="trendingRow62"></div>
+          <p class="empty-note" id="trendingEmpty62" hidden>No trending games yet.</p>
+
+          <div class="section-head"><h2>Most Played</h2><p>Your most-played games, ranked by your play counts</p></div>
+          <div class="game-row" id="mostPlayedRow62"></div>
+          <p class="empty-note" id="mostPlayedEmpty62" hidden>No plays yet — your most-played games will appear here.</p>
+
+          <div class="section-head"><h2>Recently Updated</h2><p>Newest updates first</p></div>
+          <div class="game-row" id="updatedRow62"></div>
+          <p class="empty-note" id="updatedEmpty62" hidden>No games yet.</p>
+
+          <div class="section-head"><h2>New Releases</h2><p>Newest games first</p></div>
+          <div class="game-row" id="newRow62"></div>
+          <p class="empty-note" id="newEmpty62" hidden>No games yet.</p>
+
+          <div class="section-head"><h2>Featured Experiences</h2><p>Most-liked games, plus staff picks from published games</p></div>
+          <div class="game-row" id="featuredRow62"></div>
+          <p class="empty-note" id="featuredEmpty62" hidden>No featured games yet.</p>
+
+          <div class="section-head"><h2>Games Your Friends Play</h2><p>What your friends are playing now, and what they play most</p></div>
+          <div class="game-row" id="friendsPlayRow62"></div>
+          <p class="empty-note" id="friendsPlayEmpty62" hidden>No friend play data yet — it shows up once your friends play and their profiles load.</p>
+          <p class="w3-note" id="friendsPlayNote62"></p>
+
+          <div class="section-head"><h2>Featured Developers</h2><p>Real authors, with their real game counts</p></div>
+          <div class="w3-dev-grid" id="devsRow62"></div>
+          <p class="empty-note" id="devsEmpty62" hidden>No developers yet.</p>
+
+          <div class="section-head"><h2>Daily Rewards</h2><p>Your visit streak — reward claiming arrives in a later round</p></div>
+          <div id="dailyRow62"></div>
+
+          <div class="section-head"><h2>Upcoming Events</h2><p>What is coming up on Blox</p></div>
+          <p class="empty-note">No events scheduled yet. <button class="btn btn-blue sm" id="btnEventsDiscover62" type="button">Browse games in Discover →</button></p>
 
           <div class="section-head"><h2>Published games</h2><p>Least played first</p></div>
           <div class="game-row" id="publishedRow"></div>
@@ -1538,7 +1666,7 @@
           <div class="place-grid" id="placeList"></div>
         </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.61</span></footer>
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.62</span></footer>
     </div>
 
     <!-- ======================= EDITOR ======================= -->
@@ -1663,6 +1791,67 @@
           </aside>
         </div>
       </div>
+    </section>
+
+    <!-- ======================= DISCOVER (.62 W2 shell — content is W3) ======================= -->
+    <section id="view-discover" class="view">
+      <div class="section-head"><h2>Discover</h2><p>Find your next favorite game</p></div>
+      <div id="discoverHost62"><p class="empty-note">Discover is part of this update — search, categories and favorites land here.</p></div>
+    </section>
+
+    <!-- ======================= GAMES (.62 W2) ======================= -->
+    <section id="view-games" class="view">
+      <div class="section-head"><h2>Games</h2><p>Every game on Blox — built-ins and player-made</p></div>
+      <input id="gamesFilter62" type="search" placeholder="Search games by name or creator…" aria-label="Search games" style="width:100%;max-width:420px;margin-bottom:.8rem">
+      <p class="prof-note" id="gamesCount62"></p>
+      <div class="game-row" id="gamesGrid62"></div>
+      <p class="empty-note" id="gamesEmpty62" hidden>No games match that search.</p>
+    </section>
+
+    <!-- ======================= EVENTS (.62 W2) ======================= -->
+    <section id="view-events" class="view">
+      <div class="section-head"><h2>Events</h2><p>Timed happenings on Blox</p></div>
+      <div class="panel" id="eventsBody62">
+        <h3 style="margin-top:0">No events running right now</h3>
+        <p>There are no events stored on Blox yet, so there is nothing to join — no dates, no rewards, nothing to miss. When events launch, they will show up here with their dates, rewards and how to join.</p>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn btn-blue" type="button" data-nav62="discover">Browse Discover</button><button class="btn" type="button" data-nav62="home">Back Home</button></div>
+      </div>
+    </section>
+
+    <!-- ======================= TRADING (.62 W2) ======================= -->
+    <section id="view-trading" class="view">
+      <div class="section-head"><h2>Trading</h2><p>Swap items with other players</p></div>
+      <div class="panel">
+        <h3 style="margin-top:0">Trading isn't ready yet</h3>
+        <p>There is no trading backend on Blox yet — no offers, no pending trades, and nothing can change hands. This page will grow a real trading flow in a later round. For now, here is your own inventory, read-only — yours, not tradable yet. Backpack tools live on your Profile under Inventory.</p>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn btn-blue" type="button" data-nav62="inventory">Open full Inventory</button><button class="btn" type="button" data-nav62="shop">Visit the Shop</button></div>
+      </div>
+      <div id="tradingInv62" style="margin-top:1rem"></div>
+    </section>
+
+    <!-- ======================= LEADERBOARDS (.62 W2) ======================= -->
+    <section id="view-leaderboards" class="view">
+      <div class="section-head"><h2>Leaderboards</h2><p>Real numbers from Blox — nothing made up</p></div>
+      <div class="panel"><h3 style="margin-top:0">Top games</h3><div id="lbGames62"></div></div>
+      <div class="panel" style="margin-top:1rem"><h3 style="margin-top:0">Top players</h3><div id="lbPlayers62"></div></div>
+      <div class="panel" style="margin-top:1rem"><h3 style="margin-top:0">Your counts</h3><div id="lbOwn62"></div></div>
+    </section>
+
+    <!-- ======================= BADGES (.62 W2) ======================= -->
+    <section id="view-badges" class="view">
+      <div class="section-head"><h2>Badges</h2><p id="badgesSummary62"></p></div>
+      <div id="badgesEarned62"></div>
+      <div class="section-head"><h2>All badges</h2><p>Every badge in every game, with what it takes to earn it</p></div>
+      <div id="badgesAll62"></div>
+    </section>
+
+    <!-- ======================= CREATOR DASHBOARD (.62 W2) ======================= -->
+    <section id="view-creator" class="view">
+      <div class="section-head"><h2>Creator Dashboard</h2><p>Your games and what they've earned</p></div>
+      <p class="prof-note" id="creatorCount62"></p>
+      <div class="game-row" id="creatorGames62"></div>
+      <div class="panel" style="margin-top:1rem"><h3 style="margin-top:0">Creator earnings</h3><div id="creatorEarn62"></div></div>
+      <p style="margin-top:1rem"><button class="btn btn-blue" type="button" data-nav62="studio">Open Studio</button></p>
     </section>
 
     <!-- ======================= PLAY ======================= -->
@@ -2475,7 +2664,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.61"; /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
+    window.BLOX_VERSION = "2026-11-30.62"; /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
        .49 Dad fixes (from the .47 live play-test): the staircase is unmissable now (red-carpet steps, handrail, runner rug, glowing newel, floating STAIRS sign), the laundry doorway is widened to 2.8 with the washer + dryer facing it, and the camera raises over furniture / fades occluders / only hides the avatar inside-the-head close instead of filling the screen with wall.
        .49 99 Nights fixes: bot rescues are paced (player finds a site first, or one bot rescue per day from day 2), rescued children's tags say HOME SAFE, holding E by a pine chops it down (with the chop prompt + progress), chop power respects axe/class again, owls are repelled by firelight, and the 99 Nights byline reads BLOX on the card and the detail page alike.
        .49 Blade Ball fixes (from the .48 live play-test): the block window is widened and a block pressed while the ball closes in stays live until it arrives (deflect verified end-to-end), the Block READY pill is a real clickable button on desktop, a player elimination no longer ends the round — in Solo Practice the round ends there and the eliminated player returns to the lobby instead of auto-starting the next round; the winner is named in chat + banner with +10 Coins to the winning player/team.
@@ -4621,7 +4810,7 @@
       var stairGlow49 = mkPart("ball", 14.35, 2.5, -19.45, { sx:0.55, sy:0.55, sz:0.55, color:"#ffd34d" }); /* .53: was 13.15 */
       stairGlow49.material = "neon"; stairGlow49.canCollide = false; parts.push(stairGlow49); /* glowing newel ball */
       /* .58 (dad-stairs): STAIRWELL FUNNEL WALL — see VERIFY.md §1. The .57 live player reaches the steps' west face at px=14.11 on the z=-20.91 slide lane and pressing north slides them along the west faces to the back wall: the west step-up onto step 0 is denied by dadStepUp46 (their box overlaps step 1, z -22.375..-21.125, by 0.165) and the northward slide never meets a tread's south face, so it never steps up. The rail posts / newel at x=14.35 are HN (canCollide=false) and cannot block anything. This 0.5-thick partition (same build as the laundry walls) seals the ground-level strip west of the steps: an eastward walker hits its west face at px=12.91 and must round its south end (z -20.6), which puts them south of the denial edge (pz>-20.22; the edge is -20.745), where the west step-up is allowed and the northward walk meets step 0's south face. The 0.7 gap between the wall (east face 13.8) and the steps (west face 14.5) is sealed to northward walking (at the px=14.11 clamp the box overlaps the wall by 0.07), and the east face still clears the step-up box at px=14.24 (west edge 13.86) by 0.06, so the climb itself is untouched. No doorway, job, Dad patrol spot or coin sits in its footprint. */
-      HB(13.55, 1.83, -25.2, 0.5, 1.54, 9.2, INWALL);                                     /* .58: stairwell funnel wall (x 13.3..13.8, y 1.06..2.6, z -29.8..-20.6) */
+      HB(13.55, 1.83, -24.65, 0.5, 1.54, 10.3, INWALL);                                   /* .62 W4: funnel-wall tip moved south -20.6 -> -19.5 (was .58: z -29.8..-20.6) — the eastward turn window is now pz -19.12..-17.89 (front wall), so any southward backtrack out of the west strip lands in valid climb territory instead of a 0.63-stud slot; the wall still seals the slide lane at pz -20.91 and the 0.7 slot stays sealed to northward walking (northward stop now pz -19.11, south of the -20.745 step-up denial edge). */
       /* ---- upper floor slab (top 5.3) with the stairwell opening ---- */
       HT("up", -2.1, 5.12, -23.6, 30.8, 0.35, 12.2, "#a87f4f");                         /* main slab, x -17.5..13.3 */
       HT("up", 15.4, 5.12, -18.7, 4.2, 0.35, 2.4, "#a87f4f");                           /* SE strip, south of the opening */
@@ -4697,8 +4886,8 @@
       HN(6.9, 1.92, -23.25, 2, 0.18, 1.3, "#57a6e8"); HN(9.1, 1.92, -23.25, 2, 0.18, 1.3, "#57a6e8");   /* cushions (.56: was z -21.25 — moved north with the seat.) */
       HB(8, 1.35, -19.6, 2.4, 0.5, 1.2, "#a87f4f");                                     /* coffee table */
       HN(7, 1.1, -20.5, 7, 0.06, 4.6, "#b3402f"); HN(7, 1.12, -20.5, 5.6, 0.06, 3.4, "#e8b04b");        /* rugs */
-      parts.push(mkPart("pillar", 12.3, 2.16, -18.3, { sx:0.16, sy:2.2, sz:0.16, color:"#39415a" }));  /* lamp pole */
-      var lampShade = mkPart("ball", 12.3, 3.5, -18.3, { sx:0.85, sy:0.8, sz:0.85, color:"#ffd34d" }); lampShade.material = "neon"; lampShade.canCollide = false; parts.push(lampShade);
+      parts.push(mkPart("pillar", 10.8, 2.16, -18.3, { sx:0.16, sy:2.2, sz:0.16, color:"#39415a" }));  /* lamp pole (.62 W4: was x 12.3 — the pole sat in the stair-foot turn corner and blocked the southward return at px 12.77; now beside the sofa's east arm) */
+      var lampShade = mkPart("ball", 10.8, 3.5, -18.3, { sx:0.85, sy:0.8, sz:0.85, color:"#ffd34d" }); lampShade.material = "neon"; lampShade.canCollide = false; parts.push(lampShade); /* .62 W4: was x 12.3, over the stair-foot turn corner */
       HN(5, 3.5, -17.42, 2.2, 1.6, 0.12, "#5b3a8c"); HN(5, 3.5, -17.36, 1.8, 1.25, 0.06, "#69d66f");    /* living-room picture */
       /* ---- LAUNDRY (SW corner room, x -17.5..-9.5, z -29.7..-22): washer
          + dryer side by side on the SOUTH wall, fronts facing NORTH into
@@ -6717,6 +6906,7 @@
       ownedBodies:["classic"], ownedHairs:["bacon"], outfits:[null, null, null, null, null], avatarHeight:1,
         places:[], beaten:{}, earnedTotal:0, creatorEarned:0, salesLog:[], spendLog:[],
         gamePasses:{}, unlockedGames:{}, gameBadges:{}, likedGames:[], favGames:[], gameStats:{},
+        lastDailyDay:"", dailyStreak:0, /* .62 W3: daily visit streak (display only — no rewards paid) */
         following:[], /* .52 A2: UIDs I follow — followers are DERIVED (fetchFollowers52), not stored */
         inventory48:["inv-knife","inv-axe"], hotbar48:["combat_knife","battle_axe"],
         stealEgg: defaultStealEgg(), bloxburg: defaultBloxburg(), garden: defaultGarden(), playing:null, sfxOn:true, musicOn:true, toolbox:[]
@@ -6829,6 +7019,11 @@
       /* .52 A2: no u.followers default — followers are derived from the
          array-contains query (fetchFollowers52), never stored on the doc. */
       if (!u.gameStats || typeof u.gameStats !== "object") u.gameStats = {};
+      /* .62 W3: daily visit streak — lastDailyDay is "YYYY-MM-DD" (todayStr),
+         dailyStreak counts consecutive visit days. No rewards are paid here;
+         the claim flow lands in a later round. */
+      if (typeof u.lastDailyDay !== "string") u.lastDailyDay = "";
+      if (typeof u.dailyStreak !== "number" || u.dailyStreak < 0) u.dailyStreak = 0;
       if (!Array.isArray(u.toolbox)) u.toolbox = [];
       /* Steal an Egg save state (coins / speed / animals / eggs / boost) */
       if (!u.stealEgg || typeof u.stealEgg !== "object") u.stealEgg = defaultStealEgg();
@@ -6971,6 +7166,7 @@
         gamePasses: u.gamePasses || {}, unlockedGames: u.unlockedGames || {}, gameBadges: u.gameBadges || {},
         inventory48: u.inventory48 || [], hotbar48: u.hotbar48 || [], /* .48 */
         likedGames: u.likedGames || [], favGames: u.favGames || [], gameStats: u.gameStats || {},
+        lastDailyDay: u.lastDailyDay || "", dailyStreak: u.dailyStreak || 0, /* .62 W3 */
         following: (u.following || []).slice(0, 1000), /* .52 A2: followers NOT persisted — derived via fetchFollowers52 */
         stealEgg: u.stealEgg || null, bloxburg: u.bloxburg || null, garden: u.garden || null, sfxOn: u.sfxOn !== false,
         toolbox: Array.isArray(u.toolbox) ? u.toolbox.slice(0, 12) : [],
@@ -7014,6 +7210,8 @@
       /* .52 A2: a stale followers[] on an old doc is ignored — followers
          are derived from everyone's following[] (fetchFollowers52). */
       if (Array.isArray(data.favGames)) u.favGames = data.favGames;
+      if (typeof data.lastDailyDay === "string") u.lastDailyDay = data.lastDailyDay; /* .62 W3 */
+      if (typeof data.dailyStreak === "number") u.dailyStreak = data.dailyStreak; /* .62 W3 */
       if (data.gameStats && typeof data.gameStats === "object") u.gameStats = data.gameStats;
       if (data.stealEgg && typeof data.stealEgg === "object") u.stealEgg = data.stealEgg;
       if (data.bloxburg && typeof data.bloxburg === "object") u.bloxburg = data.bloxburg;
@@ -7769,13 +7967,13 @@
     }
 
     /* ================= View switching ================= */
-    var VIEWS = ["auth","home","game","avatar","shop","profile","friends","communities","messages","studio","editor","play","modnotice"];
+    var VIEWS = ["auth","home","game","avatar","shop","profile","friends","communities","messages","studio","editor","play","modnotice","discover","games","events","trading","leaderboards","badges","creator"];
     function show(view){
       /* .36: an active 1-hour moderation ban replaces the whole app with
          the notice page — every navigation lands there until it expires */
       if (S.user && view !== "auth" && typeof isTimedBanned36 === "function" && isTimedBanned36(S.user) && !isOwnerUid(S.user.uid)) view = "modnotice";
       if (!S.user && !S.browsing && view !== "auth"){ view = "auth"; }
-      if (!S.user && S.browsing && ["avatar","shop","profile","friends","communities","messages","studio","editor","play"].indexOf(view) >= 0 && !(view === "profile" && typeof S_VIEWING32 !== "undefined" && S_VIEWING32)){ /* .52: a signed-out browser may still VIEW a public profile — only the profile view, and only while one is being viewed */
+      if (!S.user && S.browsing && ["avatar","shop","profile","friends","communities","messages","studio","editor","play","trading","creator"].indexOf(view) >= 0 && !(view === "profile" && typeof S_VIEWING32 !== "undefined" && S_VIEWING32)){ /* .52: a signed-out browser may still VIEW a public profile — only the profile view, and only while one is being viewed */
         S.browsing = false;
         toast("Log in or sign up to do that — it only takes a moment.");
         view = "auth";
@@ -7786,6 +7984,13 @@
       document.querySelectorAll(".nav button").forEach(function(b){
         b.classList.toggle("active", b.getAttribute("data-nav")===view || (view==="game" && b.getAttribute("data-nav")==="home"));
       });
+      document.querySelectorAll("[data-nav62]").forEach(function(b){
+        var v62 = b.getAttribute("data-nav62");
+        var on62 = (v62 === view) || (view === "game" && v62 === "games") ||
+          (view === "profile" && v62 === "inventory" && S.ptab === "backpack") ||
+          (view === "profile" && v62 === "profile" && S.ptab !== "backpack");
+        b.classList.toggle("active", !!on62);
+      });
       if (view==="home") renderHome();
       if (view==="game") renderGameDetail();
       if (view==="avatar") renderAvatar();
@@ -7795,6 +8000,13 @@
       if (view==="communities") renderCommunities();
       if (view==="messages") renderMessages();
       if (view==="studio") renderStudioList();
+      if (view==="discover") renderDiscover62();
+      if (view==="games") renderGames62();
+      if (view==="events") renderEvents62();
+      if (view==="trading") renderTrading62();
+      if (view==="leaderboards") renderLeaderboards62();
+      if (view==="badges") renderBadges62();
+      if (view==="creator") renderCreator62();
       window.scrollTo(0,0);
     }
     document.querySelectorAll(".nav button").forEach(function(b){
@@ -7802,6 +8014,362 @@
     });
     $("logoHome").addEventListener("click", function(){ show("home"); });
     $("userChip").addEventListener("click", function(){ if (S.user){ S_VIEWING32 = null; show("profile"); } });
+    /* ================= .62 W2 sidebar navigation + new views =================
+       Sidebar links use data-nav62. Values are view names, except:
+       "shop" = Marketplace label for view-shop, "communities" = Groups label
+       for view-communities, and three actions: "inventory" (Profile on the
+       Backpack tab — exactly what menuInventory48 does), "profile" (own
+       profile — exactly what userChip does), "settings" (openSettings() —
+       exactly what menuSettings does). */
+    var SIDE62_KEY = "blox62-side-collapsed";
+    function syncSide62(){
+      var collapsed = false;
+      try { collapsed = localStorage.getItem(SIDE62_KEY) === "1"; } catch(e){}
+      document.body.classList.toggle("side62-collapsed", collapsed);
+      var b = $("btnSideCollapse62"); if (b) b.textContent = collapsed ? "▶ Expand" : "◀ Collapse";
+      var t = $("btnSideNav62"); if (t) t.setAttribute("aria-expanded", collapsed ? "false" : "true");
+    }
+    function toggleSide62(){
+      if (window.innerWidth <= 700){ document.body.classList.toggle("side62-drawer-open"); return; }
+      var collapsed = !document.body.classList.contains("side62-collapsed");
+      try { localStorage.setItem(SIDE62_KEY, collapsed ? "1" : "0"); } catch(e){}
+      syncSide62();
+    }
+    $("btnSideNav62").addEventListener("click", toggleSide62);
+    var scBtn62 = $("btnSideCollapse62"); if (scBtn62) scBtn62.addEventListener("click", toggleSide62);
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape") document.body.classList.remove("side62-drawer-open"); });
+    document.querySelectorAll("[data-nav62]").forEach(function(b){
+      b.addEventListener("click", function(){
+        document.body.classList.remove("side62-drawer-open");
+        var v = b.getAttribute("data-nav62");
+        if (v === "inventory"){ S.ptab = "backpack"; show("profile"); return; }
+        if (v === "settings"){ openSettings(); return; }
+        if (v === "profile"){ S_VIEWING32 = null; show("profile"); return; }
+        show(v);
+      });
+    });
+    var gf62 = $("gamesFilter62"); if (gf62) gf62.addEventListener("input", renderGames62);
+    syncSide62();
+
+    var discCat62 = "Popular";
+    var discQuery62 = "";
+    var discSort62 = "popular";
+    var discFavsOnly62 = false;
+    /* .62 W3 — the Discover engine (replaces the W2 shell stub above, same
+       name, same #discoverHost62 target). W2 owns the view shell + the
+       show() hook that calls this; W3 owns everything inside the host.
+       Search input keeps focus across renders: only the results grid is
+       rebuilt on keystrokes. */
+    function renderDiscover62(){
+      var host = $("discoverHost62");
+      if (!host) return;
+      if (!$("discShell62")){
+        host.innerHTML =
+          '<div id="discShell62">' +
+          '<p class="w3-note">Every number here comes from real Blox data — likes, dates and your own play history. Blox has no ratings, so there is no rating sort.</p>' +
+          '<div class="w3-search-bar"><input id="discSearch62" type="search" placeholder="Search games by name or description…" aria-label="Search games">' +
+          '<select id="discSort62" aria-label="Sort games"><option value="popular">Sort: Most liked</option><option value="newest">Sort: Newest</option><option value="updated">Sort: Recently updated</option></select>' +
+          '<button class="btn" id="discFavToggle62" type="button" aria-pressed="false">☆ Favorites only</button></div>' +
+          '<div class="tabs" id="discCats62" role="tablist"></div>' +
+          '<div class="section-head"><h2>Recommended for you</h2><p id="discRecoSub62"></p></div><div class="game-row" id="discRecoRow62"></div><p class="empty-note" id="discRecoEmpty62" hidden></p>' +
+          '<div class="section-head"><h2>Recently played</h2><p>Your last-played games, newest first</p></div><div class="game-row" id="discRecentRow62"></div><p class="empty-note" id="discRecentEmpty62" hidden>Nothing played yet — play a game and it will show up here.</p>' +
+          '<div class="section-head"><h2>Browse</h2><p id="discCount62"></p></div><div class="game-row" id="discResults62"></div><p class="empty-note" id="discEmpty62" hidden></p>' +
+          '</div>';
+        var inp = $("discSearch62");
+        if (inp) inp.addEventListener("input", function(){ discQuery62 = inp.value || ""; renderDiscResults62(); });
+        var sel = $("discSort62");
+        if (sel) sel.addEventListener("change", function(){ discSort62 = sel.value || "popular"; renderDiscResults62(); });
+        var ft = $("discFavToggle62");
+        if (ft) ft.addEventListener("click", function(){
+          discFavsOnly62 = !discFavsOnly62;
+          ft.textContent = discFavsOnly62 ? "★ Favorites only" : "☆ Favorites only";
+          ft.setAttribute("aria-pressed", discFavsOnly62 ? "true" : "false");
+          renderDiscResults62();
+        });
+      }
+      var cats = $("discCats62");
+      if (cats){
+        cats.innerHTML = "";
+        DISC_CATS62.forEach(function(c){
+          var b = document.createElement("button");
+          b.type = "button";
+          b.textContent = c;
+          if (c === discCat62) b.className = "active";
+          b.setAttribute("role", "tab");
+          b.addEventListener("click", function(){ discCat62 = c; renderDiscover62(); });
+          cats.appendChild(b);
+        });
+      }
+      var inp2 = $("discSearch62");
+      if (inp2 && inp2.value !== discQuery62) inp2.value = discQuery62;
+      var sel2 = $("discSort62");
+      if (sel2) sel2.value = discSort62;
+      var reco = recommended62(8);
+      fillRow62("discRecoRow62", reco.list, { limit: 8, emptyId: "discRecoEmpty62" });
+      var rs = $("discRecoSub62");
+      if (rs) rs.textContent = reco.personal ? "Based on games you liked, favorited and played" : "Most-liked games — like or favorite a game to get personal picks";
+      var re = $("discRecoEmpty62");
+      if (re && !reco.list.length) re.textContent = "Like or favorite a game to get personal picks.";
+      fillRow62("discRecentRow62", recentlyPlayed62(), { limit: 8, emptyId: "discRecentEmpty62" });
+      renderDiscResults62();
+    }
+    function renderDiscResults62(){
+      var row = $("discResults62");
+      if (!row) return;
+      var q = discQuery62.trim().toLowerCase();
+      var recoList = (discCat62 === "Recommended") ? recommended62(500).list : null;
+      var list = allGames62().filter(function(g){
+        if (discFavsOnly62 && !isFav62(gameIdOf(g))) return false;
+        if (discCat62 === "Popular" || discCat62 === "Trending"){ /* meta categories: no genre filter */ }
+        else if (discCat62 === "Recommended"){ if (recoList.indexOf(g) < 0) return false; }
+        else if (catsForGame62(g).indexOf(discCat62) < 0) return false;
+        if (!q) return true;
+        var hay = String((g.name || "") + " " + (g.desc || "") + " " + (g.author || "")).toLowerCase();
+        return hay.indexOf(q) >= 0;
+      });
+      if (discCat62 === "Trending") list.sort(byTrend62);
+      else if (discSort62 === "newest") list.sort(byCreated62);
+      else if (discSort62 === "updated") list.sort(byUpdated62);
+      else list.sort(byLikes62);
+      row.innerHTML = "";
+      list.forEach(function(g){
+        row.appendChild(gameCard(g, (typeof g.build === "function") ? g.id : "user", { fav: true }));
+      });
+      row.hidden = list.length === 0;
+      var count = $("discCount62");
+      if (count) count.textContent = "Showing " + list.length + " game" + (list.length === 1 ? "" : "s") + " · " + discCat62 + (discFavsOnly62 ? " · favorites only" : "") + (q ? (" · matching “" + discQuery62.trim() + "”") : "");
+      var empty = $("discEmpty62");
+      if (empty){
+        empty.hidden = list.length > 0;
+        if (!list.length){
+          if (discCat62 === "Racing") empty.textContent = "No Racing games on Blox yet — Blox has no racing game. Try another category.";
+          else if (discFavsOnly62) empty.textContent = "No favorites match — tap ☆ Favorite on any game card to add one.";
+          else if (discCat62 === "Recommended") empty.textContent = "No recommendations yet — like or favorite a game to get personal picks.";
+          else empty.textContent = "No games match — try another word, category or sort.";
+        }
+      }
+    }
+    /* .62 W2: full game library — every built-in + every published game,
+       as cards via the existing gameCard() helper, with a text filter. */
+    function renderGames62(){
+      var host = $("gamesGrid62"); if (!host) return;
+      var q = ($("gamesFilter62") && $("gamesFilter62").value || "").trim().toLowerCase();
+      host.innerHTML = "";
+      var list = dedupeGames(BUILTIN_GAMES.slice().concat(hideBuiltinCopies(allPublished())));
+      list.sort(function(a, b){ return ((b.likes || 0) - (a.likes || 0)) || ((b.plays || 0) - (a.plays || 0)); });
+      var shown = 0;
+      list.forEach(function(g){
+        if (q && String(g.name || "").toLowerCase().indexOf(q) < 0 && String(g.author || "").toLowerCase().indexOf(q) < 0) return;
+        host.appendChild(gameCard(g, (typeof g.build === "function") ? g.id : "user"));
+        shown++;
+      });
+      var empty = $("gamesEmpty62"); if (empty) empty.hidden = shown > 0;
+      var count = $("gamesCount62"); if (count) count.textContent = shown + " of " + list.length + " games";
+    }
+    /* .62 W2: Events — static honest page; no events are stored anywhere,
+       so there is nothing to render. */
+    function renderEvents62(){
+      var h = $("eventsBody62"); if (!h) return;
+    }
+    /* .62 W2: Trading — honest page; no trading backend exists. The user's
+       own inventory is shown read-only via the existing full-inventory
+       renderer. No offers, no trades, nothing fake. */
+    function renderTrading62(){
+      var host = $("tradingInv62"); if (!host) return;
+      host.innerHTML = "";
+      if (!S.user){ host.innerHTML = "<p class=\"empty-note\">Sign in to see your inventory.</p>"; return; }
+      host.appendChild(fullInventoryNode32(S.user));
+    }
+    /* .62 W2: Leaderboards — real data only. Games: stored likes / plays
+       fields. Players: live public-profile queries (same pattern as the
+       .52 follow query and the Steal-an-Egg board — orderBy + limit on the
+       profiles collection, which the deployed rules allow unauthenticated;
+       verified Dec 1 with a real REST read: orderBy coins desc limit 5 and
+       orderBy lifetimeEarned desc limit 5 both returned HTTP 200 with real
+       docs). Quirk found by that probe: docs WITHOUT a coins field sort
+       FIRST on coins desc, so the coins board fetches 50 and filters to
+       docs that actually have a number. lifetimeEarned and gamesBeaten are
+       always present (0 by default), so those boards query straight. */
+    var LB62_CACHE = null;
+    function lbRow62(rank, name, val){
+      var d = document.createElement("div"); d.className = "lb-row62";
+      d.innerHTML = "<span class=\"lb-rank62\">" + rank + "</span><span class=\"lb-name62\">" + esc(name) + "</span><span class=\"lb-val62\">" + esc(val) + "</span>";
+      return d;
+    }
+    function paintLbPlayers62(cache, host){
+      host.innerHTML = "";
+      function board(title, rows, note){
+        var h = document.createElement("h3"); h.textContent = title; host.appendChild(h);
+        if (!rows.length){ var p = document.createElement("p"); p.className = "empty-note"; p.textContent = note; host.appendChild(p); return; }
+        rows.forEach(function(r, i){ host.appendChild(lbRow62(i + 1, r.name, r.val)); });
+      }
+      board("💰 Most Coins right now", cache.byCoins, "No player has a saved Coins balance yet.");
+      board("📈 Most Coins earned all-time", cache.byEarned, "No earnings recorded yet.");
+      board("🏆 Most games beaten", cache.byBeaten, "Nobody has beaten a game yet.");
+      var n = document.createElement("p"); n.className = "prof-note";
+      n.textContent = "Boards load from public profiles when you open this page. Only players with that number saved on their profile appear.";
+      host.appendChild(n);
+    }
+    function renderLeaderboards62(){
+      var g = $("lbGames62");
+      if (g){
+        var all = dedupeGames(BUILTIN_GAMES.slice().concat(hideBuiltinCopies(allPublished())));
+        var byLikes = all.slice().sort(function(a, b){ return (b.likes || 0) - (a.likes || 0); }).slice(0, 10);
+        var byPlays = all.filter(function(x){ return (x.plays || 0) > 0; }).sort(function(a, b){ return (b.plays || 0) - (a.plays || 0); }).slice(0, 10);
+        g.innerHTML = "";
+        var h1 = document.createElement("h3"); h1.textContent = "♥ Most liked games"; g.appendChild(h1);
+        byLikes.forEach(function(gm, i){ g.appendChild(lbRow62(i + 1, gm.name, fmtCoins(gm.likes || 0) + " likes")); });
+        var h2 = document.createElement("h3"); h2.textContent = "▶ Most played games"; g.appendChild(h2);
+        if (!byPlays.length){
+          var p = document.createElement("p"); p.className = "empty-note";
+          p.textContent = "No game has a stored play count yet — built-in games don't save one, and no player-made game has recorded a play.";
+          g.appendChild(p);
+        }
+        byPlays.forEach(function(gm, i){ g.appendChild(lbRow62(i + 1, gm.name, fmtCoins(gm.plays || 0) + " plays")); });
+        var n = document.createElement("p"); n.className = "prof-note";
+        n.textContent = "Likes are the ♥ count stored on each game. Built-in games show 0 plays because their play counts aren't stored — only player-made games record plays, and only when their owner plays them.";
+        g.appendChild(n);
+      }
+      var o = $("lbOwn62");
+      if (o){
+        o.innerHTML = "";
+        if (!S.user){ o.textContent = "Sign in to see your own ranks."; }
+        else {
+          var badges = 0;
+          Object.keys(S.user.gameBadges || {}).forEach(function(k){ badges += Object.keys(S.user.gameBadges[k] || {}).length; });
+          o.innerHTML = "<p><b>" + esc(S.user.name) + "</b> — " + fmtCoins(S.user.coins) + " Coins · " + fmtCoins(S.user.earnedTotal || 0) + " earned all-time · " + Object.keys(S.user.beaten || {}).length + " games beaten · " + badges + " badges</p>";
+        }
+      }
+      var pHost = $("lbPlayers62");
+      if (!pHost) return;
+      if (LB62_CACHE){ paintLbPlayers62(LB62_CACHE, pHost); return; }
+      pHost.innerHTML = "<p class=\"empty-note\">Loading the player boards…</p>";
+      if (!FB.ok){ pHost.innerHTML = "<p class=\"empty-note\">Player boards need a connection — the game boards above still work offline.</p>"; return; }
+      var qCoins = FB.db.collection("profiles").orderBy("coins", "desc").limit(50).get();
+      var qEarned = FB.db.collection("profiles").orderBy("lifetimeEarned", "desc").limit(10).get();
+      var qBeaten = FB.db.collection("profiles").orderBy("gamesBeaten", "desc").limit(10).get();
+      Promise.all([qCoins, qEarned, qBeaten]).then(function(snaps){
+        var byCoins = [];
+        (snaps[0].docs || []).forEach(function(d){ var dd = d.data() || {}; if (typeof dd.coins === "number") byCoins.push({ name: dd.username || "player", val: fmtCoins(dd.coins) + " Coins" }); });
+        byCoins = byCoins.slice(0, 10);
+        function top(snap, field, suffix){
+          var out = [];
+          (snap.docs || []).forEach(function(d){ var dd = d.data() || {}; out.push({ name: dd.username || "player", val: fmtCoins(dd[field] || 0) + suffix }); });
+          return out;
+        }
+        LB62_CACHE = { byCoins: byCoins, byEarned: top(snaps[1], "lifetimeEarned", " Coins earned"), byBeaten: top(snaps[2], "gamesBeaten", " beaten") };
+        if ($("lbPlayers62")) paintLbPlayers62(LB62_CACHE, $("lbPlayers62"));
+      }).catch(function(){
+        if ($("lbPlayers62")) $("lbPlayers62").innerHTML = "<p class=\"empty-note\">Couldn't load the player boards — check your connection and try again. Your own counts are above.</p>";
+      });
+    }
+    /* .62 W2: Badges — earned badges from S.user.gameBadges (date earned
+       included, same defs the game pages use) + every badge definition
+       with its stored description. Nothing invented: a badge with no
+       stored desc shows its name only (every stored def has one). */
+    function renderBadges62(){
+      var eHost = $("badgesEarned62"), aHost = $("badgesAll62");
+      if (eHost){
+        eHost.innerHTML = "";
+        if (!S.user){ eHost.innerHTML = "<p class=\"empty-note\">Sign in to see the badges you've earned — every badge below is waiting.</p>"; }
+        else {
+          var rows = [];
+          Object.keys(S.user.gameBadges || {}).forEach(function(gid){
+            var game = builtinById(gid) || findPlace(gid);
+            var defs = badgesFor(game || { id: gid });
+            Object.keys(S.user.gameBadges[gid] || {}).forEach(function(bid){
+              var def = null; defs.forEach(function(d2){ if (d2.id === bid) def = d2; });
+              rows.push({ icon: def ? def.icon : "🏅", name: def ? def.name : bid, desc: def ? (def.desc || "") : "", game: game ? game.name : gid, date: S.user.gameBadges[gid][bid] });
+            });
+          });
+          if (!rows.length){ eHost.innerHTML = "<p class=\"empty-note\">No badges yet — play a game and earn your first one.</p>"; }
+          else {
+            var h = document.createElement("h3"); h.textContent = "Your badges (" + rows.length + ")"; eHost.appendChild(h);
+            var grid = document.createElement("div"); grid.className = "badge-grid";
+            rows.forEach(function(r){
+              var d = document.createElement("div"); d.className = "badge-card";
+              d.innerHTML = '<span class="badge-ico">' + r.icon + '</span><div><h3>' + esc(r.name) + '</h3><p>' + esc(r.game) + (r.desc ? " — " + esc(r.desc) : "") + '</p><span class="earned-on">✓ Earned ' + esc(prettyDate(r.date)) + '</span></div>';
+              grid.appendChild(d);
+            });
+            eHost.appendChild(grid);
+          }
+        }
+      }
+      if (aHost){
+        aHost.innerHTML = "";
+        var total = 0, earnedCount = 0;
+        Object.keys(GAME_BADGES).forEach(function(gid){
+          var game = builtinById(gid);
+          var h = document.createElement("h3"); h.textContent = game ? game.name : gid; aHost.appendChild(h);
+          var grid = document.createElement("div"); grid.className = "badge-grid";
+          GAME_BADGES[gid].forEach(function(def){
+            total++;
+            var got = !!(S.user && S.user.gameBadges && S.user.gameBadges[gid] && S.user.gameBadges[gid][def.id]);
+            if (got) earnedCount++;
+            var d = document.createElement("div"); d.className = "badge-card";
+            d.innerHTML = '<span class="badge-ico">' + def.icon + '</span><div><h3>' + esc(def.name) + (got ? " ✓" : "") + '</h3><p>' + esc(def.desc || "") + '</p></div>';
+            grid.appendChild(d);
+          });
+          aHost.appendChild(grid);
+        });
+        var hg = document.createElement("h3"); hg.textContent = "Player-made games"; aHost.appendChild(hg);
+        var gg = document.createElement("div"); gg.className = "badge-grid";
+        GENERIC_BADGES.forEach(function(def){
+          total++;
+          var got = false;
+          if (S.user) Object.keys(S.user.gameBadges || {}).forEach(function(gid){ if (!GAME_BADGES[gid] && S.user.gameBadges[gid][def.id]) got = true; });
+          if (got) earnedCount++;
+          var d = document.createElement("div"); d.className = "badge-card";
+          d.innerHTML = '<span class="badge-ico">' + def.icon + '</span><div><h3>' + esc(def.name) + (got ? " ✓" : "") + '</h3><p>' + esc(def.desc || "") + '</p></div>';
+          gg.appendChild(d);
+        });
+        aHost.appendChild(gg);
+        var sum = $("badgesSummary62");
+        if (sum) sum.textContent = S.user ? ("You have " + earnedCount + " of " + total + " badges.") : (total + " badges to earn — sign in and start playing.");
+      }
+    }
+    /* .62 W2: Creator Dashboard — real data only. Published games: the
+       user's own places from allPublished() filtered to their uid (places
+       carry ownerUid + author). Earnings: S.user.creatorEarned + salesLog
+       — both already stored on the profile (Shop sales credit 70% via the
+       sales listener; paid-game unlocks credit the full price the same
+       way). Game passes pay no creator share (see the .50 finding in the
+       pass-buy code), so pass sales don't appear here — said plainly on
+       the page rather than invented. */
+    function renderCreator62(){
+      var gh = $("creatorGames62"), eh = $("creatorEarn62");
+      if (!S.user) return;
+      if (gh){
+        gh.innerHTML = "";
+        var mine = dedupeGames(allPublished().filter(function(g){ return g.ownerUid === S.user.uid || g.author === S.user.name; }));
+        mine.sort(function(a, b){ return (b.plays || 0) - (a.plays || 0); });
+        if (!mine.length){ gh.innerHTML = "<p class=\"empty-note\">You haven't published a game yet — build one in Studio and it will show up here with its plays and likes.</p>"; }
+        else mine.forEach(function(g){ gh.appendChild(gameCard(g, "user")); });
+        var c = $("creatorCount62"); if (c) c.textContent = mine.length + (mine.length === 1 ? " published game" : " published games");
+      }
+      if (eh){
+        eh.innerHTML = "";
+        var tot = document.createElement("p");
+        tot.innerHTML = "<b>" + fmtCoins(S.user.creatorEarned || 0) + " Coins</b> earned from your creations all-time.";
+        eh.appendChild(tot);
+        var sales = S.user.salesLog || [];
+        if (!sales.length){
+          var p = document.createElement("p"); p.className = "empty-note";
+          p.textContent = "No creator sales recorded yet — when someone buys your Shop item or unlocks your paid game, it shows up here.";
+          eh.appendChild(p);
+        } else {
+          var h = document.createElement("h3"); h.textContent = "Recent sales"; eh.appendChild(h);
+          sales.slice(0, 10).forEach(function(s){
+            var d = document.createElement("div"); d.className = "lb-row62";
+            d.innerHTML = "<span class=\"lb-name62\">" + esc(s.item || "item") + " — bought by " + esc(s.buyer || "a player") + "</span><span class=\"lb-val62\">+" + fmtCoins(s.earned || 0) + " Coins</span>";
+            eh.appendChild(d);
+          });
+        }
+        var note = document.createElement("p"); note.className = "prof-note";
+        note.textContent = "Creator earnings cover Shop item sales (70% of the price) and paid-game unlocks (full price), as recorded on your profile. Game passes pay no creator share, so pass sales don't appear here.";
+        eh.appendChild(note);
+      }
+    }
 
     /* ================= Auth (Firebase Email/Password + Google) ================= */
     function setAuthMode(m){
@@ -9128,6 +9696,40 @@
       if (add) { st[key] = (st[key] || 0) + add; saveProfile(); }
       return st[key] || 0;
     }
+    /* .62 W3: recency for Continue Playing / Recently Played. Written on
+       every real (non-test) launch in startPlay. Stored as a plain number
+       inside gameStats[gid].lastPlayedAt, so it persists exactly like the
+       per-game play counts: profileDocData already serializes gameStats
+       wholesale (signed-in), saveGuestNow does the same (guest), and the
+       guest->account merge keeps the numeric max (newest launch wins). */
+    function recordLastPlayed62(gid){
+      if (!S.user || !gid) return;
+      ensureShopFields(S.user);
+      if (!S.user.gameStats[gid]) S.user.gameStats[gid] = {};
+      S.user.gameStats[gid].lastPlayedAt = Date.now();
+      saveProfile();
+    }
+    function dayStr62(d){
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    }
+    /* .62 W3: daily visit streak (display only — no rewards are paid).
+       Runs from renderHome; only writes when the calendar day actually
+       changed, so a day of browsing costs one save at most. A visit the
+       day after the last one extends the streak, any longer gap restarts
+       it at 1. Guest streaks live in localStorage; signed-in streaks in
+       the profile doc; a guest streak does NOT carry across the
+       guest->account merge (the merge has no scalar-streak rule). */
+    function touchDaily62(){
+      if (!S.user) return;
+      ensureShopFields(S.user);
+      var today = todayStr();
+      if (S.user.lastDailyDay === today) return;
+      var y = new Date();
+      y.setDate(y.getDate() - 1);
+      S.user.dailyStreak = (S.user.lastDailyDay === dayStr62(y)) ? (S.user.dailyStreak || 0) + 1 : 1;
+      S.user.lastDailyDay = today;
+      saveProfile();
+    }
     function checkPlayBadges(){
       if (!P || P.test || !S.user) return;
       var gid = P.game.id;
@@ -9569,12 +10171,20 @@
         '<div class="byline">by ' + gameAuthorHTML(game) + '</div>' +
         '<div class="card-meta">' + meta + '</div>' +
         '<div class="card-btns"><button class="btn btn-green" type="button" data-act="play">' + (locked50 ? '▶ Play — ' + fmtCoins(price50) + ' 🪙' : '▶ Play') + '</button>' +
+        (opts.fav ? '<button class="btn' + (isFav62(gameIdOf(game)) ? ' w3-fav-on' : '') + '" type="button" data-act="fav">' + (isFav62(gameIdOf(game)) ? '★ Favorited' : '☆ Favorite') + '</button>' : '') +
         (opts.edit ? '<button class="btn btn-blue" type="button" data-act="edit">✏️ Edit</button>' : '') +
         (opts.del ? '<button class="btn btn-red" type="button" data-act="del">🗑️ Delete</button>' : '') + '</div></div>';
       el.querySelector('[data-act="play"]').addEventListener("click", function(e){
         e.stopPropagation();
         openGameDetail(game, kind);
       });
+      /* .62 W3: the ☆ Favorite toggle — same favGames list the game detail
+         page already toggles, persisted the same way (guest localStorage +
+         Firestore). Re-renders the active view so the button flips. */
+      if (opts.fav){
+        var favBtn62 = el.querySelector('[data-act="fav"]');
+        if (favBtn62) favBtn62.addEventListener("click", function(e){ e.stopPropagation(); toggleFav62(game); });
+      }
       /* .42: the author byline opens the author's public profile (not the game) */
       var by42 = el.querySelector(".byline");
       if (by42){ by42.style.cursor = "pointer"; by42.addEventListener("click", function(e){ e.stopPropagation(); openAuthorProfile42(game); }); }
@@ -9804,6 +10414,346 @@
       if (!S.user || !isOwnerUid(S.user.uid)) return [];
       return BUILTIN_GAMES.slice();
     }
+    /* ================= .62 W3 — Homepage + Discover =================
+       Personalized homepage sections + the Discover engine. Every number
+       shown comes from stored data: likes / createdAt / updatedAt on the
+       game record, plays + lastPlayedAt in the profile's gameStats, and
+       likedGames / favGames / beaten on the profile. Nothing here invents
+       a count, a rating or a trend: there are no ratings on Blox (so no
+       rating sort anywhere), Trending is defined as likes-per-day since
+       release, and Most Played ranks YOUR play counts. Categories below
+       are editorial classification from each game's name/desc/goal. */
+    var GAME_CATS62 = {
+      "lava-leap": ["Obby", "Adventure"],
+      "coin-rush": ["Obby", "Adventure"],
+      "hangout-plaza": ["Roleplay", "Sandbox"],
+      "rainbow-tower": ["Obby", "Adventure"],
+      "arena": ["Fighting", "Adventure"],
+      "murder-mystery": ["Horror", "Roleplay", "Adventure"],
+      "steal-egg": ["Simulator", "Tycoon"],
+      "natural-disaster": ["Survival", "Adventure"],
+      "super-hero-tycoon": ["Tycoon", "Simulator"],
+      "tower-of-hell": ["Obby", "Survival"],
+      "20-stage-obby": ["Obby", "Adventure"],
+      "welcome-to-bloxburg": ["Roleplay", "Simulator", "Building"],
+      "blox-quest-rpg": ["RPG", "Adventure", "Story Games"],
+      "blox-rivals": ["Fighting", "Adventure"],
+      "steal-a-brainrot": ["Simulator", "Tycoon"],
+      "haunted-horror": ["Horror", "Survival", "Adventure"],
+      "impress-dad": ["Roleplay", "Story Games", "Simulator"],
+      "bladeball": ["Fighting", "Survival"],
+      "99-nights": ["Survival", "Horror", "Adventure"],
+      "growagarden": ["Simulator", "Building"]
+    };
+    /* .62 W3: the 16 Discover categories. Popular / Trending /
+       Recommended are meta-filters (a ranking, not a genre); the other 13
+       are genres. Racing has no game on Blox yet — the filter honestly
+       shows an empty state instead of borrowing a game from another genre. */
+    var DISC_CATS62 = ["Popular", "Trending", "Recommended", "Simulator", "Tycoon", "Roleplay", "Horror", "Adventure", "Fighting", "Obby", "Racing", "Building", "Survival", "RPG", "Sandbox", "Story Games"];
+    var GENRE_CATS62 = ["Simulator", "Tycoon", "Roleplay", "Horror", "Adventure", "Fighting", "Obby", "Racing", "Building", "Survival", "RPG", "Sandbox", "Story Games"];
+    function catsForGame62(g){
+      if (!g) return [];
+      var id = gameIdOf(g);
+      if (id && GAME_CATS62[id]) return GAME_CATS62[id].slice();
+      /* published (user-made) games have no stored categories: best-effort
+         keyword match on name + description + goal. No match -> no genre
+         categories; the game still appears in Popular / Trending /
+         Recommended and in search. */
+      var hay = String((g.name || "") + " " + (g.desc || "") + " " + (g.goal || "")).toLowerCase();
+      function has(){ for (var i = 0; i < arguments.length; i++) if (hay.indexOf(arguments[i]) >= 0) return true; return false; }
+      var out = [];
+      if (has("obby", "obstacle course")) out.push("Obby");
+      if (has("tycoon")) out.push("Tycoon");
+      if (has("simulator", "farm", "garden", "pet sim")) out.push("Simulator");
+      if (has("roleplay", "role-play", "life sim", "bloxburg", "family", "school life")) out.push("Roleplay");
+      if (has("horror", "haunt", "scary", "ghost", "monster")) out.push("Horror");
+      if (has("adventure", "explore", "expedition")) out.push("Adventure");
+      if (has("fight", "arena", "battle", "shooter", "pvp", "blade")) out.push("Fighting");
+      if (has("racing", "kart", "race track")) out.push("Racing");
+      if (has("build", "construct")) out.push("Building");
+      if (has("surviv", "disaster", "99 night")) out.push("Survival");
+      if (has("rpg", "quest")) out.push("RPG");
+      if (has("sandbox", "hangout", "plaza")) out.push("Sandbox");
+      if (has("story", "dad")) out.push("Story Games");
+      return out;
+    }
+    function allGames62(){
+      return dedupeGames(hideBuiltinCopies(BUILTIN_GAMES.slice().concat(allPublished())));
+    }
+    function byLikes62(a, b){
+      var d = (b.likes || 0) - (a.likes || 0);
+      if (d) return d;
+      return String(a.name || "").localeCompare(String(b.name || ""));
+    }
+    function byUpdated62(a, b){
+      var d = (gameDates(b).updated || 0) - (gameDates(a).updated || 0);
+      if (d) return d;
+      return byLikes62(a, b);
+    }
+    function byCreated62(a, b){
+      var d = (gameDates(b).created || 0) - (gameDates(a).created || 0);
+      if (d) return d;
+      return byLikes62(a, b);
+    }
+    /* Trending, defined honestly: likes per day since release, from the
+       stored likes count and the stored createdAt. No live-trend feed
+       exists on Blox, so this is the definition — it is printed in the
+       section subtitle and in the report. */
+    function trendRate62(g){
+      var created = (gameDates(g).created || Date.now());
+      var days = Math.max(1, (Date.now() - created) / 86400000);
+      return (g.likes || 0) / days;
+    }
+    function byTrend62(a, b){
+      var d = trendRate62(b) - trendRate62(a);
+      if (d) return d;
+      return byLikes62(a, b);
+    }
+    function myGameStats62(){ return (S.user && S.user.gameStats) || {}; }
+    function lastPlayed62(gid){
+      var st = myGameStats62()[gid];
+      return (st && typeof st.lastPlayedAt === "number") ? st.lastPlayedAt : 0;
+    }
+    function playsOf62(gid){
+      var st = myGameStats62()[gid];
+      return (st && st.plays) || 0;
+    }
+    function isFav62(gid){ return !!(S.user && S.user.favGames && S.user.favGames.indexOf(gid) >= 0); }
+    function isLiked62(gid){ return !!(S.user && S.user.likedGames && S.user.likedGames.indexOf(gid) >= 0); }
+    function recentlyPlayed62(){
+      return allGames62().filter(function(g){ return lastPlayed62(gameIdOf(g)) > 0; })
+        .sort(function(a, b){ return lastPlayed62(gameIdOf(b)) - lastPlayed62(gameIdOf(a)); });
+    }
+    function myPlayedIds62(){
+      var out = {};
+      Object.keys(myGameStats62()).forEach(function(gid){
+        var st = myGameStats62()[gid] || {};
+        if ((st.plays || 0) > 0 || (st.lastPlayedAt || 0) > 0) out[gid] = true;
+      });
+      Object.keys((S.user && S.user.beaten) || {}).forEach(function(gid){ out[gid] = true; });
+      return out;
+    }
+    /* Recommended: score every unplayed / unliked / unfavorited game by how
+       many categories it shares with the games the user liked, favorited,
+       played or beat. No signal at all -> { personal:false } and the
+       top-by-likes list, labelled as such in the UI. */
+    function recommended62(limit){
+      var signal = {};
+      var played = myPlayedIds62();
+      var seedIds = [];
+      (S.user ? (S.user.likedGames || []).concat(S.user.favGames || []) : []).concat(Object.keys(played)).forEach(function(gid){
+        if (seedIds.indexOf(gid) < 0) seedIds.push(gid);
+      });
+      seedIds.forEach(function(gid){
+        var g = builtinById(gid) || findPlace(gid);
+        if (!g) return;
+        catsForGame62(g).forEach(function(c){ signal[c] = (signal[c] || 0) + 1; });
+      });
+      var personal = Object.keys(signal).length > 0;
+      function score(g){
+        var s = 0;
+        catsForGame62(g).forEach(function(c){ s += signal[c] || 0; });
+        return s;
+      }
+      var pool = allGames62().filter(function(g){
+        var gid = gameIdOf(g);
+        return !played[gid] && !isLiked62(gid) && !isFav62(gid);
+      });
+      pool.sort(function(a, b){
+        var d = score(b) - score(a);
+        if (d) return d;
+        return byLikes62(a, b);
+      });
+      return { list: pool.slice(0, limit || 8), personal: personal };
+    }
+    function toggleFav62(game){
+      if (!S.user){ toast("Log in or sign up to favorite games."); return; }
+      ensureShopFields(S.user);
+      var gid = gameIdOf(game);
+      if (!gid) return;
+      var i = S.user.favGames.indexOf(gid);
+      if (i >= 0){ S.user.favGames.splice(i, 1); toast("Removed from your favorites."); }
+      else { S.user.favGames.push(gid); toast("Added to your favorites ★"); }
+      saveProfile();
+      if ($("view-discover") && $("view-discover").classList.contains("active")) renderDiscover62();
+      else if ($("view-home") && $("view-home").classList.contains("active")) renderHome();
+    }
+    /* .62 W3: Discover is W2's view — this guard keeps homepage buttons
+       safe before the W2 merge (no view-discover element yet -> toast
+       instead of blanking the page through show()). */
+    function openDiscover62(){
+      if ($("view-discover") && typeof renderDiscover62 === "function") show("discover");
+      else toast("Discover is part of this update — it opens once the new navigation lands.");
+    }
+    function fillRow62(id, list, opts){
+      var row = $(id);
+      if (!row) return 0;
+      row.innerHTML = "";
+      var items = (list || []).slice(0, (opts && opts.limit) || 8);
+      items.forEach(function(g){
+        row.appendChild(gameCard(g, (typeof g.build === "function") ? g.id : "user", { fav: true }));
+      });
+      row.hidden = items.length === 0;
+      var empty = (opts && opts.emptyId) ? $(opts.emptyId) : null;
+      if (empty) empty.hidden = items.length > 0;
+      return items.length;
+    }
+    var homeQuery62 = "";
+    var homeCat62 = "All";
+    function renderHomeSearch62(){
+      var row = $("homeSearchRow62");
+      if (!row) return;
+      var q = homeQuery62.trim().toLowerCase();
+      var hasFilter = q !== "" || homeCat62 !== "All";
+      var wrap = $("homeSearchWrap62");
+      if (wrap) wrap.hidden = !hasFilter;
+      var count = $("homeSearchCount62");
+      if (!hasFilter){ row.innerHTML = ""; if (count) count.textContent = ""; return; }
+      var list = allGames62().filter(function(g){
+        if (homeCat62 !== "All" && catsForGame62(g).indexOf(homeCat62) < 0) return false;
+        if (!q) return true;
+        var hay = String((g.name || "") + " " + (g.desc || "") + " " + (g.author || "")).toLowerCase();
+        return hay.indexOf(q) >= 0;
+      }).sort(byLikes62);
+      row.innerHTML = "";
+      list.slice(0, 12).forEach(function(g){
+        row.appendChild(gameCard(g, (typeof g.build === "function") ? g.id : "user", { fav: true }));
+      });
+      row.hidden = list.length === 0;
+      if (count) count.textContent = list.length ? ("Showing " + Math.min(list.length, 12) + " of " + list.length + " matching game" + (list.length === 1 ? "" : "s")) : "No games match that search — try another word or category.";
+    }
+    function bindHomeStatic62(){
+      var inp = $("homeSearch62");
+      if (inp && !inp._w3bound){
+        inp._w3bound = true;
+        inp.addEventListener("input", function(){ homeQuery62 = inp.value || ""; renderHomeSearch62(); });
+      }
+      var sel = $("homeCat62");
+      if (sel && !sel._w3bound){
+        sel._w3bound = true;
+        sel.addEventListener("change", function(){ homeCat62 = sel.value || "All"; renderHomeSearch62(); });
+      }
+      var bd = $("btnDiscover62");
+      if (bd && !bd._w3bound){
+        bd._w3bound = true;
+        bd.addEventListener("click", function(){ openDiscover62(); });
+      }
+      var be = $("btnEventsDiscover62");
+      if (be && !be._w3bound){
+        be._w3bound = true;
+        be.addEventListener("click", function(){ openDiscover62(); });
+      }
+    }
+    /* Games Your Friends Play: ONLY real fetched data. Two real signals
+       exist — friendPlayingInfo (the live "playing now" presence the home
+       Friends row already shows, bots included and labelled BOT) and the
+       friends' gameStats.plays in their loaded profile docs
+       (FRIEND_PROFILES, fetched by the .52 follow system). No doc loaded
+       yet -> no data -> the honest empty note, never a guess. A fetch is
+       kicked off for friends whose doc has not loaded. */
+    function friendsPlay62(){
+      var out = {};
+      if (typeof FRIENDS === "undefined" || !Array.isArray(FRIENDS)) return [];
+      FRIENDS.forEach(function(f){
+        var disp = (f.friendUsername || "friend") + ((typeof isBotUid === "function" && isBotUid(f.friendUid)) ? " (BOT)" : "");
+        var info = (typeof friendPlayingInfo === "function") ? friendPlayingInfo(f) : null;
+        if (info && info.gameId){
+          var g0 = builtinById(info.gameId) || findPlace(info.gameId) || info.game;
+          if (g0){
+            var e0 = out[info.gameId] || (out[info.gameId] = { game: g0, friends: [], now: 0, plays: 0 });
+            if (e0.friends.indexOf(disp) < 0) e0.friends.push(disp);
+            e0.now++;
+          }
+        }
+        var d = (typeof FRIEND_PROFILES !== "undefined") ? FRIEND_PROFILES[f.friendUid] : null;
+        if (d && d.gameStats){
+          Object.keys(d.gameStats).forEach(function(gid){
+            var pl = (d.gameStats[gid] && d.gameStats[gid].plays) || 0;
+            if (pl > 0){
+              var g1 = builtinById(gid) || findPlace(gid);
+              if (!g1) return;
+              var e1 = out[gid] || (out[gid] = { game: g1, friends: [], now: 0, plays: 0 });
+              if (e1.friends.indexOf(disp) < 0) e1.friends.push(disp);
+              e1.plays += pl;
+            }
+          });
+        }
+        if (typeof fetchProfile52 === "function" && !((typeof FRIEND_PROFILES !== "undefined") && FRIEND_PROFILES[f.friendUid])) fetchProfile52(f.friendUid);
+      });
+      var list = Object.keys(out).map(function(k){ return out[k]; });
+      list.sort(function(a, b){
+        var d = (b.now - a.now) || (b.plays - a.plays);
+        if (d) return d;
+        return byLikes62(a.game, b.game);
+      });
+      return list;
+    }
+    function renderFriendsPlay62(){
+      var list = friendsPlay62();
+      fillRow62("friendsPlayRow62", list.map(function(e){ return e.game; }), { limit: 8, emptyId: "friendsPlayEmpty62" });
+      var note = $("friendsPlayNote62");
+      if (note){
+        var bits = [];
+        list.slice(0, 2).forEach(function(e){
+          if (e.now > 0) bits.push(e.friends.slice(0, 2).join(" and ") + (e.friends.length > 2 ? " and others" : "") + (e.friends.length === 1 ? " is" : " are") + " playing " + e.game.name + " right now");
+          else if (e.plays > 0) bits.push("Your friends have played " + e.game.name + " " + e.plays + " time" + (e.plays === 1 ? "" : "s") + " in total");
+        });
+        note.textContent = bits.join(" · ");
+      }
+    }
+    /* Featured Experiences: the 4 most-liked built-ins + up to 4 published
+       games by likes (only ones that actually exist). */
+    function featured62(){
+      var top = BUILTIN_GAMES.slice().sort(byLikes62).slice(0, 4);
+      var pub = dedupeGames(hideBuiltinCopies(allPublished().slice().sort(byLikes62))).slice(0, 4);
+      var seen = {};
+      var out = [];
+      top.concat(pub).forEach(function(g){
+        var k = gameDedupeKey(g);
+        if (!seen[k]){ seen[k] = true; out.push(g); }
+      });
+      return out.slice(0, 8);
+    }
+    /* Featured Developers: real authors of all games on Blox (built-ins +
+       published), grouped by author key so jeffloftin11 / BLOX count as
+       one author, with their real game counts. */
+    function featuredDevs62(){
+      var by = {};
+      allGames62().forEach(function(g){
+        var key = gameAuthorKey(g);
+        var nm = g.author || "Blox Team";
+        if (!by[key]) by[key] = { name: nm, count: 0 };
+        by[key].count++;
+      });
+      var list = Object.keys(by).map(function(k){ return by[k]; });
+      list.sort(function(a, b){ return b.count - a.count || String(a.name).localeCompare(String(b.name)); });
+      return list.slice(0, 6);
+    }
+    function renderDevs62(){
+      var host = $("devsRow62");
+      if (!host) return;
+      var devs = featuredDevs62();
+      host.innerHTML = devs.map(function(d){
+        return '<div class="w3-dev-card"><b>' + esc(d.name) + '</b><span>' + d.count + (d.count === 1 ? ' game' : ' games') + ' on Blox</span></div>';
+      }).join("");
+      var e = $("devsEmpty62");
+      if (e) e.hidden = devs.length > 0;
+    }
+    function renderDaily62(){
+      var host = $("dailyRow62");
+      if (!host) return;
+      var streak = (S.user && S.user.dailyStreak) || 0;
+      var last = (S.user && S.user.lastDailyDay) || "";
+      var today = todayStr();
+      var y = new Date();
+      y.setDate(y.getDate() - 1);
+      var status;
+      if (!S.user) status = "Log in or play as a guest to start a streak — visiting Blox each day grows it.";
+      else if (last === today) status = "You visited today — streak day " + streak + " is safe.";
+      else if (last === dayStr62(y)) status = "You visited yesterday — visit today to keep your " + streak + "-day streak alive.";
+      else status = "Your streak restarts at 1 on your next visit.";
+      host.innerHTML = '<div class="w3-daily"><span class="w3-daily-num">🔥 ' + streak + '</span><span class="w3-daily-txt"><b>Daily streak: ' + streak + ' day' + (streak === 1 ? "" : "s") + '</b> · Last visit: ' + (last ? esc(last) : "—") + '<br>' + esc(status) + '<br><span class="w3-note">Daily reward claiming arrives in a later round — this shows your real visit streak only, and awards nothing yet.</span></span></div>';
+    }
     function renderHome(){
       /* .53: the homepage subtitle counts the live games — the static HTML
          still said "Eight worlds" with 20 games on the page. Derived from
@@ -9813,18 +10763,47 @@
       if (sub53) sub53.textContent = BUILTIN_GAMES.length + (BUILTIN_GAMES.length === 1 ? " game" : " games") + " to play, and a studio to build your own.";
       renderStatusBanners();
       renderHomeProfile();
-      var row = $("popularRow"); row.innerHTML = "";
-      dedupeGames(BUILTIN_GAMES.slice().sort(function(a, b){ return (b.plays || 0) - (a.plays || 0); })).forEach(function(g){ row.appendChild(gameCard(g, g.id)); });
+      bindHomeStatic62();
+      touchDaily62();
+      var all62 = allGames62();
+      /* .62 W3 — personalized rows, all from stored data (see the W3 block
+         header for the basis of each section). Popular is ranked by likes:
+         built-in plays are 0 in the shipped data and only ever increment
+         in memory, so a plays sort is meaningless until launches persist. */
+      fillRow62("continueRow62", recentlyPlayed62(), { limit: 8, emptyId: "continueEmpty62" });
+      fillRow62("favRow62", all62.filter(function(g){ return isFav62(gameIdOf(g)); }), { limit: 8, emptyId: "favEmpty62" });
+      var reco62 = recommended62(8);
+      fillRow62("recoRow62", reco62.list, { limit: 8, emptyId: "recoEmpty62" });
+      var recoSub62 = $("recoSub62");
+      if (recoSub62) recoSub62.textContent = reco62.personal ? "Based on games you liked, favorited and played" : "Most-liked games — like or favorite a game to get personal picks";
+      var row = $("popularRow");
+      row.innerHTML = "";
+      dedupeGames(BUILTIN_GAMES.slice().sort(byLikes62)).slice(0, 8).forEach(function(g){ row.appendChild(gameCard(g, g.id, { fav: true })); });
+      fillRow62("trendingRow62", all62.slice().sort(byTrend62), { limit: 8, emptyId: "trendingEmpty62" });
+      var mine62 = all62.filter(function(g){ return playsOf62(gameIdOf(g)) > 0; }).sort(function(a, b){
+        var d = playsOf62(gameIdOf(b)) - playsOf62(gameIdOf(a));
+        if (d) return d;
+        return byLikes62(a, b);
+      });
+      fillRow62("mostPlayedRow62", mine62, { limit: 8, emptyId: "mostPlayedEmpty62" });
+      fillRow62("updatedRow62", all62.slice().sort(byUpdated62), { limit: 8, emptyId: "updatedEmpty62" });
+      fillRow62("newRow62", all62.slice().sort(byCreated62), { limit: 8, emptyId: "newEmpty62" });
+      fillRow62("featuredRow62", featured62(), { limit: 8, emptyId: "featuredEmpty62" });
+      renderFriendsPlay62();
+      renderDevs62();
+      renderDaily62();
       /* .50: no "Your games" on the homepage any more — it lives only on
          the profile page. Published is deduped by name+author (most-played
          copy kept) and a "(copy)" of a built-in never gets a home card
          while its base game is in Popular above. */
       var pub = dedupeGames(hideBuiltinCopies(allPublished().slice().sort(function(a, b){ return (a.plays || 0) - (b.plays || 0); })));
-      var prow = $("publishedRow"); prow.innerHTML = "";
-      pub.forEach(function(p){ prow.appendChild(gameCard(p, "user")); });
+      var prow = $("publishedRow");
+      prow.innerHTML = "";
+      pub.forEach(function(p){ prow.appendChild(gameCard(p, "user", { fav: true })); });
       prow.hidden = pub.length === 0;
       $("publishedEmpty").hidden = pub.length > 0;
       renderHomeFriends();
+      renderHomeSearch62();
     }
 
     /* ================= Profile ================= */
@@ -15843,6 +16822,7 @@
       /* .55 (a): queue the local-join greeting — botGreetTick54 runs it from playLoop (by the A6 timer). Retried through the normal 10s/3s gate until it speaks (or 20s pass), never past it. */
       if (!P.test && !(BOT_GREET_LAST54[game.id] && Date.now() - BOT_GREET_LAST54[game.id] < 60000)) P.botGreet54 = { waited: 0, delay: 1.5, done: false };
       if (!P.test && game.id){
+        recordLastPlayed62(game.id); /* .62 W3: Continue Playing / Recently Played recency — real launch time only, never test launches */
         var playsNow = gameStat(game.id, "plays", 1);
         if (!GAME_BADGES[game.id]) earnBadge(game.id, "first-play");
         if (playsNow >= 3 && !GAME_BADGES[game.id]) earnBadge(game.id, "regular");
