@@ -962,7 +962,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.59</p>
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.60</p>
         </div>
       </div>
     </section>
@@ -1538,7 +1538,7 @@
           <div class="place-grid" id="placeList"></div>
         </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.59</span></footer>
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.60</span></footer>
     </div>
 
     <!-- ======================= EDITOR ======================= -->
@@ -2475,7 +2475,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.59"; /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
+    window.BLOX_VERSION = "2026-11-30.60"; /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
        .49 Dad fixes (from the .47 live play-test): the staircase is unmissable now (red-carpet steps, handrail, runner rug, glowing newel, floating STAIRS sign), the laundry doorway is widened to 2.8 with the washer + dryer facing it, and the camera raises over furniture / fades occluders / only hides the avatar inside-the-head close instead of filling the screen with wall.
        .49 99 Nights fixes: bot rescues are paced (player finds a site first, or one bot rescue per day from day 2), rescued children's tags say HOME SAFE, holding E by a pine chops it down (with the chop prompt + progress), chop power respects axe/class again, owls are repelled by firelight, and the 99 Nights byline reads BLOX on the card and the detail page alike.
        .49 Blade Ball fixes (from the .48 live play-test): the block window is widened and a block pressed while the ball closes in stays live until it arrives (deflect verified end-to-end), the Block READY pill is a real clickable button on desktop, a player elimination no longer ends the round — in Solo Practice the round ends there and the eliminated player returns to the lobby instead of auto-starting the next round; the winner is named in chat + banner with +10 Coins to the winning player/team.
@@ -15813,6 +15813,7 @@
         var ang = i / BOT_DEFS.length * Math.PI * 2;
         var b = { def:def, mesh:m, x: spawnPoint.x + Math.cos(ang)*7, z: spawnPoint.z + Math.sin(ang)*7, y: spawnPoint.y,
                   tx:0, tz:0, wait: Math.random()*2, bubble:null, bubbleT:0, phase: Math.random()*7 };
+        b.label60 = label; /* .60 W2 (a): the bot keeps its name label (P3 finds it here instead of hunting the mesh children by y-position). */
         pickBotTarget(b, spawnPoint);
         return b;
       });
@@ -17737,6 +17738,69 @@
       }
       return true;
     }
+    /* .60 W2 (a): stacked bot name tags — when two bots stand together
+       their world-size name labels (2.6 x 0.81 at y 2.85, depthTest:false)
+       project onto the same screen pixels ("leo"/"zara" stacked, live
+       .59) and read as one garbled tag. Every frame this pass projects
+       each bot label to screen space (real camera: project() for the
+       centre, sprite world size + fov for the rect) and fades every
+       label whose rect is covered by a NEARER bot's label to 0.12 —
+       still a hint that a bot is there, not a second tag. The nearest
+       label in a stack stays at full opacity, and a label is restored
+       to 1 the frame its rect clears (or it leaves the screen, or its
+       bot leaves the list). Separated bots are untouched: their rects
+       never meet. Cost is trivial (<= 11 labels, <= 55 pairs, one
+       project each) and it runs inside playLoop's try/catch, so a
+       failure here can never break a frame. It never fights the avatar
+       fade: that only touches meshes, and a sprite is not a mesh (the
+       .57 comment on fadeOccluders49 says the nameplate "is not a mesh
+       and stays visible"). Chat bubbles (y 3.6, a different sprite)
+       are never touched — only the stored name label (label60).
+       Egg owners are included when P.egg exists (their labels are the
+       same kind); engine-backed egg owners are covered once, through
+       P.bots, never twice. Dad's labels are not bots and are not in
+       the list; the player has no name label. */
+    var _botLabV60 = null, _botLabP60 = null; /* scratch vectors, allocated once */
+    function fadeStackedBotLabels60(){
+      if (!P || !P.cam || !P.renderer) return;
+      var list = [];
+      if (P.bots) for (var i60 = 0; i60 < P.bots.length; i60++){
+        var b60 = P.bots[i60];
+        if (b60 && b60.mesh && b60.mesh.visible && b60.label60) list.push(b60.label60);
+      }
+      if (P.egg && P.egg.owners) for (var j60 = 0; j60 < P.egg.owners.length; j60++){
+        var o60 = P.egg.owners[j60];
+        if (o60 && !o60.eng && o60.mesh && o60.mesh.visible && o60.label60) list.push(o60.label60);
+      }
+      if (list.length === 0) return;
+      if (!_botLabV60){ _botLabV60 = new THREE.Vector3(); _botLabP60 = new THREE.Vector3(); }
+      P.cam.updateMatrixWorld(); /* project() needs a fresh matrixWorldInverse (the stub renderer never updates it; live, render() does every frame) */
+      var vw60 = window.innerWidth, vh60 = window.innerHeight;
+      var halfTan60 = Math.tan(P.cam.fov * Math.PI / 360);
+      var rects60 = [];
+      for (var k60 = 0; k60 < list.length; k60++){
+        var lab60 = list[k60];
+        lab60.updateWorldMatrix(true, false); /* parents first: the label rides the bot mesh, whose matrix may be a frame stale */
+        lab60.getWorldPosition(_botLabV60);
+        var d60 = _botLabV60.distanceTo(P.cam.position);
+        _botLabP60.copy(_botLabV60).project(P.cam);
+        if (_botLabP60.z > 1 || _botLabP60.z < -1 || Math.abs(_botLabP60.x) > 1 || Math.abs(_botLabP60.y) > 1){ rects60.push(null); continue; } /* behind the camera / off-screen: nothing to stack against */
+        var kk60 = (vh60 / 2) / (Math.max(0.5, d60) * halfTan60); /* px per stud at this distance: a 2.6 x 0.81 sprite */
+        rects60.push({ cx: (_botLabP60.x + 1) / 2 * vw60, cy: (1 - _botLabP60.y) / 2 * vh60, w: 2.6 * kk60, h: 0.81 * kk60, d: d60 });
+      }
+      for (var a60 = 0; a60 < list.length; a60++){
+        if (!rects60[a60]){ if (list[a60].material.opacity !== 1) list[a60].material.opacity = 1; continue; } /* off-screen: restore */
+        var faded60 = false;
+        for (var c60 = 0; c60 < list.length; c60++){
+          if (c60 === a60 || !rects60[c60]) continue;
+          if (rects60[c60].d > rects60[a60].d) continue; /* only a nearer label can cover this one */
+          if (rects60[c60].d === rects60[a60].d && c60 > a60) continue; /* exact tie: the earlier label wins, so exactly one stays */
+          if (Math.abs(rects60[a60].cx - rects60[c60].cx) * 2 < (rects60[a60].w + rects60[c60].w) &&
+              Math.abs(rects60[a60].cy - rects60[c60].cy) * 2 < (rects60[a60].h + rects60[c60].h)){ faded60 = true; break; }
+        }
+        list[a60].material.opacity = faded60 ? 0.12 : 1;
+      }
+    }
     function fadeOccluders49(camPt){
       if (!P || !P.scene) return;
       if (!P.occMap49){
@@ -18121,19 +18185,18 @@
         var overG56 = guarantee56(over);
         if (overG56.dist > best.dist && overG56.dist >= 2.0 && segClear58(hx, hy, hz, overG56.x, overG56.y, overG56.z)){ best = overG56; overWon58 = true; /* .59 D1: a walked-down diagonal is only adopted at >= 2.0 (P11's 1.5 floor raised) — below that it is a close-up, not a diagonal (topstep yaw 5.76: straight diagonal walked down to 1.56, head 0.64 of frame at every cd; 5.50: 1.86). A sub-2.0 diagonal must not block the steep fallback. */ /* .58 P11: only a REAL diagonal counts — a lens that started inside a part (wallpress frontE: diagonal lens inside the main roof, guarantee walked it down to 0.46, lens inside the head box) must NOT block the steep fallback. */ } /* .58: + segClear58 — the lens must not sit across a wall from the head (live .57 landing: the diagonal lens ended up outside the house behind the back wall, the avatar visible only through the faded wall, surfEff 0.78, direct 0). */
       }
-      if (blocked58 && best.dist < 2.0 && !overWon58){ /* .59 D2: SWUNG diagonals — only when the straight diagonal ALMOST worked: it was walked down below 2.0 but its segment stayed clear (topstep 5.76: overG 1.56 seg true; 5.50: 1.86 seg true). Then a swung version of the same diagonal (yaw +/-0.6/+/-1.2, the existing swing cap — no control inversion) can clear the wall the straight one hit. When the straight diagonal fully failed (seg false — the landing, the NE corner, step7 yaw 0), the steep fallback is the right answer and D2 does not run. */
-        /* Recompute the straight diagonal walked-down lens: D2 runs only when it almost worked (see the gate comment above). */
-        var ox59s = px - Math.sin(yaw) * 2.0, oz59s = pz - Math.cos(yaw) * 2.0;
-        var over59s = { x: ox59s, y: py + 3.6, z: oz59s, dist: Math.hypot(1.9, 2.0) };
-        var overG59s = guarantee56(over59s);
-        if (overG59s.dist < 2.0 && segClear58(hx, hy, hz, overG59s.x, overG59s.y, overG59s.z)){
-          var swings59 = [0.6, -0.6, 1.2, -1.2];
-          for (var s59 = 0; s59 < swings59.length; s59++){
-            var y59 = yaw + swings59[s59];
-            var over59 = { x: px - Math.sin(y59) * 2.0, y: py + 3.6, z: pz - Math.cos(y59) * 2.0, dist: Math.hypot(1.9, 2.0) };
-            var overG59 = guarantee56(over59);
-            if (overG59.dist > best.dist && overG59.dist >= 2.0 && segClear58(hx, hy, hz, overG59.x, overG59.y, overG59.z)){ best = overG59; overWon58 = true; }
-          }
+      if (blocked58 && best.dist < 2.5 && !overWon58 && (best.dist < 1.5 || (best.y - hy) < 0.2 || (best.y - hy) / best.dist > 0.7)){ /* .60 G60: SWUNG diagonals — D2 runs exactly when the P10 steep below would fire (the incumbent is actually bad: < 1.5, flat, or elevation ratio > 0.7), so the swung diagonal gets a chance to beat the steep BEFORE the top-down fallback. The .59 v5 gate (straight diagonal walked down < 2.0 with its segment still clear) never fired at the landing north yaws: there the straight diagonal's lens sits FREE outside the house (dist 2.76) but its SEGMENT crosses the back wall (seg false) — so D2 never ran, the steep fired at every cd, and scroll-out did nothing (L1 yaw 0: camera byte-identical [15.4,10.3,-29.2] from cd 0.7 to 12.7 — the live .59 failure). A swung diagonal at yaw +/-1.2 DOES clear there (2.76, seg true). The gate is the P10 test itself, so D2 can only pre-empt the steep, never replace a good shot: step7/topstep yaw 0 (best 2.09, ratio 0.31) and L2 yaw 0 (best 2.09, ratio 0.31) never trigger it. At the NE corner no swung diagonal clears (all seg false), so the corner steep is untouched. At L3 yaw 0 (0.5 off the back wall) the best clear swung diagonal is 1.66 < 2.0, so the steep stays there too — documented residual. */
+        /* .60 G60b: the steep the P10 below would fire, walked down — D2 must not pre-empt a steep that lands CLOSE (pitch bathroom yaw 0 pitch -0.9: the steep walks down under the second roof to 2.02, region 0.569, avatar 13.7% of frame — a good shot; the 2.76 diagonal there is smaller, region 0.444). Adopt the swung diagonal only when it gets the camera CLOSER than the steep would (closer = bigger avatar), or when the steep is jammed below 2.0 (a sub-2.0 top-down is a giant head) or would not fire at all. At the landing the steep lands at 3.32, so the 2.76 diagonal still wins. */
+        var sx60 = px - Math.sin(yaw) * 0.35, sz60 = pz - Math.cos(yaw) * 0.35;
+        var over60s = { x: sx60, y: py + 5.0, z: sz60, dist: Math.hypot(3.3, 0.35) };
+        var overG60s = guarantee56(over60s);
+        var steepFires60 = overG60s.dist > best.dist && segClear58(hx, hy, hz, overG60s.x, overG60s.y, overG60s.z);
+        var swings59 = [0.6, -0.6, 1.2, -1.2];
+        for (var s59 = 0; s59 < swings59.length; s59++){
+          var y59 = yaw + swings59[s59];
+          var over59 = { x: px - Math.sin(y59) * 2.0, y: py + 3.6, z: pz - Math.cos(y59) * 2.0, dist: Math.hypot(1.9, 2.0) };
+          var overG59 = guarantee56(over59);
+          if (overG59.dist > best.dist && overG59.dist >= 2.0 && segClear58(hx, hy, hz, overG59.x, overG59.y, overG59.z) && (!steepFires60 || overG60s.dist < 2.0 || overG59.dist <= overG60s.dist)){ best = overG59; overWon58 = true; }
         }
       }
       if (blocked58 && best.dist < 2.5 && !overWon58 && (best.dist < 1.5 || (best.y - hy) < 0.2 || (best.y - hy) / best.dist > 0.7)){ /* .58 P10: the steep only replaces a same-side shot that is actually bad — flat/at head height (lens within 0.2 of the head: the counter level 1.64, head 0.485), essentially at the head (< 1.5), or looking down so steeply at close range that the furniture hides the avatar's legs (elevation ratio > 0.7, ~44 deg: counter pitch 0.8/1.2, region 0.41). A slightly-down same-side shot (landing yaw 5.76 swing 1.72 at 17 deg, region 0.472, avatar 19% of frame) is kept. */ /* .58: STEEP fallback — the diagonal overhead was rejected by segClear58 (its segment crosses a wall) or came back short, and every same-side march is essentially at the head (best < 1.5): the avatar is wedged in a corner (landingE, best 0.45). The old steep overhead (0.35 off the vertical, py + 5.0) is the last resort: its segment goes nearly straight up through the roof, which the dollhouse hiding makes invisible while the player is inside, so segClear58 passes it; the avatar shows top-down, small but fully visible (stock .57 landingE: region 0.306, surf 1.0) — better than a 0.45-stud lens with the head filling the frame. The 2.0 gate + overWon58 keep it from replacing a good diagonal (topstep 2.26, adopted) or a good swing (landing 2.39, above 2.0); below 2.0 with no diagonal adopted, the best same-side march is a near-horizontal shot with the head 0.43-0.5 of the frame (counter yaw -1.57: level 1.64, head 0.485, region 0.41) — the steep 3.32 top-down (head 0.27, region >= 0.5) is the better shot there. */
@@ -18403,6 +18466,7 @@
       if (P.obby26 && !P.paused) obby26Tick(dt);
       if (MP) mpTick(dt);
       fadeMyBubble(dt);
+      fadeStackedBotLabels60(); /* .60 W2 (a): stacked bot name tags fade to 0.12 (P3) — runs after every per-game bot update, before the camera block + render. */
       /* avatar pose — animation state machine (idle/walk/run/jump/fall + emotes) */
       var player = P.playerMesh;
       if (player){
@@ -23626,6 +23690,7 @@
           x: L.x - L.ox*4, z: L.z - L.oz*4, faceYaw: Math.atan2(-L.ox, -L.oz),
           mode: "guard", tx: L.x, tz: L.z, wait: Math.random()*2, moving: 0,
           carry: null, carryMesh: null, targetBase: -1, wp: null, blockT: 0, phase: Math.random()*7 };
+        if (!eng) o.label60 = lab; /* .60 W2 (a): extra-owner labels, like P1 — engine-backed owners (eng !== null) already carry theirs on the bot object. */
         mesh.position.set(o.x, 1, o.z);
         E.owners.push(o);
         /* this bot's animals, wandering its pen */
