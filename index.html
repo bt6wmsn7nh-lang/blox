@@ -962,7 +962,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.60</p>
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.61</p>
         </div>
       </div>
     </section>
@@ -1538,7 +1538,7 @@
           <div class="place-grid" id="placeList"></div>
         </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.60</span></footer>
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.61</span></footer>
     </div>
 
     <!-- ======================= EDITOR ======================= -->
@@ -2475,7 +2475,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.60"; /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
+    window.BLOX_VERSION = "2026-11-30.61"; /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
        .49 Dad fixes (from the .47 live play-test): the staircase is unmissable now (red-carpet steps, handrail, runner rug, glowing newel, floating STAIRS sign), the laundry doorway is widened to 2.8 with the washer + dryer facing it, and the camera raises over furniture / fades occluders / only hides the avatar inside-the-head close instead of filling the screen with wall.
        .49 99 Nights fixes: bot rescues are paced (player finds a site first, or one bot rescue per day from day 2), rescued children's tags say HOME SAFE, holding E by a pine chops it down (with the chop prompt + progress), chop power respects axe/class again, owls are repelled by firelight, and the 99 Nights byline reads BLOX on the card and the detail page alike.
        .49 Blade Ball fixes (from the .48 live play-test): the block window is widened and a block pressed while the ball closes in stays live until it arrives (deflect verified end-to-end), the Block READY pill is a real clickable button on desktop, a player elimination no longer ends the round — in Solo Practice the round ends there and the eliminated player returns to the lobby instead of auto-starting the next round; the winner is named in chat + banner with +10 Coins to the winning player/team.
@@ -18191,12 +18191,36 @@
         var over60s = { x: sx60, y: py + 5.0, z: sz60, dist: Math.hypot(3.3, 0.35) };
         var overG60s = guarantee56(over60s);
         var steepFires60 = overG60s.dist > best.dist && segClear58(hx, hy, hz, overG60s.x, overG60s.y, overG60s.z);
+        var floor61 = overG60s.dist >= 2.5 ? 1.6 : 2.0; /* .61 G61a: the swung-diagonal floor drops to 1.6 only when the steep it replaces is a FAR top-down (>= 2.5, the landing 3.32) -- a 1.66 diagonal at 43 deg beats it. When the steep is a walked-down CLOSE one (< 2.5, the bathroom 2.02) the .59/.60 floor 2.0 stands, so the bathroom guard is untouched. */
         var swings59 = [0.6, -0.6, 1.2, -1.2];
         for (var s59 = 0; s59 < swings59.length; s59++){
           var y59 = yaw + swings59[s59];
           var over59 = { x: px - Math.sin(y59) * 2.0, y: py + 3.6, z: pz - Math.cos(y59) * 2.0, dist: Math.hypot(1.9, 2.0) };
           var overG59 = guarantee56(over59);
-          if (overG59.dist > best.dist && overG59.dist >= 2.0 && segClear58(hx, hy, hz, overG59.x, overG59.y, overG59.z) && (!steepFires60 || overG60s.dist < 2.0 || overG59.dist <= overG60s.dist)){ best = overG59; overWon58 = true; }
+          if (overG59.dist > best.dist && overG59.dist >= floor61 && segClear58(hx, hy, hz, overG59.x, overG59.y, overG59.z) && (!steepFires60 || overG60s.dist < 2.0 || overG59.dist <= overG60s.dist * (overG59.dist >= 2.0 ? 1.15 : 1.0))){ best = overG59; overWon58 = true; }
+        }
+        /* .61 G61c: WALK-IN diagonal -- only when no swung diagonal adopted above. A swung lens can sit FREE outside the house (north/east of the landing walls) with its segment crossing the wall: guarantee56 never walks a free lens in, so D2 sees only seg-false 2.76s and the steep fires. Walk that lens toward the head in 0.15 steps and take the farthest point that is free AND whose segment clears (dist >= floor61, same steep guard). At the landing it fires nowhere: the in-room portion of any wall-crossing ray there is < 1.0 (the wall sits ~0.5 off the head), so no walk-in point >= floor61 can ever have a clear segment. It exists for door-gap rays elsewhere. Skipped for any swing whose guaranteed point already clears -- walking a seg-clear diagonal in would let the walk game the G60b distance guard (the bathroom 2.76 would walk down to 2.32 and pre-empt its guarded 2.02 steep). The corner stays steep: its walk-in ray stays across a wall at every dist >= floor61, so segClear never passes there. Runs only in the wedged D2 block, never in open play. */
+        if (!overWon58){
+          for (var s61 = 0; s61 < swings59.length; s61++){
+            var y61 = yaw + swings59[s61];
+            var over61 = { x: px - Math.sin(y61) * 2.0, y: py + 3.6, z: pz - Math.cos(y61) * 2.0, dist: Math.hypot(1.9, 2.0) };
+            var overG61 = guarantee56(over61);
+            if (segClear58(hx, hy, hz, overG61.x, overG61.y, overG61.z)) continue;
+            var dx61 = overG61.x - hx, dy61 = overG61.y - hy, dz61 = overG61.z - hz, d61 = overG61.dist;
+            for (var f61 = d61 - 0.15; f61 >= floor61; f61 -= 0.15){
+              var w61 = { x: hx + dx61 * f61 / d61, y: hy + dy61 * f61 / d61, z: hz + dz61 * f61 / d61, dist: f61 };
+              if (w61.dist > best.dist && camFree53(w61.x, w61.y, w61.z) && segClear58(hx, hy, hz, w61.x, w61.y, w61.z) && (!steepFires60 || overG60s.dist < 2.0 || w61.dist <= overG60s.dist * (w61.dist >= 2.0 ? 1.15 : 1.0))){ best = w61; overWon58 = true; break; }
+            }
+          }
+        }
+        /* .61 G61d: STEEPER swung diagonal (60 deg, floor 1.85) -- second chance for wedged spots where the 43 deg swings come back short. A steeper ray crosses the wall more vertically, so its in-room portion is longer: exit dist ~= wall clearance / cos(elevation). At 60 deg (1.4 out, py+4.12, dist 2.80) the walked-down distances at the landing wedge are L3 5.5: 2.0, 5.76: 2.0, 6.02: 1.9, L4 6.02: 2.1 (vs 1.36/1.36/0.96/1.46 at 43 deg). Floor 1.85: the NE corner's best 60 deg diagonal is 1.7958, so the corner stays steep (out of scope). STRICT steep guard (dist <= steepG, no 1.15 tolerance): the pitch bathroom's 60 deg diagonal is 2.3 vs its guarded 2.02 steep -- with the tolerance it would pre-empt the bathroom's good walked-down steep; strict keeps it. Tried only when the 43 deg swings and the walk-in adopted nothing, so the .60 L1 diagonal (2.76 at 43 deg) keeps priority. */
+        if (!overWon58){
+          for (var s61d = 0; s61d < swings59.length; s61d++){
+            var y61d = yaw + swings59[s61d];
+            var over61d = { x: px - Math.sin(y61d) * 1.4, y: py + 4.12, z: pz - Math.cos(y61d) * 1.4, dist: Math.hypot(2.42, 1.4) };
+            var overG61d = guarantee56(over61d);
+            if (overG61d.dist > best.dist && overG61d.dist >= 1.85 && segClear58(hx, hy, hz, overG61d.x, overG61d.y, overG61d.z) && (!steepFires60 || overG60s.dist < 2.0 || overG61d.dist <= overG60s.dist)){ best = overG61d; overWon58 = true; }
+          }
         }
       }
       if (blocked58 && best.dist < 2.5 && !overWon58 && (best.dist < 1.5 || (best.y - hy) < 0.2 || (best.y - hy) / best.dist > 0.7)){ /* .58 P10: the steep only replaces a same-side shot that is actually bad — flat/at head height (lens within 0.2 of the head: the counter level 1.64, head 0.485), essentially at the head (< 1.5), or looking down so steeply at close range that the furniture hides the avatar's legs (elevation ratio > 0.7, ~44 deg: counter pitch 0.8/1.2, region 0.41). A slightly-down same-side shot (landing yaw 5.76 swing 1.72 at 17 deg, region 0.472, avatar 19% of frame) is kept. */ /* .58: STEEP fallback — the diagonal overhead was rejected by segClear58 (its segment crosses a wall) or came back short, and every same-side march is essentially at the head (best < 1.5): the avatar is wedged in a corner (landingE, best 0.45). The old steep overhead (0.35 off the vertical, py + 5.0) is the last resort: its segment goes nearly straight up through the roof, which the dollhouse hiding makes invisible while the player is inside, so segClear58 passes it; the avatar shows top-down, small but fully visible (stock .57 landingE: region 0.306, surf 1.0) — better than a 0.45-stud lens with the head filling the frame. The 2.0 gate + overWon58 keep it from replacing a good diagonal (topstep 2.26, adopted) or a good swing (landing 2.39, above 2.0); below 2.0 with no diagonal adopted, the best same-side march is a near-horizontal shot with the head 0.43-0.5 of the frame (counter yaw -1.57: level 1.64, head 0.485, region 0.41) — the steep 3.32 top-down (head 0.27, region >= 0.5) is the better shot there. */
