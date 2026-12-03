@@ -1050,7 +1050,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.66</p>
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.67</p>
         </div>
       </div>
     </section>
@@ -1778,7 +1778,7 @@
       <p style="margin-top:1rem"><button class="btn btn-blue" type="button" data-nav62="studio">Open Studio</button></p>
     </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.66</span></footer>
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.67</span></footer>
     </div>
 
     <!-- ======================= EDITOR ======================= -->
@@ -2717,7 +2717,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.66"; /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
+    window.BLOX_VERSION = "2026-11-30.67"; /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
        .49 Dad fixes (from the .47 live play-test): the staircase is unmissable now (red-carpet steps, handrail, runner rug, glowing newel, floating STAIRS sign), the laundry doorway is widened to 2.8 with the washer + dryer facing it, and the camera raises over furniture / fades occluders / only hides the avatar inside-the-head close instead of filling the screen with wall.
        .49 99 Nights fixes: bot rescues are paced (player finds a site first, or one bot rescue per day from day 2), rescued children's tags say HOME SAFE, holding E by a pine chops it down (with the chop prompt + progress), chop power respects axe/class again, owls are repelled by firelight, and the 99 Nights byline reads BLOX on the card and the detail page alike.
        .49 Blade Ball fixes (from the .48 live play-test): the block window is widened and a block pressed while the ball closes in stays live until it arrives (deflect verified end-to-end), the Block READY pill is a real clickable button on desktop, a player elimination no longer ends the round — in Solo Practice the round ends there and the eliminated player returns to the lobby instead of auto-starting the next round; the winner is named in chat + banner with +10 Coins to the winning player/team.
@@ -6982,9 +6982,10 @@
         owned:["none"], ownedFaces:["smile"], ownedGear:["none"], ownedShirts:[], ownedPants:[], ownedTshirts:[], ownedDresses:[], ownedArmory:[], ownedAcc:[], ownedDecals:[],
         ownedEmotes:[], ownedWalks:[], ownedAnimPacks:["default","cartoony"],
         package:"none", ownedPackages:[], deactivated:false,
+        ownedLimiteds67: [], /* .67 W2: owned limited copies, [{ id, serial }] */
       body:"classic", bodyParts:{ head:"classic", torso:"classic", armL:"classic", armR:"classic", legL:"classic", legR:"classic" },
       ownedBodies:["classic"], ownedHairs:["bacon"], outfits:[null, null, null, null, null], avatarHeight:1,
-        places:[], beaten:{}, earnedTotal:0, creatorEarned:0, salesLog:[], spendLog:[],
+        places:[], beaten:{}, earnedTotal:0, creatorEarned:0, salesLog:[], spendLog:[], tradeLog:[], blockedUids:[], appliedTrades67:[], pendingTrades67:[],
         gamePasses:{}, unlockedGames:{}, gameBadges:{}, achievementsClaimed:{}, likedGames:[], favGames:[], eventsRsvp:[], gameStats:{},
         lastDailyDay:"", dailyStreak:0, lastClaim66:"", /* .62 W3: daily visit streak; .66 W1: lastClaim66 is the last UTC claim date ("YYYY-MM-DD", "" = never claimed) */
         following:[], /* .52 A2: UIDs I follow — followers are DERIVED (fetchFollowers52), not stored */
@@ -7055,6 +7056,9 @@
       /* .24 packages + account state */
       if (!u.package) u.package = "none";
       if (!Array.isArray(u.ownedPackages)) u.ownedPackages = [];
+      /* .67 W2: owned limited copies — [{ id, serial }]; older profiles start empty */
+      if (!Array.isArray(u.ownedLimiteds67)) u.ownedLimiteds67 = [];
+      u.ownedLimiteds67 = u.ownedLimiteds67.filter(function(e){ return e && typeof e.id === "string" && typeof e.serial === "number"; });
       /* .25 bodies / hairs / outfits / height */
       if (!u.body) u.body = "classic";
       if (!u.bodyParts || typeof u.bodyParts !== "object") u.bodyParts = bodyPartsFor(u);
@@ -7097,6 +7101,10 @@
       if (!Array.isArray(u.likedGames)) u.likedGames = [];
       if (!Array.isArray(u.favGames)) u.favGames = [];
       if (!Array.isArray(u.following)) u.following = []; /* .52 */
+      if (!Array.isArray(u.tradeLog)) u.tradeLog = []; /* .67 W1 */
+      if (!Array.isArray(u.blockedUids)) u.blockedUids = []; /* .67 W1 */
+      if (!Array.isArray(u.appliedTrades67)) u.appliedTrades67 = []; /* .67 W1 */
+      if (!Array.isArray(u.pendingTrades67)) u.pendingTrades67 = []; /* .67 W1 */
       /* .52 A2: no u.followers default — followers are derived from the
          array-contains query (fetchFollowers52), never stored on the doc. */
       if (!u.gameStats || typeof u.gameStats !== "object") u.gameStats = {};
@@ -7106,6 +7114,7 @@
       if (typeof u.lastDailyDay !== "string") u.lastDailyDay = "";
       if (typeof u.dailyStreak !== "number" || u.dailyStreak < 0) u.dailyStreak = 0;
       if (typeof u.lastClaim66 !== "string") u.lastClaim66 = "";
+      if (!Array.isArray(u.limitedSalesCredited67)) u.limitedSalesCredited67 = []; /* .67 W3: limitedSales doc ids already credited to this seller (once-per-sale idempotency, capped at 100 — mirrors creditedSales) */
       if (!Array.isArray(u.toolbox)) u.toolbox = [];
       /* Steal an Egg save state (coins / speed / animals / eggs / boost) */
       if (!u.stealEgg || typeof u.stealEgg !== "object") u.stealEgg = defaultStealEgg();
@@ -7243,12 +7252,15 @@
         outfits: Array.isArray(u.outfits) ? u.outfits.slice(0, 5) : [null, null, null, null, null],
         avatarHeight: typeof u.avatarHeight === "number" ? u.avatarHeight : 1,
         creatorEarned: u.creatorEarned || 0, salesLog: (u.salesLog || []).slice(0, 30),
+        tradeLog: (u.tradeLog || []).slice(0, 20), blockedUids: (u.blockedUids || []).slice(0, 500), appliedTrades67: (u.appliedTrades67 || []).slice(-100), pendingTrades67: (u.pendingTrades67 || []).slice(0, 20),
         spendLog: (u.spendLog || []).slice(0, 500), /* .32: Coin-spend history */
         creditedSales: (u.creditedSales || []).slice(-100),
         gamePasses: u.gamePasses || {}, unlockedGames: u.unlockedGames || {}, gameBadges: u.gameBadges || {}, achievementsClaimed: u.achievementsClaimed || {},
+        ownedLimiteds67: Array.isArray(u.ownedLimiteds67) ? u.ownedLimiteds67.slice(0, 100) : [], /* .67 W2 */
         inventory48: u.inventory48 || [], hotbar48: u.hotbar48 || [], /* .48 */
         likedGames: u.likedGames || [], favGames: u.favGames || [], eventsRsvp: Array.isArray(u.eventsRsvp) ? u.eventsRsvp.slice() : [], gameStats: u.gameStats || {},
         lastDailyDay: u.lastDailyDay || "", dailyStreak: u.dailyStreak || 0, lastClaim66: u.lastClaim66 || "", /* .62 W3; .66 W1 */
+        limitedSalesCredited67: Array.isArray(u.limitedSalesCredited67) ? u.limitedSalesCredited67.slice(-100) : [], /* .67 W3: credited resale-sale ids (mirrors creditedSales slice(-100)) */
         following: (u.following || []).slice(0, 1000), /* .52 A2: followers NOT persisted — derived via fetchFollowers52 */
         stealEgg: u.stealEgg || null, bloxburg: u.bloxburg || null, garden: u.garden || null, sfxOn: u.sfxOn !== false,
         toolbox: Array.isArray(u.toolbox) ? u.toolbox.slice(0, 12) : [],
@@ -7270,7 +7282,8 @@
       u.beaten = data.beaten || {};
       if (data.colors) u.colors = data.colors;
       ["face","hat","gear","hair","walkStyle","animPack","bodyType","shirt","pants","tshirt","dress","helmet","chest","shoulders","gauntlets","boots","accFace","accEars","accNeck","accBack","accHands","package","body","avatarHeight"].forEach(function(k){ if (data[k]) u[k] = data[k]; });
-      ["owned","ownedFaces","ownedGear","ownedShirts","ownedPants","ownedTshirts","ownedDresses","ownedArmory","ownedAcc","ownedDecals","ownedEmotes","ownedWalks","ownedAnimPacks","ownedPackages","ownedBodies","ownedHairs"].forEach(function(k){ if (Array.isArray(data[k])) u[k] = data[k]; });
+      ["owned","ownedFaces","ownedGear","ownedShirts","ownedPants","ownedTshirts","ownedDresses","ownedArmory","ownedAcc","ownedDecals","ownedEmotes","ownedWalks","ownedAnimPacks","ownedPackages","ownedBodies","ownedHairs","ownedLimiteds67"].forEach(function(k){ if (Array.isArray(data[k])) u[k] = data[k]; });
+      if (Array.isArray(u.ownedLimiteds67)) u.ownedLimiteds67 = u.ownedLimiteds67.filter(function(e){ return e && typeof e.id === "string" && typeof e.serial === "number"; }); /* .67 W2 */
       u.deactivated = !!data.deactivated;
       if (data.faceParts && typeof data.faceParts === "object") u.faceParts = { eyes: data.faceParts.eyes || "round", mouth: data.faceParts.mouth || "smile", brows: data.faceParts.brows || "none" };
       if (typeof data.hairColor === "string") u.hairColor = data.hairColor;
@@ -7297,6 +7310,11 @@
       if (typeof data.lastDailyDay === "string") u.lastDailyDay = data.lastDailyDay; /* .62 W3 */
       if (typeof data.dailyStreak === "number") u.dailyStreak = data.dailyStreak; /* .62 W3 */
       if (typeof data.lastClaim66 === "string") u.lastClaim66 = data.lastClaim66; /* .66 W1: last UTC claim date */
+      if (Array.isArray(data.tradeLog)) u.tradeLog = data.tradeLog; /* .67 W1 */
+      if (Array.isArray(data.blockedUids)) u.blockedUids = data.blockedUids; /* .67 W1 */
+      if (Array.isArray(data.appliedTrades67)) u.appliedTrades67 = data.appliedTrades67; /* .67 W1 */
+      if (Array.isArray(data.pendingTrades67)) u.pendingTrades67 = data.pendingTrades67; /* .67 W1 */
+      u.limitedSalesCredited67 = Array.isArray(data.limitedSalesCredited67) ? data.limitedSalesCredited67.filter(function(x){ return typeof x === "string"; }) : []; /* .67 W3: credited resale-sale ids */
       if (data.gameStats && typeof data.gameStats === "object") u.gameStats = data.gameStats;
       if (data.stealEgg && typeof data.stealEgg === "object") u.stealEgg = data.stealEgg;
       if (data.bloxburg && typeof data.bloxburg === "object") u.bloxburg = data.bloxburg;
@@ -8373,15 +8391,381 @@
     function renderEvents62(){
       renderEvents66();
     }
-    /* .62 W2: Trading — honest page; no trading backend exists. The user's
-       own inventory is shown read-only via the existing full-inventory
-       renderer. No offers, no trades, nothing fake. */
-    function renderTrading62(){
-      var host = $("tradingInv62"); if (!host) return;
-      host.innerHTML = "";
-      if (!S.user){ host.innerHTML = "<p class=\"empty-note\">Sign in to see your inventory.</p>"; return; }
-      host.appendChild(fullInventoryNode32(S.user));
+/* ---- H6: state + item helpers + renderTrading62 replacement ---- */
+var TRADE67_EXPIRY_MS = 7 * 24 * 60 * 60 * 1000; /* offers expire after 7 days */
+var TRADE67_MAX_PENDING = 5; /* max pending outgoing offers per player (anti-spam) */
+var TRADE67 = { incoming: [], outgoing: [], seenToast: {}, claiming: {}, primed: { to: false, from: false }, partner: null, mySel: [], wantSel: [], myCoins: "", wantCoins: "", msg: "", loaded: false, friendNames: {} };
+var TRADE67_OWNED_KEYS = ["owned", "ownedFaces", "ownedGear", "ownedShirts", "ownedPants", "ownedTshirts", "ownedDresses", "ownedArmory", "ownedAcc", "ownedDecals", "ownedEmotes", "ownedWalks", "ownedPackages", "ownedBodies", "ownedHairs", "inventory48"];
+var TRADE67_NEVER = ["none", "smile", "classic", "default", "inv-knife", "inv-axe"]; /* "none"/defaults can never be traded; inv-knife/inv-axe are re-seeded by ensureShopFields, so trading them would duplicate them */
+function tradeFindIn67(list, id){
+  if (!Array.isArray(list)) return null;
+  for (var i = 0; i < list.length; i++){
+    var it = list[i];
+    if (typeof it === "string"){ if (it === id) return { id: id, name: id }; }
+    else if (it && it.id === id) return it;
+  }
+  return null;
+}
+function tradeCatalog67(id){
+  if (!id || TRADE67_NEVER.indexOf(id) >= 0) return null;
+  var hit = null;
+  hit = invItem48(id); if (hit) return { type: "inv48", name: hit.name || id };
+  hit = tradeFindIn67(allHats(), id); if (hit) return { type: "hat", name: hit.name || id };
+  hit = tradeFindIn67(allFaces(), id); if (hit) return { type: "face", name: hit.name || id };
+  hit = tradeFindIn67(allGear(), id); if (hit) return { type: "gear", name: hit.name || id };
+  hit = tradeFindIn67(allShirts(), id); if (hit) return { type: "shirt", name: hit.name || id };
+  hit = tradeFindIn67(allPants(), id); if (hit) return { type: "pants", name: hit.name || id };
+  hit = tradeFindIn67(allTshirts(), id); if (hit) return { type: "tshirt", name: hit.name || id };
+  hit = tradeFindIn67(DRESSES, id); if (hit) return { type: "dress", name: hit.name || id };
+  hit = tradeFindIn67(ARMORY, id); if (hit) return { type: "armory", name: hit.name || id };
+  hit = tradeFindIn67(allAcc(), id); if (hit) return { type: "acc", name: hit.name || id };
+  hit = tradeFindIn67(BODIES, id); if (hit) return { type: "body", name: hit.name || id };
+  hit = tradeFindIn67(HAIRS, id); if (hit) return { type: "hair", name: hit.name || id };
+  hit = tradeFindIn67(EMOTES, id); if (hit) return { type: "emote", name: hit.name || id };
+  hit = tradeFindIn67(WALK_STYLES, id); if (hit) return { type: "walk", name: hit.name || id };
+  hit = tradeFindIn67(PACKAGES, id); if (hit) return { type: "package", name: hit.name || id };
+  var c = customById(id); if (c) return { type: c.type || "acc", name: c.name || id };
+  return null;
+}
+function tradeItemName67(id){
+  var c = tradeCatalog67(id);
+  return c ? c.name : String(id || "");
+}
+function tradeOwnedArray67(u, type){
+  if (!u) return null;
+  if (type === "hat") return u.owned;
+  if (type === "face") return u.ownedFaces;
+  if (type === "gear") return u.ownedGear;
+  if (type === "shirt") return u.ownedShirts;
+  if (type === "pants") return u.ownedPants;
+  if (type === "tshirt") return u.ownedTshirts;
+  if (type === "dress") return u.ownedDresses;
+  if (type === "armory") return u.ownedArmory;
+  if (type === "acc") return u.ownedAcc;
+  if (type === "decal") return u.ownedDecals;
+  if (type === "emote") return u.ownedEmotes;
+  if (type === "walk") return u.ownedWalks;
+  if (type === "package") return u.ownedPackages;
+  if (type === "body") return u.ownedBodies;
+  if (type === "hair") return u.ownedHairs;
+  if (type === "inv48") return u.inventory48;
+  return null;
+}
+function tradableItems67(u){
+  var out = [], seen = {};
+  if (!u) return out;
+  TRADE67_OWNED_KEYS.forEach(function(k){
+    var arr = u[k];
+    if (!Array.isArray(arr)) return;
+    arr.forEach(function(id){
+      if (!id || TRADE67_NEVER.indexOf(id) >= 0 || seen[id]) return;
+      /* decals and anything unclassifiable still list if a catalog/custom def knows them; unknown ids are never listed (no invented names) */
+      var c = tradeCatalog67(id);
+      if (k === "ownedDecals" && !c){ var cc = customById(id); if (!cc) return; c = { type: "decal", name: cc.name || id }; }
+      if (!c) return;
+      seen[id] = true;
+      out.push({ id: id, name: c.name });
+    });
+  });
+  out.sort(function(a, b){ return a.name.toLowerCase() < b.name.toLowerCase() ? -1 : 1; });
+  return out;
+}
+function tradeOwns67(u, ids){
+  if (!u) return false;
+  for (var i = 0; i < (ids || []).length; i++){
+    var found = false, id = ids[i];
+    for (var k = 0; k < TRADE67_OWNED_KEYS.length; k++){
+      var arr = u[TRADE67_OWNED_KEYS[k]];
+      if (Array.isArray(arr) && arr.indexOf(id) >= 0){ found = true; break; }
     }
+    if (!found) return false;
+  }
+  return true;
+}
+function tradeUnequip67(u, id){
+  if (!u) return;
+  if (u.hat === id) u.hat = "none";
+  if (u.face === id) u.face = "smile";
+  if (u.gear === id) u.gear = "none";
+  if (u.shirt === id) u.shirt = "none";
+  if (u.pants === id) u.pants = "none";
+  if (u.tshirt === id) u.tshirt = "none";
+  if (u.dress === id) u.dress = "none";
+  if (u.helmet === id) u.helmet = "none";
+  if (u.chest === id) u.chest = "none";
+  if (u.shoulders === id) u.shoulders = "none";
+  if (u.gauntlets === id) u.gauntlets = "none";
+  if (u.boots === id) u.boots = "none";
+  if (u.accFace === id) u.accFace = "none";
+  if (u.accEars === id) u.accEars = "none";
+  if (u.accNeck === id) u.accNeck = "none";
+  if (u.accBack === id) u.accBack = "none";
+  if (u.accHands === id) u.accHands = "none";
+  if (u.walkStyle === id) u.walkStyle = "default";
+  if (u.package === id) u.package = "none";
+  if (u.body === id) u.body = (Array.isArray(u.ownedBodies) && u.ownedBodies.length) ? u.ownedBodies[0] : "classic";
+  if (u.hair === id) u.hair = (Array.isArray(u.ownedHairs) && u.ownedHairs.length) ? u.ownedHairs[0] : "bacon";
+}
+function tradeRemoveItems67(u, ids){
+  (ids || []).forEach(function(id){
+    TRADE67_OWNED_KEYS.forEach(function(k){
+      var arr = u[k];
+      if (!Array.isArray(arr)) return;
+      var i = arr.indexOf(id);
+      if (i >= 0) arr.splice(i, 1);
+    });
+    if (Array.isArray(u.hotbar48)){
+      var h = u.hotbar48.indexOf(id);
+      if (h >= 0) u.hotbar48.splice(h, 1);
+    }
+    tradeUnequip67(u, id);
+  });
+}
+function tradeAddItems67(u, ids){
+  (ids || []).forEach(function(id){
+    var c = tradeCatalog67(id);
+    if (!c) return;
+    var arr = tradeOwnedArray67(u, c.type);
+    if (Array.isArray(arr) && arr.indexOf(id) < 0) arr.push(id);
+  });
+}
+function tradeListNames67(ids){
+  if (!ids || !ids.length) return "nothing";
+  return ids.map(function(id){ return tradeItemName67(id); }).join(", ");
+}
+function tradeCreatedMs67(t){
+  if (t && t.createdAtMs) return t.createdAtMs;
+  return tsToMillis(t ? t.createdAt : null);
+}
+function tradeIsExpired67(t){
+  var ms = tradeCreatedMs67(t);
+  return ms > 0 && (Date.now() - ms) > TRADE67_EXPIRY_MS;
+}
+function tradeDate67(at){
+  if (!at) return "Unknown date";
+  try { return new Date(at).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }); } catch (e){ return "Unknown date"; }
+}
+function tradeHasApplied67(id){
+  return !!(S.user && Array.isArray(S.user.appliedTrades67) && S.user.appliedTrades67.indexOf(id) >= 0);
+}
+function tradeMarkApplied67(id){
+  if (!S.user) return;
+  if (!Array.isArray(S.user.appliedTrades67)) S.user.appliedTrades67 = [];
+  if (S.user.appliedTrades67.indexOf(id) < 0) S.user.appliedTrades67.push(id);
+  if (S.user.appliedTrades67.length > 100) S.user.appliedTrades67 = S.user.appliedTrades67.slice(-100);
+}
+function tradeUnmarkApplied67(id){
+  if (!S.user || !Array.isArray(S.user.appliedTrades67)) return;
+  var i = S.user.appliedTrades67.indexOf(id);
+  if (i >= 0) S.user.appliedTrades67.splice(i, 1);
+}
+function tradeIsBlocked67(otherUid, otherRaw){
+  if (!S.user || !otherUid) return true;
+  if (Array.isArray(S.user.blockedUids) && S.user.blockedUids.indexOf(otherUid) >= 0) return true;
+  if (otherRaw && Array.isArray(otherRaw.blockedUids) && otherRaw.blockedUids.indexOf(S.user.uid) >= 0) return true;
+  return false;
+}
+function renderTrading62(){
+  var host = $("tradingInv62"); if (!host) return;
+  host.innerHTML = "";
+  if (!S.user){ host.innerHTML = "<p class=\"empty-note\">Sign in to trade — your offers, items and Coins all live on your profile.</p>"; return; }
+  if (!host._trade67bound){
+    host._trade67bound = true;
+    host.addEventListener("click", function(e){
+      var b = e.target && e.target.closest ? e.target.closest("[data-tact]") : null;
+      if (!b) return;
+      var act = b.getAttribute("data-tact"), id = b.getAttribute("data-id") || "";
+      if (act === "find") findTradePartner67();
+      else if (act === "send") sendTrade67();
+      else if (act === "accept") acceptTrade67(id);
+      else if (act === "decline") declineTrade67(id);
+      else if (act === "cancel") cancelTrade67(id);
+      else if (act === "void") voidTrade67(id);
+      else if (act === "clear-partner"){ TRADE67.partner = null; TRADE67.mySel = []; TRADE67.wantSel = []; TRADE67.msg = ""; renderTrading62(); }
+    });
+    host.addEventListener("change", function(e){
+      var t = e.target;
+      if (!t || !t.getAttribute) return;
+      if (t.getAttribute("data-mysel") !== null){
+        var id = t.getAttribute("data-mysel");
+        var i = TRADE67.mySel.indexOf(id);
+        if (t.checked && i < 0) TRADE67.mySel.push(id);
+        if (!t.checked && i >= 0) TRADE67.mySel.splice(i, 1);
+      } else if (t.getAttribute("data-wantsel") !== null){
+        var id2 = t.getAttribute("data-wantsel");
+        var j = TRADE67.wantSel.indexOf(id2);
+        if (t.checked && j < 0) TRADE67.wantSel.push(id2);
+        if (!t.checked && j >= 0) TRADE67.wantSel.splice(j, 1);
+      } else if (t.id === "tradeMyCoins67"){ TRADE67.myCoins = t.value; }
+      else if (t.id === "tradeWantCoins67"){ TRADE67.wantCoins = t.value; }
+      else if (t.id === "tradeFriend67" && t.value){
+        var nm = TRADE67.friendNames[t.value] || "player";
+        loadTradePartner67(t.value, nm);
+      }
+    });
+  }
+  var h = document.createElement("h3"); h.textContent = "🔁 Trading — real players only"; host.appendChild(h);
+  var note = document.createElement("p"); note.className = "empty-note";
+  note.textContent = "Trade items + Coins with another real player. Both sides are re-checked when the trade is accepted — if either side no longer owns something, the trade fails and nothing moves. Bots never trade, and there are no fake offers: every offer below came from a real player.";
+  host.appendChild(note);
+  renderTradeComposer67(host);
+  renderTradeLists67(host);
+  renderTradeHistory67(host);
+  var ih = document.createElement("h3"); ih.textContent = "🎒 Your inventory"; host.appendChild(ih);
+  host.appendChild(fullInventoryNode32(S.user));
+  var foot = document.createElement("p"); foot.className = "prof-note";
+  foot.textContent = "How trades are checked: each player's own game re-checks ownership and balances when a trade is accepted, and the swap completes in two steps (sender, then receiver) so a failed check stops the whole trade. There is no server checking trades beforehand — a determined user could manipulate their own client — so only trade with people you trust.";
+  host.appendChild(foot);
+  if (S.user.guest) refreshMyTrades67();
+}
+/* ---- H7: composer + create ---- */
+function findProfileByUsername67(username){
+  var name = String(username || "").trim();
+  if (!name) return Promise.resolve(null);
+  if (!FB.ok) return Promise.resolve(null);
+  return FB.db.collection("profiles").where("username", "==", name).limit(1).get()
+    .then(function(snap){ return snap.empty ? null : snap.docs[0]; })
+    .catch(function(){ return null; });
+}
+function loadTradePartner67(puid, pname){
+  if (!puid || isBotUid(puid)){ TRADE67.partner = null; TRADE67.msg = "Bots never trade — pick a real player."; renderTrading62(); return; }
+  if (S.user && puid === S.user.uid){ TRADE67.partner = null; TRADE67.msg = "You can't trade with yourself."; renderTrading62(); return; }
+  TRADE67.partner = { uid: puid, name: pname || "player", loading: true, items: [], raw: null };
+  TRADE67.mySel = []; TRADE67.wantSel = []; TRADE67.msg = "";
+  renderTrading62();
+  var cached = (typeof FRIEND_PROFILES !== "undefined") ? FRIEND_PROFILES[puid] : null;
+  function done67(raw){
+    if (!TRADE67.partner || TRADE67.partner.uid !== puid) return;
+    if (!raw){ TRADE67.partner = null; TRADE67.msg = "Couldn't load that player's profile — check the name and your connection."; renderTrading62(); return; }
+    TRADE67.partner.raw = raw;
+    TRADE67.partner.name = raw.username || pname || "player";
+    TRADE67.partner.items = tradableItems67(raw);
+    TRADE67.partner.loading = false;
+    renderTrading62();
+  }
+  if (cached){ done67(cached); return; }
+  if (!FB.ok){ TRADE67.partner = null; TRADE67.msg = "Trading needs a connection — check yours and try again."; renderTrading62(); return; }
+  FB.db.collection("profiles").doc(puid).get().then(function(doc){
+    done67(doc.exists ? doc.data() : null);
+  }).catch(function(){ done67(null); });
+}
+function findTradePartner67(){
+  var inp = $("tradeUser67");
+  var name = inp ? String(inp.value || "").trim() : "";
+  if (!name){ TRADE67.msg = "Type a player's username first."; renderTrading62(); return; }
+  if (S.user && name.toLowerCase() === String(S.user.name || "").toLowerCase()){ TRADE67.msg = "You can't trade with yourself."; renderTrading62(); return; }
+  TRADE67.msg = "Looking up " + name + "…";
+  renderTrading62();
+  findProfileByUsername67(name).then(function(doc){
+    if (!doc){ TRADE67.msg = "No player called “" + name + "” — check the spelling."; renderTrading62(); return; }
+    if (doc.id === S.user.uid){ TRADE67.msg = "You can't trade with yourself."; renderTrading62(); return; }
+    if (doc.data() && doc.data().deactivated){ TRADE67.msg = "That account is deactivated — you can't trade with it."; renderTrading62(); return; }
+    loadTradePartner67(doc.id, (doc.data() || {}).username || name);
+  });
+}
+function parseCoins67(v){
+  var n = Math.floor(Number(v) || 0);
+  return n < 0 ? 0 : n;
+}
+function tradeCheckList67(id, sel){
+  return (sel || []).indexOf(id) >= 0 ? " checked" : "";
+}
+function renderTradeComposer67(host){
+  var sec = document.createElement("div");
+  var h = "<h3>Start a trade</h3>";
+  h += "<p class=\"empty-note\">Pick a real player, choose what you offer and what you want, then send it. They answer from their own Trading view.</p>";
+  h += "<div style=\"display:flex;gap:.5rem;flex-wrap:wrap;align-items:center\">";
+  h += "<input id=\"tradeUser67\" type=\"text\" placeholder=\"Player username\" autocomplete=\"off\" style=\"flex:1;min-width:160px\" value=\"" + esc(TRADE67.partner ? TRADE67.partner.name : "") + "\">";
+  h += "<button class=\"btn btn-blue sm\" type=\"button\" data-tact=\"find\">Find player</button>";
+  var friends = (typeof FRIENDS !== "undefined" ? FRIENDS : []).filter(function(f){ return f && f.friendUid && !isBotUid(f.friendUid); });
+  if (friends.length){
+    h += "<select id=\"tradeFriend67\" class=\"egg-select\" style=\"min-width:160px\"><option value=\"\">— or pick a friend —</option>";
+    friends.forEach(function(f){
+      TRADE67.friendNames[f.friendUid] = f.friendUsername;
+      h += "<option value=\"" + esc(f.friendUid) + "\"" + ((TRADE67.partner && TRADE67.partner.uid === f.friendUid) ? " selected" : "") + ">" + esc(f.friendUsername) + "</option>";
+    });
+    h += "</select>";
+  }
+  h += "</div>";
+  if (TRADE67.partner && TRADE67.partner.loading){
+    h += "<p class=\"empty-note\">Loading " + esc(TRADE67.partner.name) + "’s tradable items…</p>";
+  }
+  if (TRADE67.partner && !TRADE67.partner.loading){
+    var p = TRADE67.partner;
+    h += "<p><b>Trading with " + esc(lbSafeName62(p.name)) + "</b> <button class=\"btn sm\" type=\"button\" data-tact=\"clear-partner\">✕</button></p>";
+    if (p.raw && p.raw.deactivated){ h += "<p class=\"empty-note\">That account is deactivated — you can't trade with it.</p>"; }
+    else {
+      var mine = tradableItems67(S.user);
+      h += "<div class=\"egg-field-label\">You offer (your items)</div>";
+      if (!mine.length){ h += "<p class=\"empty-note\">You have nothing tradable yet — buy or earn an item first.</p>"; }
+      else {
+        h += "<div style=\"max-height:180px;overflow:auto;border:1px solid var(--line);border-radius:.5rem;padding:.4rem\">";
+        mine.forEach(function(it){ h += "<label style=\"display:block;line-height:1.7\"><input type=\"checkbox\" data-mysel=\"" + esc(it.id) + "\"" + tradeCheckList67(it.id, TRADE67.mySel) + "> " + esc(it.name) + "</label>"; });
+        h += "</div>";
+      }
+      h += "<div class=\"egg-field-label\">+ Coins you offer (you hold " + esc(fmtCoins(S.user.coins)) + ")</div>";
+      h += "<input id=\"tradeMyCoins67\" type=\"number\" min=\"0\" step=\"1\" placeholder=\"0\" value=\"" + esc(TRADE67.myCoins) + "\" style=\"width:140px\">";
+      h += "<div class=\"egg-field-label\">You want (their items)</div>";
+      if (!p.items.length){ h += "<p class=\"empty-note\">" + esc(lbSafeName62(p.name)) + " has nothing tradable yet.</p>"; }
+      else {
+        h += "<div style=\"max-height:180px;overflow:auto;border:1px solid var(--line);border-radius:.5rem;padding:.4rem\">";
+        p.items.forEach(function(it){ h += "<label style=\"display:block;line-height:1.7\"><input type=\"checkbox\" data-wantsel=\"" + esc(it.id) + "\"" + tradeCheckList67(it.id, TRADE67.wantSel) + "> " + esc(it.name) + "</label>"; });
+        h += "</div>";
+      }
+      h += "<div class=\"egg-field-label\">+ Coins you want from them</div>";
+      h += "<input id=\"tradeWantCoins67\" type=\"number\" min=\"0\" step=\"1\" placeholder=\"0\" value=\"" + esc(TRADE67.wantCoins) + "\" style=\"width:140px\">";
+      h += "<div style=\"margin-top:.6rem\"><button class=\"btn btn-green\" type=\"button\" data-tact=\"send\">Send trade offer</button></div>";
+    }
+  }
+  if (TRADE67.msg){ h += "<p class=\"egg-msg-out\">" + esc(TRADE67.msg) + "</p>"; }
+  sec.innerHTML = h;
+  host.appendChild(sec);
+}
+function sendTrade67(){
+  if (!S.user){ toast("Sign in to send a trade."); return; }
+  var p = TRADE67.partner;
+  if (!p || p.loading || !p.raw){ TRADE67.msg = "Find the player first — their items need to load before you can offer."; renderTrading62(); return; }
+  if (p.raw.deactivated){ TRADE67.msg = "That account is deactivated — you can't trade with it."; renderTrading62(); return; }
+  if (isBotUid(p.uid)){ TRADE67.msg = "Bots never trade — pick a real player."; renderTrading62(); return; }
+  if (p.uid === S.user.uid){ TRADE67.msg = "You can't trade with yourself."; renderTrading62(); return; }
+  if (tradeIsBlocked67(p.uid, p.raw)){ TRADE67.msg = "You can't trade with a blocked player."; renderTrading62(); return; }
+  var offerItems = (TRADE67.mySel || []).slice();
+  var wantItems = (TRADE67.wantSel || []).slice();
+  var offerCoins = parseCoins67(TRADE67.myCoins);
+  var wantCoins = parseCoins67(TRADE67.wantCoins);
+  if (!offerItems.length && offerCoins <= 0){ TRADE67.msg = "Offer something — pick at least one of your items or some Coins."; renderTrading62(); return; }
+  if (!wantItems.length && wantCoins <= 0){ TRADE67.msg = "Ask for something — pick at least one of their items or some Coins."; renderTrading62(); return; }
+  if (offerCoins > S.user.coins){ TRADE67.msg = "You only hold " + fmtCoins(S.user.coins) + " Coins — you can't offer " + fmtCoins(offerCoins) + "."; renderTrading62(); return; }
+  if (!tradeOwns67(S.user, offerItems)){ TRADE67.msg = "You no longer own everything you picked — reload and try again."; renderTrading62(); return; }
+  function queueLocal67(reason){
+    if (!Array.isArray(S.user.pendingTrades67)) S.user.pendingTrades67 = [];
+    S.user.pendingTrades67.push({ toUid: p.uid, toName: p.name, offerItems: offerItems, offerCoins: offerCoins, wantItems: wantItems, wantCoins: wantCoins, createdAtMs: Date.now() });
+    if (S.user.pendingTrades67.length > 20) S.user.pendingTrades67 = S.user.pendingTrades67.slice(-20);
+    if (S.user.guest) saveGuestNow(); else saveProfileNow();
+    TRADE67.msg = reason;
+    TRADE67.mySel = []; TRADE67.wantSel = []; TRADE67.myCoins = ""; TRADE67.wantCoins = "";
+    renderTrading62();
+  }
+  function finishSend67(){
+    toast("📨 Trade offer sent to " + p.name + "!");
+    TRADE67.mySel = []; TRADE67.wantSel = []; TRADE67.myCoins = ""; TRADE67.wantCoins = ""; TRADE67.msg = "";
+    renderTrading62();
+  }
+  var outgoingPending = TRADE67.outgoing.filter(function(t){ return t.status === "pending"; }).length;
+  var queued = (S.user.pendingTrades67 || []).length;
+  if (outgoingPending + queued >= TRADE67_MAX_PENDING){ TRADE67.msg = "You already have " + TRADE67_MAX_PENDING + " offers waiting — wait for an answer (or cancel one) before sending another."; renderTrading62(); return; }
+  var doc = { fromUid: S.user.uid, fromName: S.user.name, toUid: p.uid, toName: p.name, offerItems: offerItems, offerCoins: offerCoins, wantItems: wantItems, wantCoins: wantCoins, status: "pending", createdAt: fbTs(), createdAtMs: Date.now(), updatedAt: fbTs(), fromApplied: false, toApplied: false };
+  if (!FB.ok){ queueLocal67("No connection right now — your offer is saved on this device and will send when you're back online and signed in."); return; }
+  TRADE67.msg = "Sending…";
+  renderTrading62();
+  FB.db.collection("trades").add(doc).then(function(){
+    finishSend67();
+  }).catch(function(){
+    if (S.user.guest) queueLocal67("Couldn't send it online — your offer is saved on this device. Sign in and it will send from your account.");
+    else { TRADE67.msg = "Couldn't send the trade — check your connection and try again."; renderTrading62(); }
+  });
+}
+
     /* .62 W2: Leaderboards — real data only. Games: stored likes / plays
        fields. Players: live public-profile queries (same pattern as the
        .52 follow query and the Steal-an-Egg board — orderBy + limit on the
@@ -8395,7 +8779,94 @@
        creatorEarned and dailyStreak are always present the same way (0 by
        default, written by profileDocData on every save), so the .65 creator
        and streak boards query straight too. */
+/* ---- H8: lists + history render ---- */
+function tradeCardHTML67(t, meIsSender){
+  var other = meIsSender ? t.toName : t.fromName;
+  var giveItems = meIsSender ? t.offerItems : t.wantItems;
+  var giveCoins = meIsSender ? t.offerCoins : t.wantCoins;
+  var getItems = meIsSender ? t.wantItems : t.offerItems;
+  var getCoins = meIsSender ? t.wantCoins : t.offerCoins;
+  var status = t.status || "pending";
+  var h = "<div class=\"egg-row\"><div class=\"grow\"><div class=\"nm\">" + esc(lbSafeName62(other || "A player")) + " · " + esc(tradeDate67(tradeCreatedMs67(t))) + "</div>";
+  h += "<div class=\"sub\">You give: " + esc(tradeListNames67(giveItems)) + (giveCoins > 0 ? " + 🪙 " + esc(fmtCoins(giveCoins)) : "") + "<br>You get: " + esc(tradeListNames67(getItems)) + (getCoins > 0 ? " + 🪙 " + esc(fmtCoins(getCoins)) : "") + "</div>";
+  if (status === "pending" && tradeIsExpired67(t)) h += "<div class=\"sub\">Expired — sent over 7 days ago.</div>";
+  else if (status === "failed" && t.failReason) h += "<div class=\"sub\">Failed: " + esc(t.failReason) + "</div>";
+  else if (status === "accepted" && !t.fromApplied) h += "<div class=\"sub\">Accepted — waiting for " + esc(lbSafeName62(t.fromName || "the sender")) + " to complete their side of the swap.</div>";
+  else if (status === "accepted" && t.fromApplied && !t.toApplied) h += "<div class=\"sub\">Sender's side done — completing your side…</div>";
+  else h += "<div class=\"sub\">Status: " + esc(status) + "</div>";
+  h += "</div>";
+  if (status === "pending" && !meIsSender){
+    h += "<button class=\"btn btn-green sm\" type=\"button\" data-tact=\"accept\" data-id=\"" + esc(t.id) + "\">Accept</button>";
+    h += "<button class=\"btn btn-red sm\" type=\"button\" data-tact=\"decline\" data-id=\"" + esc(t.id) + "\">Decline</button>";
+  }
+  if (status === "pending" && meIsSender){
+    h += "<button class=\"btn btn-red sm\" type=\"button\" data-tact=\"cancel\" data-id=\"" + esc(t.id) + "\">Cancel</button>";
+  }
+  if (status === "accepted" && !t.fromApplied){
+    h += "<button class=\"btn btn-red sm\" type=\"button\" data-tact=\"void\" data-id=\"" + esc(t.id) + "\">Void trade</button>";
+  }
+  h += "</div>";
+  return h;
+}
+function renderTradeLists67(host){
+  var incoming = TRADE67.incoming || [], outgoing = TRADE67.outgoing || [];
+  var pendIn = incoming.filter(function(t){ return t.status === "pending"; });
+  var hIn = document.createElement("div");
+  var badge = "<span id=\"tradeInBadge67\" style=\"display:inline-block;min-width:1.4rem;text-align:center;background:#e5484d;color:#fff;border-radius:999px;padding:.05rem .45rem;font-size:.85rem\">" + pendIn.length + "</span>";
+  hIn.innerHTML = "<h3>📥 Incoming offers " + badge + "</h3>" +
+    (S.user.guest ? "<p class=\"empty-note\">Guests can't receive offers — nobody can address a guest account. Sign in to be offered trades.</p>" : "") +
+    (incoming.length ? "" : "<p class=\"empty-note\">No offers for you yet — when another player offers you a trade, it shows up here.</p>");
+  incoming.forEach(function(t){
+    var d = document.createElement("div");
+    d.innerHTML = tradeCardHTML67(t, false);
+    hIn.appendChild(d.firstChild);
+  });
+  host.appendChild(hIn);
+  var hOut = document.createElement("div");
+  var pendOut = outgoing.filter(function(t){ return t.status === "pending"; });
+  hOut.innerHTML = "<h3>📤 Offers you sent (" + pendOut.length + " waiting)</h3>" +
+    (outgoing.length ? "" : "<p class=\"empty-note\">You haven't sent any offers yet.</p>");
+  outgoing.forEach(function(t){
+    var d2 = document.createElement("div");
+    d2.innerHTML = tradeCardHTML67(t, true);
+    hOut.appendChild(d2.firstChild);
+  });
+  host.appendChild(hOut);
+  var nb = $("navTradeBadge67");
+  if (nb){ nb.textContent = String(pendIn.length); nb.hidden = pendIn.length === 0; }
+}
+function maybeLogTrade67(t){
+  if (!S.user || !t || !t.id) return;
+  var terminal = ["completed", "declined", "cancelled", "expired", "failed"];
+  if (terminal.indexOf(t.status) < 0) return;
+  if (!Array.isArray(S.user.tradeLog)) S.user.tradeLog = [];
+  for (var i = 0; i < S.user.tradeLog.length; i++) if (S.user.tradeLog[i].id === t.id) return;
+  var meSender = t.fromUid === S.user.uid;
+  S.user.tradeLog.unshift({
+    id: t.id, partnerUid: meSender ? t.toUid : t.fromUid, partnerName: meSender ? (t.toName || "A player") : (t.fromName || "A player"),
+    giveItems: meSender ? (t.offerItems || []) : (t.wantItems || []), giveCoins: meSender ? (t.offerCoins || 0) : (t.wantCoins || 0),
+    getItems: meSender ? (t.wantItems || []) : (t.offerItems || []), getCoins: meSender ? (t.wantCoins || 0) : (t.offerCoins || 0),
+    status: t.status, at: Date.now()
+  });
+  if (S.user.tradeLog.length > 20) S.user.tradeLog.length = 20;
+  saveProfileNow();
+}
+function renderTradeHistory67(host){
+  var sec = document.createElement("div");
+  var log = (S.user && Array.isArray(S.user.tradeLog)) ? S.user.tradeLog : [];
+  var h = "<h3>📜 Trade history</h3>";
+  if (!log.length){ h += "<p class=\"empty-note\">No trades yet — finished, declined, cancelled, expired and failed trades are listed here (last 20).</p>"; }
+  log.forEach(function(e){
+    h += "<div class=\"egg-row\"><div class=\"grow\"><div class=\"nm\">" + esc(lbSafeName62(e.partnerName || "A player")) + " · " + esc(tradeDate67(e.at)) + " · " + esc(e.status || "") + "</div>" +
+      "<div class=\"sub\">You gave: " + esc(tradeListNames67(e.giveItems)) + (e.giveCoins > 0 ? " + 🪙 " + esc(fmtCoins(e.giveCoins)) : "") +
+      "<br>You got: " + esc(tradeListNames67(e.getItems)) + (e.getCoins > 0 ? " + 🪙 " + esc(fmtCoins(e.getCoins)) : "") + "</div></div></div>";
+  });
+  sec.innerHTML = h;
+  host.appendChild(sec);
+}
+
     var LB62_CACHE = null;
+    var LB62_AT67 = 0; /* .67 W0 (b): when LB62_CACHE was fetched — boards refetch after 60 s instead of reusing a session-old snapshot. */
     /* .63 W3: display-only player-name filter for the leaderboards. A name
        whose letters (leet-speak normalised, punctuation stripped) contain a
        listed profanity — or ARE one of the short ambiguous words (cock, ass,
@@ -8417,11 +8888,303 @@
       }
       return s;
     }
+/* ---- H9: status claims (transaction) + respond ---- */
+function claimTradeStatus67(id, newStatus, extra){
+  if (!FB.ok) return Promise.reject(new Error("offline"));
+  var ref = FB.db.collection("trades").doc(id);
+  return FB.db.runTransaction(function(tx){
+    return tx.get(ref).then(function(doc){
+      if (!doc.exists) throw new Error("gone");
+      var d = doc.data() || {};
+      var fromPending = ["accepted", "declined", "cancelled", "expired", "failed"].indexOf(newStatus) >= 0;
+      var fromAccepted = (newStatus === "failed" || newStatus === "cancelled");
+      if (d.status === "pending" && fromPending){ /* ok */ }
+      else if (d.status === "accepted" && fromAccepted && (newStatus !== "cancelled" || !d.fromApplied)){ /* void (cancel) only before the sender applied; fail any time while accepted */ }
+      else throw new Error("not-pending");
+      var upd = { status: newStatus, updatedAt: fbTs() };
+      if (extra) Object.keys(extra).forEach(function(k){ upd[k] = extra[k]; });
+      tx.update(ref, upd);
+    });
+  });
+}
+function claimTradeApply67(t, meIsSender){
+  if (!FB.ok) return Promise.reject(new Error("offline"));
+  var ref = FB.db.collection("trades").doc(t.id);
+  return FB.db.runTransaction(function(tx){
+    return tx.get(ref).then(function(doc){
+      if (!doc.exists) throw new Error("gone");
+      var d = doc.data() || {};
+      if (d.status !== "accepted") throw new Error("not-accepted");
+      if (meIsSender){
+        if (d.fromApplied) throw new Error("already-applied");
+        tx.update(ref, { fromApplied: true, updatedAt: fbTs() });
+      } else {
+        if (!d.fromApplied) throw new Error("sender-not-applied");
+        if (d.toApplied) throw new Error("already-applied");
+        tx.update(ref, { toApplied: true, status: "completed", updatedAt: fbTs() });
+      }
+    });
+  });
+}
+function claimTradeRollback67(id){
+  if (!FB.ok) return Promise.reject(new Error("offline"));
+  var ref = FB.db.collection("trades").doc(id);
+  return FB.db.runTransaction(function(tx){
+    return tx.get(ref).then(function(doc){
+      if (!doc.exists) throw new Error("gone");
+      var d = doc.data() || {};
+      if (d.status !== "failed" || !d.fromApplied) throw new Error("nothing-to-roll-back");
+      tx.update(ref, { fromApplied: false, rolledBack: true, updatedAt: fbTs() });
+    });
+  });
+}
+function tradeVerifySides67(t, senderRaw){
+  if (!senderRaw) return { ok: false, reason: "The other player's profile couldn't be loaded — they may have signed out or not saved online yet." };
+  if (senderRaw.deactivated) return { ok: false, reason: "That account is deactivated." };
+  if (!tradeOwns67(senderRaw, t.offerItems || [])) return { ok: false, reason: (t.fromName || "The sender") + " no longer owns everything they offered." };
+  if ((senderRaw.coins || 0) < (t.offerCoins || 0)) return { ok: false, reason: (t.fromName || "The sender") + " no longer holds the Coins they offered." };
+  if (!tradeOwns67(S.user, t.wantItems || [])) return { ok: false, reason: "You no longer own everything they asked for." };
+  if ((S.user.coins || 0) < (t.wantCoins || 0)) return { ok: false, reason: "You no longer hold the Coins they asked for." };
+  return { ok: true };
+}
+function acceptTrade67(id){
+  if (!S.user){ toast("Sign in to accept a trade."); return; }
+  var t = null;
+  (TRADE67.incoming || []).forEach(function(x){ if (x.id === id) t = x; });
+  if (!t){ toast("That offer isn't here anymore — open Trading to refresh."); return; }
+  if (t.status !== "pending"){ toast("That offer is no longer pending."); return; }
+  if (tradeIsExpired67(t)){ expireTrade67(id); toast("That offer expired — it was sent over 7 days ago."); return; }
+  if (isBotUid(t.fromUid)){ toast("Bots never trade — that offer can't be accepted."); return; }
+  if (t.fromUid === S.user.uid){ toast("You can't accept your own offer."); return; }
+  if (TRADE67.claiming[id]) return;
+  if (!FB.ok){ toast("Accepting needs a connection — check yours and try again."); return; }
+  TRADE67.claiming[id] = true;
+  FB.db.collection("profiles").doc(t.fromUid).get().then(function(doc){
+    var raw = doc.exists ? doc.data() : null;
+    if (raw && tradeIsBlocked67(t.fromUid, raw)){
+      delete TRADE67.claiming[id];
+      claimTradeStatus67(id, "failed", { failReason: "Blocked player." }).catch(function(){});
+      toast("You can't trade with a blocked player.");
+      return;
+    }
+    var v = tradeVerifySides67(t, raw);
+    if (!v.ok){
+      delete TRADE67.claiming[id];
+      claimTradeStatus67(id, "failed", { failReason: v.reason }).catch(function(){});
+      toast("Trade failed: " + v.reason + " Nothing moved.");
+      renderTrading62();
+      return;
+    }
+    claimTradeStatus67(id, "accepted", { acceptedAt: fbTs(), acceptedBy: S.user.uid }).then(function(){
+      delete TRADE67.claiming[id];
+      toast("✅ Trade accepted! " + (t.fromName || "The other player") + " completes their side next — your items move only after that.");
+      renderTrading62();
+    }).catch(function(){
+      delete TRADE67.claiming[id];
+      toast("That offer is no longer pending — it may have been cancelled or answered already.");
+      refreshMyTrades67();
+    });
+  }).catch(function(){
+    delete TRADE67.claiming[id];
+    toast("Couldn't check the other player's items — check your connection and try again.");
+  });
+}
+function declineTrade67(id){
+  if (!S.user) return;
+  claimTradeStatus67(id, "declined").then(function(){
+    toast("Offer declined — nothing moved.");
+    renderTrading62();
+  }).catch(function(){ toast("That offer is no longer pending."); refreshMyTrades67(); });
+}
+function cancelTrade67(id){
+  if (!S.user) return;
+  claimTradeStatus67(id, "cancelled").then(function(){
+    toast("Offer cancelled — nothing moved.");
+    renderTrading62();
+  }).catch(function(){ toast("That offer is no longer pending."); refreshMyTrades67(); });
+}
+function voidTrade67(id){
+  if (!S.user) return;
+  claimTradeStatus67(id, "cancelled").then(function(){
+    toast("Trade voided — nothing had moved yet.");
+    renderTrading62();
+  }).catch(function(){ toast("That trade can't be voided anymore — it may have already completed."); refreshMyTrades67(); });
+}
+function expireTrade67(id){
+  claimTradeStatus67(id, "expired").catch(function(){});
+}
+function expireOldTrades67(list){
+  (list || []).forEach(function(t){
+    if (t.status === "pending" && tradeIsExpired67(t)) expireTrade67(t.id);
+  });
+}
+function refreshMyTrades67(){
+  if (!S.user || !FB.ok) return;
+  var myUid = S.user.uid;
+  FB.db.collection("trades").where("toUid", "==", myUid).get().then(function(snap){
+    TRADE67.incoming = snap.docs.map(function(d){ var x = d.data(); x.id = d.id; return x; }).filter(function(t){ return Array.isArray(t.offerItems); });
+    TRADE67.loaded = true;
+    expireOldTrades67(TRADE67.incoming);
+    if ($("view-trading") && $("view-trading").classList.contains("active")) renderTrading62();
+  }).catch(function(){});
+  FB.db.collection("trades").where("fromUid", "==", myUid).get().then(function(snap){
+    TRADE67.outgoing = snap.docs.map(function(d){ var x = d.data(); x.id = d.id; return x; }).filter(function(t){ return Array.isArray(t.offerItems); });
+    TRADE67.loaded = true;
+    expireOldTrades67(TRADE67.outgoing);
+    if ($("view-trading") && $("view-trading").classList.contains("active")) renderTrading62();
+  }).catch(function(){});
+}
+
     function lbRow62(rank, name, val){
       var d = document.createElement("div"); d.className = "lb-row62";
       d.innerHTML = "<span class=\"lb-rank62\">" + rank + "</span><span class=\"lb-name62\">" + esc(name) + "</span><span class=\"lb-val62\">" + esc(val) + "</span>";
       return d;
     }
+/* ---- H10: apply engine + listeners + profile buttons + guest reassign ---- */
+function planTradeApply67(t, meIsSender){
+  if (!S.user) return { ok: false, reason: "You're not signed in." };
+  var giveItems = meIsSender ? (t.offerItems || []) : (t.wantItems || []);
+  var giveCoins = meIsSender ? (t.offerCoins || 0) : (t.wantCoins || 0);
+  var getItems = meIsSender ? (t.wantItems || []) : (t.offerItems || []);
+  var getCoins = meIsSender ? (t.wantCoins || 0) : (t.offerCoins || 0);
+  if (!tradeOwns67(S.user, giveItems)) return { ok: false, reason: "You no longer own everything this trade needs from you." };
+  if ((S.user.coins || 0) < giveCoins) return { ok: false, reason: "You no longer hold the Coins this trade needs from you." };
+  for (var i = 0; i < getItems.length; i++){
+    if (!tradeCatalog67(getItems[i])) return { ok: false, reason: "One item in this trade (“" + getItems[i] + "”) can't be identified anymore, so the trade can't complete safely." };
+  }
+  return { ok: true, giveItems: giveItems, giveCoins: giveCoins, getItems: getItems, getCoins: getCoins };
+}
+function doTradeApply67(plan){
+  tradeRemoveItems67(S.user, plan.giveItems);
+  S.user.coins = (S.user.coins || 0) - plan.giveCoins;
+  tradeAddItems67(S.user, plan.getItems);
+  S.user.coins = (S.user.coins || 0) + plan.getCoins;
+}
+function applyTradeSide67(t, meIsSender){
+  if (tradeHasApplied67(t.id)) return;
+  var plan = planTradeApply67(t, meIsSender);
+  if (!plan.ok){
+    claimTradeStatus67(t.id, "failed", { failReason: plan.reason }).catch(function(){});
+    toast("Trade with " + (meIsSender ? (t.toName || "a player") : (t.fromName || "a player")) + " failed: " + plan.reason + " Nothing moved.");
+    return;
+  }
+  claimTradeApply67(t, meIsSender).then(function(){
+    doTradeApply67(plan);
+    tradeMarkApplied67(t.id);
+    updateCoins();
+    saveProfileNow();
+    if (!meIsSender) toast("🎉 Trade complete! You got " + tradeListNames67(plan.getItems) + (plan.getCoins > 0 ? " + 🪙 " + fmtCoins(plan.getCoins) : "") + ".");
+    else toast("Trade with " + (t.toName || "a player") + " is completing — they get their side next.");
+  }).catch(function(){ /* another tab claimed the apply, or the trade moved on — skip silently */ });
+}
+function reverseOwnHalf67(t){
+  var plan = { giveItems: t.wantItems || [], giveCoins: t.wantCoins || 0, getItems: t.offerItems || [], getCoins: t.offerCoins || 0 };
+  claimTradeRollback67(t.id).then(function(){
+    tradeRemoveItems67(S.user, plan.giveItems);
+    S.user.coins = Math.max(0, (S.user.coins || 0) - plan.giveCoins + plan.getCoins);
+    tradeAddItems67(S.user, plan.getItems);
+    tradeUnmarkApplied67(t.id);
+    updateCoins();
+    saveProfileNow();
+    toast("That trade couldn't complete on the other side, so your items and Coins were put back.");
+  }).catch(function(){});
+}
+function tradeToastSeen67(key){
+  if (TRADE67.seenToast[key]) return true;
+  TRADE67.seenToast[key] = true;
+  return false;
+}
+function onTradeSnapshot67(snap, meIsSender){
+  if (!S.user) return;
+  var key = meIsSender ? "from" : "to";
+  var first = !TRADE67.primed[key];
+  TRADE67.primed[key] = true;
+  var docs = snap.docs.map(function(d){ var x = d.data(); x.id = d.id; return x; }).filter(function(t){ return Array.isArray(t.offerItems); });
+  docs.forEach(function(t){ tradeDocSeen67(t, meIsSender); });
+  if (meIsSender) TRADE67.outgoing = docs; else TRADE67.incoming = docs;
+  TRADE67.loaded = true;
+  expireOldTrades67(docs);
+  if (first){
+    if (!meIsSender){
+      var n = docs.filter(function(t){ return t.status === "pending"; }).length;
+      if (n > 0) toast("📥 You have " + n + " trade offer" + (n > 1 ? "s" : "") + " waiting — open Trading to answer.");
+    }
+    snap.docChanges().forEach(function(){ /* first snapshot: state only, no per-change toasts */ });
+  } else {
+    snap.docChanges().forEach(function(ch){
+      var t = ch.doc.data(); t.id = ch.doc.id;
+      if (!Array.isArray(t.offerItems)) return;
+      if (ch.type === "added" && !meIsSender && t.status === "pending"){
+        if (!tradeToastSeen67(t.id + ":new")) toast("📥 New trade offer from " + (t.fromName || "a player") + "!");
+      }
+      if (ch.type === "modified" && meIsSender){
+        if (t.status === "accepted" && !tradeToastSeen67(t.id + ":accepted")) toast("🎉 " + (t.toName || "Your friend") + " accepted your trade!");
+        if (t.status === "declined" && !tradeToastSeen67(t.id + ":declined")) toast((t.toName || "Your friend") + " declined your trade.");
+        if (t.status === "completed" && !tradeToastSeen67(t.id + ":completed")) toast("🎉 Trade with " + (t.toName || "a player") + " complete!");
+        if (t.status === "failed" && !tradeToastSeen67(t.id + ":failed")) toast("Trade with " + (t.toName || "a player") + " couldn't complete — nothing moved.");
+      }
+      if (ch.type === "modified" && !meIsSender){
+        if (t.status === "cancelled" && !tradeToastSeen67(t.id + ":cancelled")) toast((t.fromName || "A player") + " cancelled their trade offer.");
+        if (t.status === "failed" && !tradeToastSeen67(t.id + ":failed")) toast("Trade with " + (t.fromName || "a player") + " couldn't complete — nothing moved.");
+      }
+    });
+  }
+  if ($("view-trading") && $("view-trading").classList.contains("active")) renderTrading62();
+}
+function tradeDocSeen67(t, meIsSender){
+  if (t.status === "pending" && tradeIsExpired67(t)){ expireTrade67(t.id); return; }
+  if (t.status === "accepted" && meIsSender && !t.fromApplied && !tradeHasApplied67(t.id)){ applyTradeSide67(t, true); return; }
+  if (t.status === "accepted" && !meIsSender && t.fromApplied && !t.toApplied && !tradeHasApplied67(t.id)){ applyTradeSide67(t, false); return; }
+  if (t.status === "failed" && meIsSender && t.fromApplied && tradeHasApplied67(t.id)){ reverseOwnHalf67(t); return; }
+  maybeLogTrade67(t);
+}
+function attachTradeListeners67(db, myUid){
+  if (!FB.ok || !S.user || S.user.guest || !db || !myUid) return;
+  flushPendingTrades67();
+  try {
+    listeners.push(db.collection("trades").where("toUid", "==", myUid).onSnapshot(function(snap){ onTradeSnapshot67(snap, false); }, function(){}));
+    listeners.push(db.collection("trades").where("fromUid", "==", myUid).onSnapshot(function(snap){ onTradeSnapshot67(snap, true); }, function(){}));
+  } catch (e){}
+}
+function flushPendingTrades67(){
+  if (!S.user || S.user.guest || !FB.ok) return;
+  if (!Array.isArray(S.user.pendingTrades67) || !S.user.pendingTrades67.length) return;
+  var q = S.user.pendingTrades67.slice();
+  function next67(){
+    if (!q.length) return;
+    var e = q.shift();
+    if (!e || !e.toUid) { next67(); return; }
+    FB.db.collection("trades").add({
+      fromUid: S.user.uid, fromName: S.user.name, toUid: e.toUid, toName: e.toName || "player",
+      offerItems: e.offerItems || [], offerCoins: e.offerCoins || 0, wantItems: e.wantItems || [], wantCoins: e.wantCoins || 0,
+      status: "pending", createdAt: fbTs(), createdAtMs: e.createdAtMs || Date.now(), updatedAt: fbTs(), fromApplied: false, toApplied: false
+    }).then(function(){
+      if (!S.user || !Array.isArray(S.user.pendingTrades67)) return;
+      for (var i = 0; i < S.user.pendingTrades67.length; i++){
+        var x = S.user.pendingTrades67[i];
+        if (x.toUid === e.toUid && x.createdAtMs === e.createdAtMs){ S.user.pendingTrades67.splice(i, 1); break; }
+      }
+      saveProfileNow();
+      next67();
+    }).catch(function(){ /* offline — stays queued for next time */ });
+  }
+  next67();
+}
+function reassignGuestTrades67(u){
+  if (!u || !FB.ok) return;
+  var store = null;
+  try { store = guestStore(); } catch (e){}
+  var guestUid = store ? store.id : null;
+  if (guestUid && guestUid !== u.uid){
+    FB.db.collection("trades").where("fromUid", "==", guestUid).get().then(function(snap){
+      snap.docs.forEach(function(d){
+        var x = d.data() || {};
+        if (x.status === "pending") d.ref.update({ fromUid: u.uid, fromName: u.name }).catch(function(){});
+      });
+    }).catch(function(){});
+  }
+  flushPendingTrades67();
+}
     function paintLbPlayers62(cache, host){
       host.innerHTML = "";
       function board(title, rows, note){
@@ -8435,7 +9198,7 @@
       board("🪙 Most creator Coins earned", cache.byCreator, "Nobody has earned Coins from creations yet.");
       board("🔥 Longest daily streak", cache.byStreak, "Nobody has a daily streak yet — visit Blox two days running to start one.");
       var n = document.createElement("p"); n.className = "prof-note";
-      n.textContent = "Boards load from public profiles when you open this page. Only players with that number saved on their profile appear.";
+      n.textContent = "Boards load from public profiles when you open this page. Only players with that number saved on their profile appear. Guest balances aren't stored online, so guests don't appear on these boards — sign in to appear.";
       host.appendChild(n);
     }
     function renderLeaderboards62(){
@@ -8443,19 +9206,19 @@
       if (g){
         var all = dedupeGames(BUILTIN_GAMES.slice().concat(hideBuiltinCopies(allPublished())));
         var byLikes = all.slice().sort(function(a, b){ return likeCount66(b) - likeCount66(a); }).slice(0, 10);
-        var byPlays = all.filter(function(x){ return (x.plays || 0) > 0; }).sort(function(a, b){ return (b.plays || 0) - (a.plays || 0); }).slice(0, 10);
+        var byPlays = all.filter(function(x){ return publicPlays67(x) > 0; }).sort(function(a, b){ return publicPlays67(b) - publicPlays67(a); }).slice(0, 10);
         g.innerHTML = "";
         var h1 = document.createElement("h3"); h1.textContent = "♥ Most liked games"; g.appendChild(h1);
         byLikes.forEach(function(gm, i){ g.appendChild(lbRow62(i + 1, gm.name, fmtLikes66(likeCount66(gm)))); });
         var h2 = document.createElement("h3"); h2.textContent = "▶ Most played games"; g.appendChild(h2);
         if (!byPlays.length){
           var p = document.createElement("p"); p.className = "empty-note";
-          p.textContent = "No game has a stored play count yet — built-in games don't save one, and no player-made game has recorded a play.";
+          p.textContent = "No stored plays yet — play a game and it will show up here.";
           g.appendChild(p);
         }
-        byPlays.forEach(function(gm, i){ g.appendChild(lbRow62(i + 1, gm.name, fmtPlays66(gm.plays || 0))); });
+        byPlays.forEach(function(gm, i){ g.appendChild(lbRow62(i + 1, gm.name, fmtPlays66(publicPlays67(gm)))); });
         var n = document.createElement("p"); n.className = "prof-note";
-        n.textContent = "Likes are the ♥ count stored on each game, plus your own like when you've liked one. Built-in games show 0 plays because their play counts aren't stored — only player-made games record plays, and only when their owner plays them.";
+        n.textContent = "Likes are the ♥ count stored on each game, plus your own like when you've liked one. Plays are the stored count for each game — your stored plays for built-in games (there is no stored all-players total for those), and the stored total for player-made games.";
         g.appendChild(n);
       }
       var o = $("lbOwn62");
@@ -8472,7 +9235,8 @@
       initPerGame65();
       var pHost = $("lbPlayers62");
       if (!pHost) return;
-      if (LB62_CACHE){ paintLbPlayers62(LB62_CACHE, pHost); return; }
+      if (LB62_CACHE && (Date.now() - LB62_AT67) < 60000){ paintLbPlayers62(LB62_CACHE, pHost); return; }
+      LB62_CACHE = null;
       pHost.innerHTML = "<p class=\"empty-note\">Loading the player boards…</p>";
       if (!FB.ok){ pHost.innerHTML = "<p class=\"empty-note\">Player boards need a connection — the game boards above still work offline.</p>"; return; }
       var qCoins = FB.db.collection("profiles").orderBy("coins", "desc").limit(50).get();
@@ -8490,6 +9254,7 @@
           return out;
         }
         LB62_CACHE = { byCoins: byCoins, byEarned: top(snaps[1], "lifetimeEarned", " Coins earned"), byBeaten: top(snaps[2], "gamesBeaten", " beaten"), byCreator: top(snaps[3], "creatorEarned", " Coins earned"), byStreak: top(snaps[4], "dailyStreak", " day streak") };
+        LB62_AT67 = Date.now();
         if ($("lbPlayers62")) paintLbPlayers62(LB62_CACHE, $("lbPlayers62"));
       }).catch(function(){
         if ($("lbPlayers62")) $("lbPlayers62").innerHTML = "<p class=\"empty-note\">Couldn't load the player boards — check your connection and try again. Your own counts are above.</p>";
@@ -9449,6 +10214,23 @@
         u[k] = unionInto(u[k], g[k]);
       });
       /* .48: the Inventory + hotbar merge the same way — union, never wipes */
+      /* .67 W1: trade history merges by trade id (newest first, last 20) — a
+         guest trade never overwrites an account trade and never duplicates
+         one. Blocked lists and applied-trade marks union; the guest's queued
+         (unsent) offers carry over and flush on sign-in (flushPendingTrades67). */
+      if (!Array.isArray(u.tradeLog)) u.tradeLog = [];
+      var tradeSeen67 = {};
+      u.tradeLog.forEach(function(e){ if (e && e.id) tradeSeen67[e.id] = true; });
+      (g.tradeLog || []).forEach(function(e){ if (e && e.id && !tradeSeen67[e.id]){ tradeSeen67[e.id] = true; u.tradeLog.push(e); } });
+      u.tradeLog.sort(function(a, b){ return (b.at || 0) - (a.at || 0); });
+      if (u.tradeLog.length > 20) u.tradeLog.length = 20;
+      u.blockedUids = unionInto(u.blockedUids, g.blockedUids);
+      u.appliedTrades67 = unionInto(u.appliedTrades67, g.appliedTrades67).slice(-100);
+      if (!Array.isArray(u.pendingTrades67)) u.pendingTrades67 = [];
+      var pendSeen67 = {};
+      u.pendingTrades67.forEach(function(e){ if (e) pendSeen67[e.toUid + "|" + (e.createdAtMs || 0)] = true; });
+      (g.pendingTrades67 || []).forEach(function(e){ if (e && e.toUid && !pendSeen67[e.toUid + "|" + (e.createdAtMs || 0)]){ pendSeen67[e.toUid + "|" + (e.createdAtMs || 0)] = true; u.pendingTrades67.push(e); } });
+      if (u.pendingTrades67.length > 20) u.pendingTrades67 = u.pendingTrades67.slice(-20);
       u.inventory48 = unionInto(u.inventory48, g.inventory48);
       u.hotbar48 = unionInto(u.hotbar48, g.hotbar48).slice(0, 4);
       /* .32: Coin-spend history merges too — entries match by name + price
@@ -9550,6 +10332,7 @@
     }
     function finishGuestMerge(u, places){
       adoptPlaces(u, places || [], true);
+      reassignGuestTrades67(u); /* .67 W1: guest-uid trade docs move to the new account; queued guest offers flush (fire-and-forget — the merge must never wait on it) */
       return saveProfileNow().then(function(){
         clearGuestSave();
         toast("💾 Your guest progress was merged into your account — Coins, items, badges and games, all combined!");
@@ -9769,6 +10552,34 @@
           if ($("view-profile").classList.contains("active")) renderProfile();
         }
       }, function(){}));
+      /* .67 W3: resale credits — the seller's own client credits itself 70%
+         once per limited sale (see creditLimitedSale67 in H1). Mirrors the
+         sales listener directly above: the buyer only writes the
+         limitedSales doc; this listener is the only thing that ever writes
+         the seller's profile for a resale, so owner-write-only rules hold.
+         If the seller is offline when a sale lands, the sale doc waits and
+         this listener credits them exactly once when they next sign in. */
+      listeners.push(db.collection("limitedSales").where("sellerUid", "==", myUid).onSnapshot(function(snap){
+        if (!S.user || S.user.uid !== myUid) return;
+        var changed = false;
+        snap.docs.forEach(function(d){
+          if (creditLimitedSale67(d.data() || {}, d.id)) changed = true;
+        });
+        if (changed){
+          if (Array.isArray(S.user.limitedSalesCredited67)) S.user.limitedSalesCredited67 = S.user.limitedSalesCredited67.slice(-100);
+          S.user.salesLog = (S.user.salesLog || []).slice(0, 30);
+          updateCoins(); saveProfileNow();
+          if ($("view-profile").classList.contains("active")) renderProfile();
+        }
+      }, function(){}));
+      /* .67 W3: live resale market — every real listing in limitedListings */
+      listeners.push(db.collection("limitedListings").onSnapshot(function(snap){
+        LISTINGS67 = snap.docs.map(function(d){ var x = d.data() || {}; x.id = d.id; return x; });
+        LISTINGS67_LOADED = true;
+        var host67 = $("limitedListings67");
+        if (host67) renderListings67(host67);
+      }, function(){}));
+      attachTradeListeners67(db, myUid); /* .67 W1: live trade offers + two-phase swap applier */
       /* communities — groups anyone can join; memberships live on the doc */
       listeners.push(db.collection("communities").onSnapshot(function(snap){
         COMM_FIRE = {};
@@ -9807,6 +10618,7 @@
     });
     function updateCoins(){
       if (!S.user) return;
+      LB62_CACHE = null; /* .67 W0 (b): a balance change makes the cached player boards stale — the next Leaderboards visit refetches. */
       $("coinCount").textContent = fmtCoins(S.user.coins);
       var sc = $("shopCoinCount"); if (sc) sc.textContent = fmtCoins(S.user.coins);
       var ec = $("edCoinCount"); if (ec) ec.textContent = fmtCoins(S.user.coins);
@@ -10185,7 +10997,7 @@
       ensureShopFields(S.user);
       if (!S.user.gameStats[gameId]) S.user.gameStats[gameId] = {};
       var st = S.user.gameStats[gameId];
-      if (add) { st[key] = (st[key] || 0) + add; saveProfile(); }
+      if (add) { st[key] = (st[key] || 0) + add; if (key === "plays"){ delete LB_PERGAME65_CACHE[gameId]; DETAIL65_FETCHED65.perGame = ""; } saveProfile(); }
       return st[key] || 0;
     }
     /* .62 W3: recency for Continue Playing / Recently Played. Written on
@@ -10426,7 +11238,7 @@
       var liked = S.user && S.user.likedGames && S.user.likedGames.indexOf(gid) >= 0;
       var favd = S.user && S.user.favGames && S.user.favGames.indexOf(gid) >= 0;
       var likeCount = likeCount66(game);
-      $("detailMeta").innerHTML = "<span>▶ " + fmtPlays66(game.plays || 0) + "</span><span>♥ " + fmtLikes66(likeCount) + "</span>" + (game.goal ? "<span>🎯 " + esc(game.goal) + "</span>" : "");
+      $("detailMeta").innerHTML = "<span>▶ " + fmtPlays66(publicPlays67(game)) + "</span><span>♥ " + fmtLikes66(likeCount) + "</span>" + (game.goal ? "<span>🎯 " + esc(game.goal) + "</span>" : "");
       var servers = serversFor(game);
       var sel = Math.min(S.selectedServer || 0, servers.length - 1);
       $("detailServerNote").textContent = "Joining " + servers[sel].name + " · " + servers[sel].players.length + "/" + maxPlayersFor(game) + " players";
@@ -10789,7 +11601,11 @@
       var gid = gameIdOf(game);
       if (!gid){ detail65Note65(host, "No leaderboard for this game."); return; }
       if (!FB.ok){ detail65Note65(host, "The leaderboard needs a connection — play counts and wins are stored online."); return; }
-      if (detail65Fresh65("perGame", gid)) return;
+      if (detail65Fresh65("perGame", gid)){
+        var _mine67 = host.querySelectorAll("p.prof-note");
+        if (_mine67.length) _mine67[_mine67.length - 1].textContent = yourStats65(game);
+        return;
+      }
       host.innerHTML = "";
       var loading = document.createElement("p");
       loading.className = "empty-note";
@@ -10869,7 +11685,7 @@
       if (typeof st.lastPlayedAt === "number") bits.push("last played " + fmtGameDate(st.lastPlayedAt));
       if (S.user.beaten && S.user.beaten[gid]) bits.push("✓ beaten");
       if (!bits.length) return "You haven't played this game yet.";
-      return "Your stats for this game: " + bits.join(" · ");
+      return "Your stats for this game: " + bits.join(" · ") + ((S.user.beaten && S.user.beaten[gid]) ? "" : " · You haven't beaten this game yet.");
     }
     $("detailBack").addEventListener("click", function(){ show("home"); });
     /* Floating scroll arrow on the game page: dives down to the Badges
@@ -10985,7 +11801,7 @@
       var gd2 = gameDates(game);
       var price50 = gamePrice(game);
       var locked50 = price50 > 0 && !canPlayGame(game);
-      var meta = '<span>▶ ' + fmtPlays66(game.plays || 0) + '</span><span>♥ ' + fmtLikes66(likeCount66(game)) + '</span>' + (gd2.updated ? '<span>↻ Updated ' + fmtGameDate(gd2.updated) + '</span>' : '') + (price50 > 0 ? '<span>🪙 ' + fmtCoins(price50) + ' Coins to play' + (locked50 ? '' : ' · ✓ Unlocked') + '</span>' : '');
+      var meta = '<span>▶ ' + fmtPlays66(publicPlays67(game)) + '</span><span>♥ ' + fmtLikes66(likeCount66(game)) + '</span>' + (gd2.updated ? '<span>↻ Updated ' + fmtGameDate(gd2.updated) + '</span>' : '') + (price50 > 0 ? '<span>🪙 ' + fmtCoins(price50) + ' Coins to play' + (locked50 ? '' : ' · ✓ Unlocked') + '</span>' : '');
       el.innerHTML = '<span class="thumb">' + thumbHTML(game, kind) + '</span>' +
         '<div class="card-body"><h3>' + esc(game.name) + '</h3>' +
         '<div class="byline">by ' + gameAuthorHTML(game) + '</div>' +
@@ -11337,6 +12153,19 @@
     function playsOf62(gid){
       var st = myGameStats62()[gid];
       return (st && st.plays) || 0;
+    }
+    /* .67 W0 (a): the ONE displayed play count for a game card / detail
+       page / board. Built-ins ship with plays:0 and startPlay only bumps
+       game.plays in memory (never persisted — savePlace only runs for a
+       player-made place its owner is playing), so every render that read
+       game.plays reset to 0 on reload while S.user.gameStats[gid].plays
+       (gameStat, saved by profileDocData / saveGuestNow) survived. A
+       player-made place DOES store a public total in plays, so the
+       displayed count is the max of the two — never less than either
+       stored value, never invented. */
+    function publicPlays67(game){
+      var gid = gameIdOf(game);
+      return Math.max((game && game.plays) || 0, playsOf62(gid));
     }
     function isFav62(gid){ return !!(S.user && S.user.favGames && S.user.favGames.indexOf(gid) >= 0); }
     function isLiked62(gid){ return !!(S.user && S.user.likedGames && S.user.likedGames.indexOf(gid) >= 0); }
@@ -12064,6 +12893,7 @@
       invSection32(host, "Gear", invPairs32(allGear(), u.ownedGear, gearSVG));
       invSection32(host, "Armory", invPairs32(ARMORY, u.ownedArmory, armorySVG));
       invSection32(host, "Accessories", invPairs32(allAcc(), u.ownedAcc, accSVG));
+      renderLimitedsInventory67(host, u);
       var badgeRows = [];
       Object.keys(u.gameBadges || {}).forEach(function(gid){
         var game = builtinById(gid) || findPlace(gid);
@@ -12090,6 +12920,7 @@
       }
       invSection32(host, "Bodies", invPairs32(BODIES, u.ownedBodies, bodySVG));
       invSection32(host, "Hairs", invPairs32(HAIRS, u.ownedHairs, hairSVG));
+      appendLimitedListSection67(host, u); /* .67 W3: owned limited copies — list / cancel from Inventory (own profile only; others read-only) */
       if (!host.children.length){
         var np2 = document.createElement("p");
         np2.textContent = "Nothing here yet.";
@@ -12159,6 +12990,7 @@
       else if (cat === "gear") invSection32(host, "Gear", invPairs32(allGear(), u.ownedGear, gearSVG));
       else if (cat === "armory") invSection32(host, "Armory", invPairs32(ARMORY, u.ownedArmory, armorySVG));
       else if (cat === "accessories") invSection32(host, "Accessories", invPairs32(allAcc(), u.ownedAcc, accSVG));
+      else if (cat === "limiteds") renderLimitedsInventory67(host, u);
       else if (cat === "bodies") invSection32(host, "Bodies", invPairs32(BODIES, u.ownedBodies, bodySVG));
       else if (cat === "hairs") invSection32(host, "Hairs", invPairs32(HAIRS, u.ownedHairs, hairSVG));
       if (!host.children.length){
@@ -12471,6 +13303,46 @@
       };
       fetch43();
     }
+function renderTradeRow67(){
+  var row = $("followRow52");
+  if (row){
+    var oldT = $("btnTrade67"); if (oldT && oldT.parentNode) oldT.parentNode.removeChild(oldT);
+    var oldB = $("btnBlock67"); if (oldB && oldB.parentNode) oldB.parentNode.removeChild(oldB);
+  }
+  if (!S.user || typeof S_VIEWING32 === "undefined" || !S_VIEWING32 || S_VIEWING32.isBot) return;
+  if (S_VIEWING32.uid === S.user.uid) return;
+  if (!row) return;
+  var tb = document.createElement("button");
+  tb.id = "btnTrade67"; tb.type = "button"; tb.className = "btn sm"; tb.textContent = "🔁 Trade";
+  tb.addEventListener("click", function(){ openTradeComposer67(S_VIEWING32.uid, (S_VIEWING32.look && S_VIEWING32.look.name) || "player"); });
+  row.appendChild(tb);
+  var blocked = Array.isArray(S.user.blockedUids) && S.user.blockedUids.indexOf(S_VIEWING32.uid) >= 0;
+  var bb = document.createElement("button");
+  bb.id = "btnBlock67"; bb.type = "button"; bb.className = "btn sm"; bb.textContent = blocked ? "Unblock" : "🚫 Block";
+  bb.addEventListener("click", function(){ toggleBlock67(); });
+  row.appendChild(bb);
+}
+function toggleBlock67(){
+  if (!S.user || typeof S_VIEWING32 === "undefined" || !S_VIEWING32) return;
+  if (!Array.isArray(S.user.blockedUids)) S.user.blockedUids = [];
+  var i = S.user.blockedUids.indexOf(S_VIEWING32.uid);
+  if (i >= 0){ S.user.blockedUids.splice(i, 1); toast("Unblocked " + ((S_VIEWING32.look && S_VIEWING32.look.name) || "that player") + "."); }
+  else {
+    if (S_VIEWING32.uid === S.user.uid) return;
+    S.user.blockedUids.push(S_VIEWING32.uid);
+    toast("Blocked " + ((S_VIEWING32.look && S_VIEWING32.look.name) || "that player") + " — they can't trade with you.");
+  }
+  saveProfileNow();
+  renderTradeRow67();
+}
+function openTradeComposer67(puid, pname){
+  if (!S.user){ toast("Sign in to trade."); return; }
+  if (isBotUid(puid)){ toast("Bots never trade — pick a real player."); return; }
+  if (puid === S.user.uid){ toast("You can't trade with yourself."); return; }
+  TRADE67.partner = null; TRADE67.mySel = []; TRADE67.wantSel = []; TRADE67.myCoins = ""; TRADE67.wantCoins = ""; TRADE67.msg = "";
+  show("trading");
+  loadTradePartner67(puid, pname);
+}
     function renderPublicProfile32(){
       var v = S_VIEWING32;
       if (!v){ renderProfile(); return; }
@@ -12514,6 +13386,7 @@
       var bb = $("btnBackToMyProfile"); if (bb) bb.hidden = !S.user; /* .52: signed-out viewers have no own profile to go back to */
       var cp = $("profCreatorPanel"); if (cp) cp.hidden = true;
       renderFollowRow52(); /* .52: Follow button + follower/following counts */
+      renderTradeRow67(); /* .67 W1: Trade + Block buttons on other players' profiles */
       var ap = $("profAccountPanel"); if (ap) ap.hidden = true;
       document.querySelectorAll("[data-ptab]").forEach(function(b){
         b.classList.toggle("active", b.getAttribute("data-ptab") === S.ptab);
@@ -12651,6 +13524,402 @@
         createdAt: fbTs()
       }).catch(function(){});
     }
+/* ================= .67 W3 — LIMITED RESALE MARKETPLACE — begin =================
+   Real listings only, in Firestore `limitedListings`:
+   { id, itemId, itemName, serial, sellerUid, sellerName, price, status, createdAt }.
+   itemName is a denormalised copy (the brief's field list plus itemName) so
+   a listing renders without depending on W2's limited-item catalog.
+   OWNERSHIP SEAM TO W2: owned copies live on the profile as W2's
+   `ownedLimiteds67: [{ id, serial }]` — W3 NEVER touches that field
+   directly. limitedCopiesOf67() maps it into W3's internal
+   [{ itemId, itemName, serial }] shape (itemName via W2's limitedById67(),
+   falling back to the id string); setLimitedCopies67() / copiesToW267()
+   map it back. No W3 code outside those three functions knows the W2 shape.
+   TWO-PHASE SALE (owner-write-only rules — see extract ~3166 garden
+   comment and the .52 fbArrOp52 deletion at ~9535: a buyer's client can
+   NEVER write the seller's profile doc). Phase 1, the buyer transaction:
+   re-checks the listing (still active), buyer != seller, price >= 10,
+   buyer balance, seller still owns the serial (READ of the seller profile
+   — public read is allowed), buyer doesn't already own the serial; then it
+   debits ONLY the buyer's own profile, marks the listing doc status
+   "sold" (it is NOT deleted — the sold doc is the lock that stops a second
+   sale / re-list of the same serial), and writes a `limitedSales` doc
+   (id = listingKey, same deterministic id, so a retried transaction can
+   never create a duplicate sale). Phase 2, the seller's OWN client: the
+   H5 listener on limitedSales (sellerUid == me) runs creditLimitedSale67
+   once per sale doc id (idempotency via limitedSalesCredited67, capped at
+   100, mirroring creditedSales): +70% to coins + lifetimeEarned, copy
+   removed, salesLog entry "(resale)". Deliberately NOT creatorEarned, so
+   resale income never pollutes the "Most creator Coins earned" board.
+   If the seller is offline when the sale lands, the listing stays "sold"
+   and the sale doc waits: they are credited exactly once when they next
+   sign in and the listener fires — honest best-effort, same as the
+   existing sales listener. A listed copy STAYS in the seller's inventory
+   until its sale is credited (cancel just deletes an ACTIVE listing doc,
+   so the copy "returns" by never having left). Guests cannot list / buy /
+   cancel: a guest profile lives on one device and no other player can
+   transact against it — guests get an honest toast telling them to sign
+   in. No seller push toast here: notifications are round .69's scope; the
+   seller sees the 70% land via the profile snapshot listener + salesLog. */
+var LIMITED_MIN_PRICE67 = 10; /* listings start at 10 Coins */
+var LIMITED_HIGH_PRICE67 = 1000000; /* over this, listLimited67 asks for an in-page confirmation first (confirmHighPrice67 — native dialog calls are dead in the app shell) */
+var LISTINGS67 = []; /* live cache of limitedListings docs, from the H6 listener / loadListings67 */
+var LISTINGS67_LOADED = false;
+function resaleSplit67(price){
+  price = Math.floor(Number(price) || 0);
+  var sellerGets = Math.floor(price * 0.7);
+  return { total: price, sellerGets: sellerGets, platformCut: price - sellerGets };
+}
+function validListingPrice67(price){
+  price = Math.floor(Number(price) || 0);
+  if (!(price >= LIMITED_MIN_PRICE67)) return { ok: false, reason: "Listings start at 10 Coins." };
+  return { ok: true, price: price };
+}
+function listingKey67(itemId, serial){
+  return String(itemId) + "#" + Math.floor(Number(serial) || 0);
+}
+function limitedCopiesOf67(u){
+  if (!u || !Array.isArray(u.ownedLimiteds67)) return [];
+  var out = [];
+  u.ownedLimiteds67.forEach(function(c){
+    if (!c || !c.id || !(Number(c.serial) > 0)) return;
+    var it = (typeof limitedById67 === "function") ? limitedById67(c.id) : null;
+    out.push({ itemId: String(c.id), itemName: (it && it.name) ? String(it.name) : String(c.id), serial: Math.floor(Number(c.serial)) });
+  });
+  return out;
+}
+function copiesToW267(copies){
+  return (copies || []).map(function(c){
+    return { id: String(c.itemId), serial: Math.floor(Number(c.serial)) };
+  });
+}
+function setLimitedCopies67(u, copies){
+  if (!u) return;
+  u.ownedLimiteds67 = copiesToW267(copies);
+}
+function copyInList67(copies, itemId, serial){
+  var key = listingKey67(itemId, serial), found = false;
+  (copies || []).forEach(function(c){ if (listingKey67(c.itemId, c.serial) === key) found = true; });
+  return found;
+}
+function addCopyToList67(copies, itemId, itemName, serial){
+  if (copyInList67(copies, itemId, serial)) return false;
+  copies.push({ itemId: String(itemId), itemName: itemName ? String(itemName) : String(itemId), serial: Math.floor(Number(serial)) });
+  return true;
+}
+function removeCopyFromList67(copies, itemId, serial){
+  var key = listingKey67(itemId, serial), removed = false;
+  for (var i = copies.length - 1; i >= 0; i--){
+    if (listingKey67(copies[i].itemId, copies[i].serial) === key){ copies.splice(i, 1); removed = true; }
+  }
+  return removed;
+}
+function ownsLimitedCopy67(u, itemId, serial){
+  return copyInList67(limitedCopiesOf67(u), itemId, serial);
+}
+function addLimitedCopy67(u, itemId, itemName, serial){
+  var copies = limitedCopiesOf67(u);
+  if (!addCopyToList67(copies, itemId, itemName, serial)) return false;
+  setLimitedCopies67(u, copies);
+  return true;
+}
+function removeLimitedCopy67(u, itemId, serial){
+  var copies = limitedCopiesOf67(u);
+  if (!removeCopyFromList67(copies, itemId, serial)) return false;
+  setLimitedCopies67(u, copies);
+  return true;
+}
+function findMyListing67(itemId, serial){
+  var key = listingKey67(itemId, serial), found = null;
+  LISTINGS67.forEach(function(l){ if (l && l.sellerUid === S.user.uid && l.status !== "sold" && listingKey67(l.itemId, l.serial) === key) found = l; });
+  return found;
+}
+function findSoldListing67(itemId, serial){
+  var key = listingKey67(itemId, serial), found = null;
+  LISTINGS67.forEach(function(l){ if (l && l.sellerUid === S.user.uid && l.status === "sold" && listingKey67(l.itemId, l.serial) === key) found = l; });
+  return found;
+}
+function limitedSaleDoc67(l, buyerUid, buyerName){
+  var sp = resaleSplit67(l.price);
+  return {
+    id: listingKey67(l.itemId, l.serial), itemId: String(l.itemId), itemName: l.itemName || String(l.itemId), serial: Math.floor(Number(l.serial)),
+    sellerUid: l.sellerUid, sellerName: l.sellerName || "player", buyerUid: buyerUid, buyerName: buyerName || "player",
+    price: Math.floor(Number(l.price) || 0), sellerGets: sp.sellerGets, status: "sold", createdAt: fbTs()
+  };
+}
+function creditLimitedSale67(sale, saleId){
+  if (!S.user || !sale || !saleId) return false;
+  if (sale.sellerUid && sale.sellerUid !== S.user.uid) return false;
+  if (!Array.isArray(S.user.limitedSalesCredited67)) S.user.limitedSalesCredited67 = [];
+  if (S.user.limitedSalesCredited67.indexOf(saleId) >= 0) return false;
+  var gets = Math.floor(Number(sale.sellerGets) || 0);
+  if (!(gets > 0)) gets = resaleSplit67(sale.price).sellerGets;
+  if (!(gets > 0)) return false;
+  S.user.limitedSalesCredited67.push(saleId);
+  if (S.user.limitedSalesCredited67.length > 100) S.user.limitedSalesCredited67 = S.user.limitedSalesCredited67.slice(-100);
+  S.user.coins = (S.user.coins || 0) + gets;
+  S.user.lifetimeEarned = (S.user.lifetimeEarned || 0) + gets;
+  /* deliberately NOT creatorEarned: resale income must never pollute the "Most creator Coins earned" leaderboard. */
+  removeLimitedCopy67(S.user, sale.itemId, sale.serial);
+  if (!Array.isArray(S.user.salesLog)) S.user.salesLog = [];
+  S.user.salesLog.unshift({ item: (sale.itemName || sale.itemId) + " #" + Math.floor(Number(sale.serial)) + " (resale)", buyer: sale.buyerName || "player", price: Math.floor(Number(sale.price) || 0), earned: gets });
+  if (S.user.salesLog.length > 30) S.user.salesLog.length = 30;
+  toast((sale.buyerName || "Someone") + " bought your " + (sale.itemName || sale.itemId) + " #" + Math.floor(Number(sale.serial)) + " — you earned " + fmtCoins(gets) + " Coins!");
+  return true;
+}
+function confirmHighPrice67(itemName, serial, price, onYes){
+  var old = $("limitedConfirm67"); if (old && old.parentNode) old.parentNode.removeChild(old);
+  var ov = document.createElement("div");
+  ov.id = "limitedConfirm67";
+  ov.style.cssText = "position:fixed;inset:0;z-index:9999;background:rgba(3,5,11,.6);display:grid;place-items:center;padding:1rem";
+  var card = document.createElement("div");
+  card.style.cssText = "background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.1rem;max-width:22rem;width:100%;display:grid;gap:.7rem;color:var(--ink)";
+  var p = document.createElement("p");
+  p.style.margin = "0";
+  p.textContent = "List " + (itemName || "this copy") + " #" + Math.floor(Number(serial)) + " for " + fmtCoins(price) + " Coins? That's over 1,000,000 Coins \u2014 please confirm the price is right.";
+  card.appendChild(p);
+  var row = document.createElement("div");
+  row.style.cssText = "display:flex;gap:.5rem;justify-content:flex-end";
+  var no = document.createElement("button");
+  no.type = "button"; no.className = "btn sm"; no.textContent = "Cancel";
+  no.addEventListener("click", function(){ if (ov.parentNode) ov.parentNode.removeChild(ov); });
+  var yes = document.createElement("button");
+  yes.type = "button"; yes.className = "btn btn-green sm"; yes.textContent = "Yes, list it";
+  yes.addEventListener("click", function(){ if (ov.parentNode) ov.parentNode.removeChild(ov); onYes(); });
+  row.appendChild(no); row.appendChild(yes);
+  card.appendChild(row);
+  ov.appendChild(card);
+  document.body.appendChild(ov);
+}
+function listLimited67(itemId, itemName, serial, price, confirmed67){
+  if (!S.user) return;
+  if (S.user.guest || !FB.ok){ toast("Sign in to sell limiteds — guest progress lives on this device only, so other players can't buy from it."); return; }
+  if (!ownsLimitedCopy67(S.user, itemId, serial)){ toast("You don't own that copy anymore, so it can't be listed."); return; }
+  var check = validListingPrice67(price);
+  if (!check.ok){ toast(check.reason); return; }
+  price = check.price;
+  if (price > LIMITED_HIGH_PRICE67 && !confirmed67){ confirmHighPrice67(itemName, serial, price, function(){ listLimited67(itemId, itemName, serial, price, true); }); return; }
+  if (findMyListing67(itemId, serial)){ toast("This copy is already listed — cancel the listing first to change the price."); return; }
+  if (findSoldListing67(itemId, serial)){ toast("This copy already sold — it can't be listed again."); return; }
+  var key = listingKey67(itemId, serial);
+  var doc = {
+    id: key, itemId: String(itemId), itemName: itemName ? String(itemName) : String(itemId), serial: Math.floor(Number(serial)),
+    sellerUid: S.user.uid, sellerName: S.user.name || "player", price: price, status: "active", createdAt: fbTs()
+  };
+  FB.db.runTransaction(function(tx){
+    var ref = FB.db.collection("limitedListings").doc(key);
+    return tx.get(ref).then(function(d){
+      if (d.exists && (d.data() || {}).status === "sold") throw new Error("already-sold");
+      if (d.exists) throw new Error("already-listed");
+      tx.set(ref, doc);
+    });
+  }).then(function(){
+    toast("Listed " + (itemName || itemId) + " #" + Math.floor(Number(serial)) + " for " + fmtCoins(price) + " Coins. You keep 70% when it sells.");
+    if ($("view-shop").classList.contains("active")) renderShop();
+  }).catch(function(e){
+    toast(e && e.message === "already-sold" ? "This copy already sold — it can't be listed again." : e && e.message === "already-listed" ? "This copy is already listed — cancel the listing first to change the price." : "Couldn't list that copy right now — try again in a moment.");
+  });
+}
+function buyListing67(listingId){
+  if (!S.user) return;
+  if (S.user.guest || !FB.ok){ toast("Sign in to buy limiteds from other players."); return; }
+  var listing = null;
+  LISTINGS67.forEach(function(l){ if (l && l.id === listingId) listing = l; });
+  if (!listing){ toast("That listing is gone — it may have just sold."); return; }
+  if (listing.status === "sold"){ toast("That copy just sold — nothing was charged."); return; }
+  if (listing.sellerUid === S.user.uid){ toast("That's your own listing — cancel it from your Inventory if you want it off the market."); return; }
+  var price = Math.floor(Number(listing.price) || 0);
+  if (S.user.coins < price){ toast("Not enough Coins — you need " + fmtCoins(price) + " Coins for this copy."); return; }
+  var paid67 = 0;
+  FB.db.runTransaction(function(tx){
+    var listingRef = FB.db.collection("limitedListings").doc(listingId);
+    var saleRef = FB.db.collection("limitedSales").doc(listingId);
+    return tx.get(listingRef).then(function(lDoc){
+      if (!lDoc.exists) throw new Error("listing-gone");
+      var l = lDoc.data() || {};
+      if (l.status === "sold") throw new Error("already-sold");
+      if (l.sellerUid === S.user.uid) throw new Error("own-listing");
+      var p = Math.floor(Number(l.price) || 0);
+      if (!(p >= LIMITED_MIN_PRICE67)) throw new Error("bad-price");
+      return tx.get(saleRef).then(function(sDoc){
+        if (sDoc.exists) throw new Error("already-sold");
+        var buyerRef = FB.db.collection("profiles").doc(S.user.uid);
+        var sellerRef = FB.db.collection("profiles").doc(l.sellerUid); /* READ ONLY — the seller's profile is never written here (owner-write-only rules) */
+        return Promise.all([tx.get(buyerRef), tx.get(sellerRef)]).then(function(docs){
+          var bDoc = docs[0], sDoc2 = docs[1];
+          if (!bDoc.exists || !sDoc2.exists) throw new Error("profile-missing");
+          var b = bDoc.data() || {}, s = sDoc2.data() || {};
+          if ((b.coins || 0) < p) throw new Error("not-enough-coins");
+          if (!ownsLimitedCopy67(s, l.itemId, l.serial)) throw new Error("seller-no-longer-owns");
+          if (ownsLimitedCopy67(b, l.itemId, l.serial)) throw new Error("already-own-copy");
+          var sp = resaleSplit67(p);
+          paid67 = p;
+          var bCopies = limitedCopiesOf67(b);
+          addCopyToList67(bCopies, l.itemId, l.itemName || l.itemId, l.serial);
+          var bSpend = Array.isArray(b.spendLog) ? b.spendLog.slice() : [];
+          bSpend.unshift({ name: "Limited resale: " + (l.itemName || l.itemId) + " #" + Math.floor(Number(l.serial)), price: p, at: Date.now() });
+          if (bSpend.length > 500) bSpend.length = 500;
+          tx.set(buyerRef, { coins: (b.coins || 0) - p, ownedLimiteds67: copiesToW267(bCopies), spendLog: bSpend }, { merge: true });
+          tx.set(listingRef, { status: "sold", soldAt: fbTs(), buyerUid: S.user.uid, buyerName: S.user.name || "player", sellerGets: sp.sellerGets }, { merge: true });
+          tx.set(saleRef, limitedSaleDoc67(l, S.user.uid, S.user.name));
+        });
+      });
+    });
+  }).then(function(){
+    var sp2 = resaleSplit67(paid67);
+    S.user.coins -= paid67;
+    addLimitedCopy67(S.user, listing.itemId, listing.itemName || listing.itemId, listing.serial);
+    if (!Array.isArray(S.user.spendLog)) S.user.spendLog = [];
+    S.user.spendLog.unshift({ name: "Limited resale: " + (listing.itemName || listing.itemId) + " #" + Math.floor(Number(listing.serial)), price: paid67, at: Date.now() });
+    if (S.user.spendLog.length > 500) S.user.spendLog.length = 500;
+    updateCoins(); saveProfile();
+    toast("You bought " + (listing.itemName || listing.itemId) + " #" + Math.floor(Number(listing.serial)) + " for " + fmtCoins(paid67) + " Coins — the seller keeps 70% (" + fmtCoins(sp2.sellerGets) + " Coins), credited once their client picks up the sale.");
+    if ($("view-shop").classList.contains("active")) renderShop();
+    if ($("view-profile").classList.contains("active")) renderProfile();
+  }).catch(function(e){
+    var m = e && e.message ? e.message : "";
+    if (m === "listing-gone") toast("That listing just sold or was cancelled — nothing was charged.");
+    else if (m === "already-sold") toast("That copy just sold — nothing was charged.");
+    else if (m === "own-listing") toast("That's your own listing — cancel it from your Inventory if you want it off the market.");
+    else if (m === "not-enough-coins") toast("Not enough Coins for this copy — nothing was charged.");
+    else if (m === "seller-no-longer-owns") toast("The seller no longer owns that copy, so the sale can't go through — nothing was charged.");
+    else if (m === "already-own-copy") toast("You already own that copy — nothing was charged.");
+    else toast("Couldn't complete the purchase — nothing was charged.");
+  });
+}
+function cancelListing67(listingId){
+  if (!S.user) return;
+  if (S.user.guest || !FB.ok){ toast("Sign in to manage your listings."); return; }
+  FB.db.runTransaction(function(tx){
+    var ref = FB.db.collection("limitedListings").doc(listingId);
+    return tx.get(ref).then(function(d){
+      if (!d.exists) throw new Error("listing-gone");
+      if ((d.data() || {}).sellerUid !== S.user.uid) throw new Error("not-your-listing");
+      if ((d.data() || {}).status === "sold") throw new Error("already-sold");
+      tx.delete(ref);
+    });
+  }).then(function(){
+    toast("Listing cancelled — your copy never left your inventory, so nothing was sold.");
+    if ($("view-shop").classList.contains("active")) renderShop();
+  }).catch(function(e){
+    toast(e && e.message === "listing-gone" ? "That listing is already gone." : e && e.message === "already-sold" ? "That copy already sold — it can't be cancelled." : "Couldn't cancel that listing right now.");
+  });
+}
+function loadListings67(){
+  if (!FB.ok){ LISTINGS67_LOADED = true; var h0 = $("limitedListings67"); if (h0) renderListings67(h0); return; }
+  FB.db.collection("limitedListings").get().then(function(snap){
+    LISTINGS67 = snap.docs.map(function(d){ var x = d.data() || {}; x.id = d.id; return x; });
+    LISTINGS67_LOADED = true;
+    var host = $("limitedListings67"); if (host) renderListings67(host);
+  }).catch(function(){
+    LISTINGS67_LOADED = true;
+    var host2 = $("limitedListings67"); if (host2) renderListings67(host2);
+  });
+}
+function renderListings67(host){
+  if (!host || !S.user) return;
+  host.innerHTML = "";
+  var head = document.createElement("h3");
+  head.textContent = "Resale market — player listings";
+  host.appendChild(head);
+  var note = document.createElement("p");
+  note.className = "prof-note"; note.style.margin = "0 0 .5rem";
+  note.textContent = "Real listings from real players only. When a copy sells, the buyer pays the full price and the seller keeps 70% — credited by the seller's own client when they next sign in. Blox keeps a 30% platform cut.";
+  host.appendChild(note);
+  if (!LISTINGS67_LOADED){
+    var ld = document.createElement("p");
+    ld.className = "prof-note"; ld.textContent = "Loading listings…";
+    host.appendChild(ld);
+    return;
+  }
+  var active67 = LISTINGS67.filter(function(l){ return l && l.status !== "sold" && l.status !== "cancelled"; });
+  if (!active67.length){
+    var em = document.createElement("p");
+    em.className = "prof-note";
+    em.textContent = "No limited copies listed right now — check back later, or list one of your own from your Inventory.";
+    host.appendChild(em);
+    return;
+  }
+  var rows = active67.slice().sort(function(a, b){ return (Number(a.price) || 0) - (Number(b.price) || 0); });
+  rows.forEach(function(l){
+    var row = document.createElement("div");
+    row.className = "coin-txn";
+    row.innerHTML = '<span><span class="txn-name">' + esc(l.itemName || l.itemId) + ' #' + Math.floor(Number(l.serial)) + '</span><br><span class="txn-date">Seller: ' + esc(l.sellerName || "player") + '</span></span>' +
+      '<span class="txn-price">' + fmtCoins(l.price) + ' 🪙</span>';
+    host.appendChild(row);
+    var mine = l.sellerUid === S.user.uid;
+    if (mine){
+      var cb = document.createElement("button");
+      cb.type = "button"; cb.className = "btn btn-red sm"; cb.textContent = "Cancel listing";
+      cb.addEventListener("click", function(){ cancelListing67(l.id); });
+      host.appendChild(cb);
+    } else if (S.user.guest){
+      var gb = document.createElement("button");
+      gb.type = "button"; gb.className = "btn sm"; gb.disabled = true; gb.textContent = "Sign in to buy";
+      host.appendChild(gb);
+    } else {
+      var bb = document.createElement("button");
+      bb.type = "button"; bb.className = "btn btn-green sm";
+      bb.textContent = S.user.coins >= Math.floor(Number(l.price) || 0) ? "Buy · " + fmtCoins(l.price) + " Coins" : "Not enough Coins";
+      bb.disabled = S.user.coins < Math.floor(Number(l.price) || 0);
+      if (!bb.disabled) bb.addEventListener("click", function(){ buyListing67(l.id); });
+      host.appendChild(bb);
+    }
+  });
+}
+function appendLimitedListSection67(host, u){
+  if (!host || !u || !S.user) return;
+  var copies = limitedCopiesOf67(u);
+  if (!copies.length) return;
+  var mine = u.uid === S.user.uid;
+  var h = document.createElement("h4");
+  h.textContent = "Limited copies (" + copies.length + ")" + (mine ? " — list one for sale" : "");
+  host.appendChild(h);
+  var grid = document.createElement("div");
+  grid.className = "face-grid";
+  copies.forEach(function(c){
+    var d = document.createElement("div");
+    d.className = "pick-card";
+    d.innerHTML = '<span class="nm">' + esc(c.itemName) + '</span><span style="color:var(--muted);font-size:.82rem">#' + c.serial + '</span>';
+    if (mine){
+      var myListing = findMyListing67(c.itemId, c.serial);
+      if (myListing){
+        var tag = document.createElement("span");
+        tag.style.cssText = "color:var(--muted);font-size:.82rem";
+        tag.textContent = "Listed for " + fmtCoins(myListing.price) + " Coins";
+        d.appendChild(tag);
+        var cb2 = document.createElement("button");
+        cb2.type = "button"; cb2.className = "btn btn-red sm"; cb2.textContent = "Cancel listing";
+        cb2.addEventListener("click", function(){ cancelListing67(myListing.id); });
+        d.appendChild(cb2);
+      } else if (findSoldListing67(c.itemId, c.serial)){
+        var st = document.createElement("span");
+        st.style.cssText = "color:var(--muted);font-size:.82rem";
+        st.textContent = "Sold ✓ — your 70% is credited once by your client (on your next sign-in if you were away).";
+        d.appendChild(st);
+      } else if (S.user.guest){
+        var g = document.createElement("span");
+        g.style.cssText = "color:var(--muted);font-size:.82rem";
+        g.textContent = "Sign in to list this copy";
+        d.appendChild(g);
+      } else {
+        var inp = document.createElement("input");
+        inp.type = "number"; inp.min = "10"; inp.step = "1"; inp.placeholder = "Price (min 10)";
+        inp.style.cssText = "width:100%;margin:.3rem 0";
+        inp.setAttribute("aria-label", "Listing price in Coins for " + c.itemName + " #" + c.serial);
+        d.appendChild(inp);
+        var lb = document.createElement("button");
+        lb.type = "button"; lb.className = "btn btn-green sm"; lb.textContent = "List for sale";
+        lb.addEventListener("click", function(){ listLimited67(c.itemId, c.itemName, c.serial, inp.value); });
+        d.appendChild(lb);
+      }
+    }
+    grid.appendChild(d);
+  });
+  host.appendChild(grid);
+}
+/* ================= .67 W3 — LIMITED RESALE MARKETPLACE — end ================= */
+
     /* ================= .32 COIN TRANSACTIONS — begin =================
        A spend-only history for the Coin transactions list. Every Coin
        spend is recorded here as { name, price, at } (newest first, capped
@@ -13054,6 +14323,7 @@
       accPickGrid($("accNeckGrid"), "neck");
       accPickGrid($("accBackGrid"), "back");
       accPickGrid($("accHandsGrid"), "hands");
+      renderLimitedsAvatar67();
       /* clothing — Shirts / Pants / T-Shirts sub-tabs, owned sets shared with the Shop */
       document.querySelectorAll("[data-ctab]").forEach(function(b){
         b.classList.toggle("active", b.getAttribute("data-ctab")===S.ctab);
@@ -13422,6 +14692,241 @@
     $("playWrap").addEventListener("contextmenu", function(e){ e.preventDefault(); });
 
     /* ================= Shop ================= */
+    /* ================= .67 W2 LIMITEDS — numbered copies, fixed supply =================
+       Five NEW limited cosmetics. They are collectibles with a fixed total
+       supply and a per-copy serial number; they are NOT wearable avatar parts
+       (no accSVG / equip plumbing) and they do NOT touch any existing item:
+       Headless Head, Korblox and everything else keep their price and stay
+       unlimited. One copy per player per item. The owner grant does NOT cover
+       limiteds — the owner buys a serial like everyone else, or scarcity
+       would be meaningless.
+       Serials come from Firestore collection "limitedCounters", one doc per
+       item id, field { sold: <number> }. A buy increments sold inside a
+       runTransaction that also checks the balance and writes the copy into
+       the buyer's profile in the same transaction, so two buyers can never
+       get the same serial and a sale can never pass supply. Remaining counts
+       are read from that real counter; a missing/unreadable counter doc
+       means sold = 0, i.e. the full supply is shown honestly — never invented. */
+    var LIMITEDS67 = [
+      { id:"lim_gold_crown", name:"Golden Domino Crown", price:500, total:100, icon:"👑", desc:"A solid-gold crown with domino pips — the first Blox limited." },
+      { id:"lim_void_halo", name:"Void Star Halo", price:1000, total:50, icon:"🌟", desc:"A halo of cold starlight that never burns out." },
+      { id:"lim_frost_wings", name:"Frost Dragon Wings", price:2500, total:25, icon:"🐉", desc:"Frozen dragon wings, edged in ice." },
+      { id:"lim_bling_chain", name:"Blox Bling Chain", price:750, total:75, icon:"💎", desc:"A heavy diamond chain that catches every light." },
+      { id:"lim_phoenix_plume", name:"Rainbow Phoenix Plume", price:1500, total:10, icon:"🔥", desc:"One feather from a rainbow phoenix. Only ten exist." }
+    ];
+    function limitedById67(id){
+      for (var i = 0; i < LIMITEDS67.length; i++) if (LIMITEDS67[i].id === id) return LIMITEDS67[i];
+      return null;
+    }
+    /* Sold counts from the real Firestore counters. Missing = 0 (full supply). */
+    var LIMITED_SOLD67 = {};
+    var LIMITED_COUNTS_AT67 = 0;
+    function limitedSold67(id){ return LIMITED_SOLD67[id] || 0; }
+    function limitedLeft67(item){ return Math.max(0, item.total - limitedSold67(item.id)); }
+    function limitedSerial67(id){
+      var list = (S.user && S.user.ownedLimiteds67) || [];
+      for (var i = 0; i < list.length; i++) if (list[i] && list[i].id === id) return list[i];
+      return null;
+    }
+    function limitedSerialText67(entry){
+      var item = limitedById67(entry.id);
+      return item ? ("#" + entry.serial + " of " + item.total) : ("#" + entry.serial);
+    }
+    /* Read every counter doc (throttled to 20s). Re-renders the Limiteds tab
+       as each count lands so the numbers are never stale on screen. */
+    function loadLimitedCounts67(){
+      if (!FB.ok) return;
+      var now = Date.now();
+      if (now - LIMITED_COUNTS_AT67 < 20000) return;
+      LIMITED_COUNTS_AT67 = now;
+      LIMITEDS67.forEach(function(item){
+        FB.db.collection("limitedCounters").doc(item.id).get().then(function(doc){
+          if (doc.exists && doc.data() && typeof doc.data().sold === "number") LIMITED_SOLD67[item.id] = Math.max(0, Math.floor(doc.data().sold));
+          if (S.stab === "limiteds") renderLimiteds67();
+        }).catch(function(){ /* counter unreadable — keep showing full supply honestly */ });
+      });
+    }
+    /* Build the Limiteds tab button + section in the DOM (the Shop's tab
+       buttons and stab-* sections live in the page HTML, not in this script,
+       so they are created here and styled by copying the "made" tab's classes).
+       Runs before renderShop's tab-toggle / tab-hide loops. */
+    var LIMITEDS_TAB_BUILT67 = false;
+    function ensureLimitedsTab67(){
+      if (LIMITEDS_TAB_BUILT67) return;
+      var madeBtn = document.querySelector('[data-stab="made"]');
+      if (madeBtn && madeBtn.parentNode && !document.querySelector('[data-stab="limiteds"]')){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = madeBtn.className;
+        b.setAttribute("data-stab", "limiteds"); b.textContent = "⭐ Limiteds";
+        b.addEventListener("click", function(){ S.stab = "limiteds"; renderShop(); });
+        madeBtn.parentNode.insertBefore(b, madeBtn.nextSibling);
+      }
+      var madeSec = $("stab-made");
+      if (madeSec && madeSec.parentNode && !$("stab-limiteds")){
+        var sec = document.createElement("div");
+        sec.id = "stab-limiteds"; sec.className = madeSec.className;
+        var h = document.createElement("h3");
+        h.textContent = "Limiteds — numbered copies. Once they're gone, they're gone.";
+        sec.appendChild(h);
+        var g = document.createElement("div");
+        g.id = "shopLimitedGrid"; g.className = "face-grid";
+        sec.appendChild(g);
+        madeSec.parentNode.insertBefore(sec, madeSec.nextSibling);
+      }
+      LIMITEDS_TAB_BUILT67 = true;
+    }
+    /* The Limiteds section of the Shop: one card per limited with its real
+       remaining count, a Buy button (disabled when sold out or unaffordable),
+       and the owner's serial on cards already owned. */
+    function renderLimiteds67(){
+      var grid = $("shopLimitedGrid");
+      if (!grid) return;
+      grid.innerHTML = "";
+      var oldListings = $("limitedListings67");
+      if (oldListings && oldListings.parentNode) oldListings.parentNode.removeChild(oldListings);
+      LIMITEDS67.forEach(function(item){
+        var owned = limitedSerial67(item.id);
+        var left = limitedLeft67(item);
+        var soldOut = left <= 0;
+        var card = document.createElement("div");
+        card.className = "shop-card" + (owned ? " equipped" : "");
+        var html = '<span class="art"><span style="font-size:2.3rem;line-height:1.1">' + item.icon + '</span></span>' +
+          '<span class="nm">' + esc(item.name) + ' <span class="made-tag">LIMITED</span></span>' +
+          '<span style="color:var(--muted);font-size:.82rem">' + esc(item.desc) + '</span>';
+        if (owned) html += '<span class="own-label">Owned — #' + owned.serial + ' of ' + item.total + '</span>';
+        else if (soldOut) html += '<span class="own-label">Sold out</span>';
+        else html += '<span class="pr"><span class="coin-ico"></span>' + fmtCoins(item.price) + ' Coins · ' + left + ' of ' + item.total + ' left</span>';
+        card.innerHTML = html;
+        if (!owned && !soldOut){
+          var bb = document.createElement("button");
+          bb.type = "button"; bb.className = "btn btn-green sm";
+          bb.textContent = "Buy · " + fmtCoins(item.price) + " Coins";
+          bb.disabled = S.user.coins < item.price;
+          if (S.user.coins >= item.price) bb.addEventListener("click", function(){ buyLimited67(item); });
+          card.appendChild(bb);
+          if (S.user.coins < item.price){
+            var msg = document.createElement("p");
+            msg.className = "afford-msg"; msg.textContent = "Not enough Coins — play games to earn more";
+            card.appendChild(msg);
+          }
+        } else if (owned){
+          var sp = document.createElement("span");
+          sp.style.cssText = "color:var(--muted);font-size:.82rem";
+          sp.textContent = "Serial #" + owned.serial + " of " + item.total + " — yours forever.";
+          card.appendChild(sp);
+        }
+        grid.appendChild(card);
+      });
+      /*__LIMITED_LISTINGS67__*/
+      var wrap = document.createElement("div");
+      wrap.id = "limitedListings67";
+      grid.parentNode.appendChild(wrap);
+      loadListings67(); /* .67 W3: fill W2's market container with the real listings (see w3-edit-spec-v2.md H6) */
+      renderListings67(wrap);
+    }
+    /* Buy one limited copy. The serial is claimed inside ONE Firestore
+       transaction: read the counter, refuse if sold out, re-read the profile
+       balance, refuse if short, then increment the counter and write the copy
+       ({ id, serial }) into the profile with the Coins deducted — all or
+       nothing, so two buyers can never share a serial and a sale can never
+       pass supply. Guests cannot buy limiteds: a serial lives on the online
+       profile, and a guest has none — they are told to sign in, and no Coins
+       are taken. Offline (FB.ok false) the same rule applies: no sale without
+       a live counter, never a locally invented serial. */
+    function buyLimited67(item){
+      if (!S.user || !item) return;
+      if (limitedSerial67(item.id)){ toast("You already own the " + item.name + " — one numbered copy per player."); return; }
+      if (S.user.coins < item.price){ toast("Not enough Coins for the " + item.name + "."); return; }
+      if (limitedLeft67(item) <= 0){ toast("Sorry — the " + item.name + " is sold out."); loadLimitedCounts67(); return; }
+      if (S.user.guest){ toast("Limiteds live on your online profile — sign in to claim a numbered copy."); return; }
+      if (!FB.ok){ toast("Limiteds need an online connection — your serial comes from the live counter. Check your connection and try again."); return; }
+      var counterRef = FB.db.collection("limitedCounters").doc(item.id);
+      var profileRef = FB.db.collection("profiles").doc(S.user.uid);
+      FB.db.runTransaction(function(tx){
+        return tx.get(counterRef).then(function(cdoc){
+          var sold = (cdoc.exists && cdoc.data() && typeof cdoc.data().sold === "number") ? Math.floor(cdoc.data().sold) : 0;
+          if (sold >= item.total) throw new Error("sold-out");
+          return tx.get(profileRef).then(function(pdoc){
+            var coins = pdoc.exists ? (pdoc.data().coins || 0) : S.user.coins;
+            if (coins < item.price) throw new Error("no-coins");
+            var serial = sold + 1;
+            tx.set(counterRef, { sold: serial, updatedAt: fbTs() }, { merge: true });
+            tx.set(profileRef, {
+              coins: window.firebase.firestore.FieldValue.increment(-item.price),
+              ownedLimiteds67: window.firebase.firestore.FieldValue.arrayUnion({ id: item.id, serial: serial })
+            }, { merge: true });
+            return serial;
+          });
+        });
+      }).then(function(serial){
+        S.user.coins -= item.price;
+        if (!Array.isArray(S.user.ownedLimiteds67)) S.user.ownedLimiteds67 = [];
+        S.user.ownedLimiteds67.push({ id: item.id, serial: serial });
+        LIMITED_SOLD67[item.id] = serial;
+        recordSpend("Limited: " + item.name + " (#" + serial + " of " + item.total + ")", item.price);
+        updateCoins(); saveProfile(); renderShop();
+        toast("You got the " + item.name + " — #" + serial + " of " + item.total + "!");
+      }).catch(function(err){
+        if (err && err.message === "sold-out"){ toast("Sorry — the " + item.name + " just sold out."); loadLimitedCounts67(); }
+        else if (err && err.message === "no-coins"){ toast("Not enough Coins for the " + item.name + "."); }
+        else { toast("Couldn't claim a serial right now — no Coins were taken. Try again."); }
+        renderShop();
+      });
+    }
+    /* Owned limiteds with their serials, for the Inventory ("All" tab and the
+       per-category node) and the Avatar page. Pass the viewed user (u), not
+       always S.user — public profiles show the OTHER player's serials. */
+    function renderLimitedsInventory67(host, u){
+      var list = (u && u.ownedLimiteds67) || [];
+      if (!list.length) return;
+      var h = document.createElement("h4");
+      h.textContent = "Limiteds (" + list.length + ")";
+      host.appendChild(h);
+      var g = document.createElement("div");
+      g.className = "face-grid";
+      list.forEach(function(entry){
+        var item = limitedById67(entry && entry.id);
+        if (!item) return;
+        var d = document.createElement("div");
+        d.className = "pick-card";
+        d.innerHTML = '<span style="font-size:1.7rem;line-height:1.15">' + item.icon + '</span><span class="nm">' + esc(item.name) + '</span><span style="color:var(--muted);font-size:.82rem">#' + entry.serial + ' of ' + item.total + '</span>';
+        g.appendChild(d);
+      });
+      host.appendChild(g);
+    }
+    /* Avatar page (Extras tab): your numbered copies, with serials. Built
+       fresh on every renderAvatar() so it can never go stale. */
+    function renderLimitedsAvatar67(){
+      var tab = $("atab-extras");
+      if (!tab || !S.user) return;
+      var old = $("limitedsAvatar67");
+      if (old && old.parentNode) old.parentNode.removeChild(old);
+      var wrap = document.createElement("div");
+      wrap.id = "limitedsAvatar67";
+      var h = document.createElement("h3");
+      h.textContent = "Limiteds — your numbered copies";
+      wrap.appendChild(h);
+      var list = S.user.ownedLimiteds67 || [];
+      if (!list.length){
+        var p = document.createElement("p");
+        p.className = "prof-note"; p.style.margin = "0";
+        p.textContent = "No limiteds yet — the Shop's Limiteds tab has numbered copies while supplies last.";
+        wrap.appendChild(p);
+      } else {
+        var g = document.createElement("div");
+        g.className = "face-grid";
+        list.forEach(function(entry){
+          var item = limitedById67(entry && entry.id);
+          if (!item) return;
+          var d = document.createElement("div");
+          d.className = "pick-card";
+          d.innerHTML = '<span style="font-size:1.7rem;line-height:1.15">' + item.icon + '</span><span class="nm">' + esc(item.name) + '</span><span style="color:var(--muted);font-size:.82rem">#' + entry.serial + ' of ' + item.total + '</span>';
+          g.appendChild(d);
+        });
+        wrap.appendChild(g);
+      }
+      tab.appendChild(wrap);
+    }
     document.querySelectorAll("[data-stab]").forEach(function(b){
       b.addEventListener("click", function(){ S.stab = b.getAttribute("data-stab"); renderShop(); });
     });
@@ -13498,10 +15003,12 @@
       ensureShopFields(S.user);
       if (applyBloxGrant(S.user)) saveProfile(); /* .24: BLOX / owner email owns everything — keep the arrays complete so every card reads Owned */
       updateCoins();
+      ensureLimitedsTab67();
+      loadLimitedCounts67();
       document.querySelectorAll("[data-stab]").forEach(function(b){
         b.classList.toggle("active", b.getAttribute("data-stab")===S.stab);
       });
-      ["hats","faces","gear","armory","shirts","pants","tshirts","dresses","accessories","anims","packages","bodies","made"].forEach(function(t){ $("stab-"+t).hidden = S.stab !== t; });
+      ["hats","faces","gear","armory","shirts","pants","tshirts","dresses","accessories","anims","packages","bodies","made","limiteds"].forEach(function(t){ $("stab-"+t).hidden = S.stab !== t; });
       /* hats — same owned list as the Avatar page */
       var hg = $("shopHatGrid"); hg.innerHTML = "";
       HATS.forEach(function(h){
@@ -13799,6 +15306,7 @@
       var madeLive36 = CUSTOM_ITEMS.filter(function(it){ return !it.removed; });
       madeLive36.forEach(function(it){ mg.appendChild(customShopCard(it)); });
       $("shopMadeEmpty").hidden = madeLive36.length > 0;
+      renderLimiteds67();
     }
     /* ================= .26 CUSTOM AVATAR ITEMS — designer extras =================
        Jeffery: "make it so your able to make customized avatar items". The Create
@@ -26286,7 +27794,7 @@
       try {
         E.offs.push(db.collection("trades").where("toUid", "==", myUid).where("status", "==", "pending").onSnapshot(function(snap){
           if (!E) return;
-          E.tradesIn = snap.docs.map(function(d){ var x = d.data(); x.id = d.id; return x; });
+          E.tradesIn = snap.docs.map(function(d){ var x = d.data(); x.id = d.id; return x; }).filter(function(t){ return !Array.isArray(t.offerItems); }); /* .67: new-format trades are handled by the .67 listeners, not the Steal-an-Egg panel */
           if (E.tradesIn.length) eggMsg("📥 You have " + E.tradesIn.length + " trade offer" + (E.tradesIn.length > 1 ? "s" : "") + " — open Trade to answer!", 2.6);
           if (E.panelOpen && E.tab === "trade") renderEggPanel();
         }, function(){}));
@@ -26295,6 +27803,7 @@
           var st = eggState(), changed = false;
           snap.docs.forEach(function(d){
             var t = d.data();
+            if (Array.isArray(t.offerItems)) return; /* .67: new-format trades are applied by the .67 two-phase applier, not the egg applier — the egg applier would push a garbage { rarity: undefined } egg for a .67 doc */
             if (t.status !== "accepted" && t.status !== "declined") return;
             if (st.appliedTrades.indexOf(d.id) >= 0) return;
             st.appliedTrades.push(d.id);
@@ -26445,7 +27954,7 @@
         $("pmGame").innerHTML = esc(P.game.name) + " · by " + (P.game.author ? gameAuthorHTML(P.game) : nameHTML(S.user.name, S.user.uid));
         $("pmTime").textContent = fmtTime(P.time);
         $("pmCoins").textContent = fmtCoins(P.earned || 0);
-        $("pmPlays").textContent = fmtCoins(P.game.plays || 0);
+        $("pmPlays").textContent = fmtCoins(publicPlays67(P.game));
         var pp = $("pmPlayers"); pp.innerHTML = "";
         var you = document.createElement("span");
         you.className = "pm-you"; you.innerHTML = nameHTML(S.user.name, S.user.uid) + " (you)";
