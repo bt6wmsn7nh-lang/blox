@@ -945,8 +945,8 @@
       .lb-rank62{ font-weight:900; color:var(--muted); min-width:1.6rem; }
       .lb-name62{ flex:1; min-width:0; overflow-wrap:break-word; font-weight:700; }
       .lb-val62{ color:var(--muted); font-weight:700; white-space:nowrap; }
-      #lbGames62 h3, #lbPlayers62 h3, #badgesAll62 h3, #badgesEarned62 h3, #creatorEarn62 h3{ margin:1rem 0 .3rem; }
-      #lbGames62 h3:first-child, #lbPlayers62 h3:first-child{ margin-top:0; }
+      #lbGames62 h3, #lbPlayers62 h3, #lbPerGameBoard65 h3, #badgesAll62 h3, #badgesEarned62 h3, #creatorEarn62 h3{ margin:1rem 0 .3rem; }
+      #lbGames62 h3:first-child, #lbPlayers62 h3:first-child, #lbPerGameBoard65 h3:first-child{ margin-top:0; }
       @media (max-width:700px){
         #appShell .topbar, #appShell main{ margin-left:0; }
         #sideNav62{ width:min(280px, 84vw); transform:translateX(-105%); transition:transform .2s ease; z-index:90; box-shadow:var(--shadow); }
@@ -968,6 +968,19 @@
       .w3-daily-txt{ flex:1; min-width:220px; line-height:1.55; }
       .w3-note{ color:var(--muted); font-size:.9rem; }
       .card-btns [data-act="fav"].w3-fav-on{ border-color:var(--gold); color:var(--gold-ink); }
+      /* .65 W1 — game detail additions: tag chips reuse .fb-chip; live rows reuse .server-row; board rows reuse .lb-row62; similar cards reuse .game-row + .card */
+      .detail65-tags{ display:flex; gap:.4rem; flex-wrap:wrap; margin-top:.7rem; }
+      .detail65-card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:1rem 1.1rem; margin-top:.7rem; }
+      .detail65-card h3{ margin:.8rem 0 .2rem; }
+      .detail65-card h3:first-child{ margin-top:0; }
+      .detail65-mini{ display:flex; align-items:center; gap:.7rem; padding:.45rem 0; border-bottom:1px solid var(--line); }
+      .detail65-mini:last-child{ border-bottom:0; }
+      .detail65-thumb{ width:56px; height:36px; flex:none; border-radius:8px; overflow:hidden; }
+      .detail65-thumb svg, .detail65-thumb img{ width:100%; height:100%; display:block; object-fit:cover; }
+      .detail65-name{ flex:1; min-width:0; font-weight:700; overflow-wrap:break-word; }
+      .detail65-likes{ color:var(--muted); font-weight:700; font-size:.88rem; white-space:nowrap; }
+      #detailPerGame65 h3{ margin:1rem 0 .3rem; }
+      #detailPerGame65 h3:first-child{ margin-top:0; }
       @media (max-width:700px){ .w3-search-bar{ flex-direction:column; } .w3-search-bar input, .w3-search-bar select{ width:100%; } }
     </style>
   </head>
@@ -1014,7 +1027,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.64</p>
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.65</p>
         </div>
       </div>
     </section>
@@ -1185,6 +1198,8 @@
               <div class="detail-dates" id="detailDates"></div>
               <p class="detail-desc" id="detailDesc"></p>
               <div class="detail-meta" id="detailMeta"></div>
+              <div class="detail65-tags" id="detailTags65"></div>
+              <div class="detail65-card" id="detailCreator65"></div>
             </div>
             <div class="detail-actions">
               <button class="btn btn-green detail-play" id="detailPlayBtn" type="button">▶ Play</button>
@@ -1209,6 +1224,9 @@
           <h2 class="detail-sec">Servers</h2>
           <p class="detail-sub">Pick a server, then hit Play. The big Play button joins the server you selected.</p>
           <div id="detailServers"></div>
+          <h2 class="detail-sec">Live right now</h2>
+          <p class="detail-sub">Players in this game at this moment, from real presence — never made up. Join a server below, then hit Play.</p>
+          <div id="detailLive65"></div>
           <div id="detailBlade48" hidden></div>
           <h2 class="detail-sec">Game Passes</h2>
           <p class="detail-sub">Passes cost Coins you earn by playing — no real money, ever. Owned passes work automatically in the game.</p>
@@ -1216,6 +1234,13 @@
           <h2 class="detail-sec" id="detailBadgesHead">Badges</h2>
           <p class="detail-sub">Earn badges by actually playing this game. Earned badges show the date you got them.</p>
           <div class="badge-grid" id="detailBadges"></div>
+          <h2 class="detail-sec">Similar games</h2>
+          <p class="detail-sub">Other games in the same categories — tap one to open its page.</p>
+          <div class="game-row" id="detailSimilarRow65"></div>
+          <p class="empty-note" id="detailSimilarEmpty65" hidden>No similar games yet.</p>
+          <h2 class="detail-sec">Top players for this game</h2>
+          <p class="detail-sub">Most plays and players who beat this game, from real saved profiles. Only signed-in players appear.</p>
+          <div id="detailPerGame65"></div>
           <button class="detail-scroll-btn" id="detailScrollBtn" type="button" aria-label="Scroll down to the badges">↓</button>
         </section>
 
@@ -1703,6 +1728,7 @@
     <section id="view-leaderboards" class="view">
       <div class="section-head"><h2>Leaderboards</h2><p>Real numbers from Blox — nothing made up</p></div>
       <div class="panel"><h3 style="margin-top:0">Top games</h3><div id="lbGames62"></div></div>
+      <div class="panel" style="margin-top:1rem"><h3 style="margin-top:0">Top players by game</h3><p class="prof-note" style="margin:.2rem 0 .6rem">Pick a game — the board shows the players who have launched it the most, from saved play counts.</p><label for="lbPerGame65" class="prof-note">Game</label><select id="lbPerGame65" aria-label="Pick a game" style="width:100%;padding:.6rem .8rem;border-radius:10px;border:1.5px solid var(--line);background:var(--bg2);color:var(--ink);min-height:2.7rem;margin:.2rem 0 .6rem"></select><div id="lbPerGameBoard65"></div></div>
       <div class="panel" style="margin-top:1rem"><h3 style="margin-top:0">Top players</h3><div id="lbPlayers62"></div></div>
       <div class="panel" style="margin-top:1rem"><h3 style="margin-top:0">Your counts</h3><div id="lbOwn62"></div></div>
     </section>
@@ -1724,7 +1750,7 @@
       <p style="margin-top:1rem"><button class="btn btn-blue" type="button" data-nav62="studio">Open Studio</button></p>
     </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.64</span></footer>
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.65</span></footer>
     </div>
 
     <!-- ======================= EDITOR ======================= -->
@@ -2663,7 +2689,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.64"; /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
+    window.BLOX_VERSION = "2026-11-30.65"; /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
        .49 Dad fixes (from the .47 live play-test): the staircase is unmissable now (red-carpet steps, handrail, runner rug, glowing newel, floating STAIRS sign), the laundry doorway is widened to 2.8 with the washer + dryer facing it, and the camera raises over furniture / fades occluders / only hides the avatar inside-the-head close instead of filling the screen with wall.
        .49 99 Nights fixes: bot rescues are paced (player finds a site first, or one bot rescue per day from day 2), rescued children's tags say HOME SAFE, holding E by a pine chops it down (with the chop prompt + progress), chop power respects axe/class again, owls are repelled by firelight, and the 99 Nights byline reads BLOX on the card and the detail page alike.
        .49 Blade Ball fixes (from the .48 live play-test): the block window is widened and a block pressed while the ball closes in stays live until it arrives (deflect verified end-to-end), the Block READY pill is a real clickable button on desktop, a player elimination no longer ends the round — in Solo Practice the round ends there and the eliminated player returns to the lobby instead of auto-starting the next round; the winner is named in chat + banner with +10 Coins to the winning player/team.
@@ -8194,7 +8220,10 @@
        docs). Quirk found by that probe: docs WITHOUT a coins field sort
        FIRST on coins desc, so the coins board fetches 50 and filters to
        docs that actually have a number. lifetimeEarned and gamesBeaten are
-       always present (0 by default), so those boards query straight. */
+       always present (0 by default), so those boards query straight.
+       creatorEarned and dailyStreak are always present the same way (0 by
+       default, written by profileDocData on every save), so the .65 creator
+       and streak boards query straight too. */
     var LB62_CACHE = null;
     /* .63 W3: display-only player-name filter for the leaderboards. A name
        whose letters (leet-speak normalised, punctuation stripped) contain a
@@ -8232,6 +8261,8 @@
       board("💰 Most Coins right now", cache.byCoins, "No player has a saved Coins balance yet.");
       board("📈 Most Coins earned all-time", cache.byEarned, "No earnings recorded yet.");
       board("🏆 Most games beaten", cache.byBeaten, "Nobody has beaten a game yet.");
+      board("🪙 Most creator Coins earned", cache.byCreator, "Nobody has earned Coins from creations yet.");
+      board("🔥 Longest daily streak", cache.byStreak, "Nobody has a daily streak yet — visit Blox two days running to start one.");
       var n = document.createElement("p"); n.className = "prof-note";
       n.textContent = "Boards load from public profiles when you open this page. Only players with that number saved on their profile appear.";
       host.appendChild(n);
@@ -8266,6 +8297,7 @@
           o.innerHTML = "<p><b>" + esc(S.user.name) + "</b> — " + fmtCoins(S.user.coins) + " Coins · " + fmtCoins(S.user.earnedTotal || 0) + " earned all-time · " + Object.keys(S.user.beaten || {}).length + " games beaten · " + badges + " badges</p>";
         }
       }
+      initPerGame65();
       var pHost = $("lbPlayers62");
       if (!pHost) return;
       if (LB62_CACHE){ paintLbPlayers62(LB62_CACHE, pHost); return; }
@@ -8274,7 +8306,9 @@
       var qCoins = FB.db.collection("profiles").orderBy("coins", "desc").limit(50).get();
       var qEarned = FB.db.collection("profiles").orderBy("lifetimeEarned", "desc").limit(10).get();
       var qBeaten = FB.db.collection("profiles").orderBy("gamesBeaten", "desc").limit(10).get();
-      Promise.all([qCoins, qEarned, qBeaten]).then(function(snaps){
+      var qCreator = FB.db.collection("profiles").orderBy("creatorEarned", "desc").limit(10).get();
+      var qStreak = FB.db.collection("profiles").orderBy("dailyStreak", "desc").limit(10).get();
+      Promise.all([qCoins, qEarned, qBeaten, qCreator, qStreak]).then(function(snaps){
         var byCoins = [];
         (snaps[0].docs || []).forEach(function(d){ var dd = d.data() || {}; if (typeof dd.coins === "number") byCoins.push({ name: dd.username || "player", val: fmtCoins(dd.coins) + " Coins" }); });
         byCoins = byCoins.slice(0, 10);
@@ -8283,11 +8317,91 @@
           (snap.docs || []).forEach(function(d){ var dd = d.data() || {}; out.push({ name: dd.username || "player", val: fmtCoins(dd[field] || 0) + suffix }); });
           return out;
         }
-        LB62_CACHE = { byCoins: byCoins, byEarned: top(snaps[1], "lifetimeEarned", " Coins earned"), byBeaten: top(snaps[2], "gamesBeaten", " beaten") };
+        LB62_CACHE = { byCoins: byCoins, byEarned: top(snaps[1], "lifetimeEarned", " Coins earned"), byBeaten: top(snaps[2], "gamesBeaten", " beaten"), byCreator: top(snaps[3], "creatorEarned", " Coins earned"), byStreak: top(snaps[4], "dailyStreak", " day streak") };
         if ($("lbPlayers62")) paintLbPlayers62(LB62_CACHE, $("lbPlayers62"));
       }).catch(function(){
         if ($("lbPlayers62")) $("lbPlayers62").innerHTML = "<p class=\"empty-note\">Couldn't load the player boards — check your connection and try again. Your own counts are above.</p>";
       });
+    }
+    /* .65 W2: Per-game leaderboard — top players by PLAYS of one built-in
+       game. Plays are real: startPlay records gameStat(game.id, "plays", 1)
+       on every real (non-test) launch and profileDocData persists gameStats
+       wholesale, so the query below reads stored numbers, never invented
+       ones. Range filter + orderBy on the SAME nested field needs no
+       composite index (single-field index covers it). Picker lists the 20
+       built-in games, most-liked first; default is the most-liked built-in
+       (Blade Ball, 358 likes in .64 — computed at runtime, not hardcoded).
+       Results are cached per game id; a sequence token stops a slow reply
+       for an old pick overwriting the board for the current pick. Guests
+       never appear: guest plays save to the device only, never to Firestore. */
+    var LB_PERGAME65_CACHE = {};
+    var LB_PERGAME65_SEQ = 0;
+    function perGameDefault65(){
+      var list = BUILTIN_GAMES.slice().sort(function(a, b){ return (b.likes || 0) - (a.likes || 0); });
+      return list.length ? list[0].id : "";
+    }
+    function paintPerGame65(gid, rows){
+      var host = $("lbPerGameBoard65");
+      if (!host) return;
+      var game = builtinById(gid);
+      host.innerHTML = "";
+      var h = document.createElement("h3");
+      h.textContent = "Top players — " + (game ? game.name : gid);
+      host.appendChild(h);
+      if (!rows.length){
+        var p = document.createElement("p"); p.className = "empty-note";
+        p.textContent = "Nobody has recorded a play of " + (game ? game.name : "this game") + " yet — play it and you'll be the first on this board.";
+        host.appendChild(p);
+        return;
+      }
+      rows.forEach(function(r, i){ host.appendChild(lbRow62(i + 1, lbSafeName62(r.name), r.val)); });
+      var n = document.createElement("p"); n.className = "prof-note";
+      n.textContent = "Plays are counted on each signed-in player's profile when a game is launched — only players with a saved play count for this game appear.";
+      host.appendChild(n);
+    }
+    function loadPerGame65(gid){
+      var host = $("lbPerGameBoard65");
+      if (!host || !gid) return;
+      if (LB_PERGAME65_CACHE[gid]){ paintPerGame65(gid, LB_PERGAME65_CACHE[gid]); return; }
+      host.innerHTML = "<p class=\"empty-note\">Loading the board…</p>";
+      if (!FB.ok){ host.innerHTML = "<p class=\"empty-note\">This board needs a connection — pick a game again when you're back online.</p>"; return; }
+      var seq = ++LB_PERGAME65_SEQ;
+      var field = "gameStats." + gid + ".plays";
+      FB.db.collection("profiles").where(field, ">", 0).orderBy(field, "desc").limit(10).get().then(function(snap){
+        if (seq !== LB_PERGAME65_SEQ) return;
+        var rows = [];
+        (snap.docs || []).forEach(function(d){
+          var dd = d.data() || {};
+          var pl = (dd.gameStats && dd.gameStats[gid] && dd.gameStats[gid].plays) || 0;
+          if (typeof pl === "number" && pl > 0) rows.push({ name: dd.username || "player", val: fmtCoins(pl) + " plays" });
+        });
+        LB_PERGAME65_CACHE[gid] = rows;
+        if ($("lbPerGameBoard65")) paintPerGame65(gid, rows);
+      }).catch(function(){
+        if (seq !== LB_PERGAME65_SEQ) return;
+        if ($("lbPerGameBoard65")) $("lbPerGameBoard65").innerHTML = "<p class=\"empty-note\">Couldn't load this board — check your connection and try again.</p>";
+      });
+    }
+    function initPerGame65(){
+      var sel = $("lbPerGame65");
+      if (!sel) return;
+      if (sel._bound65){
+        if (sel.value){
+          if (LB_PERGAME65_CACHE[sel.value]) paintPerGame65(sel.value, LB_PERGAME65_CACHE[sel.value]);
+          else loadPerGame65(sel.value);
+        }
+        return;
+      }
+      sel._bound65 = true;
+      BUILTIN_GAMES.slice().sort(function(a, b){ return (b.likes || 0) - (a.likes || 0); }).forEach(function(gm){
+        var opt = document.createElement("option");
+        opt.value = gm.id;
+        opt.textContent = gm.name;
+        sel.appendChild(opt);
+      });
+      sel.value = perGameDefault65();
+      sel.addEventListener("change", function(){ loadPerGame65(sel.value); });
+      loadPerGame65(sel.value);
     }
     /* .62 W2: Badges — earned badges from S.user.gameBadges (date earned
        included, same defs the game pages use) + every badge definition
@@ -10075,7 +10189,320 @@
           (date ? '<span class="earned-on">✓ Earned ' + esc(prettyDate(date)) + '</span>' : '<span style="font-size:.82rem;color:var(--muted);font-weight:700">🔒 Locked</span>') + '</div>';
         bw.appendChild(card);
       });
+      renderTags65(game);
+      renderCreator65(game);
+      renderSimilar65(game);
+      renderLive65(game);
+      renderPerGame65(game);
       syncDetailScrollBtn();
+    }
+    /* ================= .65 W1 — Game detail: tags, creator, live, similar, per-game board =================
+       Real stored data only — nothing here invents a count. Tags come from
+       catsForGame62 (GAME_CATS62 / keyword fallback). The creator card counts
+       games + likes from the stored game records. Live players come from
+       profiles.playing (freshness PLAYING_FRESH_MS). Similar games share a
+       catsForGame62 category. The per-game boards query profiles.gameStats
+       (plays IS recorded on every real launch — startPlay line 14190 via
+       gameStat, persisted by profileDocData) and profiles.beaten. Every
+       user-derived string is esc()d; every shown name goes through
+       lbSafeName62; every Coin figure through fmtCoins. */
+    var DETAIL65_FETCHED65 = { live: "", liveAt: 0, perGame: "", perGameAt: 0 };
+    function detail65Fresh65(which, gid){
+      if (which === "live") return DETAIL65_FETCHED65.live === gid && (Date.now() - DETAIL65_FETCHED65.liveAt) < 60000;
+      return DETAIL65_FETCHED65.perGame === gid && (Date.now() - DETAIL65_FETCHED65.perGameAt) < 60000;
+    }
+    function detail65Note65(host, text){
+      if (!host) return;
+      host.innerHTML = "";
+      var p = document.createElement("p");
+      p.className = "empty-note";
+      p.textContent = text;
+      host.appendChild(p);
+    }
+    function detail65Refresh65(host, which, label){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn sm";
+      b.style.marginTop = ".4rem";
+      b.textContent = label;
+      b.addEventListener("click", function(){ DETAIL65_FETCHED65[which] = ""; renderGameDetail(); });
+      host.appendChild(b);
+    }
+    /* (1) Genre/category tags — .fb-chip pills, click opens Discover on that category. */
+    function renderTags65(game){
+      var host = $("detailTags65");
+      if (!host) return;
+      host.innerHTML = "";
+      catsForGame62(game).forEach(function(c){
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "fb-chip";
+        b.textContent = c;
+        b.addEventListener("click", function(){
+          discCat62 = c;
+          openDiscover62();
+        });
+        host.appendChild(b);
+      });
+    }
+    /* (2) Creator card — author + their other games + total stored likes. */
+    function creatorGames65(game){
+      var gid = gameIdOf(game);
+      var key = gameAuthorKey(game);
+      var mine = allGames62().filter(function(g){ return gameAuthorKey(g) === key && gameIdOf(g) !== gid; });
+      mine.sort(byLikes62);
+      return mine;
+    }
+    function renderCreator65(game){
+      var host = $("detailCreator65");
+      if (!host) return;
+      host.innerHTML = "";
+      var all = allGames62().filter(function(g){ return gameAuthorKey(g) === gameAuthorKey(game); });
+      var totalLikes = 0;
+      all.forEach(function(g){ totalLikes += (g.likes || 0); });
+      var name = gameAuthorName(game) || game.author || "Blox Team";
+      var head = document.createElement("div");
+      head.style.cursor = "pointer";
+      head.innerHTML = "<b>Created by " + gameAuthorHTML(game) + "</b>";
+      head.addEventListener("click", function(){ openAuthorProfile42(game); });
+      host.appendChild(head);
+      var sub = document.createElement("p");
+      sub.className = "prof-note";
+      sub.style.margin = ".3rem 0 0";
+      sub.textContent = all.length + (all.length === 1 ? " game" : " games") + " on Blox · " + fmtCoins(totalLikes) + " total likes";
+      host.appendChild(sub);
+      var others = creatorGames65(game).slice(0, 4);
+      if (!others.length){
+        var p = document.createElement("p");
+        p.className = "prof-note";
+        p.style.margin = ".5rem 0 0";
+        p.textContent = "This is " + name + "'s only game on Blox so far.";
+        host.appendChild(p);
+        return;
+      }
+      var h = document.createElement("h3");
+      h.style.margin = ".8rem 0 .2rem";
+      h.textContent = "More by " + name;
+      host.appendChild(h);
+      others.forEach(function(g){
+        var kind = (typeof g.build === "function") ? g.id : "user";
+        var row = document.createElement("div");
+        row.className = "detail65-mini";
+        row.innerHTML = '<span class="detail65-thumb">' + thumbHTML(g, kind) + '</span>' +
+          '<span class="detail65-name">' + esc(g.name) + '</span>' +
+          '<span class="detail65-likes">♥ ' + fmtCoins(g.likes || 0) + '</span>';
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "btn sm btn-green";
+        b.textContent = "▶ Play";
+        b.addEventListener("click", function(){ openGameDetail(g, kind); });
+        row.appendChild(b);
+        host.appendChild(row);
+      });
+    }
+    /* (3) Live right now — who is actually playing THIS game, from
+       profiles.playing (written by setPlayingPresence, cleared by
+       clearPlayingPresence). Guests never write playing, so only signed-in
+       players can appear; bots are not in profiles, so they never appear
+       here either (friends already show on the server rows above).
+       Stale entries (updatedAt older than PLAYING_FRESH_MS, or no
+       updatedAt at all) are dropped, never shown. */
+    function renderLive65(game){
+      var host = $("detailLive65");
+      if (!host) return;
+      var gid = gameIdOf(game);
+      if (!gid){ detail65Note65(host, "Live players aren't available for this game."); return; }
+      if (!FB.ok){ detail65Note65(host, "Live players need a connection — the server list above still works offline."); return; }
+      if (detail65Fresh65("live", gid)) return;
+      host.innerHTML = "";
+      var loading = document.createElement("p");
+      loading.className = "empty-note";
+      loading.textContent = "Checking who's playing right now…";
+      host.appendChild(loading);
+      var gameRef = game;
+      FB.db.collection("profiles").where("playing.gameId", "==", gid).limit(50).get().then(function(snap){
+        if (S.detailGame !== gameRef) return;
+        DETAIL65_FETCHED65.live = gid;
+        DETAIL65_FETCHED65.liveAt = Date.now();
+        var byServer = {};
+        (snap.docs || []).forEach(function(d){
+          var dd = d.data() || {};
+          var p = dd.playing;
+          if (!p || typeof p !== "object" || p.gameId !== gid) return;
+          var upd = tsToMillis(p.updatedAt);
+          if (!upd || Date.now() - upd > PLAYING_FRESH_MS) return;
+          var sid = p.serverId || "server-1";
+          if (!byServer[sid]) byServer[sid] = [];
+          var nm = lbSafeName62(dd.username || "player");
+          if (S.user && d.id === S.user.uid) nm += " (you)";
+          byServer[sid].push(nm);
+        });
+        host.innerHTML = "";
+        var total = 0;
+        Object.keys(byServer).forEach(function(sid){ total += byServer[sid].length; });
+        if (!total){
+          detail65Note65(host, "Nobody is playing " + (gameRef.name || "this game") + " right now — be the first in!");
+          detail65Refresh65(host, "live", "↻ Refresh");
+          return;
+        }
+        Object.keys(byServer).sort().forEach(function(sid){
+          var names = byServer[sid];
+          var m = /^server-([123])$/.exec(sid);
+          var idx = m ? (parseInt(m[1], 10) - 1) : -1;
+          var row = document.createElement("div");
+          row.className = "server-row" + (idx === (S.selectedServer || 0) ? " selected" : "");
+          row.innerHTML = '<span class="sname">' + (m ? esc("Server " + m[1]) : esc(sid)) + '</span>' +
+            '<span class="scount">' + names.length + ' playing</span>' +
+            '<span class="server-players">' + esc(names.join(", ")) + '</span>';
+          if (idx >= 0){
+            var jb = document.createElement("button");
+            jb.type = "button";
+            jb.className = "btn sm " + (idx === (S.selectedServer || 0) ? "btn-green" : "btn-blue");
+            jb.textContent = idx === (S.selectedServer || 0) ? "✓ Selected" : "Join";
+            jb.addEventListener("click", function(){ S.selectedServer = idx; renderGameDetail(); });
+            row.appendChild(jb);
+          }
+          host.appendChild(row);
+        });
+        detail65Refresh65(host, "live", "↻ Refresh");
+      }).catch(function(){
+        if (S.detailGame !== gameRef) return;
+        DETAIL65_FETCHED65.live = gid;
+        DETAIL65_FETCHED65.liveAt = Date.now();
+        host.innerHTML = "";
+        var p = document.createElement("p");
+        p.className = "empty-note";
+        p.textContent = "Couldn't load live players — check your connection and try again.";
+        host.appendChild(p);
+        detail65Refresh65(host, "live", "↻ Try again");
+      });
+    }
+    /* (4) Similar games — share at least one catsForGame62 category with
+       this game. Rendered with the homepage gameCard via fillRow62, so a
+       click opens that game's detail page exactly like a home card. */
+    function renderSimilar65(game){
+      var row = $("detailSimilarRow65");
+      var empty = $("detailSimilarEmpty65");
+      if (!row) return;
+      var gid = gameIdOf(game);
+      var cats = catsForGame62(game);
+      if (!cats.length){
+        row.hidden = true;
+        if (empty){ empty.hidden = false; empty.textContent = "This game has no category yet, so there are no similar games to show."; }
+        return;
+      }
+      var mine = {};
+      cats.forEach(function(c){ mine[c] = true; });
+      function overlap65(g){
+        var n = 0;
+        catsForGame62(g).forEach(function(c){ if (mine[c]) n++; });
+        return n;
+      }
+      var list = allGames62().filter(function(g){
+        return gameIdOf(g) !== gid && overlap65(g) > 0;
+      });
+      list.sort(function(a, b){
+        var d = overlap65(b) - overlap65(a);
+        if (d) return d;
+        return byLikes62(a, b);
+      });
+      if (empty) empty.textContent = "No other games share a category with this one yet.";
+      fillRow62("detailSimilarRow65", list, { limit: 6, emptyId: "detailSimilarEmpty65" });
+    }
+    /* (5) Per-game leaderboard — (a) most plays from
+       profiles.gameStats[gid].plays (recorded on every real launch by
+       startPlay → gameStat, persisted via profileDocData), (b) players who
+       beat the game from profiles.beaten[gid] (no per-game score exists,
+       so (b) is ordered by Coins and labelled "Beat this game", never a
+       ranked "top"). Guests never reach the boards: guest plays live only
+       in localStorage, never in a Firestore profile doc. */
+    function renderPerGame65(game){
+      var host = $("detailPerGame65");
+      if (!host) return;
+      var gid = gameIdOf(game);
+      if (!gid){ detail65Note65(host, "No leaderboard for this game."); return; }
+      if (!FB.ok){ detail65Note65(host, "The leaderboard needs a connection — play counts and wins are stored online."); return; }
+      if (detail65Fresh65("perGame", gid)) return;
+      host.innerHTML = "";
+      var loading = document.createElement("p");
+      loading.className = "empty-note";
+      loading.textContent = "Loading the leaderboard…";
+      host.appendChild(loading);
+      var gameRef = game;
+      var qPlays = FB.db.collection("profiles").where("gameStats." + gid + ".plays", ">", 0).orderBy("gameStats." + gid + ".plays", "desc").limit(10).get();
+      var qBeaten = FB.db.collection("profiles").where("beaten." + gid, "==", true).limit(10).get();
+      Promise.all([qPlays, qBeaten]).then(function(snaps){
+        if (S.detailGame !== gameRef) return;
+        DETAIL65_FETCHED65.perGame = gid;
+        DETAIL65_FETCHED65.perGameAt = Date.now();
+        host.innerHTML = "";
+        var h1 = document.createElement("h3");
+        h1.textContent = "▶ Most plays";
+        host.appendChild(h1);
+        var playsRows = [];
+        (snaps[0].docs || []).forEach(function(d){
+          var dd = d.data() || {};
+          var st = (dd.gameStats && dd.gameStats[gid]) || {};
+          var n = st.plays || 0;
+          if (n > 0) playsRows.push({ name: dd.username || "player", val: fmtCoins(n) + " plays" });
+        });
+        if (!playsRows.length){
+          var p1 = document.createElement("p");
+          p1.className = "empty-note";
+          p1.textContent = "Nobody has played this game yet — be the first!";
+          host.appendChild(p1);
+        } else {
+          playsRows.forEach(function(r, i){ host.appendChild(lbRow62(i + 1, lbSafeName62(r.name), r.val)); });
+        }
+        var h2 = document.createElement("h3");
+        h2.textContent = "🏆 Beat this game";
+        host.appendChild(h2);
+        var beatenRows = [];
+        (snaps[1].docs || []).forEach(function(d){
+          var dd = d.data() || {};
+          beatenRows.push({ name: dd.username || "player", coins: (typeof dd.coins === "number" ? dd.coins : 0) });
+        });
+        beatenRows.sort(function(a, b){ return b.coins - a.coins; });
+        if (!beatenRows.length){
+          var p2 = document.createElement("p");
+          p2.className = "empty-note";
+          p2.textContent = "Nobody has beaten this game yet — be the first!";
+          host.appendChild(p2);
+        } else {
+          beatenRows.forEach(function(r, i){ host.appendChild(lbRow62(i + 1, lbSafeName62(r.name), fmtCoins(r.coins) + " Coins")); });
+        }
+        var note = document.createElement("p");
+        note.className = "prof-note";
+        note.textContent = "Ordered by Coins — Blox doesn't store a per-game score, so beating the game has no ranked order. Only signed-in players appear; guest plays aren't stored online.";
+        host.appendChild(note);
+        var mine = document.createElement("p");
+        mine.className = "prof-note";
+        mine.textContent = yourStats65(gameRef);
+        host.appendChild(mine);
+        detail65Refresh65(host, "perGame", "↻ Refresh");
+      }).catch(function(){
+        if (S.detailGame !== gameRef) return;
+        DETAIL65_FETCHED65.perGame = gid;
+        DETAIL65_FETCHED65.perGameAt = Date.now();
+        host.innerHTML = "";
+        var p = document.createElement("p");
+        p.className = "empty-note";
+        p.textContent = "Couldn't load the leaderboard — check your connection and try again.";
+        host.appendChild(p);
+        detail65Refresh65(host, "perGame", "↻ Try again");
+      });
+    }
+    function yourStats65(game){
+      var gid = gameIdOf(game);
+      if (!S.user) return "Sign in to track your own stats for this game.";
+      var st = (S.user.gameStats && S.user.gameStats[gid]) || {};
+      var bits = [];
+      if (st.plays) bits.push(fmtCoins(st.plays) + (st.plays === 1 ? " play" : " plays"));
+      if (typeof st.bestTime === "number") bits.push("best time " + fmtTime(st.bestTime));
+      if (typeof st.lastPlayedAt === "number") bits.push("last played " + fmtGameDate(st.lastPlayedAt));
+      if (S.user.beaten && S.user.beaten[gid]) bits.push("✓ beaten");
+      if (!bits.length) return "You haven't played this game yet.";
+      return "Your stats for this game: " + bits.join(" · ");
     }
     $("detailBack").addEventListener("click", function(){ show("home"); });
     /* Floating scroll arrow on the game page: dives down to the Badges
