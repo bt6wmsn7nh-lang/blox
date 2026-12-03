@@ -278,6 +278,20 @@
       .badge-card h3{ font-size:.96rem; }
       .badge-card p{ margin:.2rem 0 0; color:var(--muted); font-size:.85rem; line-height:1.45; }
       .badge-card .earned-on{ color:var(--green); font-weight:700; font-size:.82rem; }
+      /* .66 W3 Achievements — progress cards reuse the badge-card look; the bar is the only new chrome */
+      .ach66-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:.9rem; }
+      .ach66-card{ background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:1rem; display:flex; gap:.8rem; align-items:flex-start; }
+      .ach66-card.locked{ opacity:.62; }
+      .ach66-card.done{ border-color:var(--gold); }
+      .ach66-card h3{ font-size:.96rem; }
+      .ach66-card p{ margin:.2rem 0 0; color:var(--muted); font-size:.85rem; line-height:1.45; }
+      .ach66-reward{ color:var(--gold-ink); font-weight:800; font-size:.82rem; white-space:nowrap; }
+      .ach66-bar{ height:.6rem; border-radius:999px; background:var(--bg2); border:1px solid var(--line); margin-top:.55rem; overflow:hidden; }
+      .ach66-fill{ height:100%; background:var(--green); border-radius:999px; }
+      .ach66-card.locked .ach66-fill{ background:var(--muted); }
+      .ach66-prog{ font-weight:700; }
+      .ach66-note{ color:var(--muted); font-weight:700; font-size:.82rem; white-space:nowrap; }
+      @media (max-width:640px){ .ach66-grid{ grid-template-columns:minmax(0,1fr); } }
       .card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; display:flex; flex-direction:column; }
       .card .thumb{ aspect-ratio:16/10; display:block; width:100%; }
       .card .thumb svg{ width:100%; height:100%; display:block; }
@@ -964,8 +978,17 @@
       .w3-dev-card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:1rem; display:flex; flex-direction:column; gap:.3rem; }
       .w3-dev-card span{ color:var(--muted); font-size:.9rem; font-weight:700; }
       .w3-daily{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:1rem 1.1rem; display:flex; gap:1rem; align-items:flex-start; flex-wrap:wrap; }
+      /* .66 W1: daily reward ladder + claim row (renderDaily66). */
+      .daily66-ladder{ display:flex; gap:.4rem; flex-wrap:wrap; margin-top:.7rem; }
+      .daily66-chip{ background:var(--bg2); border:1px solid var(--line); border-radius:999px; padding:.25rem .6rem; font-size:.85rem; font-weight:700; color:var(--muted); white-space:nowrap; }
+      .daily66-chip-today{ border-color:var(--gold); color:var(--gold-ink); background:var(--surface); }
+      .daily66-big{ color:var(--gold-ink); }
+      .daily66-claim-row{ display:flex; gap:.6rem; align-items:center; flex-wrap:wrap; margin-top:.7rem; }
       .w3-daily-num{ font-size:1.5rem; font-weight:900; white-space:nowrap; }
       .w3-daily-txt{ flex:1; min-width:220px; line-height:1.55; }
+      .ev66-card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:1rem 1.1rem; margin-bottom:.9rem; }
+      .ev66-meta{ color:var(--muted); font-size:.92rem; margin:.25rem 0; }
+      .ev66-today{ color:var(--gold-ink); font-weight:800; }
       .w3-note{ color:var(--muted); font-size:.9rem; }
       .card-btns [data-act="fav"].w3-fav-on{ border-color:var(--gold); color:var(--gold-ink); }
       /* .65 W1 — game detail additions: tag chips reuse .fb-chip; live rows reuse .server-row; board rows reuse .lb-row62; similar cards reuse .game-row + .card */
@@ -1027,7 +1050,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.65</p>
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.66</p>
         </div>
       </div>
     </section>
@@ -1175,11 +1198,15 @@
           <div class="w3-dev-grid" id="devsRow62"></div>
           <p class="empty-note" id="devsEmpty62" hidden>No developers yet.</p>
 
-          <div class="section-head"><h2>Daily Rewards</h2><p>Your visit streak — reward claiming arrives in a later round</p></div>
+          <div class="section-head"><h2>Daily Rewards</h2><p>Claim real Coins every day — your streak grows the reward</p></div>
           <div id="dailyRow62"></div>
 
+          <div class="section-head"><h2>Achievements</h2><p>Milestones with Coin rewards — progress from your real play</p><button class="btn btn-blue sm" id="btnAchievementsHome66" type="button">View Achievements →</button></div>
+          <div id="achHomeRow66"></div>
+
           <div class="section-head"><h2>Upcoming Events</h2><p>What is coming up on Blox</p></div>
-          <p class="empty-note">No events scheduled yet. <button class="btn btn-blue sm" id="btnEventsDiscover62" type="button">Browse games in Discover →</button></p>
+          <div id="homeEvents66"></div>
+          <p><button class="btn btn-blue sm" id="btnEventsDiscover62" type="button">Browse games in Discover →</button></p>
 
           <div class="section-head"><h2>Published games</h2><p>Least played first</p></div>
           <div class="game-row" id="publishedRow"></div>
@@ -1706,11 +1733,7 @@
     <!-- ======================= EVENTS (.62 W2) ======================= -->
     <section id="view-events" class="view">
       <div class="section-head"><h2>Events</h2><p>Timed happenings on Blox</p></div>
-      <div class="panel" id="eventsBody62">
-        <h3 style="margin-top:0">No events running right now</h3>
-        <p>There are no events stored on Blox yet, so there is nothing to join — no dates, no rewards, nothing to miss. When events launch, they will show up here with their dates, rewards and how to join.</p>
-        <div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn btn-blue" type="button" data-nav62="discover">Browse Discover</button><button class="btn" type="button" data-nav62="home">Back Home</button></div>
-      </div>
+      <div class="panel" id="eventsBody62"><p class="empty-note">Loading events…</p></div>
     </section>
 
     <!-- ======================= TRADING (.62 W2) ======================= -->
@@ -1735,10 +1758,15 @@
 
     <!-- ======================= BADGES (.62 W2) ======================= -->
     <section id="view-badges" class="view">
-      <div class="section-head"><h2>Badges</h2><p id="badgesSummary62"></p></div>
+      <div class="section-head" id="badgesEarnedHead62"><h2>Badges</h2><p id="badgesSummary62"></p></div>
+      <div class="tabs" role="tablist" aria-label="Badges and achievements">
+        <button type="button" id="achTabBadges66" data-achtab66="badges" class="active">Badges</button>
+        <button type="button" id="achTabAch66" data-achtab66="achievements">Achievements</button>
+      </div>
       <div id="badgesEarned62"></div>
-      <div class="section-head"><h2>All badges</h2><p>Every badge in every game, with what it takes to earn it</p></div>
+      <div class="section-head" id="badgesAllHead62"><h2>All badges</h2><p>Every badge in every game, with what it takes to earn it</p></div>
       <div id="badgesAll62"></div>
+      <div id="achHost66" hidden></div>
     </section>
 
     <!-- ======================= CREATOR DASHBOARD (.62 W2) ======================= -->
@@ -1750,7 +1778,7 @@
       <p style="margin-top:1rem"><button class="btn btn-blue" type="button" data-nav62="studio">Open Studio</button></p>
     </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.65</span></footer>
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.66</span></footer>
     </div>
 
     <!-- ======================= EDITOR ======================= -->
@@ -2689,7 +2717,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.65"; /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
+    window.BLOX_VERSION = "2026-11-30.66"; /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
        .49 Dad fixes (from the .47 live play-test): the staircase is unmissable now (red-carpet steps, handrail, runner rug, glowing newel, floating STAIRS sign), the laundry doorway is widened to 2.8 with the washer + dryer facing it, and the camera raises over furniture / fades occluders / only hides the avatar inside-the-head close instead of filling the screen with wall.
        .49 99 Nights fixes: bot rescues are paced (player finds a site first, or one bot rescue per day from day 2), rescued children's tags say HOME SAFE, holding E by a pine chops it down (with the chop prompt + progress), chop power respects axe/class again, owls are repelled by firelight, and the 99 Nights byline reads BLOX on the card and the detail page alike.
        .49 Blade Ball fixes (from the .48 live play-test): the block window is widened and a block pressed while the ball closes in stays live until it arrives (deflect verified end-to-end), the Block READY pill is a real clickable button on desktop, a player elimination no longer ends the round — in Solo Practice the round ends there and the eliminated player returns to the lobby instead of auto-starting the next round; the winner is named in chat + banner with +10 Coins to the winning player/team.
@@ -2837,6 +2865,26 @@
       var txt = rounded.toFixed(1);
       if (txt.slice(-2) === ".0") txt = txt.slice(0, -2);
       return (neg ? "-" : "") + txt + COIN_SUFFIXES[tier];
+    }
+
+    /* .66 W0: plural-aware count renders — every board value is fmtCoins
+       plus the correct singular/plural word, so "1 play" / "2 plays" and
+       "1 like" / "2 likes" can never appear as "1 plays" / "1 likes". */
+    function fmtPlays66(n){ n = Number(n) || 0; return fmtCoins(n) + (n === 1 ? " play" : " plays"); }
+    function fmtLikes66(n){ n = Number(n) || 0; return fmtCoins(n) + (n === 1 ? " like" : " likes"); }
+    /* .66 W0: the ONE displayed like count for a game. Stored game.likes
+       never includes the viewer's own like for built-ins — the like button
+       only records the viewer in likedGames, and the detail page added +1
+       for the viewer while every board read the stored count, so board and
+       detail disagreed by 1 after a like (Blade Ball 358 vs 359 in the .65
+       test). Every render now uses this. Exception: the viewer's OWN place
+       — the like handler writes the owner's like INTO stored likes and
+       persists it (detailLikeBtn handler), so adding +1 again would
+       double-count; for those the stored count already includes it. */
+    function likeCount66(game){
+      var n = (game && game.likes) || 0;
+      if (isLiked62(gameIdOf(game)) && !(game && game.ownerUid && S.user && game.ownerUid === S.user.uid)) n += 1;
+      return n;
     }
 
     /* ================= Owner badges =================
@@ -6937,8 +6985,8 @@
       body:"classic", bodyParts:{ head:"classic", torso:"classic", armL:"classic", armR:"classic", legL:"classic", legR:"classic" },
       ownedBodies:["classic"], ownedHairs:["bacon"], outfits:[null, null, null, null, null], avatarHeight:1,
         places:[], beaten:{}, earnedTotal:0, creatorEarned:0, salesLog:[], spendLog:[],
-        gamePasses:{}, unlockedGames:{}, gameBadges:{}, likedGames:[], favGames:[], gameStats:{},
-        lastDailyDay:"", dailyStreak:0, /* .62 W3: daily visit streak (display only — no rewards paid) */
+        gamePasses:{}, unlockedGames:{}, gameBadges:{}, achievementsClaimed:{}, likedGames:[], favGames:[], eventsRsvp:[], gameStats:{},
+        lastDailyDay:"", dailyStreak:0, lastClaim66:"", /* .62 W3: daily visit streak; .66 W1: lastClaim66 is the last UTC claim date ("YYYY-MM-DD", "" = never claimed) */
         following:[], /* .52 A2: UIDs I follow — followers are DERIVED (fetchFollowers52), not stored */
         inventory48:["inv-knife","inv-axe"], hotbar48:["combat_knife","battle_axe"],
         stealEgg: defaultStealEgg(), bloxburg: defaultBloxburg(), garden: defaultGarden(), playing:null, sfxOn:true, musicOn:true, toolbox:[]
@@ -7045,6 +7093,7 @@
       if (!u.gamePasses || typeof u.gamePasses !== "object") u.gamePasses = {};
       if (!u.unlockedGames || typeof u.unlockedGames !== "object") u.unlockedGames = {}; /* .50: per-game pay-once unlocks, { gameId: unlockedAt } */
       if (!u.gameBadges || typeof u.gameBadges !== "object") u.gameBadges = {};
+      if (!u.achievementsClaimed || typeof u.achievementsClaimed !== "object") u.achievementsClaimed = {}; /* .66 W3: claimed achievements, { id: true } — one-time Coin rewards */
       if (!Array.isArray(u.likedGames)) u.likedGames = [];
       if (!Array.isArray(u.favGames)) u.favGames = [];
       if (!Array.isArray(u.following)) u.following = []; /* .52 */
@@ -7052,10 +7101,11 @@
          array-contains query (fetchFollowers52), never stored on the doc. */
       if (!u.gameStats || typeof u.gameStats !== "object") u.gameStats = {};
       /* .62 W3: daily visit streak — lastDailyDay is "YYYY-MM-DD" (todayStr),
-         dailyStreak counts consecutive visit days. No rewards are paid here;
-         the claim flow lands in a later round. */
+         dailyStreak counts consecutive visit days. .66 W1: claiming pays real
+         Coins (claimDaily66); lastClaim66 is the last UTC claim date. */
       if (typeof u.lastDailyDay !== "string") u.lastDailyDay = "";
       if (typeof u.dailyStreak !== "number" || u.dailyStreak < 0) u.dailyStreak = 0;
+      if (typeof u.lastClaim66 !== "string") u.lastClaim66 = "";
       if (!Array.isArray(u.toolbox)) u.toolbox = [];
       /* Steal an Egg save state (coins / speed / animals / eggs / boost) */
       if (!u.stealEgg || typeof u.stealEgg !== "object") u.stealEgg = defaultStealEgg();
@@ -7195,10 +7245,10 @@
         creatorEarned: u.creatorEarned || 0, salesLog: (u.salesLog || []).slice(0, 30),
         spendLog: (u.spendLog || []).slice(0, 500), /* .32: Coin-spend history */
         creditedSales: (u.creditedSales || []).slice(-100),
-        gamePasses: u.gamePasses || {}, unlockedGames: u.unlockedGames || {}, gameBadges: u.gameBadges || {},
+        gamePasses: u.gamePasses || {}, unlockedGames: u.unlockedGames || {}, gameBadges: u.gameBadges || {}, achievementsClaimed: u.achievementsClaimed || {},
         inventory48: u.inventory48 || [], hotbar48: u.hotbar48 || [], /* .48 */
-        likedGames: u.likedGames || [], favGames: u.favGames || [], gameStats: u.gameStats || {},
-        lastDailyDay: u.lastDailyDay || "", dailyStreak: u.dailyStreak || 0, /* .62 W3 */
+        likedGames: u.likedGames || [], favGames: u.favGames || [], eventsRsvp: Array.isArray(u.eventsRsvp) ? u.eventsRsvp.slice() : [], gameStats: u.gameStats || {},
+        lastDailyDay: u.lastDailyDay || "", dailyStreak: u.dailyStreak || 0, lastClaim66: u.lastClaim66 || "", /* .62 W3; .66 W1 */
         following: (u.following || []).slice(0, 1000), /* .52 A2: followers NOT persisted — derived via fetchFollowers52 */
         stealEgg: u.stealEgg || null, bloxburg: u.bloxburg || null, garden: u.garden || null, sfxOn: u.sfxOn !== false,
         toolbox: Array.isArray(u.toolbox) ? u.toolbox.slice(0, 12) : [],
@@ -7237,13 +7287,16 @@
       if (data.gamePasses && typeof data.gamePasses === "object") u.gamePasses = data.gamePasses;
       if (data.unlockedGames && typeof data.unlockedGames === "object") u.unlockedGames = data.unlockedGames; /* .50 */
       if (data.gameBadges && typeof data.gameBadges === "object") u.gameBadges = data.gameBadges;
+      if (data.achievementsClaimed && typeof data.achievementsClaimed === "object") u.achievementsClaimed = data.achievementsClaimed; /* .66 W3 */
       if (Array.isArray(data.likedGames)) u.likedGames = data.likedGames;
       if (Array.isArray(data.following)) u.following = data.following; /* .52 */
       /* .52 A2: a stale followers[] on an old doc is ignored — followers
          are derived from everyone's following[] (fetchFollowers52). */
       if (Array.isArray(data.favGames)) u.favGames = data.favGames;
+      if (Array.isArray(data.eventsRsvp)) u.eventsRsvp = data.eventsRsvp; /* .66 W2: event RSVPs */
       if (typeof data.lastDailyDay === "string") u.lastDailyDay = data.lastDailyDay; /* .62 W3 */
       if (typeof data.dailyStreak === "number") u.dailyStreak = data.dailyStreak; /* .62 W3 */
+      if (typeof data.lastClaim66 === "string") u.lastClaim66 = data.lastClaim66; /* .66 W1: last UTC claim date */
       if (data.gameStats && typeof data.gameStats === "object") u.gameStats = data.gameStats;
       if (data.stealEgg && typeof data.stealEgg === "object") u.stealEgg = data.stealEgg;
       if (data.bloxburg && typeof data.bloxburg === "object") u.bloxburg = data.bloxburg;
@@ -8197,10 +8250,128 @@
       var empty = $("gamesEmpty62"); if (empty) empty.hidden = shown > 0;
       var count = $("gamesCount62"); if (count) count.textContent = shown + " of " + list.length + " games";
     }
-    /* .62 W2: Events — static honest page; no events are stored anywhere,
-       so there is nothing to render. */
-    function renderEvents62(){
+    /* .66 W2: Events — WEEKLY RECURRING platform events with real
+       next-occurrence dates computed live from the calendar (never
+       hard-coded dates) + per-profile RSVP. One list (EVENTS66) feeds
+       BOTH the Events view (renderEvents66) and the homepage Upcoming
+       Events section (renderHomeEvents66) — no second list.
+       Times are LOCAL time (the player's clock): day is JS getDay()
+       (0 = Sunday), hour is 24h local. nextEvent66 returns the next
+       occurrence strictly in the future; if it is today and the start
+       time has not passed yet, that is today ("Today"). Build Battle
+       has no playable game on Blox — its venue is Studio (its button
+       opens Studio instead of a game). No attendance, winners or
+       results are ever invented: the card shows the next date, the
+       game(s), and a real RSVP count only when the Firestore query
+       has returned one (see loadRsvpCounts66). */
+    var EVENTS66 = [
+      { id:"blade-ball-tourney66", icon:"⚔️", title:"Blade Ball Tournament", day:6, hour:18, min:0, games:["bladeball"], desc:"Weekly tournament in Blade Ball — block the ball, outlast everyone, last one standing takes the round." },
+      { id:"build-battle66", icon:"🧱", title:"Build Battle", day:0, hour:15, min:0, games:[], venue:"studio", desc:"One hour, one theme — build it in Studio and show it off. No game server: this one happens in Studio." },
+      { id:"obby-speedrun66", icon:"🏃", title:"Obby Speedrun Night", day:3, hour:18, min:0, games:["20-stage-obby", "lava-leap"], desc:"Race the clock through the obbies — fastest clean run wins the night. Bring your best jumps." },
+      { id:"garden-harvest66", icon:"🌻", title:"Garden Harvest Festival", day:5, hour:17, min:0, games:["growagarden"], desc:"Harvest together in Grow a Garden — plant, water and sell during festival hours." }
+    ];
+    var RSVP_COUNTS66 = {}; /* event id -> number of signed-in profiles with it in eventsRsvp; absent = not loaded / no count shown */
+    var RSVP_COUNTS_BUSY66 = {};
+    function nextEvent66(ev, now){
+      now = now || new Date();
+      var d = new Date(now.getFullYear(), now.getMonth(), now.getDate(), ev.hour, ev.min || 0, 0, 0);
+      var diff = (ev.day - d.getDay() + 7) % 7;
+      if (diff === 0 && d.getTime() <= now.getTime()) diff = 7;
+      d.setDate(d.getDate() + diff);
+      return d;
+    }
+    function fmtNext66(d, isToday){
+      var dateStr = d.toLocaleDateString(undefined, { weekday:"long", month:"long", day:"numeric" });
+      var timeStr = d.toLocaleTimeString(undefined, { hour:"numeric", minute:"2-digit" });
+      return (isToday ? "Today — " : "") + dateStr + " at " + timeStr;
+    }
+    function isRsvp66(id){ return !!(S.user && Array.isArray(S.user.eventsRsvp) && S.user.eventsRsvp.indexOf(id) !== -1); }
+    function toggleRsvp66(id){
+      if (!S.user){ toast("Log in or play as a guest to RSVP for events."); show("auth"); return; }
+      if (!Array.isArray(S.user.eventsRsvp)) S.user.eventsRsvp = [];
+      var i = S.user.eventsRsvp.indexOf(id);
+      if (i >= 0){ S.user.eventsRsvp.splice(i, 1); toast("RSVP cancelled — you're out for this one."); }
+      else { S.user.eventsRsvp.push(id); toast("You're in! ✓ See you there."); }
+      saveProfile(); /* signed-in: debounced Firestore write via profileDocData; guest: immediate localStorage via saveGuestNow */
+      renderEvents66();
+      renderHomeEvents66();
+      setTimeout(function(){ loadRsvpCounts66(true); }, 800); /* re-read counts once the save has landed — never adjust the number locally */
+    }
+    function loadRsvpCounts66(force){
+      if (!FB.ok) return; /* offline / no Firestore: no count is shown anywhere — never an invented number */
+      EVENTS66.forEach(function(ev){
+        if (!force && Object.prototype.hasOwnProperty.call(RSVP_COUNTS66, ev.id)) return;
+        if (RSVP_COUNTS_BUSY66[ev.id]) return;
+        RSVP_COUNTS_BUSY66[ev.id] = true;
+        /* Same pattern as fetchFollowers52: profiles where(<array field>, "array-contains", <value>) — the .62 leaderboard probe verified unauthenticated profiles reads. Guest RSVPs never reach Firestore (guests save to localStorage only), so this count covers signed-in players only. A failed query leaves the count absent: the card shows no count. */
+        FB.db.collection("profiles").where("eventsRsvp", "array-contains", ev.id).get().then(function(snap){
+          RSVP_COUNTS66[ev.id] = snap.size;
+          delete RSVP_COUNTS_BUSY66[ev.id];
+          renderEvents66();
+          renderHomeEvents66();
+        }).catch(function(){
+          delete RSVP_COUNTS_BUSY66[ev.id];
+        });
+      });
+    }
+    function eventCardHtml66(ev){
+      var now = new Date();
+      var next = nextEvent66(ev, now);
+      var isToday = next.toDateString() === now.toDateString();
+      var inEv = isRsvp66(ev.id);
+      var count = RSVP_COUNTS66[ev.id];
+      var gameNames = (ev.games || []).map(function(gid){
+        var g = (typeof builtinById === "function") ? builtinById(gid) : null;
+        return g ? g.name : gid;
+      });
+      var venue = ev.venue === "studio" ? "Studio (build mode)" : (gameNames.length ? gameNames.join(" · ") : "");
+      var h = '<div class="ev66-card"><h3 style="margin:0 0 .2rem">' + ev.icon + " " + esc(ev.title) + "</h3>";
+      h += '<p style="margin:.2rem 0">' + esc(ev.desc) + "</p>";
+      h += '<p class="ev66-meta">📅 Next: <b>' + esc(fmtNext66(next, isToday)) + "</b>" + (isToday ? ' <span class="ev66-today">Happening today</span>' : "") + "</p>";
+      h += '<p class="ev66-meta">🎮 ' + esc(venue) + "</p>";
+      if (typeof count === "number" && count > 0) h += '<p class="ev66-meta">👥 ' + count + (count === 1 ? " signed-in player is going" : " signed-in players are going") + "</p>";
+      h += '<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.5rem">';
+      h += '<button class="btn ' + (inEv ? "btn-green" : "btn-blue") + '" type="button" data-rsvp66="' + ev.id + '">' + (inEv ? "You're in ✓ — tap to cancel" : "Join / RSVP") + "</button>";
+      (ev.games || []).forEach(function(gid){
+        var g = (typeof builtinById === "function") ? builtinById(gid) : null;
+        h += '<button class="btn" type="button" data-play66="' + gid + '">▶ Play ' + esc(g ? g.name : gid) + "</button>";
+      });
+      if (ev.venue === "studio") h += '<button class="btn" type="button" data-studio66="1">🛠️ Open Studio</button>';
+      h += "</div></div>";
+      return h;
+    }
+    function bindEventCards66(host){
+      if (!host) return;
+      host.querySelectorAll("[data-rsvp66]").forEach(function(b){
+        b.addEventListener("click", function(){ toggleRsvp66(b.getAttribute("data-rsvp66")); });
+      });
+      host.querySelectorAll("[data-play66]").forEach(function(b){
+        b.addEventListener("click", function(){
+          var g = (typeof builtinById === "function") ? builtinById(b.getAttribute("data-play66")) : null;
+          if (g) openGameDetail(g, g.id);
+        });
+      });
+      host.querySelectorAll("[data-studio66]").forEach(function(b){
+        b.addEventListener("click", function(){ show("studio"); });
+      });
+    }
+    function renderEvents66(){
       var h = $("eventsBody62"); if (!h) return;
+      var html = '<p class="prof-note">Weekly events, every week — dates are computed from your calendar in your local time, so the next one is always the real next one. RSVPs save on your profile.</p>';
+      html += EVENTS66.map(function(ev){ return eventCardHtml66(ev); }).join("");
+      if (!S.user) html += '<p class="empty-note">Sign in or play as a guest to RSVP — guest RSVPs save on this device.</p>';
+      h.innerHTML = html;
+      bindEventCards66(h);
+      loadRsvpCounts66(false);
+    }
+    function renderHomeEvents66(){
+      var h = $("homeEvents66"); if (!h) return;
+      h.innerHTML = EVENTS66.map(function(ev){ return eventCardHtml66(ev); }).join("");
+      bindEventCards66(h);
+      loadRsvpCounts66(false);
+    }
+    function renderEvents62(){
+      renderEvents66();
     }
     /* .62 W2: Trading — honest page; no trading backend exists. The user's
        own inventory is shown read-only via the existing full-inventory
@@ -8271,20 +8442,20 @@
       var g = $("lbGames62");
       if (g){
         var all = dedupeGames(BUILTIN_GAMES.slice().concat(hideBuiltinCopies(allPublished())));
-        var byLikes = all.slice().sort(function(a, b){ return (b.likes || 0) - (a.likes || 0); }).slice(0, 10);
+        var byLikes = all.slice().sort(function(a, b){ return likeCount66(b) - likeCount66(a); }).slice(0, 10);
         var byPlays = all.filter(function(x){ return (x.plays || 0) > 0; }).sort(function(a, b){ return (b.plays || 0) - (a.plays || 0); }).slice(0, 10);
         g.innerHTML = "";
         var h1 = document.createElement("h3"); h1.textContent = "♥ Most liked games"; g.appendChild(h1);
-        byLikes.forEach(function(gm, i){ g.appendChild(lbRow62(i + 1, gm.name, fmtCoins(gm.likes || 0) + " likes")); });
+        byLikes.forEach(function(gm, i){ g.appendChild(lbRow62(i + 1, gm.name, fmtLikes66(likeCount66(gm)))); });
         var h2 = document.createElement("h3"); h2.textContent = "▶ Most played games"; g.appendChild(h2);
         if (!byPlays.length){
           var p = document.createElement("p"); p.className = "empty-note";
           p.textContent = "No game has a stored play count yet — built-in games don't save one, and no player-made game has recorded a play.";
           g.appendChild(p);
         }
-        byPlays.forEach(function(gm, i){ g.appendChild(lbRow62(i + 1, gm.name, fmtCoins(gm.plays || 0) + " plays")); });
+        byPlays.forEach(function(gm, i){ g.appendChild(lbRow62(i + 1, gm.name, fmtPlays66(gm.plays || 0))); });
         var n = document.createElement("p"); n.className = "prof-note";
-        n.textContent = "Likes are the ♥ count stored on each game. Built-in games show 0 plays because their play counts aren't stored — only player-made games record plays, and only when their owner plays them.";
+        n.textContent = "Likes are the ♥ count stored on each game, plus your own like when you've liked one. Built-in games show 0 plays because their play counts aren't stored — only player-made games record plays, and only when their owner plays them.";
         g.appendChild(n);
       }
       var o = $("lbOwn62");
@@ -8294,7 +8465,8 @@
         else {
           var badges = 0;
           Object.keys(S.user.gameBadges || {}).forEach(function(k){ badges += Object.keys(S.user.gameBadges[k] || {}).length; });
-          o.innerHTML = "<p><b>" + esc(S.user.name) + "</b> — " + fmtCoins(S.user.coins) + " Coins · " + fmtCoins(S.user.earnedTotal || 0) + " earned all-time · " + Object.keys(S.user.beaten || {}).length + " games beaten · " + badges + " badges</p>";
+          var beatenN = Object.keys(S.user.beaten || {}).length;
+          o.innerHTML = "<p><b>" + esc(S.user.name) + "</b> — " + fmtCoins(S.user.coins) + (S.user.coins === 1 ? " Coin" : " Coins") + " · " + fmtCoins(S.user.earnedTotal || 0) + ((S.user.earnedTotal || 0) === 1 ? " Coin" : " Coins") + " earned all-time · " + beatenN + (beatenN === 1 ? " game beaten" : " games beaten") + " · " + badges + (badges === 1 ? " badge" : " badges") + "</p>";
         }
       }
       initPerGame65();
@@ -8310,11 +8482,11 @@
       var qStreak = FB.db.collection("profiles").orderBy("dailyStreak", "desc").limit(10).get();
       Promise.all([qCoins, qEarned, qBeaten, qCreator, qStreak]).then(function(snaps){
         var byCoins = [];
-        (snaps[0].docs || []).forEach(function(d){ var dd = d.data() || {}; if (typeof dd.coins === "number") byCoins.push({ name: dd.username || "player", val: fmtCoins(dd.coins) + " Coins" }); });
+        (snaps[0].docs || []).forEach(function(d){ var dd = d.data() || {}; if (typeof dd.coins === "number") byCoins.push({ name: dd.username || "player", val: fmtCoins(dd.coins) + (dd.coins === 1 ? " Coin" : " Coins") }); });
         byCoins = byCoins.slice(0, 10);
         function top(snap, field, suffix){
           var out = [];
-          (snap.docs || []).forEach(function(d){ var dd = d.data() || {}; out.push({ name: dd.username || "player", val: fmtCoins(dd[field] || 0) + suffix }); });
+          (snap.docs || []).forEach(function(d){ var dd = d.data() || {}; var v = dd[field] || 0; var suf = suffix; if (suffix === " Coins earned") suf = (v === 1 ? " Coin earned" : " Coins earned"); else if (suffix === " beaten") suf = (v === 1 ? " game beaten" : " games beaten"); out.push({ name: dd.username || "player", val: fmtCoins(v) + suf }); });
           return out;
         }
         LB62_CACHE = { byCoins: byCoins, byEarned: top(snaps[1], "lifetimeEarned", " Coins earned"), byBeaten: top(snaps[2], "gamesBeaten", " beaten"), byCreator: top(snaps[3], "creatorEarned", " Coins earned"), byStreak: top(snaps[4], "dailyStreak", " day streak") };
@@ -8373,7 +8545,7 @@
         (snap.docs || []).forEach(function(d){
           var dd = d.data() || {};
           var pl = (dd.gameStats && dd.gameStats[gid] && dd.gameStats[gid].plays) || 0;
-          if (typeof pl === "number" && pl > 0) rows.push({ name: dd.username || "player", val: fmtCoins(pl) + " plays" });
+          if (typeof pl === "number" && pl > 0) rows.push({ name: dd.username || "player", val: fmtPlays66(pl) });
         });
         LB_PERGAME65_CACHE[gid] = rows;
         if ($("lbPerGameBoard65")) paintPerGame65(gid, rows);
@@ -8408,7 +8580,29 @@
        with its stored description. Nothing invented: a badge with no
        stored desc shows its name only (every stored def has one). */
     function renderBadges62(){
+      /* .66 W3: Badges | Achievements tabs. ACH_TAB66 ("badges" default)
+         picks the tab; the Achievements tab renders into #achHost66 and the
+         badge heads/hosts hide. Tab buttons are bound once (_ach66bound). */
+      var tab66 = (typeof ACH_TAB66 === "string" && ACH_TAB66 === "achievements") ? "achievements" : "badges";
+      var tb66 = $("achTabBadges66"), ta66 = $("achTabAch66");
+      function bindTab66(btn, val){
+        if (!btn || btn._ach66bound) return;
+        btn._ach66bound = true;
+        btn.addEventListener("click", function(){ ACH_TAB66 = val; renderBadges62(); });
+      }
+      bindTab66(tb66, "badges");
+      bindTab66(ta66, "achievements");
+      if (tb66) tb66.classList.toggle("active", tab66 === "badges");
+      if (ta66) ta66.classList.toggle("active", tab66 === "achievements");
       var eHost = $("badgesEarned62"), aHost = $("badgesAll62");
+      var eh66 = $("badgesEarnedHead62"), ah66 = $("badgesAllHead62"), achHost66 = $("achHost66");
+      var showAch66 = (tab66 === "achievements");
+      if (eh66) eh66.hidden = showAch66;
+      if (eHost) eHost.hidden = showAch66;
+      if (ah66) ah66.hidden = showAch66;
+      if (aHost) aHost.hidden = showAch66;
+      if (achHost66) achHost66.hidden = !showAch66;
+      if (showAch66){ renderAchievements66(); return; }
       if (eHost){
         eHost.innerHTML = "";
         if (!S.user){ eHost.innerHTML = "<p class=\"empty-note\">Sign in to see the badges you've earned — every badge below is waiting.</p>"; }
@@ -8468,6 +8662,151 @@
         if (sum) sum.textContent = S.user ? ("You have " + earnedCount + " of " + total + " badges.") : (total + " badges to earn — sign in and start playing.");
       }
     }
+    /* ================= .66 W3: Achievements =================
+       Progress milestones with visible progress bars and a one-time Coin
+       reward each — DIFFERENT from badges (badges are earned on events,
+       achievements are progress toward a target). Every progress number
+       comes from real stored profile data; nothing is invented. A fresh
+       profile shows 0 everywhere. Claims are tracked in
+       profile.achievementsClaimed ({ id: true }), persisted by
+       profileDocData (Firestore for signed-in users, guest localStorage
+       via saveGuestNow) and merged guest->account by mergeSaveDataInto.
+       Rewards pay through earnCoins(), so claimed Coins also count toward
+       lifetimeEarned. Sharpshooter (Blade Ball wins) is deliberately
+       OMITTED: Blade Ball round wins are not tracked in any stored field
+       (no gameStat("bladeball", "wins", …) call exists anywhere). */
+    var ACH_TAB66 = "badges";
+    var ACHIEVEMENTS66 = [
+      { id:"first-steps", icon:"👣", name:"First Steps", desc:"Play 1 game", target:1, reward:25, key:"plays" },
+      { id:"explorer", icon:"🗺️", name:"Explorer", desc:"Play 5 different games", target:5, reward:50, key:"distinct" },
+      { id:"regular", icon:"🎮", name:"Regular", desc:"Play 10 games", target:10, reward:100, key:"plays" },
+      { id:"winner", icon:"🏆", name:"Winner", desc:"Beat 1 game", target:1, reward:50, key:"beaten" },
+      { id:"champion", icon:"👑", name:"Champion", desc:"Beat 5 games", target:5, reward:200, key:"beaten" },
+      { id:"coin-hoarder", icon:"🪙", name:"Coin Hoarder", desc:"Earn 1,000 lifetime Coins", target:1000, reward:100, key:"earned" },
+      { id:"rich", icon:"💰", name:"Rich", desc:"Earn 10,000 lifetime Coins", target:10000, reward:500, key:"earned" },
+      { id:"creator", icon:"🛠️", name:"Creator", desc:"Publish 1 game", target:1, reward:100, key:"published" },
+      { id:"prolific-creator", icon:"🌟", name:"Prolific Creator", desc:"Publish 5 games", target:5, reward:500, key:"published" },
+      { id:"streaker", icon:"🔥", name:"Streaker", desc:"Reach a 3-day daily streak", target:3, reward:100, key:"streak" },
+      { id:"week-streak", icon:"📅", name:"Week Streak", desc:"Reach a 7-day daily streak", target:7, reward:500, key:"streak" },
+      { id:"social", icon:"👥", name:"Social", desc:"Add 1 friend", target:1, reward:50, key:"friends" },
+      { id:"popular", icon:"❤️", name:"Popular", desc:"Get 10 total likes across your published games", target:10, reward:200, key:"likes" }
+    ];
+    function totalPlays66(){
+      var gs = (S.user && S.user.gameStats) || {}, total = 0;
+      Object.keys(gs).forEach(function(gid){ total += (gs[gid] && gs[gid].plays) || 0; });
+      return total;
+    }
+    function distinctPlayed66(){
+      var gs = (S.user && S.user.gameStats) || {}, n = 0;
+      Object.keys(gs).forEach(function(gid){ if (((gs[gid] || {}).plays || 0) > 0) n++; });
+      return n;
+    }
+    function beatenCount66(){ return Object.keys((S.user && S.user.beaten) || {}).length; }
+    function publishedCount66(){
+      return (S.user && S.user.places ? S.user.places : []).filter(function(p){ return p && p.published; }).length;
+    }
+    function totalLikes66(){
+      if (!S.user) return 0;
+      var seen = {}, total = 0;
+      function addList66(list){
+        (list || []).forEach(function(g){
+          if (!g || !g.id || seen[g.id]) return;
+          seen[g.id] = true;
+          total += (g.likes || 0);
+        });
+      }
+      /* Own published places (covers guests, whose places are local-only)
+         plus own published places from the live list — deduped by id.
+         Built-in games never count (allPublished() is places only). */
+      addList66((S.user.places || []).filter(function(p){ return p && p.published; }));
+      if (typeof allPublished === "function") addList66(allPublished().filter(function(g){ return g.ownerUid === S.user.uid || g.author === S.user.name; }));
+      return total;
+    }
+    function friendsCount66(){
+      if (typeof FRIENDS === "undefined" || !Array.isArray(FRIENDS)) return 0;
+      return FRIENDS.filter(function(f){ return f && !(typeof isBotUid === "function" && isBotUid(f.friendUid)); }).length;
+    }
+    function achievementProgress66(a){
+      if (!S.user) return { cur: 0, target: a.target, done: false, claimed: false };
+      ensureShopFields(S.user);
+      var cur = 0;
+      if (a.key === "plays") cur = totalPlays66();
+      else if (a.key === "distinct") cur = distinctPlayed66();
+      else if (a.key === "beaten") cur = beatenCount66();
+      else if (a.key === "earned") cur = S.user.earnedTotal || 0;
+      else if (a.key === "published") cur = publishedCount66();
+      else if (a.key === "streak") cur = S.user.dailyStreak || 0;
+      else if (a.key === "friends") cur = friendsCount66();
+      else if (a.key === "likes") cur = totalLikes66();
+      return { cur: cur, target: a.target, done: cur >= a.target, claimed: !!(S.user.achievementsClaimed && S.user.achievementsClaimed[a.id]) };
+    }
+    function renderAchievements66(){
+      var host = $("achHost66");
+      if (!host) return;
+      host.innerHTML = "";
+      var claimedCount = 0, doneCount = 0;
+      ACHIEVEMENTS66.forEach(function(a){ var p = achievementProgress66(a); if (p.claimed) claimedCount++; if (p.done) doneCount++; });
+      var sum = document.createElement("p");
+      sum.className = "prof-note";
+      sum.style.margin = ".2rem 0 .8rem";
+      sum.textContent = S.user
+        ? ("You have claimed " + claimedCount + " of " + ACHIEVEMENTS66.length + " achievements (" + doneCount + " complete). Progress comes from your real play — nothing here is made up.")
+        : ("Sign in or play as a guest to track achievements — every bar below reads your real saved progress, and a fresh profile starts at 0.");
+      host.appendChild(sum);
+      var grid = document.createElement("div");
+      grid.className = "ach66-grid";
+      ACHIEVEMENTS66.forEach(function(a){
+        var p = achievementProgress66(a);
+        var pct = Math.min(100, Math.floor((p.cur / p.target) * 100));
+        var state = p.claimed ? "Claimed ✓" : (p.done ? "Completed — claim your reward!" : (p.cur > 0 ? "In progress" : "Locked"));
+        var d = document.createElement("div");
+        d.className = "ach66-card" + (p.claimed ? " claimed" : (p.done ? " done" : (p.cur > 0 ? "" : " locked")));
+        var action = "";
+        if (p.claimed) action = '<span class="earned-on">Claimed ✓</span>';
+        else if (p.done) action = '<button class="btn btn-gold sm" type="button" data-claim66="' + a.id + '">Claim reward</button>';
+        else action = '<span class="ach66-note">' + esc(state) + '</span>';
+        d.innerHTML = '<span class="badge-ico">' + a.icon + '</span><div style="flex:1;min-width:0"><h3>' + esc(a.name) + ' <span class="ach66-reward">+' + a.reward + ' Coins</span></h3><p>' + esc(a.desc) + '</p><div class="ach66-bar"><div class="ach66-fill" style="width:' + pct + '%"></div></div><p class="ach66-prog">' + p.cur + ' / ' + p.target + ' · ' + esc(state) + '</p></div>' + action;
+        grid.appendChild(d);
+      });
+      host.appendChild(grid);
+      host.querySelectorAll("[data-claim66]").forEach(function(b){
+        b.addEventListener("click", function(){ claimAchievement66(b.getAttribute("data-claim66")); });
+      });
+    }
+    function claimAchievement66(id){
+      if (!S.user){ toast("Log in or play as a guest to claim achievements."); return; }
+      var a = null;
+      ACHIEVEMENTS66.forEach(function(x){ if (x.id === id) a = x; });
+      if (!a) return;
+      ensureShopFields(S.user);
+      if (S.user.achievementsClaimed && S.user.achievementsClaimed[id]){ toast("Already claimed — each achievement pays once."); return; }
+      var p = achievementProgress66(a);
+      if (!p.done){ toast("Not complete yet — " + a.name + " is at " + p.cur + " / " + p.target + "."); return; }
+      S.user.achievementsClaimed[id] = true;
+      earnCoins(a.reward); /* adds Coins + lifetimeEarned, updateCoins + saveProfile (guest: localStorage, signed-in: Firestore — profileDocData now carries achievementsClaimed, so the claim persists in the same write) */
+      toast("🏆 Achievement complete: " + a.name + " — +" + a.reward + " Coins!");
+      renderAchievements66();
+      renderAchievementsHome66();
+    }
+    function showAchievements66(){ ACH_TAB66 = "achievements"; show("badges"); }
+    function renderAchievementsHome66(){
+      var host = $("achHomeRow66");
+      if (!host) return;
+      if (!S.user){
+        host.innerHTML = '<p class="empty-note">Log in or play as a guest to track achievements — 13 milestones with Coin rewards, all from your real play.</p>';
+        return;
+      }
+      var claimedCount = 0, next = null;
+      ACHIEVEMENTS66.forEach(function(a){
+        var p = achievementProgress66(a);
+        if (p.claimed) claimedCount++;
+        else if (!next && !p.done) next = { a: a, p: p };
+        else if (!next && p.done) next = { a: a, p: p };
+      });
+      var line = "You have claimed " + claimedCount + " of " + ACHIEVEMENTS66.length + " achievements.";
+      if (next) line += " Next: " + next.a.name + " — " + next.p.cur + " / " + next.p.target + (next.p.done ? " (ready to claim!)" : "");
+      host.innerHTML = '<p class="prof-note" style="margin:0">' + esc(line) + '</p>';
+    }
     /* .62 W2: Creator Dashboard — real data only. Published games: the
        user's own places from allPublished() filtered to their uid (places
        carry ownerUid + author). Earnings: S.user.creatorEarned + salesLog
@@ -8490,7 +8829,7 @@
       if (eh){
         eh.innerHTML = "";
         var tot = document.createElement("p");
-        tot.innerHTML = "<b>" + fmtCoins(S.user.creatorEarned || 0) + " Coins</b> earned from your creations all-time.";
+        tot.innerHTML = "<b>" + fmtCoins(S.user.creatorEarned || 0) + ((S.user.creatorEarned || 0) === 1 ? " Coin" : " Coins") + "</b> earned from your creations all-time.";
         eh.appendChild(tot);
         var sales = S.user.salesLog || [];
         if (!sales.length){
@@ -8501,7 +8840,7 @@
           var h = document.createElement("h3"); h.textContent = "Recent sales"; eh.appendChild(h);
           sales.slice(0, 10).forEach(function(s){
             var d = document.createElement("div"); d.className = "lb-row62";
-            d.innerHTML = "<span class=\"lb-name62\">" + esc(s.item || "item") + " — bought by " + esc(s.buyer || "a player") + "</span><span class=\"lb-val62\">+" + fmtCoins(s.earned || 0) + " Coins</span>";
+            d.innerHTML = "<span class=\"lb-name62\">" + esc(s.item || "item") + " — bought by " + esc(s.buyer || "a player") + "</span><span class=\"lb-val62\">+" + fmtCoins(s.earned || 0) + ((s.earned || 0) === 1 ? " Coin" : " Coins") + "</span>";
             eh.appendChild(d);
           });
         }
@@ -9099,8 +9438,14 @@
       var g = userFromProfile("merge_src", data.profile);
       u.coins = (u.coins || 0) + (g.coins || 0);
       u.earnedTotal = (u.earnedTotal || 0) + (g.earnedTotal || 0);
+      /* .66 W1: the daily claim carries across the merge — the LATER claim
+         date wins (a guest claim today blocks a second claim on the
+         account the same UTC day), and the HIGHER streak wins, so the
+         ladder day after sign-in matches the best real streak. */
+      if (typeof g.lastClaim66 === "string" && g.lastClaim66 !== "" && (typeof u.lastClaim66 !== "string" || g.lastClaim66 > u.lastClaim66)) u.lastClaim66 = g.lastClaim66;
+      u.dailyStreak = Math.max(u.dailyStreak || 0, g.dailyStreak || 0);
       u.creatorEarned = Math.max(u.creatorEarned || 0, g.creatorEarned || 0);
-      ["owned","ownedFaces","ownedGear","ownedShirts","ownedPants","ownedTshirts","ownedDresses","ownedArmory","ownedAcc","ownedDecals","ownedEmotes","ownedWalks","ownedPackages","ownedBodies","ownedHairs","likedGames","favGames"].forEach(function(k){
+      ["owned","ownedFaces","ownedGear","ownedShirts","ownedPants","ownedTshirts","ownedDresses","ownedArmory","ownedAcc","ownedDecals","ownedEmotes","ownedWalks","ownedPackages","ownedBodies","ownedHairs","likedGames","favGames","eventsRsvp"].forEach(function(k){
         u[k] = unionInto(u[k], g[k]);
       });
       /* .48: the Inventory + hotbar merge the same way — union, never wipes */
@@ -9151,6 +9496,13 @@
         Object.keys(g.gameBadges[gid] || {}).forEach(function(bid){
           if (!u.gameBadges[gid][bid]) u.gameBadges[gid][bid] = g.gameBadges[gid][bid];
         });
+      });
+      /* .66 W3: claimed achievements merge like badges (object map, not an
+         array) — a guest claim fills a missing key only; it can never wipe
+         or overwrite a claim the account already has. */
+      Object.keys(g.achievementsClaimed || {}).forEach(function(aid){
+        u.achievementsClaimed = u.achievementsClaimed || {};
+        if (!u.achievementsClaimed[aid]) u.achievementsClaimed[aid] = true;
       });
       Object.keys(g.gameStats || {}).forEach(function(gid){
         u.gameStats = u.gameStats || {};
@@ -9852,13 +10204,14 @@
     function dayStr62(d){
       return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
     }
-    /* .62 W3: daily visit streak (display only — no rewards are paid).
-       Runs from renderHome; only writes when the calendar day actually
-       changed, so a day of browsing costs one save at most. A visit the
-       day after the last one extends the streak, any longer gap restarts
-       it at 1. Guest streaks live in localStorage; signed-in streaks in
-       the profile doc; a guest streak does NOT carry across the
-       guest->account merge (the merge has no scalar-streak rule). */
+    /* .62 W3: daily visit streak. Runs from renderHome; only writes when
+       the calendar day actually changed, so a day of browsing costs one
+       save at most. A visit the day after the last one extends the streak,
+       any longer gap restarts it at 1. Guest streaks live in localStorage;
+       signed-in streaks in the profile doc. .66 W1: the guest->account
+       merge now carries the later lastClaim66 and the higher dailyStreak
+       (mergeSaveDataInto), so a guest claim can never be claimed twice
+       after sign-in. Claiming itself is claimDaily66 (UTC day). */
     function touchDaily62(){
       if (!S.user) return;
       ensureShopFields(S.user);
@@ -10072,8 +10425,8 @@
       $("detailDesc").textContent = descFor(game);
       var liked = S.user && S.user.likedGames && S.user.likedGames.indexOf(gid) >= 0;
       var favd = S.user && S.user.favGames && S.user.favGames.indexOf(gid) >= 0;
-      var likeCount = (game.likes || 0) + (liked ? 1 : 0);
-      $("detailMeta").innerHTML = "<span>▶ " + (game.plays||0).toLocaleString() + " plays</span><span>♥ " + likeCount.toLocaleString() + " likes</span>" + (game.goal ? "<span>🎯 " + esc(game.goal) + "</span>" : "");
+      var likeCount = likeCount66(game);
+      $("detailMeta").innerHTML = "<span>▶ " + fmtPlays66(game.plays || 0) + "</span><span>♥ " + fmtLikes66(likeCount) + "</span>" + (game.goal ? "<span>🎯 " + esc(game.goal) + "</span>" : "");
       var servers = serversFor(game);
       var sel = Math.min(S.selectedServer || 0, servers.length - 1);
       $("detailServerNote").textContent = "Joining " + servers[sel].name + " · " + servers[sel].players.length + "/" + maxPlayersFor(game) + " players";
@@ -10246,10 +10599,23 @@
       });
     }
     /* (2) Creator card — author + their other games + total stored likes. */
+    /* .66 W0: the ONE definition of "this author's games" — their built-ins
+       + every published place by them, deduped by name+author. No
+       hideBuiltinCopies and no allPublished() visibility/showOnHome
+       filter: a published "(copy)" of a built-in IS one of their games
+       (the profile counts it), and a private place is still one of their
+       published games (the public profile counts it from the places
+       collection the same way). This is the list the profile counts, so
+       the creator card and the profile can no longer disagree. */
+    function creatorGamesAll66(game){
+      var key = gameAuthorKey(game);
+      var mine = BUILTIN_GAMES.filter(function(g){ return gameAuthorKey(g) === key; })
+        .concat(PLACES_ALL.filter(function(g){ return gameAuthorKey(g) === key; }));
+      return dedupeGames(mine);
+    }
     function creatorGames65(game){
       var gid = gameIdOf(game);
-      var key = gameAuthorKey(game);
-      var mine = allGames62().filter(function(g){ return gameAuthorKey(g) === key && gameIdOf(g) !== gid; });
+      var mine = creatorGamesAll66(game).filter(function(g){ return gameIdOf(g) !== gid; });
       mine.sort(byLikes62);
       return mine;
     }
@@ -10257,9 +10623,9 @@
       var host = $("detailCreator65");
       if (!host) return;
       host.innerHTML = "";
-      var all = allGames62().filter(function(g){ return gameAuthorKey(g) === gameAuthorKey(game); });
+      var all = creatorGamesAll66(game);
       var totalLikes = 0;
-      all.forEach(function(g){ totalLikes += (g.likes || 0); });
+      all.forEach(function(g){ totalLikes += likeCount66(g); });
       var name = gameAuthorName(game) || game.author || "Blox Team";
       var head = document.createElement("div");
       head.style.cursor = "pointer";
@@ -10269,7 +10635,7 @@
       var sub = document.createElement("p");
       sub.className = "prof-note";
       sub.style.margin = ".3rem 0 0";
-      sub.textContent = all.length + (all.length === 1 ? " game" : " games") + " on Blox · " + fmtCoins(totalLikes) + " total likes";
+      sub.textContent = all.length + (all.length === 1 ? " game" : " games") + " on Blox · " + fmtCoins(totalLikes) + (totalLikes === 1 ? " total like" : " total likes");
       host.appendChild(sub);
       var others = creatorGames65(game).slice(0, 4);
       if (!others.length){
@@ -10290,11 +10656,12 @@
         row.className = "detail65-mini";
         row.innerHTML = '<span class="detail65-thumb">' + thumbHTML(g, kind) + '</span>' +
           '<span class="detail65-name">' + esc(g.name) + '</span>' +
-          '<span class="detail65-likes">♥ ' + fmtCoins(g.likes || 0) + '</span>';
+          '<span class="detail65-likes">♥ ' + fmtCoins(likeCount66(g)) + '</span>';
         var b = document.createElement("button");
         b.type = "button";
         b.className = "btn sm btn-green";
         b.textContent = "▶ Play";
+        b.setAttribute("aria-label", "Play " + g.name);
         b.addEventListener("click", function(){ openGameDetail(g, kind); });
         row.appendChild(b);
         host.appendChild(row);
@@ -10444,7 +10811,7 @@
           var dd = d.data() || {};
           var st = (dd.gameStats && dd.gameStats[gid]) || {};
           var n = st.plays || 0;
-          if (n > 0) playsRows.push({ name: dd.username || "player", val: fmtCoins(n) + " plays" });
+          if (n > 0) playsRows.push({ name: dd.username || "player", val: fmtPlays66(n) });
         });
         if (!playsRows.length){
           var p1 = document.createElement("p");
@@ -10469,7 +10836,7 @@
           p2.textContent = "Nobody has beaten this game yet — be the first!";
           host.appendChild(p2);
         } else {
-          beatenRows.forEach(function(r, i){ host.appendChild(lbRow62(i + 1, lbSafeName62(r.name), fmtCoins(r.coins) + " Coins")); });
+          beatenRows.forEach(function(r, i){ host.appendChild(lbRow62(i + 1, lbSafeName62(r.name), fmtCoins(r.coins) + (r.coins === 1 ? " Coin" : " Coins"))); });
         }
         var note = document.createElement("p");
         note.className = "prof-note";
@@ -10618,12 +10985,12 @@
       var gd2 = gameDates(game);
       var price50 = gamePrice(game);
       var locked50 = price50 > 0 && !canPlayGame(game);
-      var meta = '<span>▶ ' + (game.plays||0) + ' plays</span><span>♥ ' + (game.likes||0) + ' likes</span>' + (gd2.updated ? '<span>↻ Updated ' + fmtGameDate(gd2.updated) + '</span>' : '') + (price50 > 0 ? '<span>🪙 ' + fmtCoins(price50) + ' Coins to play' + (locked50 ? '' : ' · ✓ Unlocked') + '</span>' : '');
+      var meta = '<span>▶ ' + fmtPlays66(game.plays || 0) + '</span><span>♥ ' + fmtLikes66(likeCount66(game)) + '</span>' + (gd2.updated ? '<span>↻ Updated ' + fmtGameDate(gd2.updated) + '</span>' : '') + (price50 > 0 ? '<span>🪙 ' + fmtCoins(price50) + ' Coins to play' + (locked50 ? '' : ' · ✓ Unlocked') + '</span>' : '');
       el.innerHTML = '<span class="thumb">' + thumbHTML(game, kind) + '</span>' +
         '<div class="card-body"><h3>' + esc(game.name) + '</h3>' +
         '<div class="byline">by ' + gameAuthorHTML(game) + '</div>' +
         '<div class="card-meta">' + meta + '</div>' +
-        '<div class="card-btns"><button class="btn btn-green" type="button" data-act="play">' + (locked50 ? '▶ Play — ' + fmtCoins(price50) + ' 🪙' : '▶ Play') + '</button>' +
+        '<div class="card-btns"><button class="btn btn-green" type="button" data-act="play" aria-label="Play ' + esc(game.name) + '">' + (locked50 ? '▶ Play — ' + fmtCoins(price50) + ' 🪙' : '▶ Play') + '</button>' +
         (opts.fav ? '<button class="btn' + (isFav62(gameIdOf(game)) ? ' w3-fav-on' : '') + '" type="button" data-act="fav">' + (isFav62(gameIdOf(game)) ? '★ Favorited' : '☆ Favorite') + '</button>' : '') +
         (opts.edit ? '<button class="btn btn-blue" type="button" data-act="edit">✏️ Edit</button>' : '') +
         (opts.del ? '<button class="btn btn-red" type="button" data-act="del">🗑️ Delete</button>' : '') + '</div></div>';
@@ -10934,7 +11301,7 @@
       return dedupeGames(hideBuiltinCopies(BUILTIN_GAMES.slice().concat(allPublished())));
     }
     function byLikes62(a, b){
-      var d = (b.likes || 0) - (a.likes || 0);
+      var d = likeCount66(b) - likeCount66(a);
       if (d) return d;
       return String(a.name || "").localeCompare(String(b.name || ""));
     }
@@ -11096,6 +11463,11 @@
         be._w3bound = true;
         be.addEventListener("click", function(){ openDiscover62(); });
       }
+      var ba66 = $("btnAchievementsHome66");
+      if (ba66 && !ba66._ach66bound){
+        ba66._ach66bound = true;
+        ba66.addEventListener("click", function(){ showAchievements66(); });
+      }
     }
     /* Games Your Friends Play: ONLY real fetched data. Two real signals
        exist — friendPlayingInfo (the live "playing now" presence the home
@@ -11192,20 +11564,107 @@
       var e = $("devsEmpty62");
       if (e) e.hidden = devs.length > 0;
     }
-    function renderDaily62(){
+    function renderDaily62(){ renderDaily66(); /* .66 W1: the claim flow lives in renderDaily66/claimDaily66 below */ }
+    /* .66 W1: daily reward claiming — REAL Coins, once per UTC calendar day.
+       The claim day is UTC ("YYYY-MM-DD" from getUTC*), the same cutoff for
+       every player; the visit streak (touchDaily62) still runs on the LOCAL
+       calendar day and is NOT changed here. One field carries the claim:
+       S.user.lastClaim66 ("" = never claimed). The ladder pays the CURRENT
+       streak day — day = ((streak-1) % 7) + 1 — so day 7 pays 500 Coins and
+       day 8 restarts at day 1 / 25 Coins. A brand-new profile has streak 0,
+       touchDaily62 makes it 1 on first visit, so the first claim is day 1 /
+       25 Coins. A first-ever claim on a profile with a real N-day visit
+       streak pays the ladder day for that real streak (no invented streak,
+       no reset of a streak the player really earned by visiting). A claim
+       after a missed CLAIM day (lastClaim66 older than yesterday UTC)
+       resets dailyStreak to 1. */
+    var DAILY_LADDER66 = [25, 50, 75, 100, 150, 200, 500];
+    var DAILY_RESET66 = false; /* in-session only: this session's claim reset the streak */
+    function utcDayStr66(d){
+      return d.getUTCFullYear() + "-" + String(d.getUTCMonth() + 1).padStart(2, "0") + "-" + String(d.getUTCDate()).padStart(2, "0");
+    }
+    function ladderDay66(streak){
+      var s = Math.floor(Number(streak) || 0);
+      if (s < 1) s = 1;
+      return ((s - 1) % 7) + 1;
+    }
+    function dailyReward66(streak){ return DAILY_LADDER66[ladderDay66(streak) - 1]; }
+    /* Time until the next UTC midnight, as shown under an already-claimed
+       reward. Computed at render time (not a live ticking timer) — it
+       refreshes on the next Home render. */
+    function utcCountdown66(){
+      var now = new Date();
+      var next = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1);
+      var ms = Math.max(0, next - now.getTime());
+      var h = Math.floor(ms / 3600000);
+      var m = Math.floor((ms % 3600000) / 60000);
+      return h + "h " + String(m).padStart(2, "0") + "m";
+    }
+    function renderDaily66(){
       var host = $("dailyRow62");
       if (!host) return;
+      if (S.user) touchDaily62(); /* streak is current before anything is shown */
       var streak = (S.user && S.user.dailyStreak) || 0;
       var last = (S.user && S.user.lastDailyDay) || "";
-      var today = todayStr();
+      var todayLocal = todayStr();
       var y = new Date();
       y.setDate(y.getDate() - 1);
+      var utcToday = utcDayStr66(new Date());
+      var utcYesterday = utcDayStr66(new Date(Date.now() - 86400000));
+      var lastClaim = (S.user && typeof S.user.lastClaim66 === "string") ? S.user.lastClaim66 : "";
+      var claimedToday = !!lastClaim && lastClaim >= utcToday; /* >= also covers a future date from clock skew: treated as claimed, never double-paid */
+      var resetPending = !!lastClaim && lastClaim < utcToday && lastClaim !== utcYesterday;
       var status;
       if (!S.user) status = "Log in or play as a guest to start a streak — visiting Blox each day grows it.";
-      else if (last === today) status = "You visited today — streak day " + streak + " is safe.";
+      else if (last === todayLocal) status = "You visited today — streak day " + streak + " is safe.";
       else if (last === dayStr62(y)) status = "You visited yesterday — visit today to keep your " + streak + "-day streak alive.";
       else status = "Your streak restarts at 1 on your next visit.";
-      host.innerHTML = '<div class="w3-daily"><span class="w3-daily-num">🔥 ' + streak + '</span><span class="w3-daily-txt"><b>Daily streak: ' + streak + ' day' + (streak === 1 ? "" : "s") + '</b> · Last visit: ' + (last ? esc(last) : "—") + '<br>' + esc(status) + '<br><span class="w3-note">Daily reward claiming arrives in a later round — this shows your real visit streak only, and awards nothing yet.</span></span></div>';
+      var todayDay = resetPending ? 1 : ladderDay66(streak);
+      var tomorrowDay = (streak % 7) + 1;
+      var highlightDay = claimedToday ? tomorrowDay : todayDay;
+      var ladderHtml = '<div class="daily66-ladder">' + DAILY_LADDER66.map(function(r, i){
+        var d = i + 1;
+        var cls = "daily66-chip" + (d === highlightDay ? " daily66-chip-today" : "") + (d === 7 ? " daily66-big" : "");
+        return '<span class="' + cls + '">Day ' + d + ' · ' + fmtCoins(r) + (d === 7 ? ' ★' : '') + '</span>';
+      }).join("") + '</div>';
+      var claimHtml = "";
+      if (!S.user){
+        claimHtml = '<div class="daily66-claim-row"><span class="w3-note">Log in or play as a guest to claim your daily reward.</span></div>';
+      } else if (claimedToday){
+        claimHtml = '<div class="daily66-claim-row"><button class="btn btn-green" type="button" disabled>✓ Claimed — come back tomorrow</button></div>' +
+          '<div class="w3-note" style="margin-top:.5rem">Tomorrow’s reward: Day ' + tomorrowDay + ' · ' + fmtCoins(DAILY_LADDER66[tomorrowDay - 1]) + ' Coins · Next claim in ' + esc(utcCountdown66()) + '.</div>' +
+          (DAILY_RESET66 ? '<div class="w3-note" style="margin-top:.3rem">Streak reset — day 1: you claimed after a missed day, so your streak restarted at 1.</div>' : '');
+      } else if (resetPending){
+        claimHtml = '<div class="daily66-claim-row"><button class="btn btn-green" id="claimDailyBtn66" type="button">🎁 Claim Day 1 — ' + fmtCoins(DAILY_LADDER66[0]) + ' Coins</button></div>' +
+          '<div class="w3-note" style="margin-top:.5rem">⚠️ Streak reset — day 1: your last claim was ' + esc(lastClaim) + ', so claiming today restarts your streak at Day 1.</div>';
+      } else {
+        claimHtml = '<div class="daily66-claim-row"><button class="btn btn-green" id="claimDailyBtn66" type="button">🎁 Claim Day ' + todayDay + ' — ' + fmtCoins(DAILY_LADDER66[todayDay - 1]) + ' Coins</button></div>' +
+          '<div class="w3-note" style="margin-top:.5rem">Claim today to keep your ' + streak + '-day streak going. Day 7 pays the big 500-Coin reward — then the cycle restarts at Day 1.</div>';
+      }
+      host.innerHTML = '<div class="w3-daily"><span class="w3-daily-num">🔥 ' + streak + '</span><span class="w3-daily-txt"><b>Daily streak: ' + streak + ' day' + (streak === 1 ? "" : "s") + '</b> · Last visit: ' + (last ? esc(last) : "—") + ' · Last claim: ' + (lastClaim ? esc(lastClaim) : "never") + '<br>' + esc(status) + '<br>' + ladderHtml + claimHtml + '</span></div>';
+      var btn66 = $("claimDailyBtn66");
+      if (btn66) btn66.addEventListener("click", claimDaily66);
+    }
+    function claimDaily66(){
+      if (!S.user){ toast("Log in or play as a guest to claim your daily reward."); return; }
+      ensureShopFields(S.user);
+      touchDaily62(); /* the visit streak is current before the claim decides anything */
+      var utcToday = utcDayStr66(new Date());
+      var utcYesterday = utcDayStr66(new Date(Date.now() - 86400000));
+      var lastClaim = S.user.lastClaim66 || "";
+      if (lastClaim !== "" && lastClaim >= utcToday){ renderDaily66(); toast("Already claimed today — come back tomorrow!"); return; }
+      var reset = !!lastClaim && lastClaim !== utcYesterday;
+      if (reset){ S.user.dailyStreak = 1; DAILY_RESET66 = true; }
+      else DAILY_RESET66 = false;
+      var streak = Math.max(1, S.user.dailyStreak || 1);
+      var day = ladderDay66(streak);
+      var reward = dailyReward66(streak);
+      S.user.lastClaim66 = utcToday;
+      earnCoins(reward); /* +Coins, +lifetimeEarned, top-bar refresh, debounced save */
+      saveProfileNow(); /* .66: a once-a-day claim must not sit in the 350ms debounce — written now (guests: synchronous localStorage; signed-in: immediate Firestore set) */
+      renderDaily66();
+      if (reset) toast("🎁 Streak reset — day 1: +" + fmtCoins(reward) + " Coins claimed!");
+      else toast("🎁 Daily reward claimed: Day " + day + " — +" + fmtCoins(reward) + " Coins! Streak: " + streak + " day" + (streak === 1 ? "" : "s") + ".");
     }
     function renderHome(){
       /* .53: the homepage subtitle counts the live games — the static HTML
@@ -11245,6 +11704,8 @@
       renderFriendsPlay62();
       renderDevs62();
       renderDaily62();
+      renderAchievementsHome66(); /* .66 W3: homepage achievements summary (X of 13 claimed + next milestone) */
+      renderHomeEvents66();
       /* .50: no "Your games" on the homepage any more — it lives only on
          the profile page. Published is deduped by name+author (most-played
          copy kept) and a "(copy)" of a built-in never gets a home card
@@ -25983,8 +26444,8 @@
       if (on){
         $("pmGame").innerHTML = esc(P.game.name) + " · by " + (P.game.author ? gameAuthorHTML(P.game) : nameHTML(S.user.name, S.user.uid));
         $("pmTime").textContent = fmtTime(P.time);
-        $("pmCoins").textContent = P.earned;
-        $("pmPlays").textContent = P.game.plays || 0;
+        $("pmCoins").textContent = fmtCoins(P.earned || 0);
+        $("pmPlays").textContent = fmtCoins(P.game.plays || 0);
         var pp = $("pmPlayers"); pp.innerHTML = "";
         var you = document.createElement("span");
         you.className = "pm-you"; you.innerHTML = nameHTML(S.user.name, S.user.uid) + " (you)";
@@ -28489,7 +28950,7 @@
         var el = document.createElement("article");
         el.className = "place-card";
         el.innerHTML = "<h3>" + esc(p.name) + "</h3>" +
-          '<div class="meta">' + placedPartsCount(p) + ' parts · ' + (p.plays||0) + ' plays</div>' +
+          '<div class="meta">' + placedPartsCount(p) + ' parts · ' + fmtPlays66(p.plays || 0) + '</div>' +
           (function(){ var d = gameDates(p); return d.created ? '<div class="meta">📅 Created ' + fmtGameDate(d.created) + (d.updated ? ' · ↻ Updated ' + fmtGameDate(d.updated) : '') + '</div>' : ''; })() +
           (p.published ? '<div><span class="badge-pub">Published</span></div>' : '') +
           '<div class="row-btns">' +
