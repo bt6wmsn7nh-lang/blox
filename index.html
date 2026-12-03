@@ -82,12 +82,6 @@
       .nav button:hover{ background:var(--surface2); color:var(--ink); }
       .nav button.active{ background:var(--accent); color:#fff; }
       .top-right{ margin-left:auto; display:flex; align-items:center; gap:.55rem; flex-wrap:wrap; }
-      .menu-wrap{ position:relative; }
-      .menu-drop{ position:absolute; right:0; top:calc(100% + .45rem); min-width:190px; background:var(--surface); border:1px solid var(--line); border-radius:12px; box-shadow:var(--shadow); padding:.35rem; z-index:90; display:flex; flex-direction:column; gap:.15rem; }
-      .menu-drop[hidden]{ display:none; }
-      .menu-item{ background:transparent; border:0; color:var(--ink); text-align:left; font-weight:700; font-size:.95rem; padding:.6rem .75rem; border-radius:8px; min-height:2.6rem; display:flex; align-items:center; gap:.5rem; width:100%; cursor:pointer; font-family:inherit; }
-      .menu-item:hover{ background:var(--surface2); }
-      .menu-item[hidden]{ display:none; }
       .coin-pill{ display:inline-flex; align-items:center; gap:.45rem; background:#fef3c7; border:1.5px solid #d9a406; color:var(--gold-ink); font-weight:800; padding:.38rem .8rem; border-radius:999px; font-size:.95rem; }
       .coin-ico{ width:17px; height:17px; border-radius:50%; background:radial-gradient(circle at 35% 32%, #ffe89a, var(--gold) 55%, #c78d00); border:2px solid #a87400; display:inline-block; flex:none; position:relative; }
       .coin-ico::after{ content:""; position:absolute; inset:3px; border-radius:50%; border:1.5px solid rgba(122,84,0,.55); }
@@ -504,8 +498,9 @@
       .inv-card-tabs button{ padding:.32rem .68rem; font-size:.8rem; }
       /* 3) In-game menu full screen: the pause menu only ever opens
          inside a game, so its card now covers the whole game view. The
-         homepage ☰ dropdown is untouched. .35: the homepage ☰ items
-         (Messages / Settings / Admin / Log Out) were removed from the
+         homepage ☰ dropdown was deleted in .68 (W3) — Messages / Settings /
+         Admin / Log Out live on the left sidebar now. .35: the homepage ☰
+         items (Messages / Settings / Admin / Log Out) were removed from the
          pause menu — game actions only (Continue / Respawn / Leave). */
       .pause-menu{ padding:0; }
       .pause-menu .pause-card{ width:100%; height:100%; max-width:none; border-radius:0; border-left:0; border-right:0; overflow-y:auto; display:flex; flex-direction:column; justify-content:center; }
@@ -945,6 +940,7 @@
       #sideNav62 .side-link{ display:flex; align-items:center; gap:.65rem; width:100%; background:transparent; border:0; color:var(--ink); font-weight:700; font-size:.95rem; padding:.6rem .7rem; border-radius:10px; min-height:2.75rem; text-align:left; }
       #sideNav62 .side-link:hover{ background:var(--surface2); }
       #sideNav62 .side-link.active{ background:var(--accent); color:var(--ink); }
+      #sideNav62 .side-link[hidden]{ display:none; } /* .68 W3: .side-link sets display:flex, which beats the UA [hidden] rule — without this, hidden Admin would still show to non-owners (same fix the old dropdown-item rule had). */
       #sideNav62 .side-collapse{ margin-top:auto; background:transparent; border:1px solid var(--line); color:var(--muted); font-weight:700; border-radius:10px; padding:.55rem .7rem; min-height:2.6rem; }
       #sideNav62 .side-collapse:hover{ background:var(--surface2); color:var(--ink); }
       body.side62-collapsed #sideNav62{ width:64px; }
@@ -959,7 +955,7 @@
       .lb-rank62{ font-weight:900; color:var(--muted); min-width:1.6rem; }
       .lb-name62{ flex:1; min-width:0; overflow-wrap:break-word; font-weight:700; }
       .lb-val62{ color:var(--muted); font-weight:700; white-space:nowrap; }
-      #lbGames62 h3, #lbPlayers62 h3, #lbPerGameBoard65 h3, #badgesAll62 h3, #badgesEarned62 h3, #creatorEarn62 h3{ margin:1rem 0 .3rem; }
+      #lbGames62 h3, #lbPlayers62 h3, #lbPerGameBoard65 h3, #badgesAll62 h3, #badgesEarned62 h3, #creatorEarn68 h3{ margin:1rem 0 .3rem; }
       #lbGames62 h3:first-child, #lbPlayers62 h3:first-child, #lbPerGameBoard65 h3:first-child{ margin-top:0; }
       @media (max-width:700px){
         #appShell .topbar, #appShell main{ margin-left:0; }
@@ -1050,7 +1046,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.67</p>
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.68</p>
         </div>
       </div>
     </section>
@@ -1073,16 +1069,6 @@
             <a class="btn btn-download sm" id="btnDownloadApp" href="/blox-pc-app.zip" download title="Download the Blox app for Windows PC"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
             <button type="button" class="coin-pill" id="btnCoinTxns" title="Coins — tap to see what you've spent"><span class="coin-ico"></span><span id="coinCount">0</span></button>
             <button class="user-chip" id="userChip" type="button" title="Your profile"><span class="avatar-dot" id="userDot">?</span><span id="userName">—</span></button>
-            <div class="menu-wrap">
-              <button class="btn btn-ghost sm" id="btnMenuTop" type="button" aria-label="Menu" aria-haspopup="true" aria-expanded="false" style="font-size:1.05rem;line-height:1;padding:.35rem .6rem">☰</button>
-              <div class="menu-drop" id="menuDrop" hidden role="menu">
-                <button type="button" class="menu-item" id="menuMessages" role="menuitem">💬 Messages</button>
-                <button type="button" class="menu-item" id="menuInventory48" role="menuitem">🎒 Inventory</button>
-                <button type="button" class="menu-item" id="menuSettings" role="menuitem">⚙️ Settings</button>
-                <button type="button" class="menu-item" id="btnAdmin" role="menuitem" hidden>🛡️ Admin</button>
-                <button type="button" class="menu-item" id="btnLogout" role="menuitem">Log Out</button>
-              </div>
-            </div>
           </div>
         </div>
       </header>
@@ -1107,6 +1093,9 @@
         <button class="side-link" type="button" data-nav62="creator"><span aria-hidden="true">📊</span><span class="side-label">Creator Dashboard</span></button>
         <button class="side-link" type="button" data-nav62="profile"><span aria-hidden="true">👤</span><span class="side-label">Profile</span></button>
         <button class="side-link" type="button" data-nav62="settings"><span aria-hidden="true">⚙️</span><span class="side-label">Settings</span></button>
+        <div class="side-sec">Account</div>
+        <button class="side-link" type="button" id="btnAdmin" hidden><span aria-hidden="true">🛡️</span><span class="side-label">Admin</span></button>
+        <button class="side-link" type="button" id="btnLogout"><span aria-hidden="true">🚪</span><span class="side-label">Log Out</span></button>
         <button class="side-collapse" id="btnSideCollapse62" type="button">◀ Collapse</button>
       </aside>
 
@@ -1772,13 +1761,19 @@
     <!-- ======================= CREATOR DASHBOARD (.62 W2) ======================= -->
     <section id="view-creator" class="view">
       <div class="section-head"><h2>Creator Dashboard</h2><p>Your games and what they've earned</p></div>
-      <p class="prof-note" id="creatorCount62"></p>
-      <div class="game-row" id="creatorGames62"></div>
-      <div class="panel" style="margin-top:1rem"><h3 style="margin-top:0">Creator earnings</h3><div id="creatorEarn62"></div></div>
-      <p style="margin-top:1rem"><button class="btn btn-blue" type="button" data-nav62="studio">Open Studio</button></p>
+      <div id="creatorGuest68" hidden></div>
+      <div id="creatorMain68" hidden>
+        <div id="creatorStats68"></div>
+        <div class="section-head"><h2>Per-game stats</h2><p>Plays, likes and Coins earned for each game you own</p></div>
+        <div id="creatorTable68"></div>
+        <div class="section-head"><h2>Your published games</h2><p>Edit any of your games in Studio</p></div>
+        <div class="game-row" id="creatorManage68"></div>
+        <div class="panel" style="margin-top:1rem"><h3 style="margin-top:0">Creator earnings</h3><div id="creatorEarn68"></div></div>
+        <p style="margin-top:1rem"><button class="btn btn-blue" type="button" data-nav62="studio">Open Studio</button> <button class="btn" type="button" data-nav62="home">Daily Rewards</button> <button class="btn" type="button" id="creatorAchBtn68">Achievements</button> <button class="btn" type="button" data-nav62="events">Events</button></p>
+      </div>
     </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.67</span></footer>
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.68</span></footer>
     </div>
 
     <!-- ======================= EDITOR ======================= -->
@@ -2717,7 +2712,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.67"; /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
+    window.BLOX_VERSION = "2026-11-30.68"; /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
        .49 Dad fixes (from the .47 live play-test): the staircase is unmissable now (red-carpet steps, handrail, runner rug, glowing newel, floating STAIRS sign), the laundry doorway is widened to 2.8 with the washer + dryer facing it, and the camera raises over furniture / fades occluders / only hides the avatar inside-the-head close instead of filling the screen with wall.
        .49 99 Nights fixes: bot rescues are paced (player finds a site first, or one bot rescue per day from day 2), rescued children's tags say HOME SAFE, holding E by a pine chops it down (with the chop prompt + progress), chop power respects axe/class again, owls are repelled by firelight, and the 99 Nights byline reads BLOX on the card and the detail page alike.
        .49 Blade Ball fixes (from the .48 live play-test): the block window is widened and a block pressed while the ball closes in stays live until it arrives (deflect verified end-to-end), the Block READY pill is a real clickable button on desktop, a player elimination no longer ends the round — in Solo Practice the round ends there and the eliminated player returns to the lobby instead of auto-starting the next round; the winner is named in chat + banner with +10 Coins to the winning player/team.
@@ -6985,7 +6980,7 @@
         ownedLimiteds67: [], /* .67 W2: owned limited copies, [{ id, serial }] */
       body:"classic", bodyParts:{ head:"classic", torso:"classic", armL:"classic", armR:"classic", legL:"classic", legR:"classic" },
       ownedBodies:["classic"], ownedHairs:["bacon"], outfits:[null, null, null, null, null], avatarHeight:1,
-        places:[], beaten:{}, earnedTotal:0, creatorEarned:0, salesLog:[], spendLog:[], tradeLog:[], blockedUids:[], appliedTrades67:[], pendingTrades67:[],
+        places:[], beaten:{}, earnedTotal:0, creatorEarned:0, salesLog:[], spendLog:[], tradeLog:[], blockedUids:[], appliedTrades67:[], pendingTrades67:[], devSalesCredited68:[],
         gamePasses:{}, unlockedGames:{}, gameBadges:{}, achievementsClaimed:{}, likedGames:[], favGames:[], eventsRsvp:[], gameStats:{},
         lastDailyDay:"", dailyStreak:0, lastClaim66:"", /* .62 W3: daily visit streak; .66 W1: lastClaim66 is the last UTC claim date ("YYYY-MM-DD", "" = never claimed) */
         following:[], /* .52 A2: UIDs I follow — followers are DERIVED (fetchFollowers52), not stored */
@@ -7115,6 +7110,7 @@
       if (typeof u.dailyStreak !== "number" || u.dailyStreak < 0) u.dailyStreak = 0;
       if (typeof u.lastClaim66 !== "string") u.lastClaim66 = "";
       if (!Array.isArray(u.limitedSalesCredited67)) u.limitedSalesCredited67 = []; /* .67 W3: limitedSales doc ids already credited to this seller (once-per-sale idempotency, capped at 100 — mirrors creditedSales) */
+      if (!Array.isArray(u.devSalesCredited68)) u.devSalesCredited68 = []; /* .68 W2: devSales doc ids already credited to this seller (once-per-sale idempotency, capped at 100 — mirrors limitedSalesCredited67) */
       if (!Array.isArray(u.toolbox)) u.toolbox = [];
       /* Steal an Egg save state (coins / speed / animals / eggs / boost) */
       if (!u.stealEgg || typeof u.stealEgg !== "object") u.stealEgg = defaultStealEgg();
@@ -7261,6 +7257,7 @@
         likedGames: u.likedGames || [], favGames: u.favGames || [], eventsRsvp: Array.isArray(u.eventsRsvp) ? u.eventsRsvp.slice() : [], gameStats: u.gameStats || {},
         lastDailyDay: u.lastDailyDay || "", dailyStreak: u.dailyStreak || 0, lastClaim66: u.lastClaim66 || "", /* .62 W3; .66 W1 */
         limitedSalesCredited67: Array.isArray(u.limitedSalesCredited67) ? u.limitedSalesCredited67.slice(-100) : [], /* .67 W3: credited resale-sale ids (mirrors creditedSales slice(-100)) */
+        devSalesCredited68: Array.isArray(u.devSalesCredited68) ? u.devSalesCredited68.slice(-100) : [], /* .68 W2: credited dev-sale ids (mirrors limitedSalesCredited67 slice(-100)) */
         following: (u.following || []).slice(0, 1000), /* .52 A2: followers NOT persisted — derived via fetchFollowers52 */
         stealEgg: u.stealEgg || null, bloxburg: u.bloxburg || null, garden: u.garden || null, sfxOn: u.sfxOn !== false,
         toolbox: Array.isArray(u.toolbox) ? u.toolbox.slice(0, 12) : [],
@@ -7315,6 +7312,7 @@
       if (Array.isArray(data.appliedTrades67)) u.appliedTrades67 = data.appliedTrades67; /* .67 W1 */
       if (Array.isArray(data.pendingTrades67)) u.pendingTrades67 = data.pendingTrades67; /* .67 W1 */
       u.limitedSalesCredited67 = Array.isArray(data.limitedSalesCredited67) ? data.limitedSalesCredited67.filter(function(x){ return typeof x === "string"; }) : []; /* .67 W3: credited resale-sale ids */
+      u.devSalesCredited68 = Array.isArray(data.devSalesCredited68) ? data.devSalesCredited68.filter(function(x){ return typeof x === "string"; }) : []; /* .68 W2: credited dev-sale ids */
       if (data.gameStats && typeof data.gameStats === "object") u.gameStats = data.gameStats;
       if (data.stealEgg && typeof data.stealEgg === "object") u.stealEgg = data.stealEgg;
       if (data.bloxburg && typeof data.bloxburg === "object") u.bloxburg = data.bloxburg;
@@ -8076,7 +8074,7 @@
          the notice page — every navigation lands there until it expires */
       if (S.user && view !== "auth" && typeof isTimedBanned36 === "function" && isTimedBanned36(S.user) && !isOwnerUid(S.user.uid)) view = "modnotice";
       if (!S.user && !S.browsing && view !== "auth"){ view = "auth"; }
-      if (!S.user && S.browsing && ["avatar","shop","profile","friends","communities","messages","studio","editor","play","trading","creator"].indexOf(view) >= 0 && !(view === "profile" && typeof S_VIEWING32 !== "undefined" && S_VIEWING32)){ /* .52: a signed-out browser may still VIEW a public profile — only the profile view, and only while one is being viewed */
+      if (!S.user && S.browsing && ["avatar","shop","profile","friends","communities","messages","studio","editor","play","trading"].indexOf(view) >= 0 && !(view === "profile" && typeof S_VIEWING32 !== "undefined" && S_VIEWING32)){ /* .52: a signed-out browser may still VIEW a public profile — only the profile view, and only while one is being viewed; .68: guests may also VIEW the Creator Dashboard — it shows only a sign-in message, no creator data */
         S.browsing = false;
         toast("Log in or sign up to do that — it only takes a moment.");
         view = "auth";
@@ -8109,7 +8107,7 @@
       if (view==="trading") renderTrading62();
       if (view==="leaderboards") renderLeaderboards62();
       if (view==="badges") renderBadges62();
-      if (view==="creator") renderCreator62();
+      if (view==="creator") renderCreatorDash68();
       window.scrollTo(0,0);
     }
     document.querySelectorAll(".nav button").forEach(function(b){
@@ -8120,9 +8118,10 @@
        Sidebar links use data-nav62. Values are view names, except:
        "shop" = Marketplace label for view-shop, "communities" = Groups label
        for view-communities, and three actions: "inventory" (Profile on the
-       Backpack tab — exactly what menuInventory48 does), "profile" (own
-       profile — exactly what userChip does), "settings" (openSettings() —
-       exactly what menuSettings does). */
+       Backpack tab), "profile" (own profile — exactly what userChip does),
+       "settings" (openSettings()). .68 W3: Admin + Log Out are sidebar
+       actions too, but NOT nav links — they keep their ids
+       (btnAdmin / btnLogout) and their existing handlers. */
     var SIDE62_KEY = "blox62-side-collapsed";
     function syncSide62(){
       var collapsed = false;
@@ -8149,6 +8148,15 @@
         if (v === "profile"){ S_VIEWING32 = null; show("profile"); return; }
         show(v);
       });
+    });
+    /* .68 W3: Admin / Log Out are sidebar actions, not nav links, so
+       the handler above never closes the phone drawer for them. Close it
+       here — no new sign-out/admin path, just the drawer class. This
+       listener is attached before the openAdmin / sign-out handlers, so
+       the drawer closes first, then the action runs. */
+    ["btnAdmin", "btnLogout"].forEach(function(id68){
+      var b68 = $(id68);
+      if (b68) b68.addEventListener("click", function(){ document.body.classList.remove("side62-drawer-open"); });
     });
     var gf62 = $("gamesFilter62"); if (gf62) gf62.addEventListener("input", renderGames62);
     syncSide62();
@@ -9572,37 +9580,199 @@ function reassignGuestTrades67(u){
       if (next) line += " Next: " + next.a.name + " — " + next.p.cur + " / " + next.p.target + (next.p.done ? " (ready to claim!)" : "");
       host.innerHTML = '<p class="prof-note" style="margin:0">' + esc(line) + '</p>';
     }
-    /* .62 W2: Creator Dashboard — real data only. Published games: the
-       user's own places from allPublished() filtered to their uid (places
-       carry ownerUid + author). Earnings: S.user.creatorEarned + salesLog
-       — both already stored on the profile (Shop sales credit 70% via the
-       sales listener; paid-game unlocks credit the full price the same
-       way). Game passes pay no creator share (see the .50 finding in the
-       pass-buy code), so pass sales don't appear here — said plainly on
-       the page rather than invented. */
-    function renderCreator62(){
-      var gh = $("creatorGames62"), eh = $("creatorEarn62");
-      if (!S.user) return;
-      if (gh){
-        gh.innerHTML = "";
-        var mine = dedupeGames(allPublished().filter(function(g){ return g.ownerUid === S.user.uid || g.author === S.user.name; }));
-        mine.sort(function(a, b){ return (b.plays || 0) - (a.plays || 0); });
-        if (!mine.length){ gh.innerHTML = "<p class=\"empty-note\">You haven't published a game yet — build one in Studio and it will show up here with its plays and likes.</p>"; }
-        else mine.forEach(function(g){ gh.appendChild(gameCard(g, "user")); });
-        var c = $("creatorCount62"); if (c) c.textContent = mine.length + (mine.length === 1 ? " published game" : " published games");
+    /* .68 W1: Creator Dashboard — real data only (replaces the .62 stub
+       renderCreator62). One shared source per number, the same fields the
+       Leaderboards and profile pages read:
+       - games: creatorGamesAll68() — the same list the profile shows
+         (the profileGames50 construction: your published places +
+         ownerBuiltinGames(), deduped by name+author). Owner BLOX sees
+         27 (20 built-ins + his published places); a new creator sees
+         only their own published places.
+       - plays: publicPlays67(g) per game — the ONE displayed play count
+         (game card / detail page / boards). For a published place that
+         is the all-player total stored on the place; for a built-in it
+         is your own plays from gameStats, because built-ins store no
+         public total — said plainly in the on-page footnote, never
+         inflated.
+       - likes: likeCount66(g) per game — the ONE displayed like count,
+         summed the same way renderCreator65 sums the creator-card
+         total. (NOT totalLikes66: it sums raw g.likes, misses
+         built-ins, and misses your own like on a built-in.
+         NOT totalPlays66: that is YOUR plays as a player, not plays
+         OF your games.)
+       - earned: S.user.creatorEarned — the same field the profile
+         ($profSalesCoins) and the "Most creator Coins earned"
+         leaderboard (profiles orderBy "creatorEarned") read.
+       - per-game earned: salesLog entries whose item is exactly
+         "Game access: <game name>" (recordGameAccessSale writes that
+         itemName). salesLog keeps only the last 30 sales, so per-game
+         figures are a lower bound; the headline total is the complete
+         all-time figure. Shop-item sales and resales never match a
+         game name, so they count only in the headline total.
+       - passes sold: NOT tracked anywhere on Blox. A pass buy only
+         deducts the buyer and records the pass on the buyer's
+         gamePasses map, pays the creator nothing, and writes no
+         seller record — so the column shows "—" with the reason,
+         never a made-up count. */
+    function creatorGamesAll68(){
+      if (!S.user) return [];
+      var own = (S.user.places || []).filter(function(p){ return p && p.published; });
+      if (typeof allPublished === "function"){
+        own = own.concat(allPublished().filter(function(g){ return g.ownerUid === S.user.uid || g.author === S.user.name; }));
       }
+      own = own.concat(ownerBuiltinGames());
+      var list = dedupeGames(own);
+      list.sort(function(a, b){ return publicPlays67(b) - publicPlays67(a); });
+      return list;
+    }
+    function creatorTotals68(list){
+      var games = list || creatorGamesAll68();
+      var t = { games: games.length, plays: 0, likes: 0, earned: 0 };
+      if (!S.user) return t;
+      games.forEach(function(g){
+        t.plays += publicPlays67(g);
+        t.likes += likeCount66(g);
+      });
+      t.earned = S.user.creatorEarned || 0;
+      return t;
+    }
+    /* Coins earned by ONE game, from the recent sales log only (see the
+       header comment). Returns 0 when no game-access sale for this game
+       is still in the log — that means "no recorded sale", not "this
+       game never earned". */
+    function creatorGameEarned68(game){
+      if (!S.user || !game) return 0;
+      var want = "Game access: " + (game.name || "");
+      var total = 0;
+      (S.user.salesLog || []).forEach(function(s){
+        if (s && s.item === want) total += (s.earned || 0);
+      });
+      return total;
+    }
+    function creatorStatCard68(label, value, sub){
+      return '<div style="flex:1;min-width:8.5rem;border:1px solid var(--line);border-radius:.6rem;padding:.7rem .8rem">' +
+        '<div style="font-size:.8rem;opacity:.75">' + esc(label) + '</div>' +
+        '<div style="font-size:1.35rem;font-weight:800;margin-top:.15rem">' + esc(value) + '</div>' +
+        (sub ? '<div style="font-size:.8rem;opacity:.75;margin-top:.15rem">' + esc(sub) + '</div>' : '') + '</div>';
+    }
+    function renderCreatorDash68(){
+      var guest = $("creatorGuest68"), main = $("creatorMain68");
+      if (!guest || !main) return;
+      if (!S.user){
+        guest.hidden = false; main.hidden = true;
+        guest.innerHTML = "";
+        var gp = document.createElement("p");
+        gp.className = "empty-note";
+        gp.textContent = "Sign in to see your creator dashboard — your games, plays, likes and creator earnings live here once you're logged in.";
+        guest.appendChild(gp);
+        var gb = document.createElement("button");
+        gb.type = "button"; gb.className = "btn btn-blue";
+        gb.textContent = "Log in / Sign up";
+        gb.addEventListener("click", function(){ show("auth"); });
+        guest.appendChild(gb);
+        return;
+      }
+      guest.hidden = true; main.hidden = false;
+      var games = creatorGamesAll68();
+      var tot = creatorTotals68(games);
+      var sh = $("creatorStats68");
+      if (sh){
+        sh.innerHTML = '<div style="display:flex;gap:.75rem;flex-wrap:wrap">' +
+          creatorStatCard68("Total plays", fmtPlays66(tot.plays), "across your " + tot.games + (tot.games === 1 ? " game" : " games")) +
+          creatorStatCard68("Total likes", fmtLikes66(tot.likes), "across your games") +
+          creatorStatCard68("Creator Coins earned", fmtCoins(tot.earned) + (tot.earned === 1 ? " Coin" : " Coins"), "all-time, from your creations") +
+          creatorStatCard68("Games on Blox", String(tot.games), "published places and built-ins you own") +
+          '</div>';
+      }
+      var th = $("creatorTable68");
+      if (th){
+        th.innerHTML = "";
+        if (!games.length){
+          var ep = document.createElement("p"); ep.className = "empty-note";
+          ep.textContent = "You haven't published a game yet — build one in Studio and it will show up here with its plays and likes.";
+          th.appendChild(ep);
+        } else {
+          var tbl = document.createElement("table");
+          tbl.style.cssText = "width:100%;border-collapse:collapse;font-size:.92rem";
+          var thead = document.createElement("thead");
+          thead.innerHTML = '<tr>' +
+            '<th style="text-align:left;padding:.45rem .5rem;border-bottom:2px solid var(--line)">Game</th>' +
+            '<th style="text-align:right;padding:.45rem .5rem;border-bottom:2px solid var(--line)">▶ Plays</th>' +
+            '<th style="text-align:right;padding:.45rem .5rem;border-bottom:2px solid var(--line)">♥ Likes</th>' +
+            '<th style="text-align:right;padding:.45rem .5rem;border-bottom:2px solid var(--line)">🪙 Earned</th>' +
+            '<th style="text-align:right;padding:.45rem .5rem;border-bottom:2px solid var(--line)">🎟️ Passes sold</th>' +
+            '<th style="text-align:right;padding:.45rem .5rem;border-bottom:2px solid var(--line)"></th></tr>';
+          tbl.appendChild(thead);
+          var tb = document.createElement("tbody");
+          games.forEach(function(g){
+            var kind = (typeof g.build === "function") ? g.id : "user";
+            var tr = document.createElement("tr");
+            var c0 = document.createElement("td");
+            c0.style.cssText = "padding:.45rem .5rem;border-bottom:1px solid var(--line);font-weight:700";
+            c0.textContent = g.name || "Untitled";
+            tr.appendChild(c0);
+            function numCell68(v){
+              var c = document.createElement("td");
+              c.style.cssText = "text-align:right;padding:.45rem .5rem;border-bottom:1px solid var(--line);white-space:nowrap";
+              c.textContent = v;
+              return c;
+            }
+            tr.appendChild(numCell68(fmtPlays66(publicPlays67(g))));
+            tr.appendChild(numCell68(fmtLikes66(likeCount66(g))));
+            tr.appendChild(numCell68(fmtCoins(creatorGameEarned68(g)) + " Coins"));
+            tr.appendChild(numCell68("—"));
+            var ca = document.createElement("td");
+            ca.style.cssText = "text-align:right;padding:.45rem .5rem;border-bottom:1px solid var(--line);white-space:nowrap";
+            var pb = document.createElement("button");
+            pb.type = "button"; pb.className = "btn sm btn-green"; pb.textContent = "▶ Play";
+            pb.setAttribute("aria-label", "Play " + (g.name || "game"));
+            pb.addEventListener("click", function(){ openGameDetail(g, kind); });
+            ca.appendChild(pb);
+            if (isOwnPlace(g) || (typeof g.build === "function" && isOwnerUid(S.user.uid))){
+              var eb = document.createElement("button");
+              eb.type = "button"; eb.className = "btn sm btn-blue"; eb.textContent = "✏️ Edit";
+              eb.setAttribute("aria-label", "Edit " + (g.name || "game"));
+              eb.style.marginLeft = ".4rem";
+              eb.addEventListener("click", function(){ openGameForEdit(g); });
+              ca.appendChild(eb);
+            }
+            tr.appendChild(ca);
+            tb.appendChild(tr);
+          });
+          tbl.appendChild(tb);
+          th.appendChild(tbl);
+          var fn = document.createElement("p"); fn.className = "prof-note";
+          fn.textContent = "Plays are the same public count shown on each game card: for your published places that's the all-player total; for built-in games it's your own plays, because built-ins don't store a public total. Per-game Coins count only game-access sales still in your recent sales log (last 30 sales) — the total above is your complete all-time creator earnings. Passes sold shows — because pass sales aren't counted anywhere on Blox: a pass buy is only recorded on the buyer's profile and pays the creator nothing.";
+          th.appendChild(fn);
+        }
+      }
+      var mh = $("creatorManage68");
+      if (mh){
+        mh.innerHTML = "";
+        var places = dedupeGames((S.user.places || []).filter(function(p){ return p && p.published; }));
+        if (!places.length){
+          var mp = document.createElement("p"); mp.className = "empty-note";
+          mp.textContent = "No published games yet — open Studio, build a place, and hit Publish, and it will show up here with an Edit button.";
+          mh.appendChild(mp);
+        } else {
+          places.forEach(function(g){
+            mh.appendChild(gameCard(g, "user", { edit: true, del: true }));
+          });
+        }
+      }
+      var eh = $("creatorEarn68");
       if (eh){
         eh.innerHTML = "";
-        var tot = document.createElement("p");
-        tot.innerHTML = "<b>" + fmtCoins(S.user.creatorEarned || 0) + ((S.user.creatorEarned || 0) === 1 ? " Coin" : " Coins") + "</b> earned from your creations all-time.";
-        eh.appendChild(tot);
+        var tot2 = document.createElement("p");
+        tot2.innerHTML = "<b>" + fmtCoins(S.user.creatorEarned || 0) + ((S.user.creatorEarned || 0) === 1 ? " Coin" : " Coins") + "</b> earned from your creations all-time.";
+        eh.appendChild(tot2);
         var sales = S.user.salesLog || [];
         if (!sales.length){
-          var p = document.createElement("p"); p.className = "empty-note";
-          p.textContent = "No creator sales recorded yet — when someone buys your Shop item or unlocks your paid game, it shows up here.";
-          eh.appendChild(p);
+          var sp = document.createElement("p"); sp.className = "empty-note";
+          sp.textContent = "No creator sales recorded yet — when someone buys your Shop item or unlocks your paid game, it shows up here.";
+          eh.appendChild(sp);
         } else {
-          var h = document.createElement("h3"); h.textContent = "Recent sales"; eh.appendChild(h);
+          var hh = document.createElement("h3"); hh.textContent = "Recent sales"; eh.appendChild(hh);
           sales.slice(0, 10).forEach(function(s){
             var d = document.createElement("div"); d.className = "lb-row62";
             d.innerHTML = "<span class=\"lb-name62\">" + esc(s.item || "item") + " — bought by " + esc(s.buyer || "a player") + "</span><span class=\"lb-val62\">+" + fmtCoins(s.earned || 0) + ((s.earned || 0) === 1 ? " Coin" : " Coins") + "</span>";
@@ -9612,6 +9782,11 @@ function reassignGuestTrades67(u){
         var note = document.createElement("p"); note.className = "prof-note";
         note.textContent = "Creator earnings cover Shop item sales (70% of the price) and paid-game unlocks (full price), as recorded on your profile. Game passes pay no creator share, so pass sales don't appear here.";
         eh.appendChild(note);
+      }
+      var ab = $("creatorAchBtn68");
+      if (ab && !ab._bound68){
+        ab._bound68 = true;
+        ab.addEventListener("click", function(){ showAchievements66(); });
       }
     }
 
@@ -9745,10 +9920,11 @@ function reassignGuestTrades67(u){
       var logged = !!S.user;
       document.querySelector(".coin-pill").style.display = logged ? "" : "none";
       $("userChip").style.display = logged ? "" : "none";
-      $("btnLogout").textContent = logged ? (S.user.guest ? "Switch account / Sign In" : "Log Out") : "Log In";
+      var loTxt68 = logged ? (S.user.guest ? "Switch account / Sign In" : "Log Out") : "Log In";
+      var loBtn68 = $("btnLogout");
+      if (loBtn68){ var loLab68 = loBtn68.querySelector(".side-label"); if (loLab68) loLab68.textContent = loTxt68; else loBtn68.textContent = loTxt68; }
       syncGuestBanner();
       var admBtn = $("btnAdmin"); if (admBtn) admBtn.hidden = !(logged && isOwnerUid(S.user.uid));
-      var setItem = $("menuSettings"); if (setItem) setItem.hidden = !logged;
       if (logged){
         $("greetName").innerHTML = nameHTML(S.user.name, S.user.uid);
         $("userName").innerHTML = nameHTML(S.user.name, S.user.uid);
@@ -9763,28 +9939,10 @@ function reassignGuestTrades67(u){
       var b = $("btnDownloadAuth"); if (b) b.hidden = inApp;
     }
 
-    /* ================= Header ☰ menu + Settings =================
-       The ☰ button opens a dropdown: Settings, Admin (owner only — its
-       hidden flag is driven by syncTopBar, same as the old header button)
-       and Log Out (the existing btnLogout handler does the work). */
-    function closeMenu(){
-      var d = $("menuDrop"); if (d) d.hidden = true;
-      var b = $("btnMenuTop"); if (b) b.setAttribute("aria-expanded", "false");
-    }
-    $("btnMenuTop").addEventListener("click", function(){
-      var d = $("menuDrop");
-      var open = d.hidden;
-      d.hidden = !open;
-      $("btnMenuTop").setAttribute("aria-expanded", open ? "true" : "false");
-    });
-    document.addEventListener("click", function(e){
-      var d = $("menuDrop");
-      if (d && !d.hidden && !(e.target.closest && e.target.closest(".menu-wrap"))) closeMenu();
-    });
-    document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeMenu(); });
-    $("menuDrop").addEventListener("click", function(e){
-      if (e.target.closest && e.target.closest(".menu-item")) closeMenu();
-    });
+    /* .68 W3: the header menu is deleted. Messages / Inventory /
+       Settings are sidebar links; Admin + Log Out are sidebar actions
+       below (same ids, same handlers). No menu handlers remain — see
+       the sidebar block for the drawer wiring. */
     /* ----- Settings panel ----- */
     function syncSfxBtn(){
       var on = !S.user || S.user.sfxOn !== false;
@@ -9806,7 +9964,6 @@ function reassignGuestTrades67(u){
       $("settingsModal").hidden = false;
     }
     function closeSettings(){ $("settingsModal").hidden = true; }
-    $("menuSettings").addEventListener("click", openSettings);
     $("settingsClose").addEventListener("click", closeSettings);
     $("settingsModal").addEventListener("click", function(e){ if (e.target === $("settingsModal")) closeSettings(); });
     $("btnSfxToggle").addEventListener("click", function(){
@@ -10578,6 +10735,31 @@ function reassignGuestTrades67(u){
         LISTINGS67_LOADED = true;
         var host67 = $("limitedListings67");
         if (host67) renderListings67(host67);
+      }, function(){}));
+      /* .68 W2: dev sales where I'm the seller — credit my 70% once per
+         sale (mirrors the limitedSales listener above; the buyer only
+         writes the devSales doc, this listener is the only thing that ever
+         writes the seller's profile for a dev sale). If I am offline when
+         a sale lands, the sale doc waits and this credits me exactly once
+         when I next sign in. */
+      listeners.push(db.collection("devSales").where("sellerUid", "==", myUid).onSnapshot(function(snap){
+        if (!S.user || S.user.uid !== myUid) return;
+        var changed = false;
+        snap.docs.forEach(function(d){
+          if (creditDevSale68(d.data() || {}, d.id)) changed = true;
+        });
+        if (changed){
+          if (Array.isArray(S.user.devSalesCredited68)) S.user.devSalesCredited68 = S.user.devSalesCredited68.slice(-100);
+          S.user.salesLog = (S.user.salesLog || []).slice(0, 30);
+          updateCoins(); saveProfileNow();
+          if ($("view-profile").classList.contains("active")) renderProfile();
+        }
+      }, function(){}));
+      /* .68 W2: live dev market — every real listing in devListings */
+      listeners.push(db.collection("devListings").onSnapshot(function(snap){
+        DEV_LISTINGS68 = snap.docs.map(function(d){ var x = d.data() || {}; x.id = d.id; return x; });
+        DEV_LISTINGS_LOADED68 = true;
+        if ($("view-shop").classList.contains("active")) renderShop();
       }, function(){}));
       attachTradeListeners67(db, myUid); /* .67 W1: live trade offers + two-phase swap applier */
       /* communities — groups anyone can join; memberships live on the doc */
@@ -13919,6 +14101,526 @@ function appendLimitedListSection67(host, u){
   host.appendChild(grid);
 }
 /* ================= .67 W3 — LIMITED RESALE MARKETPLACE — end ================= */
+/* ================= .68 W2 — DEV MARKETPLACE — begin =================
+   Creators sell developer assets for Coins; buyers receive them in their
+   Studio Toolbox. SEPARATE from the cosmetic Shop. Client-side two-phase
+   transactions only (same pattern as .67 trading / resale — a buyer's
+   client can NEVER write the seller's profile doc, owner-write-only
+   rules). NO server validation — the tab footer says so honestly.
+   Collections:
+     devListings { id, assetKind ("script"|"template"), assetName,
+       description, sellerUid, sellerName, price, createdAt, assetRef,
+       script?, model? } — doc id is deterministic (devListingId68), so
+       one listing per asset is enforced by the list transaction itself.
+       `script` is the full script object copied from the seller's place;
+       `model` is the full toolbox entry copied from the seller's Toolbox.
+       The listing therefore keeps working even if the seller later edits
+       or deletes the source asset.
+     devSales { id, listingId, assetKind, assetName, sellerUid, sellerName,
+       buyerUid, buyerName, price, sellerGets, status, createdAt } — doc id
+       is listingId + "_" + buyerUid: one copy per buyer per listing, and a
+       retried buy can never double-charge.
+   Phase 1 (buyDevListing68, buyer transaction): re-checks the listing is
+   still there, buyer != seller, price >= 10, buyer balance, buyer Toolbox
+   has room (< 12 — profileDocData slices toolbox to 12, so an overflow
+   would silently drop the bought asset), no sale doc for this buyer yet;
+   then debits ONLY the buyer's own profile, pushes the asset into the
+   buyer's toolbox, and writes the devSales doc. The listing stays active
+   — scripts/templates are digital goods: unlimited distinct buyers, no
+   stock, no serials.
+   Phase 2 (seller's OWN client): the devSales listener (H8) runs
+   creditDevSale68 once per sale doc id (idempotency via
+   devSalesCredited68, capped at 100, mirroring limitedSalesCredited67):
+   +70% to coins + creatorEarned + earnedTotal + lifetimeEarned, salesLog
+   "(dev sale)". Deliberately creatorEarned (unlike resale): a dev asset
+   is the seller's own creation, like a player-made Shop item. If the
+   seller is offline when the sale lands, the sale doc waits and credits
+   exactly once when they next sign in.
+   Delivery: a bought SCRIPT lands as a 1-part Toolbox model — a gold
+   platform block with the script attached to part index 0 (exactly the
+   built-in moveplat/spinplat shape). insertTbSpecs (unchanged) drops it
+   into a place and the script runs through the existing runtime (move /
+   spin every frame, bounce on touch). A bought TEMPLATE lands as a
+   verbatim copy of the seller's Toolbox entry (new id). Both are plain
+   S.user.toolbox entries, so renderMyToolbox (unchanged) shows them with
+   its Insert button — zero Studio UI changes. Bought entries carry
+   devBought68:true so they can never be re-listed as the seller's own
+   template. Only the seller's OWN place scripts (action move/spin/bounce)
+   and OWN non-bought Toolbox entries are ever offered in the list form.
+   Guests cannot list or buy. No fake listings, no sales counts, no bot
+   sellers. Kind names: the page has no separate "patrol" action —
+   SC_ACTIONS labels move "Move / patrol back and forth" and the runtime
+   calls move "Move / Patrol", so move = "Move / Patrol", spin = "Spin",
+   bounce = "Bounce". */
+var DEV_MIN_PRICE68 = 10; /* listings start at 10 Coins — same floor as .67 resale */
+var DEV_LISTINGS68 = []; /* live cache of devListings docs, from the H8 listener / loadDevListings68 */
+var DEV_LISTINGS_LOADED68 = false;
+var DEV_TAB_BUILT68 = false;
+var DEV_FORM_BUILT68 = false;
+function devSplit68(price){
+  price = Math.floor(Number(price) || 0);
+  var sellerGets = Math.floor(price * 0.7);
+  return { total: price, sellerGets: sellerGets, platformCut: price - sellerGets };
+}
+function validDevPrice68(price){
+  price = Math.floor(Number(price) || 0);
+  if (!(price >= DEV_MIN_PRICE68)) return { ok: false, reason: "Listings start at 10 Coins." };
+  if (price > 1000000) return { ok: false, reason: "Listings top out at 1,000,000 Coins." };
+  return { ok: true, price: price };
+}
+function devListingId68(sellerUid, assetKind, assetRef){
+  return "dev68_" + String(sellerUid) + "_" + String(assetKind) + "_" + String(assetRef);
+}
+function devSaleId68(listingId, buyerUid){
+  return String(listingId) + "_" + String(buyerUid);
+}
+function devScriptKindLabel68(action){
+  if (action === "move") return "Move / Patrol";
+  if (action === "spin") return "Spin";
+  if (action === "bounce") return "Bounce";
+  return String(action || "Script");
+}
+function devIsListableScript68(sc){
+  return !!sc && (sc.action === "move" || sc.action === "spin" || sc.action === "bounce");
+}
+/* The seller's own listable scripts: every move/spin/bounce script in
+   every place they own. Label reuses describeScript + partLabel. */
+function devOwnScripts68(){
+  var out = [];
+  if (!S.user) return out;
+  (S.user.places || []).forEach(function(pl){
+    if (!pl || !Array.isArray(pl.scripts)) return;
+    var parts = Array.isArray(pl.parts) ? pl.parts : [];
+    pl.scripts.forEach(function(sc){
+      if (!devIsListableScript68(sc) || !sc.id) return;
+      var pi = -1;
+      for (var i = 0; i < parts.length; i++) if (parts[i] && parts[i].id === sc.partId) pi = i;
+      var label = "";
+      try { label = describeScript(sc, pi >= 0 ? partLabel(parts[pi], pi) : "a part"); } catch (e) { label = devScriptKindLabel68(sc.action) + " script"; }
+      out.push({ key: "script:" + String(sc.id), kind: "script", ref: String(sc.id), placeId: pl.id, placeName: pl.name || "Untitled Place", label: label, script: sc });
+    });
+  });
+  return out;
+}
+/* The seller's own listable templates: their Toolbox entries that they
+   created — never a bought dev asset (devBought68). */
+function devOwnTemplates68(){
+  var out = [];
+  if (!S.user) return out;
+  (S.user.toolbox || []).forEach(function(m){
+    if (!m || !m.id || m.devBought68) return;
+    out.push({ key: "template:" + String(m.id), kind: "template", ref: String(m.id), label: (m.name || "My Model") + " · " + ((m.parts || []).length) + "-piece model", entry: m });
+  });
+  return out;
+}
+function devFindScript68(assetRef){
+  var found = null;
+  devOwnScripts68().forEach(function(o){ if (o.ref === String(assetRef)) found = o; });
+  return found;
+}
+function devFindTemplate68(assetRef){
+  var found = null;
+  devOwnTemplates68().forEach(function(o){ if (o.ref === String(assetRef)) found = o; });
+  return found;
+}
+function devFindListing68(listingId){
+  var found = null;
+  DEV_LISTINGS68.forEach(function(l){ if (l && l.id === listingId) found = l; });
+  return found;
+}
+function devOwnsListingCopy68(listingId){
+  if (!S.user || !Array.isArray(S.user.toolbox)) return false;
+  var found = false;
+  S.user.toolbox.forEach(function(m){ if (m && m.devListingId68 === listingId) found = true; });
+  return found;
+}
+/* Build the Toolbox entry a buyer receives from a listing. Script: a
+   1-part gold platform model with the script attached to part index 0
+   (the moveplat/spinplat shape — insertTbSpecs maps part:0 to the new
+   part id). Template: a verbatim copy of the seller's saved model. */
+function devToolboxEntry68(listing){
+  if (!listing) return null;
+  if (listing.assetKind === "script" && listing.script){
+    var sc = listing.script;
+    return {
+      id: uid(), name: listing.assetName || (devScriptKindLabel68(sc.action) + " script"),
+      parts: [{ type: "block", x: 0, y: 0.3, z: 0, sx: 3, sy: 0.6, sz: 3, color: "#f5b301", rot: 0 }],
+      scripts: [{ part: 0, trigger: sc.trigger || "always", action: sc.action,
+        amount: sc.amount || 0, text: sc.text || "", seconds: sc.seconds || 3,
+        axis: sc.axis || "x", distance: sc.distance || 8, speed: sc.speed || 2, strength: sc.strength || 16 }],
+      devBought68: true, devAssetKind68: "script", devListingId68: listing.id
+    };
+  }
+  if (listing.assetKind === "template" && listing.model){
+    var copy = JSON.parse(JSON.stringify(listing.model));
+    copy.id = uid();
+    copy.devBought68 = true; copy.devAssetKind68 = "template"; copy.devListingId68 = listing.id;
+    return copy;
+  }
+  return null;
+}
+function devSaleDoc68(listing, buyerUid, buyerName){
+  var sp = devSplit68(listing.price);
+  return {
+    id: devSaleId68(listing.id, buyerUid), listingId: listing.id, assetKind: listing.assetKind, assetName: listing.assetName || "",
+    sellerUid: listing.sellerUid, sellerName: listing.sellerName || "player", buyerUid: buyerUid, buyerName: buyerName || "player",
+    price: Math.floor(Number(listing.price) || 0), sellerGets: sp.sellerGets, status: "sold", createdAt: fbTs()
+  };
+}
+function creditDevSale68(sale, saleId){
+  if (!S.user || !sale || !saleId) return false;
+  if (sale.sellerUid && sale.sellerUid !== S.user.uid) return false;
+  if (!Array.isArray(S.user.devSalesCredited68)) S.user.devSalesCredited68 = [];
+  if (S.user.devSalesCredited68.indexOf(saleId) >= 0) return false;
+  var gets = Math.floor(Number(sale.sellerGets) || 0);
+  if (!(gets > 0)) gets = devSplit68(sale.price).sellerGets;
+  if (!(gets > 0)) return false;
+  S.user.devSalesCredited68.push(saleId);
+  if (S.user.devSalesCredited68.length > 100) S.user.devSalesCredited68 = S.user.devSalesCredited68.slice(-100);
+  S.user.coins = (S.user.coins || 0) + gets;
+  S.user.creatorEarned = (S.user.creatorEarned || 0) + gets;
+  S.user.earnedTotal = (S.user.earnedTotal || 0) + gets;
+  S.user.lifetimeEarned = (S.user.lifetimeEarned || 0) + gets;
+  if (!Array.isArray(S.user.salesLog)) S.user.salesLog = [];
+  S.user.salesLog.unshift({ item: (sale.assetName || "Dev asset") + " (dev sale)", buyer: sale.buyerName || "player", price: Math.floor(Number(sale.price) || 0), earned: gets });
+  if (S.user.salesLog.length > 30) S.user.salesLog.length = 30;
+  toast((sale.buyerName || "Someone") + " bought your dev asset " + (sale.assetName || "") + " — you earned " + fmtCoins(gets) + " Coins!");
+  return true;
+}
+function listDevAsset68(assetKey, assetName, description, price){
+  if (!S.user) return;
+  if (S.user.guest || !FB.ok){ toast("Sign in to list dev assets — guest progress lives on this device only, so other players can't buy from it."); return; }
+  if (typeof isBotUid === "function" && isBotUid(S.user.uid)){ toast("Bots can't sell dev assets."); return; }
+  if (typeof assetKey !== "string" || assetKey.indexOf(":") < 0){ toast("Pick one of your own scripts or saved templates to list."); return; }
+  var kind = assetKey.slice(0, assetKey.indexOf(":"));
+  var ref = assetKey.slice(assetKey.indexOf(":") + 1);
+  if (kind !== "script" && kind !== "template"){ toast("Pick one of your own scripts or saved templates to list."); return; }
+  var check = validDevPrice68(price);
+  if (!check.ok){ toast(check.reason); return; }
+  price = check.price;
+  var doc = null;
+  if (kind === "script"){
+    var found = devFindScript68(ref);
+    if (!found){ toast("That script isn't in one of your places anymore, so it can't be listed."); return; }
+    var sc = found.script;
+    var nm = String(assetName || "").trim() || (devScriptKindLabel68(sc.action) + " script");
+    doc = {
+      id: devListingId68(S.user.uid, "script", ref), assetKind: "script", assetName: nm.slice(0, 60),
+      description: String(description || "").trim().slice(0, 120),
+      sellerUid: S.user.uid, sellerName: S.user.name || "player", price: price, createdAt: fbTs(), assetRef: ref,
+      script: { trigger: sc.trigger || "always", action: sc.action, amount: sc.amount || 0, text: sc.text || "", seconds: sc.seconds || 3, axis: sc.axis || "x", distance: sc.distance || 8, speed: sc.speed || 2, strength: sc.strength || 16 }
+    };
+  } else {
+    var foundT = devFindTemplate68(ref);
+    if (!foundT){ toast("That saved template isn't in your Toolbox anymore, so it can't be listed."); return; }
+    var nmT = String(assetName || "").trim() || foundT.entry.name || "My Model";
+    var modelCopy = JSON.parse(JSON.stringify(foundT.entry));
+    delete modelCopy.devBought68; delete modelCopy.devAssetKind68; delete modelCopy.devListingId68;
+    doc = {
+      id: devListingId68(S.user.uid, "template", ref), assetKind: "template", assetName: nmT.slice(0, 60),
+      description: String(description || "").trim().slice(0, 120),
+      sellerUid: S.user.uid, sellerName: S.user.name || "player", price: price, createdAt: fbTs(), assetRef: ref,
+      model: { name: modelCopy.name || "My Model", parts: modelCopy.parts || [], scripts: modelCopy.scripts || [] }
+    };
+  }
+  FB.db.runTransaction(function(tx){
+    var refDoc = FB.db.collection("devListings").doc(doc.id);
+    return tx.get(refDoc).then(function(d){
+      if (d.exists) throw new Error("already-listed");
+      tx.set(refDoc, doc);
+    });
+  }).then(function(){
+    toast("Listed " + doc.assetName + " for " + fmtCoins(price) + " Coins. You keep 70% of every sale.");
+    if ($("view-shop").classList.contains("active")) renderShop();
+  }).catch(function(e){
+    toast(e && e.message === "already-listed" ? "That asset is already listed — delist it first to change the price." : "Couldn't list that asset right now — try again in a moment.");
+  });
+}
+function buyDevListing68(listingId){
+  if (!S.user) return;
+  if (S.user.guest || !FB.ok){ toast("Sign in to buy dev assets from other players."); return; }
+  if (typeof isBotUid === "function" && isBotUid(S.user.uid)){ toast("Bots can't buy dev assets."); return; }
+  var listing = devFindListing68(listingId);
+  if (!listing){ toast("That listing is gone — it may have just been delisted."); return; }
+  if (listing.sellerUid === S.user.uid){ toast("That's your own listing — delist it from this tab if you want it off the market."); return; }
+  if (devOwnsListingCopy68(listingId)){ toast("You already own this asset — one copy per listing. It's in your Studio Toolbox."); return; }
+  var price = Math.floor(Number(listing.price) || 0);
+  if (S.user.coins < price){ toast("Not enough Coins — you need " + fmtCoins(price) + " Coins for this asset."); return; }
+  if (Array.isArray(S.user.toolbox) && S.user.toolbox.length >= 12){ toast("Your Toolbox is full (12 models) — delete one in Studio to make room, then buy again."); return; }
+  var entry = devToolboxEntry68(listing);
+  if (!entry){ toast("That listing is missing its asset data — nothing was charged."); return; }
+  var paid68 = 0;
+  var saleId = devSaleId68(listingId, S.user.uid);
+  FB.db.runTransaction(function(tx){
+    var listingRef = FB.db.collection("devListings").doc(listingId);
+    var saleRef = FB.db.collection("devSales").doc(saleId);
+    return tx.get(listingRef).then(function(lDoc){
+      if (!lDoc.exists) throw new Error("listing-gone");
+      var l = lDoc.data() || {};
+      if (l.sellerUid === S.user.uid) throw new Error("own-listing");
+      var p = Math.floor(Number(l.price) || 0);
+      if (!(p >= DEV_MIN_PRICE68)) throw new Error("bad-price");
+      return tx.get(saleRef).then(function(sDoc){
+        if (sDoc.exists) throw new Error("already-owned");
+        var buyerRef = FB.db.collection("profiles").doc(S.user.uid);
+        return tx.get(buyerRef).then(function(bDoc){
+          if (!bDoc.exists) throw new Error("profile-missing");
+          var b = bDoc.data() || {};
+          if ((b.coins || 0) < p) throw new Error("not-enough-coins");
+          var bTb = Array.isArray(b.toolbox) ? b.toolbox.slice() : [];
+          if (bTb.length >= 12) throw new Error("toolbox-full");
+          var already = false;
+          bTb.forEach(function(m){ if (m && m.devListingId68 === listingId) already = true; });
+          if (already) throw new Error("already-owned");
+          var sp = devSplit68(p);
+          paid68 = p;
+          var entryTx = devToolboxEntry68(l);
+          if (!entryTx) throw new Error("bad-asset");
+          bTb.push(entryTx);
+          var bSpend = Array.isArray(b.spendLog) ? b.spendLog.slice() : [];
+          bSpend.unshift({ name: "Dev asset: " + (l.assetName || l.assetKind || "asset"), price: p, at: Date.now() });
+          if (bSpend.length > 500) bSpend.length = 500;
+          tx.set(buyerRef, { coins: (b.coins || 0) - p, toolbox: bTb, spendLog: bSpend }, { merge: true });
+          tx.set(saleRef, devSaleDoc68(l, S.user.uid, S.user.name));
+        });
+      });
+    });
+  }).then(function(){
+    var sp2 = devSplit68(paid68);
+    S.user.coins -= paid68;
+    if (!Array.isArray(S.user.toolbox)) S.user.toolbox = [];
+    if (!devOwnsListingCopy68(listingId)) S.user.toolbox.push(entry);
+    if (!Array.isArray(S.user.spendLog)) S.user.spendLog = [];
+    S.user.spendLog.unshift({ name: "Dev asset: " + (listing.assetName || listing.assetKind || "asset"), price: paid68, at: Date.now() });
+    if (S.user.spendLog.length > 500) S.user.spendLog.length = 500;
+    updateCoins(); saveProfile();
+    toast("You bought " + (listing.assetName || "the dev asset") + " for " + fmtCoins(paid68) + " Coins — it's in your Studio Toolbox. The seller keeps 70% (" + fmtCoins(sp2.sellerGets) + " Coins), credited once their client picks up the sale.");
+    if ($("view-shop").classList.contains("active")) renderShop();
+  }).catch(function(e){
+    var m = e && e.message ? e.message : "";
+    if (m === "listing-gone") toast("That listing was just delisted — nothing was charged.");
+    else if (m === "own-listing") toast("That's your own listing — delist it from this tab if you want it off the market.");
+    else if (m === "not-enough-coins") toast("Not enough Coins for this asset — nothing was charged.");
+    else if (m === "already-owned") toast("You already own this asset — one copy per listing. It's in your Studio Toolbox.");
+    else if (m === "toolbox-full") toast("Your Toolbox is full (12 models) — delete one in Studio to make room, then buy again.");
+    else toast("Couldn't complete the purchase — nothing was charged.");
+  });
+}
+function delistDev68(listingId){
+  if (!S.user) return;
+  if (S.user.guest || !FB.ok){ toast("Sign in to manage your listings."); return; }
+  FB.db.runTransaction(function(tx){
+    var ref = FB.db.collection("devListings").doc(listingId);
+    return tx.get(ref).then(function(d){
+      if (!d.exists) throw new Error("listing-gone");
+      if ((d.data() || {}).sellerUid !== S.user.uid) throw new Error("not-your-listing");
+      tx.delete(ref);
+    });
+  }).then(function(){
+    toast("Listing removed — copies already sold stay sold.");
+    if ($("view-shop").classList.contains("active")) renderShop();
+  }).catch(function(e){
+    toast(e && e.message === "listing-gone" ? "That listing is already gone." : "Couldn't remove that listing right now.");
+  });
+}
+function loadDevListings68(){
+  if (!FB.ok){ DEV_LISTINGS_LOADED68 = true; renderDevMarket68(); return; }
+  FB.db.collection("devListings").get().then(function(snap){
+    DEV_LISTINGS68 = snap.docs.map(function(d){ var x = d.data() || {}; x.id = d.id; return x; });
+    DEV_LISTINGS_LOADED68 = true;
+    renderDevMarket68();
+  }).catch(function(){
+    DEV_LISTINGS_LOADED68 = true;
+    renderDevMarket68();
+  });
+}
+/* Build the Dev Marketplace tab button + section in the DOM (mirrors
+   ensureLimitedsTab67 — the Shop's tab buttons and stab-* sections live
+   in the page HTML, so they are created here). Runs before renderShop's
+   tab-toggle / tab-hide loops. */
+function ensureDevMarketTab68(){
+  if (DEV_TAB_BUILT68) return;
+  var madeBtn = document.querySelector('[data-stab="made"]');
+  if (madeBtn && madeBtn.parentNode && !document.querySelector('[data-stab="devmarket"]')){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = madeBtn.className;
+    b.setAttribute("data-stab", "devmarket"); b.textContent = "🛠️ Dev Marketplace";
+    b.addEventListener("click", function(){ S.stab = "devmarket"; renderShop(); });
+    madeBtn.parentNode.insertBefore(b, madeBtn.nextSibling);
+  }
+  var madeSec = $("stab-made");
+  if (madeSec && madeSec.parentNode && !$("stab-devmarket")){
+    var sec = document.createElement("div");
+    sec.id = "stab-devmarket"; sec.className = madeSec.className;
+    sec.hidden = true;
+    madeSec.parentNode.insertBefore(sec, madeSec.nextSibling);
+  }
+  DEV_TAB_BUILT68 = true;
+}
+/* The list form is built ONCE (guarded) so a renderShop rebuild never
+   wipes the seller's typed price / description mid-typing; only the asset
+   select options and the listings below are refreshed on each render. */
+function buildDevListForm68(sec){
+  var head = document.createElement("h3");
+  head.textContent = "Dev Marketplace — scripts & saved models, made by players";
+  sec.appendChild(head);
+  var note = document.createElement("p");
+  note.className = "prof-note"; note.style.margin = "0 0 .5rem";
+  note.textContent = "Real assets from real players only. A script listing includes a platform part the script rides on — insert it from your Studio Toolbox and it runs in your own places. A template listing is a saved model you can drop into any place. The seller keeps 70% of every sale; Blox keeps a 30% platform cut.";
+  sec.appendChild(note);
+  var form = document.createElement("div");
+  form.id = "devListForm68";
+  form.className = "panel";
+  form.style.cssText = "padding:.8rem;margin-bottom:1rem;display:grid;gap:.5rem";
+  var fh = document.createElement("h3");
+  fh.className = "sub-head"; fh.style.margin = "0";
+  fh.textContent = "List one of your assets";
+  form.appendChild(fh);
+  var fNote = document.createElement("p");
+  fNote.className = "prof-note"; fNote.style.margin = "0";
+  fNote.textContent = "Only your own work: a Move / Patrol, Spin or Bounce script from one of your places, or a model you saved in your own Toolbox. One listing per asset.";
+  form.appendChild(fNote);
+  var sel = document.createElement("select");
+  sel.id = "devAssetSel68";
+  sel.setAttribute("aria-label", "Your asset to list");
+  form.appendChild(sel);
+  var nm = document.createElement("input");
+  nm.id = "devAssetName68"; nm.type = "text"; nm.maxLength = 60;
+  nm.placeholder = "Asset name (e.g. Fast Moving Platform)";
+  nm.setAttribute("aria-label", "Asset name");
+  form.appendChild(nm);
+  var ds = document.createElement("input");
+  ds.id = "devAssetDesc68"; ds.type = "text"; ds.maxLength = 120;
+  ds.placeholder = "Description (optional, up to 120 characters)";
+  ds.setAttribute("aria-label", "Asset description");
+  form.appendChild(ds);
+  var pr = document.createElement("input");
+  pr.id = "devAssetPrice68"; pr.type = "number"; pr.min = "10"; pr.max = "1000000"; pr.step = "1";
+  pr.placeholder = "Price in Coins (min 10)";
+  pr.setAttribute("aria-label", "Listing price in Coins");
+  form.appendChild(pr);
+  var lb = document.createElement("button");
+  lb.type = "button"; lb.className = "btn btn-green sm"; lb.textContent = "List asset for sale";
+  lb.addEventListener("click", function(){
+    listDevAsset68($("devAssetSel68").value, $("devAssetName68").value, $("devAssetDesc68").value, $("devAssetPrice68").value);
+  });
+  form.appendChild(lb);
+  sec.appendChild(form);
+  var guestNote = document.createElement("p");
+  guestNote.id = "devGuestNote68";
+  guestNote.className = "prof-note"; guestNote.style.margin = "0 0 .5rem";
+  guestNote.textContent = "Sign in to list your own scripts and templates — guest progress lives on this device only, so other players can't buy from it.";
+  guestNote.hidden = true;
+  sec.appendChild(guestNote);
+  var host = document.createElement("div");
+  host.id = "devListingsHost68";
+  sec.appendChild(host);
+  var foot = document.createElement("p");
+  foot.className = "prof-note"; foot.style.margin = ".8rem 0 0";
+  foot.textContent = "How sales work: Dev Marketplace sales are client-side two-phase transactions, the same pattern as player trades — there is no server-side validation. When you buy, your Coins move first and the sale is recorded; the seller is credited their 70% by their own client when they next sign in. Scripts and templates are digital copies, so there are no stock limits and no serials — one copy per buyer per listing.";
+  sec.appendChild(foot);
+}
+function refreshDevListOptions68(){
+  var sel = $("devAssetSel68");
+  if (!sel || !S.user) return;
+  var cur = sel.value;
+  sel.innerHTML = "";
+  var scripts = devOwnScripts68();
+  var templates = devOwnTemplates68();
+  if (!scripts.length && !templates.length){
+    var none = document.createElement("option");
+    none.value = ""; none.textContent = "No listable assets yet — add a Move, Spin or Bounce script in Studio, or save a model to your Toolbox";
+    sel.appendChild(none);
+  } else {
+    if (scripts.length){
+      var g1 = document.createElement("optgroup"); g1.label = "Your scripts";
+      scripts.forEach(function(o){
+        var op = document.createElement("option");
+        op.value = o.key; op.textContent = "📜 " + o.label + " — in " + o.placeName;
+        g1.appendChild(op);
+      });
+      sel.appendChild(g1);
+    }
+    if (templates.length){
+      var g2 = document.createElement("optgroup"); g2.label = "Your saved templates";
+      templates.forEach(function(o){
+        var op = document.createElement("option");
+        op.value = o.key; op.textContent = "🧩 " + o.label;
+        g2.appendChild(op);
+      });
+      sel.appendChild(g2);
+    }
+  }
+  if (cur) sel.value = cur;
+  var form = $("devListForm68"), gnote = $("devGuestNote68");
+  if (form) form.hidden = !!(S.user && S.user.guest);
+  if (gnote) gnote.hidden = !(S.user && S.user.guest);
+}
+function renderDevMarket68(){
+  var sec = $("stab-devmarket");
+  if (!sec || !S.user) return;
+  if (!DEV_FORM_BUILT68){ buildDevListForm68(sec); DEV_FORM_BUILT68 = true; }
+  refreshDevListOptions68();
+  var host = $("devListingsHost68");
+  if (!host) return;
+  host.innerHTML = "";
+  if (!DEV_LISTINGS_LOADED68){
+    var ld = document.createElement("p");
+    ld.className = "prof-note"; ld.textContent = "Loading listings…";
+    host.appendChild(ld);
+    loadDevListings68();
+    return;
+  }
+  var rows = DEV_LISTINGS68.slice().sort(function(a, b){ return (Number(a.price) || 0) - (Number(b.price) || 0); });
+  if (!rows.length){
+    var em = document.createElement("p");
+    em.className = "empty-note";
+    em.textContent = "No dev assets listed yet — be the first to list one.";
+    host.appendChild(em);
+    return;
+  }
+  rows.forEach(function(l){
+    var card = document.createElement("div");
+    card.className = "shop-card";
+    var kindLabel = l.assetKind === "script" ? ("📜 " + devScriptKindLabel68(l.script ? l.script.action : "")) : "🧩 Saved template";
+    var html = '<span class="art"><span style="font-size:2.3rem;line-height:1.1">' + (l.assetKind === "script" ? "📜" : "🧩") + '</span></span>' +
+      '<span class="nm">' + esc(l.assetName || "Dev asset") + ' <span class="made-tag">DEV</span></span>' +
+      '<span style="color:var(--muted);font-size:.82rem">' + esc(kindLabel) + ' · by ' + esc(l.sellerName || "player") + '</span>';
+    if (l.description) html += '<span style="color:var(--muted);font-size:.82rem">' + esc(l.description) + '</span>';
+    html += '<span class="pr"><span class="coin-ico"></span>' + fmtCoins(Math.floor(Number(l.price) || 0)) + ' Coins</span>';
+    card.innerHTML = html;
+    var mine = l.sellerUid === S.user.uid;
+    if (mine){
+      var cb = document.createElement("button");
+      cb.type = "button"; cb.className = "btn btn-red sm"; cb.textContent = "Delist";
+      cb.addEventListener("click", function(){ delistDev68(l.id); });
+      card.appendChild(cb);
+      var tag = document.createElement("span");
+      tag.style.cssText = "color:var(--muted);font-size:.82rem";
+      tag.textContent = "Your listing — you keep 70% of every sale.";
+      card.appendChild(tag);
+    } else if (devOwnsListingCopy68(l.id)){
+      var ow = document.createElement("span");
+      ow.className = "own-label";
+      ow.textContent = "Owned — in your Studio Toolbox";
+      card.appendChild(ow);
+    } else if (S.user.guest){
+      var gb = document.createElement("button");
+      gb.type = "button"; gb.className = "btn sm"; gb.disabled = true; gb.textContent = "Sign in to buy";
+      card.appendChild(gb);
+    } else {
+      var bb = document.createElement("button");
+      bb.type = "button"; bb.className = "btn btn-green sm";
+      bb.textContent = S.user.coins >= Math.floor(Number(l.price) || 0) ? "Buy · " + fmtCoins(Math.floor(Number(l.price) || 0)) + " Coins" : "Not enough Coins";
+      bb.disabled = S.user.coins < Math.floor(Number(l.price) || 0);
+      if (!bb.disabled) bb.addEventListener("click", function(){ buyDevListing68(l.id); });
+      card.appendChild(bb);
+    }
+    host.appendChild(card);
+  });
+}
+/* ================= .68 W2 — DEV MARKETPLACE — end ================= */
+
 
     /* ================= .32 COIN TRANSACTIONS — begin =================
        A spend-only history for the Coin transactions list. Every Coin
@@ -15004,11 +15706,12 @@ function appendLimitedListSection67(host, u){
       if (applyBloxGrant(S.user)) saveProfile(); /* .24: BLOX / owner email owns everything — keep the arrays complete so every card reads Owned */
       updateCoins();
       ensureLimitedsTab67();
+      ensureDevMarketTab68();
       loadLimitedCounts67();
       document.querySelectorAll("[data-stab]").forEach(function(b){
         b.classList.toggle("active", b.getAttribute("data-stab")===S.stab);
       });
-      ["hats","faces","gear","armory","shirts","pants","tshirts","dresses","accessories","anims","packages","bodies","made","limiteds"].forEach(function(t){ $("stab-"+t).hidden = S.stab !== t; });
+      ["hats","faces","gear","armory","shirts","pants","tshirts","dresses","accessories","anims","packages","bodies","made","limiteds","devmarket"].forEach(function(t){ $("stab-"+t).hidden = S.stab !== t; });
       /* hats — same owned list as the Avatar page */
       var hg = $("shopHatGrid"); hg.innerHTML = "";
       HATS.forEach(function(h){
@@ -15307,6 +16010,7 @@ function appendLimitedListSection67(host, u){
       madeLive36.forEach(function(it){ mg.appendChild(customShopCard(it)); });
       $("shopMadeEmpty").hidden = madeLive36.length > 0;
       renderLimiteds67();
+      renderDevMarket68();
     }
     /* ================= .26 CUSTOM AVATAR ITEMS — designer extras =================
        Jeffery: "make it so your able to make customized avatar items". The Create
@@ -23648,14 +24352,18 @@ function appendLimitedListSection67(host, u){
          be unmissable from the front door (see the staircase in
          buildImpressDad: red-carpet steps + handrail + runner rug) */
       var stairSign49 = labelSprite("⬆ STAIRS", "bedroom · bathroom", true);
-      stairSign49.position.set(15.3, 4.1, -18.8); scene.add(stairSign49);
-      /* .50: upstairs door labels, hung on the HALL side of each gap (the
-         lintel is above eye level, so an unlabelled gap reads as wall),
-         plus a landing sign pointing WEST into the hall. */
-      var bedSign50 = labelSprite("🛏 BEDROOM", "through here", true); bedSign50.position.set(2.9, 7.6, -25.4); scene.add(bedSign50); /* .54: was x 1.4 — inside the bedroom, west of the wall face; the .50 comment says these labels hang on the HALL side of each gap (the bathroom label already does). Now over the gap as seen from the hall. */
-      var bedLabel52 = labelSprite("🛏 BED", "sleep here", true); bedLabel52.position.set(-7, 8.8, -24.4); scene.add(bedLabel52); /* .52 FIX 1: floating BED label over the real bed — the .51 tester never confirmed the bed, so it is labelled now. (.57: over the rotated bed's south pillow, on the door line — the old z -26.5 sat 0.1 off the door gap's north edge and pulled landing players into the jamb.) */
-      var bathSign50 = labelSprite("🛁 BATHROOM", "through here", true); bathSign50.position.set(10.4, 7.6, -21.7); scene.add(bathSign50);
-      var landSign50 = labelSprite("⬅ HALL", "bedroom · bathroom", true); landSign50.position.set(13.2, 7.0, -28.5); scene.add(landSign50); D.upSigns59 = [bedSign50, bedLabel52, bathSign50, landSign50]; /* .59 W2: the 4 upstairs signs belong to the upper story — when it hides (player on the ground floor inside), its signs hide too. */
+      stairSign49.position.set(15.3, 2.9, -18.8); stairSign49.scale.set(0.48, 0.15, 1); scene.add(stairSign49); /* .68 W0: was y 4.1 (1.34 above ground eye 2.76) at 0.24x0.075 (~6% viewport height) — the .67 tester never found it from door / living room / dining area / stairwell in 25 min. Now eye level (0.14 above eye) and 2x size (~12% viewport height). x/z unchanged: still over the stair base (step 0 south face z -19.975, steps x 14.5..17.5). depthTest stays true — no through-wall return (see .59). */
+      /* .68 W0: upstairs door labels hang INSIDE the rooms they name, just
+         past each gap at eye level (upstairs eye 7.0) — the .50 HALL-side
+         hang put BEDROOM/BATHROOM in the hall where they read as hall
+         markers, and the .67 tester could not find the upstairs rooms.
+         Each sign stays visible from the hall through its gap (sightline
+         passes 0.30-0.40 under the lintel, bottom 7.395), plus a landing
+         sign pointing WEST into the hall. */
+      var bedSign50 = labelSprite("🛏 BEDROOM", "through here", true); bedSign50.position.set(0.5, 7.0, -25.4); /* .68 W0: was (2.9, 7.6, -25.4) — hall side, 0.6 above eye. Now 1.25 inside the bedroom (wall face x 1.75) at eye level (7.0), still centred on the door gap (z -26.6..-24.2), so it shows from the hall through the gap (ray passes 0.40 under the lintel). Reverses the .54 move to x 2.9; the .54 "over the gap as seen from the hall" goal is kept — the gap sightline works because the sign is at eye level now. */ scene.add(bedSign50); /* .54: was x 1.4 — inside the bedroom, west of the wall face; the .50 comment says these labels hang on the HALL side of each gap (the bathroom label already does). Now over the gap as seen from the hall. */
+      var bedLabel52 = labelSprite("🛏 BED", "sleep here", true); bedLabel52.position.set(-7, 7.4, -25.4); /* .68 W0: was (-7, 8.8, -24.4) — 1.8 above eye, 0.25 under the ceiling; from a normal hall stance the lintel clipped its centre (ray y 7.450 vs lintel bottom 7.395), so it was invisible through the doorway. Now 0.4 above eye and 0.4 above the mattress top (7.0), centred on the bed AND the door gap (z -25.4), so the hall sightline passes 0.30 under the lintel. */ scene.add(bedLabel52); /* .52 FIX 1: floating BED label over the real bed — the .51 tester never confirmed the bed, so it is labelled now. (.57: over the rotated bed's south pillow, on the door line — the old z -26.5 sat 0.1 off the door gap's north edge and pulled landing players into the jamb.) */
+      var bathSign50 = labelSprite("🛁 BATHROOM", "through here", true); bathSign50.position.set(10.4, 7.0, -19.9); /* .68 W0: was (10.4, 7.6, -21.7) — hall side, 0.6 above eye. Now 0.85 inside the bathroom (wall face z -20.75) at eye level (7.0), still centred on the door gap (x 9.2..11.6), so it shows from the hall through the gap (ray passes 0.40 under the lintel). */ scene.add(bathSign50);
+      var landSign50 = labelSprite("⬅ HALL", "bedroom · bathroom", true); landSign50.position.set(11.0, 7.0, -28.5); /* .68 W0: was (13.2, 7.0, -28.5) — 0.1 from the stairwell-void lip (x 13.3), so a climber stepping west off the top step walked through it. Now 2.3 west, over the open hall floor on the landing-runner line (runner x 4..14.5), visible from the top step and from the hall. */ scene.add(landSign50); D.upSigns59 = [bedSign50, bedLabel52, bathSign50, landSign50]; /* .59 W2: the 4 upstairs signs belong to the upper story — when it hides (player on the ground floor inside), its signs hide too. */
       var laundrySign50 = labelSprite("🧺 LAUNDRY", "washer · dryer", true); laundrySign50.position.set(-13.9, 4.6, -22.4); scene.add(laundrySign50); /* .52 FIX 2: the sign was at (-8.8, 4.6, -25.5) — EAST of the room's east wall, i.e. in the kitchen. It now hangs inside the room, above the shelf, where you see it the moment you walk in. */
       /* .46 play-test fix: avatars in Dad mode stand solidly ON the ground
          with opaque, fully visible legs and feet — scrub any transparency
@@ -27987,8 +28695,8 @@ function appendLimitedListSection67(host, u){
        were REMOVED from the in-game pause menu at Jeffery's request —
        the pause menu is game actions only (Continue / Respawn / Leave).
        A player who wants Messages, Settings, Admin or Log Out leaves
-       the game first and uses the homepage ☰ dropdown (menuDrop), which
-       is untouched. No handlers here open Settings/Admin over a game. */
+       the game first and uses the left sidebar (.68 W3 — the old
+       homepage ☰ dropdown is gone). No handlers here open Settings/Admin over a game. */
     $("btnFs").addEventListener("click", function(){
       var el = $("playWrap");
       if (document.fullscreenElement) document.exitFullscreen();
@@ -35088,8 +35796,6 @@ function appendLimitedListSection67(host, u){
       closeBotCard();
       openChatWith("bot_" + def.name, def.name);
     });
-    $("menuMessages").addEventListener("click", function(){ show("messages"); });
-    $("menuInventory48").addEventListener("click", function(){ closeMenu(); S.ptab = "backpack"; show("profile"); }); /* .48 */
 
     /* ================= Communities =================
        Groups players can join or start, Roblox-groups style. Communities
