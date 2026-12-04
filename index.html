@@ -34,7 +34,7 @@
         --panel:#ffffff; --panel2:#f1f3f5; --card:#ffffff; --panel-2:#f1f3f5;
       }
       /* .70 W3: Dark theme — a scoped variable override, applied by
-         applyTheme70() as body.theme-dark70. Light stays the default.
+         applyTheme70() as body.theme-dark70. Dark is the default now — Light stays as a toggle option.
          Most of the page already reads var(--...) so it flips wholesale;
          the three rules below cover the hard-coded light bits. */
       body.theme-dark70{
@@ -608,8 +608,6 @@
          Admin / Log Out live on the left sidebar now. .35: the homepage ☰
          items (Messages / Settings / Admin / Log Out) were removed from the
          pause menu — game actions only (Continue / Respawn / Leave). */
-      .pause-menu{ padding:0; }
-      .pause-menu .pause-card{ width:100%; height:100%; max-width:none; border-radius:0; border-left:0; border-right:0; overflow-y:auto; display:flex; flex-direction:column; justify-content:center; }
       /* 4) Profile card: the full inventory is a scrollable list inside
          the card, same pick-cards as the profile page. */
       .player-inv{ max-height:240px; overflow-y:auto; text-align:left; margin-top:.9rem; padding-right:.2rem; }
@@ -1117,11 +1115,12 @@
       @media (max-width:700px){ .w3-search-bar{ flex-direction:column; } .w3-search-bar input, .w3-search-bar select{ width:100%; } }
     </style>
   </head>
-  <body>
+  <body class="theme-dark70">
     <!-- ======================= AUTH ======================= -->
     <section id="view-auth" class="view active">
       <div class="auth-wrap">
-        <div class="auth-card">
+        <p class="empty-note" id="authLoading77">Loading Blox…</p>
+        <div class="auth-card" id="authCard77" hidden>
           <div class="logo-mark big" aria-hidden="true"></div>
           <h1>BLOX</h1>
           <p class="sub">Play games. Build games. Earn every coin.</p>
@@ -1160,7 +1159,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.76</p>
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.77</p>
         </div>
       </div>
     </section>
@@ -1276,22 +1275,32 @@
           <div class="game-row" id="recoRow62"></div>
           <p class="empty-note" id="recoEmpty62" hidden>Like or favorite a game to get personal picks.</p>
 
-          <div class="section-head"><h2>Popular games</h2><p>Most liked first <button class="btn btn-blue sm" id="btnDiscover62" type="button">See all in Discover →</button></p></div>
+          <div class="section-head"><h2>Popular This Week</h2><p>Most plays + likes in the last 7 days <button class="btn btn-blue sm" id="btnDiscover62" type="button">See all in Discover →</button></p></div>
           <div class="game-row" id="popularRow"></div>
+          <p class="w3-note" id="popularWeekNote77">Counting this week's plays…</p>
+          <p class="empty-note" id="popularEmpty77" hidden>No plays recorded this week yet — play a game and it will show up here. Plays only count from this update onward.</p>
 
           <div class="section-head"><h2>Trending</h2><p>Most likes per day since release</p></div>
           <div class="game-row" id="trendingRow62"></div>
           <p class="empty-note" id="trendingEmpty62" hidden>No trending games yet.</p>
 
-          <div class="section-head"><h2>Most Played</h2><p>Your most-played games, ranked by your play counts</p></div>
+          <div class="section-head"><h2>Your most played</h2><p>Your most-played games, ranked by your play counts</p></div>
           <div class="game-row" id="mostPlayedRow62"></div>
           <p class="empty-note" id="mostPlayedEmpty62" hidden>No plays yet — your most-played games will appear here.</p>
+          <div class="section-head"><h2>Most played by everyone</h2><p>Platform-wide plays, all signed-in players</p></div>
+          <div class="game-row" id="mostPlayedAllRow77"></div>
+          <p class="w3-note" id="mostPlayedAllNote77">Loading platform plays…</p>
+          <p class="empty-note" id="mostPlayedAllEmpty77" hidden>No platform plays recorded yet.</p>
+
+          <div class="section-head"><h2>Because You Played</h2><p id="becauseSub77">Games like the ones you play most</p></div>
+          <div class="game-row" id="becauseRow77"></div>
+          <p class="empty-note" id="becauseEmpty77" hidden>Play a game and recommendations based on it will show up here.</p>
 
           <div class="section-head"><h2>Recently Updated</h2><p>Newest updates first</p></div>
           <div class="game-row" id="updatedRow62"></div>
           <p class="empty-note" id="updatedEmpty62" hidden>No games yet.</p>
 
-          <div class="section-head"><h2>New Releases</h2><p>Newest games first</p></div>
+          <div class="section-head"><h2>New Experiences</h2><p>Newest games first</p></div>
           <div class="game-row" id="newRow62"></div>
           <p class="empty-note" id="newEmpty62" hidden>No games yet.</p>
 
@@ -1304,7 +1313,7 @@
           <p class="empty-note" id="friendsPlayEmpty62" hidden>No friend play data yet — it shows up once your friends play and their profiles load.</p>
           <p class="w3-note" id="friendsPlayNote62"></p>
 
-          <div class="section-head"><h2>Featured Developers</h2><p>Real authors, with their real game counts</p></div>
+          <div class="section-head"><h2>Featured Creators</h2><p>Real authors, with their real game counts</p></div>
           <div class="w3-dev-grid" id="devsRow62"></div>
           <p class="empty-note" id="devsEmpty62" hidden>No developers yet.</p>
 
@@ -1924,7 +1933,7 @@
       <div id="notifyHost70"></div>
     </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.76</span></footer>
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.77</span></footer>
     </div>
 
     <!-- ======================= EDITOR ======================= -->
@@ -2825,8 +2834,8 @@
         <div id="setNotifList" style="display:grid;gap:.45rem;text-align:left"></div>
         <div class="cr-label">🌙 Theme</div>
         <div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap">
-          <button class="btn sm" id="btnThemeToggle" type="button">🌙 Theme: Light</button>
-          <span class="prof-note" style="margin:0;text-align:left">Light is the default. Dark flips the whole page to a dark palette. Saved to your profile (guests: this device).</span>
+          <button class="btn sm" id="btnThemeToggle" type="button">☀️ Theme: Dark</button>
+          <span class="prof-note" style="margin:0;text-align:left">Dark is the default. Light flips the whole page to a light palette. Saved to your profile (guests: this device).</span>
         </div>
         <div class="cr-label">💾 Save Code — move your progress between Blox links</div>
         <p style="text-align:left">Browsers don't share saved data between different websites, so guest progress lives on this device, on this link. Copy a Save Code (or a carry link) to move it to another Blox link — importing <b>merges</b>: your own code keeps the higher Coin balance (never doubled), a different player's code adds Coins, items, passes and badges combine, stats keep the best. Signed in? The code merges into your online account too.</p>
@@ -2984,7 +2993,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.76"; /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
+    window.BLOX_VERSION = "2026-11-30.77"; /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
        .49 Dad fixes (from the .47 live play-test): the staircase is unmissable now (red-carpet steps, handrail, runner rug, glowing newel, floating STAIRS sign), the laundry doorway is widened to 2.8 with the washer + dryer facing it, and the camera raises over furniture / fades occluders / only hides the avatar inside-the-head close instead of filling the screen with wall.
        .49 99 Nights fixes: bot rescues are paced (player finds a site first, or one bot rescue per day from day 2), rescued children's tags say HOME SAFE, holding E by a pine chops it down (with the chop prompt + progress), chop power respects axe/class again, owls are repelled by firelight, and the 99 Nights byline reads BLOX on the card and the detail page alike.
        .49 Blade Ball fixes (from the .48 live play-test): the block window is widened and a block pressed while the ball closes in stays live until it arrives (deflect verified end-to-end), the Block READY pill is a real clickable button on desktop, a player elimination no longer ends the round — in Solo Practice the round ends there and the eliminated player returns to the lobby instead of auto-starting the next round; the winner is named in chat + banner with +10 Coins to the winning player/team.
@@ -7089,7 +7098,7 @@
       ];
       var dailyJobs = null; /* {date:"YYYY-MM-DD", jobs:[...]} — refreshed at local midnight by refreshDaily69 */
       var _mergeNote69 = null; /* one-time merge-overflow note {n,v}, toasted once on next mount69 */
-      var SHOP = [{key:"medkit",n:"Medkit",i:"✚",p:60,fn:function(){ stashPush69({n:"Medkit",i:"✚",v:40}); }},{key:"ammo",n:"Ammo Box (+24)",i:"▦",p:45,fn:function(){ gear.ammoBonus += 24; stashPush69({n:"Ammo Box",i:"▦",v:30}); }},{key:"suppressor",n:"Suppressor — pistol shots much quieter",i:"🔇",p:220,once:"suppressor",fn:function(){ gear.suppressor = true; }},{key:"rifle",n:"Rifle — high damage, very loud",i:"🔫",p:320,once:"rifle",fn:function(){ gear.rifle = true; }},{key:"vest",n:"Plated Vest — 30% less damage",i:"🦺",p:260,once:"armor",fn:function(){ gear.armor = true; }},{key:"medkit3",n:"Medkit x3 bundle",i:"🧰",p:150,fn:function(){ gear.medkits += 3; }}];
+      var SHOP = [{key:"medkit",n:"Medkit",i:"✚",p:60,fn:function(){ stashPush69({n:"Medkit",i:"✚",v:40}); }},{key:"ammo",n:"Ammo Box (+24)",i:"▦",p:45,fn:function(){ gear.ammoBonus += 24; stashPush69({n:"Ammo Box",i:"▦",v:30}); }},{key:"suppressor",n:"Suppressor — pistol shots much quieter",i:"🔇",p:220,once:"suppressor",fn:function(){ gear.suppressor = true; }},{key:"rifle",n:"Rifle — high damage, very loud",i:"🔫",p:320,once:"rifle",fn:function(){ gear.rifle = true; }},{key:"vest",n:"Plated Vest — 30% less damage",i:"🦺",p:260,once:"armor",fn:function(){ gear.armor = true; }},{key:"medkit3",n:"Medkit x3 bundle",i:"🧰",p:150,fn:function(){ gear.medkits += 3; }},{key:"morphine",n:"Morphine",i:"💉",p:100,fn:function(){ stashPush69({n:"Morphine",i:"💉",v:80}); }}];
       function syncGear69(){
         if (!gear.up) gear.up = {stash:0,medbay:0,garage:0,bench:0,vault:0,armory:0};
         var u = gear.up;
@@ -7129,7 +7138,7 @@
          overflowExitArmed72 are session-only (raid-end exit handshake). */
       var traderStock = null, pendingOverflow72 = [], overflowFromRaid72 = false, overflowExitArmed72 = false;
       var TRADERS = [{id:"mara", name:"Mara", tag:"Medical", best:"medical"}, {id:"dex", name:"Dex", tag:"Weapons", best:"weapon"}, {id:"finn", name:"Old Finn", tag:"Garage & Gear", best:"gear"}];
-      var TRADER_POOLS = {mara:["medkit", "medkit3"], dex:["rifle", "suppressor", "ammo"], finn:["vest", "ammo", "medkit"]};
+      var TRADER_POOLS = {mara:["medkit", "medkit3", "morphine"], dex:["rifle", "suppressor", "ammo"], finn:["vest", "ammo", "medkit"]};
       var BEST69 = {medical:"mara", weapon:"dex", gear:"finn"};
       var WORST69 = {medical:"dex", weapon:"finn", gear:"dex"};
       var DEFAULT_STOCK69 = {mara:["medkit", "medkit3"], dex:["rifle", "suppressor"], finn:["vest", "ammo"]};
@@ -7155,10 +7164,15 @@
         for (var i = 0; i < SHOP.length; i++){ if (SHOP[i].key === k) return SHOP[i]; }
         return null;
       }
-      function pickStock69(pool){
+      function pickStock69(pool, current){
         var a = pool.slice();
         for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
-        return a.slice(0, 2);
+        var pick = a.slice(0, 2);
+        /* .77 P5: rotation must be VISIBLE — a pure shuffle repeats the current pair 1/3 of the time per trader (Mara could never change at all with a 2-item pool). If the shuffle lands on the same SET as the current stock, swap in the one pool item not currently stocked (pool is 3, stock is 2, so exactly one is out). */
+        if (current && current.length === 2 && current.indexOf(pick[0]) >= 0 && current.indexOf(pick[1]) >= 0){
+          for (var k = 0; k < a.length; k++){ if (current.indexOf(a[k]) < 0){ pick[1] = a[k]; break; } }
+        }
+        return pick;
       }
       function defaultTraderStock69(){
         return {mara:DEFAULT_STOCK69.mara.slice(), dex:DEFAULT_STOCK69.dex.slice(), finn:DEFAULT_STOCK69.finn.slice()};
@@ -7177,7 +7191,7 @@
         });
         return out;
       }
-      function rotateTraderStock69(){ traderStock = {mara:pickStock69(TRADER_POOLS.mara), dex:pickStock69(TRADER_POOLS.dex), finn:pickStock69(TRADER_POOLS.finn)}; save69(); }
+      function rotateTraderStock69(){ traderStock = {mara:pickStock69(TRADER_POOLS.mara, traderStock && traderStock.mara), dex:pickStock69(TRADER_POOLS.dex, traderStock && traderStock.dex), finn:pickStock69(TRADER_POOLS.finn, traderStock && traderStock.finn)}; save69(); }
       function stashCap69(){ return 18 + ((gear && typeof gear.stashBonus === "number") ? gear.stashBonus : 0); }
       function stashPush69(it){
         if (stash.length < stashCap69()){ stash.push(it); return true; }
@@ -8041,7 +8055,7 @@
       var EXTRACT_DWELL = 2.2;        /* seconds inside the flare, same as 2D */
       var INTERACT_R = 4.5;           /* .72 F1: was 2.4 — the player collision-stops 1.39 studs from a crate centre, leaving ~1 stud of slack, and the prompt never appeared live; 4.5 still keeps crates distinct (no crate is within 6 studs of a car, and CAR_NEAR_R 3.0 keeps Drive priority). */
       var CAR_NEAR_R = 3.5;           /* .73 F2: was 3.0 — now matches the car enter radius (CAR_ENTER_R71 3.5), so the "E — Drive" prompt shows across the whole range where an E tap actually enters */           /* studs: car wins E over a crate inside this */
-      var FLARE_R = 3.0;              /* studs: 2D r:52px = 2.6, rounded up for forgiveness */
+      var FLARE_R = 5.0;              /* .77 P6: align with the extraction trigger radius (flare.r = 5) */
       var RAID_TIME = 360;            /* seconds, same as 2D */
       var MAP_W = 130, MAP_H = 95;    /* studs: 2600/20 x 1900/20 */
       var MINIMAP_W = 148, MINIMAP_H = 110; /* px, same size as the 2D minimap */
@@ -8167,11 +8181,26 @@
         }
         return best;
       }
+      function carEdgeDist71(car, px, pz){
+        /* .77 P3: distance to the car's nearest edge point (oriented box),
+           not its center — a rear approach sits ~2.7 from center straight-on
+           but sqrt(2.7^2 + dz^2) diagonally, so it failed the 3.5 enter
+           radius unless dead straight-on while the sides (~1.6) always
+           worked. Same (sin a, cos a) forward convention and
+           CAR_HALF_W71/CAR_HALF_L71 extents as carHitsWall71. */
+        var a = car.a || 0;
+        var dx = px - car.x, dz = pz - car.z;
+        var lx = dx * Math.cos(a) - dz * Math.sin(a);
+        var lz = dx * Math.sin(a) + dz * Math.cos(a);
+        var qx = Math.max(-CAR_HALF_W71, Math.min(CAR_HALF_W71, lx));
+        var qz = Math.max(-CAR_HALF_L71, Math.min(CAR_HALF_L71, lz));
+        return Math.hypot(lx - qx, lz - qz);
+      }
       function nearestCarDist71(){
         var h = H(); if (!h || !h.cars || !h.cars.length) return Infinity;
         var px = P.px, pz = P.pz, best = Infinity;
         for (var i = 0; i < h.cars.length; i++){
-          var d = d2(px, pz, h.cars[i].x, h.cars[i].z);
+          var d = carEdgeDist71(h.cars[i], px, pz); /* .77 P3: nearest-point metric, not center distance */
           if (d < best) best = d;
         }
         return best;
@@ -8279,8 +8308,11 @@
           setPrompt71("Extracting — stay in the green flare"); /* .73 B7: visible in-disc state while the dwell channel runs (this prompt + the dwell bar above) */
           if (h.extractT >= EXTRACT_DWELL) winRaid71("extracted");
         } else {
-          h.extractT = 0;
-          if (dwell) dwell.hidden = true;
+          /* .77 P6: forgiving dwell — banked time decays at 2x instead of resetting to 0 the instant the player steps out, so bobbing at the flare's edge no longer wipes 2.2s of progress; the bar stays visible while within r+1. Trigger radius (5) and dwell (2.2s) unchanged. */
+          h.extractT = Math.max(0, (h.extractT || 0) - dt * 2);
+          if (dwell) dwell.hidden = !(dFlare73 < h.flare.r + 1);
+          if (dwellFill) dwellFill.style.width = Math.min(100, h.extractT / EXTRACT_DWELL * 100) + "%";
+          if (dwellText) dwellText.textContent = "Extracting… " + Math.max(0, EXTRACT_DWELL - h.extractT).toFixed(1) + "s";
           if (dFlare73 < h.flare.r + 6) setPrompt71("Stand in the green flare to extract"); /* .73 B7: near-flare prompt — tickLoot71 already set this frame's prompt, so only the near-flare case overrides it here; walking away restores the normal prompt next frame */
         }
       }
@@ -9782,7 +9814,7 @@
         var best = null, bd = CAR_ENTER_R71;
         for (var i = 0; i < P.hush71.cars.length; i++){
           var c = P.hush71.cars[i];
-          var d = Math.hypot(c.x - P.px, c.z - P.pz);
+          var d = carEdgeDist71(c, P.px, P.pz); /* .77 P3: nearest-point metric, not center distance */
           if (d < bd){ bd = d; best = c; }
         }
         return best;
@@ -9912,6 +9944,9 @@
         if (moved71) car.blocked71 = false;
         else if (gLv71 > 0){ car.speed = car.speed * 0.25 * gLv71; car.blocked71 = false; /* .72 W1/W5 Garage "tougher": keeps 25% of speed per level on a wall hit instead of stopping dead, and stays free to push/slide along the wall */ }
         else { car.speed = 0; car.blocked71 = true; /* fully blocked — stop dead, never wedge */ }
+        /* .77 P9: clamp the car inside the HUSH map (130x95) — same void as the player clamp; uses the length half-extent on both axes so the whole car stays inside at any heading. */
+        car.x = Math.max(CAR_HALF_L71, Math.min(WORLD71.w - CAR_HALF_L71, car.x));
+        car.z = Math.max(CAR_HALF_L71, Math.min(WORLD71.h - CAR_HALF_L71, car.z));
         h.driveDist = (h.driveDist || 0) + Math.abs(car.speed) * dt;
         /* Pin the player in the driver's seat — playLoop's avatar sync
            (after the per-mode updates) copies P.px/P.pz/P.py onto the mesh,
@@ -10086,6 +10121,7 @@
       hideToast();
       if (!opts.test && game.id){
         recordLastPlayed62(game.id);
+        recordWeeklyPlay77(game.id); /* .77 W2: dated play event for Popular This Week */
         var playsNow = gameStat(game.id, "plays", 1);
         if (!GAME_BADGES[game.id]) earnBadge(game.id, "first-play");
         if (playsNow >= 3 && !GAME_BADGES[game.id]) earnBadge(game.id, "regular");
@@ -10316,12 +10352,12 @@
       body:"classic", bodyParts:{ head:"classic", torso:"classic", armL:"classic", armR:"classic", legL:"classic", legR:"classic" },
       ownedBodies:["classic"], ownedHairs:["bacon"], outfits:[null, null, null, null, null], avatarHeight:1,
         places:[], beaten:{}, earnedTotal:0, creatorEarned:0, salesLog:[], spendLog:[], tradeLog:[], blockedUids:[], appliedTrades67:[], pendingTrades67:[], devSalesCredited68:[],
-        gamePasses:{}, unlockedGames:{}, gameBadges:{}, achievementsClaimed:{}, likedGames:[], favGames:[], eventsRsvp:[], gameStats:{},
+        gamePasses:{}, unlockedGames:{}, gameBadges:{}, achievementsClaimed:{}, likedGames:[], likedAt77:{}, favGames:[], eventsRsvp:[], gameStats:{},
         lastDailyDay:"", dailyStreak:0, lastClaim66:"", /* .62 W3: daily visit streak; .66 W1: lastClaim66 is the last UTC claim date ("YYYY-MM-DD", "" = never claimed) */
         following:[], /* .52 A2: UIDs I follow — followers are DERIVED (fetchFollowers52), not stored */
         inventory48:["inv-knife","inv-axe"], hotbar48:["combat_knife","battle_axe"],
         stealEgg: defaultStealEgg(), bloxburg: defaultBloxburg(), garden: defaultGarden(), playing:null, sfxOn:true, musicOn:true, toolbox:[],
-        bio:"", msgFrom:"everyone", friendReqFrom:"everyone", theme70:"light",
+        bio:"", msgFrom:"everyone", friendReqFrom:"everyone", theme70:"dark",
         notifPrefs70:{ friendRequests:true, tradeOffers:true, dailyReward:true, events:true, achievements:true }
       };
     }
@@ -10356,7 +10392,7 @@
       if (typeof u.bio !== "string") u.bio = "";
       if (u.msgFrom !== "everyone" && u.msgFrom !== "friends" && u.msgFrom !== "nobody") u.msgFrom = "everyone";
       if (u.friendReqFrom !== "everyone" && u.friendReqFrom !== "nobody") u.friendReqFrom = "everyone";
-      if (u.theme70 !== "light" && u.theme70 !== "dark") u.theme70 = "light";
+      if (u.theme70 !== "light" && u.theme70 !== "dark") u.theme70 = "dark";
       if (!u.notifPrefs70 || typeof u.notifPrefs70 !== "object") u.notifPrefs70 = {};
       ["friendRequests","tradeOffers","dailyReward","events","achievements"].forEach(function(k){ if (u.notifPrefs70[k] !== false) u.notifPrefs70[k] = true; });
       if (!u.shirt) u.shirt = "none";
@@ -10448,6 +10484,7 @@
       /* .52 A2: no u.followers default — followers are derived from the
          array-contains query (fetchFollowers52), never stored on the doc. */
       if (!u.gameStats || typeof u.gameStats !== "object") u.gameStats = {};
+      if (!u.likedAt77 || typeof u.likedAt77 !== "object") u.likedAt77 = {};
       /* .62 W3: daily visit streak — lastDailyDay is "YYYY-MM-DD" (todayStr),
          dailyStreak counts consecutive visit days. .66 W1: claiming pays real
          Coins (claimDaily66); lastClaim66 is the last UTC claim date. */
@@ -10599,13 +10636,13 @@
         gamePasses: u.gamePasses || {}, unlockedGames: u.unlockedGames || {}, gameBadges: u.gameBadges || {}, achievementsClaimed: u.achievementsClaimed || {},
         ownedLimiteds67: Array.isArray(u.ownedLimiteds67) ? u.ownedLimiteds67.slice(0, 100) : [], /* .67 W2 */
         inventory48: u.inventory48 || [], hotbar48: u.hotbar48 || [], /* .48 */
-        likedGames: u.likedGames || [], favGames: u.favGames || [], eventsRsvp: Array.isArray(u.eventsRsvp) ? u.eventsRsvp.slice() : [], gameStats: u.gameStats || {},
+        likedGames: u.likedGames || [], likedAt77: u.likedAt77 || {}, favGames: u.favGames || [], eventsRsvp: Array.isArray(u.eventsRsvp) ? u.eventsRsvp.slice() : [], gameStats: u.gameStats || {},
         lastDailyDay: u.lastDailyDay || "", dailyStreak: u.dailyStreak || 0, lastClaim66: u.lastClaim66 || "", /* .62 W3; .66 W1 */
         limitedSalesCredited67: Array.isArray(u.limitedSalesCredited67) ? u.limitedSalesCredited67.slice(-100) : [], /* .67 W3: credited resale-sale ids (mirrors creditedSales slice(-100)) */
         devSalesCredited68: Array.isArray(u.devSalesCredited68) ? u.devSalesCredited68.slice(-100) : [], /* .68 W2: credited dev-sale ids (mirrors limitedSalesCredited67 slice(-100)) */
         following: (u.following || []).slice(0, 1000), /* .52 A2: followers NOT persisted — derived via fetchFollowers52 */
         stealEgg: u.stealEgg || null, bloxburg: u.bloxburg || null, garden: u.garden || null, hush69: u.hush69 || null, sfxOn: u.sfxOn !== false, musicOn: u.musicOn !== false, /* .70 W3: musicOn was never persisted — the toggle reset to On on every reload */
-        bio: typeof u.bio === "string" ? u.bio.slice(0, 140) : "", msgFrom: u.msgFrom || "everyone", friendReqFrom: u.friendReqFrom || "everyone", theme70: u.theme70 || "light",
+        bio: typeof u.bio === "string" ? u.bio.slice(0, 140) : "", msgFrom: u.msgFrom || "everyone", friendReqFrom: u.friendReqFrom || "everyone", theme70: u.theme70 || "dark",
         notifPrefs70: u.notifPrefs70 || { friendRequests:true, tradeOffers:true, dailyReward:true, events:true, achievements:true },
         toolbox: Array.isArray(u.toolbox) ? u.toolbox.slice(0, 12) : [],
         outfitRepair42: !!u.outfitRepair42,
@@ -10665,6 +10702,7 @@
       u.limitedSalesCredited67 = Array.isArray(data.limitedSalesCredited67) ? data.limitedSalesCredited67.filter(function(x){ return typeof x === "string"; }) : []; /* .67 W3: credited resale-sale ids */
       u.devSalesCredited68 = Array.isArray(data.devSalesCredited68) ? data.devSalesCredited68.filter(function(x){ return typeof x === "string"; }) : []; /* .68 W2: credited dev-sale ids */
       if (data.gameStats && typeof data.gameStats === "object") u.gameStats = data.gameStats;
+      if (data.likedAt77 && typeof data.likedAt77 === "object") u.likedAt77 = data.likedAt77;
       if (data.stealEgg && typeof data.stealEgg === "object") u.stealEgg = data.stealEgg;
       if (data.bloxburg && typeof data.bloxburg === "object") u.bloxburg = data.bloxburg;
       if (data.garden && typeof data.garden === "object") u.garden = data.garden;
@@ -10676,7 +10714,7 @@
       if (typeof data.bio === "string") u.bio = data.bio.slice(0, 140);
       if (data.msgFrom === "friends" || data.msgFrom === "nobody") u.msgFrom = data.msgFrom;
       if (data.friendReqFrom === "nobody") u.friendReqFrom = data.friendReqFrom;
-      if (data.theme70 === "dark") u.theme70 = data.theme70;
+      if (data.theme70 === "dark" || data.theme70 === "light") u.theme70 = data.theme70; /* .77 W1: an explicit light choice survives sign-in — the default is dark, the choice is the user's */
       if (data.notifPrefs70 && typeof data.notifPrefs70 === "object") u.notifPrefs70 = data.notifPrefs70;
       u.playing = (data.playing && typeof data.playing === "object") ? data.playing : null;
       u.places = S.user && S.user.uid === uid_ ? S.user.places : [];
@@ -11588,6 +11626,8 @@
         toast("Log in or sign up to do that — it only takes a moment.");
         view = "auth";
       }
+      /* .77 P17: never show the login card before auth resolves — the card starts hidden (authCard77) and is only revealed here, i.e. on a real show("auth") after boot/auth has settled. The loading note (authLoading77) covers the server-forced profile read instead. */
+      if (view === "auth"){ var al77 = $("authLoading77"); if (al77) al77.hidden = true; var ac77 = $("authCard77"); if (ac77) ac77.hidden = false; }
       VIEWS.forEach(function(v){ $("view-"+v).classList.toggle("active", v===view); });
       $("appShell").hidden = (view==="auth" || view==="editor" || view==="play"); /* .36: the notice page lives in the shell like every other view — the redirect above is what locks a timed-banned user onto it */
       if (view==="modnotice" && typeof renderModNotice36 === "function") renderModNotice36();
@@ -11741,6 +11781,7 @@
       if (re && !reco.list.length) re.textContent = "Like or favorite a game to get personal picks.";
       fillRow62("discRecentRow62", recentlyPlayed62(), { limit: 8, emptyId: "discRecentEmpty62" });
       renderDiscResults62();
+      loadPlatform77(false); /* .77 W2: per-card counts on Discover cards */
     }
     function renderDiscResults62(){
       var row = $("discResults62");
@@ -11794,6 +11835,7 @@
       });
       var empty = $("gamesEmpty62"); if (empty) empty.hidden = shown > 0;
       var count = $("gamesCount62"); if (count) count.textContent = shown + " of " + list.length + " games";
+      loadPlatform77(false); /* .77 W2: per-card counts on Games cards */
     }
     /* .66 W2: Events — WEEKLY RECURRING platform events with real
        next-occurrence dates computed live from the calendar (never
@@ -12405,8 +12447,8 @@ function renderTradeLists67(host){
   var incoming = TRADE67.incoming || [], outgoing = TRADE67.outgoing || [];
   var pendIn = incoming.filter(function(t){ return t.status === "pending"; });
   var hIn = document.createElement("div");
-  var badge = "<span id=\"tradeInBadge67\" style=\"display:inline-block;min-width:1.4rem;text-align:center;background:#e5484d;color:#fff;border-radius:999px;padding:.05rem .45rem;font-size:.85rem\">" + pendIn.length + "</span>";
-  hIn.innerHTML = "<h3>📥 Incoming offers " + badge + "</h3>" +
+  var badge = "<span id=\"tradeInBadge67\" style=\"display:inline-block;min-width:1.4rem;text-align:center;background:#e5484d;color:#fff;border-radius:999px;padding:.05rem .45rem;font-size:.85rem\">" + incoming.length + "</span>";
+  hIn.innerHTML = "<h3>📥 Incoming offers " + badge + " <span style=\"font-size:.85rem;color:var(--muted)\">(" + pendIn.length + " waiting)</span></h3>" +
     (S.user.guest ? "<p class=\"empty-note\">Guests can't receive offers — nobody can address a guest account. Sign in to be offered trades.</p>" : "") +
     (incoming.length ? "" : "<p class=\"empty-note\">No offers for you yet — when another player offers you a trade, it shows up here.</p>");
   incoming.forEach(function(t){
@@ -12417,7 +12459,7 @@ function renderTradeLists67(host){
   host.appendChild(hIn);
   var hOut = document.createElement("div");
   var pendOut = outgoing.filter(function(t){ return t.status === "pending"; });
-  hOut.innerHTML = "<h3>📤 Offers you sent (" + pendOut.length + " waiting)</h3>" +
+  hOut.innerHTML = "<h3>📤 Offers you sent (" + outgoing.length + " total, " + pendOut.length + " waiting)</h3>" +
     (outgoing.length ? "" : "<p class=\"empty-note\">You haven't sent any offers yet.</p>");
   outgoing.forEach(function(t){
     var d2 = document.createElement("div");
@@ -12450,9 +12492,13 @@ function renderTradeHistory67(host){
   var h = "<h3>📜 Trade history</h3>";
   if (!log.length){ h += "<p class=\"empty-note\">No trades yet — finished, declined, cancelled, expired and failed trades are listed here (last 20).</p>"; }
   log.forEach(function(e){
+    var st = (e.status || "").toLowerCase();
+    var sub = (st === "completed" || !st)
+      ? "You gave: " + esc(tradeListNames67(e.giveItems)) + (e.giveCoins > 0 ? " + 🪙 " + esc(fmtCoins(e.giveCoins)) : "") +
+        "<br>You got: " + esc(tradeListNames67(e.getItems)) + (e.getCoins > 0 ? " + 🪙 " + esc(fmtCoins(e.getCoins)) : "")
+      : esc(st.charAt(0).toUpperCase() + st.slice(1)) + " — nothing moved";
     h += "<div class=\"egg-row\"><div class=\"grow\"><div class=\"nm\">" + esc(lbSafeName62(e.partnerName || "A player")) + " · " + esc(tradeDate67(e.at)) + " · " + esc(e.status || "") + "</div>" +
-      "<div class=\"sub\">You gave: " + esc(tradeListNames67(e.giveItems)) + (e.giveCoins > 0 ? " + 🪙 " + esc(fmtCoins(e.giveCoins)) : "") +
-      "<br>You got: " + esc(tradeListNames67(e.getItems)) + (e.getCoins > 0 ? " + 🪙 " + esc(fmtCoins(e.getCoins)) : "") + "</div></div></div>";
+      "<div class=\"sub\">" + sub + "</div></div></div>";
   });
   sec.innerHTML = h;
   host.appendChild(sec);
@@ -14288,6 +14334,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
         $("userDot").textContent = S.user.name.charAt(0).toUpperCase();
         $("userDot").style.background = S.user.colors.torso;
       }
+      paintNotifyBadges70(); /* .77 P11: repaint both badges whenever the shell chrome syncs */
     }
     /* The PC app sets window.BLOX_IS_APP — no point offering the download inside it */
     function applyDownloadVisibility(){
@@ -14365,7 +14412,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       return S.user.notifPrefs70[type] !== false;
     }
     function applyTheme70(){
-      var t = "light";
+      var t = "dark";
       try {
         if (S.user && S.user.theme70) t = S.user.theme70;
         else { var saved = null; try { saved = localStorage.getItem(THEME70_KEY); } catch(e){} if (saved === "dark" || saved === "light") t = saved; }
@@ -14797,6 +14844,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       S.user = u;
       resetTradeState67(); /* .70 D10: never show the previous account's "Trading with …" form */
       clearSearchState72(); /* .72 F9: a fresh sign-in starts with empty searches + default filters */
+      clearNotifyState77(); /* .77 P11: a fresh sign-in starts with zero notifications */
       applyTheme70(); /* .70 W3: the signed-in profile's theme applies on sign-in */
       noteOwnerName(u);
       S.browsing = false;
@@ -14914,6 +14962,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       S.user = u;
       resetTradeState67(); /* .70 D10: a guest session starts with an empty trade composer */
       clearSearchState72(); /* .72 F9: a guest session starts with empty searches + default filters */
+      clearNotifyState77(); /* .77 P11: a guest has no notifications — never the previous account's */
       S.browsing = false;
       seedCustomItems();
       syncTopBar();
@@ -14957,6 +15006,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       detachListeners();
       resetTradeState67(); /* .70 D10: the next account starts with an empty trade composer */
       clearSearchState72(); /* .72 F9: the next account starts with empty searches + default filters */
+      clearNotifyState77(); /* .77 P11 */
       S.user = null; S.browsing = false;
       syncTopBar();
       show("auth");
@@ -15236,8 +15286,11 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
         Object.keys(g.gameStats[gid] || {}).forEach(function(k){
           var gv = g.gameStats[gid][k], uv = u.gameStats[gid][k];
           if (typeof gv === "number") u.gameStats[gid][k] = Math.max(typeof uv === "number" ? uv : 0, gv);
+          else if (k === "playsByDay77" && gv && typeof gv === "object"){ u.gameStats[gid].playsByDay77 = u.gameStats[gid].playsByDay77 || {}; Object.keys(gv).forEach(function(d){ u.gameStats[gid].playsByDay77[d] = Math.max(0, (u.gameStats[gid].playsByDay77[d] || 0) + (gv[d] || 0)); }); } /* .77 W2: dated plays merge per day */
         });
       });
+      if (g.theme70 === "dark" || g.theme70 === "light") u.theme70 = g.theme70; /* .77 W1: guest theme survives sign-in */
+      if (g.likedAt77 && typeof g.likedAt77 === "object"){ u.likedAt77 = u.likedAt77 || {}; Object.keys(g.likedAt77).forEach(function(gid){ if (!u.likedAt77[gid] || (g.likedAt77[gid] || 0) > u.likedAt77[gid]) u.likedAt77[gid] = g.likedAt77[gid]; }); } /* .77 W2: like dates merge, later timestamp wins */
       var tbSeen = {};
       (u.toolbox || []).forEach(function(t){ if (t && t.id) tbSeen[t.id] = true; });
       (g.toolbox || []).forEach(function(t){ if (t && t.id && !tbSeen[t.id]){ (u.toolbox = u.toolbox || []).push(t); tbSeen[t.id] = true; } });
@@ -15510,6 +15563,10 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
            skinTone), which the live doc's fields replace wholesale. */
         var staleLocal = localCopyIsStale(goodDocLooksReal(fresh), liveMs, LOCAL_DOC_UPDATE_MS, LOCAL_FROM_CACHE);
         if (sigOf(S.user) !== lastSavedSig && !staleLocal){ saveProfileNow(); return; } /* .25 NEVER RESET, gated by .29: local has unsaved changes and the server doc is NOT newer — keep local and re-save it */
+        /* .77 P15: never let an adopted (possibly pre-claim) snapshot move the daily fields backwards — the later claim date and the higher streak win, same rule as the guest->account merge (mergeSaveDataInto). Without this, a stale snapshot adopted after a claim resurrects "Last claim: never" on the Home summary, and the next save re-persists the claim-less profile. */
+        if (typeof S.user.lastClaim66 === "string" && S.user.lastClaim66 !== "" && (typeof fresh.lastClaim66 !== "string" || S.user.lastClaim66 > fresh.lastClaim66)) fresh.lastClaim66 = S.user.lastClaim66;
+        if (typeof S.user.lastDailyDay === "string" && S.user.lastDailyDay !== "" && (typeof fresh.lastDailyDay !== "string" || S.user.lastDailyDay > fresh.lastDailyDay)) fresh.lastDailyDay = S.user.lastDailyDay;
+        if ((S.user.dailyStreak || 0) > (fresh.dailyStreak || 0)) fresh.dailyStreak = S.user.dailyStreak;
         fresh.places = S.user.places;
         S.user = fresh;
         LOCAL_FROM_CACHE = false; /* the live doc is adopted — local is no longer a cache copy */
@@ -15523,6 +15580,8 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
         syncTopBar(); updateCoins();
         if ($("view-avatar").classList.contains("active")) renderAvatar();
         if ($("view-profile").classList.contains("active")) renderProfile();
+        if ($("view-home").classList.contains("active")) renderDailySummary69();
+        if ($("view-daily69") && $("view-daily69").classList.contains("active")) renderDailyPage69();
       }, function(){}));
       /* autosave — catches every local change (avatar, wardrobe, stats) */
       listeners.push(function(){});
@@ -15667,6 +15726,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       hideToast(); /* .70 D7: no toast from the old session may greet the login page */
       resetTradeState67(); /* .70 D10: the next account starts with an empty trade composer */
       clearSearchState72(); /* .72 F9: the next account starts with empty searches + default filters */
+      clearNotifyState77(); /* .77 P11 */
       S.user = null; $("authPass").value = "";
       if (FB.ok) FB.auth.signOut().catch(function(){});
       syncTopBar();
@@ -16850,6 +16910,8 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       ensureShopFields(S.user);
       var gid = gameIdOf(S.detailGame), i = S.user.likedGames.indexOf(gid);
       if (i >= 0) S.user.likedGames.splice(i, 1); else S.user.likedGames.push(gid);
+      if (!S.user.likedAt77 || typeof S.user.likedAt77 !== "object") S.user.likedAt77 = {};
+      if (i >= 0) delete S.user.likedAt77[gid]; else S.user.likedAt77[gid] = Date.now(); /* .77 W2: like date feeds Popular This Week */
       if (S.detailGame.ownerUid && S.detailGame.ownerUid === S.user.uid){ S.detailGame.likes = Math.max(0, (S.detailGame.likes||0) + (i >= 0 ? -1 : 1)); savePlace(S.detailGame); }
       saveProfile(); renderGameDetail();
     });
@@ -16869,7 +16931,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       var gd2 = gameDates(game);
       var price50 = gamePrice(game);
       var locked50 = price50 > 0 && !canPlayGame(game);
-      var meta = '<span>▶ ' + fmtPlays66(publicPlays67(game)) + '</span><span>♥ ' + fmtLikes66(likeCount66(game)) + '</span>' + (gd2.updated ? '<span>↻ Updated ' + fmtGameDate(gd2.updated) + '</span>' : '') + (price50 > 0 ? '<span>🪙 ' + fmtCoins(price50) + ' Coins to play' + (locked50 ? '' : ' · ✓ Unlocked') + '</span>' : '');
+      var meta = '<span data-plays77="' + gameIdOf(game) + '">▶ ' + fmtPlays66(publicPlaysTotal77(game)) + '</span><span data-now77="' + gameIdOf(game) + '"></span><span>♥ ' + fmtLikes66(likeCount66(game)) + '</span>' + (gd2.updated ? '<span>↻ Updated ' + fmtGameDate(gd2.updated) + '</span>' : '') + (price50 > 0 ? '<span>🪙 ' + fmtCoins(price50) + ' Coins to play' + (locked50 ? '' : ' · ✓ Unlocked') + '</span>' : '');
       el.innerHTML = '<span class="thumb">' + thumbHTML(game, kind) + '</span>' +
         '<div class="card-body"><h3>' + esc(game.name) + '</h3>' +
         '<div class="byline">by ' + gameAuthorHTML(game) + '</div>' +
@@ -16916,7 +16978,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       return d;
     }
     /* Your own profile strip, right at the top of the homepage above the
-       Popular games: your avatar picture, your name and your Coins. Tap
+       Popular This Week: your avatar picture, your name and your Coins. Tap
        it to open your Profile page. Signed-out browsers get a log-in
        prompt in the same spot instead. */
     function renderHomeProfile(){
@@ -17255,6 +17317,155 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       var gid = gameIdOf(game);
       return Math.max((game && game.plays) || 0, playsOf62(gid));
     }
+    /* .77 W2: platform-wide play totals + weekly window, shared by Popular
+       This Week, the global Most Played board, Because You Played and the
+       per-card counts. One cached profiles scan (5-min TTL, limit 1000);
+       totals are signed-in players only — guest plays never reach
+       Firestore, so the UI says so where it matters. No new collection,
+       no rules change. */
+    var PLATFORM77_CACHE = { at: 0, total: {}, week: {}, weekLikes: {}, now: {} };
+    var PLATFORM77_TTL = 5 * 60 * 1000;
+    var PLATFORM77_LOADING = false;
+    function loadPlatform77(force){
+      if (PLATFORM77_LOADING) return;
+      if (!force && PLATFORM77_CACHE.at && Date.now() - PLATFORM77_CACHE.at < PLATFORM77_TTL) return;
+      if (typeof FB === "undefined" || !FB.db || !FB.ok) return;
+      PLATFORM77_LOADING = true;
+      try {
+        FB.db.collection("profiles").limit(1000).get().then(function(snap){
+          var total = {}, week = {}, weekLikes = {}, now = {};
+          var weekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
+          (snap.docs || []).forEach(function(d){
+            var dd = d.data() || {};
+            var gs = dd.gameStats || {};
+            Object.keys(gs).forEach(function(gid){
+              var st = gs[gid] || {};
+              if (typeof st.plays === "number" && st.plays > 0) total[gid] = (total[gid] || 0) + st.plays;
+              var pb = st.playsByDay77 || {};
+              Object.keys(pb).forEach(function(day){
+                var ms = Date.parse(day + "T00:00:00Z");
+                if (ms && ms >= weekAgo - 24 * 60 * 60 * 1000) week[gid] = (week[gid] || 0) + (pb[day] || 0);
+              });
+            });
+            var la = dd.likedAt77 || {};
+            Object.keys(la).forEach(function(gid){ if ((la[gid] || 0) >= weekAgo) weekLikes[gid] = (weekLikes[gid] || 0) + 1; });
+            var pl = dd.playing;
+            if (pl && typeof pl === "object" && pl.gameId){
+              var upd = tsToMillis(pl.updatedAt);
+              if (upd && Date.now() - upd <= PLAYING_FRESH_MS) now[pl.gameId] = (now[pl.gameId] || 0) + 1;
+            }
+          });
+          PLATFORM77_CACHE = { at: Date.now(), total: total, week: week, weekLikes: weekLikes, now: now };
+          PLATFORM77_LOADING = false;
+          paintCardCounts77();
+          if ($("view-home") && $("view-home").classList.contains("active")){ renderPopularWeek77(); renderGlobalMostPlayed77(); renderBecause77(); }
+        }).catch(function(){ PLATFORM77_LOADING = false; });
+      } catch(e){ PLATFORM77_LOADING = false; }
+    }
+    function weekScore77(gid){
+      return (PLATFORM77_CACHE.week[gid] || 0) + (PLATFORM77_CACHE.weekLikes[gid] || 0);
+    }
+    function publicPlaysTotal77(game){
+      var gid = gameIdOf(game);
+      if (PLATFORM77_CACHE.at && PLATFORM77_CACHE.total[gid]) return PLATFORM77_CACHE.total[gid];
+      return publicPlays67(game);
+    }
+    function byWeek77(a, b){
+      var d = weekScore77(gameIdOf(b)) - weekScore77(gameIdOf(a));
+      if (d) return d;
+      return byLikes62(a, b);
+    }
+    function paintCardCounts77(){
+      var plays = document.querySelectorAll("[data-plays77]");
+      for (var i = 0; i < plays.length; i++){
+        var gid = plays[i].getAttribute("data-plays77");
+        var n = PLATFORM77_CACHE.total[gid];
+        if (typeof n === "number") plays[i].textContent = "▶ " + fmtPlays66(n);
+      }
+      var nows = document.querySelectorAll("[data-now77]");
+      for (var j = 0; j < nows.length; j++){
+        var gid2 = nows[j].getAttribute("data-now77");
+        var n2 = PLATFORM77_CACHE.now[gid2] || 0;
+        nows[j].textContent = n2 > 0 ? "• " + n2 + " playing now" : "";
+      }
+    }
+    function recordWeeklyPlay77(gid){
+      if (!S.user || !gid) return;
+      ensureShopFields(S.user);
+      if (!S.user.gameStats[gid]) S.user.gameStats[gid] = {};
+      var st = S.user.gameStats[gid];
+      if (!st.playsByDay77 || typeof st.playsByDay77 !== "object") st.playsByDay77 = {};
+      var day = utcDayStr66(new Date());
+      st.playsByDay77[day] = (st.playsByDay77[day] || 0) + 1;
+      var cutoff = Date.now() - 8 * 24 * 60 * 60 * 1000;
+      Object.keys(st.playsByDay77).forEach(function(d){
+        var ms = Date.parse(d + "T00:00:00Z");
+        if (!ms || ms < cutoff) delete st.playsByDay77[d];
+      });
+      saveProfile();
+    }
+    function renderPopularWeek77(){
+      var row = $("popularRow");
+      if (!row) return;
+      var note = $("popularWeekNote77");
+      var empty = $("popularEmpty77");
+      if (!PLATFORM77_CACHE.at){
+        row.innerHTML = "";
+        if (note) note.textContent = "Counting this week's plays…";
+        if (empty) empty.hidden = true;
+        return;
+      }
+      var list = allGames62().filter(function(g){ return weekScore77(gameIdOf(g)) > 0; }).sort(byWeek77).slice(0, 8);
+      if (note) note.textContent = "Plays + likes in the last 7 days, across all signed-in players.";
+      fillRow62("popularRow", list, { limit: 8, emptyId: "popularEmpty77" });
+    }
+    function renderGlobalMostPlayed77(){
+      var row = $("mostPlayedAllRow77");
+      if (!row) return;
+      var note = $("mostPlayedAllNote77");
+      var empty = $("mostPlayedAllEmpty77");
+      if (!PLATFORM77_CACHE.at){
+        row.innerHTML = "";
+        if (note) note.textContent = "Loading platform plays…";
+        if (empty) empty.hidden = true;
+        return;
+      }
+      var list = allGames62().filter(function(g){ return (PLATFORM77_CACHE.total[gameIdOf(g)] || 0) > 0; }).sort(function(a, b){
+        var d = (PLATFORM77_CACHE.total[gameIdOf(b)] || 0) - (PLATFORM77_CACHE.total[gameIdOf(a)] || 0);
+        if (d) return d;
+        return byLikes62(a, b);
+      }).slice(0, 8);
+      if (note) note.textContent = "Platform-wide plays, all signed-in players.";
+      fillRow62("mostPlayedAllRow77", list, { limit: 8, emptyId: "mostPlayedAllEmpty77" });
+    }
+    function becauseYouPlayed77(limit){
+      var seeds = allGames62().filter(function(g){ return playsOf62(gameIdOf(g)) > 0; }).sort(function(a, b){
+        var d = playsOf62(gameIdOf(b)) - playsOf62(gameIdOf(a));
+        if (d) return d;
+        return lastPlayed62(gameIdOf(b)) - lastPlayed62(gameIdOf(a));
+      }).slice(0, 3);
+      if (!seeds.length) return { list: [], seeds: [] };
+      var signal = {};
+      seeds.forEach(function(g){ catsForGame62(g).forEach(function(c){ signal[c] = (signal[c] || 0) + 1; }); });
+      var seedIds = {};
+      seeds.forEach(function(g){ seedIds[gameIdOf(g)] = true; });
+      var pool = allGames62().filter(function(g){ return !seedIds[gameIdOf(g)]; }).sort(function(a, b){
+        var sa = 0, sb = 0;
+        catsForGame62(a).forEach(function(c){ sa += signal[c] || 0; });
+        catsForGame62(b).forEach(function(c){ sb += signal[c] || 0; });
+        if (sb !== sa) return sb - sa;
+        return byLikes62(a, b);
+      });
+      return { list: pool.slice(0, limit || 8), seeds: seeds };
+    }
+    function renderBecause77(){
+      var row = $("becauseRow77");
+      if (!row) return;
+      var res = becauseYouPlayed77(8);
+      var sub = $("becauseSub77");
+      if (sub) sub.textContent = res.seeds.length ? "Because you played " + res.seeds.map(function(g){ return g.name; }).join(", ") : "Games like the ones you play most";
+      fillRow62("becauseRow77", res.list, { limit: 8, emptyId: "becauseEmpty77" });
+    }
     function isFav62(gid){ return !!(S.user && S.user.favGames && S.user.favGames.indexOf(gid) >= 0); }
     function isLiked62(gid){ return !!(S.user && S.user.likedGames && S.user.likedGames.indexOf(gid) >= 0); }
     function recentlyPlayed62(){
@@ -17456,7 +17667,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       });
       return out.slice(0, 8);
     }
-    /* Featured Developers: real authors of all games on Blox (built-ins +
+    /* Featured Creators: real authors of all games on Blox (built-ins +
        published), grouped by author key so jeffloftin11 / BLOX count as
        one author, with their real game counts. */
     function featuredDevs62(){
@@ -17616,29 +17827,32 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
     }
     function renderHome(){
       /* .53: the homepage subtitle counts the live games — the static HTML
-         still said "Eight worlds" with 20 games on the page. Derived from
-         BUILTIN_GAMES at render time, so it stays right when games are
-         added or removed. */
+         still said "Eight worlds" with 20 games on the page. .77 P14: count
+         the same set Discover / the Games view count — built-ins PLUS
+         published player games (allGames62), not BUILTIN_GAMES alone (21),
+         so Home and Discover agree. PLACES_ALL loads async; the places
+         snapshot listener re-renders Home when it lands, so this corrects
+         itself from 21 to the full count. */
       var sub53 = document.querySelector(".greet p");
-      if (sub53) sub53.textContent = BUILTIN_GAMES.length + (BUILTIN_GAMES.length === 1 ? " game" : " games") + " to play, and a studio to build your own.";
+      var total62 = allGames62().length;
+      if (sub53) sub53.textContent = total62 + (total62 === 1 ? " game" : " games") + " to play, and a studio to build your own.";
       renderStatusBanners();
       renderHomeProfile();
       bindHomeStatic62();
       touchDaily62();
       var all62 = allGames62();
+      loadPlatform77(false); /* .77 W2: platform totals for Popular This Week, the global board, Because You Played + per-card counts */
       /* .62 W3 — personalized rows, all from stored data (see the W3 block
-         header for the basis of each section). Popular is ranked by likes:
-         built-in plays are 0 in the shipped data and only ever increment
-         in memory, so a plays sort is meaningless until launches persist. */
+         header for the basis of each section). Popular This Week (.77 W2) is
+         ranked by plays + likes in the last 7 days, across all signed-in
+         players; the old all-time likes sort lives on Discover's Popular tab. */
       fillRow62("continueRow62", recentlyPlayed62(), { limit: 8, emptyId: "continueEmpty62" });
       fillRow62("favRow62", all62.filter(function(g){ return isFav62(gameIdOf(g)); }), { limit: 8, emptyId: "favEmpty62" });
       var reco62 = recommended62(8);
       fillRow62("recoRow62", reco62.list, { limit: 8, emptyId: "recoEmpty62" });
       var recoSub62 = $("recoSub62");
       if (recoSub62) recoSub62.textContent = reco62.personal ? "Based on games you liked, favorited and played" : "Most-liked games — like or favorite a game to get personal picks";
-      var row = $("popularRow");
-      row.innerHTML = "";
-      dedupeGames(BUILTIN_GAMES.slice().sort(byLikes62)).slice(0, 8).forEach(function(g){ row.appendChild(gameCard(g, g.id, { fav: true })); });
+      renderPopularWeek77(); /* .77 W2: Popular This Week — real weekly window, not relabelled all-time */
       fillRow62("trendingRow62", all62.slice().sort(byTrend62), { limit: 8, emptyId: "trendingEmpty62" });
       var mine62 = all62.filter(function(g){ return playsOf62(gameIdOf(g)) > 0; }).sort(function(a, b){
         var d = playsOf62(gameIdOf(b)) - playsOf62(gameIdOf(a));
@@ -17646,6 +17860,8 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
         return byLikes62(a, b);
       });
       fillRow62("mostPlayedRow62", mine62, { limit: 8, emptyId: "mostPlayedEmpty62" });
+      renderGlobalMostPlayed77(); /* .77 W2: global most-played board */
+      renderBecause77(); /* .77 W2: Because You Played */
       fillRow62("updatedRow62", all62.slice().sort(byUpdated62), { limit: 8, emptyId: "updatedEmpty62" });
       fillRow62("newRow62", all62.slice().sort(byCreated62), { limit: 8, emptyId: "newEmpty62" });
       fillRow62("featuredRow62", featured62(), { limit: 8, emptyId: "featuredEmpty62" });
@@ -20583,7 +20799,8 @@ function renderDevMarketPage69(){
       LIMITED_COUNTS_AT67 = now;
       LIMITEDS67.forEach(function(item){
         FB.db.collection("limitedCounters").doc(item.id).get().then(function(doc){
-          if (doc.exists && doc.data() && typeof doc.data().sold === "number") LIMITED_SOLD67[item.id] = Math.max(0, Math.floor(doc.data().sold));
+          /* .77 P18: never let a load LOWER a locally-known sold count — a .get() issued before a buy can resolve after buyLimited67's optimistic set and resurrect the pre-buy count ("99 of 100" after buying #2). Server counts only ever raise it (real sales by others still land). */
+          if (doc.exists && doc.data() && typeof doc.data().sold === "number") LIMITED_SOLD67[item.id] = Math.max(LIMITED_SOLD67[item.id] || 0, Math.max(0, Math.floor(doc.data().sold)));
           if (S.stab === "limiteds") renderLimiteds67();
         }).catch(function(){ /* counter unreadable — keep showing full supply honestly */ });
       });
@@ -25131,6 +25348,7 @@ function renderDevMarketPage69(){
       if (!P.test && !(BOT_GREET_LAST54[game.id] && Date.now() - BOT_GREET_LAST54[game.id] < 60000)) P.botGreet54 = { waited: 0, delay: 1.5, done: false };
       if (!P.test && game.id && game.mode !== "hush"){ /* .71 W2: HUSH books its own launch in hushStart71 (deploy) — the tail must not count the same raid twice. */
         recordLastPlayed62(game.id); /* .62 W3: Continue Playing / Recently Played recency — real launch time only, never test launches */
+        recordWeeklyPlay77(game.id); /* .77 W2: dated play event for Popular This Week */
         var playsNow = gameStat(game.id, "plays", 1);
         if (!GAME_BADGES[game.id]) earnBadge(game.id, "first-play");
         if (playsNow >= 3 && !GAME_BADGES[game.id]) earnBadge(game.id, "regular");
@@ -25147,7 +25365,7 @@ function renderDevMarketPage69(){
       $("pauseMenu").hidden = true;
       $("chatLog").innerHTML = "";
       setChatHidden32(false); /* .32: a fresh game starts with chat shown */
-      chatSys("Welcome to " + game.name + "! WASD or arrows to move, Space to jump, Shift to sprint. Esc opens the menu.");
+      chatSys("Welcome to " + game.name + "! WASD to move, arrows to look, I/O to zoom, Space to jump, Shift to sprint. Esc opens the menu.");
       if (game.mode !== "hush" && !(game.mode === "bladeball" && typeof BLADE_SEL48 !== "undefined" && BLADE_SEL48.mode === "solo")) chatSys("maya, leo, zara and tom are practice bots — they hang out here so the world never feels empty."); /* .55 W1: not in Solo Practice — no bots hang out there. .71 W2: not in HUSH either — no practice bots spawn there. */
       chatSys("🖱️ Hold right-click to lock the mouse and look a full 360° — release the button to let go.");
       if (opts.joinedFriend) chatSys("🎮 You joined " + opts.joinedFriend + "'s server — " + serversFor(game)[srvIdx].name + " in " + game.name + ".");
@@ -25957,7 +26175,7 @@ function renderDevMarketPage69(){
         if (P && P.arena && !P.paused){ P.arena.firing = true; if (P.arena.cool <= 0) tryShoot(); }
         if (P && P.mm && !P.paused && e.pointerType === "mouse"){ P.mm.firing = true; mmAttack(); }
         if (P && P.rivals && !P.paused && e.pointerType === "mouse"){ P.rivals.firing = true; if (P.rivals.cool <= 0) rivalsTryShoot(); }
-        if (P && P.hush71 && !P.paused && e.pointerType === "mouse" && typeof HUSH71 !== "undefined"){ P.hush71._shootArm71 = true; } /* .72 F4: arm, don't fire — a drag-orbit starts with the same pointerdown as a shot; firing here + tickCombat71's hold-fire shot 11x in one drag (raid 2 ended 0/0 ammo). The shot fires on a clean pointerup (below) only. */
+        if (P && P.hush71 && !P.paused && typeof HUSH71 !== "undefined"){ P.hush71._shootArm71 = true; } /* .72 F4: arm, don't fire — a drag-orbit starts with the same pointerdown as a shot; firing here + tickCombat71's hold-fire shot 11x in one drag (raid 2 ended 0/0 ammo). The shot fires on a clean pointerup (below) only. .77 P2: touch taps arm too — a touch tap on a crate never reached the loot check before. */
         /* .50: REMOVED the .48 canvas-click block — every look-drag (the
            way you turn the camera) fired bladeBlock(), which set
            blockCd = 0.9 and started a 0.55s window that decayed before
@@ -25988,9 +26206,7 @@ function renderDevMarketPage69(){
         tapMoved = Math.max(tapMoved, Math.hypot(e.clientX - tapX, e.clientY - tapY));
         if (P && P.hush71 && tapMoved > 6) P.hush71._shootArm71 = false; /* .72 F4: a drag past the click threshold (6px, the engine's own click definition) disarms the shot — dragging the camera must never fire. */
         P.yaw -= (e.clientX - lx) * 0.005;
-        P.pitch = Math.max(-0.9, Math.min(1.2, P.pitch + (e.clientY - ly) * 0.004));
-        if (P && P.hush71) P.pitch = Math.max(-0.45, Math.min(0.85, P.pitch)); /* .72 F4: HUSH drags only — the global clamp allows 1.2 (69 deg top-down) and -0.9 (ankle-height lens); in HUSH's narrow streets the resolver then falls back to the py+5 steep overhead and the view goes top-down/black until the player walks. */
-        if (P && P.dad) P.pitch = Math.max(-0.45, Math.min(0.85, P.pitch)); /* .73 F4: Dad drags get the same [-0.45, 0.85] clamp as HUSH — Dad had no clamp at all, so its drags used the global [-0.9, 1.2] extremes. Clamp only; yaw untouched. */
+        P.pitch = Math.max(-0.2, Math.min(0.6, P.pitch + (e.clientY - ly) * 0.004)); /* .77 P1: ONE shared third-person band [-0.2, 0.6] at all three look inputs — the old [-0.9, 1.2] global + [-0.45, 0.85] HUSH/Dad clamps still allowed 49-69 deg top-down and ankle-level views, which is why .72/.73/.76 passed the gates and failed live. 0.6 is 34 deg down, below camResolve53's own 0.7 steep gate; -0.2 keeps cos(pitch) >= 0.98 so the camera holds its requested distance. No per-mode re-clamp: this band is tighter than both old mode bands on both ends. */
         lx = e.clientX; ly = e.clientY;
       };
       canvas.onpointerup = canvas.onpointercancel = function(e){
@@ -26072,8 +26288,7 @@ function renderDevMarketPage69(){
     document.addEventListener("mousemove", function(e){
       if (!P || !P.pointerLocked || P.paused) return;
       P.yaw -= (e.movementX || 0) * 0.0026;
-      P.pitch = Math.max(-1.4, Math.min(1.4, P.pitch + (e.movementY || 0) * 0.0022));
-      if (P.hush71 || P.dad) P.pitch = Math.max(-0.45, Math.min(0.85, P.pitch)); /* .73 F4: pointer-lock mouse look had NO mode clamp (only the ±1.4 above), and right-mouse hold requests pointer lock — so pitch still went top-down AND to ground level live in HUSH, and Dad had no clamp anywhere. Same [-0.45, 0.85] clamp as the drag handler; yaw untouched, camera never flipped. */
+      P.pitch = Math.max(-0.2, Math.min(0.6, P.pitch + (e.movementY || 0) * 0.0022)); /* .77 P1: same shared [-0.2, 0.6] band as the drag / arrow look — see the drag handler. */
     });
     /* Your own speech bubble: the same text box the bots and the other
        real players get, floating over YOUR avatar for a few seconds when
@@ -27588,6 +27803,8 @@ function renderDevMarketPage69(){
         } else if (axis === "x"){ var exx = partExtents(p); P.px = amt > 0 ? p.x - exx.hx - 0.39 : p.x + exx.hx + 0.39; }
         else { var exz = partExtents(p); P.pz = amt > 0 ? p.z - exz.hz - 0.39 : p.z + exz.hz + 0.39; }
       }
+      /* .77 P9: clamp the player inside the HUSH map (130x95) — the boundary walls have colliders, but exitCar71 can drop the player past them and moveAxis's push-out then shoves them further out; without this the player walks off the map edge into the void. Gated on P.hush71 (moveAxis is shared — other games have larger maps). Runs every moveAxis call, incl. the per-frame gravity moveAxis("y"), so it self-heals. */
+      if (P.hush71){ P.px = Math.max(0.39, Math.min(129.61, P.px)); P.pz = Math.max(0.39, Math.min(94.61, P.pz)); }
     }
     function doRespawn(force){
       if (!P) return;
@@ -27700,9 +27917,7 @@ function renderDevMarketPage69(){
           if (keys["ArrowRight"]) P.yaw -= 2.1 * dt;
           if (keys["ArrowUp"] || keys["ArrowDown"]){
             var dp76 = (keys["ArrowDown"] ? 1 : -1) * 1.7 * dt;
-            P.pitch = Math.max(-0.9, Math.min(1.2, P.pitch + dp76));
-            if (P.hush71) P.pitch = Math.max(-0.45, Math.min(0.85, P.pitch));
-            if (P.dad) P.pitch = Math.max(-0.45, Math.min(0.85, P.pitch));
+            P.pitch = Math.max(-0.2, Math.min(0.6, P.pitch + dp76)); /* .77 P1: same shared [-0.2, 0.6] band as the drag / pointer-lock look — see the drag handler. */
           }
         }
         f += -joyVec.y; s += joyVec.x;
@@ -27810,7 +28025,7 @@ function renderDevMarketPage69(){
       if (P.arena && !P.paused) updateArena(dt);
       if (P.mm && !P.paused) updateMM(dt);
       if (P.disaster && !P.paused) updateDisaster(dt);
-      if (P.respawnWait > 0){
+      if (!P.paused && P.respawnWait > 0){ /* .77 P8: the respawn wait is simulation — it must not tick down while paused */
         P.respawnWait -= dt;
         if (P.respawnWait <= 0){ P.respawnWait = 0; doRespawn(true); }
       }
@@ -33984,6 +34199,8 @@ function renderDevMarketPage69(){
     function leavePlay(){
       hideToast(); /* .58 W3: leaving must not carry a toast into the next game */
       if (!P) return;
+      /* .77 P10: leaving a raid early counts the raid — route it through settle (won=false) like death/timeout, so raids++, kills/jobs settle and trader stock rotates once. The HUSH modal is closed synchronously so it can't linger over Home. */
+      if (P.hush71 && (P.hush71.state === "playing" || P.hush71.state === "raid") && !P.hush71._settled71 && typeof HUSH71 !== "undefined" && typeof HUSH71.loseRaid === "function"){ try { HUSH71.loseRaid("Left the raid early"); } catch(e){} var hm71 = $("hush69-modal"); if (hm71) hm71.classList.remove("open"); }
       /* .53: clear the first-person viewmodel on leaving — hide it and
          detach it from the camera so nothing of the session's gun can
          leak into the next game (a fresh P / camera is built per game,
@@ -37820,6 +38037,10 @@ function renderDevMarketPage69(){
         if (posEl) posEl.textContent = "Position " + p.x + ", " + p.y + ", " + p.z;
         var rotEl = $("selRot");
         if (rotEl) rotEl.textContent = "Rotation " + Math.round(p.rot || 0) + "°";
+        /* .77 P16: value sync only — the X/Y/Z spinbuttons are built by the full render, so a light (nudge/drag) refresh left them stale. */
+        var px77 = $("selPX"); if (px77) px77.value = p.x;
+        var py77 = $("selPY"); if (py77) py77.value = p.y;
+        var pz77 = $("selPZ"); if (pz77) pz77.value = p.z;
         return;
       }
       panel.innerHTML =
@@ -40707,6 +40928,14 @@ function renderDevMarketPage69(){
       var bell70 = $("notifyBellBadge70");
       if (bell70){ bell70.textContent = label; bell70.hidden = (n === 0); }
     }
+    function clearNotifyState77(){
+      /* .77 P11: account boundary — drop the previous account's rows + dedupe claims so a guest (or the next account) can never paint them, then repaint immediately (the old cache sat on the badges until the first snapshot landed). Clearing NOTIFY_SEEN70 is safe: doc ids embed the uid, and writes are idempotent .set()s. */
+      NOTIFY_CACHE70 = [];
+      NOTIFY_SEEN70 = {};
+      NOTIFY_LOADED70 = false;
+      NOTIFY_OWNER71 = null;
+      paintNotifyBadges70();
+    }
     function notifyIcon70(type){
       if (type === "friend_request") return "👥";
       if (type === "friend_accepted") return "🤝";
@@ -40767,6 +40996,7 @@ function renderDevMarketPage69(){
       NOTIFY_SEEN70 = {};
       NOTIFY_LOADED70 = false;
       NOTIFY_OWNER71 = null;
+      paintNotifyBadges70(); /* .77 P11: the reset above used to leave the old count painted until the first snapshot landed */
       var db = FB.db;
       /* my inbox — the live source for the badge + Inbox view */
       listeners.push(db.collection("notifications").where("uid", "==", myUid).onSnapshot(function(snap){
@@ -42686,6 +42916,7 @@ function renderDevMarketPage69(){
         if (!fbUser){
           if (!bootDone && resumeGuest44()){ bootDone = true; return; }
           detachListeners();
+          clearNotifyState77(); /* .77 P11: covers sign-outs that bypass btnLogout (passkey sign-out, account deletion) via the auth-state callback */
           S.user = null; S.browsing = false;
           syncTopBar();
           show("auth");
