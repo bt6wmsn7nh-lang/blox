@@ -432,6 +432,64 @@
 
       /* ---------- Play ---------- */
       .play-wrap{ position:fixed; inset:0; z-index:100; background:#000; }
+      /* .69 W0: HUSH — every selector scoped under #hush69-root so no HUSH
+         class (.card/.btn/.tab/.slot/.bar/.hud/.touch) can restyle Blox. */
+      #hush69-root{ --bg:#0b0e0a; --panel:#141812; --panel2:#1a1f16; --line:#2e3626; --ink:#e8e6d9; --muted:#9aa08f; --amber:#e8b33a; --amber2:#c9931f; --red:#e5483a; --green:#7bc47a; --olive:#8a9a5b; --radius:10px; position:absolute; inset:0; z-index:20; overflow:auto; background:var(--bg); color:var(--ink); font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif; text-align:left; }
+      #hush69-root *{ box-sizing:border-box; }
+      #hush69-root button, #hush69-root select, #hush69-root input{ min-height:40px; }
+      #hush69-root button{ cursor:pointer; }
+      #hush69-root .topbar{ display:flex; justify-content:space-between; align-items:center; padding:14px 18px; border-bottom:1px solid var(--line); background:#0e110c; position:sticky; top:0; z-index:20; }
+      #hush69-root .logo{ font-weight:900; letter-spacing:.18em; font-size:28px; }
+      #hush69-root .logo span{ color:var(--amber); }
+      #hush69-root .sub{ font-size:11px; letter-spacing:.22em; color:var(--muted); text-transform:uppercase; }
+      #hush69-root .pill{ display:inline-flex; gap:8px; align-items:center; background:var(--panel2); border:1px solid var(--line); padding:6px 10px; border-radius:999px; font-size:13px; }
+      #hush69-root .layout{ max-width:1180px; margin:0 auto; padding:18px; }
+      #hush69-root .hero{ display:grid; grid-template-columns:1.2fr .8fr; gap:16px; }
+      @media(max-width:800px){ #hush69-root .hero{ grid-template-columns:1fr; } }
+      #hush69-root .card{ background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px; }
+      #hush69-root .card h2{ margin:0 0 8px; font-size:20px; }
+      #hush69-root .card p{ color:var(--muted); line-height:1.5; font-size:14px; }
+      #hush69-root h1{ font-size:42px; line-height:.95; margin:6px 0 10px; letter-spacing:-.02em; }
+      #hush69-root h1 em{ color:var(--amber); font-style:normal; }
+      #hush69-root .btn{ background:var(--amber); color:#111; border:0; padding:11px 16px; border-radius:8px; font-weight:800; letter-spacing:.04em; }
+      #hush69-root .btn.secondary{ background:#22281c; color:var(--ink); border:1px solid var(--line); }
+      #hush69-root .btn.danger{ background:var(--red); color:#fff; }
+      #hush69-root .btn:disabled{ opacity:.45; cursor:not-allowed; }
+      #hush69-root .tabs{ display:flex; gap:8px; flex-wrap:wrap; margin:16px 0; }
+      #hush69-root .tab{ padding:9px 14px; border-radius:999px; border:1px solid var(--line); background:var(--panel); color:var(--ink); font-weight:700; }
+      #hush69-root .tab.active{ background:var(--amber); color:#111; border-color:var(--amber); }
+      #hush69-root .grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+      @media(max-width:800px){ #hush69-root .grid{ grid-template-columns:1fr; } }
+      #hush69-root .mapcard{ border:2px solid var(--line); border-radius:12px; padding:14px; background:var(--panel2); cursor:pointer; text-align:left; color:var(--ink); width:100%; }
+      #hush69-root .mapcard.sel{ border-color:var(--amber); }
+      #hush69-root .mapcard b{ font-size:17px; }
+      #hush69-root .diff{ display:flex; gap:8px; flex-wrap:wrap; }
+      #hush69-root .diff button{ flex:1; }
+      #hush69-root .inv{ display:grid; grid-template-columns:repeat(6,1fr); gap:6px; }
+      #hush69-root .slot{ aspect-ratio:1; border:1px dashed #3a4430; border-radius:8px; background:#0f120d; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:11px; text-align:center; padding:4px; line-height:1.1; }
+      #hush69-root .slot.filled{ border-style:solid; background:#232a1a; border-color:#4a5a33; }
+      #hush69-root .slot.secure{ border-color:var(--amber); }
+      #hush69-root .shoprow, #hush69-root .jobrow{ display:flex; justify-content:space-between; gap:12px; align-items:center; padding:12px 0; border-bottom:1px solid var(--line); }
+      #hush69-root .kv{ display:flex; gap:10px; flex-wrap:wrap; }
+      #hush69-root .stat{ background:#0f120d; border:1px solid var(--line); border-radius:10px; padding:10px 12px; min-width:110px; }
+      #hush69-root .stat b{ display:block; font-size:18px; }
+      #hush69-gameWrap{ display:none; background:#050604; }
+      #hush69-root .hud{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; padding:10px 12px; background:#0e110c; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:5; }
+      #hush69-root .bar{ height:10px; background:#222; border-radius:999px; overflow:hidden; width:140px; }
+      #hush69-root .bar i{ display:block; height:100%; background:var(--green); }
+      #hush69-root .bar.noise i{ background:var(--amber); }
+      #hush69-root .bar.hp i{ background:#e5483a; }
+      #hush69-root canvas#hush69-game{ width:100%; height:62vh; display:block; background:#1a2416; touch-action:none; }
+      #hush69-root .controlsHelp{ font-size:12px; color:var(--muted); line-height:1.6; }
+      #hush69-root .touch{ display:none; gap:10px; padding:10px; justify-content:space-between; background:#0e110c; }
+      #hush69-root .touch button{ width:58px; height:58px; border-radius:50%; font-size:18px; }
+      @media(pointer:coarse){ #hush69-root .touch{ display:flex; } }
+      #hush69-modal{ position:fixed; inset:0; background:rgba(0,0,0,.72); display:none; align-items:center; justify-content:center; padding:16px; z-index:50; }
+      #hush69-modal.open{ display:flex; }
+      #hush69-modalBox{ background:var(--panel); border:1px solid var(--line); border-radius:14px; max-width:560px; width:100%; padding:20px; max-height:90vh; overflow:auto; }
+      #hush69-root .badge{ font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--amber); font-weight:800; }
+      #hush69-root .enemyKey{ display:flex; gap:8px; flex-wrap:wrap; }
+      #hush69-root .enemyKey span{ border:1px solid var(--line); padding:6px 8px; border-radius:999px; font-size:12px; background:#0f120d; }
       .play-wrap canvas.game3d{ position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none; }
       .hud{ position:absolute; top:.7rem; left:4.4rem; color:#fff; text-shadow:0 1px 4px rgba(0,0,0,.7); pointer-events:none; max-width:calc(100vw - 12rem); } /* .37: keep the game title clear of the three top-right HUD buttons */
       .hud .gname{ font-weight:900; font-size:1.05rem; }
@@ -1046,7 +1104,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.68</p>
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.69</p>
         </div>
       </div>
     </section>
@@ -1091,6 +1149,8 @@
         <button class="side-link" type="button" data-nav62="badges"><span aria-hidden="true">🏅</span><span class="side-label">Badges</span></button>
         <button class="side-link" type="button" data-nav62="studio"><span aria-hidden="true">🛠️</span><span class="side-label">Studio</span></button>
         <button class="side-link" type="button" data-nav62="creator"><span aria-hidden="true">📊</span><span class="side-label">Creator Dashboard</span></button>
+        <button class="side-link" type="button" data-nav62="devmarket69"><span aria-hidden="true">🧩</span><span class="side-label">Dev Marketplace</span></button>
+        <button class="side-link" type="button" data-nav62="daily69"><span aria-hidden="true">🎁</span><span class="side-label">Daily Rewards</span></button>
         <button class="side-link" type="button" data-nav62="profile"><span aria-hidden="true">👤</span><span class="side-label">Profile</span></button>
         <button class="side-link" type="button" data-nav62="settings"><span aria-hidden="true">⚙️</span><span class="side-label">Settings</span></button>
         <div class="side-sec">Account</div>
@@ -1118,7 +1178,7 @@
           <div id="guestBanner" hidden style="background:#2a2110;border:1.5px solid #8a6d1f;color:var(--gold-ink);border-radius:12px;padding:.85rem 1.1rem;margin-bottom:1rem;font-weight:700;line-height:1.5;gap:.8rem;align-items:center;flex-wrap:wrap"><span style="flex:1;min-width:220px">👋 You're playing as a <b>guest</b> — your progress saves on this device. Use a Save Code or carry link (in Settings) to move it to another Blox link, or sign in to carry it everywhere automatically. Nothing is lost — your account is exactly where you left it.</span><button class="btn btn-gold sm" id="btnGuestSignIn" type="button">Sign in with Google</button></div>
           <div class="greet">
             <h1>Hey, <span id="greetName">friend</span> 👋 — Jump into a game</h1>
-            <p>20 games to play, and a studio to build your own.</p>
+            <p>21 games to play, and a studio to build your own.</p>
           </div>
           
           <div class="play-online" id="playOnlineWrap" hidden>
@@ -1612,6 +1672,18 @@
             <h3 class="sub-head" style="margin-top:0">Your friends</h3>
             <div id="friendList"></div>
           </div>
+          <div class="panel" id="dirPanel69" style="margin-top:1.2rem">
+            <h3 class="sub-head" style="margin-top:0">All players</h3>
+            <p style="color:var(--muted);margin:0 0 .8rem;line-height:1.55">Browse every player on Blox and send a friend request — no need to guess their exact username first.</p>
+            <form class="friend-search" id="dirSearchForm69">
+              <input id="dirSearchInput69" type="text" maxlength="24" placeholder="Search usernames…" autocomplete="off" />
+              <button class="btn btn-blue" type="submit">Search</button>
+              <button class="btn sm" id="dirClear69" type="button">Show all</button>
+            </form>
+            <div id="dirList69"></div>
+            <p class="prof-note" id="dirNote69" style="margin:.4rem 0 0"></p>
+            <button class="btn sm" id="dirMore69" type="button" style="margin-top:.6rem">Show more</button>
+          </div>
         </section>
 
         <!-- ======================= COMMUNITIES ======================= -->
@@ -1769,11 +1841,23 @@
         <div class="section-head"><h2>Your published games</h2><p>Edit any of your games in Studio</p></div>
         <div class="game-row" id="creatorManage68"></div>
         <div class="panel" style="margin-top:1rem"><h3 style="margin-top:0">Creator earnings</h3><div id="creatorEarn68"></div></div>
-        <p style="margin-top:1rem"><button class="btn btn-blue" type="button" data-nav62="studio">Open Studio</button> <button class="btn" type="button" data-nav62="home">Daily Rewards</button> <button class="btn" type="button" id="creatorAchBtn68">Achievements</button> <button class="btn" type="button" data-nav62="events">Events</button></p>
+        <p style="margin-top:1rem"><button class="btn btn-blue" type="button" data-nav62="studio">Open Studio</button> <button class="btn" type="button" data-nav62="daily69">Daily Rewards</button> <button class="btn" type="button" id="creatorAchBtn68">Achievements</button> <button class="btn" type="button" data-nav62="events">Events</button></p>
       </div>
     </section>
+
+    <!-- ======================= DAILY REWARDS (.69 W1) ======================= -->
+    <section id="view-daily69" class="view">
+      <div class="section-head"><h2>Daily Rewards</h2><p>Claim real Coins every day — your streak grows the reward</p></div>
+      <div id="dailyRow69"></div>
+    </section>
+
+    <!-- ======================= DEV MARKETPLACE (.69 W1) ======================= -->
+    <section id="view-devmarket69" class="view">
+      <div class="section-head"><h2>Dev Marketplace</h2><p>Scripts &amp; saved models, made by players — same listings as the Marketplace Dev tab</p></div>
+      <div id="devmarketSec69"></div>
+    </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.68</span></footer>
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.69</span></footer>
     </div>
 
     <!-- ======================= EDITOR ======================= -->
@@ -1905,6 +1989,51 @@
     <!-- ======================= PLAY ======================= -->
     <section id="view-play" class="view">
       <div class="play-wrap" id="playWrap">
+        <div id="hush69-root" hidden>
+          <header class="topbar"><div><div class="logo">HUSH<span>.</span></div><div class="sub">Zombie Extraction • Blue Code Studios</div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="pill">🪙 <b id="hush69-credits">850</b> credits</span><span class="pill">🏠 Hideout Lv <b id="hush69-hideoutLv">1</b></span><span class="pill">Raids <b id="hush69-raidCount">0</b> • Extracts <b id="hush69-extractCount">0</b></span><button class="btn secondary" id="hush69-leaveBtn" type="button">← Leave HUSH</button></div></header>
+          <div id="hush69-menu" class="layout">
+            <div class="hero">
+              <div class="card">
+                <div class="badge">Co-op PvE • Solo playable • Up to 4 in squad</div>
+                <h1>They are blind.<br><em>They hunt by sound.</em></h1>
+                <p>Loot quarantined zones and extract before the timer expires. Walking is quiet. Sprinting is heard. Gunfire is a dinner bell. A car will save you — and bring every Listener in the street with it.</p>
+                <div class="kv" style="margin:14px 0">
+                  <div class="stat"><span class="sub">Noise rule</span><b>Crouch = silent</b><span style="font-size:12px;color:var(--muted)">Sprint &amp; guns = loud</span></div>
+                  <div class="stat"><span class="sub">On death</span><b>Lose backpack</b><span style="font-size:12px;color:var(--muted)">Secure container is kept</span></div>
+                  <div class="stat"><span class="sub">Per raid</span><b>Up to 12 survivors</b><span style="font-size:12px;color:var(--muted)">You + squad + other AI teams</span></div>
+                </div>
+                <div class="enemyKey"><span>👂 Listener — fastest, hears furthest</span><span>🛡️ Riot — shielded front, flank him</span><span>🧟 Shambler — slow, wanders</span><span>🏃 Runner — triggered by loud noise</span></div>
+                <p style="margin-top:14px"><b>Controls:</b> WASD move • Mouse aim • Click / hold to shoot • <b>Shift</b> sprint (loud) • <b>C</b> crouch (silent) • <b>E</b> loot / enter car • <b>F</b> silent takedown • <b>1/2/3</b> weapons • <b>Q</b> medkit • While driving: WASD drive, E exit. Cars run over infected but are <b>very loud</b>.</p>
+              </div>
+              <div class="card">
+                <h2>Deploy</h2><p>Choose a zone and difficulty. Harder zones pay more and hear better.</p>
+                <div class="grid" style="grid-template-columns:1fr" id="hush69-maps"></div>
+                <div class="sub" style="margin:14px 0 6px">Difficulty</div><div class="diff" id="hush69-diffs"></div>
+                <div class="sub" style="margin:14px 0 6px">Squad</div><div class="diff"><button class="btn secondary" id="hush69-squadSolo" type="button">Solo</button><button class="btn" id="hush69-squadTeam" type="button">Squad of 4 (AI)</button></div>
+                <button class="btn" id="hush69-deployBtn" type="button" style="width:100%;margin-top:16px;font-size:16px;padding:14px">▶ DEPLOY — START RAID</button>
+                <p style="font-size:12px">Raid timer: 6 minutes. Reach the green extraction flare before it hits zero.</p>
+              </div>
+            </div>
+            <div class="tabs" id="hush69-tabs"><button class="tab active" data-tab="stash" type="button">Stash &amp; Inventory</button><button class="tab" data-tab="trader" type="button">Traders</button><button class="tab" data-tab="jobs" type="button">Jobs</button><button class="tab" data-tab="hideout" type="button">Hideout</button></div>
+            <div id="hush69-tab-stash" class="card"><h2>Stash (kept between raids)</h2><p>Click a stash item to sell it. Your secure container (gold) is never lost on death.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:16px" class="stashCols"><div><div class="sub">Stash grid</div><div class="inv" id="hush69-stashGrid"></div></div><div><div class="sub">Secure container — 4 slots, always kept</div><div class="inv" id="hush69-secureGrid" style="grid-template-columns:repeat(2,1fr)"></div><div class="sub" style="margin-top:14px">Loadout</div><p id="hush69-loadoutText" style="font-size:13px"></p></div></div></div>
+            <div id="hush69-tab-trader" class="card" style="display:none"><h2>Traders</h2><p><b>Mara — Medical</b> · <b>Dex — Weapons</b> · <b>Old Finn — Garage &amp; Gear</b>. Buying puts gear straight in your stash.</p><div id="hush69-shop"></div></div>
+            <div id="hush69-tab-jobs" class="card" style="display:none"><h2>Jobs</h2><p>Complete jobs in raids, then claim the reward here.</p><div id="hush69-jobs"></div></div>
+            <div id="hush69-tab-hideout" class="card" style="display:none"><h2>Hideout</h2><p>Spend credits to build up your base. Upgrades apply to every future raid.</p><div id="hush69-upgrades"></div></div>
+            <p style="color:var(--muted);font-size:12px;text-align:center;margin:18px 0">HUSH [Zombie Extraction] — distinct from “HUSH: They can hear. (BETA)” by theInstigators.</p>
+          </div>
+          <div id="hush69-gameWrap">
+            <div class="hud">
+              <span class="pill">⏱ <b id="hush69-timer">6:00</b></span><span class="pill">❤️ HP</span><div class="bar hp"><i id="hush69-hpBar" style="width:100%"></i></div>
+              <span class="pill">🔊 Noise</span><div class="bar noise"><i id="hush69-noiseBar" style="width:0%"></i></div><span class="pill" id="hush69-noiseWord">SILENT</span>
+              <span class="pill">🔫 <b id="hush69-weaponName">Pistol</b> · <b id="hush69-ammo">12</b></span><span class="pill">🎒 <b id="hush69-lootCount">0</b> loot</span><span class="pill" id="hush69-carPill" style="display:none">🚗 IN CAR — E to exit</span>
+              <button class="btn secondary" id="hush69-invBtn" type="button">🎒 Inventory</button><button class="btn secondary" id="hush69-medBtn" type="button">✚ Medkit (Q)</button><button class="btn danger" id="hush69-abortBtn" type="button">Abort Raid</button>
+            </div>
+            <canvas id="hush69-game" width="1100" height="620"></canvas>
+            <div class="touch"><div style="display:flex;gap:8px"><button data-k="left" type="button">◀</button><button data-k="up" type="button">▲</button><button data-k="down" type="button">▼</button><button data-k="right" type="button">▶</button></div><div style="display:flex;gap:8px"><button id="hush69-touchLoot" type="button">E</button><button id="hush69-touchFire" type="button">●</button></div></div>
+            <div style="padding:10px 14px" class="controlsHelp">Tip: watch the yellow ring around you — that's how far your noise carries. Listeners have a bigger hearing ring. Get in a car with <b>E</b> near the driver's door; driving is fast and lethal, but the engine pulls the whole block. Loot crates glow gold. Extraction is the green flare.</div>
+          </div>
+          <div class="modal" id="hush69-modal"><div class="modalBox" id="hush69-modalBox"></div></div>
+        </div>
         <div id="guestBannerPlay" hidden style="position:absolute;top:.6rem;left:50%;transform:translateX(-50%);z-index:30;background:rgba(42,33,16,.94);border:1.5px solid #8a6d1f;color:#ffe9a8;border-radius:999px;padding:.4rem .9rem;font-weight:700;font-size:.85rem;gap:.6rem;align-items:center;max-width:94%"><span>👋 Guest mode — progress saves on this device</span><button class="btn btn-gold sm" id="btnGuestSignInPlay" type="button">Sign in</button></div>
         <div class="fx-overlay" id="fxBlur" hidden></div>
         <div class="fx-overlay" id="fxFog" hidden></div>
@@ -2712,7 +2841,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.68"; /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
+    window.BLOX_VERSION = "2026-11-30.69"; /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
        .49 Dad fixes (from the .47 live play-test): the staircase is unmissable now (red-carpet steps, handrail, runner rug, glowing newel, floating STAIRS sign), the laundry doorway is widened to 2.8 with the washer + dryer facing it, and the camera raises over furniture / fades occluders / only hides the avatar inside-the-head close instead of filling the screen with wall.
        .49 99 Nights fixes: bot rescues are paced (player finds a site first, or one bot rescue per day from day 2), rescued children's tags say HOME SAFE, holding E by a pine chops it down (with the chop prompt + progress), chop power respects axe/class again, owls are repelled by firelight, and the 99 Nights byline reads BLOX on the card and the detail page alike.
        .49 Blade Ball fixes (from the .48 live play-test): the block window is widened and a block pressed while the ball closes in stays live until it arrives (deflect verified end-to-end), the Block READY pill is a real clickable button on desktop, a player elimination no longer ends the round — in Solo Practice the round ends there and the eliminated player returns to the lobby instead of auto-starting the next round; the winner is named in chat + banner with +10 Coins to the winning player/team.
@@ -6760,7 +6889,8 @@
       { id:"impress-dad", name:"Impress Your Dad", author:"jeffloftin11", createdAt: Date.UTC(2026,10,30), updatedAt: Date.UTC(2026,10,30), build:buildImpressDad, plays:0, likes:0, goal:"Earn 600 approval before the day ends — make Dad proud!", mode:"dad", desc:"Your dad thinks you spend way too much time on your screen — time to prove him wrong! Run around the house and yard doing chores, building projects and fixing broken gear to earn Dad's approval. Finish jobs before their timers run out, build your streak for bonus approval, and unlock better tools as Dad warms up to you. Let 3 jobs fail and you'll get the full dad lecture. Reach 600 approval and Dad is officially proud — +10 Coins!" },
       { id:"bladeball", name:"Blade Ball", author:"jeffloftin11", createdAt: Date.UTC(2026,11,1), updatedAt: Date.UTC(2026,11,1), build:buildBladeBall, plays:0, likes:358, goal:"Be the last one standing — block the ball!", mode:"bladeball", desc:"A fast-paced dodgeball-style PvP, Blox style — based on the Roblox game by Wiggity. A homing ball hunts the arena: when it turns RED with a warning aura, it's coming for YOU. Press E, F or click (or tap ⚔️ BLOCK) at the right moment to block — your sword deflects the ball toward wherever you're facing, and it gets FASTER with every block. Miss, and you're out: the ball resets from the centre. Last player — or last team — standing wins +10 Coins! Solo Practice is just you vs the ball — block 10 times to win. Pick your mode (Classic free-for-all, Two Teams or Four Teams) and one ability per round: Dash, Freeze, Pull or Force Field. Your equipped sword skin is the blade in your hand. Coins ring the arena at +5 each." },
       { id:"99-nights", name:"99 Nights in the Forest", author:"BLOX", createdAt: Date.UTC(2026,11,1), updatedAt: Date.UTC(2026,11,1), build:build99Nights, plays:0, likes:342, goal:"Survive 99 nights — or rescue all four missing children!", mode:"nights", desc:"A co-op survival horror, Blox style! You and the practice bots are stranded in a dark forest with one campfire between you and the night. By day: chop pines, gather wood, food and scrap, hunt bunnies, craft axes, spears, traps and walls, and search the cave, the old cabin, the cultist camp and the mushroom clearing for the four missing children — Milo, Poppy, Finn and Wren. By night: keep the fire fed or The Deer — tall, antlered, red-eyed — comes out of the trees, with cultist raids, wolves and swooping owls behind it. Every child you bring home cuts 25 nights off the 99. Survive to night 99 or rescue all four to win +10 Coins… then keep playing past 99 if you dare. Pick your class: Hunter, Lumberjack or Medic. Based on the Roblox game by Grandma's Favourite Games." },
-      { id:"growagarden", name:"Grow a Garden", author:"jeffloftin11", createdAt: Date.UTC(2026,11,1), updatedAt: Date.UTC(2026,11,1), build:buildGrowGarden, plays:0, likes:0, goal:"Grow a legendary garden — finish 5 quests to become Master Gardener!", mode:"garden", musicTheme:"calm", desc:"A cozy farming game, Blox style! Plant seeds in your own garden plots, water them, and watch them grow — rain, snow and rainbows can mutate your crops into Wet, Frozen, Golden or Rainbow versions worth up to 10x more. Sell your harvest for Sheckles, buy more plots, seeds, gear and pet eggs, hatch a Bunny, Cat or Dog to help you farm, and finish quests — plus a weekly seasonal event. Your crops keep growing while you are away, so come back to a ripe garden! Real players share the map: visit the stalls, chat, and show off your garden." }
+      { id:"growagarden", name:"Grow a Garden", author:"jeffloftin11", createdAt: Date.UTC(2026,11,1), updatedAt: Date.UTC(2026,11,1), build:buildGrowGarden, plays:0, likes:0, goal:"Grow a legendary garden — finish 5 quests to become Master Gardener!", mode:"garden", musicTheme:"calm", desc:"A cozy farming game, Blox style! Plant seeds in your own garden plots, water them, and watch them grow — rain, snow and rainbows can mutate your crops into Wet, Frozen, Golden or Rainbow versions worth up to 10x more. Sell your harvest for Sheckles, buy more plots, seeds, gear and pet eggs, hatch a Bunny, Cat or Dog to help you farm, and finish quests — plus a weekly seasonal event. Your crops keep growing while you are away, so come back to a ripe garden! Real players share the map: visit the stalls, chat, and show off your garden." },
+      { id:"hush", name:"HUSH [Zombie Extraction]", author:"BLOX", createdAt: Date.UTC(2026,11,3), updatedAt: Date.UTC(2026,11,3), build:buildHush69, plays:0, likes:0, goal:"Loot the zone and extract before the 6:00 timer runs out!", mode:"hush", desc:"They are blind. They hunt by sound. Deploy solo or with a 3-bot squad into Stillwater, The Hollow or Kestrel Field on Normal, Hard or Nightmare — loot gold crates against a 6-minute timer and extract at the green flare. Crouch to move silent; sprinting, gunfire and cars draw every Listener in the street. Drive cars, run over infected, pull off silent knife takedowns, and keep your secure container safe — die, and your backpack is gone. Extract to win +10 Coins!" }
     ];
         /* .26: the 50 games added in .25 were deleted at Jeffery's request
        (Nov 30, 2026) — their defs, maps, card art, passes, badges and
@@ -6768,7 +6898,788 @@
        .45: Impress Your Dad joins as the 17th built-in game.
        .47: 99 Nights in the Forest joins as the 18th built-in game.
        .48: Blade Ball joins as the 19th built-in game.
-       .52: Grow a Garden joins as the 20th built-in game. */
+       .52: Grow a Garden joins as the 20th built-in game.
+       .69: HUSH [Zombie Extraction] joins as the 21st built-in game. */
+    /* .69 W0: HUSH [Zombie Extraction] — ported from the standalone build
+       (~/workspace/your_files/hush-zombie-extraction/hush-zombie-extraction.html).
+       EVERYTHING lives under HUSH69 (one IIFE, one top-level var) so no HUSH
+       name can collide with Blox: Blox already owns top-level toast (line
+       116), renderShop (line 12992), $ (line 113, bare-id getElementById vs
+       the standalone's querySelector $), and keys (line 17083, e.code-keyed
+       vs the standalone's e.key-keyed keys). The standalone's own #toast
+       element is DROPPED — toast69() delegates to Blox toast(). The
+       standalone's window.closeRaid is NOT recreated; the modal buttons are
+       bound with addEventListener. HUSH runs with P === null (no 3D session):
+       the global Blox keydown handler returns early on !P, so HUSH keys can
+       never fire a Blox game action, and leavePlay() is never the HUSH exit
+       path — HUSH69.exitToBlox() is. Listeners are bound ONCE (guarded by
+       _bound69) and gated by _active69, so re-entering HUSH can never
+       double-bind. No alert, confirm, or prompt calls anywhere in this block. */
+    var HUSH69 = (function(){
+      "use strict";
+      /* DOM helpers — Blox $() takes a bare id; the standalone $() was
+         querySelector. Neither is reused: hq() is getElementById with the
+         hush69- prefix, hqs()/hqa() are scoped to the HUSH root. */
+      function hq(id){ return document.getElementById("hush69-" + id); }
+      function hqs(sel){ var r = hq("root"); return r ? r.querySelector(sel) : null; }
+      function hqa(sel){ var r = hq("root"); return r ? Array.prototype.slice.call(r.querySelectorAll(sel)) : []; }
+      function toast69(m){ if (typeof toast === "function") toast(m); }
+      /* ---- state (standalone top-level lets, now closure-private) ---- */
+      var credits = 850, hideoutLv = 1, raids = 0, extracts = 0, killsTotal = 0, lootTotal = 0;
+      var stash = [{n:"Medkit",i:"✚",v:40,w:1},{n:"Ammo Box",i:"▦",v:30,w:1},{n:"Canned Food",i:"🥫",v:25,w:1},{n:"Scrap",i:"⚙️",v:18,w:1}];
+      var secure = [{n:"Gold Watch",i:"⌚",v:120,w:1}];
+      var gear = {suppressor:false,rifle:false,armor:false,medkits:2,ammoBonus:0,carBoost:false,dmgBonus:0,stashBonus:0,hpBonus:0};
+      var selectedMap = "stillwater", difficulty = "normal", squadMode = true;
+      var MAPS = {stillwater:{name:"Stillwater",desc:"Flooded suburb. Houses, a school, drowned streets. Balanced loot.",color:"#24351f",water:true},hollow:{name:"The Hollow",desc:"Sunken mall & parking decks. Tight corners, rich loot, more Listeners.",color:"#2b2118",water:false},kestrel:{name:"Kestrel Field",desc:"Open airfield & hangars. Long sightlines, fast cars, exposed extraction.",color:"#2f2f1e",water:false}};
+      var DIFFS = {normal:{name:"Normal",z:26,mult:1,dmg:1},hard:{name:"Hard",z:40,mult:1.6,dmg:1.4},nightmare:{name:"Nightmare",z:58,mult:2.4,dmg:2}};
+      var jobs = [{id:"kills",name:"Thin the herd — kill 15 infected",goal:15,prog:0,reward:200,done:false,claimed:false},{id:"loot",name:"Greedy hands — bring out 12 loot items",goal:12,prog:0,reward:250,done:false,claimed:false},{id:"extracts",name:"Ghost — extract 3 times",goal:3,prog:0,reward:300,done:false,claimed:false},{id:"cars",name:"Wheelman — run over 5 infected in a car",goal:5,prog:0,reward:220,done:false,claimed:false}];
+      var SHOP = [{n:"Medkit",i:"✚",p:60,fn:function(){ stash.push({n:"Medkit",i:"✚",v:40}); }},{n:"Ammo Box (+24)",i:"▦",p:45,fn:function(){ gear.ammoBonus += 24; stash.push({n:"Ammo Box",i:"▦",v:30}); }},{n:"Suppressor — pistol shots much quieter",i:"🔇",p:220,once:"suppressor",fn:function(){ gear.suppressor = true; }},{n:"Rifle — high damage, very loud",i:"🔫",p:320,once:"rifle",fn:function(){ gear.rifle = true; }},{n:"Plated Vest — 30% less damage",i:"🦺",p:260,once:"armor",fn:function(){ gear.armor = true; }},{n:"Medkit x3 bundle",i:"🧰",p:150,fn:function(){ gear.medkits += 3; }}];
+      var UPGRADES = [{n:"Bigger Stash",desc:"+6 stash slots",p:200,fn:function(){ gear.stashBonus += 6; }},{n:"Med Bay",desc:"Start raids at +25 max HP",p:250,fn:function(){ gear.hpBonus = (gear.hpBonus || 0) + 25; }},{n:"Garage",desc:"Cars are faster & tougher",p:240,fn:function(){ gear.carBoost = true; }},{n:"Workbench",desc:"+20% weapon damage",p:280,fn:function(){ gear.dmgBonus += .2; }}];
+      var LOOTPOOL = [{n:"Gold Watch",i:"⌚",v:120},{n:"Military Radio",i:"📻",v:95},{n:"Morphine",i:"💉",v:80},{n:"Canned Food",i:"🥫",v:25},{n:"Scrap Metal",i:"⚙️",v:18},{n:"Ammo Box",i:"▦",v:30},{n:"Medkit",i:"✚",v:40},{n:"Jewellery",i:"💍",v:140},{n:"Fuel Can",i:"⛽",v:55},{n:"Cigarettes",i:"🚬",v:35},{n:"Dog Tags",i:"🏷️",v:70},{n:"Circuit Board",i:"🔌",v:85}];
+      var G = null, keys69 = {}, mouse69 = {x:0,y:0,down:false}, raf69 = 0, last69 = 0, shootCool69 = 0;
+      var touchKeys69 = {}, cv69 = null, ctx69 = null, _bound69 = false, _active69 = false;
+      var rnd69 = function(a,b){ return a + Math.random() * (b - a); };
+      var dist69 = function(a,b){ return Math.hypot(a.x - b.x, a.y - b.y); };
+      /* ---- persistence: S.user.hush69, via the normal profile path ----
+         profileDocData serializes it (Hunk 10) and userFromProfile restores
+         it (Hunk 11); saveProfile() routes guests to saveGuestNow(), whose
+         payload is profileDocData wholesale — so guests persist on-device
+         with no second store. No new localStorage key: one source of truth.
+         The standalone persisted NOTHING (0 localStorage hits), so every
+         field below is new persisted state, defaulted here. */
+      function defaultState69(){
+        return {credits:850, hideoutLv:1, raids:0, extracts:0, killsTotal:0, lootTotal:0,
+          stash:[{n:"Medkit",i:"✚",v:40,w:1},{n:"Ammo Box",i:"▦",v:30,w:1},{n:"Canned Food",i:"🥫",v:25,w:1},{n:"Scrap",i:"⚙️",v:18,w:1}],
+          secure:[{n:"Gold Watch",i:"⌚",v:120,w:1}],
+          gear:{suppressor:false,rifle:false,armor:false,medkits:2,ammoBonus:0,carBoost:false,dmgBonus:0,stashBonus:0,hpBonus:0},
+          jobs:[{id:"kills",name:"Thin the herd — kill 15 infected",goal:15,prog:0,reward:200,done:false,claimed:false},{id:"loot",name:"Greedy hands — bring out 12 loot items",goal:12,prog:0,reward:250,done:false,claimed:false},{id:"extracts",name:"Ghost — extract 3 times",goal:3,prog:0,reward:300,done:false,claimed:false},{id:"cars",name:"Wheelman — run over 5 infected in a car",goal:5,prog:0,reward:220,done:false,claimed:false}],
+          selectedMap:"stillwater", difficulty:"normal", squadMode:true};
+      }
+      function snapshot69(){
+        return {credits:credits, hideoutLv:hideoutLv, raids:raids, extracts:extracts, killsTotal:killsTotal, lootTotal:lootTotal,
+          stash:stash.slice(), secure:secure.slice(), gear:Object.assign({}, gear),
+          jobs:jobs.map(function(j){ return Object.assign({}, j); }),
+          selectedMap:selectedMap, difficulty:difficulty, squadMode:squadMode};
+      }
+      function save69(){
+        try {
+          if (typeof S !== "undefined" && S.user){ S.user.hush69 = snapshot69(); if (typeof saveProfile === "function") saveProfile(); }
+        } catch(e){}
+      }
+      function load69(){
+        var d = null;
+        try { if (typeof S !== "undefined" && S.user && S.user.hush69 && typeof S.user.hush69 === "object") d = S.user.hush69; } catch(e){}
+        if (!d) d = defaultState69();
+        credits = (typeof d.credits === "number") ? d.credits : 850;
+        hideoutLv = (typeof d.hideoutLv === "number") ? d.hideoutLv : 1;
+        raids = (typeof d.raids === "number") ? d.raids : 0;
+        extracts = (typeof d.extracts === "number") ? d.extracts : 0;
+        killsTotal = (typeof d.killsTotal === "number") ? d.killsTotal : 0;
+        lootTotal = (typeof d.lootTotal === "number") ? d.lootTotal : 0;
+        if (Array.isArray(d.stash)) stash = d.stash.slice();
+        if (Array.isArray(d.secure)) secure = d.secure.slice();
+        if (d.gear && typeof d.gear === "object") gear = Object.assign({suppressor:false,rifle:false,armor:false,medkits:2,ammoBonus:0,carBoost:false,dmgBonus:0,stashBonus:0,hpBonus:0}, d.gear);
+        if (Array.isArray(d.jobs) && d.jobs.length) jobs = d.jobs.map(function(j){ return Object.assign({}, j); });
+        if (typeof d.selectedMap === "string" && MAPS[d.selectedMap]) selectedMap = d.selectedMap;
+        if (typeof d.difficulty === "string" && DIFFS[d.difficulty]) difficulty = d.difficulty;
+        if (typeof d.squadMode === "boolean") squadMode = d.squadMode;
+      }
+      /* ---- hideout rendering (standalone renderMeta/renderShop/renderJobs) ---- */
+      function renderMeta69(){
+        var el;
+        el = hq("credits"); if (el) el.textContent = credits;
+        el = hq("hideoutLv"); if (el) el.textContent = hideoutLv;
+        el = hq("raidCount"); if (el) el.textContent = raids;
+        el = hq("extractCount"); if (el) el.textContent = extracts;
+        var sg = hq("stashGrid");
+        if (sg){
+          sg.innerHTML = "";
+          var cap = 18 + gear.stashBonus;
+          for (var i = 0; i < cap; i++){
+            (function(i){
+              var it = stash[i];
+              var d = document.createElement("div");
+              d.className = "slot" + (it ? " filled" : "");
+              d.innerHTML = it ? "<span style=\"font-size:20px\">" + it.i + "</span>" + it.n + "<br><span style=\"color:var(--amber)\">" + it.v + "c — tap to sell</span>" : "empty";
+              if (it) d.onclick = function(){ credits += it.v; stash.splice(i, 1); renderMeta69(); renderShop69(); };
+              sg.appendChild(d);
+            })(i);
+          }
+        }
+        var sc = hq("secureGrid");
+        if (sc){
+          sc.innerHTML = "";
+          for (var j = 0; j < 4; j++){
+            var it2 = secure[j];
+            var d2 = document.createElement("div");
+            d2.className = "slot secure" + (it2 ? " filled" : "");
+            d2.innerHTML = it2 ? "<span style=\"font-size:20px\">" + it2.i + "</span>" + it2.n : "empty";
+            sc.appendChild(d2);
+          }
+        }
+        var lt = hq("loadoutText");
+        if (lt) lt.innerHTML = "Weapons: Pistol" + (gear.suppressor ? " (suppressed)" : "") + (gear.rifle ? " + Rifle" : "") + " + Knife (silent)<br>Armor: " + (gear.armor ? "Plated Vest" : "Cloth") + " • Medkits carried: " + gear.medkits + " • Ammo bonus: +" + gear.ammoBonus;
+        jobs.forEach(function(j){ if (!j.done && j.prog >= j.goal) j.done = true; });
+        renderJobs69();
+        save69();
+      }
+      function renderShop69(){
+        var sh = hq("shop");
+        if (sh){
+          sh.innerHTML = "";
+          SHOP.forEach(function(s){
+            var owned = s.once && gear[s.once];
+            var r = document.createElement("div");
+            r.className = "shoprow";
+            r.innerHTML = "<div><b>" + s.i + " " + s.n + "</b><div style=\"color:var(--muted);font-size:13px\">" + (owned ? "Owned" : "Trader stock") + "</div></div><button class=\"btn " + (owned ? "secondary" : "") + "\" " + ((owned || credits < s.p) ? "disabled" : "") + ">" + (owned ? "OWNED" : s.p + "c — BUY") + "</button>";
+            r.querySelector("button").onclick = function(){ credits -= s.p; s.fn(); toast69("Bought: " + s.n); renderMeta69(); renderShop69(); };
+            sh.appendChild(r);
+          });
+        }
+        var up = hq("upgrades");
+        if (up){
+          up.innerHTML = "";
+          UPGRADES.forEach(function(u){
+            var r = document.createElement("div");
+            r.className = "shoprow";
+            r.innerHTML = "<div><b>" + u.n + "</b><div style=\"color:var(--muted);font-size:13px\">" + u.desc + "</div></div><button class=\"btn\" " + (credits < u.p ? "disabled" : "") + ">" + u.p + "c — BUILD</button>";
+            r.querySelector("button").onclick = function(){ credits -= u.p; u.fn(); hideoutLv++; toast69("Hideout upgraded: " + u.n); renderMeta69(); renderShop69(); };
+            up.appendChild(r);
+          });
+        }
+      }
+      function renderJobs69(){
+        var jh = hq("jobs");
+        if (!jh) return;
+        jh.innerHTML = "";
+        jobs.forEach(function(j){
+          var r = document.createElement("div");
+          r.className = "jobrow";
+          r.innerHTML = "<div><b>" + j.name + "</b><div style=\"color:var(--muted);font-size:13px\">" + Math.min(j.prog, j.goal) + " / " + j.goal + " • Reward " + j.reward + "c " + (j.claimed ? "• Claimed" : j.done ? "• Ready!" : "") + "</div></div><button class=\"btn\" " + ((!j.done || j.claimed) ? "disabled" : "") + ">" + (j.claimed ? "CLAIMED" : "CLAIM") + "</button>";
+          r.querySelector("button").onclick = function(){ credits += j.reward; j.claimed = true; toast69("+" + j.reward + "c job reward"); renderMeta69(); };
+          jh.appendChild(r);
+        });
+      }
+      /* ---- selection (standalone top-level map/diff/squad wiring, now methods) ---- */
+      function selectMap69(k){
+        if (!MAPS[k]) return false;
+        selectedMap = k;
+        hqa("#hush69-maps .mapcard").forEach(function(x){ x.classList.remove("sel"); });
+        var cards = hqa("#hush69-maps .mapcard");
+        var idx = Object.keys(MAPS).indexOf(k);
+        if (cards[idx]) cards[idx].classList.add("sel");
+        save69();
+        return true;
+      }
+      function selectDiff69(k){
+        if (!DIFFS[k]) return false;
+        difficulty = k;
+        hqa("#hush69-diffs button").forEach(function(x){ x.className = "btn secondary"; });
+        var btns = hqa("#hush69-diffs button");
+        var idx = Object.keys(DIFFS).indexOf(k);
+        if (btns[idx]) btns[idx].className = "btn";
+        save69();
+        return true;
+      }
+      function setSquad69(team){
+        squadMode = !!team;
+        var s = hq("squadSolo"), t = hq("squadTeam");
+        if (s) s.className = squadMode ? "btn secondary" : "btn";
+        if (t) t.className = squadMode ? "btn" : "btn secondary";
+        save69();
+        return squadMode;
+      }
+      /* ---- raid ---- */
+      function noiseRadius69(){
+        if (!G) return 0;
+        var p = G.p;
+        return p.crouch ? 26 : p.inCar ? 300 : keys69["shift"] ? 150 : 70;
+      }
+      function noiseAmount69(){
+        if (!G) return 0;
+        var p = G.p;
+        if (p.inCar) return Math.min(100, 55 + Math.abs(p.inCar.speed) * 9);
+        var n = p.crouch ? 2 : 18;
+        if (keys69["shift"]) n = 52;
+        if (G.noisePulse > 0) n = Math.max(n, G.noisePulse);
+        return n;
+      }
+      function emitNoise69(radius){
+        if (!G) return;
+        G.zs.forEach(function(z){
+          var d = dist69(z, G.p);
+          if (d < radius + z.hear * 0.45){ z.tx = G.p.x; z.ty = G.p.y; z.alert = 4; }
+        });
+      }
+      function collide69(o, nx, ny, r){
+        for (var i = 0; i < G.walls.length; i++){
+          var w = G.walls[i];
+          if (nx + r > w.x && nx - r < w.x + w.w && ny + r > w.y && ny - r < w.y + w.h) return true;
+        }
+        return nx < r || ny < r || nx > G.W - r || ny > G.H - r;
+      }
+      function startRaid69(){
+        raids++;
+        keys69 = {};
+        mouse69.down = false;
+        var D = DIFFS[difficulty], M = MAPS[selectedMap];
+        var W = 2600, H = 1900;
+        var walls = [];
+        for (var i = 0; i < 34; i++) walls.push({x:rnd69(120, W - 320), y:rnd69(120, H - 220), w:rnd69(90, 260), h:rnd69(70, 180)});
+        var crates = [];
+        for (var j = 0; j < 28; j++){
+          var p;
+          do { p = {x:rnd69(80, W - 80), y:rnd69(80, H - 80)}; } while (walls.some(function(w){ return p.x > w.x - 30 && p.x < w.x + w.w + 30 && p.y > w.y - 30 && p.y < w.y + w.h + 30; }));
+          /* NOTE (ported): the standalone first set every crate value to
+             LOOTPOOL[0].v (120) and then overwrote it in a second pass with
+             base.v * mult. The first assignment was dead — this port assigns
+             the final value directly. Same outcome, one pass. */
+          var base = LOOTPOOL[Math.floor(Math.random() * LOOTPOOL.length)];
+          crates.push({x:p.x, y:p.y, looted:false, item:{n:base.n, i:base.i, v:Math.round(base.v * D.mult)}});
+        }
+        var cars = [];
+        for (var k = 0; k < 5; k++) cars.push({x:rnd69(200, W - 200), y:rnd69(200, H - 200), a:rnd69(0, 6.28), vx:0, vy:0, hp:100, speed:0});
+        var zs = [];
+        var types = ["shambler","shambler","listener","runner","riot"];
+        for (var z = 0; z < D.z; z++){
+          var t = types[Math.floor(Math.random() * types.length)];
+          zs.push({x:rnd69(300, W - 100), y:rnd69(300, H - 100), hp:t === "riot" ? 160 : t === "listener" ? 70 : 100, type:t, speed:t === "listener" ? 118 : t === "runner" ? 150 : t === "riot" ? 62 : 78, hear:t === "listener" ? 340 : t === "runner" ? 260 : 210, wander:rnd69(0, 6.28), tx:null, ty:null, alert:0});
+        }
+        var mates = [];
+        if (squadMode) for (var m = 0; m < 3; m++) mates.push({x:90 + m * 28, y:H - 110 + m * 10, hp:100, cool:0, name:["Rook","Vex","Moss"][m]});
+        var others = [];
+        for (var o = 0; o < 5; o++) others.push({x:rnd69(400, W - 400), y:rnd69(200, 600), hp:100, wander:rnd69(0, 6.28)});
+        G = {W:W, H:H, walls:walls, crates:crates, cars:cars, zs:zs, mates:mates, others:others,
+          p:{x:90, y:H - 100, hp:100 + (gear.hpBonus || 0), maxhp:100 + (gear.hpBonus || 0), noise:0, radius:26, crouch:false, inCar:null, weapon:1, ammo:{1:48 + gear.ammoBonus, 2:18, 3:999}, reserve:true},
+          extract:{x:W - 130, y:130, r:52}, time:360, backpack:[], kills:0, carKills:0, over:false, won:false, noisePulse:0, bullets:[], cam:{x:0, y:0}, msg:"Move quiet. Loot gold crates. Extract at the green flare."};
+        var menu = hq("menu"), gw = hq("gameWrap");
+        if (menu) menu.style.display = "none";
+        if (gw) gw.style.display = "block";
+        if (typeof window !== "undefined" && window.scrollTo) window.scrollTo(0, 0);
+        last69 = (typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now();
+        if (typeof cancelAnimationFrame === "function") cancelAnimationFrame(raf69);
+        if (typeof requestAnimationFrame === "function") raf69 = requestAnimationFrame(loop69);
+        renderMeta69();
+      }
+      function loop69(ts){
+        if (!G || G.over) return;
+        var now = (typeof ts === "number") ? ts : ((typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now());
+        var dt = Math.min(.033, (now - last69) / 1000 || .016);
+        last69 = now;
+        update69(dt);
+        draw69();
+        if (typeof requestAnimationFrame === "function") raf69 = requestAnimationFrame(loop69);
+      }
+      /* tick69: drive one frame by hand (probe + tests). loop69 owns the rAF chain. */
+      function tick69(dt){ if (!G || G.over) return; update69(dt); draw69(); }
+      function update69(dt){
+        var p = G.p, D = DIFFS[difficulty];
+        G.time -= dt;
+        if (G.time <= 0) return endRaid69(false, "The zone collapsed — timer expired.");
+        if (G.noisePulse > 0) G.noisePulse -= dt * 160;
+        var mx = (keys69["d"] ? 1 : 0) - (keys69["a"] ? 1 : 0), my = (keys69["s"] ? 1 : 0) - (keys69["w"] ? 1 : 0);
+        var touchVec = touchMove69();
+        mx += touchVec.x; my += touchVec.y;
+        if (p.inCar){
+          var c = p.inCar;
+          var fwd = (keys69["w"] || touchVec.y < 0) ? 1 : (keys69["s"] || touchVec.y > 0) ? -0.6 : 0;
+          c.speed += fwd * 220 * dt;
+          c.speed *= Math.pow(.4, dt);
+          if (Math.abs(c.speed) > 4){ var turn = ((keys69["a"] ? 1 : 0) - (keys69["d"] ? 1 : 0)); c.a += turn * 1.9 * dt * Math.sign(c.speed); }
+          var nx = c.x + Math.cos(c.a) * c.speed * dt, ny = c.y + Math.sin(c.a) * c.speed * dt;
+          if (!collide69(c, nx, ny, 26)){ c.x = nx; c.y = ny; } else c.speed *= -.3;
+          p.x = c.x; p.y = c.y;
+          emitNoise69(300);
+          G.zs.forEach(function(z){ if (z.hp > 0 && dist69(z, c) < 34){ z.hp = 0; G.kills++; G.carKills++; killsTotal++; toast69("💥 Ran over a " + z.type); } });
+        } else {
+          var sp = p.crouch ? 78 : keys69["shift"] ? 255 : 155;
+          var l = Math.hypot(mx, my) || 1;
+          if (mx || my){
+            var nx2 = p.x + mx / l * sp * dt, ny2 = p.y + my / l * sp * dt;
+            if (!collide69(p, nx2, p.y, 14)) p.x = nx2;
+            if (!collide69(p, p.x, ny2, 14)) p.y = ny2;
+          }
+        }
+        p.noise = noiseAmount69();
+        var nr = noiseRadius69();
+        if ((mx || my || p.inCar) && !p.crouch) emitNoise69(nr * .55);
+        if (mouse69.down) shoot69(dt);
+        G.bullets = G.bullets.filter(function(b){
+          b.x += b.vx * dt; b.y += b.vy * dt; b.life -= dt;
+          if (b.life <= 0) return false;
+          for (var i = 0; i < G.zs.length; i++){
+            var z = G.zs[i];
+            if (z.hp > 0 && Math.hypot(z.x - b.x, z.y - b.y) < 16){
+              var dmg = b.dmg;
+              if (z.type === "riot" && b.fromFront) dmg *= .25;
+              z.hp -= dmg; z.tx = p.x; z.ty = p.y; z.alert = 5;
+              if (z.hp <= 0){ G.kills++; killsTotal++; }
+              return false;
+            }
+          }
+          return true;
+        });
+        G.mates.forEach(function(m, i){
+          var tx = p.x + Math.cos(i * 2.1) * 52, ty = p.y + Math.sin(i * 2.1) * 52;
+          var d = Math.hypot(tx - m.x, ty - m.y);
+          if (d > 8){ m.x += (tx - m.x) / d * 170 * dt; m.y += (ty - m.y) / d * 170 * dt; }
+          m.cool -= dt;
+          var near = null;
+          for (var q = 0; q < G.zs.length; q++){ if (G.zs[q].hp > 0 && dist69(G.zs[q], m) < 170){ near = G.zs[q]; break; } }
+          if (near && m.cool <= 0){
+            m.cool = .7; near.hp -= 22; G.noisePulse = Math.max(G.noisePulse, 55); emitNoise69(120);
+            if (near.hp <= 0){ G.kills++; killsTotal++; }
+          }
+        });
+        G.others.forEach(function(o){ o.wander += rnd69(-.4, .4) * dt; o.x += Math.cos(o.wander) * 40 * dt; o.y += Math.sin(o.wander) * 40 * dt; });
+        G.zs.forEach(function(z){
+          if (z.hp <= 0) return;
+          z.alert -= dt;
+          var tx = z.tx, ty = z.ty;
+          if (z.alert <= 0 || tx == null){ z.wander += rnd69(-.5, .5) * dt; tx = z.x + Math.cos(z.wander) * 120; ty = z.y + Math.sin(z.wander) * 120; }
+          var heard = p.noise > 8 && dist69(z, p) < z.hear * (p.noise / 60);
+          if (heard){ z.tx = p.x; z.ty = p.y; z.alert = 3; tx = p.x; ty = p.y; }
+          var d = Math.hypot(tx - z.x, ty - z.y);
+          if (d > 4){
+            var sp2 = z.alert > 0 ? z.speed : z.speed * .35;
+            var nx3 = z.x + (tx - z.x) / d * sp2 * dt, ny3 = z.y + (ty - z.y) / d * sp2 * dt;
+            if (!collide69(z, nx3, z.y, 14)) z.x = nx3;
+            if (!collide69(z, z.x, ny3, 14)) z.y = ny3;
+          }
+          if (dist69(z, p) < 24 && !p.inCar){
+            p.hp -= (z.type === "riot" ? 22 : 14) * D.dmg * dt * (gear.armor ? .7 : 1);
+            if (p.hp <= 0) endRaid69(false, "You were dragged down in the dark.");
+          }
+        });
+        G.cam.x = Math.max(0, Math.min(G.W - cv69.width, p.x - cv69.width / 2));
+        G.cam.y = Math.max(0, Math.min(G.H - cv69.height, p.y - cv69.height / 2));
+        var tEl = hq("timer"); if (tEl) tEl.textContent = Math.floor(G.time / 60) + ":" + String(Math.floor(G.time % 60)).padStart(2, "0");
+        var hpEl = hq("hpBar"); if (hpEl) hpEl.style.width = Math.max(0, p.hp / p.maxhp * 100) + "%";
+        var nbEl = hq("noiseBar"); if (nbEl) nbEl.style.width = p.noise + "%";
+        var nwEl = hq("noiseWord"); if (nwEl) nwEl.textContent = p.noise < 10 ? "SILENT" : p.noise < 35 ? "AUDIBLE" : p.noise < 65 ? "LOUD" : "DEAFENING";
+        var wnEl = hq("weaponName"); if (wnEl) wnEl.textContent = ["Pistol" + (gear.suppressor ? " (supp.)" : ""), "Rifle", "Knife"][p.weapon - 1] || "Pistol";
+        var amEl = hq("ammo"); if (amEl) amEl.textContent = p.weapon === 3 ? "∞" : p.ammo[p.weapon];
+        var lcEl = hq("lootCount"); if (lcEl) lcEl.textContent = G.backpack.length;
+        var cpEl = hq("carPill"); if (cpEl) cpEl.style.display = p.inCar ? "inline-flex" : "none";
+        /* Blox play HUD shows the same clock (the 3D playLoop never runs for
+           HUSH, so hudTime would otherwise sit at "0:00" all raid). */
+        try {
+          var ht = document.getElementById("hudTime");
+          if (ht && typeof fmtTime === "function") ht.textContent = fmtTime(G.time);
+        } catch(e){}
+        if (dist69(p, G.extract) < G.extract.r){
+          p._ex = (p._ex || 0) + dt;
+          if (p._ex > 2.2) return endRaid69(true);
+        } else p._ex = 0;
+      }
+      function shoot69(dt){
+        if (!G || G.p.inCar) return;
+        shootCool69 -= dt;
+        if (shootCool69 > 0) return;
+        var p = G.p;
+        if (p.weapon === 3) return;
+        if (p.ammo[p.weapon] <= 0){ toast69("Out of ammo — find Ammo Boxes"); shootCool69 = .4; return; }
+        p.ammo[p.weapon]--;
+        shootCool69 = p.weapon === 2 ? .32 : .22;
+        var a = Math.atan2(mouse69.y + G.cam.y - p.y, mouse69.x + G.cam.x - p.x);
+        var dmg = (p.weapon === 2 ? 55 : 26) * (1 + gear.dmgBonus);
+        G.bullets.push({x:p.x, y:p.y, vx:Math.cos(a) * 720, vy:Math.sin(a) * 720, life:.7, dmg:dmg, fromFront:Math.random() < .5});
+        var loud = p.weapon === 2 ? 95 : gear.suppressor && p.weapon === 1 ? 28 : 72;
+        G.noisePulse = loud;
+        emitNoise69(p.weapon === 2 ? 420 : gear.suppressor ? 130 : 300);
+      }
+      function interact69(){
+        if (!G) return;
+        var p = G.p;
+        if (p.inCar){ p.inCar = null; p.x += 36; toast69("Got out of the car"); return; }
+        var car = null;
+        for (var i = 0; i < G.cars.length; i++){ if (dist69(G.cars[i], p) < 48){ car = G.cars[i]; break; } }
+        if (car){ p.inCar = car; toast69("🚗 Driving! WASD to drive — engine is LOUD"); return; }
+        var crate = null;
+        for (var j = 0; j < G.crates.length; j++){ if (!G.crates[j].looted && dist69(G.crates[j], p) < 44){ crate = G.crates[j]; break; } }
+        if (crate){
+          crate.looted = true;
+          if (G.backpack.length >= 16){ toast69("Backpack full (16) — extract or drop loot"); }
+          else { G.backpack.push(crate.item); lootTotal++; toast69("Looted: " + crate.item.n + " (" + crate.item.v + "c)"); }
+          return;
+        }
+        toast69("Nothing to interact with here");
+      }
+      function takedown69(){
+        if (!G) return;
+        var z = null;
+        for (var i = 0; i < G.zs.length; i++){ if (G.zs[i].hp > 0 && dist69(G.zs[i], G.p) < 36){ z = G.zs[i]; break; } }
+        if (z){ z.hp = 0; G.kills++; killsTotal++; toast69("🔪 Silent takedown — no noise"); }
+        else toast69("No infected in knife range");
+      }
+      function useMedkit69(){
+        if (!G) return;
+        if (gear.medkits <= 0){ toast69("No medkits"); return; }
+        if (G.p.hp >= G.p.maxhp){ toast69("HP already full"); return; }
+        gear.medkits--;
+        G.p.hp = Math.min(G.p.maxhp, G.p.hp + 45);
+        toast69("✚ +45 HP");
+      }
+      function endRaid69(won, reason){
+        if (!G || G.over) return;
+        G.over = true;
+        G.won = !!won;
+        mouse69.down = false;
+        if (typeof cancelAnimationFrame === "function") cancelAnimationFrame(raf69);
+        var bp = G.backpack.slice();
+        var kept = [], lost = [];
+        if (won){
+          extracts++;
+          kept = bp;
+          for (var i = 0; i < bp.length; i++) stash.push(bp[i]);
+          var jLoot = null, jEx = null, jCar = null, jK = null;
+          jobs.forEach(function(j){ if (j.id === "loot") jLoot = j; if (j.id === "extracts") jEx = j; if (j.id === "cars") jCar = j; if (j.id === "kills") jK = j; });
+          if (jLoot) jLoot.prog += bp.length;
+          if (jEx) jEx.prog++;
+          if (jCar) jCar.prog += G.carKills;
+          if (jK) jK.prog += G.kills;
+        } else {
+          /* Backpack lost, secure container kept. (Standalone wrote this as
+             bp.filter((_,i)=>i>=0) — every item. Same outcome, stated plainly.) */
+          lost = bp.slice();
+          var jK2 = null, jCar2 = null;
+          jobs.forEach(function(j){ if (j.id === "kills") jK2 = j; if (j.id === "cars") jCar2 = j; });
+          if (jK2) jK2.prog += G.kills;
+          if (jCar2) jCar2.prog += G.carKills;
+        }
+        /* ---- Blox win: extraction counts as beating the game, Blox-standard
+           (+10 Coins, once — the onWin() shape, inlined here because onWin()
+           reads the 3D session P, which is null for HUSH). Raid loot is
+           in-game only: no Blox Coins for loot, no new currency. Test
+           launches (opts.test) never pay. ---- */
+        if (won && !HUSH69._test){
+          try {
+            if (typeof S !== "undefined" && S.user){
+              if (!S.user.beaten) S.user.beaten = {};
+              var first69 = !S.user.beaten["hush"];
+              if (first69){
+                S.user.beaten["hush"] = true;
+                if (typeof earnCoins === "function") earnCoins(10);
+              }
+              if (typeof earnBadge === "function") earnBadge("hush", "first-extract");
+              if (typeof checkPlayBadges === "function") checkPlayBadges();
+              if (typeof saveProfile === "function") saveProfile();
+            }
+          } catch(e){}
+        }
+        var val = kept.reduce(function(s, it){ return s + it.v; }, 0);
+        var mb = hq("modalBox");
+        if (mb){
+          mb.innerHTML = "<div class=\"badge\">" + (won ? "Extraction successful" : "Raid failed") + "</div><h2 style=\"font-size:28px;margin:8px 0\">" + (won ? "You got out alive." : "You didn\'t make it out.") + "</h2><p style=\"color:var(--muted);line-height:1.6\">" + (reason || "") + " Kills: <b style=\"color:var(--ink)\">" + G.kills + "</b> (car kills " + G.carKills + ") • Loot brought out: <b style=\"color:var(--ink)\">" + kept.length + " items (" + val + "c value, now in your stash)</b>" + (won ? "" : " • Backpack loot lost: " + lost.length + " items. Your secure container (" + secure.length + " items) was kept.") + "</p><p style=\"font-size:13px;color:var(--muted)\">Sell stash loot in the Stash tab to earn credits, buy gear from Traders, and build your Hideout." + (won ? " Extraction counts as beating HUSH — +10 Coins on your first extraction." : "") + "</p><button class=\"btn\" id=\"hush69-modal-return\" style=\"width:100%\">RETURN TO HIDEOUT</button>";
+          var rb = hq("modal-return");
+          if (rb) rb.onclick = closeRaid69;
+        }
+        var md = hq("modal");
+        if (md) md.classList.add("open");
+        renderMeta69();
+      }
+      function closeRaid69(){
+        var md = hq("modal");
+        if (md) md.classList.remove("open");
+        var gw = hq("gameWrap"), menu = hq("menu");
+        if (gw) gw.style.display = "none";
+        if (menu) menu.style.display = "block";
+        G = null;
+        mouse69.down = false;
+        keys69 = {};
+        renderMeta69();
+      }
+      /* exitToBlox: the ONLY way out of the HUSH root. leavePlay() cannot do
+         it — it returns early when P is null, and HUSH never sets P. */
+      function exitToBlox69(){
+        _active69 = false;
+        var root = hq("root");
+        if (root) root.hidden = true;
+        var bm = document.getElementById("btnMenu"), bf = document.getElementById("btnFs"), be = document.getElementById("btnEmoteWheel");
+        if (bm) bm.hidden = false;
+        if (bf) bf.hidden = false;
+        if (be) be.hidden = false;
+        try { if (typeof clearPlayingPresence === "function") clearPlayingPresence(); else if (typeof MY_PLAYING !== "undefined") MY_PLAYING = null; } catch(e){}
+        if (typeof show === "function"){ if (HUSH69._from === "game") show("game"); else show("home"); }
+      }
+      function draw69(){
+        if (!G || !ctx69 || !cv69) return;
+        var p = G.p, cam = G.cam;
+        ctx69.clearRect(0, 0, cv69.width, cv69.height);
+        var M = MAPS[selectedMap];
+        ctx69.fillStyle = M.color;
+        ctx69.fillRect(0, 0, cv69.width, cv69.height);
+        ctx69.strokeStyle = "rgba(255,255,255,.05)";
+        var x, y;
+        for (x = -(cam.x % 60); x < cv69.width; x += 60){ ctx69.beginPath(); ctx69.moveTo(x, 0); ctx69.lineTo(x, cv69.height); ctx69.stroke(); }
+        for (y = -(cam.y % 60); y < cv69.height; y += 60){ ctx69.beginPath(); ctx69.moveTo(0, y); ctx69.lineTo(cv69.width, y); ctx69.stroke(); }
+        if (M.water){ ctx69.fillStyle = "rgba(70,130,180,.35)"; ctx69.fillRect(300 - cam.x, 0, 180, cv69.height); }
+        ctx69.fillStyle = "rgba(80,220,90,.25)";
+        ctx69.beginPath(); ctx69.arc(G.extract.x - cam.x, G.extract.y - cam.y, G.extract.r, 0, 7); ctx69.fill();
+        ctx69.fillStyle = "#7bc47a"; ctx69.font = "bold 13px system-ui";
+        ctx69.fillText("⬆ EXTRACT", G.extract.x - cam.x - 32, G.extract.y - cam.y - 58);
+        if (p._ex){ ctx69.fillStyle = "#fff"; ctx69.fillText("Extracting… " + Math.ceil(2.2 - p._ex), G.extract.x - cam.x - 30, G.extract.y - cam.y + 4); }
+        ctx69.fillStyle = "#0d0f0b";
+        G.walls.forEach(function(w){ ctx69.fillRect(w.x - cam.x, w.y - cam.y, w.w, w.h); ctx69.strokeStyle = "#3a4430"; ctx69.strokeRect(w.x - cam.x, w.y - cam.y, w.w, w.h); });
+        G.crates.forEach(function(c){
+          if (c.looted) return;
+          ctx69.fillStyle = "#e8b33a"; ctx69.fillRect(c.x - cam.x - 11, c.y - cam.y - 11, 22, 22);
+          ctx69.fillStyle = "#111"; ctx69.font = "bold 12px system-ui"; ctx69.fillText("?", c.x - cam.x - 4, c.y - cam.y + 4);
+        });
+        G.cars.forEach(function(c){
+          ctx69.save(); ctx69.translate(c.x - cam.x, c.y - cam.y); ctx69.rotate(c.a);
+          ctx69.fillStyle = p.inCar === c ? "#e8b33a" : "#5b7fa6"; ctx69.fillRect(-24, -13, 48, 26);
+          ctx69.fillStyle = "#111"; ctx69.fillRect(-6, -10, 16, 20); ctx69.restore();
+          ctx69.fillStyle = "#fff"; ctx69.font = "11px system-ui"; ctx69.fillText("🚗 E to drive", c.x - cam.x - 28, c.y - cam.y - 22);
+        });
+        G.others.forEach(function(o){
+          ctx69.fillStyle = "#b8c4d6"; ctx69.beginPath(); ctx69.arc(o.x - cam.x, o.y - cam.y, 11, 0, 7); ctx69.fill();
+          ctx69.fillStyle = "#111"; ctx69.font = "9px system-ui"; ctx69.fillText("SURVIVOR", o.x - cam.x - 20, o.y - cam.y - 16);
+        });
+        G.zs.forEach(function(z){
+          if (z.hp <= 0) return;
+          ctx69.fillStyle = z.type === "listener" ? "#c0392b" : z.type === "riot" ? "#34495e" : z.type === "runner" ? "#e67e22" : "#6b7c4f";
+          ctx69.beginPath(); ctx69.arc(z.x - cam.x, z.y - cam.y, z.type === "riot" ? 17 : 14, 0, 7); ctx69.fill();
+          if (z.type === "riot"){ ctx69.fillStyle = "#dfe6ee"; ctx69.fillRect(z.x - cam.x - 4, z.y - cam.y - 16, 22, 32); }
+          ctx69.fillStyle = "#fff"; ctx69.font = "10px system-ui";
+          ctx69.fillText(z.type === "listener" ? "👂" : z.type === "riot" ? "🛡" : z.type === "runner" ? "🏃" : "🧟", z.x - cam.x - 7, z.y - cam.y + 3);
+          if (z.alert > 0){ ctx69.fillStyle = "#e5483a"; ctx69.fillText("!", z.x - cam.x - 2, z.y - cam.y - 20); }
+        });
+        G.mates.forEach(function(m){
+          ctx69.fillStyle = "#4da3ff"; ctx69.beginPath(); ctx69.arc(m.x - cam.x, m.y - cam.y, 12, 0, 7); ctx69.fill();
+          ctx69.fillStyle = "#fff"; ctx69.font = "10px system-ui"; ctx69.fillText(m.name, m.x - cam.x - 14, m.y - cam.y - 16);
+        });
+        ctx69.fillStyle = "#ffe27a";
+        G.bullets.forEach(function(b){ ctx69.fillRect(b.x - cam.x - 3, b.y - cam.y - 2, 6, 3); });
+        /* noise ring — the visible ring is the radius noise carries. */
+        var nr = noiseRadius69();
+        ctx69.strokeStyle = p.noise > 60 ? "rgba(229,72,58,.8)" : p.noise > 25 ? "rgba(232,179,58,.7)" : "rgba(255,255,255,.25)";
+        ctx69.lineWidth = 2;
+        ctx69.beginPath(); ctx69.arc(p.x - cam.x, p.y - cam.y, nr, 0, 7); ctx69.stroke();
+        if (!p.inCar){
+          ctx69.fillStyle = "#e8b33a"; ctx69.beginPath(); ctx69.arc(p.x - cam.x, p.y - cam.y, 14, 0, 7); ctx69.fill();
+          var a = Math.atan2(mouse69.y + cam.y - p.y, mouse69.x + cam.x - p.x);
+          ctx69.strokeStyle = "#111"; ctx69.lineWidth = 4;
+          ctx69.beginPath(); ctx69.moveTo(p.x - cam.x, p.y - cam.y); ctx69.lineTo(p.x - cam.x + Math.cos(a) * 22, p.y - cam.y + Math.sin(a) * 22); ctx69.stroke();
+          ctx69.fillStyle = "#111"; ctx69.font = "bold 10px system-ui"; ctx69.fillText("YOU", p.x - cam.x - 11, p.y - cam.y + 4);
+        }
+        ctx69.fillStyle = "rgba(0,0,0,.55)"; ctx69.fillRect(cv69.width - 158, 10, 148, 110);
+        var sx = 148 / G.W, sy = 110 / G.H;
+        ctx69.fillStyle = "#7bc47a"; ctx69.fillRect(cv69.width - 158 + G.extract.x * sx, G.extract.y * sy, 5, 5);
+        ctx69.fillStyle = "#e8b33a";
+        G.crates.forEach(function(c){ if (!c.looted) ctx69.fillRect(cv69.width - 158 + c.x * sx, c.y * sy, 3, 3); });
+        ctx69.fillStyle = "#e5483a";
+        G.zs.forEach(function(z){ if (z.hp > 0) ctx69.fillRect(cv69.width - 158 + z.x * sx, z.y * sy, 3, 3); });
+        ctx69.fillStyle = "#fff"; ctx69.fillRect(cv69.width - 158 + p.x * sx - 2, p.y * sy - 2, 5, 5);
+        ctx69.fillStyle = "rgba(0,0,0,.45)"; ctx69.fillRect(10, 10, 430, 28);
+        ctx69.fillStyle = "#fff"; ctx69.font = "13px system-ui"; ctx69.fillText(G.msg, 18, 29);
+        if (p.hp < p.maxhp * .3){ ctx69.fillStyle = "rgba(229,72,58,.18)"; ctx69.fillRect(0, 0, cv69.width, cv69.height); }
+      }
+      function touchMove69(){ return {x:(touchKeys69.right ? 1 : 0) - (touchKeys69.left ? 1 : 0), y:(touchKeys69.down ? 1 : 0) - (touchKeys69.up ? 1 : 0)}; }
+      /* ---- input: ONE keydown/keyup pair, bound once, gated by _active69.
+         Blox's own global keydown handler (line 17094) uses e.code + the
+         Blox keys object and returns early when !P — HUSH never sets P, so
+         it can never fire a Blox game action while HUSH runs. This handler
+         uses e.key (like the standalone) + the private keys69 object, and
+         returns immediately while the user types in any INPUT / TEXTAREA /
+         SELECT / contentEditable field (Blox typingInField, line 17091) so
+         WASD in chat stays text. E/F/Q/C/1/2/3 act only while a raid (G)
+         is live; WASD/Space preventDefault only while a raid is live. ---- */
+      function handleKeyDown69(e){
+        if (!_active69) return;
+        if (typeof typingInField === "function" && typingInField(e.target)) return;
+        var k = String((e.key == null ? "" : e.key)).toLowerCase();
+        keys69[k] = true;
+        if (!G) return;
+        if (k === "e") interact69();
+        else if (k === "f") takedown69();
+        else if (k === "q") useMedkit69();
+        else if (k === "c") G.p.crouch = !G.p.crouch;
+        else if (k === "1") G.p.weapon = 1;
+        else if (k === "2" && gear.rifle) G.p.weapon = 2;
+        else if (k === "3") G.p.weapon = 3;
+        if (["w","a","s","d"," "].indexOf(k) >= 0 && e.preventDefault) e.preventDefault();
+      }
+      function handleKeyUp69(e){
+        if (!_active69) return;
+        var k = String((e.key == null ? "" : e.key)).toLowerCase();
+        keys69[k] = false;
+      }
+      function onMouseMove69(e){
+        if (!cv69) return;
+        var r = cv69.getBoundingClientRect();
+        mouse69.x = (e.clientX - r.left) * (cv69.width / r.width);
+        mouse69.y = (e.clientY - r.top) * (cv69.height / r.height);
+      }
+      /* ---- mount: build the deploy UI + bind everything, once. ---- */
+      function mount69(){
+        load69(); /* FIRST: pickers + squad buttons below must reflect loaded state. */
+        if (!_bound69){
+          _bound69 = true;
+          cv69 = hq("game");
+          if (cv69){
+            try { ctx69 = cv69.getContext("2d"); } catch(e){ ctx69 = null; }
+            cv69.addEventListener("mousemove", onMouseMove69);
+            cv69.addEventListener("mousedown", function(){ mouse69.down = true; });
+            cv69.addEventListener("touchstart", function(e){
+              mouse69.down = true;
+              if (e.touches && e.touches[0]){ var t = e.touches[0], r = cv69.getBoundingClientRect(); mouse69.x = (t.clientX - r.left) * (cv69.width / r.width); mouse69.y = (t.clientY - r.top) * (cv69.height / r.height); }
+            }, {passive:true});
+            cv69.addEventListener("touchend", function(){ mouse69.down = false; });
+          }
+          if (typeof window !== "undefined" && window.addEventListener){
+            window.addEventListener("keydown", handleKeyDown69);
+            window.addEventListener("keyup", handleKeyUp69);
+            window.addEventListener("mouseup", function(){ mouse69.down = false; });
+          }
+          hqa(".touch button[data-k]").forEach(function(b){
+            b.addEventListener("touchstart", function(e){ e.preventDefault(); touchKeys69[b.dataset.k] = true; }, {passive:false});
+            b.addEventListener("touchend", function(){ touchKeys69[b.dataset.k] = false; });
+          });
+          var tl = hq("touchLoot"); if (tl) tl.onclick = interact69;
+          var tf = hq("touchFire");
+          if (tf){
+            tf.addEventListener("touchstart", function(){ mouse69.down = true; });
+            tf.addEventListener("touchend", function(){ mouse69.down = false; });
+          }
+          var db = hq("deployBtn"); if (db) db.onclick = startRaid69;
+          var ab = hq("abortBtn"); if (ab) ab.onclick = function(){ endRaid69(false, "You aborted the raid."); };
+          var mb = hq("medBtn"); if (mb) mb.onclick = useMedkit69;
+          var ib = hq("invBtn");
+          if (ib) ib.onclick = function(){
+            if (!G) return;
+            var box = hq("modalBox");
+            if (!box) return;
+            box.innerHTML = "<h2>Raid Backpack (" + G.backpack.length + "/16)</h2><p style=\"color:var(--muted);font-size:13px\">If you die, all of this is lost. Secure container is safe at the hideout.</p><div class=\"inv\">" + (G.backpack.map(function(it){ return "<div class=\"slot filled\"><span style=\"font-size:20px\">" + it.i + "</span>" + it.n + "<br>" + it.v + "c</div>"; }).join("") || "<p>No loot yet — find gold crates.</p>") + "</div><button class=\"btn\" id=\"hush69-modal-close\" style=\"width:100%;margin-top:14px\">CLOSE</button>";
+            var cb = hq("modal-close");
+            if (cb) cb.onclick = function(){ var md = hq("modal"); if (md) md.classList.remove("open"); };
+            var md2 = hq("modal");
+            if (md2) md2.classList.add("open");
+          };
+          var lv = hq("leaveBtn"); if (lv) lv.onclick = exitToBlox69;
+          var ss = hq("squadSolo"); if (ss) ss.onclick = function(){ setSquad69(false); };
+          var st = hq("squadTeam"); if (st) st.onclick = function(){ setSquad69(true); };
+          hqa("[data-tab]").forEach(function(t){
+            t.onclick = function(){
+              hqa("[data-tab]").forEach(function(x){ x.classList.remove("active"); });
+              t.classList.add("active");
+              ["stash","trader","jobs","hideout"].forEach(function(k){
+                var tab = hq("tab-" + k);
+                if (tab) tab.style.display = k === t.dataset.tab ? "block" : "none";
+              });
+            };
+          });
+        }
+        /* (re)build the map/diff pickers from loaded state on every mount. */
+        var mapsEl = hq("maps");
+        if (mapsEl){
+          mapsEl.innerHTML = "";
+          Object.keys(MAPS).forEach(function(k){
+            var m = MAPS[k];
+            var b = document.createElement("button");
+            b.className = "mapcard" + (k === selectedMap ? " sel" : "");
+            b.innerHTML = "<b>📍 " + m.name + "</b><p style=\"margin:6px 0 0;color:var(--muted);font-size:13px\">" + m.desc + "</p>";
+            b.onclick = function(){ selectMap69(k); };
+            mapsEl.appendChild(b);
+          });
+        }
+        var diffsEl = hq("diffs");
+        if (diffsEl){
+          diffsEl.innerHTML = "";
+          Object.keys(DIFFS).forEach(function(k){
+            var d = DIFFS[k];
+            var b = document.createElement("button");
+            b.className = "btn " + (k === difficulty ? "" : "secondary");
+            b.textContent = d.name;
+            b.onclick = function(){ selectDiff69(k); };
+            diffsEl.appendChild(b);
+          });
+        }
+        setSquad69(squadMode);
+        renderMeta69();
+        renderShop69();
+        showMenu69();
+        _active69 = true;
+        /* Blox play chrome that must not sit over HUSH: the 3D menu /
+           fullscreen / emote buttons belong to the 3D session (P), which
+           does not exist for HUSH. Restored by exitToBlox69. */
+        var bm = document.getElementById("btnMenu"), bf = document.getElementById("btnFs"), be = document.getElementById("btnEmoteWheel");
+        if (bm) bm.hidden = true;
+        if (bf) bf.hidden = true;
+        if (be) be.hidden = true;
+        var root = hq("root");
+        if (root) root.hidden = false;
+      }
+      function showMenu69(){
+        var menu = hq("menu"), gw = hq("gameWrap");
+        if (menu) menu.style.display = "block";
+        if (gw) gw.style.display = "none";
+        renderMeta69();
+      }
+      return {
+        MAPS:MAPS, DIFFS:DIFFS, LOOTPOOL:LOOTPOOL, SHOP:SHOP, UPGRADES:UPGRADES,
+        _from:"home", _test:false,
+        get G(){ return G; }, get keys(){ return keys69; }, get mouse(){ return mouse69; },
+        get stash(){ return stash; }, get secure(){ return secure; }, get gear(){ return gear; },
+        get jobs(){ return jobs; }, get credits(){ return credits; },
+        get selectedMap(){ return selectedMap; }, get difficulty(){ return difficulty; },
+        get squadMode(){ return squadMode; }, get active(){ return _active69; },
+        getState:function(){ return {G:G, credits:credits, hideoutLv:hideoutLv, raids:raids, extracts:extracts, killsTotal:killsTotal, lootTotal:lootTotal, stash:stash, secure:secure, gear:gear, jobs:jobs, selectedMap:selectedMap, difficulty:difficulty, squadMode:squadMode, keys:keys69, mouse:mouse69}; },
+        defaultState:defaultState69, save:save69, load:load69,
+        mount:mount69, showMenu:showMenu69, exitToBlox:exitToBlox69,
+        startRaid:startRaid69, endRaid:endRaid69, closeRaid:closeRaid69,
+        interact:interact69, takedown:takedown69, useMedkit:useMedkit69,
+        shoot:shoot69, update:update69, draw:draw69, loop:loop69, tick:tick69,
+        noiseAmount:noiseAmount69, noiseRadius:noiseRadius69, emitNoise:emitNoise69,
+        collide:collide69, touchMove:touchMove69,
+        renderMeta:renderMeta69, renderShop:renderShop69, renderJobs:renderJobs69,
+        selectMap:selectMap69, selectDiff:selectDiff69, setSquad:setSquad69,
+        handleKeyDown:handleKeyDown69, handleKeyUp:handleKeyUp69
+      };
+    })();
+    /* build stub: HUSH has no 3D parts. startPlay never calls it — the HUSH
+       branch in startPlay (Hunk 5) returns before `game.build()` — but the
+       entry needs a build function so gamePrice() is 0, gameCreatorUid() is
+       the owner, the detail page treats it as built-in (kind "hush", Edit-a-
+       copy offered to the owner), and openGameDetail's kind check works.
+       HONEST CUT: owner "Edit a copy" on HUSH opens an empty Studio place. */
+    function buildHush69(){ return []; }
+    function defaultHush69(){ return HUSH69.defaultState(); }
+    /* .69 W0: HUSH launch — called from startPlay BEFORE the THREE guard and
+       before any 3D setup. Replicates the generic startPlay launch
+       bookkeeping (recordLastPlayed62 / gameStat plays / first-play +
+       regular badges — the game-specific hangout-plaza / steal-egg lines of
+       the tail cannot fire for id "hush" and are omitted), sets playing
+       presence so the detail page "Live right now" sees HUSH players, hides
+       every 3D mode HUD, then mounts HUSH inside view-play. P stays null:
+       the Blox playLoop, pause menu and leavePlay() never engage. */
+    function hushStart69(game, opts){
+      opts = opts || {};
+      hideToast();
+      ["arenaHud","mmHud","disasterHud","eggHud","eggPanel","tycoonHud","tycPanel","towerHud","bloxHud","bloxPanel","rpgHud","rivalsHud","brainrotHud","horrorHud","dadHud","nightsHud","bladeHud","gardenHud","gardenPanel"].forEach(function(id){
+        var el = document.getElementById(id);
+        if (el) el.hidden = true;
+      });
+      $("winBanner").hidden = true;
+      $("pauseMenu").hidden = true;
+      var ba = $("btnAct"); if (ba) ba.style.display = "none";
+      $("hudGame").textContent = game.name;
+      $("hudGoal").textContent = game.goal || "";
+      $("hudCoins").textContent = "0";
+      $("hudTime").textContent = "6:00";
+      if (!opts.test && game.id){
+        recordLastPlayed62(game.id);
+        var playsNow = gameStat(game.id, "plays", 1);
+        if (!GAME_BADGES[game.id]) earnBadge(game.id, "first-play");
+        if (playsNow >= 3 && !GAME_BADGES[game.id]) earnBadge(game.id, "regular");
+      }
+      try { if (!opts.test) setPlayingPresence(game, "server-1"); } catch(e){}
+      HUSH69._from = opts.from || "home";
+      HUSH69._test = !!opts.test;
+      HUSH69.mount();
+      show("play");
+      toast("🤫 HUSH — they are blind. They hunt by sound. Loot gold crates, extract at the green flare before 6:00.");
+    }
     function builtinById(id){ for (var i=0;i<BUILTIN_GAMES.length;i++) if (BUILTIN_GAMES[i].id===id) return BUILTIN_GAMES[i]; return null; }
 
     /* ================= Card art (inline SVG scenes) ================= */
@@ -6936,6 +7847,7 @@
       if (kind==="user-candy") return '<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">' + sky +
         '<rect y="140" width="320" height="60" fill="#f2a7c3"/><circle cx="60" cy="110" r="28" fill="#e56bb1"/><circle cx="60" cy="110" r="17" fill="#fff"/><circle cx="60" cy="110" r="8" fill="#e56bb1"/><circle cx="258" cy="104" r="24" fill="#39c2e8"/><circle cx="258" cy="104" r="14" fill="#fff"/><circle cx="258" cy="104" r="6" fill="#39c2e8"/>' +
         '<rect x="146" y="60" width="12" height="84" fill="#fff"/><g fill="#e5484d"><rect x="146" y="66" width="12" height="10"/><rect x="146" y="90" width="12" height="10"/><rect x="146" y="114" width="12" height="10"/></g><circle cx="152" cy="52" r="17" fill="#f5b301"/></svg>';
+      if (kind==="hush") return '<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">' + sky + '<rect y="140" width="320" height="60" fill="#1a2416"/><circle cx="258" cy="52" r="26" fill="#7bc47a" opacity="0.85"/><circle cx="258" cy="52" r="14" fill="#c9f5c2"/><rect x="40" y="150" width="26" height="26" fill="#e8b33a"/><rect x="76" y="158" width="22" height="18" fill="#e8b33a"/><rect x="180" y="152" width="24" height="24" fill="#e8b33a"/><circle cx="120" cy="120" r="10" fill="#e8b33a"/><circle cx="200" cy="100" r="12" fill="#c0392b"/><circle cx="90" cy="80" r="11" fill="#6b7c4f"/><rect x="20" y="170" width="280" height="6" fill="#2e3626"/></svg>';
       return '<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">' + sky +
         '<rect y="140" width="320" height="60" fill="#7ec850"/><rect x="120" y="84" width="80" height="58" fill="#e8dcc3"/><rect x="108" y="70" width="104" height="16" fill="#93272d"/><rect x="150" y="106" width="20" height="36" fill="#7a4a21"/></svg>';
     }
@@ -7259,7 +8171,7 @@
         limitedSalesCredited67: Array.isArray(u.limitedSalesCredited67) ? u.limitedSalesCredited67.slice(-100) : [], /* .67 W3: credited resale-sale ids (mirrors creditedSales slice(-100)) */
         devSalesCredited68: Array.isArray(u.devSalesCredited68) ? u.devSalesCredited68.slice(-100) : [], /* .68 W2: credited dev-sale ids (mirrors limitedSalesCredited67 slice(-100)) */
         following: (u.following || []).slice(0, 1000), /* .52 A2: followers NOT persisted — derived via fetchFollowers52 */
-        stealEgg: u.stealEgg || null, bloxburg: u.bloxburg || null, garden: u.garden || null, sfxOn: u.sfxOn !== false,
+        stealEgg: u.stealEgg || null, bloxburg: u.bloxburg || null, garden: u.garden || null, hush69: u.hush69 || null, sfxOn: u.sfxOn !== false,
         toolbox: Array.isArray(u.toolbox) ? u.toolbox.slice(0, 12) : [],
         outfitRepair42: !!u.outfitRepair42
       };
@@ -7317,6 +8229,7 @@
       if (data.stealEgg && typeof data.stealEgg === "object") u.stealEgg = data.stealEgg;
       if (data.bloxburg && typeof data.bloxburg === "object") u.bloxburg = data.bloxburg;
       if (data.garden && typeof data.garden === "object") u.garden = data.garden;
+      if (data.hush69 && typeof data.hush69 === "object") u.hush69 = data.hush69;
       if (Array.isArray(data.toolbox)) u.toolbox = data.toolbox;
       if (typeof data.sfxOn === "boolean") u.sfxOn = data.sfxOn;
       if (typeof data.musicOn === "boolean") u.musicOn = data.musicOn; /* .37 */
@@ -8068,13 +8981,13 @@
     }
 
     /* ================= View switching ================= */
-    var VIEWS = ["auth","home","game","avatar","shop","profile","friends","communities","messages","studio","editor","play","modnotice","discover","games","events","trading","leaderboards","badges","creator"];
+    var VIEWS = ["auth","home","game","avatar","shop","profile","friends","communities","messages","studio","editor","play","modnotice","discover","games","events","trading","leaderboards","badges","creator","daily69","devmarket69"];
     function show(view){
       /* .36: an active 1-hour moderation ban replaces the whole app with
          the notice page — every navigation lands there until it expires */
       if (S.user && view !== "auth" && typeof isTimedBanned36 === "function" && isTimedBanned36(S.user) && !isOwnerUid(S.user.uid)) view = "modnotice";
       if (!S.user && !S.browsing && view !== "auth"){ view = "auth"; }
-      if (!S.user && S.browsing && ["avatar","shop","profile","friends","communities","messages","studio","editor","play","trading"].indexOf(view) >= 0 && !(view === "profile" && typeof S_VIEWING32 !== "undefined" && S_VIEWING32)){ /* .52: a signed-out browser may still VIEW a public profile — only the profile view, and only while one is being viewed; .68: guests may also VIEW the Creator Dashboard — it shows only a sign-in message, no creator data */
+      if (!S.user && S.browsing && ["avatar","shop","profile","friends","communities","messages","studio","editor","play","trading","devmarket69"].indexOf(view) >= 0 && !(view === "profile" && typeof S_VIEWING32 !== "undefined" && S_VIEWING32)){ /* .52: a signed-out browser may still VIEW a public profile — only the profile view, and only while one is being viewed; .68: guests may also VIEW the Creator Dashboard — it shows only a sign-in message, no creator data */
         S.browsing = false;
         toast("Log in or sign up to do that — it only takes a moment.");
         view = "auth";
@@ -8108,6 +9021,8 @@
       if (view==="leaderboards") renderLeaderboards62();
       if (view==="badges") renderBadges62();
       if (view==="creator") renderCreatorDash68();
+      if (view==="daily69") renderDailyPage69();
+      if (view==="devmarket69") renderDevMarketPage69();
       window.scrollTo(0,0);
     }
     document.querySelectorAll(".nav button").forEach(function(b){
@@ -9273,7 +10188,7 @@ function reassignGuestTrades67(u){
        on every real (non-test) launch and profileDocData persists gameStats
        wholesale, so the query below reads stored numbers, never invented
        ones. Range filter + orderBy on the SAME nested field needs no
-       composite index (single-field index covers it). Picker lists the 20
+       composite index (single-field index covers it). Picker lists the 21
        built-in games, most-liked first; default is the most-liked built-in
        (Blade Ball, 358 likes in .64 — computed at runtime, not hardcoded).
        Results are cached per game id; a sequence token stops a slow reply
@@ -9586,7 +10501,7 @@ function reassignGuestTrades67(u){
        - games: creatorGamesAll68() — the same list the profile shows
          (the profileGames50 construction: your published places +
          ownerBuiltinGames(), deduped by name+author). Owner BLOX sees
-         27 (20 built-ins + his published places); a new creator sees
+         28 (21 built-ins + his published places); a new creator sees
          only their own published places.
        - plays: publicPlays67(g) per game — the ONE displayed play count
          (game card / detail page / boards). For a published place that
@@ -10457,6 +11372,7 @@ function reassignGuestTrades67(u){
       try {
         if (JSON.stringify(u.bloxburg) === JSON.stringify(defaultBloxburg()) && JSON.stringify(g.bloxburg) !== JSON.stringify(defaultBloxburg())) u.bloxburg = g.bloxburg;
         if (JSON.stringify(u.stealEgg) === JSON.stringify(defaultStealEgg()) && JSON.stringify(g.stealEgg) !== JSON.stringify(defaultStealEgg())) u.stealEgg = g.stealEgg;
+        if (JSON.stringify(u.hush69) === JSON.stringify(defaultHush69()) && JSON.stringify(g.hush69) !== JSON.stringify(defaultHush69())) u.hush69 = g.hush69;
         u.garden = gardenMerge(u.garden, g.garden); /* .52: Sheckles keep the best, seeds add, gear/pets union, fuller garden wins */
       } catch(e){}
       /* .29: a merged save can carry passes for the 50 deleted games (the
@@ -10760,6 +11676,7 @@ function reassignGuestTrades67(u){
         DEV_LISTINGS68 = snap.docs.map(function(d){ var x = d.data() || {}; x.id = d.id; return x; });
         DEV_LISTINGS_LOADED68 = true;
         if ($("view-shop").classList.contains("active")) renderShop();
+        if ($("view-devmarket69").classList.contains("active")) renderDevMarketPage69();
       }, function(){}));
       attachTradeListeners67(db, myUid); /* .67 W1: live trade offers + two-phase swap applier */
       /* communities — groups anyone can join; memberships live on the doc */
@@ -11049,6 +11966,12 @@ function reassignGuestTrades67(u){
         { id:"first-harvest", icon:"🧺", name:"First Harvest", desc:"Harvest your first crop." },
         { id:"rich-1000", icon:"💰", name:"1,000 Sheckles", desc:"Bank 1,000 Sheckles from selling crops." },
         { id:"garden-master", icon:"🏆", name:"Master Gardener", desc:"Complete 5 quests in Grow a Garden." }
+      ],
+      "hush": [
+        { id:"first-extract", icon:"🟢", name:"First Extraction", desc:"Extract from a raid alive for the first time." },
+        { id:"ghost", icon:"👻", name:"Ghost", desc:"Extract 3 times." },
+        { id:"wheelman", icon:"🚗", name:"Wheelman", desc:"Run over 5 infected in a car." },
+        { id:"silent", icon:"🔪", name:"Silent Hunter", desc:"Take down 15 infected with the knife." }
       ]
     };
         /* .26: the .25 games' badges were deleted with the games. */
@@ -12261,7 +13184,8 @@ function reassignGuestTrades67(u){
       "impress-dad": ["Roleplay", "Story Games", "Simulator"],
       "bladeball": ["Fighting", "Survival"],
       "99-nights": ["Survival", "Horror", "Adventure"],
-      "growagarden": ["Simulator", "Building"]
+      "growagarden": ["Simulator", "Building"],
+      "hush": ["Survival", "Horror", "Adventure"]
     };
     /* .62 W3: the 16 Discover categories. Popular / Trending /
        Recommended are meta-filters (a ranking, not a genre); the other 13
@@ -12575,7 +13499,31 @@ function reassignGuestTrades67(u){
       var e = $("devsEmpty62");
       if (e) e.hidden = devs.length > 0;
     }
-    function renderDaily62(){ renderDaily66(); /* .66 W1: the claim flow lives in renderDaily66/claimDaily66 below */ }
+    function renderDaily62(){ renderDailySummary69(); /* .69 W1: homepage shows the Daily summary; the full claim flow lives on the Daily Rewards page (renderDailyPage69 -> renderDaily66) */ }
+    function renderDailySummary69(){
+      var host = $("dailyRow62");
+      if (!host) return;
+      if (S.user) touchDaily62();
+      var streak = (S.user && S.user.dailyStreak) || 0;
+      var lastClaim = (S.user && typeof S.user.lastClaim66 === "string") ? S.user.lastClaim66 : "";
+      var utcToday = utcDayStr66(new Date());
+      var claimedToday = !!lastClaim && lastClaim >= utcToday;
+      var todayDay = claimedToday ? ((streak % 7) + 1) : ladderDay66(streak);
+      var reward = DAILY_LADDER66[todayDay - 1];
+      var line = !S.user ? "Log in or play as a guest to start a streak — visiting Blox each day grows it."
+        : claimedToday ? "Claimed today — come back tomorrow for Day " + todayDay + " · " + fmtCoins(reward) + " Coins (next claim in " + esc(utcCountdown66()) + ")."
+        : "Day " + todayDay + " pays " + fmtCoins(reward) + " Coins — claim it on the Daily Rewards page.";
+      host.innerHTML = '<div class="w3-daily"><span class="w3-daily-num">🔥 ' + streak + '</span><span class="w3-daily-txt"><b>Daily streak: ' + streak + ' day' + (streak === 1 ? "" : "s") + '</b> · Last claim: ' + (lastClaim ? esc(lastClaim) : "never") + '<br>' + esc(line) + '<br><span class="daily66-claim-row"><button class="btn btn-blue" type="button" data-nav62="daily69">Open Daily Rewards →</button>' + (S.user && !claimedToday ? '<button class="btn btn-green daily66-claim-btn69" type="button">🎁 Claim Day ' + todayDay + ' — ' + fmtCoins(reward) + ' Coins</button>' : "") + '</span></span></div>';
+      var btn69 = host.querySelector(".daily66-claim-btn69");
+      if (btn69) btn69.addEventListener("click", claimDaily66);
+      var link69 = host.querySelector('[data-nav62="daily69"]');
+      if (link69) link69.addEventListener("click", function(){ show("daily69"); });
+    }
+    function renderDailyPage69(){
+      var host = $("dailyRow69");
+      if (!host) return;
+      renderDaily66(host);
+    }
     /* .66 W1: daily reward claiming — REAL Coins, once per UTC calendar day.
        The claim day is UTC ("YYYY-MM-DD" from getUTC*), the same cutoff for
        every player; the visit streak (touchDaily62) still runs on the LOCAL
@@ -12611,8 +13559,8 @@ function reassignGuestTrades67(u){
       var m = Math.floor((ms % 3600000) / 60000);
       return h + "h " + String(m).padStart(2, "0") + "m";
     }
-    function renderDaily66(){
-      var host = $("dailyRow62");
+    function renderDaily66(hostEl){
+      var host = hostEl || $("dailyRow69");
       if (!host) return;
       if (S.user) touchDaily62(); /* streak is current before anything is shown */
       var streak = (S.user && S.user.dailyStreak) || 0;
@@ -12646,14 +13594,14 @@ function reassignGuestTrades67(u){
           '<div class="w3-note" style="margin-top:.5rem">Tomorrow’s reward: Day ' + tomorrowDay + ' · ' + fmtCoins(DAILY_LADDER66[tomorrowDay - 1]) + ' Coins · Next claim in ' + esc(utcCountdown66()) + '.</div>' +
           (DAILY_RESET66 ? '<div class="w3-note" style="margin-top:.3rem">Streak reset — day 1: you claimed after a missed day, so your streak restarted at 1.</div>' : '');
       } else if (resetPending){
-        claimHtml = '<div class="daily66-claim-row"><button class="btn btn-green" id="claimDailyBtn66" type="button">🎁 Claim Day 1 — ' + fmtCoins(DAILY_LADDER66[0]) + ' Coins</button></div>' +
+        claimHtml = '<div class="daily66-claim-row"><button class="btn btn-green daily66-claim-btn69" type="button">🎁 Claim Day 1 — ' + fmtCoins(DAILY_LADDER66[0]) + ' Coins</button></div>' +
           '<div class="w3-note" style="margin-top:.5rem">⚠️ Streak reset — day 1: your last claim was ' + esc(lastClaim) + ', so claiming today restarts your streak at Day 1.</div>';
       } else {
-        claimHtml = '<div class="daily66-claim-row"><button class="btn btn-green" id="claimDailyBtn66" type="button">🎁 Claim Day ' + todayDay + ' — ' + fmtCoins(DAILY_LADDER66[todayDay - 1]) + ' Coins</button></div>' +
+        claimHtml = '<div class="daily66-claim-row"><button class="btn btn-green daily66-claim-btn69" type="button">🎁 Claim Day ' + todayDay + ' — ' + fmtCoins(DAILY_LADDER66[todayDay - 1]) + ' Coins</button></div>' +
           '<div class="w3-note" style="margin-top:.5rem">Claim today to keep your ' + streak + '-day streak going. Day 7 pays the big 500-Coin reward — then the cycle restarts at Day 1.</div>';
       }
       host.innerHTML = '<div class="w3-daily"><span class="w3-daily-num">🔥 ' + streak + '</span><span class="w3-daily-txt"><b>Daily streak: ' + streak + ' day' + (streak === 1 ? "" : "s") + '</b> · Last visit: ' + (last ? esc(last) : "—") + ' · Last claim: ' + (lastClaim ? esc(lastClaim) : "never") + '<br>' + esc(status) + '<br>' + ladderHtml + claimHtml + '</span></div>';
-      var btn66 = $("claimDailyBtn66");
+      var btn66 = host.querySelector(".daily66-claim-btn69");
       if (btn66) btn66.addEventListener("click", claimDaily66);
     }
     function claimDaily66(){
@@ -12663,7 +13611,7 @@ function reassignGuestTrades67(u){
       var utcToday = utcDayStr66(new Date());
       var utcYesterday = utcDayStr66(new Date(Date.now() - 86400000));
       var lastClaim = S.user.lastClaim66 || "";
-      if (lastClaim !== "" && lastClaim >= utcToday){ renderDaily66(); toast("Already claimed today — come back tomorrow!"); return; }
+      if (lastClaim !== "" && lastClaim >= utcToday){ renderDailySummary69(); renderDailyPage69(); toast("Already claimed today — come back tomorrow!"); return; }
       var reset = !!lastClaim && lastClaim !== utcYesterday;
       if (reset){ S.user.dailyStreak = 1; DAILY_RESET66 = true; }
       else DAILY_RESET66 = false;
@@ -12673,7 +13621,7 @@ function reassignGuestTrades67(u){
       S.user.lastClaim66 = utcToday;
       earnCoins(reward); /* +Coins, +lifetimeEarned, top-bar refresh, debounced save */
       saveProfileNow(); /* .66: a once-a-day claim must not sit in the 350ms debounce — written now (guests: synchronous localStorage; signed-in: immediate Firestore set) */
-      renderDaily66();
+      renderDailySummary69(); renderDailyPage69();
       if (reset) toast("🎁 Streak reset — day 1: +" + fmtCoins(reward) + " Coins claimed!");
       else toast("🎁 Daily reward claimed: Day " + day + " — +" + fmtCoins(reward) + " Coins! Streak: " + streak + " day" + (streak === 1 ? "" : "s") + ".");
     }
@@ -14156,7 +15104,7 @@ var DEV_MIN_PRICE68 = 10; /* listings start at 10 Coins — same floor as .67 re
 var DEV_LISTINGS68 = []; /* live cache of devListings docs, from the H8 listener / loadDevListings68 */
 var DEV_LISTINGS_LOADED68 = false;
 var DEV_TAB_BUILT68 = false;
-var DEV_FORM_BUILT68 = false;
+var DEV_FORM_BUILT69 = {}; /* .69: one built flag per container — "" = Shop Dev tab, "-69" = Dev Marketplace page */
 function devSplit68(price){
   price = Math.floor(Number(price) || 0);
   var sellerGets = Math.floor(price * 0.7);
@@ -14332,6 +15280,7 @@ function listDevAsset68(assetKey, assetName, description, price){
   }).then(function(){
     toast("Listed " + doc.assetName + " for " + fmtCoins(price) + " Coins. You keep 70% of every sale.");
     if ($("view-shop").classList.contains("active")) renderShop();
+    if ($("view-devmarket69").classList.contains("active")) renderDevMarketPage69();
   }).catch(function(e){
     toast(e && e.message === "already-listed" ? "That asset is already listed — delist it first to change the price." : "Couldn't list that asset right now — try again in a moment.");
   });
@@ -14342,7 +15291,7 @@ function buyDevListing68(listingId){
   if (typeof isBotUid === "function" && isBotUid(S.user.uid)){ toast("Bots can't buy dev assets."); return; }
   var listing = devFindListing68(listingId);
   if (!listing){ toast("That listing is gone — it may have just been delisted."); return; }
-  if (listing.sellerUid === S.user.uid){ toast("That's your own listing — delist it from this tab if you want it off the market."); return; }
+  if (listing.sellerUid === S.user.uid){ toast("That's your own listing — delist it from the Dev Marketplace if you want it off the market."); return; }
   if (devOwnsListingCopy68(listingId)){ toast("You already own this asset — one copy per listing. It's in your Studio Toolbox."); return; }
   var price = Math.floor(Number(listing.price) || 0);
   if (S.user.coins < price){ toast("Not enough Coins — you need " + fmtCoins(price) + " Coins for this asset."); return; }
@@ -14396,10 +15345,11 @@ function buyDevListing68(listingId){
     updateCoins(); saveProfile();
     toast("You bought " + (listing.assetName || "the dev asset") + " for " + fmtCoins(paid68) + " Coins — it's in your Studio Toolbox. The seller keeps 70% (" + fmtCoins(sp2.sellerGets) + " Coins), credited once their client picks up the sale.");
     if ($("view-shop").classList.contains("active")) renderShop();
+    if ($("view-devmarket69").classList.contains("active")) renderDevMarketPage69();
   }).catch(function(e){
     var m = e && e.message ? e.message : "";
     if (m === "listing-gone") toast("That listing was just delisted — nothing was charged.");
-    else if (m === "own-listing") toast("That's your own listing — delist it from this tab if you want it off the market.");
+    else if (m === "own-listing") toast("That's your own listing — delist it from the Dev Marketplace if you want it off the market.");
     else if (m === "not-enough-coins") toast("Not enough Coins for this asset — nothing was charged.");
     else if (m === "already-owned") toast("You already own this asset — one copy per listing. It's in your Studio Toolbox.");
     else if (m === "toolbox-full") toast("Your Toolbox is full (12 models) — delete one in Studio to make room, then buy again.");
@@ -14419,19 +15369,20 @@ function delistDev68(listingId){
   }).then(function(){
     toast("Listing removed — copies already sold stay sold.");
     if ($("view-shop").classList.contains("active")) renderShop();
+    if ($("view-devmarket69").classList.contains("active")) renderDevMarketPage69();
   }).catch(function(e){
     toast(e && e.message === "listing-gone" ? "That listing is already gone." : "Couldn't remove that listing right now.");
   });
 }
 function loadDevListings68(){
-  if (!FB.ok){ DEV_LISTINGS_LOADED68 = true; renderDevMarket68(); return; }
+  if (!FB.ok){ DEV_LISTINGS_LOADED68 = true; renderDevMarket68(); renderDevMarketPage69(); return; }
   FB.db.collection("devListings").get().then(function(snap){
     DEV_LISTINGS68 = snap.docs.map(function(d){ var x = d.data() || {}; x.id = d.id; return x; });
     DEV_LISTINGS_LOADED68 = true;
-    renderDevMarket68();
+    renderDevMarket68(); renderDevMarketPage69();
   }).catch(function(){
     DEV_LISTINGS_LOADED68 = true;
-    renderDevMarket68();
+    renderDevMarket68(); renderDevMarketPage69();
   });
 }
 /* Build the Dev Marketplace tab button + section in the DOM (mirrors
@@ -14460,7 +15411,8 @@ function ensureDevMarketTab68(){
 /* The list form is built ONCE (guarded) so a renderShop rebuild never
    wipes the seller's typed price / description mid-typing; only the asset
    select options and the listings below are refreshed on each render. */
-function buildDevListForm68(sec){
+function buildDevListForm68(sec, suffix){
+  suffix = suffix || "";
   var head = document.createElement("h3");
   head.textContent = "Dev Marketplace — scripts & saved models, made by players";
   sec.appendChild(head);
@@ -14469,7 +15421,7 @@ function buildDevListForm68(sec){
   note.textContent = "Real assets from real players only. A script listing includes a platform part the script rides on — insert it from your Studio Toolbox and it runs in your own places. A template listing is a saved model you can drop into any place. The seller keeps 70% of every sale; Blox keeps a 30% platform cut.";
   sec.appendChild(note);
   var form = document.createElement("div");
-  form.id = "devListForm68";
+  form.id = "devListForm68" + suffix;
   form.className = "panel";
   form.style.cssText = "padding:.8rem;margin-bottom:1rem;display:grid;gap:.5rem";
   var fh = document.createElement("h3");
@@ -14481,47 +15433,48 @@ function buildDevListForm68(sec){
   fNote.textContent = "Only your own work: a Move / Patrol, Spin or Bounce script from one of your places, or a model you saved in your own Toolbox. One listing per asset.";
   form.appendChild(fNote);
   var sel = document.createElement("select");
-  sel.id = "devAssetSel68";
+  sel.id = "devAssetSel68" + suffix;
   sel.setAttribute("aria-label", "Your asset to list");
   form.appendChild(sel);
   var nm = document.createElement("input");
-  nm.id = "devAssetName68"; nm.type = "text"; nm.maxLength = 60;
+  nm.id = "devAssetName68" + suffix; nm.type = "text"; nm.maxLength = 60;
   nm.placeholder = "Asset name (e.g. Fast Moving Platform)";
   nm.setAttribute("aria-label", "Asset name");
   form.appendChild(nm);
   var ds = document.createElement("input");
-  ds.id = "devAssetDesc68"; ds.type = "text"; ds.maxLength = 120;
+  ds.id = "devAssetDesc68" + suffix; ds.type = "text"; ds.maxLength = 120;
   ds.placeholder = "Description (optional, up to 120 characters)";
   ds.setAttribute("aria-label", "Asset description");
   form.appendChild(ds);
   var pr = document.createElement("input");
-  pr.id = "devAssetPrice68"; pr.type = "number"; pr.min = "10"; pr.max = "1000000"; pr.step = "1";
+  pr.id = "devAssetPrice68" + suffix; pr.type = "number"; pr.min = "10"; pr.max = "1000000"; pr.step = "1";
   pr.placeholder = "Price in Coins (min 10)";
   pr.setAttribute("aria-label", "Listing price in Coins");
   form.appendChild(pr);
   var lb = document.createElement("button");
   lb.type = "button"; lb.className = "btn btn-green sm"; lb.textContent = "List asset for sale";
   lb.addEventListener("click", function(){
-    listDevAsset68($("devAssetSel68").value, $("devAssetName68").value, $("devAssetDesc68").value, $("devAssetPrice68").value);
+    listDevAsset68(sel.value, nm.value, ds.value, pr.value);
   });
   form.appendChild(lb);
   sec.appendChild(form);
   var guestNote = document.createElement("p");
-  guestNote.id = "devGuestNote68";
+  guestNote.id = "devGuestNote68" + suffix;
   guestNote.className = "prof-note"; guestNote.style.margin = "0 0 .5rem";
   guestNote.textContent = "Sign in to list your own scripts and templates — guest progress lives on this device only, so other players can't buy from it.";
   guestNote.hidden = true;
   sec.appendChild(guestNote);
   var host = document.createElement("div");
-  host.id = "devListingsHost68";
+  host.id = "devListingsHost68" + suffix;
   sec.appendChild(host);
   var foot = document.createElement("p");
   foot.className = "prof-note"; foot.style.margin = ".8rem 0 0";
   foot.textContent = "How sales work: Dev Marketplace sales are client-side two-phase transactions, the same pattern as player trades — there is no server-side validation. When you buy, your Coins move first and the sale is recorded; the seller is credited their 70% by their own client when they next sign in. Scripts and templates are digital copies, so there are no stock limits and no serials — one copy per buyer per listing.";
   sec.appendChild(foot);
 }
-function refreshDevListOptions68(){
-  var sel = $("devAssetSel68");
+function refreshDevListOptions68(suffix){
+  suffix = suffix || "";
+  var sel = $("devAssetSel68" + suffix);
   if (!sel || !S.user) return;
   var cur = sel.value;
   sel.innerHTML = "";
@@ -14552,16 +15505,16 @@ function refreshDevListOptions68(){
     }
   }
   if (cur) sel.value = cur;
-  var form = $("devListForm68"), gnote = $("devGuestNote68");
+  var form = $("devListForm68" + suffix), gnote = $("devGuestNote68" + suffix);
   if (form) form.hidden = !!(S.user && S.user.guest);
   if (gnote) gnote.hidden = !(S.user && S.user.guest);
 }
-function renderDevMarket68(){
-  var sec = $("stab-devmarket");
+function renderDevMarketInto69(sec, suffix){
+  suffix = suffix || "";
   if (!sec || !S.user) return;
-  if (!DEV_FORM_BUILT68){ buildDevListForm68(sec); DEV_FORM_BUILT68 = true; }
-  refreshDevListOptions68();
-  var host = $("devListingsHost68");
+  if (!DEV_FORM_BUILT69[suffix]){ buildDevListForm68(sec, suffix); DEV_FORM_BUILT69[suffix] = true; }
+  refreshDevListOptions68(suffix);
+  var host = $("devListingsHost68" + suffix);
   if (!host) return;
   host.innerHTML = "";
   if (!DEV_LISTINGS_LOADED68){
@@ -14618,6 +15571,12 @@ function renderDevMarket68(){
     }
     host.appendChild(card);
   });
+}
+function renderDevMarket68(){ renderDevMarketInto69($("stab-devmarket"), ""); }
+function renderDevMarketPage69(){
+  var sec = $("devmarketSec69");
+  if (!sec) return;
+  renderDevMarketInto69(sec, "-69");
 }
 /* ================= .68 W2 — DEV MARKETPLACE — end ================= */
 
@@ -19865,6 +20824,7 @@ function renderDevMarket68(){
       if (S.user.deactivated){ toast("Your account is deactivated — reactivate it to play games again."); return; }
       if (game.visibility === "private" && game.author !== S.user.name){ toast("🔒 This game is private — only its creator can play it."); return; }
       if (gamePrice(game) > 0 && !canPlayGame(game)){ toast("🔒 “" + (game.name || "This game") + "” costs " + fmtCoins(gamePrice(game)) + " Coins to play — open its game page to unlock it once, then it's yours forever."); openGameDetail(game, (typeof game.build === "function" ? game.id : "user")); return; }
+      if (game.mode === "hush"){ hushStart69(game, opts); return; }
       if (!window.THREE){ toast("3D failed to load — check your connection and try again."); return; }
       hideToast(); /* .58 W3: a badge toast from the last game must not greet this one */
       /* which server I'm landing in — a friend join passes theirs, the game
@@ -35667,6 +36627,7 @@ function renderDevMarket68(){
           .sort(function(a, b){ return (a.friendUsername || "").localeCompare(b.friendUsername || ""); })
           .forEach(function(f){ list.appendChild(friendRow(f)); });
       }
+      renderDir69();
     }
     $("friendSearchForm").addEventListener("submit", function(e){
       e.preventDefault();
@@ -35717,6 +36678,149 @@ function renderDevMarket68(){
         })
         .catch(function(){ box.innerHTML = '<p class="prof-note" style="margin:0">Search hiccup — try again.</p>'; });
     });
+    /* .69 W2: Friends player directory — browse real players by username
+       and send a friend request without guessing the exact name first.
+       Data is REAL: the Firestore `profiles` collection (public read), the
+       same source the Leaderboards read (renderLeaderboards62:
+       FB.db.collection("profiles").orderBy("coins", "desc").limit(50)).
+       Browse is orderBy("username") + limit(50) + startAfter cursor paging;
+       search reuses the friend-search prefix query
+       (.where("username", ">=", q).where("username", "<=", q + "\uf8ff")).
+       Only username + deactivated are ever read off a doc — the doc also
+       carries an email field (profileDocData) and it is NEVER read here.
+       Bot names live in the hardcoded in-page bot-defs array, never in `profiles`,
+       so bots can never appear in this list. Rows reuse .friend-row /
+       nameHTML exactly like the add-by-username search results, so the
+       owner gets his verified check + OWNER badge (resolved by UID, never
+       by name). Add reuses sendFriendRequest — no request logic is
+       duplicated, and its guest gate ("Sign in to add friends — guest
+       accounts can't send friend requests.") is the directory's guest gate
+       too. */
+    var DIR69 = { entries: [], lastDoc: null, mode: "browse", q: "", loading: false, loaded: false, wired: false, hasMore: true, capped: false, failed: false };
+    var DIR69_PAGE = 50;
+    var DIR69_MAXROWS = 200;
+    function dirState69(uid){
+      if (S.user && uid === S.user.uid) return "you";
+      if (FRIENDS.some(function(f){ return f.friendUid === uid; })) return "friend";
+      if (REQ_OUT.some(function(r){ return r.toUid === uid; })) return "sent";
+      return "add";
+    }
+    function dirRow69(e){
+      var row = document.createElement("div");
+      row.className = "friend-row";
+      var st = dirState69(e.uid);
+      row.innerHTML = '<span class="avatar-dot" style="background:#5b6b8c">' + esc((e.name || "?").charAt(0).toUpperCase()) + '</span>' +
+        '<span class="fname">' + nameHTML(e.name, e.uid) + '</span><span style="flex:1"></span>';
+      row.style.cursor = "pointer";
+      row.addEventListener("click", function(){ openPublicProfile32(e.uid, e.name, null); });
+      var b = document.createElement("button");
+      b.type = "button";
+      if (st === "you"){ b.className = "btn sm"; b.textContent = "You"; b.disabled = true; }
+      else if (st === "friend"){ b.className = "btn sm"; b.textContent = "Friends ✓"; b.disabled = true; }
+      else if (st === "sent"){ b.className = "btn sm"; b.textContent = "Request sent ✓"; b.disabled = true; }
+      else {
+        b.className = "btn btn-green sm"; b.textContent = "Add friend";
+        b.addEventListener("click", function(ev){
+          ev.stopPropagation();
+          sendFriendRequest(e.uid, e.name);
+          /* Optimistic sent state for a signed-in player only: the request
+             doc id is deterministic (myUid_theirUid) and the REQ_OUT
+             listener + sendFriendRequest's own renderFriends() re-render
+             the row from the truth right after, so a failed write also
+             corrects itself on the next render (and its failure toast
+             already says it didn't send). A guest never reaches this flip:
+             sendFriendRequest returns at its guest gate before any write,
+             and the flip below is skipped for guests, so a guest's button
+             never claims a request was sent. */
+          if (S.user && !S.user.guest){ b.disabled = true; b.textContent = "Request sent ✓"; b.className = "btn sm"; }
+        });
+      }
+      row.appendChild(b);
+      return row;
+    }
+    function dirIngest69(snap){
+      var docs = (snap && snap.docs) || [];
+      docs.forEach(function(d){
+        var dd = d.data() || {};
+        if (dd.deactivated) return; /* .24: deactivated accounts don't show in search — same rule here */
+        if (DIR69.entries.some(function(x){ return x.uid === d.id; })) return;
+        FRIEND_PROFILES[d.id] = dd; /* same cache the add-by-username search fills, so profile cards open instantly */
+        DIR69.entries.push({ uid: d.id, name: dd.username || "player" });
+      });
+      if (docs.length) DIR69.lastDoc = docs[docs.length - 1];
+      DIR69.hasMore = docs.length === DIR69_PAGE;
+      if (DIR69.entries.length >= DIR69_MAXROWS){
+        DIR69.entries = DIR69.entries.slice(0, DIR69_MAXROWS);
+        DIR69.capped = true; DIR69.hasMore = false;
+      }
+      DIR69.failed = false;
+      renderDir69();
+    }
+    function dirLoad69(){
+      if (!FB.ok) return;
+      if (DIR69.loading) return;
+      DIR69.loading = true;
+      var q69;
+      if (DIR69.mode === "search"){
+        q69 = FB.db.collection("profiles").where("username", ">=", DIR69.q).where("username", "<=", DIR69.q + "\uf8ff").limit(DIR69_PAGE);
+      } else {
+        q69 = FB.db.collection("profiles").orderBy("username").limit(DIR69_PAGE);
+      }
+      if (DIR69.lastDoc) q69 = q69.startAfter(DIR69.lastDoc);
+      q69.get().then(function(snap){ DIR69.loading = false; dirIngest69(snap); })
+        .catch(function(){ DIR69.loading = false; DIR69.failed = true; renderDir69(); });
+    }
+    function dirReset69(mode, q){
+      DIR69.mode = mode; DIR69.q = q || "";
+      DIR69.entries = []; DIR69.lastDoc = null; DIR69.hasMore = true; DIR69.capped = false; DIR69.failed = false;
+      dirLoad69();
+      renderDir69();
+    }
+    function renderDir69(){
+      var host = $("dirList69");
+      if (!host || !S.user) return;
+      if (!DIR69.wired){
+        DIR69.wired = true;
+        var f69 = $("dirSearchForm69");
+        if (f69) f69.addEventListener("submit", function(e){
+          e.preventDefault();
+          var q = $("dirSearchInput69").value.trim();
+          if (q.length < 2){ var n = $("dirNote69"); if (n) n.textContent = "Type at least 2 characters of a username."; return; }
+          dirReset69("search", q);
+        });
+        var c69 = $("dirClear69");
+        if (c69) c69.addEventListener("click", function(){ var i = $("dirSearchInput69"); if (i) i.value = ""; dirReset69("browse", ""); });
+        var m69 = $("dirMore69");
+        if (m69) m69.addEventListener("click", function(){ dirLoad69(); });
+      }
+      if (!DIR69.loaded){
+        DIR69.loaded = true;
+        dirLoad69();
+        /* fall through to the render below, which shows the loading /
+           offline / failed state from DIR69.loading + FB.ok + DIR69.failed */
+      }
+      host.innerHTML = "";
+      var note = $("dirNote69");
+      var more = $("dirMore69");
+      if (DIR69.loading && !DIR69.entries.length){
+        host.innerHTML = '<p class="prof-note" style="margin:0">' + (DIR69.mode === "search" ? "Searching…" : "Loading players…") + '</p>';
+      } else if (!DIR69.entries.length){
+        host.innerHTML = '<p class="prof-note" style="margin:0">' +
+          (DIR69.failed ? "Couldn't load the player directory — check your connection and try again." :
+          (!FB.ok ? "The player directory needs a connection — your friends list above still works offline." :
+          (DIR69.mode === "search" ? 'No players found for “' + esc(DIR69.q) + '”. Usernames are case-sensitive — check the spelling.' :
+          "No players yet — be the first to sign in and show up here."))) + '</p>';
+      } else {
+        DIR69.entries.forEach(function(e){ host.appendChild(dirRow69(e)); });
+      }
+      if (note){
+        if (DIR69.capped) note.textContent = "Showing the first 200 players — search a username to find anyone else.";
+        else if (DIR69.mode === "search" && DIR69.entries.length) note.textContent = DIR69.entries.length + (DIR69.entries.length === 1 ? " player" : " players") + ' matching “' + DIR69.q + '”.';
+        else if (DIR69.mode === "browse" && DIR69.entries.length) note.textContent = "Showing " + DIR69.entries.length + " players, A to Z.";
+        else note.textContent = "";
+      }
+      if (more) more.hidden = DIR69.loading || !DIR69.entries.length || !DIR69.hasMore || DIR69.capped;
+    }
     /* .36: player-card inventory tabs — a clicked category shows ONLY that
        category; "All" is the full grouped inventory the card opens on */
     var cardInvLook36 = null, cardInvTab36 = "all";
