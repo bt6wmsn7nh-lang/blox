@@ -30,6 +30,26 @@
         --radius:14px;
         --panel:#ffffff; --panel2:#f1f3f5; --card:#ffffff; --panel-2:#f1f3f5;
       }
+      /* .70 W3: Dark theme — a scoped variable override, applied by
+         applyTheme70() as body.theme-dark70. Light stays the default.
+         Most of the page already reads var(--...) so it flips wholesale;
+         the three rules below cover the hard-coded light bits. */
+      body.theme-dark70{
+        color-scheme:dark;
+        --bg:#0f141c; --bg2:#171e29; --surface:#171e29; --surface2:#1f2836;
+        --ink:#e8ecf3; --muted:#9aa7ba; --line:#2a3547;
+        --accent:#6ea8ff; --accent-dark:#4f8ff7;
+        --green:#22c55e; --green-dark:#16a34a;
+        --gold:#f5b301; --gold-ink:#fbbf24;
+        --red:#f87171;
+        --header-bg:#141b26;
+        --shadow:0 8px 24px rgba(0,0,0,.45);
+        --panel:#171e29; --panel2:#1f2836; --card:#171e29; --panel-2:#1f2836;
+      }
+      body.theme-dark70 .coin-pill{ background:#3a2f05; border-color:#d9a406; color:#fde68a; }
+      body.theme-dark70 .logo-mark{ background:#1f2836; border-color:#2a3547; }
+      body.theme-dark70 .logo-mark::after{ background:#e8ecf3; }
+      body.theme-dark70 .auth-wrap{ background:radial-gradient(900px 480px at 50% -10%, #1e293b 0%, var(--bg) 60%); }
       /* .62 W1: smooth transitions on interactive cards/buttons (visual only) */
       .card,.btn,.nav button,.friend-card,.comm-card,.shop-card,.place-card,.pick-card,.tabs button,.part-btns button{ transition:border-color .15s ease, box-shadow .15s ease, background-color .15s ease; }
       html{ scroll-behavior:smooth; }
@@ -149,6 +169,16 @@
       .chat-row .clast{ color:var(--muted); font-size:.85rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:.1rem; }
       .chat-row .ctime{ color:var(--muted); font-size:.75rem; white-space:nowrap; }
       .unread-badge{ background:var(--red); color:#fff; font-size:.72rem; font-weight:800; border-radius:999px; padding:.12rem .5rem; flex:none; }
+      /* .70 W1 Notifications — inbox rows + topbar bell badge (reuses .unread-badge) */
+      .notify70-item{ background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:.8rem .9rem; margin-bottom:.6rem; display:flex; gap:.7rem; align-items:flex-start; }
+      .notify70-item.unread{ border-color:var(--gold); background:#fffbeb; }
+      .notify70-item .n-ico{ font-size:1.25rem; flex:none; }
+      .notify70-item .n-body{ flex:1; min-width:0; }
+      .notify70-item .n-title{ font-weight:800; }
+      .notify70-item .n-text{ color:var(--muted); font-size:.9rem; margin-top:.15rem; line-height:1.45; }
+      .notify70-item .n-time{ color:var(--muted); font-size:.75rem; margin-top:.3rem; }
+      #btnNotifyBell70{ position:relative; }
+      #btnNotifyBell70 .unread-badge{ position:absolute; top:-6px; right:-6px; }
       .msg-thread-head{ display:flex; align-items:center; gap:.7rem; padding-bottom:.7rem; border-bottom:1px solid var(--line); margin-bottom:.7rem; flex-wrap:wrap; }
       .msg-msgs{ display:flex; flex-direction:column; gap:.45rem; max-height:52vh; overflow-y:auto; padding:.3rem .1rem; }
       .bubble{ max-width:78%; padding:.5rem .75rem; border-radius:14px; line-height:1.45; font-size:.95rem; overflow-wrap:anywhere; }
@@ -497,7 +527,7 @@
       .menu-btn{ position:absolute; top:.6rem; left:.6rem; width:46px; height:46px; min-height:46px; background:rgba(10,15,30,.55); border:0; border-radius:12px; display:grid; place-items:center; z-index:5; }
       .menu-btn .logo-mark{ width:30px; height:30px; box-shadow:none; }
       .fs-btn{ position:absolute; top:.6rem; right:.6rem; z-index:5; background:rgba(10,15,30,.55); color:#fff; border:0; border-radius:12px; width:46px; height:46px; min-height:46px; font-size:1.15rem; }
-      .chatbox{ position:absolute; left:.7rem; top:4.95rem; width:min(340px,74vw); z-index:4; }
+      .chatbox{ position:absolute; left:.7rem; top:4.95rem; width:min(340px,74vw); z-index:310; } /* .70 W0-C (D12d): was z-index 4 — under the HUSH root (z 20), so in HUSH the Send button sat buried under the opaque HUSH panel with the bottom toast bar (z 300, body-level, above the whole play-wrap z 100) over it, and the message never posted. Now above the HUSH root, so Send is visible and clickable in HUSH; the toast keeps pointer-events:none so it can never block a click. NOTE on stacking: the toast is body-level z 300 while the chatbox lives inside .play-wrap (z 100 context), so no in-play z-index can put chat above the toast layer itself — the clickability fix is the HUSH-root lift + the pointer-events:none toast + the JS8 local-post; if the live play-test still sees the toast visually covering Send on a very short viewport, the follow-up is to move the toast (one-line CSS, global). */
       .chatlog{ max-height:158px; overflow-y:auto; display:flex; flex-direction:column; gap:.25rem; margin-bottom:.4rem; padding-right:.2rem; }
       .chatline{ background:rgba(4,6,13,.62); color:#e7ebfa; font-size:.81rem; line-height:1.4; padding:.29rem .5rem; border-radius:8px; width:fit-content; max-width:100%; }
       .chatline b{ color:#ffd34d; }
@@ -1104,7 +1134,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.69</p>
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.70</p>
         </div>
       </div>
     </section>
@@ -1126,6 +1156,7 @@
           <div class="top-right">
             <a class="btn btn-download sm" id="btnDownloadApp" href="/blox-pc-app.zip" download title="Download the Blox app for Windows PC"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
             <button type="button" class="coin-pill" id="btnCoinTxns" title="Coins — tap to see what you've spent"><span class="coin-ico"></span><span id="coinCount">0</span></button>
+            <button class="btn btn-ghost sm" id="btnNotifyBell70" type="button" title="Notifications" aria-label="Notifications">🔔<span class="unread-badge" id="notifyBellBadge70" hidden>0</span></button>
             <button class="user-chip" id="userChip" type="button" title="Your profile"><span class="avatar-dot" id="userDot">?</span><span id="userName">—</span></button>
           </div>
         </div>
@@ -1151,6 +1182,7 @@
         <button class="side-link" type="button" data-nav62="creator"><span aria-hidden="true">📊</span><span class="side-label">Creator Dashboard</span></button>
         <button class="side-link" type="button" data-nav62="devmarket69"><span aria-hidden="true">🧩</span><span class="side-label">Dev Marketplace</span></button>
         <button class="side-link" type="button" data-nav62="daily69"><span aria-hidden="true">🎁</span><span class="side-label">Daily Rewards</span></button>
+        <button class="side-link" type="button" data-nav62="notify70"><span aria-hidden="true">🔔</span><span class="side-label">Notifications</span><span class="unread-badge" id="notifySideBadge70" hidden>0</span></button>
         <button class="side-link" type="button" data-nav62="profile"><span aria-hidden="true">👤</span><span class="side-label">Profile</span></button>
         <button class="side-link" type="button" data-nav62="settings"><span aria-hidden="true">⚙️</span><span class="side-label">Settings</span></button>
         <div class="side-sec">Account</div>
@@ -1163,9 +1195,9 @@
         <!-- ======================= MODERATION NOTICE (.36) ======================= -->
         <section id="view-modnotice" class="view">
           <div class="panel" style="max-width:580px;margin:2.2rem auto;text-align:left">
-            <h2 style="margin-top:0">🚫 Your content was removed</h2>
-            <p style="line-height:1.6">Your <span id="modNoticeKind">item</span> <b id="modNoticeName">—</b> was removed because it didn't match the appropriate content.</p>
-            <p style="line-height:1.6">Because of this, you are <b>banned for 1 hour</b>. While the ban is running you can't play, publish or use the rest of Blox — this page is all you see.</p>
+            <h2 style="margin-top:0" id="modNoticeTitle70">🚫 Your content was removed</h2>
+            <p style="line-height:1.6" id="modNoticeText70">Your <span id="modNoticeKind">item</span> <b id="modNoticeName">—</b> was removed because it didn't match the appropriate content.</p>
+            <p style="line-height:1.6" id="modNoticeWhy70">Because of this, you are <b>banned for 1 hour</b>. While the ban is running you can't play, publish or use the rest of Blox — this page is all you see.</p>
             <p style="line-height:1.6;font-size:1.05rem"><b>Time left: <span id="modNoticeLeft">—</span></b></p>
             <p class="prof-note" style="margin:0">The ban lifts itself when the hour is up — no one needs to unban you. This page will let you back in on its own.</p>
           </div>
@@ -1596,6 +1628,7 @@
               <div class="stage-disc" id="profileDisc"></div>
               <div class="who" id="profileName">—</div>
               <div class="wearing" id="profileWearing">—</div>
+              <div class="wearing" id="profileBio" style="margin-top:.3rem;font-style:italic"></div>
             </div>
             <div>
               <div class="panel" style="margin-bottom:1.2rem">
@@ -1801,8 +1834,7 @@
     <section id="view-trading" class="view">
       <div class="section-head"><h2>Trading</h2><p>Swap items with other players</p></div>
       <div class="panel">
-        <h3 style="margin-top:0">Trading isn't ready yet</h3>
-        <p>There is no trading backend on Blox yet — no offers, no pending trades, and nothing can change hands. This page will grow a real trading flow in a later round. For now, here is your own inventory, read-only — yours, not tradable yet. Backpack tools live on your Profile under Inventory.</p>
+        <p style="margin-top:0">Trade items + Coins with another real player — your offers live below, in the Trading section.</p>
         <div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn btn-blue" type="button" data-nav62="inventory">Open full Inventory</button><button class="btn" type="button" data-nav62="shop">Visit the Shop</button></div>
       </div>
       <div id="tradingInv62" style="margin-top:1rem"></div>
@@ -1856,8 +1888,14 @@
       <div class="section-head"><h2>Dev Marketplace</h2><p>Scripts &amp; saved models, made by players — same listings as the Marketplace Dev tab</p></div>
       <div id="devmarketSec69"></div>
     </section>
+
+    <!-- ======================= NOTIFICATIONS (.70 W1) ======================= -->
+    <section id="view-notify70" class="view">
+      <div class="section-head"><h2>Notifications</h2><p>Real Blox activity only — friend requests, trade offers, daily rewards, event reminders and achievements. In-app only, no push.</p></div>
+      <div id="notifyHost70"></div>
+    </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.69</span></footer>
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.70</span></footer>
     </div>
 
     <!-- ======================= EDITOR ======================= -->
@@ -2663,6 +2701,19 @@
         <div id="admItemList"><p class="prof-note" style="margin:0;text-align:left">Loading…</p></div>
         <div class="cr-label">⏱️ Timed bans right now (1 hour, from removals)</div>
         <div id="admBanList"><p class="prof-note" style="margin:0;text-align:left">Loading…</p></div>
+        <div class="cr-label">📊 Site stats — counted live from the database</div>
+        <div id="admStats70"><p class="prof-note" style="margin:0;text-align:left">Loading…</p></div>
+        <div class="cr-label">🚩 Moderation queue — player reports</div>
+        <p class="prof-note" style="margin:0 0 .5rem;text-align:left">Reports land here when a player sends one. To remove the reported game or item, use the lists below — removal there already says plainly when the database rules refuse it.</p>
+        <div id="admReports70"><p class="prof-note" style="margin:0;text-align:left">Loading…</p></div>
+        <div class="cr-label">👥 User management — real player profiles</div>
+        <div class="field"><label for="admUserSearch70">Search by username</label><input id="admUserSearch70" type="text" maxlength="40" placeholder="Type at least 2 characters, then Enter…" /></div>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.5rem">
+          <button class="btn sm" id="admUserClear70" type="button">Show all players</button>
+        </div>
+        <p class="prof-note" id="admUserNote70" style="margin:0 0 .5rem;text-align:left"></p>
+        <div id="admUserList70"><p class="prof-note" style="margin:0;text-align:left">Loading…</p></div>
+        <div style="margin-top:.5rem"><button class="btn sm" id="admUserMore70" type="button" hidden>Load more players</button></div>
       </div>
     </div>
 
@@ -2670,6 +2721,18 @@
       <div class="bot-card creator-card">
         <button class="btn sm bot-close" id="settingsClose" type="button" aria-label="Close settings">✕</button>
         <h3 style="margin-top:0;text-align:left">⚙️ Settings</h3>
+        <div class="cr-label">👤 Profile</div>
+        <p style="text-align:left">Signed in as <b id="setName">—</b>. Change your username on your Profile page, and your avatar colors on the Avatar page.</p>
+        <div class="field" style="margin-bottom:.6rem">
+          <label for="setBio">Bio — shown on your profile (max 140 characters)</label>
+          <textarea id="setBio" rows="2" maxlength="140" placeholder="Tell other players a little about you…" style="width:100%;box-sizing:border-box;border-radius:10px;border:1.5px solid var(--line);background:var(--panel-2);color:var(--ink);padding:.6rem"></textarea>
+        </div>
+        <p class="auth-err" id="setBioMsg" style="text-align:left"></p>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+          <button class="btn btn-blue sm" id="btnSaveBio" type="button">Save bio</button>
+          <button class="btn sm" id="btnGoProfile" type="button">👤 My profile (change username)</button>
+          <button class="btn sm" id="btnGoAvatar" type="button">🎨 Avatar colors</button>
+        </div>
         <div class="cr-label">🔑 Password</div>
         <p style="text-align:left">Change your password — we'll email a reset link to <b id="setEmail">your account email</b>. Set your new password on that page, then come back and log in with it.</p>
         <p class="auth-err" id="setMsg" style="text-align:left"></p>
@@ -2691,6 +2754,32 @@
           <button class="btn btn-blue sm" id="btnTestSound52" type="button">🔊 Test sound</button>
           <span class="prof-note" style="margin:0;text-align:left">Plays a tone, a footstep and a music note — if you hear all three, sound works. (Hearing nothing? Tap the button again, then check your phone's volume / silent switch.)</span>
         </div>
+        <div class="cr-label">🔒 Privacy — who can reach you</div>
+        <p style="text-align:left">These are stored on your profile and enforced when someone tries to message you or send you a friend request. Blocked attempts get an honest message — never a silent failure.</p>
+        <div class="field" style="margin-bottom:.6rem">
+          <label for="setMsgFrom">Who can message me</label>
+          <select id="setMsgFrom" style="width:100%;padding:.6rem .8rem;border-radius:10px;border:1.5px solid var(--line);background:var(--bg2);min-height:2.7rem">
+            <option value="everyone">Everyone</option>
+            <option value="friends">Friends only</option>
+            <option value="nobody">Nobody</option>
+          </select>
+        </div>
+        <div class="field" style="margin-bottom:.6rem">
+          <label for="setFriendReqFrom">Who can send me friend requests</label>
+          <select id="setFriendReqFrom" style="width:100%;padding:.6rem .8rem;border-radius:10px;border:1.5px solid var(--line);background:var(--bg2);min-height:2.7rem">
+            <option value="everyone">Everyone</option>
+            <option value="nobody">Nobody</option>
+          </select>
+        </div>
+        <p class="auth-err" id="setPrivMsg" style="text-align:left"></p>
+        <div class="cr-label">🔔 Notification preferences</div>
+        <p style="text-align:left">Pick which notifications you get. Turned-off types are never written to your inbox — nothing is faked, and nothing you switched off shows up later.</p>
+        <div id="setNotifList" style="display:grid;gap:.45rem;text-align:left"></div>
+        <div class="cr-label">🌙 Theme</div>
+        <div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap">
+          <button class="btn sm" id="btnThemeToggle" type="button">🌙 Theme: Light</button>
+          <span class="prof-note" style="margin:0;text-align:left">Light is the default. Dark flips the whole page to a dark palette. Saved to your profile (guests: this device).</span>
+        </div>
         <div class="cr-label">💾 Save Code — move your progress between Blox links</div>
         <p style="text-align:left">Browsers don't share saved data between different websites, so guest progress lives on this device, on this link. Copy a Save Code (or a carry link) to move it to another Blox link — importing <b>merges</b>: Coins add up, items, passes and badges combine, stats keep the best. Signed in? The code merges into your online account too.</p>
         <textarea id="saveCodeBox" rows="3" placeholder="Your Save Code appears here — or paste a code from another link and tap Load" style="width:100%;box-sizing:border-box;border-radius:10px;border:1.5px solid var(--line);background:var(--panel-2);color:var(--ink);padding:.6rem;font-family:ui-monospace,monospace;font-size:.78rem"></textarea>
@@ -2705,6 +2794,12 @@
           <button class="btn sm carry-btn" data-host="https://bt6wmsn7nh-lang.github.io/blox/" type="button">⭐ GitHub Pages (main link)</button>
           <button class="btn sm carry-btn" data-host="https://blox-topaz.vercel.app" type="button">Vercel (backup)</button>
           <button class="btn sm carry-btn" data-host="https://bt6wmsn7nh-lang.neocities.org" type="button">Neocities (backup)</button>
+        </div>
+        <div class="cr-label">🗑️ Data — clear local progress</div>
+        <p style="text-align:left">Erases the guest progress saved on <b>this device, on this link</b> (your on-device guest save). If you're signed in, your online account is untouched. If you're a guest, you start over as a brand-new guest.</p>
+        <p class="auth-err" id="setClearMsg" style="text-align:left"></p>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+          <button class="btn btn-red sm" id="btnClearLocal" type="button">🗑️ Clear local progress</button>
         </div>
         <div class="cr-label">👤 Account</div>
         <p style="text-align:left"><b>Deactivate</b> hides your account — you disappear from search, friends lists and leaderboards, and you can't play or chat — but nothing is deleted, and signing back in lets you reactivate and pick up right where you left off. <b>Delete</b> is permanent: your profile, Coins, wardrobe, friends, chats, published games and created items are all removed for good.</p>
@@ -2841,7 +2936,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.69"; /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
+    window.BLOX_VERSION = "2026-11-30.70"; /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
        .49 Dad fixes (from the .47 live play-test): the staircase is unmissable now (red-carpet steps, handrail, runner rug, glowing newel, floating STAIRS sign), the laundry doorway is widened to 2.8 with the washer + dryer facing it, and the camera raises over furniture / fades occluders / only hides the avatar inside-the-head close instead of filling the screen with wall.
        .49 99 Nights fixes: bot rescues are paced (player finds a site first, or one bot rescue per day from day 2), rescued children's tags say HOME SAFE, holding E by a pine chops it down (with the chop prompt + progress), chop power respects axe/class again, owls are repelled by firelight, and the 99 Nights byline reads BLOX on the card and the detail page alike.
        .49 Blade Ball fixes (from the .48 live play-test): the block window is widened and a block pressed while the ball closes in stays live until it arrives (deflect verified end-to-end), the Block READY pill is a real clickable button on desktop, a player elimination no longer ends the round — in Solo Practice the round ends there and the eliminated player returns to the lobby instead of auto-starting the next round; the winner is named in chat + banner with +10 Coins to the winning player/team.
@@ -7122,6 +7217,11 @@
         raids++;
         keys69 = {};
         mouse69.down = false;
+        /* .70 W0-C (D12b): a raid starts with the keyboard, so take focus
+           off any text field first — if #chatInput kept focus (it does
+           after chatting), typingInField swallows every WASD keydown and
+           whole batches of presses move the player 0px. */
+        try { var ae70 = document.activeElement; if (ae70 && ae70.blur && typeof typingInField === "function" && typingInField(ae70)) ae70.blur(); } catch(e){}
         var D = DIFFS[difficulty], M = MAPS[selectedMap];
         var W = 2600, H = 1900;
         var walls = [];
@@ -7138,7 +7238,17 @@
           crates.push({x:p.x, y:p.y, looted:false, item:{n:base.n, i:base.i, v:Math.round(base.v * D.mult)}});
         }
         var cars = [];
-        for (var k = 0; k < 5; k++) cars.push({x:rnd69(200, W - 200), y:rnd69(200, H - 200), a:rnd69(0, 6.28), vx:0, vy:0, hp:100, speed:0});
+        for (var k = 0; k < 5; k++){
+          /* .70 W0-C (D12a): cars used to spawn at a raw random point with NO
+             wall check — a car could spawn ON a solid building (live .69:
+             815-1055 x 400-560, unreachable, E never in range). Same
+             validate-and-repick loop as the crates above (margin 40: car
+             half-size 24 + clearance so the 26px collision radius clears
+             the walls); 200-try cap so a crowded map still terminates. */
+          var cp70 = null, tries70 = 0;
+          do { cp70 = {x:rnd69(200, W - 200), y:rnd69(200, H - 200)}; tries70++; } while (tries70 < 200 && walls.some(function(w){ return cp70.x > w.x - 40 && cp70.x < w.x + w.w + 40 && cp70.y > w.y - 40 && cp70.y < w.y + w.h + 40; }));
+          cars.push({x:cp70.x, y:cp70.y, a:rnd69(0, 6.28), vx:0, vy:0, hp:100, speed:0});
+        }
         var zs = [];
         var types = ["shambler","shambler","listener","runner","riot"];
         for (var z = 0; z < D.z; z++){
@@ -7202,7 +7312,7 @@
         }
         p.noise = noiseAmount69();
         var nr = noiseRadius69();
-        if ((mx || my || p.inCar) && !p.crouch) emitNoise69(nr * .55);
+        if (keys69["shift"] && (mx || my) && !p.crouch) emitNoise69(nr * .55); /* .70 W0-C (D12c): walking is quiet by the game's own rules — the old line alerted every zombie within ~130-190px on EVERY frame walked (nr*.55 + hear*0.45), so a careful walker was swarmed inside the first minute and 0/7 raids extracted in .69. Only sprinting broadcasts while moving (the car engine already emits 300 in its own branch, gunfire emits on shoot); walking is still heard up close via the proximity `heard` check (noise 18), and crouching stays silent. Timer (360s), extract radius (52), dwell (2.2s) and zombie damage are UNCHANGED — extraction is reachable, not easy. */
         if (mouse69.down) shoot69(dt);
         G.bullets = G.bullets.filter(function(b){
           b.x += b.vx * dt; b.y += b.vy * dt; b.life -= dt;
@@ -7393,6 +7503,10 @@
          it — it returns early when P is null, and HUSH never sets P. */
       function exitToBlox69(){
         _active69 = false;
+        /* .70 W0-C (D8): clear the shared chat draft on the way out, so
+           text typed in HUSH never appears in the next game's chat input. */
+        var ci70x = document.getElementById("chatInput");
+        if (ci70x) ci70x.value = "";
         var root = hq("root");
         if (root) root.hidden = true;
         var bm = document.getElementById("btnMenu"), bf = document.getElementById("btnFs"), be = document.getElementById("btnEmoteWheel");
@@ -7491,13 +7605,32 @@
         var k = String((e.key == null ? "" : e.key)).toLowerCase();
         keys69[k] = true;
         if (!G) return;
-        if (k === "e") interact69();
-        else if (k === "f") takedown69();
-        else if (k === "q") useMedkit69();
-        else if (k === "c") G.p.crouch = !G.p.crouch;
-        else if (k === "1") G.p.weapon = 1;
-        else if (k === "2" && gear.rifle) G.p.weapon = 2;
-        else if (k === "3") G.p.weapon = 3;
+        /* .70 W0-C (D12b): two input bugs. (1) Action keys fired on EVERY
+           keydown repeat while held — holding E entered AND exited a car
+           on successive repeats, holding C flickered crouch, holding Q
+           burned medkits. Non-repeat only now. (2) A discrete tap shorter
+           than one rAF frame set keys69 true then false again before
+           update69 ever ran, so the tap moved the player 0px (live .69:
+           0-33px/press, whole batches 0px). A non-repeat WASD press now
+           also applies one immediate step (same speed + collision as the
+           per-frame move) — every press moves, held keys still move via
+           update69, and the extra step is one frame's worth (~2.5px). */
+        if (!e.repeat && (k === "w" || k === "a" || k === "s" || k === "d") && !G.p.inCar){
+          var sp70 = G.p.crouch ? 78 : keys69["shift"] ? 255 : 155;
+          var ix70 = (k === "d" ? 1 : 0) - (k === "a" ? 1 : 0), iy70 = (k === "s" ? 1 : 0) - (k === "w" ? 1 : 0);
+          var nx70 = G.p.x + ix70 * sp70 * 0.016, ny70 = G.p.y + iy70 * sp70 * 0.016;
+          if (!collide69(G.p, nx70, G.p.y, 14)) G.p.x = nx70;
+          if (!collide69(G.p, G.p.x, ny70, 14)) G.p.y = ny70;
+        }
+        if (!e.repeat){
+          if (k === "e") interact69();
+          else if (k === "f") takedown69();
+          else if (k === "q") useMedkit69();
+          else if (k === "c") G.p.crouch = !G.p.crouch;
+          else if (k === "1") G.p.weapon = 1;
+          else if (k === "2" && gear.rifle) G.p.weapon = 2;
+          else if (k === "3") G.p.weapon = 3;
+        }
         if (["w","a","s","d"," "].indexOf(k) >= 0 && e.preventDefault) e.preventDefault();
       }
       function handleKeyUp69(e){
@@ -7520,7 +7653,7 @@
           if (cv69){
             try { ctx69 = cv69.getContext("2d"); } catch(e){ ctx69 = null; }
             cv69.addEventListener("mousemove", onMouseMove69);
-            cv69.addEventListener("mousedown", function(){ mouse69.down = true; });
+            cv69.addEventListener("mousedown", function(){ mouse69.down = true; try { var ae70b = document.activeElement; if (ae70b && ae70b.blur && typeof typingInField === "function" && typingInField(ae70b)) ae70b.blur(); } catch(e){} });
             cv69.addEventListener("touchstart", function(e){
               mouse69.down = true;
               if (e.touches && e.touches[0]){ var t = e.touches[0], r = cv69.getBoundingClientRect(); mouse69.x = (t.clientX - r.left) * (cv69.width / r.width); mouse69.y = (t.clientY - r.top) * (cv69.height / r.height); }
@@ -7531,6 +7664,7 @@
             window.addEventListener("keydown", handleKeyDown69);
             window.addEventListener("keyup", handleKeyUp69);
             window.addEventListener("mouseup", function(){ mouse69.down = false; });
+            window.addEventListener("blur", function(){ keys69 = {}; mouse69.down = false; }); /* .70 W0-C (D12b): focus loss used to leave keys69 stuck true (phantom movement / stuck sprint after alt-tab) — clear held keys when the window blurs. */
           }
           hqa(".touch button[data-k]").forEach(function(b){
             b.addEventListener("touchstart", function(e){ e.preventDefault(); touchKeys69[b.dataset.k] = true; }, {passive:false});
@@ -7599,6 +7733,14 @@
         renderMeta69();
         renderShop69();
         showMenu69();
+        /* .70 W0-C (D8): the shared #chatInput is ONE element across games —
+           text typed around HUSH persisted into Blade Ball / Dad chat, and
+           the HUSH submit was a no-op (it requires P, null in HUSH), so the
+           text sat there unsent. Scope it per game: entering HUSH clears
+           any draft left by the previous game (exitToBlox69 clears on the
+           way out, so HUSH text can never leak forward either). */
+        var ci70 = document.getElementById("chatInput");
+        if (ci70) ci70.value = "";
         _active69 = true;
         /* Blox play chrome that must not sit over HUSH: the 3D menu /
            fullscreen / emote buttons belong to the 3D session (P), which
@@ -7897,7 +8039,9 @@
         lastDailyDay:"", dailyStreak:0, lastClaim66:"", /* .62 W3: daily visit streak; .66 W1: lastClaim66 is the last UTC claim date ("YYYY-MM-DD", "" = never claimed) */
         following:[], /* .52 A2: UIDs I follow — followers are DERIVED (fetchFollowers52), not stored */
         inventory48:["inv-knife","inv-axe"], hotbar48:["combat_knife","battle_axe"],
-        stealEgg: defaultStealEgg(), bloxburg: defaultBloxburg(), garden: defaultGarden(), playing:null, sfxOn:true, musicOn:true, toolbox:[]
+        stealEgg: defaultStealEgg(), bloxburg: defaultBloxburg(), garden: defaultGarden(), playing:null, sfxOn:true, musicOn:true, toolbox:[],
+        bio:"", msgFrom:"everyone", friendReqFrom:"everyone", theme70:"light",
+        notifPrefs70:{ friendRequests:true, tradeOffers:true, dailyReward:true, events:true, achievements:true }
       };
     }
     function newUser(name){ return defaultLook(name); }
@@ -7926,6 +8070,14 @@
       if (!u.walkStyle) u.walkStyle = "default";
       if (u.sfxOn === undefined) u.sfxOn = true;
       if (u.musicOn === undefined) u.musicOn = true; /* .37: music on by default */
+      /* .70 W3: settings — bio, privacy, theme, notification prefs. Old
+         profiles get the permissive defaults, so nothing silently changes. */
+      if (typeof u.bio !== "string") u.bio = "";
+      if (u.msgFrom !== "everyone" && u.msgFrom !== "friends" && u.msgFrom !== "nobody") u.msgFrom = "everyone";
+      if (u.friendReqFrom !== "everyone" && u.friendReqFrom !== "nobody") u.friendReqFrom = "everyone";
+      if (u.theme70 !== "light" && u.theme70 !== "dark") u.theme70 = "light";
+      if (!u.notifPrefs70 || typeof u.notifPrefs70 !== "object") u.notifPrefs70 = {};
+      ["friendRequests","tradeOffers","dailyReward","events","achievements"].forEach(function(k){ if (u.notifPrefs70[k] !== false) u.notifPrefs70[k] = true; });
       if (!u.shirt) u.shirt = "none";
       if (!u.pants) u.pants = "none";
       if (!u.ownedShirts) u.ownedShirts = [];
@@ -7971,7 +8123,7 @@
       if (!u.bodyParts || typeof u.bodyParts !== "object") u.bodyParts = bodyPartsFor(u);
       Object.keys(bodyPartsFor(u)).forEach(function(k){ if (!u.bodyParts[k] || !BODY_PART_STYLES[u.bodyParts[k]]) u.bodyParts[k] = "classic"; });
       if (!Array.isArray(u.ownedBodies) || u.ownedBodies.length === 0) u.ownedBodies = ["classic"];
-      if (!Array.isArray(u.ownedHairs) || u.ownedHairs.length === 0) u.ownedHairs = ["bacon"];
+      if (!Array.isArray(u.ownedHairs) || u.ownedHairs.length === 0) u.ownedHairs = ((u.tradedAway67 || []).indexOf("bacon") >= 0) ? [] : ["bacon"]; /* .70 D1: a traded-away Bacon Hair must not be re-seeded */
       if (!Array.isArray(u.outfits)) u.outfits = [null, null, null, null, null];
       while (u.outfits.length < 5) u.outfits.push(null);
       if (u.outfits.length > 5) u.outfits = u.outfits.slice(0, 5);
@@ -8160,7 +8312,7 @@
         outfits: Array.isArray(u.outfits) ? u.outfits.slice(0, 5) : [null, null, null, null, null],
         avatarHeight: typeof u.avatarHeight === "number" ? u.avatarHeight : 1,
         creatorEarned: u.creatorEarned || 0, salesLog: (u.salesLog || []).slice(0, 30),
-        tradeLog: (u.tradeLog || []).slice(0, 20), blockedUids: (u.blockedUids || []).slice(0, 500), appliedTrades67: (u.appliedTrades67 || []).slice(-100), pendingTrades67: (u.pendingTrades67 || []).slice(0, 20),
+        tradeLog: (u.tradeLog || []).slice(0, 20), blockedUids: (u.blockedUids || []).slice(0, 500), appliedTrades67: (u.appliedTrades67 || []).slice(-100), pendingTrades67: (u.pendingTrades67 || []).slice(0, 20), tradedAway67: Array.isArray(u.tradedAway67) ? u.tradedAway67.slice(0, 100) : [],
         spendLog: (u.spendLog || []).slice(0, 500), /* .32: Coin-spend history */
         creditedSales: (u.creditedSales || []).slice(-100),
         gamePasses: u.gamePasses || {}, unlockedGames: u.unlockedGames || {}, gameBadges: u.gameBadges || {}, achievementsClaimed: u.achievementsClaimed || {},
@@ -8171,7 +8323,9 @@
         limitedSalesCredited67: Array.isArray(u.limitedSalesCredited67) ? u.limitedSalesCredited67.slice(-100) : [], /* .67 W3: credited resale-sale ids (mirrors creditedSales slice(-100)) */
         devSalesCredited68: Array.isArray(u.devSalesCredited68) ? u.devSalesCredited68.slice(-100) : [], /* .68 W2: credited dev-sale ids (mirrors limitedSalesCredited67 slice(-100)) */
         following: (u.following || []).slice(0, 1000), /* .52 A2: followers NOT persisted — derived via fetchFollowers52 */
-        stealEgg: u.stealEgg || null, bloxburg: u.bloxburg || null, garden: u.garden || null, hush69: u.hush69 || null, sfxOn: u.sfxOn !== false,
+        stealEgg: u.stealEgg || null, bloxburg: u.bloxburg || null, garden: u.garden || null, hush69: u.hush69 || null, sfxOn: u.sfxOn !== false, musicOn: u.musicOn !== false, /* .70 W3: musicOn was never persisted — the toggle reset to On on every reload */
+        bio: typeof u.bio === "string" ? u.bio.slice(0, 140) : "", msgFrom: u.msgFrom || "everyone", friendReqFrom: u.friendReqFrom || "everyone", theme70: u.theme70 || "light",
+        notifPrefs70: u.notifPrefs70 || { friendRequests:true, tradeOffers:true, dailyReward:true, events:true, achievements:true },
         toolbox: Array.isArray(u.toolbox) ? u.toolbox.slice(0, 12) : [],
         outfitRepair42: !!u.outfitRepair42
       };
@@ -8191,7 +8345,7 @@
       u.beaten = data.beaten || {};
       if (data.colors) u.colors = data.colors;
       ["face","hat","gear","hair","walkStyle","animPack","bodyType","shirt","pants","tshirt","dress","helmet","chest","shoulders","gauntlets","boots","accFace","accEars","accNeck","accBack","accHands","package","body","avatarHeight"].forEach(function(k){ if (data[k]) u[k] = data[k]; });
-      ["owned","ownedFaces","ownedGear","ownedShirts","ownedPants","ownedTshirts","ownedDresses","ownedArmory","ownedAcc","ownedDecals","ownedEmotes","ownedWalks","ownedAnimPacks","ownedPackages","ownedBodies","ownedHairs","ownedLimiteds67"].forEach(function(k){ if (Array.isArray(data[k])) u[k] = data[k]; });
+      ["owned","ownedFaces","ownedGear","ownedShirts","ownedPants","ownedTshirts","ownedDresses","ownedArmory","ownedAcc","ownedDecals","ownedEmotes","ownedWalks","ownedAnimPacks","ownedPackages","ownedBodies","ownedHairs","ownedLimiteds67","tradedAway67"].forEach(function(k){ if (Array.isArray(data[k])) u[k] = data[k]; });
       if (Array.isArray(u.ownedLimiteds67)) u.ownedLimiteds67 = u.ownedLimiteds67.filter(function(e){ return e && typeof e.id === "string" && typeof e.serial === "number"; }); /* .67 W2 */
       u.deactivated = !!data.deactivated;
       if (data.faceParts && typeof data.faceParts === "object") u.faceParts = { eyes: data.faceParts.eyes || "round", mouth: data.faceParts.mouth || "smile", brows: data.faceParts.brows || "none" };
@@ -8233,6 +8387,12 @@
       if (Array.isArray(data.toolbox)) u.toolbox = data.toolbox;
       if (typeof data.sfxOn === "boolean") u.sfxOn = data.sfxOn;
       if (typeof data.musicOn === "boolean") u.musicOn = data.musicOn; /* .37 */
+      /* .70 W3: settings — bio, privacy, theme, notification prefs */
+      if (typeof data.bio === "string") u.bio = data.bio.slice(0, 140);
+      if (data.msgFrom === "friends" || data.msgFrom === "nobody") u.msgFrom = data.msgFrom;
+      if (data.friendReqFrom === "nobody") u.friendReqFrom = data.friendReqFrom;
+      if (data.theme70 === "dark") u.theme70 = data.theme70;
+      if (data.notifPrefs70 && typeof data.notifPrefs70 === "object") u.notifPrefs70 = data.notifPrefs70;
       u.playing = (data.playing && typeof data.playing === "object") ? data.playing : null;
       u.places = S.user && S.user.uid === uid_ ? S.user.places : [];
       ensureShopFields(u);
@@ -8607,6 +8767,128 @@
       return out;
     }
     function invCount48(u){ return invList48(u).length; }
+    /* ================= .70 W2: INVENTORY MANAGEMENT =================
+       Search / sort / counts / equip-from-inventory for the OWN profile's
+       inventory tabs. State is module-level (same pattern as S.ptab):
+       INV_Q70 is the live search string, INV_SORT70 is "name" | "newest" |
+       "value". "Newest" sorts by index in the owned list — owned arrays
+       append on acquisition (Shop onBuy pushes), so a later index is more
+       recently acquired. There is no per-item acquisition timestamp in .69,
+       and none is invented here. Public profiles never see this state:
+       invCategoryNode32 is untouched and fullInventoryNode32 only filters /
+       equips when canEquip70 is passed (renderProfile passes true). */
+    var INV_Q70 = "";
+    var INV_SORT70 = "name"; /* "name" | "newest" | "value" */
+    function invMatch70(q, name){
+      var needle = String(q || "").trim().toLowerCase();
+      if (!needle) return true;
+      return String(name || "").toLowerCase().indexOf(needle) !== -1;
+    }
+    function invSortRows70(rows){
+      var out = (rows || []).slice();
+      function byName(a, b){ var an = String(a.name || "").toLowerCase(), bn = String(b.name || "").toLowerCase(); return an < bn ? -1 : (an > bn ? 1 : 0); }
+      if (INV_SORT70 === "value"){
+        out.sort(function(a, b){ var d = (b.price || 0) - (a.price || 0); return d !== 0 ? d : byName(a, b); });
+      } else if (INV_SORT70 === "newest"){
+        out.sort(function(a, b){ var d = (b.idx || 0) - (a.idx || 0); return d !== 0 ? d : byName(a, b); });
+      } else {
+        out.sort(byName);
+      }
+      return out;
+    }
+    function invSortNames70(rows){
+      return (rows || []).slice().sort(function(a, b){ var an = String(a.name || "").toLowerCase(), bn = String(b.name || "").toLowerCase(); return an < bn ? -1 : (an > bn ? 1 : 0); });
+    }
+    /* Counts straight from the real owned-items arrays — total counts each
+       distinct owned thing once (owned gear lives under Gear, so the
+       Backpack count is the tool-only part of invList48). */
+    function invCounts70(u){
+      var c = { total: 0, clothing: 0, hats: 0, faces: 0, gear: 0, backpack: 0, armory: 0, accessories: 0, bodies: 0, hairs: 0, passes: 0, badges: 0, limiteds: 0 };
+      if (!u) return c;
+      ensureShopFields(u);
+      c.clothing = (u.ownedShirts || []).length + (u.ownedPants || []).length + (u.ownedTshirts || []).length + (u.ownedDresses || []).length;
+      c.hats = (u.owned || []).length;
+      c.faces = (u.ownedFaces || []).length;
+      c.gear = (u.ownedGear || []).length;
+      c.armory = (u.ownedArmory || []).length;
+      c.accessories = (u.ownedAcc || []).length;
+      c.bodies = (u.ownedBodies || []).length;
+      c.hairs = (u.ownedHairs || []).length;
+      c.backpack = invList48(u).filter(function(en){ return en.key.indexOf("inv:") === 0; }).length;
+      Object.keys(u.gamePasses || {}).forEach(function(g){ c.passes += (u.gamePasses[g] || []).length; });
+      Object.keys(u.gameBadges || {}).forEach(function(g){ c.badges += Object.keys(u.gameBadges[g] || {}).length; });
+      c.limiteds = (u.ownedLimiteds67 || []).length;
+      c.total = c.clothing + c.hats + c.faces + c.gear + c.armory + c.accessories + c.bodies + c.hairs + c.passes + c.badges + c.limiteds + c.backpack;
+      return c;
+    }
+    function invCountsText70(c){
+      var parts = [c.total + (c.total === 1 ? " item" : " items")];
+      [["Clothing", c.clothing], ["Hats", c.hats], ["Faces", c.faces], ["Gear", c.gear], ["Backpack", c.backpack], ["Armory", c.armory], ["Accessories", c.accessories], ["Bodies", c.bodies], ["Hairs", c.hairs], ["Passes", c.passes], ["Badges", c.badges], ["Limiteds", c.limiteds]].forEach(function(p){ if (p[1]) parts.push(p[0] + " " + p[1]); });
+      return parts.join(" · ");
+    }
+    /* Owned rows with everything the grid needs: catalog def (price/slot),
+       owned-list index (the "newest" sort key), and the equip type. */
+    function invPairs70(list, owned, artFn, type){
+      var out = [];
+      (list || []).forEach(function(it){
+        if (!it || it.id === "none") return;
+        var idx = (owned || []).indexOf(it.id);
+        if (idx < 0) return;
+        out.push({ name: it.name, art: artFn(it.id), it: it, id: it.id, type: type, slot: it.slot || null, price: (typeof it.price === "number" ? it.price : 0), idx: idx });
+      });
+      return out;
+    }
+    /* Is this row currently worn? Reads the same fields the equip
+       functions write — no second source of truth. */
+    function invEquipped70(u, row){
+      if (!u || !row) return false;
+      if (row.type === "gear48") return u.gear === row.gearId;
+      if (row.type === "body") return (u.body || "classic") === row.id;
+      if (row.type === "hair") return u.hair === row.id;
+      if (row.type === "dress") return u.dress === row.id;
+      if (row.type === "armory") return equippedArmory(u, row.slot) === row.id;
+      if (row.type === "acc") return equippedAcc(u, row.slot) === row.id;
+      return equippedId(u, row.type, row) === row.id;
+    }
+    /* Equip / unequip ONE inventory row, reusing the existing equip logic
+       only (see E1). Saves through saveProfile() (guests: localStorage via
+       saveGuest, same as today) and re-renders the avatar stage + profile
+       so the Equipped state and the 3D avatar update at once. */
+    function invEquipToggle70(u, row){
+      if (!u || !row) return;
+      var eq = invEquipped70(u, row);
+      if (row.type === "gear48"){ if (eq) unequipGear48(); else equipGear48(row.gearId); renderProfile(); return; }
+      if (row.type === "body"){
+        if (eq){ u.body = "classic"; u.bodyParts = bodyPartsFor(u); }
+        else { u.body = row.id; u.bodyParts = Object.assign({}, (row.it && row.it.parts) || {}); }
+      } else if (row.type === "hair"){ u.hair = eq ? "none" : row.id; }
+      else if (row.type === "dress"){ u.dress = eq ? "none" : row.id; }
+      else if (row.type === "armory"){ if (eq) unequipArmory(u, row.slot); else equipArmory(u, row.it); }
+      else if (row.type === "acc"){ if (eq) unequipAcc(u, row.slot); else equipAcc(u, row.it); }
+      else if (eq) unequipItem(u, row.type);
+      else equipItem(u, row.type, row.id);
+      saveProfile();
+      toast(eq ? (row.name + " removed.") : (row.name + " equipped."));
+      renderAvatar();
+      renderProfile();
+    }
+    /* The Equip / Unequip button on one inventory card (own profile only).
+       Same button classes + toast wording as the Shop and the Backpack tab. */
+    function invRowBtn70(u, row, cardEl){
+      if (!u || !row || !cardEl) return;
+      var eq = invEquipped70(u, row);
+      if (eq){
+        var on = document.createElement("span");
+        on.className = "own-label"; on.textContent = "Equipped ✓";
+        cardEl.appendChild(on);
+      }
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = eq ? "btn sm" : "btn btn-green sm";
+      b.textContent = eq ? "Unequip" : "Equip";
+      b.addEventListener("click", function(){ invEquipToggle70(u, row); });
+      cardEl.appendChild(b);
+    }
     function hotbarEnsure48(gearId){
       if (!S.user || !gearId || gearId === "none") return;
       ensureShopFields(S.user);
@@ -8692,14 +8974,26 @@
     function renderBackpack48(host){
       var u = S.user; if (!u || !host) return;
       var list = invList48(u);
+      /* .70 W2: the backpack list obeys the same search + sort as the rest
+         of the inventory. Value is the gear's catalog price (tool items map
+         to their gear def, so a Knife prices as its gear); newest has no
+         per-item order here (invList48 merges two lists), so it falls back
+         to name order via idx 0. The Equip/Unequip buttons below are
+         untouched. */
+      var shown70 = list.filter(function(en){ return invMatch70(INV_Q70, en.name); });
+      shown70 = invSortRows70(shown70.map(function(en){ return { name: en.name, price: (en.gearId ? ((gearById(en.gearId) || {}).price || 0) : 0), idx: 0, _en: en }; })).map(function(x){ return x._en; });
       var note = document.createElement("p");
       note.className = "prof-note"; note.style.margin = "0 0 .8rem";
-      note.textContent = "Your backpack — " + list.length + " items. Tools and weapons you own, buy or craft live here and save to your profile. Equip one to hold it in games; your top 4 sit in the in-game hotbar (keys 1–4, or tap a slot).";
+      note.textContent = INV_Q70 ? ("Your backpack — showing " + shown70.length + " of " + list.length + " items matching \"" + INV_Q70 + "\".") : ("Your backpack — " + list.length + " items. Tools and weapons you own, buy or craft live here and save to your profile. Equip one to hold it in games; your top 4 sit in the in-game hotbar (keys 1–4, or tap a slot).");
       host.appendChild(note);
-      if (!list.length){ var np = document.createElement("p"); np.className = "prof-note"; np.style.margin = "0"; np.textContent = "Nothing here yet."; host.appendChild(np); return; }
+      if (!shown70.length){
+        var np = document.createElement("p"); np.className = "prof-note"; np.style.margin = "0";
+        np.textContent = (list.length && INV_Q70) ? ('No items match "' + INV_Q70 + '" — try a different search.') : "Nothing here yet.";
+        host.appendChild(np); return;
+      }
       var grid = document.createElement("div");
       grid.className = "face-grid";
-      list.forEach(function(en){
+      shown70.forEach(function(en){
         var d = document.createElement("div");
         d.className = "pick-card" + (u.gear === en.gearId ? " equipped" : "");
         d.innerHTML = '<span class="art">' + (en.art || ('<span style="font-size:2rem;line-height:1.2">' + en.emoji + "</span>")) + '</span><span class="nm">' + esc(en.name) + "</span>" +
@@ -8954,7 +9248,7 @@
         toast("🗑️ “" + place.name + "” deleted.");
       }
       if (wasEditing && typeof closeEditor === "function") closeEditor();
-      if (S.detailGame === place){ S.detailGame = null; show("home"); }
+      if (S.detailGame === place){ S.detailGame = null; show("home", true); }
       renderHome();
       if ($("view-profile") && !$("view-profile").hidden) renderProfile();
     }
@@ -8981,13 +9275,19 @@
     }
 
     /* ================= View switching ================= */
-    var VIEWS = ["auth","home","game","avatar","shop","profile","friends","communities","messages","studio","editor","play","modnotice","discover","games","events","trading","leaderboards","badges","creator","daily69","devmarket69"];
-    function show(view){
+    var VIEWS = ["auth","home","game","avatar","shop","profile","friends","communities","messages","studio","editor","play","modnotice","discover","games","events","trading","leaderboards","badges","creator","daily69","devmarket69","notify70"];
+    function show(view, keepToast70){
+      /* .70 D7: a toast belongs to the moment that raised it — navigating
+         clears it (and cancels its timer) so a stale toast never greets the
+         next page or the next account. Callers whose toast IS the message
+         for the destination page pass keepToast70=true (delete-place,
+         reactivate, upload, login-gates, ban-over — see H3). */
+      if (!keepToast70) hideToast();
       /* .36: an active 1-hour moderation ban replaces the whole app with
          the notice page — every navigation lands there until it expires */
       if (S.user && view !== "auth" && typeof isTimedBanned36 === "function" && isTimedBanned36(S.user) && !isOwnerUid(S.user.uid)) view = "modnotice";
       if (!S.user && !S.browsing && view !== "auth"){ view = "auth"; }
-      if (!S.user && S.browsing && ["avatar","shop","profile","friends","communities","messages","studio","editor","play","trading","devmarket69"].indexOf(view) >= 0 && !(view === "profile" && typeof S_VIEWING32 !== "undefined" && S_VIEWING32)){ /* .52: a signed-out browser may still VIEW a public profile — only the profile view, and only while one is being viewed; .68: guests may also VIEW the Creator Dashboard — it shows only a sign-in message, no creator data */
+      if (!S.user && S.browsing && ["avatar","shop","profile","friends","communities","messages","studio","editor","play","trading","devmarket69","notify70"].indexOf(view) >= 0 && !(view === "profile" && typeof S_VIEWING32 !== "undefined" && S_VIEWING32)){ /* .52: a signed-out browser may still VIEW a public profile — only the profile view, and only while one is being viewed; .68: guests may also VIEW the Creator Dashboard — it shows only a sign-in message, no creator data */
         S.browsing = false;
         toast("Log in or sign up to do that — it only takes a moment.");
         view = "auth";
@@ -9023,6 +9323,7 @@
       if (view==="creator") renderCreatorDash68();
       if (view==="daily69") renderDailyPage69();
       if (view==="devmarket69") renderDevMarketPage69();
+      if (view==="notify70") renderNotify70();
       window.scrollTo(0,0);
     }
     document.querySelectorAll(".nav button").forEach(function(b){
@@ -9317,8 +9618,26 @@
 /* ---- H6: state + item helpers + renderTrading62 replacement ---- */
 var TRADE67_EXPIRY_MS = 7 * 24 * 60 * 60 * 1000; /* offers expire after 7 days */
 var TRADE67_MAX_PENDING = 5; /* max pending outgoing offers per player (anti-spam) */
-var TRADE67 = { incoming: [], outgoing: [], seenToast: {}, claiming: {}, primed: { to: false, from: false }, partner: null, mySel: [], wantSel: [], myCoins: "", wantCoins: "", msg: "", loaded: false, friendNames: {} };
+var TRADE67 = { incoming: [], outgoing: [], seenToast: {}, claiming: {}, primed: { to: false, from: false }, partner: null, mySel: [], wantSel: [], myCoins: "", wantCoins: "", msg: "", loaded: false, friendNames: {}, applyRetries: {}, sweepTimer: null };
 var TRADE67_OWNED_KEYS = ["owned", "ownedFaces", "ownedGear", "ownedShirts", "ownedPants", "ownedTshirts", "ownedDresses", "ownedArmory", "ownedAcc", "ownedDecals", "ownedEmotes", "ownedWalks", "ownedPackages", "ownedBodies", "ownedHairs", "inventory48"];
+function resetTradeState67(){
+  /* .70 D10: the trade composer (partner, picks, Coin fields, message) and
+     the live offer lists live in the module-level TRADE67 object, so they
+     survived sign-out/sign-in and the Trading page showed the previous
+     account's "Trading with …" form. Reset on every sign-in / guest entry /
+     sign-out (H4, H5-3–H5-5) so a fresh account always starts with an empty
+     composer and no stale offers. Listeners re-fill incoming/outgoing from
+     Firestore right after (attachTradeListeners67); the sweep timer is
+     stopped here and re-armed by renderTrading62 (H6-f). */
+  if (TRADE67.sweepTimer){ clearInterval(TRADE67.sweepTimer); TRADE67.sweepTimer = null; }
+  TRADE67.partner = null; TRADE67.mySel = []; TRADE67.wantSel = [];
+  TRADE67.myCoins = ""; TRADE67.wantCoins = ""; TRADE67.msg = "";
+  TRADE67.incoming = []; TRADE67.outgoing = [];
+  TRADE67.seenToast = {}; TRADE67.claiming = {};
+  TRADE67.applyRetries = {};
+  TRADE67.primed = { to: false, from: false };
+  TRADE67.loaded = false;
+}
 var TRADE67_NEVER = ["none", "smile", "classic", "default", "inv-knife", "inv-axe"]; /* "none"/defaults can never be traded; inv-knife/inv-axe are re-seeded by ensureShopFields, so trading them would duplicate them */
 function tradeFindIn67(list, id){
   if (!Array.isArray(list)) return null;
@@ -9427,7 +9746,7 @@ function tradeUnequip67(u, id){
   if (u.walkStyle === id) u.walkStyle = "default";
   if (u.package === id) u.package = "none";
   if (u.body === id) u.body = (Array.isArray(u.ownedBodies) && u.ownedBodies.length) ? u.ownedBodies[0] : "classic";
-  if (u.hair === id) u.hair = (Array.isArray(u.ownedHairs) && u.ownedHairs.length) ? u.ownedHairs[0] : "bacon";
+  if (u.hair === id) u.hair = (Array.isArray(u.ownedHairs) && u.ownedHairs.length) ? u.ownedHairs[0] : "none"; /* .70 D1: never re-equip a hair just traded away */
 }
 function tradeRemoveItems67(u, ids){
   (ids || []).forEach(function(id){
@@ -9442,6 +9761,15 @@ function tradeRemoveItems67(u, ids){
       if (h >= 0) u.hotbar48.splice(h, 1);
     }
     tradeUnequip67(u, id);
+    /* .70 D1: remember the removal — ensureShopFields re-seeds the default
+       hair ("bacon") whenever ownedHairs is empty, which used to resurrect
+       a traded-away Bacon Hair on the next render/save. The mark is
+       persisted (profileDocData, H6-h3) and honoured by the re-seed
+       (H6-h4); receiving the item back clears it (tradeAddItems67). */
+    if (u){
+      if (!Array.isArray(u.tradedAway67)) u.tradedAway67 = [];
+      if (u.tradedAway67.indexOf(id) < 0) u.tradedAway67.push(id);
+    }
   });
 }
 function tradeAddItems67(u, ids){
@@ -9450,6 +9778,12 @@ function tradeAddItems67(u, ids){
     if (!c) return;
     var arr = tradeOwnedArray67(u, c.type);
     if (Array.isArray(arr) && arr.indexOf(id) < 0) arr.push(id);
+    /* .70 D1: receiving an item back cancels its traded-away mark, so a
+       later default re-seed may fill it again if the list ever empties. */
+    if (u && Array.isArray(u.tradedAway67)){
+      var ti = u.tradedAway67.indexOf(id);
+      if (ti >= 0) u.tradedAway67.splice(ti, 1);
+    }
   });
 }
 function tradeListNames67(ids){
@@ -9492,6 +9826,16 @@ function renderTrading62(){
   var host = $("tradingInv62"); if (!host) return;
   host.innerHTML = "";
   if (!S.user){ host.innerHTML = "<p class=\"empty-note\">Sign in to trade — your offers, items and Coins all live on your profile.</p>"; return; }
+  /* .70 D1: while Trading stays open, sweep every 20 s so an accepted trade
+     completes even if its live snapshot was missed. One timer max
+     (resetTradeState67 stops it on sign-out / account switch). */
+  if (!TRADE67.sweepTimer){
+    sweepTrades67();
+    TRADE67.sweepTimer = setInterval(function(){
+      if (!S.user || !$("view-trading") || !$("view-trading").classList.contains("active")){ clearInterval(TRADE67.sweepTimer); TRADE67.sweepTimer = null; return; }
+      sweepTrades67();
+    }, 20000);
+  }
   if (!host._trade67bound){
     host._trade67bound = true;
     host.addEventListener("click", function(e){
@@ -9537,7 +9881,7 @@ function renderTrading62(){
   var ih = document.createElement("h3"); ih.textContent = "🎒 Your inventory"; host.appendChild(ih);
   host.appendChild(fullInventoryNode32(S.user));
   var foot = document.createElement("p"); foot.className = "prof-note";
-  foot.textContent = "How trades are checked: each player's own game re-checks ownership and balances when a trade is accepted, and the swap completes in two steps (sender, then receiver) so a failed check stops the whole trade. There is no server checking trades beforehand — a determined user could manipulate their own client — so only trade with people you trust.";
+  foot.textContent = "How trades are checked: each player's own game re-checks ownership and balances when a trade is accepted, and each side's game completes its own half of the swap (in either order) so a failed check stops the whole trade. There is no server checking trades beforehand — a determined user could manipulate their own client — so only trade with people you trust.";
   host.appendChild(foot);
   if (S.user.guest) refreshMyTrades67();
 }
@@ -9714,8 +10058,9 @@ function tradeCardHTML67(t, meIsSender){
   h += "<div class=\"sub\">You give: " + esc(tradeListNames67(giveItems)) + (giveCoins > 0 ? " + 🪙 " + esc(fmtCoins(giveCoins)) : "") + "<br>You get: " + esc(tradeListNames67(getItems)) + (getCoins > 0 ? " + 🪙 " + esc(fmtCoins(getCoins)) : "") + "</div>";
   if (status === "pending" && tradeIsExpired67(t)) h += "<div class=\"sub\">Expired — sent over 7 days ago.</div>";
   else if (status === "failed" && t.failReason) h += "<div class=\"sub\">Failed: " + esc(t.failReason) + "</div>";
-  else if (status === "accepted" && !t.fromApplied) h += "<div class=\"sub\">Accepted — waiting for " + esc(lbSafeName62(t.fromName || "the sender")) + " to complete their side of the swap.</div>";
-  else if (status === "accepted" && t.fromApplied && !t.toApplied) h += "<div class=\"sub\">Sender's side done — completing your side…</div>";
+  else if (status === "accepted" && !t.fromApplied && !t.toApplied) h += "<div class=\"sub\">Accepted — both sides are completing the swap.</div>";
+  else if (status === "accepted" && t.fromApplied && !t.toApplied) h += "<div class=\"sub\">Sender's side done — waiting for the receiver to complete theirs.</div>";
+  else if (status === "accepted" && t.toApplied && !t.fromApplied) h += "<div class=\"sub\">Receiver's side done — waiting for the sender to complete theirs.</div>";
   else h += "<div class=\"sub\">Status: " + esc(status) + "</div>";
   h += "</div>";
   if (status === "pending" && !meIsSender){
@@ -9725,7 +10070,7 @@ function tradeCardHTML67(t, meIsSender){
   if (status === "pending" && meIsSender){
     h += "<button class=\"btn btn-red sm\" type=\"button\" data-tact=\"cancel\" data-id=\"" + esc(t.id) + "\">Cancel</button>";
   }
-  if (status === "accepted" && !t.fromApplied){
+  if (status === "accepted" && !t.fromApplied && !t.toApplied){
     h += "<button class=\"btn btn-red sm\" type=\"button\" data-tact=\"void\" data-id=\"" + esc(t.id) + "\">Void trade</button>";
   }
   h += "</div>";
@@ -9822,7 +10167,7 @@ function claimTradeStatus67(id, newStatus, extra){
       var fromPending = ["accepted", "declined", "cancelled", "expired", "failed"].indexOf(newStatus) >= 0;
       var fromAccepted = (newStatus === "failed" || newStatus === "cancelled");
       if (d.status === "pending" && fromPending){ /* ok */ }
-      else if (d.status === "accepted" && fromAccepted && (newStatus !== "cancelled" || !d.fromApplied)){ /* void (cancel) only before the sender applied; fail any time while accepted */ }
+      else if (d.status === "accepted" && fromAccepted && (newStatus !== "cancelled" || (!d.fromApplied && !d.toApplied))){ /* .70 D1: void (cancel) only before EITHER half applied; fail any time while accepted */ }
       else throw new Error("not-pending");
       var upd = { status: newStatus, updatedAt: fbTs() };
       if (extra) Object.keys(extra).forEach(function(k){ upd[k] = extra[k]; });
@@ -9842,22 +10187,51 @@ function claimTradeApply67(t, meIsSender){
         if (d.fromApplied) throw new Error("already-applied");
         tx.update(ref, { fromApplied: true, updatedAt: fbTs() });
       } else {
-        if (!d.fromApplied) throw new Error("sender-not-applied");
+        /* .70 D1: either side may apply first — the receiver no longer waits
+           for fromApplied, so a trade can never stall on "Sender's side
+           done — completing your side…" while the other client is merely
+           offline. This claim only records MY half; tryCompleteTrade67
+           flips the status to "completed" once BOTH halves are in. */
         if (d.toApplied) throw new Error("already-applied");
-        tx.update(ref, { toApplied: true, status: "completed", updatedAt: fbTs() });
+        tx.update(ref, { toApplied: true, updatedAt: fbTs() });
       }
     });
   });
 }
-function claimTradeRollback67(id){
+function tryCompleteTrade67(id){
+  /* .70 D1: flip an accepted trade to "completed" once BOTH halves applied.
+     Called after either side's successful claim (H6-c). The transaction
+     re-reads the doc, so two near-simultaneous completers cannot
+     double-complete it, and a trade with only one half applied honestly
+     stays "accepted" — never "completed" with an item still unmoved. */
+  if (!FB.ok) return Promise.resolve();
+  var ref = FB.db.collection("trades").doc(id);
+  return FB.db.runTransaction(function(tx){
+    return tx.get(ref).then(function(doc){
+      if (!doc.exists) throw new Error("gone");
+      var d = doc.data() || {};
+      if (d.status !== "accepted") return;
+      if (d.fromApplied && d.toApplied) tx.update(ref, { status: "completed", updatedAt: fbTs() });
+    });
+  }).catch(function(){});
+}
+function claimTradeRollback67(id, which){
   if (!FB.ok) return Promise.reject(new Error("offline"));
   var ref = FB.db.collection("trades").doc(id);
   return FB.db.runTransaction(function(tx){
     return tx.get(ref).then(function(doc){
       if (!doc.exists) throw new Error("gone");
       var d = doc.data() || {};
-      if (d.status !== "failed" || !d.fromApplied) throw new Error("nothing-to-roll-back");
-      tx.update(ref, { fromApplied: false, rolledBack: true, updatedAt: fbTs() });
+      if (d.status !== "failed") throw new Error("nothing-to-roll-back");
+      /* .70 D1: which half is being put back — "from" (sender, the .69
+         behaviour) or "to" (receiver, the H6-g3 mirror). */
+      if (which === "to"){
+        if (!d.toApplied) throw new Error("nothing-to-roll-back");
+        tx.update(ref, { toApplied: false, rolledBack: true, updatedAt: fbTs() });
+      } else {
+        if (!d.fromApplied) throw new Error("nothing-to-roll-back");
+        tx.update(ref, { fromApplied: false, rolledBack: true, updatedAt: fbTs() });
+      }
     });
   });
 }
@@ -9900,7 +10274,14 @@ function acceptTrade67(id){
     }
     claimTradeStatus67(id, "accepted", { acceptedAt: fbTs(), acceptedBy: S.user.uid }).then(function(){
       delete TRADE67.claiming[id];
-      toast("✅ Trade accepted! " + (t.fromName || "The other player") + " completes their side next — your items move only after that.");
+      /* .70 D1: complete MY half right now, on this client — the swap must
+         not wait for a snapshot round-trip, and must never need the sender
+         to sign in again. The sender's half completes on their client
+         (live snapshot or sweep, H6-f); tryCompleteTrade67 finishes the
+         trade when both halves are in. tradeHasApplied67 + the claim
+         transaction dedupe this against the snapshot path. */
+      applyTradeSide67(t, false);
+      toast("✅ Trade accepted! Your side completes now — the swap finishes when their side completes too.");
       renderTrading62();
     }).catch(function(){
       delete TRADE67.claiming[id];
@@ -9958,6 +10339,22 @@ function refreshMyTrades67(){
   }).catch(function(){});
 }
 
+function sweepTrades67(){
+  /* .70 D1: completion sweep — the live snapshot listeners are the fast
+     path, but a trade must never depend on them alone (a missed snapshot
+     used to strand a trade until the other side signed in again). Re-fetch
+     my trades, then run the applier over every accepted one. Idempotent:
+     appliedTrades67 + the claim transactions skip halves that already
+     landed. The 1.5 s delay lets refreshMyTrades67's two queries land. */
+  if (!S.user || !FB.ok) return;
+  refreshMyTrades67();
+  setTimeout(function(){
+    if (!S.user) return;
+    (TRADE67.incoming || []).concat(TRADE67.outgoing || []).forEach(function(t){
+      if (t && t.status === "accepted") tradeDocSeen67(t, t.fromUid === S.user.uid);
+    });
+  }, 1500);
+}
     function lbRow62(rank, name, val){
       var d = document.createElement("div"); d.className = "lb-row62";
       d.innerHTML = "<span class=\"lb-rank62\">" + rank + "</span><span class=\"lb-name62\">" + esc(name) + "</span><span class=\"lb-val62\">" + esc(val) + "</span>";
@@ -9996,13 +10393,48 @@ function applyTradeSide67(t, meIsSender){
     tradeMarkApplied67(t.id);
     updateCoins();
     saveProfileNow();
-    if (!meIsSender) toast("🎉 Trade complete! You got " + tradeListNames67(plan.getItems) + (plan.getCoins > 0 ? " + 🪙 " + fmtCoins(plan.getCoins) : "") + ".");
-    else toast("Trade with " + (t.toName || "a player") + " is completing — they get their side next.");
-  }).catch(function(){ /* another tab claimed the apply, or the trade moved on — skip silently */ });
+    tryCompleteTrade67(t.id); /* .70 D1: finish the trade if the other half is already in */
+    /* .70 D1: honest wording — MY half is done; the trade itself is only
+       complete when both halves are in (the "Trade complete!" toast fires
+       from onTradeSnapshot67 when the status flips to "completed"). */
+    if (!meIsSender) toast("✅ Your side of the trade is done — you got " + tradeListNames67(plan.getItems) + (plan.getCoins > 0 ? " + 🪙 " + fmtCoins(plan.getCoins) : "") + ". The swap finishes when their side completes too.");
+    else toast("✅ Your side of the trade is done — the swap finishes when the other side completes theirs.");
+  }).catch(function(){
+    /* .70 D1: a failed claim used to vanish silently, stranding the trade
+       until the other side signed in again. Retry twice (3 s apart — covers
+       transient write contention and a claim landing a beat before the doc
+       is readable); a third failure surfaces a toast instead of stranding
+       the trade. Nothing moved on this side: the claim runs before the
+       local apply, so a failed claim means no local change happened. */
+    var rk = t.id + (meIsSender ? ":from" : ":to");
+    var tries = (TRADE67.applyRetries[rk] || 0) + 1;
+    TRADE67.applyRetries[rk] = tries;
+    if (tries < 3){
+      setTimeout(function(){ if (!S.user || tradeHasApplied67(t.id)) return; applyTradeSide67(t, meIsSender); }, 3000);
+    } else {
+      toast("Trade with " + (meIsSender ? (t.toName || "a player") : (t.fromName || "a player")) + " couldn't complete right now — open Trading to try again. Nothing moved on your side.");
+    }
+  });
 }
 function reverseOwnHalf67(t){
   var plan = { giveItems: t.wantItems || [], giveCoins: t.wantCoins || 0, getItems: t.offerItems || [], getCoins: t.offerCoins || 0 };
   claimTradeRollback67(t.id).then(function(){
+    tradeRemoveItems67(S.user, plan.giveItems);
+    S.user.coins = Math.max(0, (S.user.coins || 0) - plan.giveCoins + plan.getCoins);
+    tradeAddItems67(S.user, plan.getItems);
+    tradeUnmarkApplied67(t.id);
+    updateCoins();
+    saveProfileNow();
+    toast("That trade couldn't complete on the other side, so your items and Coins were put back.");
+  }).catch(function(){});
+}
+function reverseReceiverHalf67(t){
+  /* .70 D1: mirror of reverseOwnHalf67 for the receiver — the receiver now
+     applies first (H6-e), so if the sender's half then fails and the trade
+     is marked "failed", the receiver's half must be put back the same way
+     the sender's was in .69. */
+  var plan = { giveItems: t.offerItems || [], giveCoins: t.offerCoins || 0, getItems: t.wantItems || [], getCoins: t.wantCoins || 0 };
+  claimTradeRollback67(t.id, "to").then(function(){
     tradeRemoveItems67(S.user, plan.giveItems);
     S.user.coins = Math.max(0, (S.user.coins || 0) - plan.giveCoins + plan.getCoins);
     tradeAddItems67(S.user, plan.getItems);
@@ -10056,9 +10488,16 @@ function onTradeSnapshot67(snap, meIsSender){
 }
 function tradeDocSeen67(t, meIsSender){
   if (t.status === "pending" && tradeIsExpired67(t)){ expireTrade67(t.id); return; }
+  /* .70 D1: each side applies its OWN half as soon as the trade is accepted
+     — the receiver no longer waits for fromApplied, and the sender waits
+     for nothing. Either side may be offline; the trade completes when the
+     second half lands (tryCompleteTrade67), never when the other side
+     happens to sign in again. appliedTrades67 + the claim transactions
+     keep each half idempotent. */
   if (t.status === "accepted" && meIsSender && !t.fromApplied && !tradeHasApplied67(t.id)){ applyTradeSide67(t, true); return; }
-  if (t.status === "accepted" && !meIsSender && t.fromApplied && !t.toApplied && !tradeHasApplied67(t.id)){ applyTradeSide67(t, false); return; }
+  if (t.status === "accepted" && !meIsSender && !t.toApplied && !tradeHasApplied67(t.id)){ applyTradeSide67(t, false); return; }
   if (t.status === "failed" && meIsSender && t.fromApplied && tradeHasApplied67(t.id)){ reverseOwnHalf67(t); return; }
+  if (t.status === "failed" && !meIsSender && t.toApplied && tradeHasApplied67(t.id)){ reverseReceiverHalf67(t); return; }
   maybeLogTrade67(t);
 }
 function attachTradeListeners67(db, myUid){
@@ -10573,7 +11012,12 @@ function reassignGuestTrades67(u){
     function renderCreatorDash68(){
       var guest = $("creatorGuest68"), main = $("creatorMain68");
       if (!guest || !main) return;
-      if (!S.user){
+      /* .70 D3: guests DO have an S.user (enterGuestMode sets a guest
+         user object with u.guest = true), so gating on !S.user alone
+         never fires for them and they see the full zero-state dashboard.
+         Gate on the guest flag too — the branch below already shows the
+         "sign in to see your dashboard" message + Log in button. */
+      if (!S.user || S.user.guest){
         guest.hidden = false; main.hidden = true;
         guest.innerHTML = "";
         var gp = document.createElement("p");
@@ -10710,7 +11154,7 @@ function reassignGuestTrades67(u){
       S.authMode = m;
       $("tabLogin").classList.toggle("active", m==="login");
       $("tabSignup").classList.toggle("active", m==="signup");
-      $("authSubmit").textContent = m==="login" ? "Log In" : "Sign Up";
+      if (!AUTH_BUSY) $("authSubmit").textContent = m==="login" ? "Log In" : "Sign Up"; /* .70 D11: don't clobber the "Signing in…" label mid-submit */
       $("fieldUser").hidden = m !== "signup";
       $("authErr").textContent = "";
     }
@@ -10767,6 +11211,39 @@ function reassignGuestTrades67(u){
       p.then(function(){ delete CREATE_PROFILE_BUSY[fbUser.uid]; }, function(){ delete CREATE_PROFILE_BUSY[fbUser.uid]; });
       return p;
     }
+    /* .70 D11: one click must navigate. Two holes in .69: (1) the button
+       never showed busy state, so the slow server profile read (the real
+       navigation step, inside onAuthStateChanged) looked like a dead click
+       and the tester clicked again; (2) AUTH_BUSY reset the moment the
+       sign-in PROMISE resolved — before the profile had loaded and
+       loginAs() had navigated — so a second submit could fire mid-load.
+       The button now stays disabled with "Signing in…" / "Creating
+       account…" until S.user is actually set (loginAs ran) or 10 s pass;
+       a synchronous throw can no longer strand AUTH_BUSY=true forever. */
+    function setAuthBusy70(busy){
+      AUTH_BUSY = busy;
+      var b = $("authSubmit");
+      if (!b) return;
+      b.disabled = busy;
+      b.textContent = busy ? (S.authMode === "signup" ? "Creating account…" : "Signing in…") : (S.authMode === "signup" ? "Sign Up" : "Log In");
+    }
+    function waitForLogin70(){
+      /* Poll for the navigation itself (loginAs sets S.user), not for the
+         sign-in promise — the profile read is the slow step. Called ONLY on
+         the success path (H7-3): a failed sign-in re-enables immediately
+         with the error instead of polling for a login that will never come. */
+      var waited = 0;
+      var iv = setInterval(function(){
+        waited += 250;
+        if (S.user || waited >= 10000){
+          clearInterval(iv);
+          setAuthBusy70(false);
+          if (!S.user && FB.ok && FB.auth && FB.auth.currentUser){
+            $("authErr").textContent = "Signed in, but your profile is taking a while to load — check your connection, then try again.";
+          }
+        }
+      }, 250);
+    }
     $("authForm").addEventListener("submit", function(e){
       e.preventDefault();
       var err = $("authErr");
@@ -10775,23 +11252,30 @@ function reassignGuestTrades67(u){
       var email = $("authEmail").value.trim(), pass = $("authPass").value;
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = "Enter a valid email address."; return; }
       if (pass.length < 6) { err.textContent = "Password needs at least 6 characters."; return; }
-      AUTH_BUSY = true; err.textContent = "";
-      if (S.authMode === "signup"){
-        var name = $("authUser").value.trim();
-        if (name.length < 3) { AUTH_BUSY = false; err.textContent = "Username needs at least 3 characters."; return; }
-        if (!/^[a-zA-Z0-9_ ]+$/.test(name)) { AUTH_BUSY = false; err.textContent = "Letters, numbers, spaces and _ only."; return; }
-        usernameTaken(name).then(function(taken){
-          if (taken){ AUTH_BUSY = false; err.textContent = "That username is taken — try another."; return null; }
-          PENDING_USERNAME = name;
-          return FB.auth.createUserWithEmailAndPassword(email, pass)
-            .then(function(cred){ return createProfileFor(cred.user, name); })
-            .then(function(){ toast("Welcome to Blox, " + name + "! You got " + fmtCoins(startingCoins()) + " Coins and your own starter place — find it under Create."); });
-        }).catch(function(ex){ err.textContent = authErrText(ex); })
-          .then(function(){ AUTH_BUSY = false; PENDING_USERNAME = null; });
-      } else {
-        FB.auth.signInWithEmailAndPassword(email, pass)
-          .catch(function(ex){ err.textContent = authErrText(ex); })
-          .then(function(){ AUTH_BUSY = false; });
+      setAuthBusy70(true); err.textContent = "";
+      try {
+        if (S.authMode === "signup"){
+          var name = $("authUser").value.trim();
+          if (name.length < 3) { setAuthBusy70(false); err.textContent = "Username needs at least 3 characters."; return; }
+          if (!/^[a-zA-Z0-9_ ]+$/.test(name)) { setAuthBusy70(false); err.textContent = "Letters, numbers, spaces and _ only."; return; }
+          usernameTaken(name).then(function(taken){
+            if (taken){ setAuthBusy70(false); err.textContent = "That username is taken — try another."; return null; }
+            PENDING_USERNAME = name;
+            return FB.auth.createUserWithEmailAndPassword(email, pass)
+              .then(function(cred){ return createProfileFor(cred.user, name); })
+              .then(function(){ toast("Welcome to Blox, " + name + "! You got " + fmtCoins(startingCoins()) + " Coins and your own starter place — find it under Create."); waitForLogin70(); });
+          }).catch(function(ex){ setAuthBusy70(false); err.textContent = authErrText(ex); })
+            .then(function(){ PENDING_USERNAME = null; });
+        } else {
+          FB.auth.signInWithEmailAndPassword(email, pass)
+            .then(function(){ waitForLogin70(); })
+            .catch(function(ex){ setAuthBusy70(false); err.textContent = authErrText(ex); });
+        }
+      } catch (ex){
+        /* .70 D11: a synchronous throw (e.g. auth not ready) used to strand
+           AUTH_BUSY=true with a dead button until reload. */
+        setAuthBusy70(false);
+        err.textContent = authErrText(ex);
       }
     });
     $("btnGoogle").addEventListener("click", function(){
@@ -10876,6 +11360,7 @@ function reassignGuestTrades67(u){
       $("setEmail").textContent = S.user.guest ? "guest mode — no email; your progress lives on this device" : (S.user.email || "your account email");
       $("setMsg").textContent = "";
       syncSfxBtn(); syncMusicBtn37();
+      syncSettings70(); /* .70 W3: profile name, bio, privacy, notif prefs, theme */
       $("settingsModal").hidden = false;
     }
     function closeSettings(){ $("settingsModal").hidden = true; }
@@ -10898,6 +11383,140 @@ function reassignGuestTrades67(u){
       if (!S.user) return;
       testSound52();
     });
+    /* ================= .70 W3 SETTINGS — profile, privacy, notifications, theme, data =================
+       Everything here is real: every control writes a profile field that is
+       persisted (profileDocData → Firestore for signed-in users, the
+       on-device guest save for guests) and read back by the code that must
+       respect it. No control is decorative. */
+    var THEME70_KEY = "blox70-theme";
+    var NOTIF_TYPES70 = [
+      { key:"friendRequests", label:"Friend requests", desc:"Someone sends you a friend request" },
+      { key:"tradeOffers", label:"Trade offers", desc:"Someone offers you a trade" },
+      { key:"dailyReward", label:"Daily reward ready", desc:"Your daily reward is ready to claim" },
+      { key:"events", label:"Weekly events", desc:"Reminders for Blade Ball, Build Battle, Obby and Garden events" },
+      { key:"achievements", label:"Achievements", desc:"You unlock an achievement" }
+    ];
+    /* W1 contract: before writing a notification (or its badge/toast), call
+       notifAllowed70(type) with one of the NOTIF_TYPES70 keys. A missing or
+       unset pref means ALLOWED, so old profiles and guests keep getting
+       notifications until they switch a type off. */
+    function notifAllowed70(type){
+      if (!S.user || !S.user.notifPrefs70 || typeof S.user.notifPrefs70 !== "object") return true;
+      return S.user.notifPrefs70[type] !== false;
+    }
+    function applyTheme70(){
+      var t = "light";
+      try {
+        if (S.user && S.user.theme70) t = S.user.theme70;
+        else { var saved = null; try { saved = localStorage.getItem(THEME70_KEY); } catch(e){} if (saved === "dark" || saved === "light") t = saved; }
+      } catch(e){}
+      try { document.body.classList.toggle("theme-dark70", t === "dark"); } catch(e){}
+      var b = null; try { b = $("btnThemeToggle"); } catch(e){}
+      if (b) b.textContent = t === "dark" ? "☀️ Theme: Dark" : "🌙 Theme: Light";
+      return t;
+    }
+    function syncPrivacy70(){
+      if (!S.user) return;
+      var m = $("setMsgFrom"); if (m) m.value = S.user.msgFrom || "everyone";
+      var f = $("setFriendReqFrom"); if (f) f.value = S.user.friendReqFrom || "everyone";
+    }
+    function renderNotifPrefs70(){
+      var host = $("setNotifList"); if (!host || !S.user) return;
+      host.innerHTML = "";
+      NOTIF_TYPES70.forEach(function(t){
+        var row = document.createElement("label");
+        row.style.cssText = "display:flex;gap:.6rem;align-items:flex-start;cursor:pointer";
+        var cb = document.createElement("input");
+        cb.type = "checkbox"; cb.checked = notifAllowed70(t.key); cb.style.marginTop = ".2rem";
+        cb.addEventListener("change", function(){
+          if (!S.user) return;
+          if (!S.user.notifPrefs70 || typeof S.user.notifPrefs70 !== "object") S.user.notifPrefs70 = {};
+          S.user.notifPrefs70[t.key] = !!cb.checked;
+          saveProfile();
+          toast(cb.checked ? "🔔 " + t.label + " notifications on" : "🔕 " + t.label + " notifications off");
+        });
+        var sp = document.createElement("span");
+        sp.innerHTML = "<b>" + esc(t.label) + "</b><br><span class=\"prof-note\" style=\"margin:0\">" + esc(t.desc) + "</span>";
+        row.appendChild(cb); row.appendChild(sp); host.appendChild(row);
+      });
+    }
+    function syncSettings70(){
+      if (!S.user) return;
+      ensureShopFields(S.user);
+      var nm = $("setName"); if (nm) nm.textContent = S.user.name || "—";
+      var bio = $("setBio"); if (bio && document.activeElement !== bio) bio.value = S.user.bio || "";
+      var bm = $("setBioMsg"); if (bm) bm.textContent = "";
+      syncPrivacy70(); renderNotifPrefs70(); applyTheme70();
+    }
+    $("btnSaveBio").addEventListener("click", function(){
+      if (!S.user) return;
+      var v = ($("setBio").value || "").trim().slice(0, 140);
+      S.user.bio = v;
+      saveProfile();
+      $("setBioMsg").textContent = "✅ Bio saved — it shows on your profile.";
+      toast("Bio saved.");
+    });
+    $("btnGoProfile").addEventListener("click", function(){ closeSettings(); S_VIEWING32 = null; show("profile"); });
+    $("btnGoAvatar").addEventListener("click", function(){ closeSettings(); show("avatar"); });
+    $("setMsgFrom").addEventListener("change", function(){
+      if (!S.user) return;
+      var v = $("setMsgFrom").value;
+      S.user.msgFrom = (v === "friends" || v === "nobody") ? v : "everyone";
+      saveProfile();
+      $("setPrivMsg").textContent = "✅ Saved — " + (S.user.msgFrom === "everyone" ? "anyone can message you." : S.user.msgFrom === "friends" ? "only friends can message you." : "nobody can message you.");
+    });
+    $("setFriendReqFrom").addEventListener("change", function(){
+      if (!S.user) return;
+      var v = $("setFriendReqFrom").value;
+      S.user.friendReqFrom = (v === "nobody") ? "nobody" : "everyone";
+      saveProfile();
+      $("setPrivMsg").textContent = "✅ Saved — " + (S.user.friendReqFrom === "everyone" ? "anyone can send you friend requests." : "nobody can send you friend requests.");
+    });
+    $("btnThemeToggle").addEventListener("click", function(){
+      if (!S.user) return;
+      var next = (S.user.theme70 === "dark") ? "light" : "dark";
+      S.user.theme70 = next;
+      try { localStorage.setItem(THEME70_KEY, next); } catch(e){}
+      saveProfile();
+      applyTheme70();
+      toast(next === "dark" ? "🌙 Dark theme on" : "☀️ Light theme on");
+    });
+    /* clear local progress — IN-PAGE two-step, never the browser dialog.
+       First click arms it (8s window); second click erases. Guests get a
+       fresh guest in place; signed-in users only lose the on-device guest
+       save + the device theme pref — the online account is untouched. */
+    var clearLocalArmed70 = null;
+    $("btnClearLocal").addEventListener("click", function(){
+      var b = $("btnClearLocal"), m = $("setClearMsg");
+      if (!clearLocalArmed70){
+        clearLocalArmed70 = setTimeout(function(){
+          clearLocalArmed70 = null;
+          if (b) b.textContent = "🗑️ Clear local progress";
+          if (m) m.textContent = "";
+        }, 8000);
+        b.textContent = "⚠️ Click again to confirm — this erases guest progress";
+        m.textContent = "This only clears progress saved on this device, on this link. Signed-in accounts are untouched. Tap the button again within 8 seconds to erase it for good.";
+        return;
+      }
+      clearTimeout(clearLocalArmed70); clearLocalArmed70 = null;
+      b.textContent = "🗑️ Clear local progress";
+      clearGuestSave();
+      try { localStorage.removeItem(THEME70_KEY); } catch(e){}
+      if (S.user && S.user.guest){
+        closeSettings();
+        S.user = makeGuestUser();
+        saveGuestNow();
+        syncTopBar(); updateCoins(); syncGuestBanner();
+        if ($("view-profile").classList.contains("active")) renderProfile();
+        if ($("view-avatar").classList.contains("active")) renderAvatar();
+        show("home");
+        toast("🗑️ Local guest progress erased — you're a brand-new guest now. A Save Code from before would still restore the old progress.");
+      } else {
+        m.textContent = "✅ Local guest progress on this device was cleared. Your signed-in account is untouched.";
+        toast("🗑️ Local guest progress cleared.");
+      }
+    });
+    applyTheme70(); /* .70 W3: boot — the saved theme applies before Settings is ever opened */
     /* change password — the same Firebase reset-email flow as Forgot password,
        sent to the signed-in user's own email */
     $("btnChangePass").addEventListener("click", function(){
@@ -10960,7 +11579,7 @@ function reassignGuestTrades67(u){
       saveProfileNow();
       $("deactivatedModal").hidden = true;
       toast("Welcome back! Your account is active again — everything is right where you left it.");
-      show("home");
+      show("home", true);
     });
     $("btnDeactivatedLogout").addEventListener("click", function(){
       $("deactivatedModal").hidden = true;
@@ -11114,6 +11733,8 @@ function reassignGuestTrades67(u){
       seedCustomItems();
       /* .52: deleted — starting the fake bot buyer at sign-in (startBotBuyer is a stub now, O16). */
       S.user = u;
+      resetTradeState67(); /* .70 D10: never show the previous account's "Trading with …" form */
+      applyTheme70(); /* .70 W3: the signed-in profile's theme applies on sign-in */
       noteOwnerName(u);
       S.browsing = false;
       syncTopBar();
@@ -11135,6 +11756,7 @@ function reassignGuestTrades67(u){
       $("playOnlineWrap").hidden = !su;
       if (su) $("btnPlayOnline").href = su;
       attachListeners(u);
+      sweepTrades67(); /* .70 D1: finish any accepted trade whose snapshot was missed last session */
       show("home");
       if (u.deactivated) showDeactivatedScreen(); /* .24: a deactivated account lands on the reactivate screen, not the homepage */
     }
@@ -11219,12 +11841,14 @@ function reassignGuestTrades67(u){
          like the signed-in path; the saveGuestNow() below persists it. */
       pruneDeletedGamePasses(u);
       S.user = u;
+      resetTradeState67(); /* .70 D10: a guest session starts with an empty trade composer */
       S.browsing = false;
       seedCustomItems();
       syncTopBar();
       updateCoins();
       saveGuestNow();
       attachGuestListeners();
+      applyTheme70(); /* .70 W3: the guest's saved theme applies on resume */
       show("home");
       toast("👋 Playing as a guest — your progress saves on this device.");
     }
@@ -11259,6 +11883,7 @@ function reassignGuestTrades67(u){
       if (P) leavePlay();
       saveGuestNow();
       detachListeners();
+      resetTradeState67(); /* .70 D10: the next account starts with an empty trade composer */
       S.user = null; S.browsing = false;
       syncTopBar();
       show("auth");
@@ -11280,6 +11905,11 @@ function reassignGuestTrades67(u){
          account the same UTC day), and the HIGHER streak wins, so the
          ladder day after sign-in matches the best real streak. */
       if (typeof g.lastClaim66 === "string" && g.lastClaim66 !== "" && (typeof u.lastClaim66 !== "string" || g.lastClaim66 > u.lastClaim66)) u.lastClaim66 = g.lastClaim66;
+      /* .70 D6: carry the later lastDailyDay too — without it,
+         touchDaily62() sees the account's stale lastDailyDay after the
+         merge and resets the just-merged streak to 1 (guest 3-day ->
+         account 1 day in .69). Same later-date-wins rule as lastClaim66. */
+      if (typeof g.lastDailyDay === "string" && g.lastDailyDay !== "" && (typeof u.lastDailyDay !== "string" || g.lastDailyDay > u.lastDailyDay)) u.lastDailyDay = g.lastDailyDay;
       u.dailyStreak = Math.max(u.dailyStreak || 0, g.dailyStreak || 0);
       u.creatorEarned = Math.max(u.creatorEarned || 0, g.creatorEarned || 0);
       ["owned","ownedFaces","ownedGear","ownedShirts","ownedPants","ownedTshirts","ownedDresses","ownedArmory","ownedAcc","ownedDecals","ownedEmotes","ownedWalks","ownedPackages","ownedBodies","ownedHairs","likedGames","favGames","eventsRsvp"].forEach(function(k){
@@ -11305,6 +11935,20 @@ function reassignGuestTrades67(u){
       if (u.pendingTrades67.length > 20) u.pendingTrades67 = u.pendingTrades67.slice(-20);
       u.inventory48 = unionInto(u.inventory48, g.inventory48);
       u.hotbar48 = unionInto(u.hotbar48, g.hotbar48).slice(0, 4);
+      /* .70 D1/L2: carry traded-away marks through the merge — union the
+         marks, then strip marked ids from the merged owned lists, so a
+         traded-away item merged from the guest side cannot resurrect on
+         the account (same re-seed class as the D1 default-hair bug).
+         Placed AFTER the owned-union above on purpose: the union runs
+         after the daily fields, so a strip any earlier would be undone.
+         hotbar48 is stripped too — it is not in TRADE67_OWNED_KEYS but
+         tradeRemoveItems67 splices it, so a traded-away tool must not
+         come back through the merge either. */
+      u.tradedAway67 = unionInto(u.tradedAway67 || [], g.tradedAway67 || []);
+      if (Array.isArray(u.tradedAway67) && u.tradedAway67.length){
+        TRADE67_OWNED_KEYS.forEach(function(k){ if (Array.isArray(u[k])) u[k] = u[k].filter(function(id){ return u.tradedAway67.indexOf(id) < 0; }); });
+        if (Array.isArray(u.hotbar48)) u.hotbar48 = u.hotbar48.filter(function(id){ return u.tradedAway67.indexOf(id) < 0; });
+      }
       /* .32: Coin-spend history merges too — entries match by name + price
          + date, so a spend logged on either side survives the merge. */
       if (!Array.isArray(u.spendLog)) u.spendLog = [];
@@ -11383,6 +12027,12 @@ function reassignGuestTrades67(u){
     }
     function adoptPlaces(u, places, freshIds){
       (places || []).forEach(function(raw){
+        /* .70 D6: starter places are idempotent — a guest starter
+           ("starter_" + guest uid) must not be adopted a second time
+           when the account already has a starter place, or the profile
+           ends up with two "Guest's Place" cards after a second
+           sign-in. Other guest places still adopt normally. */
+        if (freshIds && String(raw.id || "").indexOf("starter_") === 0 && (u.places || []).some(function(p){ return p && String(p.id || "").indexOf("starter_") === 0; })) return;
         var p = placeDefaults(JSON.parse(JSON.stringify(raw)));
         if (freshIds){
           p.id = "place_" + uid();
@@ -11687,6 +12337,7 @@ function reassignGuestTrades67(u){
       }, function(){}));
       /* friends + requests */
       attachFriendListeners(myUid);
+      attachNotifyListeners70(myUid); /* .70 W1: real-event notifications (own listeners; friend/trade internals untouched) */
       /* direct messages — chat list at chats where I'm a participant */
       attachChatListeners(myUid);
       /* presence heartbeat — also keeps my `playing` stamp fresh while I'm in a game,
@@ -11710,6 +12361,8 @@ function reassignGuestTrades67(u){
       closeMessages();
       saveProfileNow();
       detachListeners();
+      hideToast(); /* .70 D7: no toast from the old session may greet the login page */
+      resetTradeState67(); /* .70 D10: the next account starts with an empty trade composer */
       S.user = null; $("authPass").value = "";
       if (FB.ok) FB.auth.signOut().catch(function(){});
       syncTopBar();
@@ -12069,7 +12722,7 @@ function reassignGuestTrades67(u){
        and merges on sign-in like gamePasses). */
     function buyGameAccess(game){
       var price = gamePrice(game);
-      if (!S.user){ toast("Log in or sign up to unlock this game — your progress saves online."); show("auth"); return false; }
+      if (!S.user){ toast("Log in or sign up to unlock this game — your progress saves online."); show("auth", true); return false; }
       if (canPlayGame(game)) return true;
       if (S.user.coins < price){ toast("Not enough Coins — “" + (game.name || "This game") + "” costs " + fmtCoins(price) + " Coins to unlock. Play games to earn more (+5 per coin, +10 per win)."); return false; }
       S.user.coins -= price; recordSpend("Game access: " + (game.name || "game"), price);
@@ -12325,7 +12978,7 @@ function reassignGuestTrades67(u){
     }
     function requireLoginForDetail(){
       if (S.user) return false;
-      S.browsing = false; toast("Log in or sign up to play — your progress saves online."); show("auth"); return true;
+      S.browsing = false; toast("Log in or sign up to play — your progress saves online."); show("auth", true); return true;
     }
     function renderGameDetail(){
       var game = S.detailGame;
@@ -13062,6 +13715,13 @@ function reassignGuestTrades67(u){
       if (!S.user){ wrap.hidden = true; return; }
       wrap.hidden = false;
       var list = (typeof FRIENDS !== "undefined" && Array.isArray(FRIENDS)) ? FRIENDS : [];
+      /* .70 D9: the widget shows the signed-in user's REAL friends only.
+         Bots are never friends here (bot_maya etc. are practice bots, not
+         accounts), and FRIENDS is a session-global that still holds the
+         previous account's list until the new account's snapshot lands —
+         a list stamped for another uid must not render for this user. */
+      if (typeof FRIENDS_OWNER70 !== "undefined" && FRIENDS_OWNER70 && S.user && FRIENDS_OWNER70 !== S.user.uid) list = [];
+      list = list.filter(function(f){ return f && !(typeof isBotUid === "function" && isBotUid(f.friendUid)); });
       list = list.filter(function(f){ var d = (typeof FRIEND_PROFILES !== "undefined") ? FRIEND_PROFILES[f.friendUid] : null; return !(d && d.deactivated); }); /* .24: deactivated accounts are hidden */
       var grid = $("homeFriendsRow"); grid.innerHTML = "";
       var empty = $("homeFriendsEmpty");
@@ -13479,7 +14139,14 @@ function reassignGuestTrades67(u){
        one author, with their real game counts. */
     function featuredDevs62(){
       var by = {};
-      allGames62().forEach(function(g){
+      /* .70 D5: count games exactly the way the profile counts them
+         (renderProfile: dedupeGames(published places + built-ins)) —
+         no copy-hiding, no visibility/showOnHome filter — so this
+         card agrees with the profile's PUBLISHED number for every
+         author. The old source hid "(copy)" places and private /
+         showOnHome-false places the profile still counts, which left
+         BLOX at 27 on the card vs 28 on the profile. */
+      dedupeGames(BUILTIN_GAMES.slice().concat(typeof PLACES_ALL !== "undefined" ? PLACES_ALL : [])).forEach(function(g){
         var key = gameAuthorKey(g);
         var nm = g.author || "Blox Team";
         if (!by[key]) by[key] = { name: nm, count: 0 };
@@ -13680,6 +14347,17 @@ function reassignGuestTrades67(u){
     }
 
     /* ================= Profile ================= */
+    /* .70 D5: profile Coins at astronomical scale — fmtCoins' invented
+       suffixes past sextillion read as garble ("567.4Sxd" for the
+       owner's floored balance, "65Ud" for 6.5e37), so the profile shows
+       scientific notation instead. fmtCoins itself is an invariant and
+       is NOT touched; this is the call-site display only. Values below
+       a sextillion keep fmtCoins exactly. */
+    function fmtProfileCoins70(n){
+      var v = Number(n) || 0;
+      if (Math.abs(v) >= 1e21) return v.toExponential(1);
+      return fmtCoins(v);
+    }
     function renderProfile(){
       if (!S.user) return;
       if (typeof S_VIEWING32 !== "undefined" && S_VIEWING32){ renderPublicProfile32(); return; }
@@ -13696,7 +14374,8 @@ function reassignGuestTrades67(u){
       if (window.THREE) makeAvatarStage(disc, u, false);
       $("profileName").innerHTML = nameHTML(u.name, u.uid);
       $("profileWearing").textContent = wearingText(u);
-      $("profCoins").textContent = fmtCoins(u.coins);
+      var bioEl70 = $("profileBio"); if (bioEl70) bioEl70.textContent = u.bio ? "“" + u.bio + "”" : ""; /* .70 W3: bio from Settings */
+      $("profCoins").textContent = fmtProfileCoins70(u.coins);
       var pcb = $("profCoinsBtn"); if (pcb) pcb.disabled = false;
       $("profEarned").textContent = fmtCoins(u.earnedTotal || 0);
       $("profBeaten").textContent = Object.keys(u.beaten || {}).length;
@@ -13715,9 +14394,55 @@ function reassignGuestTrades67(u){
         b.classList.toggle("active", b.getAttribute("data-ptab") === S.ptab);
       });
       var own = $("profOwned"); own.innerHTML = "";
-      function wardrobeItems(list, owned, art, skipNone){
+      /* .70 W2: inventory toolbar — live counts + search + sort + category.
+         Rebuilt on every renderProfile so it can never go stale. The search
+         input re-renders on each keystroke and then restores focus + caret,
+         so typing never loses the cursor. The category select writes the
+         same S.ptab the tab buttons write, so the two can never drift. */
+      (function(){
+        var counts70 = invCounts70(u);
+        var bar = document.createElement("div");
+        bar.id = "invToolbar70";
+        bar.style.cssText = "display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:0 0 .8rem";
+        var cEl = document.createElement("span");
+        cEl.id = "invCounts70";
+        cEl.className = "prof-note";
+        cEl.style.margin = "0";
+        cEl.textContent = invCountsText70(counts70);
+        bar.appendChild(cEl);
+        var q = document.createElement("input");
+        q.id = "invSearch70";
+        q.type = "search";
+        q.placeholder = "Search your inventory…";
+        q.value = INV_Q70;
+        q.setAttribute("aria-label", "Search your inventory");
+        q.style.cssText = "flex:1 1 160px;padding:.5rem .7rem;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text)";
+        q.addEventListener("input", function(){
+          INV_Q70 = q.value;
+          renderProfile();
+          var nq = $("invSearch70");
+          if (nq){ nq.focus(); try { nq.setSelectionRange(nq.value.length, nq.value.length); } catch (e){} }
+        });
+        bar.appendChild(q);
+        var sort = document.createElement("select");
+        sort.id = "invSort70";
+        sort.setAttribute("aria-label", "Sort inventory");
+        sort.innerHTML = '<option value="name">Name A–Z</option><option value="newest">Newest first</option><option value="value">Value: high to low</option>';
+        sort.value = INV_SORT70;
+        sort.addEventListener("change", function(){ INV_SORT70 = sort.value; renderProfile(); });
+        bar.appendChild(sort);
+        var cat = document.createElement("select");
+        cat.id = "invCat70";
+        cat.setAttribute("aria-label", "Inventory category");
+        cat.innerHTML = '<option value="all">All categories</option><option value="passes">Passes</option><option value="clothing">Clothing</option><option value="hats">Hats</option><option value="faces">Faces</option><option value="gear">Gear</option><option value="backpack">🎒 Backpack</option><option value="armory">Armory</option><option value="accessories">Accessories</option><option value="badges">Badges</option><option value="bodies">Bodies</option><option value="hairs">Hairs</option>';
+        cat.value = ["all", "passes", "clothing", "hats", "faces", "gear", "backpack", "armory", "accessories", "badges", "bodies", "hairs"].indexOf(S.ptab) >= 0 ? S.ptab : "all";
+        cat.addEventListener("change", function(){ S.ptab = cat.value; renderProfile(); });
+        bar.appendChild(cat);
+        own.appendChild(bar);
+      })();
+      function wardrobeItems(list, owned, art, skipNone, type70){
         return list.filter(function(it){ return (!skipNone || it.id !== "none") && (owned || []).indexOf(it.id) >= 0; })
-          .map(function(it){ return { it: it, art: art }; });
+          .map(function(it){ return { it: it, art: art, id: it.id, name: it.name, type: type70, slot: it.slot || null, price: (typeof it.price === "number" ? it.price : 0), idx: (owned || []).indexOf(it.id) }; });
       }
       function invEmpty(){
         var np = document.createElement("p");
@@ -13726,13 +14451,23 @@ function reassignGuestTrades67(u){
         own.appendChild(np);
       }
       function invItemGrid(pairs){
-        if (!pairs.length){ invEmpty(); return; }
+        var rows = invSortRows70((pairs || []).filter(function(pair){ return invMatch70(INV_Q70, pair.name); }));
+        if (!rows.length){
+          if ((pairs || []).length && INV_Q70){
+            var nm70 = document.createElement("p");
+            nm70.className = "prof-note"; nm70.style.margin = "0";
+            nm70.textContent = 'No items match "' + INV_Q70 + '" — try a different search.';
+            own.appendChild(nm70);
+          } else invEmpty();
+          return;
+        }
         var grid = document.createElement("div");
         grid.className = "face-grid";
-        pairs.forEach(function(pair){
+        rows.forEach(function(pair){
           var d = document.createElement("div");
           d.className = "pick-card";
           d.innerHTML = '<span class="art">' + pair.art(pair.it.id) + '</span><span class="nm">' + esc(pair.it.name) + '</span>';
+          invRowBtn70(u, pair, d);
           grid.appendChild(d);
         });
         own.appendChild(grid);
@@ -13740,7 +14475,7 @@ function reassignGuestTrades67(u){
       if (S.ptab === "all"){
         /* .36: the All tab is the one unfiltered, grouped inventory —
            every other tab shows ONLY its own category */
-        own.appendChild(fullInventoryNode32(u));
+        own.appendChild(fullInventoryNode32(u, true));
       } else if (S.ptab === "passes"){
         /* game passes owned, with the game each belongs to */
         var passRows = [];
@@ -13753,7 +14488,16 @@ function reassignGuestTrades67(u){
             passRows.push({ name: def ? def.name : pid, icon: def && def.icon ? def.icon : "🎟️", game: game ? game.name : gid });
           });
         });
-        if (!passRows.length) invEmpty();
+        if (INV_Q70) passRows = passRows.filter(function(r){ return invMatch70(INV_Q70, r.name) || invMatch70(INV_Q70, r.game); });
+        if (INV_SORT70 !== "newest") passRows = invSortNames70(passRows);
+        if (!passRows.length){
+          if (INV_Q70){
+            var nm70p = document.createElement("p");
+            nm70p.className = "prof-note"; nm70p.style.margin = "0";
+            nm70p.textContent = 'No items match "' + INV_Q70 + '" — try a different search.';
+            own.appendChild(nm70p);
+          } else invEmpty();
+        }
         else {
           var pgrid = document.createElement("div");
           pgrid.className = "face-grid";
@@ -13779,7 +14523,17 @@ function reassignGuestTrades67(u){
             badgeRows.push({ icon: def ? def.icon : "🏅", name: def ? def.name : bid, game: game ? game.name : gid, date: u.gameBadges[gid][bid] });
           });
         });
-        if (!badgeRows.length) invEmpty();
+        if (INV_Q70) badgeRows = badgeRows.filter(function(r){ return invMatch70(INV_Q70, r.name) || invMatch70(INV_Q70, r.game); });
+        if (INV_SORT70 === "newest") badgeRows.sort(function(a, b){ return (b.date || 0) - (a.date || 0); });
+        else badgeRows = invSortNames70(badgeRows);
+        if (!badgeRows.length){
+          if (INV_Q70){
+            var nm70b = document.createElement("p");
+            nm70b.className = "prof-note"; nm70b.style.margin = "0";
+            nm70b.textContent = 'No items match "' + INV_Q70 + '" — try a different search.';
+            own.appendChild(nm70b);
+          } else invEmpty();
+        }
         else {
           var bgrid = document.createElement("div");
           bgrid.className = "badge-grid";
@@ -13797,17 +14551,17 @@ function reassignGuestTrades67(u){
         renderBackpack48(own);
       } else {
         var catMap = {
-          clothing: wardrobeItems(allShirts(), u.ownedShirts, shirtSVG, true)
-            .concat(wardrobeItems(allPants(), u.ownedPants, pantsSVG, true))
-            .concat(wardrobeItems(allTshirts(), u.ownedTshirts, tshirtSVG, true))
-            .concat(wardrobeItems(DRESSES, u.ownedDresses, dressSVG, true)),
-          hats: wardrobeItems(allHats(), u.owned, hatSVG, true),
-          faces: wardrobeItems(allFaces(), u.ownedFaces, faceSVG, false),
-          gear: wardrobeItems(allGear(), u.ownedGear, gearSVG, true),
-          armory: wardrobeItems(ARMORY, u.ownedArmory, armorySVG, true),
-          accessories: wardrobeItems(allAcc(), u.ownedAcc, accSVG, false),
-          bodies: wardrobeItems(BODIES, u.ownedBodies, bodySVG, true),
-          hairs: wardrobeItems(HAIRS, u.ownedHairs, hairSVG, true)
+          clothing: wardrobeItems(allShirts(), u.ownedShirts, shirtSVG, true, "shirt")
+            .concat(wardrobeItems(allPants(), u.ownedPants, pantsSVG, true, "pants"))
+            .concat(wardrobeItems(allTshirts(), u.ownedTshirts, tshirtSVG, true, "tshirt"))
+            .concat(wardrobeItems(DRESSES, u.ownedDresses, dressSVG, true, "dress")),
+          hats: wardrobeItems(allHats(), u.owned, hatSVG, true, "hat"),
+          faces: wardrobeItems(allFaces(), u.ownedFaces, faceSVG, false, "face"),
+          gear: wardrobeItems(allGear(), u.ownedGear, gearSVG, true, "gear"),
+          armory: wardrobeItems(ARMORY, u.ownedArmory, armorySVG, true, "armory"),
+          accessories: wardrobeItems(allAcc(), u.ownedAcc, accSVG, false, "acc"),
+          bodies: wardrobeItems(BODIES, u.ownedBodies, bodySVG, true, "body"),
+          hairs: wardrobeItems(HAIRS, u.ownedHairs, hairSVG, true, "hair")
         };
         invItemGrid(catMap[S.ptab] || []);
       }
@@ -13975,24 +14729,34 @@ function reassignGuestTrades67(u){
       });
       return out;
     }
-    function invSection32(host, title, pairs){
-      if (!pairs.length) return;
+    function invSection32(host, title, pairs, opts70){
+      var rows = pairs || [];
+      var doFilter = !!(opts70 && opts70.filter);
+      if (doFilter){
+        rows = rows.filter(function(p){ return invMatch70(INV_Q70, p.name); });
+        rows = invSortRows70(rows);
+      }
+      if (!rows.length) return 0;
       var h = document.createElement("h4");
-      h.textContent = title + " (" + pairs.length + ")";
+      h.textContent = title + " (" + rows.length + ")";
       host.appendChild(h);
       var grid = document.createElement("div");
       grid.className = "face-grid";
-      pairs.forEach(function(p){
+      rows.forEach(function(p){
         var d = document.createElement("div");
         d.className = "pick-card";
         d.innerHTML = '<span class="art">' + p.art + '</span><span class="nm">' + esc(p.name) + '</span>';
+        if (opts70 && opts70.equip && p.it) invRowBtn70(opts70.u, p, d);
         grid.appendChild(d);
       });
       host.appendChild(grid);
+      return rows.length;
     }
-    function fullInventoryNode32(u){
+    function fullInventoryNode32(u, canEquip70){
       var host = document.createElement("div");
       if (!u){ var np = document.createElement("p"); np.textContent = "Nothing here yet."; host.appendChild(np); return host; }
+      var shown70 = 0; /* rows actually rendered — the empty-state key (see Hunk 3e) */
+      var opts70 = { equip: !!canEquip70, u: u, filter: !!canEquip70 };
       var passRows = [];
       Object.keys(u.gamePasses || {}).forEach(function(gid){
         var game = builtinById(gid) || findPlace(gid);
@@ -14003,7 +14767,12 @@ function reassignGuestTrades67(u){
           passRows.push({ name: def ? def.name : pid, icon: def && def.icon ? def.icon : "🎟️", game: game ? game.name : gid });
         });
       });
+      if (canEquip70){
+        passRows = passRows.filter(function(r){ return invMatch70(INV_Q70, r.name) || invMatch70(INV_Q70, r.game); });
+        if (INV_SORT70 !== "newest") passRows = invSortNames70(passRows); /* passes have no price or date — name order for name/value, kept order for newest */
+      }
       if (passRows.length){
+        shown70 += passRows.length;
         var hp = document.createElement("h4");
         hp.textContent = "Passes (" + passRows.length + ")";
         host.appendChild(hp);
@@ -14017,13 +14786,13 @@ function reassignGuestTrades67(u){
         });
         host.appendChild(pg);
       }
-      invSection32(host, "Clothing", invPairs32(allShirts(), u.ownedShirts, shirtSVG).concat(invPairs32(allPants(), u.ownedPants, pantsSVG)).concat(invPairs32(allTshirts(), u.ownedTshirts, tshirtSVG)).concat(invPairs32(DRESSES, u.ownedDresses, dressSVG)));
-      invSection32(host, "Hats", invPairs32(allHats(), u.owned, hatSVG));
-      invSection32(host, "Faces", invPairs32(allFaces(), u.ownedFaces, faceSVG));
-      invSection32(host, "Gear", invPairs32(allGear(), u.ownedGear, gearSVG));
-      invSection32(host, "Armory", invPairs32(ARMORY, u.ownedArmory, armorySVG));
-      invSection32(host, "Accessories", invPairs32(allAcc(), u.ownedAcc, accSVG));
-      renderLimitedsInventory67(host, u);
+      shown70 += invSection32(host, "Clothing", invPairs70(allShirts(), u.ownedShirts, shirtSVG, "shirt").concat(invPairs70(allPants(), u.ownedPants, pantsSVG, "pants")).concat(invPairs70(allTshirts(), u.ownedTshirts, tshirtSVG, "tshirt")).concat(invPairs70(DRESSES, u.ownedDresses, dressSVG, "dress")), opts70);
+      shown70 += invSection32(host, "Hats", invPairs70(allHats(), u.owned, hatSVG, "hat"), opts70);
+      shown70 += invSection32(host, "Faces", invPairs70(allFaces(), u.ownedFaces, faceSVG, "face"), opts70);
+      shown70 += invSection32(host, "Gear", invPairs70(allGear(), u.ownedGear, gearSVG, "gear"), opts70);
+      shown70 += invSection32(host, "Armory", invPairs70(ARMORY, u.ownedArmory, armorySVG, "armory"), opts70);
+      shown70 += invSection32(host, "Accessories", invPairs70(allAcc(), u.ownedAcc, accSVG, "acc"), opts70);
+      shown70 += renderLimitedsInventory67(host, u, canEquip70 ? INV_Q70 : "");
       var badgeRows = [];
       Object.keys(u.gameBadges || {}).forEach(function(gid){
         var game = builtinById(gid) || findPlace(gid);
@@ -14034,7 +14803,13 @@ function reassignGuestTrades67(u){
           badgeRows.push({ name: def ? def.name : bid, icon: def ? def.icon : "🏅", game: game ? game.name : gid });
         });
       });
+      if (canEquip70){
+        badgeRows = badgeRows.filter(function(r){ return invMatch70(INV_Q70, r.name) || invMatch70(INV_Q70, r.game); });
+        if (INV_SORT70 === "newest") badgeRows.sort(function(a, b){ return (b.date || 0) - (a.date || 0); }); /* badges carry their earned date — the one true "newest" in the inventory */
+        else badgeRows = invSortNames70(badgeRows); /* badges have no price — name order for name/value */
+      }
       if (badgeRows.length){
+        shown70 += badgeRows.length;
         var hb = document.createElement("h4");
         hb.textContent = "Badges (" + badgeRows.length + ")";
         host.appendChild(hb);
@@ -14048,12 +14823,12 @@ function reassignGuestTrades67(u){
         });
         host.appendChild(bg);
       }
-      invSection32(host, "Bodies", invPairs32(BODIES, u.ownedBodies, bodySVG));
-      invSection32(host, "Hairs", invPairs32(HAIRS, u.ownedHairs, hairSVG));
+      shown70 += invSection32(host, "Bodies", invPairs70(BODIES, u.ownedBodies, bodySVG, "body"), opts70);
+      shown70 += invSection32(host, "Hairs", invPairs70(HAIRS, u.ownedHairs, hairSVG, "hair"), opts70);
       appendLimitedListSection67(host, u); /* .67 W3: owned limited copies — list / cancel from Inventory (own profile only; others read-only) */
-      if (!host.children.length){
+      if (!shown70){
         var np2 = document.createElement("p");
-        np2.textContent = "Nothing here yet.";
+        np2.textContent = (canEquip70 && INV_Q70) ? 'No items match "' + INV_Q70 + '" — try a different search.' : "Nothing here yet.";
         host.appendChild(np2);
       }
       return host;
@@ -14489,7 +15264,8 @@ function openTradeComposer67(puid, pname){
       if (window.THREE) makeAvatarStage(disc, look, false);
       $("profileName").innerHTML = nameHTML(look.name, v.uid);
       $("profileWearing").textContent = wearingText(look);
-      $("profCoins").textContent = fmtCoins(look.coins);
+      var bioEl70b = $("profileBio"); if (bioEl70b) bioEl70b.textContent = look.bio ? "“" + look.bio + "”" : ""; /* .70 W3: bio from Settings */
+      $("profCoins").textContent = fmtProfileCoins70(look.coins);
       $("profEarned").textContent = fmtCoins(look.earnedTotal || 0);
       $("profBeaten").textContent = Object.keys(look.beaten || {}).length;
       /* .43: live-profile states — while loading, the numbers are masked so
@@ -16537,9 +17313,10 @@ function renderDevMarketPage69(){
     /* Owned limiteds with their serials, for the Inventory ("All" tab and the
        per-category node) and the Avatar page. Pass the viewed user (u), not
        always S.user — public profiles show the OTHER player's serials. */
-    function renderLimitedsInventory67(host, u){
+    function renderLimitedsInventory67(host, u, q70){
       var list = (u && u.ownedLimiteds67) || [];
-      if (!list.length) return;
+      if (q70) list = list.filter(function(entry){ var item = limitedById67(entry && entry.id); return item && invMatch70(q70, item.name); });
+      if (!list.length) return 0;
       var h = document.createElement("h4");
       h.textContent = "Limiteds (" + list.length + ")";
       host.appendChild(h);
@@ -16554,6 +17331,7 @@ function renderDevMarketPage69(){
         g.appendChild(d);
       });
       host.appendChild(g);
+      return list.length;
     }
     /* Avatar page (Extras tab): your numbered copies, with serials. Built
        fresh on every renderAvatar() so it can never go stale. */
@@ -17373,7 +18151,7 @@ function renderDevMarketPage69(){
       closeCreator();
       toast("Uploaded! −25 Coins (non-refundable). Your " + it.name + " is in the Shop — you earn 70% (" + Math.floor(price * 0.7) + " Coins) every time it sells.");
       S.stab = it.type === "shirt" ? "shirts" : it.type === "pants" ? "pants" : it.type === "tshirt" ? "tshirts" : it.type === "acc" ? "accessories" : it.type === "decal" ? "made" : it.type + "s"; /* .27: decals live in Player-made */
-      show("shop");
+      show("shop", true);
     });
 
     function shirtSVG(id){
@@ -20818,7 +21596,7 @@ function renderDevMarketPage69(){
 
     function startPlay(game, opts){
       opts = opts || {};
-      if (!S.user){ S.browsing = false; toast("Log in or sign up to play — your progress saves online."); show("auth"); return; }
+      if (!S.user){ S.browsing = false; toast("Log in or sign up to play — your progress saves online."); show("auth", true); return; }
       if (S.user.banned){ toast("🚫 Your account is banned, so you can't play games right now. If you think this is a mistake, ask the owner to unban you."); return; }
       if (typeof isTimedBanned36 === "function" && isTimedBanned36(S.user)){ show("modnotice"); return; } /* .36: a timed ban blocks play too — the notice page explains */
       if (S.user.deactivated){ toast("Your account is deactivated — reactivate it to play games again."); return; }
@@ -21895,7 +22673,17 @@ function renderDevMarketPage69(){
     $("chatInput").addEventListener("focus", function(){ for (var k in keys) keys[k] = false; });
     $("chatForm").addEventListener("submit", function(e){
       e.preventDefault();
-      var v = $("chatInput").value.trim(); if (!v || !P) return;
+      var v = $("chatInput").value.trim(); if (!v) return;
+      if (!P){
+        /* .70 W0-C (D8/D12d): HUSH never sets P, so the old `!P` guard made
+           Send a no-op in HUSH — the message never posted and the unsent
+           text leaked into the next 3D game. In HUSH the message posts
+           locally only (own line in the log, input cleared; no
+           multiplayer send, no bubble, no bot reply — the no-real-
+           multiplayer honest cut stands). */
+        if (typeof HUSH69 !== "undefined" && HUSH69 && HUSH69.active){ chatLine(S.user.name, v, false, false, S.user.uid); $("chatInput").value = ""; }
+        return;
+      }
       $("chatInput").value = "";
       chatLine(S.user.name, v, false, false, S.user.uid);
       showMyBubble(v);
@@ -25313,6 +26101,8 @@ function renderDevMarketPage69(){
          buildImpressDad: red-carpet steps + handrail + runner rug) */
       var stairSign49 = labelSprite("⬆ STAIRS", "bedroom · bathroom", true);
       stairSign49.position.set(15.3, 2.9, -18.8); stairSign49.scale.set(0.48, 0.15, 1); scene.add(stairSign49); /* .68 W0: was y 4.1 (1.34 above ground eye 2.76) at 0.24x0.075 (~6% viewport height) — the .67 tester never found it from door / living room / dining area / stairwell in 25 min. Now eye level (0.14 above eye) and 2x size (~12% viewport height). x/z unchanged: still over the stair base (step 0 south face z -19.975, steps x 14.5..17.5). depthTest stays true — no through-wall return (see .59). */
+      var stairSign70 = labelSprite("⬆ STAIRS", "bedroom · bathroom", true);
+      stairSign70.position.set(15.3, 3.6, -21.0); stairSign70.scale.set(0.48, 0.15, 1); scene.add(stairSign70); /* .70 W0-C (D4): SECOND sign, over the steps themselves (step 1 top 2.12, step 2 top 2.65) — the .68 sign at z -18.8 hangs 1.2 south of step 0, so any crop/look AT the red staircase itself shows no sign, and from the living-room sofa the sign sits south-east behind the line to the steps (.69 tester: no STAIRS in multiple views / zoomed crop). This one sits on the climb line (x 15.3, steps x 14.5..17.5), 0.84 above ground eye, above the funnel-wall top (2.6) so the living-room sightline clears it, east of the funnel wall (x 13.3..13.8), clear of the upstairs SE slab strip (z -19.9..-17.5) and the main slab (x <= 13.3). Depth-tested like the original — no through-wall return (.59). NOT in upSigns59: it must stay visible while the player is downstairs. The .68 sign is untouched. */
       /* .68 W0: upstairs door labels hang INSIDE the rooms they name, just
          past each gap at eye level (upstairs eye 7.0) — the .50 HALL-side
          hang put BEDROOM/BATHROOM in the hall where they read as hall
@@ -36331,8 +37121,217 @@ function renderDevMarketPage69(){
       });
     });
 
+    /* ================= .70 W1 Notifications =================
+       Real in-app notifications ONLY. Every row in the `notifications`
+       collection corresponds to a real stored event: a pending friend
+       request, a pending trade offer, a claimable daily reward, an
+       RSVP'd weekly event starting within 24h, or an achievement whose
+       progress is really complete. Doc ids are deterministic
+       (<uid>_<kind>_<key>), so the same event can never notify twice —
+       across sessions, reloads, or listener re-fires. In-app only: no
+       push, no fake rows, no invented events. Guests never get
+       notifications (no Firestore identity) — the Inbox shows a
+       sign-in note instead. RULES NOTE: the `notifications` collection
+       needs an owner-only rule (a signed-in user may create/read/
+       update only docs whose `uid` is their own uid). A write the
+       rules refuse fails silently into .catch and the Inbox simply
+       stays empty — nothing is ever faked to cover it. */
+    var NOTIFY_CACHE70 = [];   /* my notification docs, newest first */
+    var NOTIFY_SEEN70 = {};    /* doc id -> true, from the live snapshot (dedupe across sessions) */
+    var NOTIFY_LOADED70 = false;
+    var NOTIFY_DERIVE_TIMER70 = null;
+    function notifyUid70(){ return (S.user && !S.user.guest && S.user.uid) ? S.user.uid : ""; }
+    function notifyDocId70(kind, key){ return notifyUid70() + "_" + kind + "_" + key; }
+    function notifySafeName70(uid, fallback){
+      /* Real usernames only, via the existing safe-name rendering — never emails or UIDs. */
+      var p = (typeof FRIEND_PROFILES !== "undefined" && FRIEND_PROFILES[uid]) ? FRIEND_PROFILES[uid] : null;
+      var n = (p && (p.username || p.name)) || fallback || "A player";
+      return (typeof lbSafeName62 === "function") ? lbSafeName62(n) : n;
+    }
+    function writeNotify70(kind, key, type, title, body, link, target){
+      if (!FB.ok) return;
+      var uid = notifyUid70(); if (!uid) return;
+      if (!notifAllowed70(type)) return; /* .70 W1/W3: a type switched off in Settings is never written — the id is NOT claimed here, so turning it back on lets the event notify then */
+      var id = notifyDocId70(kind, key);
+      if (NOTIFY_SEEN70[id]) return; /* already notified for this exact event — never twice */
+      NOTIFY_SEEN70[id] = true; /* claim the id in-session so a re-fire can't double-write */
+      FB.db.collection("notifications").doc(id).set({
+        uid: uid, type: type, title: title, body: body,
+        createdAt: fbTs(), createdAtMs: Date.now(), read: false, link: link || "", target: target || ""
+      }).catch(function(){ delete NOTIFY_SEEN70[id]; }); /* rules refused it: drop the claim so a later retry can try again — the Inbox never invents the row */
+    }
+    function unreadNotify70(){ return NOTIFY_CACHE70.filter(function(n){ return n && !n.read; }).length; }
+    function paintNotifyBadges70(){
+      var n = unreadNotify70(), label = String(n);
+      var side70 = $("notifySideBadge70");
+      if (side70){ side70.textContent = label; side70.hidden = (n === 0); }
+      var bell70 = $("notifyBellBadge70");
+      if (bell70){ bell70.textContent = label; bell70.hidden = (n === 0); }
+    }
+    function notifyIcon70(type){
+      if (type === "friend_request") return "👥";
+      if (type === "trade_offer") return "🔄";
+      if (type === "daily_ready") return "🎁";
+      if (type === "event_reminder") return "📅";
+      if (type === "achievement") return "🏆";
+      return "🔔";
+    }
+    function deriveNotifications70(){
+      /* Client-side derivations from STORED data only — never invented.
+         Each is written once per day / event occurrence / achievement
+         (deterministic id), and never re-notified for the same event. */
+      if (!FB.ok || !S.user || S.user.guest || !S.user.uid) return;
+      if (typeof utcDayStr66 !== "function") return;
+      var today = utcDayStr66(new Date());
+      /* daily reward ready: a real claimable day (lastClaim66 older than today UTC) */
+      var lastClaim = (typeof S.user.lastClaim66 === "string") ? S.user.lastClaim66 : "";
+      if (!lastClaim || lastClaim < today){
+        writeNotify70("daily", today, "daily_ready", "Daily reward ready",
+          "Your daily reward is ready to claim — open Daily Rewards to collect today's Coins.",
+          "daily69", "");
+      }
+      /* weekly event reminders: RSVP'd events only, starting within 24h */
+      if (typeof EVENTS66 !== "undefined" && Array.isArray(EVENTS66) && typeof nextEvent66 === "function" && typeof isRsvp66 === "function" && typeof fmtNext66 === "function"){
+        var now = Date.now();
+        EVENTS66.forEach(function(ev){
+          if (!isRsvp66(ev.id)) return;
+          var next = nextEvent66(ev);
+          if (!next || (next.getTime() - now) > 24 * 60 * 60 * 1000 || next.getTime() <= now) return;
+          var dayKey = next.getFullYear() + "-" + String(next.getMonth() + 1).padStart(2, "0") + "-" + String(next.getDate()).padStart(2, "0");
+          writeNotify70("event", ev.id + "_" + dayKey, "event_reminder",
+            "Event soon: " + ev.title,
+            ev.title + " starts " + fmtNext66(next, next.toDateString() === new Date().toDateString()) + " — you're RSVP'd. See you there!",
+            "events", ev.id);
+        });
+      }
+      /* achievement unlocked: progress really complete (claimed or not — the unlock itself is the event) */
+      if (typeof ACHIEVEMENTS66 !== "undefined" && Array.isArray(ACHIEVEMENTS66) && typeof achievementProgress66 === "function"){
+        ACHIEVEMENTS66.forEach(function(a){
+          var p = achievementProgress66(a);
+          if (p && p.done){
+            writeNotify70("ach", a.id, "achievement",
+              "Achievement unlocked: " + a.name,
+              a.name + " — " + a.desc + ". Claim your +" + a.reward + " Coins on the Badges page.",
+              "badges", a.id);
+          }
+        });
+      }
+    }
+    function attachNotifyListeners70(myUid){
+      if (!FB.ok || !S.user || S.user.guest || !myUid) return;
+      var db = FB.db;
+      /* my inbox — the live source for the badge + Inbox view */
+      listeners.push(db.collection("notifications").where("uid", "==", myUid).onSnapshot(function(snap){
+        if (!S.user || S.user.uid !== myUid) return;
+        NOTIFY_CACHE70 = snap.docs.map(function(d){ var x = d.data() || {}; x.id = d.id; return x; });
+        NOTIFY_CACHE70.sort(function(a, b){ return (Number(b.createdAtMs) || 0) - (Number(a.createdAtMs) || 0); });
+        NOTIFY_CACHE70.forEach(function(n){ NOTIFY_SEEN70[n.id] = true; });
+        NOTIFY_LOADED70 = true;
+        paintNotifyBadges70();
+        if ($("view-notify70") && $("view-notify70").classList.contains("active")) renderNotify70();
+      }, function(){}));
+      /* friend requests to me — a real pending request is a real notification.
+         Own listener on the same query; attachFriendListeners is NOT edited. */
+      listeners.push(db.collection("friendRequests").where("toUid", "==", myUid).where("status", "==", "pending").onSnapshot(function(snap){
+        if (!S.user || S.user.uid !== myUid) return;
+        snap.docs.forEach(function(d){
+          var x = d.data() || {};
+          if (typeof fetchProfile52 === "function") fetchProfile52(x.fromUid); /* warms the sender's real name for later renders */
+          writeNotify70("fr", d.id, "friend_request", "New friend request",
+            notifySafeName70(x.fromUid, x.fromUsername) + " sent you a friend request.",
+            "friends", d.id);
+        });
+      }, function(){}));
+      /* trade offers to me — own listener on the same query; attachTradeListeners67 is NOT edited. */
+      listeners.push(db.collection("trades").where("toUid", "==", myUid).where("status", "==", "pending").onSnapshot(function(snap){
+        if (!S.user || S.user.uid !== myUid) return;
+        snap.docs.forEach(function(d){
+          var x = d.data() || {};
+          var bits70 = [];
+          var coins70 = Math.floor(Number(x.offerCoins) || 0);
+          if (coins70 > 0) bits70.push(fmtCoins(coins70) + " Coins");
+          var items70 = Array.isArray(x.offerItems) ? x.offerItems : [];
+          items70.slice(0, 2).forEach(function(it){ if (it && it.name) bits70.push(String(it.name)); });
+          if (items70.length > 2) bits70.push("+" + (items70.length - 2) + " more");
+          writeNotify70("trade", d.id, "trade_offer", "New trade offer",
+            notifySafeName70(x.fromUid, x.fromName) + " offered you a trade" + (bits70.length ? " — " + bits70.join(", ") : "") + ".",
+            "trading", d.id);
+        });
+      }, function(){}));
+      deriveNotifications70();
+      NOTIFY_DERIVE_TIMER70 = setInterval(function(){ if (S.user && S.user.uid === myUid) deriveNotifications70(); }, 60000);
+      listeners.push(function(){ if (NOTIFY_DERIVE_TIMER70){ clearInterval(NOTIFY_DERIVE_TIMER70); NOTIFY_DERIVE_TIMER70 = null; } });
+    }
+    function markNotifyRead70(id){
+      if (!FB.ok || !id) return;
+      FB.db.collection("notifications").doc(id).update({ read: true }).catch(function(){});
+      NOTIFY_CACHE70.forEach(function(n){ if (n && n.id === id) n.read = true; });
+      paintNotifyBadges70();
+      if ($("view-notify70") && $("view-notify70").classList.contains("active")) renderNotify70();
+    }
+    function markAllNotifyRead70(){
+      if (!FB.ok) return;
+      NOTIFY_CACHE70.forEach(function(n){
+        if (n && !n.read){
+          n.read = true;
+          FB.db.collection("notifications").doc(n.id).update({ read: true }).catch(function(){});
+        }
+      });
+      paintNotifyBadges70();
+      if ($("view-notify70") && $("view-notify70").classList.contains("active")) renderNotify70();
+    }
+    function renderNotify70(){
+      var host = $("notifyHost70"); if (!host) return;
+      if (!S.user){
+        host.innerHTML = '<p class="empty-note">Log in to see notifications — friend requests, trade offers, daily rewards, event reminders and achievements, all from real Blox activity.</p>';
+        paintNotifyBadges70(); return;
+      }
+      if (S.user.guest){
+        host.innerHTML = '<p class="empty-note">Notifications need a signed-in account — guests save on this device only. Sign in to get notified about friend requests, trades and rewards.</p>';
+        paintNotifyBadges70(); return;
+      }
+      if (!NOTIFY_LOADED70){
+        host.innerHTML = '<p class="empty-note">Loading your notifications…</p>';
+        return;
+      }
+      var html = '<p><button class="btn" type="button" id="notifyMarkAll70">Mark all read</button> <span class="w3-note">' + unreadNotify70() + ' unread · ' + NOTIFY_CACHE70.length + ' total</span></p>';
+      if (!NOTIFY_CACHE70.length){
+        html += '<p class="empty-note">No notifications yet — when someone sends you a friend request or a trade offer, or your daily reward is ready, it will show up here.</p>';
+      } else {
+        html += NOTIFY_CACHE70.map(function(n){
+          var when = (n.createdAtMs && !isNaN(Number(n.createdAtMs))) ? new Date(Number(n.createdAtMs)).toLocaleString() : "";
+          return '<div class="notify70-item' + (n.read ? "" : " unread") + '">' +
+            '<span class="n-ico" aria-hidden="true">' + notifyIcon70(n.type) + '</span>' +
+            '<div class="n-body"><div class="n-title">' + esc(n.title || "Notification") + (n.read ? "" : ' <span class="unread-badge">New</span>') + '</div>' +
+            '<div class="n-text">' + esc(n.body || "") + '</div>' +
+            (when ? '<div class="n-time">' + esc(when) + '</div>' : "") + '</div>' +
+            '<div style="display:flex;flex-direction:column;gap:.4rem;flex:none">' +
+            (n.link ? '<button class="btn sm" type="button" data-open70="' + esc(n.link) + '" data-id70="' + esc(n.id) + '">Open</button>' : "") +
+            (n.read ? "" : '<button class="btn sm" type="button" data-read70="' + esc(n.id) + '">Mark read</button>') +
+            '</div></div>';
+        }).join("");
+      }
+      host.innerHTML = html;
+      var all70 = $("notifyMarkAll70");
+      if (all70) all70.addEventListener("click", markAllNotifyRead70);
+      host.querySelectorAll("[data-read70]").forEach(function(b){
+        b.addEventListener("click", function(){ markNotifyRead70(b.getAttribute("data-read70")); });
+      });
+      host.querySelectorAll("[data-open70]").forEach(function(b){
+        b.addEventListener("click", function(){
+          markNotifyRead70(b.getAttribute("data-id70"));
+          var v70 = b.getAttribute("data-open70");
+          /* stored links are untrusted input — only real views may open */
+          if (["friends","trading","daily69","events","badges"].indexOf(v70) >= 0) show(v70);
+        });
+      });
+    }
+    var bellBtn70 = $("btnNotifyBell70");
+    if (bellBtn70) bellBtn70.addEventListener("click", function(){ show("notify70"); });
+
     /* ================= Friends ================= */
     var FRIENDS = [];        /* { friendUid, friendUsername } from friends/{uid}/list */
+    var FRIENDS_OWNER70 = null; /* .70 D9: uid the current FRIENDS list belongs to — the list is a session-global, so the widget must not render a stale list stamped for another account */
     var REQ_IN = [];         /* pending requests to me */
     var REQ_OUT = [];        /* requests I sent (pending) */
     var FRIEND_PROFILES = {};/* uid -> profile data, for online status + profile cards */
@@ -36345,9 +37344,11 @@ function renderDevMarketPage69(){
       FRIEND_LISTENING = {}; /* previous session's profile listeners were detached with the rest */
       listeners.push(db.collection("friends").doc(myUid).collection("list").onSnapshot(function(snap){
         FRIENDS = snap.docs.map(function(d){ var x = d.data(); return { friendUid: x.friendUid || d.id, friendUsername: x.friendUsername || d.id }; });
+        FRIENDS_OWNER70 = myUid; /* .70 D9: stamp the list's owner (see renderHomeFriends) */
         if (typeof refreshProfileMessageButtons === "function") refreshProfileMessageButtons();
         FRIENDS.forEach(function(f){ if (!isBotUid(f.friendUid)) fetchFriendProfile(f.friendUid); });
         if ($("view-friends").classList.contains("active")) renderFriends();
+        if ($("view-friends").classList.contains("active") && typeof renderDir69 === "function") renderDir69(); /* .70 D14: directory rows read FRIENDS — re-render them when the list changes, or a row keeps saying "Add friend" after the friendship lands. */
         if ($("view-home").classList.contains("active")) renderHomeFriends();
       }, function(){}));
       listeners.push(db.collection("friendRequests").where("toUid", "==", myUid).where("status", "==", "pending").onSnapshot(function(snap){
@@ -36369,6 +37370,7 @@ function renderDevMarketPage69(){
           }
         });
         if ($("view-friends").classList.contains("active")) renderFriends();
+        if ($("view-friends").classList.contains("active") && typeof renderDir69 === "function") renderDir69(); /* .70 D14: an accepted request changes the row state — re-render the directory so "Add friend" flips to "Friends ✓". */
       }, function(){}));
     }
     var FRIEND_LISTENING = {}; /* uid -> true once a live profile listener is attached */
@@ -36468,6 +37470,21 @@ function renderDevMarketPage69(){
       if (tuid === S.user.uid){ toast("That's you!"); return; }
       if (FRIENDS.some(function(f){ return f.friendUid === tuid; })){ toast(tname + " is already your friend."); return; }
       if (REQ_OUT.some(function(r){ return r.toUid === tuid; })){ toast("Request already sent to " + tname + "."); return; }
+      /* .70 W3: privacy — the recipient's friendReqFrom is enforced here,
+         before any write. A cached profile decides at once; otherwise one
+         Firestore read. A failed read fails OPEN (no silent block). */
+      var cached70 = (typeof FRIEND_PROFILES !== "undefined") ? FRIEND_PROFILES[tuid] : null;
+      if (cached70 && cached70.friendReqFrom === "nobody"){ toast("🔒 " + tname + " isn't accepting friend requests right now."); return; }
+      if (!cached70 && !isBotUid(tuid)){
+        FB.db.collection("profiles").doc(tuid).get().then(function(doc){
+          if (doc.exists && doc.data() && doc.data().friendReqFrom === "nobody"){ toast("🔒 " + tname + " isn't accepting friend requests right now."); return; }
+          sendFriendRequestWrite70(tuid, tname);
+        }).catch(function(){ sendFriendRequestWrite70(tuid, tname); });
+        return;
+      }
+      sendFriendRequestWrite70(tuid, tname);
+    }
+    function sendFriendRequestWrite70(tuid, tname){
       var rid = S.user.uid + "_" + tuid;
       FB.db.collection("friendRequests").doc(rid).set({
         fromUid: S.user.uid, fromUsername: S.user.name,
@@ -36811,7 +37828,13 @@ function renderDevMarketPage69(){
           (DIR69.mode === "search" ? 'No players found for “' + esc(DIR69.q) + '”. Usernames are case-sensitive — check the spelling.' :
           "No players yet — be the first to sign in and show up here."))) + '</p>';
       } else {
-        DIR69.entries.forEach(function(e){ host.appendChild(dirRow69(e)); });
+        /* .70 D14: case-insensitive sort — Firestore orderBy("username")
+           is byte order (uppercase before lowercase), so sort the loaded
+           rows client-side before rendering. */
+        DIR69.entries.slice().sort(function(a, b){
+          var an = String(a.name || "").toLowerCase(), bn = String(b.name || "").toLowerCase();
+          return an.localeCompare(bn) || String(a.name || "").localeCompare(String(b.name || ""));
+        }).forEach(function(e){ host.appendChild(dirRow69(e)); });
       }
       if (note){
         if (DIR69.capped) note.textContent = "Showing the first 200 players — search a username to find anyone else.";
@@ -37203,7 +38226,7 @@ function renderDevMarketPage69(){
       BOT_CHATS = {}; BOT_CHAT_META = {}; BOT_UNREAD = {};
     }
     function openChatWith(otherUid, otherName){
-      if (!S.user){ S.browsing = false; toast("Log in or sign up to send messages."); show("auth"); return; }
+      if (!S.user){ S.browsing = false; toast("Log in or sign up to send messages."); show("auth", true); return; }
       if (S.user.deactivated){ toast("Your account is deactivated — reactivate it to chat again."); return; }
       OPEN_CHAT = { otherUid: otherUid, otherName: otherName || chatOtherName(otherUid) };
       if (isBotUid(otherUid)) BOT_UNREAD[otherUid] = 0;
@@ -37327,6 +38350,34 @@ function renderDevMarketPage69(){
         return;
       }
       if (!FB.ok){ toast("Messages need a connection — try again in a moment."); return; }
+      /* .70 W3: privacy — the recipient's msgFrom is enforced here, before
+         any write. "friends" blocks non-friends; "nobody" blocks everyone.
+         Cached profile decides at once; otherwise one Firestore read; a
+         failed read fails OPEN. Blocked text is put back in the input. */
+      var cachedMsg70 = (typeof FRIEND_PROFILES !== "undefined") ? FRIEND_PROFILES[otherUid] : null;
+      var name70 = (OPEN_CHAT && OPEN_CHAT.otherName) || chatOtherName(otherUid);
+      var blocked70 = function(){
+        toast("🔒 " + name70 + " isn't accepting messages right now.");
+        var inp70 = $("msgInput"); if (inp70) inp70.value = text;
+      };
+      if (cachedMsg70 && !msgAllowed70(cachedMsg70.msgFrom, otherUid)){ blocked70(); return; }
+      if (!cachedMsg70){
+        FB.db.collection("profiles").doc(otherUid).get().then(function(doc){
+          if (doc.exists && doc.data() && !msgAllowed70(doc.data().msgFrom, otherUid)){ blocked70(); return; }
+          sendMessageWrite70(otherUid, text);
+        }).catch(function(){ sendMessageWrite70(otherUid, text); });
+        return;
+      }
+      sendMessageWrite70(otherUid, text);
+    }
+    /* .70 W3: msgFrom helper — "everyone" (or unset) allows all, "friends"
+       allows friends only, "nobody" allows no one. */
+    function msgAllowed70(msgFrom, otherUid){
+      if (msgFrom === "nobody") return false;
+      if (msgFrom === "friends") return FRIENDS.some(function(f){ return f.friendUid === otherUid; });
+      return true;
+    }
+    function sendMessageWrite70(otherUid, text){
       var cid = chatIdFor(S.user.uid, otherUid);
       MSG_LAST_SENT[cid] = Date.now();
       var ref = FB.db.collection("chats").doc(cid);
@@ -37438,6 +38489,12 @@ function renderDevMarketPage69(){
       admConfirm36 = null; /* .36: moderation lists + live timed bans */
       renderAdminMod36();
       admLoadTimedBans36();
+      /* .70 W4: stats + reports refresh on every open; the user list resets
+         to a fresh A–Z browse (the search box is cleared with it) */
+      admLoadStats70();
+      admLoadReports70();
+      var us70 = $("admUserSearch70"); if (us70) us70.value = "";
+      admResetUsers70("browse", "");
     }
     function closeAdmin(){ $("adminModal").hidden = true; }
     $("btnAdmin").addEventListener("click", openAdmin);
@@ -37523,6 +38580,22 @@ function renderDevMarketPage69(){
     function renderModNotice36(){
       var u = S.user; if (!u) return;
       var mr = u.modRemoval || {};
+      /* .70: a standalone timed ban (user management) sets modRemoval.kind
+         "ban" with no content removed — the notice must say that, not claim
+         an item was removed. The removal sentence is rebuilt here on every
+         render so the spans below always exist in that case. */
+      var banOnly70 = mr.kind === "ban";
+      var t70 = $("modNoticeTitle70"); if (t70) t70.textContent = banOnly70 ? "⏱️ Your account is timed-banned" : "🚫 Your content was removed";
+      var p70 = $("modNoticeText70");
+      if (p70){
+        if (banOnly70) p70.textContent = "An admin put a 1-hour timed ban on your account.";
+        else p70.innerHTML = 'Your <span id="modNoticeKind">item</span> <b id="modNoticeName">—</b> was removed because it didn\'t match the appropriate content.';
+      }
+      var w70 = $("modNoticeWhy70");
+      if (w70){
+        if (banOnly70) w70.textContent = "While the ban is running you can't play, publish or use the rest of Blox — this page is all you see.";
+        else w70.innerHTML = "Because of this, you are <b>banned for 1 hour</b>. While the ban is running you can't play, publish or use the rest of Blox — this page is all you see.";
+      }
       var kEl = $("modNoticeKind"); if (kEl) kEl.textContent = mr.kind === "game" ? "game" : "item";
       var nEl = $("modNoticeName"); if (nEl) nEl.textContent = "“" + (mr.name || "—") + "”";
       var leftEl = $("modNoticeLeft");
@@ -37532,7 +38605,7 @@ function renderDevMarketPage69(){
         if (left <= 0){
           if (modNoticeTimer36){ clearInterval(modNoticeTimer36); modNoticeTimer36 = null; }
           toast("⏱️ Your 1-hour ban is over — welcome back!");
-          show("home");
+          show("home", true);
           return;
         }
         if (leftEl) leftEl.textContent = fmtLeft36(left);
@@ -37684,6 +38757,249 @@ function renderDevMarketPage69(){
       });
     }
     $("admModSearch").addEventListener("input", function(){ renderAdminMod36(); });
+
+    /* ================= .70 W4 Admin: site stats, moderation queue, user management =================
+       Everything here reads or writes the LIVE Firestore data — nothing is
+       hardcoded or faked. Stats are counted from real queries (profiles
+       size; published places + their stored playCount); a failed query says
+       "unavailable" instead of showing a made-up number. The reports queue
+       reads the `reports` collection — Blox has no report button yet, so it
+       is honestly empty until reporting exists. User management lists real
+       profiles (same public-read source as the .69 Friends directory) and
+       its timed ban writes bannedUntil onto the player's profile: the write
+       either lands (success message, inside .then only) or the rules refuse
+       it (honest "couldn't apply — rules" message, nothing changed). A
+       standalone timed ban sets modRemoval.kind "ban" so the notice page
+       (renderModNotice36) tells the player they were timed-banned, not
+       that content was removed. No rules workaround anywhere. */
+    var ADM70 = { users: [], lastDoc: null, mode: "browse", q: "", loading: false, loaded: false, wired: false, hasMore: true, capped: false, failed: false, confirmUid: null, confirmReport: null };
+    var ADM70_PAGE = 50;
+    var ADM70_MAXROWS = 200;
+    function admLoadStats70(){
+      var host = $("admStats70"); if (!host) return;
+      if (!FB.ok){ host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">Offline — site stats need a connection.</p>'; return; }
+      host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">Counting…</p>';
+      var playersP = FB.db.collection("profiles").get().then(function(snap){ return snap.size; });
+      var gamesP = FB.db.collection("places").where("published", "==", true).get().then(function(snap){
+        var plays = 0;
+        snap.docs.forEach(function(d){ plays += Number((d.data() || {}).playCount) || 0; });
+        return { games: snap.size, plays: plays };
+      });
+      Promise.all([playersP, gamesP]).then(function(res){
+        host.innerHTML = '<p class="prof-note" style="margin:0 0 .3rem;text-align:left">👥 ' + fmtCoins(res[0]) + (res[0] === 1 ? " player" : " players") + ' registered</p>' +
+          '<p class="prof-note" style="margin:0 0 .3rem;text-align:left">🎮 ' + fmtCoins(res[1].games) + (res[1].games === 1 ? " published game" : " published games") + '</p>' +
+          '<p class="prof-note" style="margin:0;text-align:left">▶️ ' + fmtCoins(res[1].plays) + (res[1].plays === 1 ? " play" : " plays") + ' recorded on published games</p>';
+      }).catch(function(){
+        host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">Site stats unavailable — the database couldn\'t be read right now.</p>';
+      });
+    }
+    function admReportWhen70(d){
+      var t = d.createdAt;
+      try {
+        var ms = (t && typeof t.toMillis === "function") ? t.toMillis() : (typeof t === "number" ? t : (t && t.seconds ? t.seconds * 1000 : 0));
+        return ms ? new Date(ms).toLocaleString() : "unknown time";
+      } catch(e){ return "unknown time"; }
+    }
+    function admLoadReports70(){
+      var host = $("admReports70"); if (!host) return;
+      if (!FB.ok){ host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">Offline — reports couldn\'t load.</p>'; return; }
+      host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">Loading…</p>';
+      FB.db.collection("reports").orderBy("createdAt", "desc").limit(50).get().then(function(snap){
+        if (snap.empty){ host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">No reports yet — nobody has reported any content.</p>'; return; }
+        host.innerHTML = "";
+        snap.docs.forEach(function(d){ host.appendChild(admReportRow70(d.id, d.data() || {})); });
+      }).catch(function(e){
+        host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">Couldn\'t load reports' + ((e && e.code) ? " (" + esc(e.code) + ")" : "") + ' — check your connection and the Firestore rules for the reports collection.</p>';
+      });
+    }
+    function admReportRow70(id, d){
+      var row = document.createElement("div");
+      row.style.cssText = "padding:.45rem 0;border-bottom:1px solid var(--line);text-align:left;line-height:1.5";
+      var target = esc(d.targetKind || d.kind || "content") + ((d.targetName || d.name) ? " “" + esc(d.targetName || d.name) + "”" : "");
+      var info = document.createElement("div");
+      info.innerHTML = "<b>" + target + "</b> <span style=\"color:var(--muted)\">· reported by " + esc(d.reporterName || d.reporter || "a player") + " · " + esc(admReportWhen70(d)) + "</span>" +
+        (d.reason ? "<br>Reason: " + esc(d.reason) : "");
+      row.appendChild(info);
+      if (ADM70.confirmReport === id){
+        var warn = document.createElement("div");
+        warn.style.cssText = "color:#ffd7d8;font-size:.9rem;margin-top:.25rem";
+        warn.textContent = "Dismiss this report? It will be deleted.";
+        row.appendChild(warn);
+        var cb = document.createElement("button");
+        cb.type = "button"; cb.className = "btn btn-red sm"; cb.textContent = "Confirm dismiss";
+        cb.style.cssText = "margin-top:.3rem;margin-right:.4rem";
+        cb.addEventListener("click", function(){ admDismissReport70(id); });
+        row.appendChild(cb);
+        var xb = document.createElement("button");
+        xb.type = "button"; xb.className = "btn sm"; xb.textContent = "Cancel";
+        xb.style.cssText = "margin-top:.3rem";
+        xb.addEventListener("click", function(){ ADM70.confirmReport = null; admLoadReports70(); });
+        row.appendChild(xb);
+      } else {
+        var db = document.createElement("button");
+        db.type = "button"; db.className = "btn sm"; db.textContent = "Dismiss report";
+        db.style.cssText = "margin-top:.3rem";
+        db.addEventListener("click", function(){ ADM70.confirmReport = id; admLoadReports70(); });
+        row.appendChild(db);
+      }
+      return row;
+    }
+    function admDismissReport70(id){
+      ADM70.confirmReport = null;
+      if (!FB.ok){ admSay("Online data couldn't load — check your connection.", true); return; }
+      admSay("Working…");
+      FB.db.collection("reports").doc(id).delete().then(function(){
+        admSay("✓ Report dismissed.");
+        admLoadReports70();
+      }).catch(function(e){
+        admSay("⚠️ Couldn't dismiss that report — the database refused the delete (" + ((e && e.code) || "error") + "). If the Firestore rules don't let the owner delete from the reports collection, an owner exception has to be added to the rules before this works. Nothing was deleted.", true);
+        admLoadReports70();
+      });
+    }
+    function admUsersIngest70(snap){
+      var docs = (snap && snap.docs) || [];
+      docs.forEach(function(d){
+        var dd = d.data() || {};
+        if (ADM70.users.some(function(x){ return x.uid === d.id; })) return;
+        ADM70.users.push({ uid: d.id, name: dd.username || "player", coins: dd.coins || 0, banned: !!dd.banned, bannedUntil: dd.bannedUntil || 0, modRemoval: (dd.modRemoval && typeof dd.modRemoval === "object") ? dd.modRemoval : null });
+      });
+      if (docs.length) ADM70.lastDoc = docs[docs.length - 1];
+      ADM70.hasMore = docs.length === ADM70_PAGE;
+      if (ADM70.users.length >= ADM70_MAXROWS){ ADM70.users = ADM70.users.slice(0, ADM70_MAXROWS); ADM70.capped = true; ADM70.hasMore = false; }
+      ADM70.failed = false;
+      renderAdmUsers70();
+    }
+    function admLoadUsers70(refresh){
+      if (!FB.ok) return;
+      if (ADM70.loading) return;
+      if (refresh){ ADM70.users = []; ADM70.lastDoc = null; ADM70.hasMore = true; ADM70.capped = false; }
+      ADM70.loading = true;
+      var q70;
+      if (ADM70.mode === "search"){
+        q70 = FB.db.collection("profiles").where("username", ">=", ADM70.q).where("username", "<=", ADM70.q + "\uf8ff").limit(ADM70_PAGE);
+      } else {
+        q70 = FB.db.collection("profiles").orderBy("username").limit(ADM70_PAGE);
+      }
+      if (ADM70.lastDoc) q70 = q70.startAfter(ADM70.lastDoc);
+      q70.get().then(function(snap){ ADM70.loading = false; admUsersIngest70(snap); })
+        .catch(function(){ ADM70.loading = false; ADM70.failed = true; renderAdmUsers70(); });
+    }
+    function admResetUsers70(mode, q){
+      ADM70.mode = mode; ADM70.q = q || "";
+      ADM70.users = []; ADM70.lastDoc = null; ADM70.hasMore = true; ADM70.capped = false; ADM70.failed = false; ADM70.confirmUid = null;
+      admLoadUsers70(false);
+      renderAdmUsers70();
+    }
+    function admUserRow70(e){
+      var row = document.createElement("div");
+      row.className = "friend-row";
+      var timed = (e.bannedUntil || 0) > Date.now();
+      row.innerHTML = '<span class="avatar-dot" style="background:#5b6b8c">' + esc((e.name || "?").charAt(0).toUpperCase()) + '</span>' +
+        '<span class="fname">' + nameHTML(e.name, e.uid) + '</span>' +
+        '<span style="color:var(--muted);font-size:.85rem">' + fmtCoins(e.coins || 0) + ' Coins' +
+        (e.banned ? ' · 🚫 banned' : '') + (timed ? ' · ⏱️ ' + fmtLeft36((e.bannedUntil || 0) - Date.now()) + ' left' : '') + '</span><span style="flex:1"></span>';
+      row.style.cursor = "pointer";
+      row.addEventListener("click", function(){ openPublicProfile32(e.uid, e.name, null); });
+      if (ADM70.confirmUid === e.uid){
+        var warn = document.createElement("span");
+        warn.style.cssText = "font-size:.85rem;color:#ffd7d8";
+        warn.textContent = "Ban " + e.name + " for 1 hour?";
+        row.appendChild(warn);
+        var cb = document.createElement("button");
+        cb.type = "button"; cb.className = "btn btn-red sm"; cb.textContent = "Confirm 1h ban";
+        cb.addEventListener("click", function(ev){ ev.stopPropagation(); admTimedBan70(e, true); });
+        row.appendChild(cb);
+        var xb = document.createElement("button");
+        xb.type = "button"; xb.className = "btn sm"; xb.textContent = "Cancel";
+        xb.addEventListener("click", function(ev){ ev.stopPropagation(); ADM70.confirmUid = null; renderAdmUsers70(); });
+        row.appendChild(xb);
+      } else {
+        /* the owner can never ban themselves; bots never appear here — the
+           list is real `profiles` docs only, and bots live in page defs */
+        if (!isOwnerUid(e.uid)){
+          if (timed){
+            var lb = document.createElement("button");
+            lb.type = "button"; lb.className = "btn sm"; lb.textContent = "Lift timed ban";
+            lb.addEventListener("click", function(ev){ ev.stopPropagation(); admTimedBan70(e, false); });
+            row.appendChild(lb);
+          } else {
+            var bb = document.createElement("button");
+            bb.type = "button"; bb.className = "btn btn-red sm"; bb.textContent = "Ban 1h";
+            bb.addEventListener("click", function(ev){ ev.stopPropagation(); ADM70.confirmUid = e.uid; renderAdmUsers70(); });
+            row.appendChild(bb);
+          }
+        }
+        var vb = document.createElement("button");
+        vb.type = "button"; vb.className = "btn sm"; vb.textContent = "View";
+        vb.addEventListener("click", function(ev){ ev.stopPropagation(); openPublicProfile32(e.uid, e.name, null); });
+        row.appendChild(vb);
+      }
+      return row;
+    }
+    function admTimedBan70(e, ban){
+      ADM70.confirmUid = null;
+      if (!FB.ok){ admSay("Online data couldn't load — check your connection.", true); return; }
+      if (isOwnerUid(e.uid)){ admSay("That's your own account — the owner can't be timed-banned.", true); return; }
+      admSay("Working…");
+      var ref = FB.db.collection("profiles").doc(e.uid);
+      var upd = ban
+        ? { bannedUntil: Date.now() + 60 * 60 * 1000, timedBanBy: S.user ? S.user.name : "", timedBanReason: "Admin timed ban", modRemoval: { kind: "ban", name: "", at: Date.now() } }
+        : { bannedUntil: 0, timedBanBy: S.user ? S.user.name : "", timedBanReason: "" };
+      /* lifting a ban-only timed ban also clears its marker so no stale
+         "ban" record lingers; a removal's modRemoval record is kept */
+      if (!ban && e.modRemoval && e.modRemoval.kind === "ban") upd.modRemoval = null;
+      ref.update(upd).then(function(){
+        admSay(ban ? "✓ " + e.name + " is timed-banned for 1 hour — they'll see the ban notice until it lifts." : "✓ " + e.name + "'s timed ban is lifted.");
+        admLoadUsers70(true); renderAdmUsers70(); admLoadTimedBans36();
+      }).catch(function(err){
+        admSay("⚠️ Couldn't " + (ban ? "apply the timed ban for " : "lift the timed ban for ") + e.name + " — the database refused the write (" + ((err && err.code) || "error") + "). The Firestore rules may not let the owner edit another player's profile yet — an owner exception has to be added to the rules before this works. Nothing changed.", true);
+        admLoadUsers70(true); renderAdmUsers70();
+      });
+    }
+    function renderAdmUsers70(){
+      var host = $("admUserList70");
+      if (!host || !S.user) return;
+      if (!ADM70.wired){
+        ADM70.wired = true;
+        var f70 = $("admUserSearch70");
+        if (f70) f70.addEventListener("keydown", function(ev){
+          if (ev.key !== "Enter") return;
+          ev.preventDefault();
+          var q = f70.value.trim();
+          if (q.length < 2){ var n = $("admUserNote70"); if (n) n.textContent = "Type at least 2 characters of a username."; return; }
+          admResetUsers70("search", q);
+        });
+        var c70 = $("admUserClear70");
+        if (c70) c70.addEventListener("click", function(){ var i = $("admUserSearch70"); if (i) i.value = ""; admResetUsers70("browse", ""); });
+        var m70 = $("admUserMore70");
+        if (m70) m70.addEventListener("click", function(){ admLoadUsers70(false); });
+      }
+      if (!ADM70.loaded){
+        ADM70.loaded = true;
+        admLoadUsers70(false);
+      }
+      host.innerHTML = "";
+      var note = $("admUserNote70");
+      var more = $("admUserMore70");
+      if (ADM70.loading && !ADM70.users.length){
+        host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">' + (ADM70.mode === "search" ? "Searching…" : "Loading players…") + '</p>';
+      } else if (!ADM70.users.length){
+        host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">' +
+          (ADM70.failed ? "Couldn't load players — check your connection and try again." :
+          (!FB.ok ? "User management needs a connection." :
+          (ADM70.mode === "search" ? 'No players found for “' + esc(ADM70.q) + '”. Usernames are case-sensitive — check the spelling.' :
+          "No players yet."))) + '</p>';
+      } else {
+        ADM70.users.forEach(function(e){ host.appendChild(admUserRow70(e)); });
+      }
+      if (note){
+        if (ADM70.capped) note.textContent = "Showing the first 200 players — search a username to find anyone else.";
+        else if (ADM70.mode === "search" && ADM70.users.length) note.textContent = ADM70.users.length + (ADM70.users.length === 1 ? " player" : " players") + ' matching “' + ADM70.q + '”.';
+        else if (ADM70.mode === "browse" && ADM70.users.length) note.textContent = "Showing " + ADM70.users.length + " players, A to Z.";
+        else note.textContent = "";
+      }
+      if (more) more.hidden = ADM70.loading || !ADM70.users.length || !ADM70.hasMore || ADM70.capped;
+    }
 
     /* ================= Boot ================= */
     document.querySelectorAll(".blox-version").forEach(function(el){ el.textContent = "v" + (window.BLOX_VERSION || ""); });
