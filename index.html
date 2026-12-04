@@ -464,6 +464,7 @@
       .play-wrap{ position:fixed; inset:0; z-index:100; background:#000; }
       /* .71 W5: HUSH 3D raid HUD — reuses .arena-bottom/.hp-bar/.hp-fill/.ammo-box; minimap + dwell are HUSH-only. */
       #hushHud{ position:absolute; inset:0; pointer-events:none; z-index:15; }
+      #hushHud #hushMedkitBtn{ pointer-events:auto; cursor:pointer; font:inherit; }
       #hushHud .hush-top{ position:absolute; top:.6rem; left:50%; transform:translateX(-50%); display:flex; gap:.5rem; flex-wrap:wrap; justify-content:center; max-width:96vw; }
       #hushHud .hush-pill{ background:rgba(10,14,10,.82); border:1px solid #2e3626; color:#e8e6d9; border-radius:999px; padding:.3rem .7rem; font-size:.85rem; font-weight:700; white-space:nowrap; }
       #hushHud .hush-bottom{ position:absolute; left:.7rem; bottom:.7rem; display:flex; gap:.6rem; align-items:flex-end; }
@@ -1156,7 +1157,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.71</p>
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.72</p>
         </div>
       </div>
     </section>
@@ -1918,7 +1919,7 @@
       <div id="notifyHost70"></div>
     </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.71</span></footer>
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.72</span></footer>
     </div>
 
     <!-- ======================= EDITOR ======================= -->
@@ -2076,7 +2077,7 @@
               </div>
             </div>
             <div class="tabs" id="hush69-tabs"><button class="tab active" data-tab="stash" type="button">Stash &amp; Inventory</button><button class="tab" data-tab="trader" type="button">Traders</button><button class="tab" data-tab="jobs" type="button">Jobs</button><button class="tab" data-tab="hideout" type="button">Hideout</button></div>
-            <div id="hush69-tab-stash" class="card"><h2>Stash (kept between raids)</h2><p>Click a stash item to sell it. Your secure container (gold) is never lost on death.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:16px" class="stashCols"><div><div class="sub">Stash grid</div><div class="inv" id="hush69-stashGrid"></div></div><div><div class="sub">Secure container — 4 slots, always kept</div><div class="inv" id="hush69-secureGrid" style="grid-template-columns:repeat(2,1fr)"></div><div class="sub" style="margin-top:14px">Loadout</div><p id="hush69-loadoutText" style="font-size:13px"></p></div></div></div>
+            <div id="hush69-tab-stash" class="card"><h2>Stash (kept between raids)</h2><p>Click a stash item to compare trader offers and sell it. Your secure container (gold) is never lost on death.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:16px" class="stashCols"><div><div class="sub" id="hush69-stashHead">Stash grid</div><div class="inv" id="hush69-stashGrid"></div></div><div><div class="sub">Secure container — 4 slots, always kept</div><div class="inv" id="hush69-secureGrid" style="grid-template-columns:repeat(2,1fr)"></div><div class="sub" style="margin-top:14px">Loadout</div><p id="hush69-loadoutText" style="font-size:13px"></p></div></div></div>
             <div id="hush69-tab-trader" class="card" style="display:none"><h2>Traders</h2><p><b>Mara — Medical</b> · <b>Dex — Weapons</b> · <b>Old Finn — Garage &amp; Gear</b>. Buying puts gear straight in your stash.</p><div id="hush69-shop"></div></div>
             <div id="hush69-tab-jobs" class="card" style="display:none"><h2>Jobs</h2><p>Complete jobs in raids, then claim the reward here.</p><div id="hush69-jobs"></div></div>
             <div id="hush69-tab-hideout" class="card" style="display:none"><h2>Hideout</h2><p>Spend credits to build up your base. Upgrades apply to every future raid.</p><div id="hush69-upgrades"></div></div>
@@ -2141,6 +2142,7 @@
           <div class="hush-bottom">
             <div class="hp-wrap"><span class="hp-label">HP</span><div class="hp-bar"><div class="hp-fill" id="hushHpFill" style="width:100%"></div></div></div>
             <div class="hp-wrap hush-noise"><span class="hp-label">NOISE</span><div class="hp-bar"><div class="hp-fill" id="hushNoiseFill" style="width:0%"></div></div></div>
+            <button type="button" class="hush-pill" id="hushMedkitBtn" style="pointer-events:auto" title="Use medkit (Q)">✚ 2</button>
           </div>
           <div id="hushDwell" hidden><div class="hp-bar"><div class="hp-fill" id="hushDwellFill" style="width:0%"></div></div><span class="hush-pill" id="hushDwellText">Extracting…</span></div>
           <div id="hushInteract" hidden></div>
@@ -2814,7 +2816,7 @@
           <span class="prof-note" style="margin:0;text-align:left">Light is the default. Dark flips the whole page to a dark palette. Saved to your profile (guests: this device).</span>
         </div>
         <div class="cr-label">💾 Save Code — move your progress between Blox links</div>
-        <p style="text-align:left">Browsers don't share saved data between different websites, so guest progress lives on this device, on this link. Copy a Save Code (or a carry link) to move it to another Blox link — importing <b>merges</b>: Coins add up, items, passes and badges combine, stats keep the best. Signed in? The code merges into your online account too.</p>
+        <p style="text-align:left">Browsers don't share saved data between different websites, so guest progress lives on this device, on this link. Copy a Save Code (or a carry link) to move it to another Blox link — importing <b>merges</b>: your own code keeps the higher Coin balance (never doubled), a different player's code adds Coins, items, passes and badges combine, stats keep the best. Signed in? The code merges into your online account too.</p>
         <textarea id="saveCodeBox" rows="3" placeholder="Your Save Code appears here — or paste a code from another link and tap Load" style="width:100%;box-sizing:border-box;border-radius:10px;border:1.5px solid var(--line);background:var(--panel-2);color:var(--ink);padding:.6rem;font-family:ui-monospace,monospace;font-size:.78rem"></textarea>
         <p class="auth-err" id="saveCodeMsg" style="text-align:left"></p>
         <div style="display:flex;gap:.5rem;flex-wrap:wrap">
@@ -2936,7 +2938,7 @@
     <div class="bot-modal" id="saveImportModal" hidden>
       <div class="bot-card creator-card">
         <h3 style="margin-top:0;text-align:left">💾 Import progress?</h3>
-        <p style="text-align:left">This link carries Save Code progress from another Blox link. Importing <b>merges</b> it with what's here — Coins add up, items, passes and badges combine, stats keep the best. Nothing gets wiped.</p>
+        <p style="text-align:left">This link carries Save Code progress from another Blox link. Importing <b>merges</b> it with what's here — your own code keeps the higher Coin balance (never doubled), a different player's code adds Coins, items, passes and badges combine, stats keep the best. Nothing gets wiped.</p>
         <div style="display:flex;gap:.5rem;flex-wrap:wrap">
           <button class="btn btn-gold" id="btnSaveImportYes" type="button">Import my progress</button>
           <button class="btn" id="btnSaveImportNo" type="button">Not now</button>
@@ -2969,7 +2971,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.71"; /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
+    window.BLOX_VERSION = "2026-11-30.72"; /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
        .49 Dad fixes (from the .47 live play-test): the staircase is unmissable now (red-carpet steps, handrail, runner rug, glowing newel, floating STAIRS sign), the laundry doorway is widened to 2.8 with the washer + dryer facing it, and the camera raises over furniture / fades occluders / only hides the avatar inside-the-head close instead of filling the screen with wall.
        .49 99 Nights fixes: bot rescues are paced (player finds a site first, or one bot rescue per day from day 2), rescued children's tags say HOME SAFE, holding E by a pine chops it down (with the chop prompt + progress), chop power respects axe/class again, owls are repelled by firelight, and the 99 Nights byline reads BLOX on the card and the detail page alike.
        .49 Blade Ball fixes (from the .48 live play-test): the block window is widened and a block pressed while the ball closes in stays live until it arrives (deflect verified end-to-end), the Block READY pill is a real clickable button on desktop, a player elimination no longer ends the round — in Solo Practice the round ends there and the eliminated player returns to the lobby instead of auto-starting the next round; the winner is named in chat + banner with +10 Coins to the winning player/team.
@@ -7057,15 +7059,119 @@
       var credits = 850, hideoutLv = 1, raids = 0, extracts = 0, killsTotal = 0, lootTotal = 0;
       var stash = [{n:"Medkit",i:"✚",v:40,w:1},{n:"Ammo Box",i:"▦",v:30,w:1},{n:"Canned Food",i:"🥫",v:25,w:1},{n:"Scrap",i:"⚙️",v:18,w:1}];
       var secure = [{n:"Gold Watch",i:"⌚",v:120,w:1}];
-      var gear = {suppressor:false,rifle:false,armor:false,medkits:2,ammoBonus:0,carBoost:false,dmgBonus:0,stashBonus:0,hpBonus:0};
+      var gear = {suppressor:false,rifle:false,armor:false,medkits:2,ammoBonus:0,carBoost:false,dmgBonus:0,stashBonus:0,hpBonus:0,up:{stash:0,medbay:0,garage:0,bench:0,vault:0,armory:0}};
       var selectedMap = "stillwater", difficulty = "normal", squadMode = true;
       var MAPS = {stillwater:{name:"Stillwater",desc:"Flooded suburb. Houses, a school, drowned streets. Balanced loot.",color:"#24351f",water:true},hollow:{name:"The Hollow",desc:"Sunken mall & parking decks. Tight corners, rich loot, more Listeners.",color:"#2b2118",water:false},kestrel:{name:"Kestrel Field",desc:"Open airfield & hangars. Long sightlines, fast cars, exposed extraction.",color:"#2f2f1e",water:false}};
       var DIFFS = {normal:{name:"Normal",z:26,mult:1,dmg:1},hard:{name:"Hard",z:40,mult:1.6,dmg:1.4},nightmare:{name:"Nightmare",z:58,mult:2.4,dmg:2}};
       var jobs = [{id:"kills",name:"Thin the herd — kill 15 infected",goal:15,prog:0,reward:200,done:false,claimed:false},{id:"loot",name:"Greedy hands — bring out 12 loot items",goal:12,prog:0,reward:250,done:false,claimed:false},{id:"extracts",name:"Ghost — extract 3 times",goal:3,prog:0,reward:300,done:false,claimed:false},{id:"cars",name:"Wheelman — run over 5 infected in a car",goal:5,prog:0,reward:220,done:false,claimed:false}];
-      var SHOP = [{n:"Medkit",i:"✚",p:60,fn:function(){ stash.push({n:"Medkit",i:"✚",v:40}); }},{n:"Ammo Box (+24)",i:"▦",p:45,fn:function(){ gear.ammoBonus += 24; stash.push({n:"Ammo Box",i:"▦",v:30}); }},{n:"Suppressor — pistol shots much quieter",i:"🔇",p:220,once:"suppressor",fn:function(){ gear.suppressor = true; }},{n:"Rifle — high damage, very loud",i:"🔫",p:320,once:"rifle",fn:function(){ gear.rifle = true; }},{n:"Plated Vest — 30% less damage",i:"🦺",p:260,once:"armor",fn:function(){ gear.armor = true; }},{n:"Medkit x3 bundle",i:"🧰",p:150,fn:function(){ gear.medkits += 3; }}];
-      var UPGRADES = [{n:"Bigger Stash",desc:"+6 stash slots",p:200,fn:function(){ gear.stashBonus += 6; }},{n:"Med Bay",desc:"Start raids at +25 max HP",p:250,fn:function(){ gear.hpBonus = (gear.hpBonus || 0) + 25; }},{n:"Garage",desc:"Cars are faster & tougher",p:240,fn:function(){ gear.carBoost = true; }},{n:"Workbench",desc:"+20% weapon damage",p:280,fn:function(){ gear.dmgBonus += .2; }}];
+      var DAILY_POOL69 = [
+        {id:"d-runner", name:"Runner hunt — kill 10 Runners", goal:10, reward:250},
+        {id:"d-loot5", name:"Big haul — extract with 5+ loot", goal:5, reward:250},
+        {id:"d-drive", name:"Road trip — drive 500 studs", goal:500, reward:280},
+        {id:"d-hard", name:"Hard mode — extract on Hard", goal:1, reward:300},
+        {id:"d-nightmare", name:"Nightmare run — extract on Nightmare", goal:1, reward:350},
+        {id:"d-value", name:"High roller — bring out 1000c of loot in one raid", goal:1000, reward:320},
+        {id:"d-runover", name:"Roadkill — run over 3 infected in one raid", goal:3, reward:280},
+        {id:"d-knife", name:"Silent work — 5 knife takedowns in one raid", goal:5, reward:260}
+      ];
+      var dailyJobs = null; /* {date:"YYYY-MM-DD", jobs:[...]} — refreshed at local midnight by refreshDaily69 */
+      var _mergeNote69 = null; /* one-time merge-overflow note {n,v}, toasted once on next mount69 */
+      var SHOP = [{key:"medkit",n:"Medkit",i:"✚",p:60,fn:function(){ stashPush69({n:"Medkit",i:"✚",v:40}); }},{key:"ammo",n:"Ammo Box (+24)",i:"▦",p:45,fn:function(){ gear.ammoBonus += 24; stashPush69({n:"Ammo Box",i:"▦",v:30}); }},{key:"suppressor",n:"Suppressor — pistol shots much quieter",i:"🔇",p:220,once:"suppressor",fn:function(){ gear.suppressor = true; }},{key:"rifle",n:"Rifle — high damage, very loud",i:"🔫",p:320,once:"rifle",fn:function(){ gear.rifle = true; }},{key:"vest",n:"Plated Vest — 30% less damage",i:"🦺",p:260,once:"armor",fn:function(){ gear.armor = true; }},{key:"medkit3",n:"Medkit x3 bundle",i:"🧰",p:150,fn:function(){ gear.medkits += 3; }}];
+      function syncGear69(){
+        if (!gear.up) gear.up = {stash:0,medbay:0,garage:0,bench:0,vault:0,armory:0};
+        var u = gear.up;
+        if (typeof u.stash !== "number") u.stash = 0;
+        if (typeof u.medbay !== "number") u.medbay = 0;
+        if (typeof u.garage !== "number") u.garage = 0;
+        if (typeof u.bench !== "number") u.bench = 0;
+        if (typeof u.vault !== "number") u.vault = 0;
+        if (typeof u.armory !== "number") u.armory = 0;
+        u.stash = Math.max(0, Math.min(3, Math.floor(u.stash)));
+        u.medbay = Math.max(0, Math.min(3, Math.floor(u.medbay)));
+        u.garage = Math.max(0, Math.min(3, Math.floor(u.garage)));
+        u.bench = Math.max(0, Math.min(3, Math.floor(u.bench)));
+        u.vault = Math.max(0, Math.min(3, Math.floor(u.vault)));
+        u.armory = Math.max(0, Math.min(3, Math.floor(u.armory)));
+        gear.stashBonus = 6 * u.stash;
+        gear.hpBonus = 25 * u.medbay;
+        gear.dmgBonus = 0.2 * u.bench;
+        gear.carBoost = u.garage > 0;
+        hideoutLv = u.stash + u.medbay + u.garage + u.bench + u.vault + u.armory;
+      }
+      function secureCap69(){ return 4 + 2 * ((gear.up && typeof gear.up.vault === "number") ? gear.up.vault : 0); }
+      function buildUp69(key){
+        if (!gear.up) gear.up = {stash:0,medbay:0,garage:0,bench:0,vault:0,armory:0};
+        if (typeof gear.up[key] !== "number") gear.up[key] = 0;
+        if (gear.up[key] >= 3) return false;
+        gear.up[key]++;
+        syncGear69();
+        return true;
+      }
+      var UPGRADES = [{key:"stash",n:"Bigger Stash",prices:[200,300,450],desc:function(lv){ return "+6 stash slots per level (cap now " + (18 + 6 * lv) + ")"; },fn:function(){ buildUp69("stash"); }},{key:"medbay",n:"Med Bay",prices:[250,375,550],desc:function(lv){ return "+25 max HP per level (now +" + (25 * lv) + " max HP)"; },fn:function(){ buildUp69("medbay"); }},{key:"garage",n:"Garage",prices:[240,360,540],desc:function(lv){ return "Cars faster & tougher per level: top speed " + (20 + 2 * lv) + ", keeps " + (25 * lv) + "% speed on wall hits"; },fn:function(){ buildUp69("garage"); }},{key:"bench",n:"Workbench",prices:[280,420,630],desc:function(lv){ return "+20% weapon damage per level (now +" + (20 * lv) + "%)"; },fn:function(){ buildUp69("bench"); }},{key:"vault",n:"Secure Vault",prices:[180,270,400],desc:function(lv){ return "+2 secure slots per level (now " + (4 + 2 * lv) + " slots)"; },fn:function(){ buildUp69("vault"); }},{key:"armory",n:"Armory",prices:[220,330,500],desc:function(lv){ return "Start each raid with +1 medkit and +24 pistol ammo per level (now +" + lv + " medkit, +" + (24 * lv) + " pistol ammo)"; },fn:function(){ buildUp69("armory"); }}];
       var LOOTPOOL = [{n:"Gold Watch",i:"⌚",v:120},{n:"Military Radio",i:"📻",v:95},{n:"Morphine",i:"💉",v:80},{n:"Canned Food",i:"🥫",v:25},{n:"Scrap Metal",i:"⚙️",v:18},{n:"Ammo Box",i:"▦",v:30},{n:"Medkit",i:"✚",v:40},{n:"Jewellery",i:"💍",v:140},{n:"Fuel Can",i:"⛽",v:55},{n:"Cigarettes",i:"🚬",v:35},{n:"Dog Tags",i:"🏷️",v:70},{n:"Circuit Board",i:"🔌",v:85}];
       var _bound69 = false, _active69 = false;
+      /* .72 W2/W3: trader + overflow state. traderStock is persisted (see
+         snapshot69/load69); pendingOverflow72 is persisted too so a reload
+         mid-overflow never loses items; overflowFromRaid72 /
+         overflowExitArmed72 are session-only (raid-end exit handshake). */
+      var traderStock = null, pendingOverflow72 = [], overflowFromRaid72 = false, overflowExitArmed72 = false;
+      var TRADERS = [{id:"mara", name:"Mara", tag:"Medical", best:"medical"}, {id:"dex", name:"Dex", tag:"Weapons", best:"weapon"}, {id:"finn", name:"Old Finn", tag:"Garage & Gear", best:"gear"}];
+      var TRADER_POOLS = {mara:["medkit", "medkit3"], dex:["rifle", "suppressor", "ammo"], finn:["vest", "ammo", "medkit"]};
+      var BEST69 = {medical:"mara", weapon:"dex", gear:"finn"};
+      var WORST69 = {medical:"dex", weapon:"finn", gear:"dex"};
+      var DEFAULT_STOCK69 = {mara:["medkit", "medkit3"], dex:["rifle", "suppressor"], finn:["vest", "ammo"]};
+      function traderCat69(n){
+        if (n === "Morphine" || n === "Medkit") return "medical";
+        if (n === "Ammo Box" || n === "Military Radio") return "weapon";
+        return "gear";
+      }
+      function traderMult69(cat, tid){
+        if (BEST69[cat] === tid) return 1.3;
+        if (WORST69[cat] === tid) return 0.8;
+        return 1.0;
+      }
+      function traderPrice69(it, tid){ return Math.round((it && (it.v || 0)) * traderMult69(traderCat69(it ? it.n : ""), tid)); }
+      function bestTraderPrice69(it){
+        var cat = traderCat69(it ? it.n : "");
+        var tid = BEST69[cat];
+        var name = "Mara";
+        for (var i = 0; i < TRADERS.length; i++){ if (TRADERS[i].id === tid) name = TRADERS[i].name; }
+        return {trader:tid, name:name, price:Math.round((it && (it.v || 0)) * 1.3), cat:cat};
+      }
+      function shopByKey69(k){
+        for (var i = 0; i < SHOP.length; i++){ if (SHOP[i].key === k) return SHOP[i]; }
+        return null;
+      }
+      function pickStock69(pool){
+        var a = pool.slice();
+        for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+        return a.slice(0, 2);
+      }
+      function defaultTraderStock69(){
+        return {mara:DEFAULT_STOCK69.mara.slice(), dex:DEFAULT_STOCK69.dex.slice(), finn:DEFAULT_STOCK69.finn.slice()};
+      }
+      function normalizeTraderStock69(raw){
+        var out = defaultTraderStock69();
+        if (!raw || typeof raw !== "object") return out;
+        ["mara", "dex", "finn"].forEach(function(tid){
+          var pool = TRADER_POOLS[tid], kept = [];
+          if (Array.isArray(raw[tid])){
+            for (var i = 0; i < raw[tid].length; i++){
+              if (pool.indexOf(raw[tid][i]) >= 0 && kept.indexOf(raw[tid][i]) < 0) kept.push(raw[tid][i]);
+            }
+          }
+          if (kept.length === 2) out[tid] = kept;
+        });
+        return out;
+      }
+      function rotateTraderStock69(){ traderStock = {mara:pickStock69(TRADER_POOLS.mara), dex:pickStock69(TRADER_POOLS.dex), finn:pickStock69(TRADER_POOLS.finn)}; save69(); }
+      function stashCap69(){ return 18 + ((gear && typeof gear.stashBonus === "number") ? gear.stashBonus : 0); }
+      function stashPush69(it){
+        if (stash.length < stashCap69()){ stash.push(it); return true; }
+        pendingOverflow72.push(it);
+        toast69("Stash full — " + it.n + " held for you to sell or discard");
+        return false;
+      }
       /* ---- persistence: S.user.hush69, via the normal profile path ----
          profileDocData serializes it (Hunk 10) and userFromProfile restores
          it (Hunk 11); saveProfile() routes guests to saveGuestNow(), whose
@@ -7074,21 +7180,26 @@
          The standalone persisted NOTHING (0 localStorage hits), so every
          field below is new persisted state, defaulted here. */
       function defaultState69(){
-        return {credits:850, hideoutLv:1, raids:0, extracts:0, killsTotal:0, lootTotal:0,
+        return {credits:850, hideoutLv:0, raids:0, extracts:0, killsTotal:0, lootTotal:0,
           stash:[{n:"Medkit",i:"✚",v:40,w:1},{n:"Ammo Box",i:"▦",v:30,w:1},{n:"Canned Food",i:"🥫",v:25,w:1},{n:"Scrap",i:"⚙️",v:18,w:1}],
           secure:[{n:"Gold Watch",i:"⌚",v:120,w:1}],
-          gear:{suppressor:false,rifle:false,armor:false,medkits:2,ammoBonus:0,carBoost:false,dmgBonus:0,stashBonus:0,hpBonus:0},
+          gear:{suppressor:false,rifle:false,armor:false,medkits:2,ammoBonus:0,carBoost:false,dmgBonus:0,stashBonus:0,hpBonus:0,up:{stash:0,medbay:0,garage:0,bench:0,vault:0,armory:0}},
           jobs:[{id:"kills",name:"Thin the herd — kill 15 infected",goal:15,prog:0,reward:200,done:false,claimed:false},{id:"loot",name:"Greedy hands — bring out 12 loot items",goal:12,prog:0,reward:250,done:false,claimed:false},{id:"extracts",name:"Ghost — extract 3 times",goal:3,prog:0,reward:300,done:false,claimed:false},{id:"cars",name:"Wheelman — run over 5 infected in a car",goal:5,prog:0,reward:220,done:false,claimed:false}],
+          dailyJobs:defaultDaily69(), traderStock:defaultTraderStock69(), pendingOverflow72:[],
           selectedMap:"stillwater", difficulty:"normal", squadMode:true};
       }
       function snapshot69(){
         return {credits:credits, hideoutLv:hideoutLv, raids:raids, extracts:extracts, killsTotal:killsTotal, lootTotal:lootTotal,
-          stash:stash.slice(), secure:secure.slice(), gear:Object.assign({}, gear),
+          stash:stash.slice(), secure:secure.slice(), gear:Object.assign({}, gear, {up:Object.assign({stash:0,medbay:0,garage:0,bench:0,vault:0,armory:0}, gear.up || {})}),
           jobs:jobs.map(function(j){ return Object.assign({}, j); }),
+          dailyJobs:(dailyJobs ? {date:dailyJobs.date, jobs:dailyJobs.jobs.map(function(j){ return Object.assign({}, j); })} : null),
+          traderStock: traderStock ? {mara:traderStock.mara.slice(), dex:traderStock.dex.slice(), finn:traderStock.finn.slice()} : defaultTraderStock69(),
+          pendingOverflow72: (pendingOverflow72 || []).slice(),
           selectedMap:selectedMap, difficulty:difficulty, squadMode:squadMode};
       }
       function save69(){
         try {
+          syncGear69();
           if (typeof S !== "undefined" && S.user){ S.user.hush69 = snapshot69(); if (typeof saveProfile === "function") saveProfile(); }
         } catch(e){}
       }
@@ -7104,15 +7215,34 @@
         lootTotal = (typeof d.lootTotal === "number") ? d.lootTotal : 0;
         if (Array.isArray(d.stash)) stash = d.stash.slice();
         if (Array.isArray(d.secure)) secure = d.secure.slice();
-        if (d.gear && typeof d.gear === "object") gear = Object.assign({suppressor:false,rifle:false,armor:false,medkits:2,ammoBonus:0,carBoost:false,dmgBonus:0,stashBonus:0,hpBonus:0}, d.gear);
+        if (d.gear && typeof d.gear === "object") gear = Object.assign({suppressor:false,rifle:false,armor:false,medkits:2,ammoBonus:0,carBoost:false,dmgBonus:0,stashBonus:0,hpBonus:0,up:{stash:0,medbay:0,garage:0,bench:0,vault:0,armory:0}}, d.gear);
         if (Array.isArray(d.jobs) && d.jobs.length) jobs = d.jobs.map(function(j){ return Object.assign({}, j); });
+        if (d.dailyJobs && typeof d.dailyJobs === "object" && typeof d.dailyJobs.date === "string" && Array.isArray(d.dailyJobs.jobs)) dailyJobs = {date:d.dailyJobs.date, jobs:d.dailyJobs.jobs.map(function(j){ return Object.assign({}, j); })};
+        if (d._mergeOverflow && typeof d._mergeOverflow === "object" && typeof d._mergeOverflow.n === "number" && typeof d._mergeOverflow.v === "number") _mergeNote69 = {n:d._mergeOverflow.n, v:d._mergeOverflow.v};
         if (typeof d.selectedMap === "string" && MAPS[d.selectedMap]) selectedMap = d.selectedMap;
         if (typeof d.difficulty === "string" && DIFFS[d.difficulty]) difficulty = d.difficulty;
         if (typeof d.squadMode === "boolean") squadMode = d.squadMode;
+        /* .72 W1/W5: migrate old scalar-only saves to gear.up levels (per
+           track: a saved level wins, else derive from the scalar), then
+           resync the derived scalars + hideoutLv from the levels. */
+        var lv69 = function(v, fb){ if (typeof v === "number" && isFinite(v)) return Math.max(0, Math.min(3, Math.floor(v))); return Math.max(0, Math.min(3, fb)); };
+        var up0 = (d.gear && d.gear.up && typeof d.gear.up === "object") ? d.gear.up : null;
+        gear.up = {stash:0,medbay:0,garage:0,bench:0,vault:0,armory:0};
+        gear.up.stash = lv69(up0 && up0.stash, Math.floor((gear.stashBonus || 0) / 6));
+        gear.up.medbay = lv69(up0 && up0.medbay, Math.floor((gear.hpBonus || 0) / 25));
+        gear.up.bench = lv69(up0 && up0.bench, Math.round((gear.dmgBonus || 0) / 0.2));
+        gear.up.garage = lv69(up0 && up0.garage, gear.carBoost ? 1 : 0);
+        gear.up.vault = lv69(up0 && up0.vault, 0);
+        gear.up.armory = lv69(up0 && up0.armory, 0);
+        syncGear69();
+        traderStock = normalizeTraderStock69(d.traderStock);
+        pendingOverflow72 = Array.isArray(d.pendingOverflow72) ? d.pendingOverflow72.filter(function(x){ return x && typeof x.n === "string"; }).slice() : [];
+        refreshDaily69();
       }
       /* ---- hideout rendering (standalone renderMeta/renderShop/renderJobs) ---- */
       function renderMeta69(){
         var el;
+        syncGear69();
         el = hq("credits"); if (el) el.textContent = credits;
         el = hq("hideoutLv"); if (el) el.textContent = hideoutLv;
         el = hq("raidCount"); if (el) el.textContent = raids;
@@ -7120,14 +7250,15 @@
         var sg = hq("stashGrid");
         if (sg){
           sg.innerHTML = "";
-          var cap = 18 + gear.stashBonus;
+          var cap = stashCap69();
+          var sh69 = hq("stashHead"); if (sh69) sh69.textContent = "Stash grid — " + stash.length + " / " + cap + " slots";
           for (var i = 0; i < cap; i++){
             (function(i){
               var it = stash[i];
               var d = document.createElement("div");
               d.className = "slot" + (it ? " filled" : "");
               d.innerHTML = it ? "<span style=\"font-size:20px\">" + it.i + "</span>" + it.n + "<br><span style=\"color:var(--amber)\">" + it.v + "c — tap to sell</span>" : "empty";
-              if (it) d.onclick = function(){ credits += it.v; stash.splice(i, 1); renderMeta69(); renderShop69(); };
+              if (it) d.onclick = function(){ showSellChooser69(i); };
               sg.appendChild(d);
             })(i);
           }
@@ -7135,7 +7266,8 @@
         var sc = hq("secureGrid");
         if (sc){
           sc.innerHTML = "";
-          for (var j = 0; j < 4; j++){
+          var secCap69 = secureCap69();
+          for (var j = 0; j < secCap69; j++){
             var it2 = secure[j];
             var d2 = document.createElement("div");
             d2.className = "slot secure" + (it2 ? " filled" : "");
@@ -7144,40 +7276,101 @@
           }
         }
         var lt = hq("loadoutText");
-        if (lt) lt.innerHTML = "Weapons: Pistol" + (gear.suppressor ? " (suppressed)" : "") + (gear.rifle ? " + Rifle" : "") + " + Knife (silent)<br>Armor: " + (gear.armor ? "Plated Vest" : "Cloth") + " • Medkits carried: " + gear.medkits + " • Ammo bonus: +" + gear.ammoBonus;
+        if (lt){ var up69 = (gear.up || {stash:0,medbay:0,garage:0,bench:0,vault:0,armory:0}); lt.innerHTML = "Weapons: Pistol" + (gear.suppressor ? " (suppressed)" : "") + (gear.rifle ? " + Rifle" : "") + " + Knife (silent)<br>Armor: " + (gear.armor ? "Plated Vest" : "Cloth") + " • Medkits carried: " + gear.medkits + (gear.ammoBonus ? " • Ammo bonus: +" + gear.ammoBonus : "") + "<br>Hideout: Stash Lv " + up69.stash + " (+" + (6 * up69.stash) + " slots) • Med Bay Lv " + up69.medbay + " (+" + (25 * up69.medbay) + " max HP) • Garage Lv " + up69.garage + " • Workbench Lv " + up69.bench + " (+" + (20 * up69.bench) + "% dmg) • Vault Lv " + up69.vault + " (" + (4 + 2 * up69.vault) + " secure) • Armory Lv " + up69.armory + " (+" + up69.armory + " medkit, +" + (24 * up69.armory) + " ammo)"; }
         jobs.forEach(function(j){ if (!j.done && j.prog >= j.goal) j.done = true; });
         renderJobs69();
         save69();
       }
+      function showSellChooser69(idx){
+        var it = stash[idx];
+        if (!it) return;
+        var mb = hq("modalBox");
+        var md = hq("modal");
+        if (!mb || !md) return;
+        var cat = traderCat69(it.n);
+        var html = "<h2 style=\"margin:0 0 6px;font-size:22px\">" + it.i + " " + it.n + "</h2>" +
+          "<p style=\"color:var(--muted);font-size:13px;margin:0 0 8px\">Base value: " + it.v + "c</p>" +
+          "<p style=\"font-size:13px;line-height:1.5;margin:0 0 10px\">Mara pays more for medical, Dex pays more for weapons, Old Finn pays more for gear. The matching trader pays 1.3x, the worst pays 0.8x.</p>";
+        TRADERS.forEach(function(t){
+          var price = traderPrice69(it, t.id);
+          var m = traderMult69(cat, t.id);
+          var note = m > 1 ? "pays more for " + cat + " (best price)" : (m < 1 ? "pays less for " + cat : "standard price");
+          html += "<div class=\"shoprow\"><div><b>" + t.name + " — " + t.tag + "</b><div style=\"color:var(--muted);font-size:13px\">" + note + "</div></div><button class=\"btn\" type=\"button\" data-sell69=\"" + t.id + "\">" + price + "c — SELL</button></div>";
+        });
+        html += "<button class=\"btn secondary\" type=\"button\" id=\"hush69-sellCancel\" style=\"width:100%;margin-top:10px\">CANCEL — KEEP IT</button>";
+        mb.innerHTML = html;
+        md.classList.add("open");
+        var cancelBtn = document.getElementById("hush69-sellCancel");
+        if (cancelBtn) cancelBtn.onclick = function(){ md.classList.remove("open"); };
+        Array.prototype.slice.call(mb.querySelectorAll("[data-sell69]")).forEach(function(b){
+          b.onclick = function(){
+            var tid = b.getAttribute("data-sell69");
+            var pos = stash.indexOf(it);
+            if (pos < 0){ md.classList.remove("open"); renderMeta69(); renderShop69(); return; }
+            var price = traderPrice69(it, tid);
+            var tname = tid;
+            for (var i = 0; i < TRADERS.length; i++){ if (TRADERS[i].id === tid) tname = TRADERS[i].name; }
+            credits += price;
+            stash.splice(pos, 1);
+            md.classList.remove("open");
+            toast69("Sold " + it.n + " to " + tname + " for " + price + "c");
+            renderMeta69(); renderShop69(); save69();
+          };
+        });
+      }
       function renderShop69(){
+        if (!traderStock) traderStock = defaultTraderStock69();
         var sh = hq("shop");
         if (sh){
           sh.innerHTML = "";
-          SHOP.forEach(function(s){
-            var owned = s.once && gear[s.once];
-            var r = document.createElement("div");
-            r.className = "shoprow";
-            r.innerHTML = "<div><b>" + s.i + " " + s.n + "</b><div style=\"color:var(--muted);font-size:13px\">" + (owned ? "Owned" : "Trader stock") + "</div></div><button class=\"btn " + (owned ? "secondary" : "") + "\" " + ((owned || credits < s.p) ? "disabled" : "") + ">" + (owned ? "OWNED" : s.p + "c — BUY") + "</button>";
-            r.querySelector("button").onclick = function(){ credits -= s.p; s.fn(); toast69("Bought: " + s.n); renderMeta69(); renderShop69(); };
-            sh.appendChild(r);
+          var note72 = document.createElement("p");
+          note72.style.cssText = "font-size:13px;color:var(--muted)";
+          note72.textContent = "Stock changes after every raid — each trader stocks 2 of their 3 items. Mara pays more for medical, Dex pays more for weapons, Old Finn pays more for gear.";
+          sh.appendChild(note72);
+          TRADERS.forEach(function(t){
+            var hd = document.createElement("h3");
+            hd.style.cssText = "margin:14px 0 6px";
+            hd.textContent = t.name + " — " + t.tag;
+            sh.appendChild(hd);
+            var stock = traderStock[t.id] || [];
+            (TRADER_POOLS[t.id] || []).forEach(function(k){
+              var s = shopByKey69(k);
+              if (!s) return;
+              var owned = s.once && gear[s.once];
+              var inStock = stock.indexOf(k) >= 0;
+              var r = document.createElement("div");
+              r.className = "shoprow";
+              r.innerHTML = "<div><b>" + s.i + " " + s.n + "</b><div style=\"color:var(--muted);font-size:13px\">" + (owned ? "Owned" : inStock ? "In stock" : "OUT OF STOCK — back after next raid") + "</div></div><button class=\"btn " + (owned ? "secondary" : "") + "\" " + ((owned || !inStock || credits < s.p) ? "disabled" : "") + ">" + (owned ? "OWNED" : inStock ? s.p + "c — BUY" : "OUT OF STOCK") + "</button>";
+              r.querySelector("button").onclick = function(){ credits -= s.p; s.fn(); toast69("Bought: " + s.n); renderMeta69(); renderShop69(); };
+              sh.appendChild(r);
+            });
           });
         }
         var up = hq("upgrades");
         if (up){
           up.innerHTML = "";
           UPGRADES.forEach(function(u){
+            var lv = (gear.up && typeof gear.up[u.key] === "number") ? gear.up[u.key] : 0;
+            var maxed = lv >= 3;
+            var price = maxed ? 0 : u.prices[lv];
+            var pips = ["○○○", "●○○", "●●○", "●●●"][lv];
             var r = document.createElement("div");
             r.className = "shoprow";
-            r.innerHTML = "<div><b>" + u.n + "</b><div style=\"color:var(--muted);font-size:13px\">" + u.desc + "</div></div><button class=\"btn\" " + (credits < u.p ? "disabled" : "") + ">" + u.p + "c — BUILD</button>";
-            r.querySelector("button").onclick = function(){ credits -= u.p; u.fn(); hideoutLv++; toast69("Hideout upgraded: " + u.n); renderMeta69(); renderShop69(); };
+            r.innerHTML = "<div><b>" + u.n + " " + pips + "</b><div style=\"color:var(--muted);font-size:13px\">" + u.desc(lv) + (maxed ? " • MAX" : "") + "</div></div><button class=\"btn\" " + ((maxed || credits < price) ? "disabled" : "") + ">" + (maxed ? "MAX" : price + "c — BUILD") + "</button>";
+            r.querySelector("button").onclick = function(){ credits -= price; u.fn(); toast69("Hideout upgraded: " + u.n + " Lv " + (lv + 1)); renderMeta69(); renderShop69(); };
             up.appendChild(r);
           });
         }
       }
       function renderJobs69(){
+        refreshDaily69();
         var jh = hq("jobs");
         if (!jh) return;
         jh.innerHTML = "";
+        var ch = document.createElement("h3");
+        ch.style.cssText = "margin:4px 0 8px";
+        ch.textContent = "Contracts";
+        jh.appendChild(ch);
         jobs.forEach(function(j){
           var r = document.createElement("div");
           r.className = "jobrow";
@@ -7185,6 +7378,25 @@
           r.querySelector("button").onclick = function(){ credits += j.reward; j.claimed = true; toast69("+" + j.reward + "c job reward"); renderMeta69(); };
           jh.appendChild(r);
         });
+        var dj = dailyJobs;
+        if (dj && Array.isArray(dj.jobs)){
+          var dh = document.createElement("h3");
+          dh.style.cssText = "margin:16px 0 8px";
+          dh.textContent = "Daily Jobs — " + dj.date;
+          jh.appendChild(dh);
+          dj.jobs.forEach(function(j){
+            if (!j.done && j.prog >= j.goal) j.done = true;
+            var r = document.createElement("div");
+            r.className = "jobrow";
+            r.innerHTML = "<div><b>" + j.name + "</b><div style=\"color:var(--muted);font-size:13px\">" + Math.min(j.prog, j.goal) + " / " + j.goal + " • Reward " + j.reward + "c " + (j.claimed ? "• Claimed" : j.done ? "• Ready!" : "") + "</div></div><button class=\"btn\" " + ((!j.done || j.claimed) ? "disabled" : "") + ">" + (j.claimed ? "CLAIMED" : "CLAIM") + "</button>";
+            r.querySelector("button").onclick = function(){ credits += j.reward; j.claimed = true; toast69("+" + j.reward + "c job reward"); renderMeta69(); };
+            jh.appendChild(r);
+          });
+          var dn = document.createElement("p");
+          dn.style.cssText = "font-size:13px;color:var(--muted)";
+          dn.textContent = "New jobs tomorrow (" + nextDateStr69(dj.date) + "). Progress resets at local midnight.";
+          jh.appendChild(dn);
+        }
       }
       /* ---- selection (standalone top-level map/diff/squad wiring, now methods) ---- */
       function selectMap69(k){
@@ -7216,37 +7428,196 @@
         return squadMode;
       }
       /* ---- raid ---- */
+      /* ---- .72 W4: daily jobs (date-seeded, local midnight refresh) ---- */
+      function todayStr69(){
+        var d = new Date();
+        function p(n){ return (n < 10 ? "0" : "") + n; }
+        return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+      }
+      function nextDateStr69(dateStr){
+        var p = String(dateStr || "").split("-");
+        var d = new Date(+p[0], (+p[1] || 1) - 1, +p[2] || 1);
+        d.setDate(d.getDate() + 1);
+        function z(n){ return (n < 10 ? "0" : "") + n; }
+        return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate());
+      }
+      function dailyPick69(dateStr){
+        var h = 0, i, k;
+        for (i = 0; i < dateStr.length; i++){ h = ((h * 31) + dateStr.charCodeAt(i)) >>> 0; }
+        var idx = [0,1,2,3,4,5,6,7], out = [];
+        for (k = 0; k < 3; k++){
+          h = ((h * 31) + (k + 1) * 97 + 13) >>> 0;
+          out.push(DAILY_POOL69[idx.splice(h % idx.length, 1)[0]]);
+        }
+        return out;
+      }
+      function defaultDaily69(){
+        var t = todayStr69();
+        return {date:t, jobs:dailyPick69(t).map(function(p){ return {id:p.id, name:p.name, goal:p.goal, prog:0, reward:p.reward, done:false, claimed:false}; })};
+      }
+      function refreshDaily69(){
+        var t = todayStr69(), ok = false, i;
+        if (dailyJobs && typeof dailyJobs === "object" && dailyJobs.date === t && Array.isArray(dailyJobs.jobs) && dailyJobs.jobs.length === 3){
+          ok = true;
+          for (i = 0; i < dailyJobs.jobs.length; i++){
+            var known = false, j;
+            for (j = 0; j < DAILY_POOL69.length; j++){ if (DAILY_POOL69[j].id === dailyJobs.jobs[i].id) known = true; }
+            if (!known) ok = false;
+          }
+        }
+        if (!ok) dailyJobs = defaultDaily69();
+        return dailyJobs;
+      }
+      function updateJobs69(stats){
+        refreshDaily69();
+        stats = stats || {};
+        var kills = stats.kills || 0, carKills = stats.carKills || 0;
+        var lootCount = stats.lootCount || 0, lootValue = stats.lootValue || 0;
+        var driveDist = stats.driveDist || 0, diff = stats.diff || "";
+        var won = !!stats.won, knifeKills = stats.knifeKills || 0;
+        var kbt = (stats.killsByType && typeof stats.killsByType === "object") ? stats.killsByType : {};
+        function find69(list, id){ for (var i = 0; i < list.length; i++){ if (list[i].id === id) return list[i]; } return null; }
+        var j;
+        j = find69(jobs, "kills"); if (j) j.prog += kills;
+        j = find69(jobs, "cars"); if (j) j.prog += carKills;
+        if (won){
+          j = find69(jobs, "loot"); if (j) j.prog += lootCount;
+          j = find69(jobs, "extracts"); if (j) j.prog++;
+        }
+        if (dailyJobs && Array.isArray(dailyJobs.jobs)){
+          dailyJobs.jobs.forEach(function(dj){
+            if (dj.id === "d-runner") dj.prog += (kbt.runner || 0);
+            else if (dj.id === "d-loot5"){ if (won) dj.prog = Math.max(dj.prog, lootCount); }
+            else if (dj.id === "d-drive") dj.prog += Math.floor(driveDist);
+            else if (dj.id === "d-hard"){ if (won && diff === "hard") dj.prog = 1; }
+            else if (dj.id === "d-nightmare"){ if (won && diff === "nightmare") dj.prog = 1; }
+            else if (dj.id === "d-value"){ if (won) dj.prog = Math.max(dj.prog, lootValue); }
+            else if (dj.id === "d-runover") dj.prog = Math.max(dj.prog, carKills);
+            else if (dj.id === "d-knife") dj.prog = Math.max(dj.prog, knifeKills);
+            if (!dj.done && dj.prog >= dj.goal) dj.done = true;
+          });
+        }
+        jobs.forEach(function(jj){ if (!jj.done && jj.prog >= jj.goal) jj.done = true; });
+        raids++;
+        killsTotal += kills;
+        if (won) lootTotal += lootCount;
+      }
       /* .71 W5: settleRaid69 — the hideout-side settlement (extracts counter,
          backpack -> stash on win, job progress, secure container untouched),
          factored out of endRaid69 so the 3D win/lose path (HUSH71, G null)
          can settle the same way. endRaid69 below delegates to it; its
          behaviour is unchanged. */
-      function settleRaid69(won, bp, kills, carKills){
+      /* .72 W2: cap-aware stow for raid return. Fits what fits into the
+         stash (first-come order), adopts the raid secure container
+         wholesale (it already holds the hideout originals + any in-raid
+         secure overflow, so replacing — never appending — cannot
+         duplicate), and parks the rest in pendingOverflow72 for the
+         player's Sell/Discard choice. Never silently drops or duplicates. */
+      function stowLoot69(bp, raidSecure){
+        var kept = [], overflow = [];
+        var cap = stashCap69();
+        var room = cap - stash.length;
+        if (room < 0) room = 0;
+        var list = Array.isArray(bp) ? bp : [];
+        for (var i = 0; i < list.length; i++){
+          if (room > 0){ stash.push(list[i]); kept.push(list[i]); room--; }
+          else overflow.push(list[i]);
+        }
+        if (Array.isArray(raidSecure)) secure = raidSecure.slice();
+        pendingOverflow72 = overflow.slice();
+        return {kept:kept, overflow:overflow};
+      }
+      function settleRaid69(won, bp, kills, carKills, stats){
+        var raidSecure72 = (stats && stats.raidSecure) || null;
+        var stow72 = null;
         var kept = [], lost = [];
         if (won){
           extracts++;
-          kept = bp.slice();
-          for (var i = 0; i < bp.length; i++) stash.push(bp[i]);
-          var jLoot = null, jEx = null, jCar = null, jK = null;
-          jobs.forEach(function(j){ if (j.id === "loot") jLoot = j; if (j.id === "extracts") jEx = j; if (j.id === "cars") jCar = j; if (j.id === "kills") jK = j; });
-          if (jLoot) jLoot.prog += bp.length;
-          if (jEx) jEx.prog++;
-          if (jCar) jCar.prog += (carKills || 0);
-          if (jK) jK.prog += (kills || 0);
+          stow72 = stowLoot69(bp, raidSecure72);
+          kept = stow72.kept;
         } else {
           /* Backpack lost, secure container kept. */
           lost = bp.slice();
-          var jK2 = null, jCar2 = null;
-          jobs.forEach(function(j){ if (j.id === "kills") jK2 = j; if (j.id === "cars") jCar2 = j; });
-          if (jK2) jK2.prog += (kills || 0);
-          if (jCar2) jCar2.prog += (carKills || 0);
+          if (raidSecure72) secure = raidSecure72.slice();
         }
-        return { kept:kept, lost:lost };
+        updateJobs69(stats || {kills:kills, carKills:carKills, lootCount:bp.length, lootValue:0, driveDist:0, diff:"", won:!!won, knifeKills:0, killsByType:{}});
+        return { kept:kept, lost:lost, overflow:((stow72 && stow72.overflow) ? stow72.overflow : []) };
       }
       /* exitToBlox: the way out of the HUSH root from the MENU (P is still
          null there, so leavePlay() returns early and cannot do it). During
          a 3D raid leavePlay() runs instead and cleanupHush71() calls this
          for the same teardown. */
+      /* .72 W2: overflow tray modal. Per item: Sell at the BEST trader's
+         price (1.3x of its category) or Discard. Nothing is lost until the
+         player chooses; DONE / last choice either just closes (hideout
+         context) or finishes leaving the raid (raid-end context, via the
+         armed re-entry into HUSH71.closeRaid). Undecided items
+         stay in pendingOverflow72, are saved, and are offered again on the
+         next HUSH mount. */
+      function showOverflow72(list, fromRaid){
+        overflowFromRaid72 = (fromRaid === true);
+        var items = Array.isArray(list) ? list.slice() : (pendingOverflow72 || []).slice();
+        pendingOverflow72 = items;
+        var mb = document.getElementById("hush69-modalBox");
+        var md = document.getElementById("hush69-modal");
+        if (!mb || !md) return;
+        if (!items.length){
+          md.classList.remove("open");
+          renderMeta69(); renderShop69();
+          if (overflowFromRaid72) finishOverflowExit72();
+          return;
+        }
+        var html = "<div class=\"badge\">Stash full</div><h2 style=\"font-size:24px;margin:8px 0\">Your stash couldn't fit everything</h2><p style=\"color:var(--muted);line-height:1.6\">" + items.length + " item(s) came back with you but there was no room in your stash. Sell each one now at the best trader's price, or discard it. Nothing is lost until you choose.</p>";
+        items.forEach(function(it, i){
+          var best = bestTraderPrice69(it);
+          html += "<div class=\"shoprow\"><div><b>" + (it.i || "") + " " + it.n + "</b><div style=\"color:var(--muted);font-size:13px\">Best price: " + best.name + " " + best.price + "c (1.3x — " + best.name + " pays more for " + best.cat + ")</div></div><span><button class=\"btn\" data-ov-sell=\"" + i + "\">SELL " + best.price + "c</button> <button class=\"btn secondary\" data-ov-drop=\"" + i + "\">DISCARD</button></span></div>";
+        });
+        html += "<p style=\"font-size:13px;color:var(--muted)\">Undecided items stay saved here — they will be offered again next time you open HUSH.</p><button class=\"btn\" id=\"hush69-ov-done\" style=\"width:100%\">DONE — GO TO HIDEOUT</button>";
+        mb.innerHTML = html;
+        md.classList.add("open");
+        var btns = mb.querySelectorAll("[data-ov-sell]");
+        for (var a = 0; a < btns.length; a++){
+          (function(b){
+            b.onclick = function(){
+              var ix = parseInt(b.getAttribute("data-ov-sell"), 10);
+              var it2 = pendingOverflow72[ix];
+              if (!it2) return;
+              var pay = bestTraderPrice69(it2);
+              credits += pay.price;
+              pendingOverflow72.splice(ix, 1);
+              toast69("Sold " + it2.n + " to " + pay.name + " for " + pay.price + "c");
+              save69();
+              showOverflow72(pendingOverflow72, overflowFromRaid72);
+            };
+          })(btns[a]);
+        }
+        var drops = mb.querySelectorAll("[data-ov-drop]");
+        for (var c = 0; c < drops.length; c++){
+          (function(b){
+            b.onclick = function(){
+              var ix = parseInt(b.getAttribute("data-ov-drop"), 10);
+              var it2 = pendingOverflow72[ix];
+              if (!it2) return;
+              pendingOverflow72.splice(ix, 1);
+              toast69("Discarded " + it2.n);
+              save69();
+              showOverflow72(pendingOverflow72, overflowFromRaid72);
+            };
+          })(drops[c]);
+        }
+        var done = document.getElementById("hush69-ov-done");
+        if (done) done.onclick = function(){
+          save69();
+          if (overflowFromRaid72) finishOverflowExit72();
+          else { md.classList.remove("open"); renderMeta69(); renderShop69(); }
+        };
+      }
+      function finishOverflowExit72(){
+        overflowExitArmed72 = true;
+        var md = document.getElementById("hush69-modal");
+        if (md) md.classList.remove("open");
+        if (typeof HUSH71 !== "undefined" && typeof HUSH71.closeRaid === "function"){ try { HUSH71.closeRaid(); } catch(e){} }
+      }
       function exitToBlox69(){
         _active69 = false;
         /* .70 W0-C (D8): clear the shared chat draft on the way out, so
@@ -7316,14 +7687,24 @@
         renderMeta69();
         renderShop69();
         showMenu69();
+        if (pendingOverflow72 && pendingOverflow72.length) showOverflow72(pendingOverflow72);
         /* .70 W0-C (D8): the shared #chatInput is ONE element across games —
            text typed around HUSH persisted into Blade Ball / Dad chat, and
            the HUSH submit was a no-op (it requires P, null in HUSH), so the
            text sat there unsent. Scope it per game: entering HUSH clears
            any draft left by the previous game (exitToBlox69 clears on the
            way out, so HUSH text can never leak forward either). */
+        if (_mergeNote69 && _mergeNote69.n > 0){ toast69("HUSH stash was full — sold " + _mergeNote69.n + " overflow item" + (_mergeNote69.n === 1 ? "" : "s") + " for " + _mergeNote69.v + "c"); _mergeNote69 = null; }
         var ci70 = document.getElementById("chatInput");
         if (ci70) ci70.value = "";
+        /* .72 F12: entering HUSH also clears the shared chat LOG — the
+           previous game's messages sat above the HUSH intro until deploy
+           (startPlay clears the log at 24219, but menu entry returns early
+           via hushStart69, so the old lines stayed visible in the HUSH
+           menu). The exit draft-clear (exitToBlox69, .70 W0-C) is
+           untouched: HUSH text still never leaks into the next game. */
+        var cl72 = document.getElementById("chatLog");
+        if (cl72) cl72.innerHTML = "";
         _active69 = true;
         /* Blox play chrome that must not sit over HUSH: the 3D menu /
            fullscreen / emote buttons belong to the 3D session (P), which
@@ -7342,16 +7723,21 @@
         renderMeta69();
       }
       return {
-        MAPS:MAPS, DIFFS:DIFFS, LOOTPOOL:LOOTPOOL, SHOP:SHOP, UPGRADES:UPGRADES,
+        MAPS:MAPS, DIFFS:DIFFS, LOOTPOOL:LOOTPOOL, SHOP:SHOP, UPGRADES:UPGRADES, TRADERS:TRADERS, TRADER_POOLS:TRADER_POOLS,
         _from:"home", _test:false,
         get stash(){ return stash; }, get secure(){ return secure; }, get gear(){ return gear; },
-        get jobs(){ return jobs; }, get credits(){ return credits; },
+        get jobs(){ return jobs; }, get dailyJobs(){ return dailyJobs; }, get credits(){ return credits; },
         get selectedMap(){ return selectedMap; }, get difficulty(){ return difficulty; },
         get squadMode(){ return squadMode; }, get active(){ return _active69; },
-        getState:function(){ return {credits:credits, hideoutLv:hideoutLv, raids:raids, extracts:extracts, killsTotal:killsTotal, lootTotal:lootTotal, stash:stash, secure:secure, gear:gear, jobs:jobs, selectedMap:selectedMap, difficulty:difficulty, squadMode:squadMode}; },
+        getState:function(){ return {credits:credits, hideoutLv:hideoutLv, raids:raids, extracts:extracts, killsTotal:killsTotal, lootTotal:lootTotal, stash:stash, secure:secure, gear:gear, jobs:jobs, traderStock:traderStock, pendingOverflow72:pendingOverflow72, dailyJobs:dailyJobs, selectedMap:selectedMap, difficulty:difficulty, squadMode:squadMode}; },
         defaultState:defaultState69, save:save69, load:load69,
         mount:mount69, showMenu:showMenu69, exitToBlox:exitToBlox69,
         settleRaid:settleRaid69,
+        rotateTraderStock:rotateTraderStock69, stashCap:stashCap69, secureCap:secureCap69,
+        showOverflow:showOverflow72, hasPendingOverflow:function(){ return !!(pendingOverflow72 && pendingOverflow72.length); },
+        armOverflowExit:function(){ overflowExitArmed72 = true; }, disarmOverflowExit:function(){ overflowExitArmed72 = false; },
+        overflowExitArmed:function(){ return overflowExitArmed72; },
+        traderPrice:traderPrice69, bestTraderPrice:bestTraderPrice69, traderCategory:traderCat69,
         renderMeta:renderMeta69, renderShop:renderShop69, renderJobs:renderJobs69,
         selectMap:selectMap69, selectDiff:selectDiff69, setSquad:setSquad69
       };
@@ -7437,16 +7823,18 @@
         var gear71 = (typeof HUSH69 !== "undefined" && HUSH69.gear) || {};
         var credits71 = (typeof HUSH69 !== "undefined" && typeof HUSH69.credits === "number") ? HUSH69.credits : 0;
         var secure71 = (typeof HUSH69 !== "undefined" && Array.isArray(HUSH69.secure)) ? HUSH69.secure.slice() : [];
+        var armLv71 = (gear71.up && typeof gear71.up.armory === "number") ? gear71.up.armory : 0;
+        if (!(armLv71 >= 0)) armLv71 = 0; if (armLv71 > 3) armLv71 = 3;
         var hp71 = 100 + (gear71.hpBonus || 0);
         return {
           map: mapId, diff: diff, solo: solo, timeLeft: 360, state: "playing",
           player: { x: 0, y: 3, z: 0, hp: hp71, maxhp: hp71, crouch: false, inCar: null, faceYaw: Math.PI },
           squad: [], zombies: [], crates: [], cars: [],
           flare: { x: 0, z: 0, r: 6 },
-          ammo: { 1: 48 + (gear71.ammoBonus || 0), 2: gear71.rifle ? 18 : 0, 3: 999 },
+          ammo: { 1: 48 + (gear71.ammoBonus || 0) + 24 * armLv71, 2: gear71.rifle ? 18 : 0, 3: 999 },
           weapon: 1, credits: credits71, backpack: [], secure: secure71,
           noise: { level: 0, x: 0, z: 0, t: 0 },
-          kills: 0, carKills: 0, knifeKills: 0, extractT: 0, over: false, won: false, driving: false, car: null, ePrev71: false
+          kills: 0, carKills: 0, knifeKills: 0, killsByType: {}, driveDist: 0, extractT: 0, over: false, won: false, driving: false, car: null, ePrev71: false, medkitBonus: armLv71
         };
       }
       /* Spawn the 3 AI squadmates as 3D characters (buildAvatarMesh +
@@ -7632,7 +8020,7 @@
       var BACKPACK_CAP = 16;          /* same as 2D */
       var SECURE_CAP = 4;             /* same as 2D secure container */
       var EXTRACT_DWELL = 2.2;        /* seconds inside the flare, same as 2D */
-      var INTERACT_R = 2.4;           /* studs: 2D crate radius 44px / 20 */
+      var INTERACT_R = 4.5;           /* .72 F1: was 2.4 — the player collision-stops 1.39 studs from a crate centre, leaving ~1 stud of slack, and the prompt never appeared live; 4.5 still keeps crates distinct (no crate is within 6 studs of a car, and CAR_NEAR_R 3.0 keeps Drive priority). */
       var CAR_NEAR_R = 3.0;           /* studs: car wins E over a crate inside this */
       var FLARE_R = 3.0;              /* studs: 2D r:52px = 2.6, rounded up for forgiveness */
       var RAID_TIME = 360;            /* seconds, same as 2D */
@@ -7643,7 +8031,12 @@
       function d2(ax, az, bx, bz){ return Math.hypot(ax - bx, az - bz); }
       function mapOf(){
         var h = H();
-        if (h && h.layout && typeof h.layout === "object") return h.layout;
+        if (h && h.layout && typeof h.layout === "object"){
+          var L71 = h.layout;
+          /* .72 F3: layoutFor71 returns bounds:{w:130,h:95}, NOT W/H — the old code returned the layout raw, so drawMinimap71 computed s = min(148/undefined, 110/undefined) = NaN and every wall/crate/zombie/flare/player rect drew at NaN (VM: 2518/3060 minimap args NaN; only the background fill painted — the empty black box). Normalise here so every mapOf caller (flarePos, spawnCrates71, drawMinimap71) sees W/H. */
+          if (L71.bounds && typeof L71.bounds.w === "number" && typeof L71.bounds.h === "number") return { W:L71.bounds.w, H:L71.bounds.h, walls:L71.walls || [], spawn:L71.spawn, flare:L71.flare };
+          return L71;
+        }
         if (h && h.map && typeof h.map === "object") return h.map;
         return { W:MAP_W, H:MAP_H, walls:[], spawn:{x:90 / SCALE, z:(1900 - 100) / SCALE}, flare:null };
       }
@@ -7734,6 +8127,27 @@
         }
         return best;
       }
+      /* .72 F1: aim channel — the crate the player is looking at (origin: player head, along aimDir's yaw/pitch; within 12 studs, < 1.5 studs off the ray, nearer than the first wall via raycastParts). Looting was proximity-only, so the live "aim the cursor at a cube + E" attempt did nothing by design. VM-verified: crate (30,76) aimed at 10 studs → hit (perp 0.30); wrong yaw / 5 studs sideways → null. */
+      function aimedCrate71(){
+        var h = H(); if (!h || !h.crates || !P) return null;
+        var ox = P.px, oy = (P.py || 0) + 1.7, oz = P.pz;
+        var cp = Math.cos(P.pitch || 0);
+        var dx = Math.sin(P.yaw || 0) * cp, dy = -(Math.sin(P.pitch || 0)), dz = Math.cos(P.yaw || 0) * cp;
+        var wallD = 12;
+        try { if (typeof raycastParts === "function") wallD = Math.min(12, raycastParts(ox, oy, oz, dx, dy, dz, 12)); } catch(e){}
+        var best = null, bd = 1.5;
+        for (var i = 0; i < h.crates.length; i++){
+          var c = h.crates[i];
+          if (c.looted) continue;
+          var rx = c.x - ox, ry = 1 - oy, rz = c.z - oz;
+          var t = rx * dx + ry * dy + rz * dz;
+          if (t < 0.5 || t > wallD) continue;
+          var qx = ox + dx * t - c.x, qy = oy + dy * t - 1, qz = oz + dz * t - c.z;
+          var perp = Math.sqrt(qx * qx + qy * qy + qz * qz);
+          if (perp < bd){ bd = perp; best = c; }
+        }
+        return best;
+      }
       function nearestCarDist71(){
         var h = H(); if (!h || !h.cars || !h.cars.length) return Infinity;
         var px = P.px, pz = P.pz, best = Infinity;
@@ -7745,19 +8159,25 @@
       }
       function openCrate71(crate){
         var h = H(); if (!h || !crate || crate.looted) return null;
+        var it = crate.item;
+        var secCap71 = SECURE_CAP;
+        try { if (typeof HUSH69 !== "undefined" && HUSH69 && typeof HUSH69.secureCap === "function") secCap71 = HUSH69.secureCap(); } catch(e){}
+        var bpFull71 = !(h.backpack.length < BACKPACK_CAP);
+        var secFull71 = !(h.secure && h.secure.length < secCap71);
+        if (bpFull71 && secFull71){
+          toast71("Backpack and secure full — extract to make room");
+          return null;
+        }
         crate.looted = true;
         crate.animT = 0.0001; /* lid starts opening in tickLoot */
-        var it = crate.item;
         if (h.backpack.length < BACKPACK_CAP){
           h.backpack.push(it);
           toast71("Looted: " + it.n + " (" + it.v + "c)");
-        } else if (h.secure && h.secure.length < SECURE_CAP){
+        } else if (h.secure && h.secure.length < secCap71){
           /* .71 change from 2D (see spec §3): a full backpack no longer
              destroys the item while the secure container has room. */
           h.secure.push(it);
           toast71("Backpack full — stashed in secure container: " + it.n + " (" + it.v + "c)");
-        } else {
-          toast71("Backpack full (16) — extract or drop loot");
         }
         return it;
       }
@@ -7789,9 +8209,10 @@
         var edge = (eDown && !h.eWasDown) || !!h._eTap;
         h.eWasDown = eDown; h._eTap = false;
         var inCar = !!(h.player && h.player.inCar);
+        var crate71 = !inCar ? (nearestCrate71() || aimedCrate71()) : null; /* .72 F1: proximity OR aim — either channel can loot. */
         if (!inCar && nearestCarDist71() < CAR_NEAR_R){
           setPrompt71("E — Drive");
-        } else if (!inCar && nearestCrate71()){
+        } else if (crate71){
           setPrompt71("E — Open gold crate");
         } else if (inCar){
           setPrompt71("");
@@ -7801,8 +8222,7 @@
         if (edge){
           if (inCar) return; /* W6 owns E in a car (exit) */
           if (nearestCarDist71() < CAR_NEAR_R) return; /* W6 owns E near a car (enter) */
-          var crate = nearestCrate71();
-          if (crate) openCrate71(crate);
+          if (crate71) openCrate71(crate71);
         }
         tryExtract71(dt);
       }
@@ -7835,8 +8255,12 @@
         var bp = (h.backpack || []).slice();
         var res = null;
         if (typeof HUSH69 !== "undefined" && HUSH69.settleRaid){
-          res = HUSH69.settleRaid(!!won, bp, h.kills || 0, h.carKills || 0);
+          var lootVal71 = 0;
+          for (var bi71 = 0; bi71 < bp.length; bi71++) lootVal71 += (bp[bi71] && bp[bi71].v) || 0;
+          res = HUSH69.settleRaid(!!won, bp, h.kills || 0, h.carKills || 0, {kills:h.kills || 0, carKills:h.carKills || 0, killsByType:Object.assign({}, h.killsByType || {}), lootCount:bp.length, lootValue:lootVal71, driveDist:(h.driveDist || 0), diff:(h.diff || ""), won:!!won, knifeKills:(h.knifeKills || 0), raidSecure:(h.secure || []).slice()});
         }
+        /* .72 W3: trader stock rotates once per raid end (win or lose). settle71 is the single choke point (guarded by h._settled71), so this runs exactly once per raid. rotateTraderStock69() also save69()s. */
+        if (typeof HUSH69 !== "undefined" && typeof HUSH69.rotateTraderStock === "function"){ try { HUSH69.rotateTraderStock(); } catch(e){} }
         var kept = res ? res.kept : (won ? bp : []);
         var lost = res ? res.lost : (won ? [] : bp);
         /* ---- Blox win: +10 Coins once, first-extract badge. Same semantics
@@ -7865,7 +8289,7 @@
         var val = kept.reduce(function(s, it){ return s + (it.v || 0); }, 0);
         var mb = document.getElementById("hush69-modalBox");
         if (mb){
-          mb.innerHTML = "<div class=\"badge\">" + (won ? "Extraction successful" : "Raid failed") + "</div><h2 style=\"font-size:28px;margin:8px 0\">" + (won ? "You got out alive." : "You didn't make it out.") + "</h2><p style=\"color:var(--muted);line-height:1.6\">" + (reason || "") + " Kills: <b style=\"color:var(--ink)\">" + (h.kills || 0) + "</b> (car kills " + (h.carKills || 0) + ") • Loot brought out: <b style=\"color:var(--ink)\">" + kept.length + " items (" + val + "c value, now in your stash)</b>" + (won ? "" : " • Backpack loot lost: " + lost.length + " items. Your secure container (" + ((h.secure && h.secure.length) || 0) + " items) was kept.") + "</p><p style=\"font-size:13px;color:var(--muted)\">Sell stash loot in the Stash tab to earn credits, buy gear from Traders, and build your Hideout." + (won ? " Extraction counts as beating HUSH — +10 Coins on your first extraction." : "") + "</p><button class=\"btn\" id=\"hush69-modal-return\" style=\"width:100%\">RETURN TO HIDEOUT</button>";
+          mb.innerHTML = "<div class=\"badge\">" + (won ? "Extraction successful" : "Raid failed") + "</div><h2 style=\"font-size:28px;margin:8px 0\">" + (won ? "You got out alive." : "You didn't make it out.") + "</h2><p style=\"color:var(--muted);line-height:1.6\">" + (reason || "") + " Kills: <b style=\"color:var(--ink)\">" + (h.kills || 0) + "</b> (car kills " + (h.carKills || 0) + ") • Loot brought out: <b style=\"color:var(--ink)\">" + kept.length + " items (" + val + "c value, now in your stash)</b>" + (won ? "" : " • Backpack loot lost: " + lost.length + " items. Your secure container (" + ((h.secure && h.secure.length) || 0) + " items) was kept.") + ((res && res.overflow && res.overflow.length) ? " • " + res.overflow.length + " item(s) didn't fit in your stash — sort them out when you return." : "") + "</p><p style=\"font-size:13px;color:var(--muted)\">Sell stash loot in the Stash tab to earn credits, buy gear from Traders, and build your Hideout." + (won ? " Extraction counts as beating HUSH — +10 Coins on your first extraction." : "") + "</p><button class=\"btn\" id=\"hush69-modal-return\" style=\"width:100%\">RETURN TO HIDEOUT</button>";
           var rb = document.getElementById("hush69-modal-return");
           if (rb) rb.onclick = closeRaid71;
         }
@@ -7892,6 +8316,21 @@
         return settle71(false, reason || "You didn't make it out.");
       }
       function closeRaid71(){
+        /* .72 W2: pending stash overflow must be resolved before leaving;
+           showOverflow arms the exit on its own leave button, and this
+           call then proceeds. If showOverflow is unavailable, fall through
+           to the normal exit so the player is never stranded — the pending
+           items stay persisted and mount69 re-offers them. */
+        try {
+          if (typeof HUSH69 !== "undefined" && HUSH69 && typeof HUSH69.hasPendingOverflow === "function" && HUSH69.hasPendingOverflow()){
+            var armed71 = (typeof HUSH69.overflowExitArmed === "function") ? !!HUSH69.overflowExitArmed() : false;
+            if (!armed71){
+              if (typeof HUSH69.showOverflow === "function"){ HUSH69.showOverflow(null, true); return; }
+            } else if (typeof HUSH69.disarmOverflowExit === "function"){
+              HUSH69.disarmOverflowExit();
+            }
+          }
+        } catch(e){}
         var md = document.getElementById("hush69-modal");
         if (md) md.classList.remove("open");
         var ci = document.getElementById("chatInput");
@@ -7992,6 +8431,14 @@
         if (kc) kc.textContent = String(h.kills || 0);
         var cp = document.getElementById("hushCarPill");
         if (cp) cp.style.display = pl.inCar ? "inline-flex" : "none";
+        var mkBtn = document.getElementById("hushMedkitBtn");
+        if (mkBtn){
+          var mkN = (h.medkitBonus || 0);
+          try { if (typeof HUSH69 !== "undefined" && HUSH69.gear) mkN += (HUSH69.gear.medkits || 0); } catch(e){}
+          mkBtn.textContent = "✚ " + mkN;
+          mkBtn.disabled = !(mkN > 0);
+          if (!mkBtn._bound71){ mkBtn._bound71 = true; mkBtn.onclick = function(){ if (typeof HUSH71 !== "undefined" && typeof HUSH71.useMedkit === "function") HUSH71.useMedkit(); }; }
+        }
         h._mapT = (h._mapT || 0) + (dt || 0.016);
         if (h._mapT >= 0.15){ h._mapT = 0; drawMinimap71(); }
       }
@@ -8055,7 +8502,7 @@
         catch(e){}
         try { if (typeof S !== "undefined" && S.user && S.user.hush69 && S.user.hush69.gear) return S.user.hush69.gear; }
         catch(e){}
-        return { suppressor:false, rifle:false, armor:false, medkits:0, ammoBonus:0, carBoost:false, dmgBonus:0, stashBonus:0, hpBonus:0 };
+        return { suppressor:false, rifle:false, armor:false, medkits:0, ammoBonus:0, carBoost:false, dmgBonus:0, stashBonus:0, hpBonus:0, up:{stash:0,medbay:0,garage:0,bench:0,vault:0,armory:0} };
       }
       function now71(){
         return (typeof P !== "undefined" && P && isFinite(P.time)) ? P.time : 0;
@@ -8084,7 +8531,8 @@
         if (!H) return null;
         if (H.mag == null) H.mag = { 1:W4.pistolMag, 2:W4.rifleMag };
         if (H.magSize == null) H.magSize = { 1:W4.pistolMag, 2:W4.rifleMag };
-        if (H.ammo == null) H.ammo = { 1:48 + (gear71().ammoBonus || 0), 2:(gear71().rifle ? 18 : 0), 3:999 };
+        if (H.ammo == null){ var gE71 = gear71(); var aE71 = (gE71.up && typeof gE71.up.armory === "number") ? gE71.up.armory : 0; H.ammo = { 1:48 + (gE71.ammoBonus || 0) + 24 * aE71, 2:(gE71.rifle ? 18 : 0), 3:999 }; }
+        if (H.medkitBonus == null){ var gM71 = gear71(); H.medkitBonus = (gM71.up && typeof gM71.up.armory === "number") ? gM71.up.armory : 0; }
         if (H.weapon == null) H.weapon = 1;
         if (H.cool == null) H.cool = 0;
         if (H.reloading == null) H.reloading = 0;
@@ -8100,9 +8548,11 @@
       function initCombat71(H){
         if (!H) return null;
         var g = gear71();
+        var arm71 = (g.up && typeof g.up.armory === "number") ? g.up.armory : 0;
         H.mag = { 1:W4.pistolMag, 2:W4.rifleMag };
         H.magSize = { 1:W4.pistolMag, 2:W4.rifleMag };
-        H.ammo = { 1:48 + (g.ammoBonus || 0), 2:(g.rifle ? 18 : 0), 3:999 };
+        H.ammo = { 1:48 + (g.ammoBonus || 0) + 24 * arm71, 2:(g.rifle ? 18 : 0), 3:999 };
+        H.medkitBonus = arm71;
         H.weapon = 1;
         H.cool = 0; H.reloading = 0; H.firing = false;
         H.knifeCd = 0; H.knifeKills = 0;
@@ -8324,12 +8774,15 @@
         var pl = H.player;
         if (!pl) return false;
         var g = gear71();
-        if ((g.medkits || 0) <= 0){ toast71("No medkits"); return false; }
         if (pl.hp == null || pl.maxhp == null) return false;
         if (pl.hp >= pl.maxhp){ toast71("HP already full"); return false; }
-        g.medkits--;
+        if (H.medkitBonus == null){ H.medkitBonus = (g.up && typeof g.up.armory === "number") ? g.up.armory : 0; }
+        var usedBonus71 = false;
+        if ((H.medkitBonus || 0) > 0){ H.medkitBonus--; usedBonus71 = true; }
+        else if ((g.medkits || 0) > 0){ g.medkits--; }
+        else { toast71("No medkits"); return false; }
         pl.hp = Math.min(pl.maxhp, pl.hp + W4.medkitHeal);
-        try { if (typeof HUSH69 !== "undefined" && HUSH69 && typeof HUSH69.save === "function") HUSH69.save(); } catch(e){}
+        if (!usedBonus71){ try { if (typeof HUSH69 !== "undefined" && HUSH69 && typeof HUSH69.save === "function") HUSH69.save(); } catch(e){} }
         toast71("✚ +45 HP");
         return true;
       }
@@ -8615,8 +9068,14 @@
           var def = ZTYPES71[type];
           var x = 0, z = 0, ok = false;
           for (var t = 0; t < 200; t++){
-            x = 2 + Math.random() * (MAP_HALF_X71 * 2 - 4);
-            z = 2 + Math.random() * (MAP_HALF_Z71 * 2 - 4);
+            if (i < 4){ /* .72 F3: the first 4 infected spawn in a 14–28 stud ring around the player spawn, so the raid has contact in the first minute instead of 26 zombies scattered over 130x95 (live: 0 met in 3 raids, and only ~1–5 of 26 land within 30 studs by chance). Clamped into bounds; the <12 / wall / flare checks below still apply. */
+              var ang71 = Math.random() * Math.PI * 2, rad71 = 14 + Math.random() * 14;
+              x = Math.max(2, Math.min(MAP_HALF_X71 * 2 - 2, sx0 + Math.cos(ang71) * rad71));
+              z = Math.max(2, Math.min(MAP_HALF_Z71 * 2 - 4, sz0 + Math.sin(ang71) * rad71));
+            } else {
+              x = 2 + Math.random() * (MAP_HALF_X71 * 2 - 4);
+              z = 2 + Math.random() * (MAP_HALF_Z71 * 2 - 4);
+            }
             if (zombieBlocked71(x, z, def.radius + 0.3, gy)) continue;
             if (Math.hypot(x - sx0, z - sz0) < 12) continue;
             if (flare && Math.hypot(x - flare.x, z - flare.z) < 6) continue;
@@ -8667,6 +9126,8 @@
           }
           h.kills = (h.kills || 0) + 1;
           if (byCar) h.carKills = (h.carKills || 0) + 1;
+          h.killsByType = h.killsByType || {};
+          h.killsByType[z.type] = (h.killsByType[z.type] || 0) + 1;
         }
         try { if (P && P.scene && z.mesh) P.scene.remove(z.mesh); } catch(e){}
         try { if (z.mesh) z.mesh.visible = false; } catch(e){}
@@ -9167,12 +9628,12 @@
         });
         var disc = new THREE.Mesh(
           new THREE.CylinderGeometry(layout.flare.r, layout.flare.r, 0.18, 24),
-          new THREE.MeshBasicMaterial({ color:0x2bff6e, transparent:true, opacity:0.45 }));
+          new THREE.MeshBasicMaterial({ color:0x2bff6e, transparent:true, opacity:0.45, fog:false }));
         disc.position.set(layout.flare.x, 0.09, layout.flare.z);
         g.add(disc);
         var beam = new THREE.Mesh(
           new THREE.CylinderGeometry(0.6, 1.0, 26, 12, 1, true),
-          new THREE.MeshBasicMaterial({ color:0x2bff6e, transparent:true, opacity:0.3 }));
+          new THREE.MeshBasicMaterial({ color:0x2bff6e, transparent:true, opacity:0.3, fog:false }));
         beam.position.set(layout.flare.x, 13, layout.flare.z);
         g.add(beam);
         flareFx71 = { beam:beam, disc:disc };
@@ -9324,6 +9785,16 @@
         toast("Got out of the car");
         return true;
       }
+      /* .72 F2: discrete drive step (D12b pattern, cf. stepOnce71). A W/S tap shorter than one rAF frame never reaches tickCars71 — keys[] is already false by the next frame — so 26 live taps moved the car 0 studs (VM: held W drives 0→20 and x 14→38 in 90 frames; 26 sub-frame taps move exactly 0). A tap now adds a +3 studs/s impulse in the tap direction (S reverses); tickCars71's normal coast-down carries it ~2 studs per tap (VM sim: 26 taps → 40.9 studs), and holding W still accelerates to maxF as before. A/D taps do nothing here: steering needs speed (tickCars71 zeroes it at a standstill). */
+      function carStepOnce71(code){
+        if (!P || !P.hush71 || !P.hush71.driving || !P.hush71.car || P.paused) return false;
+        var car = P.hush71.car;
+        if (typeof car.speed !== "number") car.speed = 0;
+        if (code === "KeyW" || code === "ArrowUp") car.speed = Math.min(car.speed + 3, CAR_MAX_SPEED71);
+        else if (code === "KeyS" || code === "ArrowDown") car.speed = Math.max(car.speed - 3, -CAR_MAX_REV71);
+        else return false;
+        return true;
+      }
       /* Master-tick sub-step (W2 calls this from HUSH71.tick, after
          tickLoot, before tickNoise). Owns E (enter/exit), WASD + joystick
          driving, wall slide, run-over and engine noise. Reads the engine
@@ -9348,8 +9819,11 @@
         var car = h.car;
         if (typeof car.y !== "number") car.y = P.py;
         if (typeof car.speed !== "number") car.speed = 0;
-        var boost = (typeof HUSH69 !== "undefined" && HUSH69.gear && HUSH69.gear.carBoost);
-        var maxF = boost ? 24 : CAR_MAX_SPEED71, acc = boost ? 17 : CAR_ACCEL71;
+        var gLv71 = 0;
+        try { if (typeof HUSH69 !== "undefined" && HUSH69.gear && HUSH69.gear.up && typeof HUSH69.gear.up.garage === "number") gLv71 = HUSH69.gear.up.garage; } catch(e){}
+        if (!(gLv71 >= 0)) gLv71 = 0; if (gLv71 > 3) gLv71 = 3;
+        var boost = gLv71 > 0;
+        var maxF = CAR_MAX_SPEED71 + 2 * gLv71, acc = CAR_ACCEL71 + 1.5 * gLv71;
         var fwd = 0, steer = 0;
         if (!typing){
           if (keys["KeyW"] || keys["ArrowUp"]) fwd += 1;
@@ -9397,7 +9871,9 @@
           if (Math.abs(dz) > 1e-9 && !carHitsWall71(car.x, car.z + dz, car.a, car.y)){ car.z = car.z + dz; moved71 = true; }
         }
         if (moved71) car.blocked71 = false;
+        else if (gLv71 > 0){ car.speed = car.speed * 0.25 * gLv71; car.blocked71 = false; /* .72 W1/W5 Garage "tougher": keeps 25% of speed per level on a wall hit instead of stopping dead, and stays free to push/slide along the wall */ }
         else { car.speed = 0; car.blocked71 = true; /* fully blocked — stop dead, never wedge */ }
+        h.driveDist = (h.driveDist || 0) + Math.abs(car.speed) * dt;
         /* Pin the player in the driver's seat — playLoop's avatar sync
            (after the per-mode updates) copies P.px/P.pz/P.py onto the mesh,
            and the driving guard zeroes on-foot f/s so moveAxis never
@@ -9438,7 +9914,7 @@
         emitNoise: emitNoise71, damageZombie: damageZombie71, killZombie: killZombie71,
         shootAt71: shootAt71, enterCar: enterCar71, exitCar: exitCar71,
         winRaid: winRaid71, loseRaid: loseRaid71,
-        toggleCrouch: toggleCrouch71, stepOnce71: stepOnce71,
+        toggleCrouch: toggleCrouch71, stepOnce71: stepOnce71, carStepOnce71: carStepOnce71,
         spawnSquad71: spawnSquad71, buildMap71: buildMap71, spawn71: spawn71,
         buildMap: buildMap71,
         cleanup: cleanup71,
@@ -9451,7 +9927,7 @@
         SECURE_CAP: SECURE_CAP, EXTRACT_DWELL: EXTRACT_DWELL, INTERACT_R: INTERACT_R,
         CAR_NEAR_R: CAR_NEAR_R, FLARE_R: FLARE_R, RAID_TIME: RAID_TIME,
         spawnCrates: spawnCrates71, spawnFlare: spawnFlare71,
-        nearestCrate: nearestCrate71, openCrate: openCrate71,
+        nearestCrate: nearestCrate71, openCrate: openCrate71, aimedCrate: aimedCrate71,
         closeRaid: closeRaid71, drawMinimap: drawMinimap71, onETap: onETap71,
         SCALE_PX: SCALE_PX71, WORLD: WORLD71, CAR: CAR71,
         get MAPS(){ return maps71(); },
@@ -9492,6 +9968,7 @@
         if (layout71.cars) H.cars = layout71.cars;
         if (layout71.crates) H.crates = layout71.crates;
         if (layout71.colliders && P.colliders) P.colliders.push.apply(P.colliders, layout71.colliders);
+        if (layout71.parts && P.parts) P.parts.push.apply(P.parts, layout71.parts); /* .72 F4: camFree53 / segClear58 / fadeOccluders49 all read P.parts — without this they validate against an empty world in HUSH (VM: camFree53 returned true INSIDE a building), so the resolver could park the lens inside solid geometry (black screen). Colliders alone only feed the march (camBlocked46). */
       }
       var sp = null;
       if (typeof HUSH71.spawn71 === "function"){ try { var s71 = HUSH71.spawn71(); if (s71 && typeof s71.x === "number" && typeof s71.z === "number") sp = s71; } catch(e){} }
@@ -9502,6 +9979,8 @@
       P.botHome = { x: sp.x, y: sp.y, z: sp.z };
       H.player.x = sp.x; H.player.y = sp.y; H.player.z = sp.z;
       HUSH71.spawnSquad71(scene, sp);
+      /* .72 F3: spawn the infected. spawnZombies71 was defined + exported but NEVER called anywhere (2 occurrences in the whole file: def + export), so h.zombies stayed [] and 3 live raids met zero infected despite DEAFENING noise. Called here, after buildMap71 (P.colliders + P.scene exist for its wall/placement checks), before the first frame. */
+      if (typeof HUSH71.spawnZombies === "function"){ try { HUSH71.spawnZombies(H.map, H.diff); } catch(e){} }
     }
     /* .71 W2: leavePlay hook (called from leavePlay, E13a). exitToBlox does
        the HUSH69-side teardown (deactivates its key handlers so they can
@@ -11418,6 +11897,28 @@ function resetTradeState67(){
   TRADE67.primed = { to: false, from: false };
   TRADE67.loaded = false;
 }
+    /* .72 F9: per-account search/filter state lives in module-level vars
+       and plain DOM inputs (the views are only hidden on sign-out, never
+       rebuilt), so it survived sign-out/sign-in and the next account
+       inherited the previous account's Friends searches, directory search
+       and inventory search/sort/category. Reset it at every account
+       boundary — the same four call sites as resetTradeState67 (.70 D10)
+       — so a fresh account always starts with empty searches and the
+       default filters. Game-catalog search (home/discover/games) is NOT
+       cleared: it filters the same public list for every account. */
+    function clearSearchState72(){
+      var fsi = $("friendSearchInput"); if (fsi) fsi.value = "";
+      var frb = $("friendResults"); if (frb) frb.innerHTML = "";
+      var dsi = $("dirSearchInput69"); if (dsi) dsi.value = "";
+      var dl = $("dirList69"); if (dl) dl.innerHTML = "";
+      var dn = $("dirNote69"); if (dn) dn.textContent = "";
+      if (typeof DIR69 !== "undefined" && DIR69){ DIR69.mode = "browse"; DIR69.q = ""; DIR69.entries = []; DIR69.lastDoc = null; DIR69.hasMore = true; DIR69.capped = false; DIR69.failed = false; DIR69.loaded = false; }
+      INV_Q70 = ""; INV_SORT70 = "name";
+      if (typeof S !== "undefined" && S) S.ptab = "passes";
+      if (typeof cardInvTab36 !== "undefined") cardInvTab36 = "all";
+      if (typeof botInvTab36 !== "undefined") botInvTab36 = "all";
+      var is70 = $("invSearch70"); if (is70) is70.value = "";
+    }
 var TRADE67_NEVER = ["none", "smile", "classic", "default", "inv-knife", "inv-axe"]; /* "none"/defaults can never be traded; inv-knife/inv-axe are re-seeded by ensureShopFields, so trading them would duplicate them */
 function tradeFindIn67(list, id){
   if (!Array.isArray(list)) return null;
@@ -12236,6 +12737,14 @@ function onTradeSnapshot67(snap, meIsSender){
   TRADE67.primed[key] = true;
   var docs = snap.docs.map(function(d){ var x = d.data(); x.id = d.id; return x; }).filter(function(t){ return Array.isArray(t.offerItems); });
   docs.forEach(function(t){ tradeDocSeen67(t, meIsSender); });
+  docs.forEach(function(t){
+    /* .72 F5: a trade already "completed" when this listener first attaches never produces a "modified" change, so the live-transition notification below never fires for it — and a transiently failed write is never retried. Write it here on EVERY snapshot instead: the deterministic doc id + NOTIFY_SEEN70 make it exactly-once. The toast stays live-transition-only, so sign-in never spams toasts. */
+    if (t.status === "completed" && typeof writeNotify70 === "function"){
+      writeNotify70("trade_complete", t.id, "trade_completed", "Trade complete",
+        "Your trade with " + (meIsSender ? (t.toName || "a player") : (t.fromName || "a player")) + " is complete.",
+        "trading", t.id);
+    }
+  });
   if (meIsSender) TRADE67.outgoing = docs; else TRADE67.incoming = docs;
   TRADE67.loaded = true;
   expireOldTrades67(docs);
@@ -12406,11 +12915,11 @@ function reassignGuestTrades67(u){
       var qStreak = FB.db.collection("profiles").orderBy("dailyStreak", "desc").limit(10).get();
       Promise.all([qCoins, qEarned, qBeaten, qCreator, qStreak]).then(function(snaps){
         var byCoins = [];
-        (snaps[0].docs || []).forEach(function(d){ var dd = d.data() || {}; if (typeof dd.coins === "number") byCoins.push({ name: dd.username || "player", val: fmtCoins(dd.coins) + (dd.coins === 1 ? " Coin" : " Coins") }); });
+        (snaps[0].docs || []).forEach(function(d){ var dd = d.data() || {}; if (typeof dd.coins === "number") byCoins.push({ name: dd.username || "player", val: fmtProfileCoins70(dd.coins) + (dd.coins === 1 ? " Coin" : " Coins") }); });
         byCoins = byCoins.slice(0, 10);
         function top(snap, field, suffix){
           var out = [];
-          (snap.docs || []).forEach(function(d){ var dd = d.data() || {}; var v = dd[field] || 0; var suf = suffix; if (suffix === " Coins earned") suf = (v === 1 ? " Coin earned" : " Coins earned"); else if (suffix === " beaten") suf = (v === 1 ? " game beaten" : " games beaten"); out.push({ name: dd.username || "player", val: fmtCoins(v) + suf }); });
+          (snap.docs || []).forEach(function(d){ var dd = d.data() || {}; var v = dd[field] || 0; var suf = suffix; if (suffix === " Coins earned") suf = (v === 1 ? " Coin earned" : " Coins earned"); else if (suffix === " beaten") suf = (v === 1 ? " game beaten" : " games beaten"); out.push({ name: dd.username || "player", val: fmtProfileCoins70(v) + suf }); });
           return out;
         }
         LB62_CACHE = { byCoins: byCoins, byEarned: top(snaps[1], "lifetimeEarned", " Coins earned"), byBeaten: top(snaps[2], "gamesBeaten", " beaten"), byCreator: top(snaps[3], "creatorEarned", " Coins earned"), byStreak: top(snaps[4], "dailyStreak", " day streak") };
@@ -12976,13 +13485,13 @@ function reassignGuestTrades67(u){
         .then(function(snap){ return !snap.empty; });
     }
     function uniqueUsername(base){
-      base = (base || "player").replace(/[^a-zA-Z0-9_ ]/g, "").trim().slice(0, 13) || "player";
+      base = (base || "player").replace(/[^a-zA-Z0-9_ ]/g, "").trim().slice(0, 16) || "player";
       if (base.length < 3) base = base + "_blox";
       var candidate = base, n = 1;
       function tryNext(){
         return usernameTaken(candidate).then(function(taken){
           if (!taken) return candidate;
-          n++; candidate = base + n;
+          n++; candidate = base.slice(0, 16 - String(n).length) + n;
           return tryNext();
         });
       }
@@ -13062,8 +13571,7 @@ function reassignGuestTrades67(u){
             return FB.auth.createUserWithEmailAndPassword(email, pass)
               .then(function(cred){ return createProfileFor(cred.user, name); })
               .then(function(){ toast("Welcome to Blox, " + name + "! You got " + fmtCoins(startingCoins()) + " Coins and your own starter place — find it under Create."); waitForLogin70(); });
-          }).catch(function(ex){ setAuthBusy70(false); err.textContent = authErrText(ex); })
-            .then(function(){ PENDING_USERNAME = null; });
+          }).catch(function(ex){ setAuthBusy70(false); err.textContent = authErrText(ex); PENDING_USERNAME = null; });
         } else {
           FB.auth.signInWithEmailAndPassword(email, pass)
             .then(function(){ waitForLogin70(); })
@@ -13532,6 +14040,7 @@ function reassignGuestTrades67(u){
       /* .52: deleted — starting the fake bot buyer at sign-in (startBotBuyer is a stub now, O16). */
       S.user = u;
       resetTradeState67(); /* .70 D10: never show the previous account's "Trading with …" form */
+      clearSearchState72(); /* .72 F9: a fresh sign-in starts with empty searches + default filters */
       applyTheme70(); /* .70 W3: the signed-in profile's theme applies on sign-in */
       noteOwnerName(u);
       S.browsing = false;
@@ -13647,6 +14156,7 @@ function reassignGuestTrades67(u){
       pruneDeletedGamePasses(u);
       S.user = u;
       resetTradeState67(); /* .70 D10: a guest session starts with an empty trade composer */
+      clearSearchState72(); /* .72 F9: a guest session starts with empty searches + default filters */
       S.browsing = false;
       seedCustomItems();
       syncTopBar();
@@ -13689,6 +14199,7 @@ function reassignGuestTrades67(u){
       saveGuestNow();
       detachListeners();
       resetTradeState67(); /* .70 D10: the next account starts with an empty trade composer */
+      clearSearchState72(); /* .72 F9: the next account starts with empty searches + default filters */
       S.user = null; S.browsing = false;
       syncTopBar();
       show("auth");
@@ -13699,6 +14210,144 @@ function reassignGuestTrades67(u){
       var out = Array.isArray(arr) ? arr.slice() : [];
       (Array.isArray(extra) ? extra : []).forEach(function(x){ if (out.indexOf(x) < 0) out.push(x); });
       return out;
+    }
+    /* .72 W4/W6: field-level HUSH merge (replaces the all-or-nothing .71
+       line). Mirrors mergeSaveDataInto: credits ADD (MAX on a self-import,
+       exactly like coins — a Save Code import of your own code must not
+       double your credits), stash/secure union by (n+i+v) with cap-aware
+       auto-sell, gear union, jobs per-id, counters max. Union/max fields
+       are idempotent; the credits ADD is single-use by construction (the
+       guest save is wiped after a confirmed save, same as coins). Never
+       wipes account progress: the account state is the base everywhere. */
+    function mergeHush69(u, g, opts71){
+      if (!u || !g) return;
+      var def = defaultHush69();
+      if (!u.hush69 || typeof u.hush69 !== "object"){ u.hush69 = JSON.parse(JSON.stringify(def)); }
+      if (!g.hush69 || typeof g.hush69 !== "object") return;
+      var uh = u.hush69, gh = g.hush69;
+      function stripNewHush69(h){
+        if (!h || typeof h !== "object") return h;
+        var c = {};
+        Object.keys(h).forEach(function(k){ if (k !== "dailyJobs" && k !== "traderStock" && k !== "_mergeOverflow") c[k] = h[k]; });
+        return c;
+      }
+      var uIsDefault69 = false;
+      try { uIsDefault69 = JSON.stringify(stripNewHush69(uh)) === JSON.stringify(stripNewHush69(def)); } catch(e){ uIsDefault69 = false; }
+      function itemKey69(it){ return (it && it.n ? String(it.n) : "") + "|" + (it && it.i ? String(it.i) : "") + "|" + ((it && typeof it.v === "number") ? it.v : 0); }
+      function unionItems69(base, extra){
+        var out = Array.isArray(base) ? base.slice() : [];
+        var seen = {};
+        out.forEach(function(it){ seen[itemKey69(it)] = true; });
+        (Array.isArray(extra) ? extra : []).forEach(function(it){ var k = itemKey69(it); if (!seen[k]){ seen[k] = true; out.push(it); } });
+        return out;
+      }
+      var soldN69 = 0, soldV69 = 0;
+      function sellOverflow69(list){
+        list.forEach(function(it){ soldV69 += (it && typeof it.v === "number") ? it.v : 0; });
+        soldN69 += list.length;
+      }
+      function capKeep69(list, cap){
+        var ranked = list.map(function(it, ix){ return {it:it, ix:ix}; });
+        ranked.sort(function(a, b){ var dv = ((b.it && b.it.v) || 0) - ((a.it && a.it.v) || 0); return dv !== 0 ? dv : a.ix - b.ix; });
+        var keepIx = {};
+        ranked.slice(0, cap).forEach(function(e){ keepIx[e.ix] = true; });
+        var kept = [], over = [];
+        list.forEach(function(it, ix){ if (keepIx[ix]) kept.push(it); else over.push(it); });
+        return {kept:kept, over:over};
+      }
+      var dg = def.gear || {};
+      var ug = (uh.gear && typeof uh.gear === "object") ? uh.gear : {};
+      var gg = (gh.gear && typeof gh.gear === "object") ? gh.gear : {};
+      var mg = {};
+      Object.keys(dg).forEach(function(k){ mg[k] = (typeof ug[k] !== "undefined") ? ug[k] : dg[k]; });
+      Object.keys(ug).forEach(function(k){ if (typeof mg[k] === "undefined" && k !== "up") mg[k] = ug[k]; });
+      Object.keys(gg).forEach(function(k){
+        if (k === "up") return;
+        var gv = gg[k], uv = mg[k];
+        if (typeof gv === "boolean") mg[k] = !!uv || gv;
+        else if (typeof gv === "number") mg[k] = Math.max(typeof uv === "number" ? uv : 0, gv);
+        else if (typeof mg[k] === "undefined") mg[k] = gv;
+      });
+      var upTracks69 = ["stash", "medbay", "garage", "bench", "vault", "armory"];
+      var upSum69 = 0, hasUp69 = false;
+      if (gg.up && typeof gg.up === "object") hasUp69 = true;
+      if (ug.up && typeof ug.up === "object") hasUp69 = true;
+      if (hasUp69){
+        var mu = {};
+        upTracks69.forEach(function(t){
+          var a = (ug.up && typeof ug.up[t] === "number") ? ug.up[t] : 0;
+          var b = (gg.up && typeof gg.up[t] === "number") ? gg.up[t] : 0;
+          mu[t] = Math.max(a, b);
+          upSum69 += mu[t];
+        });
+        mg.up = mu;
+      }
+      uh.gear = mg;
+      if (hasUp69){ mg.stashBonus = 6 * mu.stash; mg.hpBonus = 25 * mu.medbay; mg.dmgBonus = 0.2 * mu.bench; mg.carBoost = mu.garage > 0; }
+      var uc69 = (typeof uh.credits === "number") ? uh.credits : 850;
+      var gc69 = (typeof gh.credits === "number") ? gh.credits : 0;
+      if (opts71 && opts71.selfImport71) uh.credits = Math.max(uc69, gc69);
+      else uh.credits = uc69 + gc69;
+      var stashCap69 = 18 + ((mg && typeof mg.stashBonus === "number") ? mg.stashBonus : 0);
+      var stash69 = unionItems69(uh.stash, gh.stash);
+      if (stash69.length > stashCap69){
+        var capped69 = capKeep69(stash69, stashCap69);
+        stash69 = capped69.kept;
+        sellOverflow69(capped69.over);
+      }
+      uh.stash = stash69;
+      var vaultLv69 = (mg.up && typeof mg.up.vault === "number") ? mg.up.vault : 0;
+      var secureCap69 = 4 + 2 * vaultLv69;
+      var secure69 = unionItems69(uh.secure, gh.secure);
+      if (secure69.length > secureCap69){
+        var sCapped69 = capKeep69(secure69, secureCap69);
+        secure69 = sCapped69.kept;
+        sCapped69.over.sort(function(a, b){ return ((b && b.v) || 0) - ((a && a.v) || 0); });
+        sCapped69.over.forEach(function(it){
+          if (stash69.length < stashCap69) stash69.push(it);
+          else sellOverflow69([it]);
+        });
+        uh.stash = stash69;
+      }
+      uh.secure = secure69;
+      uh.pendingOverflow72 = unionItems69(uh.pendingOverflow72, gh.pendingOverflow72);
+      function mergeJobList69(base, extra){
+        var out = (Array.isArray(base) ? base : []).map(function(j){ return Object.assign({}, j); });
+        (Array.isArray(extra) ? extra : []).forEach(function(gj){
+          if (!gj || typeof gj.id !== "string") return;
+          var hit = null;
+          out.forEach(function(oj){ if (oj.id === gj.id) hit = oj; });
+          if (hit){
+            hit.prog = Math.max(typeof hit.prog === "number" ? hit.prog : 0, typeof gj.prog === "number" ? gj.prog : 0);
+            hit.done = !!(hit.done || gj.done);
+            hit.claimed = !!(hit.claimed || gj.claimed);
+          } else {
+            out.push(Object.assign({}, gj));
+          }
+        });
+        return out;
+      }
+      uh.jobs = mergeJobList69(uh.jobs, gh.jobs);
+      var uDaily69 = (uh.dailyJobs && typeof uh.dailyJobs === "object" && typeof uh.dailyJobs.date === "string") ? uh.dailyJobs : {date:"", jobs:[]};
+      var gDaily69 = (gh.dailyJobs && typeof gh.dailyJobs === "object" && typeof gh.dailyJobs.date === "string") ? gh.dailyJobs : {date:"", jobs:[]};
+      if (gDaily69.date > uDaily69.date) uh.dailyJobs = {date:gDaily69.date, jobs:(gDaily69.jobs || []).map(function(j){ return Object.assign({}, j); })};
+      else if (gDaily69.date === uDaily69.date && gDaily69.date !== "") uh.dailyJobs = {date:uDaily69.date, jobs:mergeJobList69(uDaily69.jobs, gDaily69.jobs)};
+      ["raids", "extracts", "killsTotal", "lootTotal"].forEach(function(k){
+        uh[k] = Math.max(typeof uh[k] === "number" ? uh[k] : 0, typeof gh[k] === "number" ? gh[k] : 0);
+      });
+      uh.hideoutLv = Math.max(upSum69, typeof uh.hideoutLv === "number" ? uh.hideoutLv : 0, typeof gh.hideoutLv === "number" ? gh.hideoutLv : 0);
+      if (uIsDefault69){
+        if (typeof gh.selectedMap === "string" && gh.selectedMap) uh.selectedMap = gh.selectedMap;
+        if (typeof gh.difficulty === "string" && gh.difficulty) uh.difficulty = gh.difficulty;
+        if (typeof gh.squadMode === "boolean") uh.squadMode = gh.squadMode;
+      }
+      if (typeof gh.traderStock !== "undefined" && (typeof uh.traderStock === "undefined" || uh.traderStock === null)) uh.traderStock = gh.traderStock;
+      if (soldV69 > 0) uh.credits = (typeof uh.credits === "number" ? uh.credits : 0) + soldV69;
+      if (soldN69 > 0){
+        var prev69 = (uh._mergeOverflow && typeof uh._mergeOverflow === "object") ? uh._mergeOverflow : null;
+        uh._mergeOverflow = {n:((prev69 && prev69.n) || 0) + soldN69, v:((prev69 && prev69.v) || 0) + soldV69};
+      }
+      Object.keys(def).forEach(function(k){ if (typeof uh[k] === "undefined") uh[k] = JSON.parse(JSON.stringify(def[k])); });
     }
     function mergeSaveDataInto(u, data, opts71){
       if (!u || !data || !data.profile || typeof data.profile.coins !== "number") return null;
@@ -13833,7 +14482,7 @@ function reassignGuestTrades67(u){
       try {
         if (JSON.stringify(u.bloxburg) === JSON.stringify(defaultBloxburg()) && JSON.stringify(g.bloxburg) !== JSON.stringify(defaultBloxburg())) u.bloxburg = g.bloxburg;
         if (JSON.stringify(u.stealEgg) === JSON.stringify(defaultStealEgg()) && JSON.stringify(g.stealEgg) !== JSON.stringify(defaultStealEgg())) u.stealEgg = g.stealEgg;
-        if (JSON.stringify(u.hush69) === JSON.stringify(defaultHush69()) && JSON.stringify(g.hush69) !== JSON.stringify(defaultHush69())) u.hush69 = g.hush69;
+        mergeHush69(u, g, opts71);
         u.garden = gardenMerge(u.garden, g.garden); /* .52: Sheckles keep the best, seeds add, gear/pets union, fuller garden wins */
       } catch(e){}
       /* .29: a merged save can carry passes for the 50 deleted games (the
@@ -14254,6 +14903,7 @@ function reassignGuestTrades67(u){
       detachListeners();
       hideToast(); /* .70 D7: no toast from the old session may greet the login page */
       resetTradeState67(); /* .70 D10: the next account starts with an empty trade composer */
+      clearSearchState72(); /* .72 F9: the next account starts with empty searches + default filters */
       S.user = null; $("authPass").value = "";
       if (FB.ok) FB.auth.signOut().catch(function(){});
       syncTopBar();
@@ -14652,6 +15302,7 @@ function reassignGuestTrades67(u){
       if (!S.user.gameStats[gameId]) S.user.gameStats[gameId] = {};
       var st = S.user.gameStats[gameId];
       if (add) { st[key] = (st[key] || 0) + add; if (key === "plays"){ delete LB_PERGAME65_CACHE[gameId]; DETAIL65_FETCHED65.perGame = ""; } saveProfile(); }
+      if (add && typeof deriveNotifications70 === "function") deriveNotifications70(); /* .72 F5: game progress just changed (play/beat/win) — re-derive now so a newly completed achievement (e.g. First Steps) notifies promptly instead of waiting for the 60 s poll or the next sign-in */
       return st[key] || 0;
     }
     /* .62 W3: recency for Continue Playing / Recently Played. Written on
@@ -16262,7 +16913,13 @@ function reassignGuestTrades67(u){
        a sextillion keep fmtCoins exactly. */
     function fmtProfileCoins70(n){
       var v = Number(n) || 0;
-      if (Math.abs(v) >= 1e21) return v.toExponential(1);
+      if (Math.abs(v) >= 1e21){
+        /* .72 F6: toExponential(1) printed raw "5.0e+66" on the Beat-this-game board — render the exponent as a human-readable superscript instead ("5.0 × 10⁶⁶"). Same 1-decimal precision, no invented suffixes, fmtCoins untouched. */
+        var parts72 = v.toExponential(1).split("e");
+        var sup72 = { "-": "⁻", "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹" };
+        var exp72 = String(parts72[1] || "").replace(/[+\-0-9]/g, function(c){ return sup72[c] || ""; });
+        return parts72[0] + " × 10" + exp72;
+      }
       return fmtCoins(v);
     }
     function renderProfile(){
@@ -16544,6 +17201,12 @@ function reassignGuestTrades67(u){
         noteOwnerName(S.user); /* the owner's badges/Admin/top-up key off his account ID, so they follow the new name on their own */
         S.user.places.forEach(function(p){ if (p.author) p.author = name; });
         return saveProfileNow().then(function(){
+          /* .72 F8: the rename must reach every current-name consumer now —
+             the directory's cached rows + the profile cache — and re-render
+             the directory, so it never shows the pre-rename name. */
+          if (FRIEND_PROFILES[S.user.uid]) FRIEND_PROFILES[S.user.uid].username = name;
+          DIR69.entries.forEach(function(x){ if (x.uid === S.user.uid) x.name = name; });
+          if (DIR69.loaded) renderDir69();
           syncTopBar();
           toast("Username saved — you're now " + name + ".");
           renderProfile();
@@ -23495,6 +24158,7 @@ function renderDevMarketPage69(){
       }
       if (P.hush71 && !P.paused && !e.repeat && typeof HUSH71 !== "undefined"){
         if (e.code === "KeyC") HUSH71.toggleCrouch(); /* .71 W2: C toggles crouch — the engine has no crouch (walk 8 / sprint 12.5 only). */
+        else if ((e.code === "KeyW" || e.code === "KeyS" || e.code === "ArrowUp" || e.code === "ArrowDown") && P.hush71.driving && typeof HUSH71.carStepOnce71 === "function") HUSH71.carStepOnce71(e.code); /* .72 F2: W/S tap while driving impulses the car — the on-foot stepOnce71 below returns early in a car, so taps never reached tickCars71. */
         else if ((e.code === "KeyW" || e.code === "KeyA" || e.code === "KeyS" || e.code === "KeyD" || e.code === "ArrowUp" || e.code === "ArrowDown" || e.code === "ArrowLeft" || e.code === "ArrowRight") && P.hush71.player && !P.hush71.player.inCar) HUSH71.stepOnce71(e.code); /* .71 W2: D12b port — a tap shorter than one rAF frame must still move the player one frame's worth (the engine has no key buffer; verified §0.1). */
       }
       if (e.code === "KeyF" && !P.paused && !e.repeat){ if (P.nights) nightsAttack(); else if (P.blade) bladeBlock(); else useGear(); } /* .47: F is the attack swing in 99 Nights; .48: F blocks in Blade Ball */
@@ -24464,7 +25128,7 @@ function renderDevMarketPage69(){
         if (P && P.arena && !P.paused){ P.arena.firing = true; if (P.arena.cool <= 0) tryShoot(); }
         if (P && P.mm && !P.paused && e.pointerType === "mouse"){ P.mm.firing = true; mmAttack(); }
         if (P && P.rivals && !P.paused && e.pointerType === "mouse"){ P.rivals.firing = true; if (P.rivals.cool <= 0) rivalsTryShoot(); }
-        if (P && P.hush71 && !P.paused && e.pointerType === "mouse" && typeof HUSH71 !== "undefined"){ P.hush71.firing = true; HUSH71.tryShoot(); }
+        if (P && P.hush71 && !P.paused && e.pointerType === "mouse" && typeof HUSH71 !== "undefined"){ P.hush71._shootArm71 = true; } /* .72 F4: arm, don't fire — a drag-orbit starts with the same pointerdown as a shot; firing here + tickCombat71's hold-fire shot 11x in one drag (raid 2 ended 0/0 ammo). The shot fires on a clean pointerup (below) only. */
         /* .50: REMOVED the .48 canvas-click block — every look-drag (the
            way you turn the camera) fired bladeBlock(), which set
            blockCd = 0.9 and started a 0.55s window that decayed before
@@ -24493,8 +25157,10 @@ function renderDevMarketPage69(){
       canvas.onpointermove = function(e){
         if (dragId !== e.pointerId || !P || P.pointerLocked) return;
         tapMoved = Math.max(tapMoved, Math.hypot(e.clientX - tapX, e.clientY - tapY));
+        if (P && P.hush71 && tapMoved > 6) P.hush71._shootArm71 = false; /* .72 F4: a drag past the click threshold (6px, the engine's own click definition) disarms the shot — dragging the camera must never fire. */
         P.yaw -= (e.clientX - lx) * 0.005;
         P.pitch = Math.max(-0.9, Math.min(1.2, P.pitch + (e.clientY - ly) * 0.004));
+        if (P && P.hush71) P.pitch = Math.max(-0.45, Math.min(0.85, P.pitch)); /* .72 F4: HUSH drags only — the global clamp allows 1.2 (69 deg top-down) and -0.9 (ankle-height lens); in HUSH's narrow streets the resolver then falls back to the py+5 steep overhead and the view goes top-down/black until the player walks. */
         lx = e.clientX; ly = e.clientY;
       };
       canvas.onpointerup = canvas.onpointercancel = function(e){
@@ -24503,6 +25169,14 @@ function renderDevMarketPage69(){
         if (P && P.mm) P.mm.firing = false;
         if (P && P.rivals) P.rivals.firing = false;
         if (P && P.hush71) P.hush71.firing = false;
+        if (P && P.hush71 && !P.paused && P.hush71._shootArm71 && (e.pointerType === "mouse" ? e.button === 0 : true) &&
+            performance.now() - tapT < 350 && tapMoved < 6 && typeof HUSH71 !== "undefined"){ /* .72 F4: clean click (not a drag) — the shot fires here, once, instead of on pointerdown. Loot wins over shooting when a crate is in range (F1 click-to-loot). */
+          P.hush71._shootArm71 = false;
+          var _nc71 = (!P.hush71.player || !P.hush71.player.inCar) && typeof HUSH71.nearestCrate === "function" ? HUSH71.nearestCrate() : null;
+          if (_nc71 && typeof HUSH71.openCrate === "function") HUSH71.openCrate(_nc71);
+          else if (typeof HUSH71.tryShoot === "function") HUSH71.tryShoot();
+        }
+        if (P && P.hush71) P.hush71._shootArm71 = false;
         if (P && P.dad){ P.dad.clickHeld = false; P.dad.clickJob = null; }
         if (P && P.nights){ P.nights.clickHeld = false; P.nights.clickTarget = null; }
         /* .23: a quick click/tap that wasn't a camera drag uses your gear —
@@ -27723,7 +28397,7 @@ function renderDevMarketPage69(){
       { id:"car",       name:"Fix the Car",         icon:"🚗", short:"Car",       x:26.8,  z:-6,    work:7, approval:70, expire:80 },
       { id:"leak",      name:"Fix the Leak",        icon:"🔧", short:"Leak",      x:-6,    z:-30.9, work:5, approval:50, expire:60 },
       { id:"birdhouse", name:"Build a Birdhouse",   icon:"🐦", short:"Birdhouse", x:-18.6, z:4,     work:8, approval:80, expire:90 },
-      { id:"grill",     name:"Grill the Burgers",   icon:"🍔", short:"Grill",     x:7,     z:-9.5,  work:5, approval:55, expire:65 },
+      { id:"grill",     name:"Grill the Burgers",   icon:"🍔", short:"Grill",     x:11.5,  z:-9.5,  work:5, approval:55, expire:65 }, /* .72 F10: grill prop moved to x 11.5 in .53 — the old def sat 4.5 studs off it, so E failed at the grill from every side but a west-face approach */
       { id:"fence",     name:"Mend the Fence",      icon:"🪵", short:"Fence",     x:-14,   z:36.6,  work:6, approval:60, expire:75 },
       { id:"weeds",     name:"Weed the Garden",     icon:"🌿", short:"Weeds",     x:-30,   z:14,    work:5, approval:45, expire:60 },
       /* .46: the three indoor jobs — same system, inside the house */
@@ -27779,6 +28453,17 @@ function renderDevMarketPage69(){
       });
       return best;
     }
+    /* .72 F10: nearest job SPOT (any of the 11 defs), live job or not —
+       the "no job here" prompt below needs it. Same 3.5-stud radius as
+       dadNearestJob, so the prompt and the E range always agree. */
+    function dadNearestSpot46(r){
+      var best = null, bestD = r * r;
+      DAD_JOBS.forEach(function(def){
+        var dx = P.px - def.x, dz = P.pz - def.z, d = dx * dx + dz * dz;
+        if (d < bestD){ bestD = d; best = def; }
+      });
+      return best;
+    }
     function dadSpawnJob(){
       var D = P.dad; if (!D || D.jobs.length >= 3) return;
       var free = DAD_JOBS.filter(function(d){ return !D.jobs.some(function(j){ return j.def.id === d.id; }); });
@@ -27808,6 +28493,7 @@ function renderDevMarketPage69(){
       var job46 = { def: def, timeLeft: def.expire, prog: 0, grp: grp, ring: ring, timerRing: tring, phase: Math.random() * 7, touched: false, prompt: prm, hitMesh: hit };
       hit.userData.dadJob = job46;
       D.jobs.push(job46);
+      if (D.spotMarks && D.spotMarks[def.id]) D.spotMarks[def.id].visible = false; /* .72 F10: the live job's own label is up — hide the spot's permanent label so the name never prints twice */
       chatSys("🧔 Dad wants: " + def.icon + " " + def.name + " — " + def.expire + "s on the clock!");
       /* .54 W2: a new job is on the board — bots react to the ask. */
       botEvent54("dad", "jobSpawn", { job: def.name, short: def.short, expire: def.expire });
@@ -27828,6 +28514,7 @@ function renderDevMarketPage69(){
     }
     function dadRemoveJob(job){
       var D = P.dad; if (!D) return;
+      if (D.spotMarks && D.spotMarks[job.def.id]) D.spotMarks[job.def.id].visible = true; /* .72 F10: job gone — its spot marker label comes back */
       var i = D.jobs.indexOf(job); if (i >= 0) D.jobs.splice(i, 1);
       if (job.grp && P.scene) P.scene.remove(job.grp);
       if (D.workTarget === job) D.workTarget = null;
@@ -28093,6 +28780,26 @@ function renderDevMarketPage69(){
       });
       dadSetMood(true);
       bots.forEach(function(b){ D.botApproval[b.def.name] = 0; b.dadJob = null; b.dadWp = null; b.y = 1; });
+      /* .72 F10: a permanent marker on EVERY job spot — the .71 play-test
+         walked to the grill / mower with no job active there, saw no marker
+         and no prompt, and E silently did nothing (only 2-3 of 11 jobs are
+         live at once). A slim gold beam + dim ground ring + fixed-size label
+         mark each spot for good; the live job's own ring / label / "Hold E"
+         prompt ride on top. The spot label hides while its job is live (see
+         dadSpawnJob / dadRemoveJob) so the name never prints twice. */
+      D.spotMarks = {};
+      DAD_JOBS.forEach(function(def){
+        var mk = new THREE.Group(); mk.position.set(def.x, 0, def.z);
+        var beam = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 3.4, 8),
+          new THREE.MeshBasicMaterial({ color: 0xffd34d, transparent: true, opacity: 0.5, depthWrite: false }));
+        beam.position.y = 2.7; mk.add(beam);
+        var sring = new THREE.Mesh(new THREE.RingGeometry(1.9, 2.15, 40),
+          new THREE.MeshBasicMaterial({ color: 0xffd34d, transparent: true, opacity: 0.28, side: THREE.DoubleSide, depthWrite: false }));
+        sring.rotation.x = -Math.PI / 2; sring.position.y = 1.12; mk.add(sring);
+        var slab = labelSprite(def.icon + " " + def.short, null, true); slab.position.y = 4.4; mk.add(slab);
+        scene.add(mk);
+        D.spotMarks[def.id] = slab;
+      });
       dadSpawnJob(); dadSpawnJob();
       renderDadBoard(); renderDadJobs(); renderDadHud();
       dadSay("Hmph. Let's see you do something besides staring at that screen today.");
@@ -28188,7 +28895,10 @@ function renderDevMarketPage69(){
         if (target46.prog >= 1){ D.workToggle = false; dadCompleteJob(target46, null); }
       }
       /* .46: the prompts — a gold HUD banner + the station's floating
-         label — whenever the player is near a job and not already working */
+         label — whenever the player is near a job and not already working.
+         .72 F10: near a spot with NO live job, say so — the .71 play-test
+         pressed E at a bare spot and got zero feedback. The E radius (3.5)
+         and the prompt radius are the same, so the banner never lies. */
       var prEl = $("dadPrompt");
       if (prEl){
         if (target46 && !D.workTarget && !D.over){
@@ -28197,6 +28907,12 @@ function renderDevMarketPage69(){
         } else if (D.workTarget && D.workToggle){
           prEl.hidden = false;
           prEl.textContent = "🔨 Working… tap E to stop";
+        } else if (!target46 && !D.workTarget && !D.over){
+          var spot46 = dadNearestSpot46(3.5);
+          if (spot46){
+            prEl.hidden = false;
+            prEl.textContent = "💡 " + spot46.icon + " " + spot46.name + " — no job here right now. New jobs show on Dad's jobs list.";
+          } else prEl.hidden = true;
         } else prEl.hidden = true;
       }
       D.jobs.forEach(function(j){ if (j.prompt) j.prompt.visible = (j === target46 && !D.workTarget && !D.over); });
@@ -39196,6 +39912,11 @@ function renderDevMarketPage69(){
     }
     function attachNotifyListeners70(myUid){
       if (!FB.ok || !S.user || S.user.guest || !myUid) return;
+      /* .72 F5: the inbox session state is per-account — reset it on every attach so the previous account's rows (and a stale "loaded") can never leak into this account's inbox before the first snapshot lands. The snapshot's owner-reset below stays as the second guard. */
+      NOTIFY_CACHE70 = [];
+      NOTIFY_SEEN70 = {};
+      NOTIFY_LOADED70 = false;
+      NOTIFY_OWNER71 = null;
       var db = FB.db;
       /* my inbox — the live source for the badge + Inbox view */
       listeners.push(db.collection("notifications").where("uid", "==", myUid).onSnapshot(function(snap){
@@ -39238,6 +39959,8 @@ function renderDevMarketPage69(){
         if (!S.user || S.user.uid !== myUid) return;
         snap.docs.forEach(function(d){
           var x = d.data() || {};
+          if (x.toUid !== myUid) return; /* .72 F5: only ever notify for offers addressed to me — a doc for someone else must never land in my inbox (sender-side copy) */
+          if (x.fromUid === myUid) return; /* .72 F5: never notify myself about my own offer */
           var bits70 = [];
           var coins70 = Math.floor(Number(x.offerCoins) || 0);
           if (coins70 > 0) bits70.push(fmtCoins(coins70) + " Coins");
@@ -39339,6 +40062,7 @@ function renderDevMarketPage69(){
         FRIENDS = snap.docs.map(function(d){ var x = d.data(); return { friendUid: x.friendUid || d.id, friendUsername: x.friendUsername || d.id }; });
         FRIENDS_OWNER70 = myUid; /* .70 D9: stamp the list's owner (see renderHomeFriends) */
         FRIENDS_LOADED70 = true; /* .71 W0 (bug 5): first snapshot landed — the widget may now render the real state, empty or not */
+        if (typeof deriveNotifications70 === "function") deriveNotifications70(); /* .72 F5: the friends list just changed — re-derive now so the Social achievement notifies promptly instead of waiting for the 60 s poll or the next sign-in (attach-time derive always sees an empty FRIENDS) */
         if (typeof refreshProfileMessageButtons === "function") refreshProfileMessageButtons();
         FRIENDS.forEach(function(f){ if (!isBotUid(f.friendUid)) fetchFriendProfile(f.friendUid); });
         if ($("view-friends").classList.contains("active")) renderFriends();
@@ -39360,15 +40084,13 @@ function renderDevMarketPage69(){
             db.collection("friends").doc(myUid).collection("list").doc(x.toUid).set({
               friendUid: x.toUid, friendUsername: x.toUsername, addedAt: fbTs()
             }).catch(function(){});
-            /* .71 W0 (bug 4): the acceptance is a real stored event
-               (friendRequests doc flipped to accepted) — notify the
-               requester in the Inbox, same deterministic-id dedupe as every
-               other notification, so a listener re-fire never duplicates
-               the row. The accepter gets none: they are looking at it. */
+            toast(x.toUsername + " accepted your friend request!");
+          }
+          if (x.status === "accepted"){
+            /* .72 F5: the Inbox write is NOT gated by PROCESSED_REQ. That flag is set once and never reset, so a transiently failed write (or one attempted before the inbox was ready) could never retry — toast fired, no notification, ever. This re-attempts on every delivery of the accepted doc; writeNotify70's deterministic doc id + NOTIFY_SEEN70 (seeded from the inbox snapshot) make it exactly-once. The accepter gets none: they are looking at it. */
             writeNotify70("friend_accept", d.id, "friend_accepted", "Friend request accepted",
               notifySafeName70(x.toUid, x.toUsername) + " accepted your friend request.",
               "friends", d.id);
-            toast(x.toUsername + " accepted your friend request!");
           }
         });
         if ($("view-friends").classList.contains("active")) renderFriends();
@@ -39762,8 +40484,10 @@ function renderDevMarketPage69(){
       docs.forEach(function(d){
         var dd = d.data() || {};
         if (dd.deactivated) return; /* .24: deactivated accounts don't show in search — same rule here */
-        if (DIR69.entries.some(function(x){ return x.uid === d.id; })) return;
         FRIEND_PROFILES[d.id] = dd; /* same cache the add-by-username search fills, so profile cards open instantly */
+        var ex69 = null;
+        DIR69.entries.forEach(function(x){ if (x.uid === d.id) ex69 = x; });
+        if (ex69){ ex69.name = dd.username || "player"; return; } /* .72 F8: refresh the cached name on re-fetch — a rename must never leave a stale directory row behind */
         DIR69.entries.push({ uid: d.id, name: dd.username || "player" });
       });
       if (docs.length) DIR69.lastDoc = docs[docs.length - 1];
@@ -41105,6 +41829,7 @@ function renderDevMarketPage69(){
            missing, and creating over it was the Nov 30 reset. */
         ref.get({ source: "server" }).then(function(doc){
           if (doc.exists){
+            PENDING_USERNAME = null; /* .72 F7: the pending signup name is moot once a profile exists — clear it here so it can never leak into a later Google sign-up */
             /* existing account: load THE profile for this UID (never a
                duplicate), then fold in any device guest save */
             if (doc.updateTime && doc.updateTime.toMillis) LOCAL_DOC_UPDATE_MS = doc.updateTime.toMillis(); /* .29: the server doc's age — the snapshot listener compares the live doc against it so a stale local copy can never win */
@@ -41139,6 +41864,7 @@ function renderDevMarketPage69(){
             bootDone = true;
           });
         }).catch(function(){
+          PENDING_USERNAME = null; /* .72 F7: the auth handler never ran, so the pending signup name must not survive to a later sign-up */
           /* .26: the server read failed (offline?) — NEVER create a profile
              on a failed read. Fall back to the on-device cached profile for
              display only; saves stay blocked (PROFILE_FROM_CACHE) until a
