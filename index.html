@@ -1160,7 +1160,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.74</p>
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.75</p>
         </div>
       </div>
     </section>
@@ -1239,6 +1239,7 @@
             <p>21 games to play, and a studio to build your own.</p>
           </div>
           <div id="installWrap74" hidden style="margin:.2rem 0 1rem;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap"><button class="btn btn-blue sm" id="btnInstallHome74" type="button">📲 Install Blox as an app</button><span class="prof-note" id="installMsgHome74" style="margin:0"></span></div>
+<div id="downloadWrap75" hidden style="margin:.2rem 0 1rem;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap"><a class="btn sm" id="btnDownloadHome75" href="./index.html" download="blox.html">⬇ Download Blox page</a><span class="prof-note" style="margin:0">Saves this page as a file — play as a guest in any browser, no install needed.</span></div>
           
           <div class="play-online" id="playOnlineWrap" hidden>
             <a class="btn btn-red" id="btnPlayOnline" href="#" target="_blank" rel="noopener">▶ Play online</a>
@@ -1923,7 +1924,7 @@
       <div id="notifyHost70"></div>
     </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.74</span></footer>
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.75</span></footer>
     </div>
 
     <!-- ======================= EDITOR ======================= -->
@@ -2783,7 +2784,9 @@
         <p class="auth-err" id="installMsg74" style="text-align:left"></p>
         <div style="display:flex;gap:.5rem;flex-wrap:wrap">
           <button class="btn btn-blue sm" id="btnInstall74" type="button">📲 Install Blox</button>
+          <a class="btn sm" id="btnDownload75" href="./index.html" download="blox.html">⬇ Download Blox page</a>
         </div>
+        <p style="text-align:left">The download is the page only — no offline install, and sign-in may not work from a saved file; guest play does.</p>
         <div class="cr-label">🔊 Sound effects</div>
         <div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap">
           <button class="btn sm" id="btnSfxToggle" type="button">🔊 Sound effects: On</button>
@@ -2981,7 +2984,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.74"; /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
+    window.BLOX_VERSION = "2026-11-30.75"; /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
        .49 Dad fixes (from the .47 live play-test): the staircase is unmissable now (red-carpet steps, handrail, runner rug, glowing newel, floating STAIRS sign), the laundry doorway is widened to 2.8 with the washer + dryer facing it, and the camera raises over furniture / fades occluders / only hides the avatar inside-the-head close instead of filling the screen with wall.
        .49 99 Nights fixes: bot rescues are paced (player finds a site first, or one bot rescue per day from day 2), rescued children's tags say HOME SAFE, holding E by a pine chops it down (with the chop prompt + progress), chop power respects axe/class again, owls are repelled by firelight, and the 99 Nights byline reads BLOX on the card and the detail page alike.
        .49 Blade Ball fixes (from the .48 live play-test): the block window is widened and a block pressed while the ball closes in stays live until it arrives (deflect verified end-to-end), the Block READY pill is a real clickable button on desktop, a player elimination no longer ends the round — in Solo Practice the round ends there and the eliminated player returns to the lobby instead of auto-starting the next round; the winner is named in chat + banner with +10 Coins to the winning player/team.
@@ -14181,6 +14184,81 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
     })();
     registerSW74();
     syncInstall74();
+    /* .75 cross-browser install/download. The .74 PWA block above is
+       untouched: on Chromium the beforeinstallprompt one-tap install
+       works exactly as before. This block only (a) shows the right
+       install UI per browser and (b) adds a plain page-file download
+       that works in any browser. No code can make Firefox desktop
+       install a PWA — it does not support it — so Firefox gets the
+       honest note + the download. Safari gets manual steps. */
+    function browserKind75(){
+      if (typeof navigator === "undefined") return "other";
+      var ua = navigator.userAgent || "";
+      if (isIOS74()) return "ios";
+      if (/Firefox/i.test(ua)) return "firefox";
+      if (/Macintosh/i.test(ua) && /Safari/i.test(ua) && !/Chrome|Chromium|Edg|OPR/i.test(ua)) return "safari-mac";
+      if (/Chrome|Chromium|Edg|OPR|SamsungBrowser/i.test(ua)) return "chromium";
+      return "other";
+    }
+    function downloadBlob75(){
+      var html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      if (!html || html.length < 100000) return false;
+      var b = new Blob([html], {type: "text/html"});
+      var u = URL.createObjectURL(b);
+      var a = document.createElement("a");
+      a.href = u; a.download = "blox.html";
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ try { URL.revokeObjectURL(u); } catch (e) {} if (a.parentNode) a.parentNode.removeChild(a); }, 2000);
+      return true;
+    }
+    function downloadClick75(e){
+      try {
+        if (downloadBlob75()){
+          if (e && e.preventDefault) e.preventDefault();
+          return;
+        }
+      } catch (err) { /* fall through: the plain ./index.html link downloads instead */ }
+    }
+    function syncInstall75(){
+      var installed = isStandalone74();
+      var inApp = !!window.BLOX_IS_APP;
+      var db = $("btnDownload75");
+      if (db) db.hidden = inApp;
+      var dw = $("downloadWrap75");
+      if (dw) dw.hidden = installed || inApp;
+      if (installed || inApp) return;
+      if (deferredPrompt74) return;
+      if (isIOS74()) return;
+      var kind = browserKind75();
+      if (kind === "chromium") return;
+      var hw = $("installWrap74");
+      var hb = $("btnInstallHome74");
+      var sb = $("btnInstall74");
+      if (hw) hw.hidden = false;
+      if (hb) hb.hidden = true;
+      if (sb) sb.hidden = true;
+      if (kind === "safari-mac"){
+        installMsg74("On a Mac (macOS Sonoma or newer): in Safari, open the File menu, then “Add to Dock”. Blox gets its own Dock icon and window. Or download the page file below — it plays as a guest in any browser.", false);
+        installMsg74("On a Mac: Safari → File menu → “Add to Dock”. Or download the page below.", true);
+        return;
+      }
+      if (kind === "firefox"){
+        installMsg74("Firefox can't install Blox as an app — Firefox on desktop doesn't support installing web apps. Download the page file below instead: it plays as a guest in any browser, no install needed.", false);
+        installMsg74("Firefox can't install web apps — use “Download Blox page” below.", true);
+        return;
+      }
+      installMsg74("This browser doesn't offer an install button for Blox — download the page file below instead. It plays as a guest, no install needed.", false);
+      installMsg74("No install button in this browser — download the page file below.", true);
+    }
+    var _syncInstall74o75 = syncInstall74;
+    syncInstall74 = function(){ _syncInstall74o75(); syncInstall75(); };
+    (function(){
+      var d1 = $("btnDownloadHome75");
+      if (d1) d1.addEventListener("click", downloadClick75);
+      var d2 = $("btnDownload75");
+      if (d2) d2.addEventListener("click", downloadClick75);
+    })();
+    syncInstall75();
     function syncTopBar(){
       applyDownloadVisibility();
       var logged = !!S.user;
