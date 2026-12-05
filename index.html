@@ -63,12 +63,19 @@
         animation-duration:.01ms !important; animation-iteration-count:1 !important;
         transition-duration:.01ms !important; }
       html.reduce-motion78{ scroll-behavior:auto; }
+      /* .79 W5: boot loader under reduced motion — animations off AND the
+         sliding fill pinned full-track (left:0 / width:100%); without that
+         pin it would freeze at its 100% keyframe (left:100%), off-track
+         and invisible. */
+      @media (prefers-reduced-motion: reduce){ .boot-logo79, .boot-fill79{ animation:none !important; } .boot-fill79{ left:0 !important; width:100% !important; } }
+      body.reduce-motion78 .boot-logo79, body.reduce-motion78 .boot-fill79{ animation:none !important; }
+      body.reduce-motion78 .boot-fill79{ left:0 !important; width:100% !important; }
       body.high-contrast78{ --muted:#39424f; }
       body.theme-dark70.high-contrast78{ --muted:#ccd6e6; }
       /* .78 §12: body scroll lock while the phone drawer is open */
       body.drawer-lock62{ overflow:hidden; }
       /* .70 W3: Dark theme — a scoped variable override, applied by
-         applyTheme70() as body.theme-dark70. Dark is the default now — Light stays as a toggle option.
+         applyTheme70() as body.theme-dark70. Light is the default now — Dark stays as a toggle option.
          Most of the page already reads var(--...) so it flips wholesale;
          the three rules below cover the hard-coded light bits. */
       body.theme-dark70{
@@ -128,6 +135,14 @@
       .logo-mark.big{ width:64px; height:64px; border-radius:15px; }
       .logo-mark.big::after{ width:26px; height:26px; border-radius:6px; }
       .logo-word{ font-weight:900; letter-spacing:.16em; font-size:1.15rem; color:var(--ink); }
+      /* .79 W5: boot loader animation — CSS-only, bound to the authLoading77
+         loading state; gone the moment show("auth") hides it. Indeterminate
+         bar: a 38% fill sliding across the track, never a fake percentage. */
+      @keyframes bootPulse79{ 0%,100%{ transform:rotate(12deg) scale(1); } 50%{ transform:rotate(12deg) scale(1.07) translateY(-3px); } }
+      @keyframes bootSlide79{ 0%{ left:-40%; } 100%{ left:100%; } }
+      .boot-logo79{ animation:bootPulse79 1.6s ease-in-out infinite; }
+      .boot-bar79{ position:relative; width:100%; height:8px; overflow:hidden; border-radius:999px; }
+      .boot-fill79{ position:absolute; top:0; bottom:0; left:-40%; width:38%; border-radius:999px; animation:bootSlide79 1.4s ease-in-out infinite; }
 
       /* ---------- Top bar ---------- */
       .topbar{ position:sticky; top:0; z-index:60; background:var(--header-bg); border-bottom:1px solid var(--line); }
@@ -165,8 +180,18 @@
 
       /* ---------- Auth ---------- */
       .auth-wrap{ min-height:100dvh; display:grid; place-items:center; padding:1.2rem; background:radial-gradient(900px 480px at 50% -10%, #dbeafe 0%, var(--bg) 60%); }
+      /* .79 W5: loader footprint — matches the auth card's 400px width in the
+         same grid cell, so there's no horizontal jump when the card appears. */
+      .boot-load79{ width:min(400px,100%); margin:0 auto; text-align:center; padding:1rem 0; display:grid; justify-items:center; gap:.7rem; }
+      .boot-load79 .boot-note79{ margin:0; }
       .auth-card{ width:min(400px,100%); background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:2rem 1.8rem; box-shadow:var(--shadow); text-align:center; }
       .auth-card .logo-mark{ margin:0 auto .8rem; }
+      /* .79 W5: theme-aware loader colours — variables only; the loader sits
+         on .auth-wrap, whose background already reads var(--bg). */
+      .boot-word79{ color:var(--ink); }
+      .boot-note79{ color:var(--muted); }
+      .boot-bar79{ background:var(--surface2); border:1px solid var(--line); }
+      .boot-fill79{ background:var(--accent); }
       .auth-card h1{ font-size:var(--fs-title); font-weight:var(--fw-display); letter-spacing:.14em; }
       .auth-card .sub{ color:var(--muted); margin:.4rem 0 1.4rem; font-size:var(--fs-small); }
       .auth-tabs{ display:grid; grid-template-columns:1fr 1fr; background:var(--bg2); border:1px solid var(--line); border-radius:11px; padding:4px; gap:4px; margin-bottom:1.1rem; }
@@ -393,9 +418,10 @@
       .empty-note{ color:var(--muted); background:var(--surface); border:1px dashed var(--line); border-radius:var(--radius); padding:1.1rem 1.2rem; line-height:var(--lh-body); font-size:var(--fs-body); }
 
       /* ---------- Avatar ---------- */
-      .avatar-layout{ display:grid; grid-template-columns:340px 1fr; gap:1.2rem; align-items:start; }
+      .avatar-layout{ display:grid; grid-template-columns:400px 1fr; gap:1.2rem; align-items:start; }
       .avatar-stage{ background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:1.4rem 1rem 1.1rem; text-align:center; }
       .stage-disc{ width:250px; height:250px; max-width:78vw; aspect-ratio:1; margin:0 auto; background:#fff; border:1px solid var(--line); border-radius:50%; display:grid; place-items:center; box-shadow:inset 0 -14px 30px rgba(16,24,40,.08), 0 10px 24px rgba(16,24,40,.20); overflow:hidden; }
+      .avatar-stage .stage-disc{ width:320px; height:320px; }
       .stage-disc canvas{ width:100% !important; height:100% !important; display:block; }
       .avatar-stage .who{ margin-top:.9rem; font-weight:var(--fw-heading); font-size:var(--fs-subheading); }
       .avatar-stage .wearing{ color:var(--muted); font-size:.88rem; margin-top:.15rem; }
@@ -717,6 +743,7 @@
       .tower-fx button:disabled{ opacity:.45; }
       .tower-fx button.active{ border-color:var(--gold); background:rgba(96,74,8,.88); color:#ffe9a8; }
       .stage-emotes{ display:flex; gap:.4rem; justify-content:center; margin-top:.9rem; flex-wrap:wrap; }
+      .stage-bgs79{ display:flex; gap:.4rem; justify-content:center; align-items:center; margin-top:.6rem; flex-wrap:wrap; }
       .sub-head{ font-size:1rem; font-weight:800; margin:1.15rem 0 .6rem; }
       .sub-head:first-child{ margin-top:0; }
       .user-chip{ cursor:pointer; font-family:inherit; font-size:.95rem; }
@@ -974,6 +1001,7 @@
         .shop-grid{ grid-template-columns:repeat(auto-fill, minmax(min(150px,100%), 1fr)); }
         .avatar-layout{ grid-template-columns:290px minmax(0,1fr); gap:1rem; }
         .stage-disc{ width:230px; height:230px; }
+        .avatar-stage .stage-disc{ width:230px; height:230px; }
         .ed-main{ grid-template-columns:152px minmax(0,1fr) 196px; }
         .ed-side{ padding:.65rem; }
         .ed-top input{ width:min(190px, 34vw); }
@@ -1022,6 +1050,7 @@
         /* Avatar / Profile / Shop */
         .avatar-layout{ grid-template-columns:minmax(0,1fr); gap:.9rem; }
         .stage-disc{ width:min(230px, 68vw); height:min(230px, 68vw); }
+        .avatar-stage .stage-disc{ width:min(230px, 68vw); height:min(230px, 68vw); }
         .panel{ padding:.95rem .9rem 1.1rem; border-radius:16px; }
         .avatar-stage{ border-radius:16px; padding:1.1rem .8rem 1rem; }
         .shop-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); gap:.6rem; }
@@ -1215,11 +1244,16 @@
       .status78 .online-dot{ margin-right:.3rem; }
     </style>
   </head>
-  <body class="theme-dark70">
+  <body>
     <!-- ======================= AUTH ======================= -->
     <section id="view-auth" class="view active">
       <div class="auth-wrap">
-        <p class="empty-note" id="authLoading77">Loading Blox…</p>
+        <div class="boot-load79" id="authLoading77" role="status" aria-live="polite" aria-label="Loading Blox">
+          <div class="logo-mark big boot-logo79" aria-hidden="true"></div>
+          <div class="logo-word boot-word79">BLOX</div>
+          <div class="boot-bar79" aria-hidden="true"><span class="boot-fill79"></span></div>
+          <p class="boot-note79">Loading Blox…</p>
+        </div>
         <div class="auth-card" id="authCard77" hidden>
           <div class="logo-mark big" aria-hidden="true"></div>
           <h1>BLOX</h1>
@@ -1259,7 +1293,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.78</p>
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.79</p>
         </div>
       </div>
     </section>
@@ -1337,8 +1371,8 @@
             <h1>Hey, <span id="greetName">friend</span> 👋 — Jump into a game</h1>
             <p>21 games to play, and a studio to build your own.</p>
           </div>
-          <div id="installWrap74" hidden style="margin:.2rem 0 1rem;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap"><button class="btn btn-blue sm" id="btnInstallHome74" type="button">📲 Install Blox as an app</button><span class="prof-note" id="installMsgHome74" style="margin:0"></span></div>
-<div id="downloadWrap75" hidden style="margin:.2rem 0 1rem;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap"><a class="btn sm" id="btnDownloadHome75" href="./index.html" download="blox.html">⬇ Download Blox page</a><span class="prof-note" style="margin:0">Saves this page as a file — play as a guest in any browser, no install needed.</span></div>
+          <div id="installWrap74" hidden style="margin:.2rem 0 1rem;display:flex;gap:1.2rem;align-items:flex-start;flex-wrap:wrap"><div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap"><button class="btn btn-blue sm" id="btnInstallHome74" type="button">📲 Install Blox as an app</button><span class="prof-note" id="installMsgHome74" style="margin:0"></span></div><div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap"><a class="btn sm" id="btnPCAppHome79" href="/blox-pc-app.zip" download title="Download the Blox app for Windows PC">💻 Windows PC app</a><span class="prof-note" style="margin:0">The Windows app — this downloads the installer file. It isn't hosted yet, so the download may fail for now; Blox in your browser works fine meanwhile.</span></div></div>
+
           
           <div class="play-online" id="playOnlineWrap" hidden>
             <a class="btn btn-red" id="btnPlayOnline" href="#" target="_blank" rel="noopener">▶ Play online</a>
@@ -1519,10 +1553,24 @@
               <div class="wearing" id="stageWearing">—</div>
               <div class="stage-emotes" aria-label="Emotes">
                 <span id="stageEmoteBtns" style="display:contents"></span>
+                <button class="btn sm" type="button" data-stage-pose="idle">🧍 Idle</button>
+                <button class="btn sm" type="button" data-stage-pose="wave">👋 Wave</button>
+                <button class="btn sm" type="button" data-stage-pose="dance">🕺 Dance</button>
+                <button class="btn sm" type="button" data-stage-pose="hero">🦸 Hero</button>
+                <button class="btn sm" type="button" id="btnZoomOut79" aria-label="Zoom out">−</button>
+                <button class="btn sm" type="button" id="btnZoomIn79" aria-label="Zoom in">+</button>
+                <span id="stageZoomLabel79" style="color:var(--muted);font-size:.82rem;align-self:center">5.4 studs</span>
                 <button class="btn sm" type="button" id="btnWalkPreview">🚶 Walk preview</button>
                 <button class="btn sm" type="button" id="btnAutoRotate78">🔄 Auto-rotate</button>
               </div>
               <p style="color:var(--muted);font-size:.82rem;margin:.55rem 0 0">Drag the stage to spin your avatar.</p>
+              <div class="stage-bgs79" id="stageBgs79" aria-label="Stage background">
+                <span style="color:var(--muted);font-size:.82rem">Background:</span>
+                <button class="btn sm" type="button" data-stage-bg="white" aria-label="White background">⬜ White</button>
+                <button class="btn sm" type="button" data-stage-bg="navy" aria-label="Dark navy background">🌙 Navy</button>
+                <button class="btn sm" type="button" data-stage-bg="sunset" aria-label="Sunset background">🌇 Sunset</button>
+                <button class="btn sm" type="button" data-stage-bg="checkered" aria-label="Studio checkered background">🏁 Checkered</button>
+              </div>
               <div class="tools78">
                 <h3 class="tools78-head" style="margin-top:0">Outfit presets</h3>
                 <div class="tools78-row">
@@ -2010,7 +2058,7 @@
 
         <!-- ======================= MESSAGES ======================= -->
         <section id="view-messages" class="view">
-          <div class="section-head" style="margin-top:.2rem"><h2>Messages</h2><p>Direct messages with your friends — saved online, new ones land live</p></div>
+          <div class="section-head" style="margin-top:.2rem"><h2>Messages</h2><p>Direct messages with your friends — saved to your account (bot chats save on this device), new ones land live</p></div>
           <div class="msg-layout">
             <div class="panel">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.8rem">
@@ -2148,7 +2196,7 @@
       <div id="notifyHost70"></div>
     </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.78</span></footer>
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.79</span></footer>
     </div>
 
     <!-- ======================= EDITOR ======================= -->
@@ -3008,14 +3056,13 @@
           <button class="btn btn-blue sm" id="btnChangePass" type="button">Email me a password reset link</button>
         </div>
         <p style="text-align:left">🔐 <b>Account recovery works only through that reset email.</b> The link comes from Firebase and goes to the email above — Blox has no recovery codes, security questions, or any other way back into an account, and nobody can set a new password for you from inside Blox. If your account's email has no inbox you can actually open (for example a game-only address like lucy@blox.game), the reset link can never reach you: ask the owner for help — an admin can send a reset to an account that has a real inbox, or help you start a new account. Accounts signed in with Google recover through Google instead.</p>
-        <div class="cr-label">📲 Install Blox as an app</div>
-        <p style="text-align:left">Installs Blox as an app on this device — its own window and launcher icon, and it opens even when you're offline. It does not get around the school filter: you still have to reach Blox once to install it.</p>
+        <div class="cr-label">📲 Install Blox</div>
+        <p style="text-align:left">Two ways to get Blox on your device — pick either. Installing as an app needs no file to download; the Windows PC app is a file download, because the file IS the installer. Installing as an app gives Blox its own window and launcher icon, and it opens even when you're offline. It does not get around the school filter: you still have to reach Blox once to install it.</p>
         <p class="auth-err" id="installMsg74" style="text-align:left"></p>
-        <div style="display:flex;gap:.5rem;flex-wrap:wrap">
-          <button class="btn btn-blue sm" id="btnInstall74" type="button">📲 Install Blox</button>
-          <a class="btn sm" id="btnDownload75" href="./index.html" download="blox.html">⬇ Download Blox page</a>
+        <div style="display:flex;gap:1.2rem;align-items:flex-start;flex-wrap:wrap">
+          <div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap"><button class="btn btn-blue sm" id="btnInstall74" type="button">📲 Install Blox</button></div>
+          <div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap"><a class="btn sm" id="btnPCAppSettings79" href="/blox-pc-app.zip" download title="Download the Blox app for Windows PC">💻 Windows PC app</a><span class="prof-note" style="margin:0">Downloads the Windows installer file. It isn't hosted yet, so the download may fail for now — Blox in your browser works fine meanwhile.</span></div>
         </div>
-        <p style="text-align:left">The download is the page only — no offline install, and sign-in may not work from a saved file; guest play does.</p>
         <div class="cr-label">🔊 Sound effects</div>
         <div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap">
           <button class="btn sm" id="btnSfxToggle" type="button">🔊 Sound effects: On</button>
@@ -3070,8 +3117,8 @@
         <div id="setNotifList" style="display:grid;gap:.45rem;text-align:left"></div>
         <div class="cr-label">🌙 Theme</div>
         <div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap">
-          <button class="btn sm" id="btnThemeToggle" type="button">☀️ Theme: Dark</button>
-          <span class="prof-note" style="margin:0;text-align:left">Dark is the default. Light flips the whole page to a light palette. Saved to your profile (guests: this device).</span>
+          <button class="btn sm" id="btnThemeToggle" type="button">🌙 Theme: Light</button>
+          <span class="prof-note" style="margin:0;text-align:left">Light is the default. Dark flips the whole page to a dark palette. Saved to your profile (guests: this device).</span>
         </div>
         <div class="cr-label">🌐 Language / Idioma</div>
         <p style="text-align:left">Changes the app's own words — menus, buttons and headings. <b>Game content stays in English</b>: game names, descriptions and in-game text come from Blox and its players and aren't translated. Saved to your profile and applied right away.</p>
@@ -3288,7 +3335,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.78"; /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
+    window.BLOX_VERSION = "2026-11-30.79"; /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
        .49 Dad fixes (from the .47 live play-test): the staircase is unmissable now (red-carpet steps, handrail, runner rug, glowing newel, floating STAIRS sign), the laundry doorway is widened to 2.8 with the washer + dryer facing it, and the camera raises over furniture / fades occluders / only hides the avatar inside-the-head close instead of filling the screen with wall.
        .49 99 Nights fixes: bot rescues are paced (player finds a site first, or one bot rescue per day from day 2), rescued children's tags say HOME SAFE, holding E by a pine chops it down (with the chop prompt + progress), chop power respects axe/class again, owls are repelled by firelight, and the 99 Nights byline reads BLOX on the card and the detail page alike.
        .49 Blade Ball fixes (from the .48 live play-test): the block window is widened and a block pressed while the ball closes in stays live until it arrives (deflect verified end-to-end), the Block READY pill is a real clickable button on desktop, a player elimination no longer ends the round — in Solo Practice the round ends there and the eliminated player returns to the lobby instead of auto-starting the next round; the winner is named in chat + banner with +10 Coins to the winning player/team.
@@ -3651,6 +3698,17 @@
       { id:"f37_wolfface_ember", name:"Ember Wolf Face", price:24, shape:"wolfface", color:"#f2780c" },
       { id:"f37_smile_azure", name:"Azure Smile", price:25, shape:"smile", color:"#2f6fd0" },
       { id:"f37_smile_rose", name:"Rose Smile", price:35, shape:"smile", color:"#e56bb1" },
+      /* .79 pack — 10 new faces, each with its own faceTexture shape below */
+      { id:"v79_starstruck", name:"Starstruck", price:30, shape:"v79_starstruck", color:"#b8860b" },
+      { id:"v79_determined", name:"Determined", price:25, shape:"v79_determined", color:"#26221f" },
+      { id:"v79_nervous", name:"Nervous", price:20, shape:"v79_nervous", color:"#26221f" },
+      { id:"v79_smug", name:"Smug", price:30, shape:"v79_smug", color:"#26221f" },
+      { id:"v79_zany", name:"Zany", price:35, shape:"v79_zany", color:"#26221f" },
+      { id:"v79_drowsy", name:"Drowsy", price:20, shape:"v79_drowsy", color:"#26221f" },
+      { id:"v79_bunnyface", name:"Bunny Face", price:30, shape:"v79_bunnyface", color:"#26221f" },
+      { id:"v79_froggy", name:"Froggy", price:35, shape:"v79_froggy", color:"#3f9e4d" },
+      { id:"v79_mooneyes", name:"Moon Eyes", price:40, shape:"v79_mooneyes", color:"#274e8c" },
+      { id:"v79_joyfultears", name:"Joyful Tears", price:45, shape:"v79_joyfultears", color:"#26221f" }
     ];
     function faceById(id){ for (var i=0;i<FACES.length;i++) if (FACES[i].id===id) return FACES[i]; var c = customById(id); return (c && c.type==="face") ? c : FACES[0]; }
     /* Face builder pieces — pick eyes, mouth and brows separately on the
@@ -3773,6 +3831,15 @@
       { id:"h37_dogears_coral", name:"Coral Dog Ears", price:24, shape:"dogears", color:"#ff8a7a" },
       { id:"h37_dogears_forest", name:"Forest Dog Ears", price:37, shape:"dogears", color:"#1f6b2a" },
       { id:"frost-crown", name:"Frost Crown", price:2500 }, /* .78 §6: the Frost Season top-tier reward — also on the shelf at a Mythic price */
+      /* .79 pack — 8 new hats, each with its own buildHatMesh shape + hatSVG branch below */
+      { id:"v79_baseball_cap", name:"Baseball Cap", price:35, shape:"v79_baseball_cap", color:"#e5484d" },
+      { id:"v79_sun_hat", name:"Sun Hat", price:40, shape:"v79_sun_hat", color:"#f5b301" },
+      { id:"v79_night_cap", name:"Night Cap", price:30, shape:"v79_night_cap", color:"#274e8c" },
+      { id:"v79_feather_hat", name:"Feather Hat", price:200, shape:"v79_feather_hat", color:"#8b4fa8" },
+      { id:"v79_sailor_hat", name:"Sailor Hat", price:45, shape:"v79_sailor_hat", color:"#eef1f6" },
+      { id:"v79_paper_crown", name:"Paper Crown", price:30, shape:"v79_paper_crown", color:"#f5b301" },
+      { id:"v79_flower_band", name:"Flower Band", price:35, shape:"v79_flower_band", color:"#e56bb1" },
+      { id:"v79_earmuffs", name:"Winter Earmuffs", price:50, shape:"v79_earmuffs", color:"#e5484d" }
     ];
     function hatById(id){ for (var i=0;i<HATS.length;i++) if (HATS[i].id===id) return HATS[i]; var c = customById(id); return (c && c.type==="hat") ? c : HATS[0]; }
     var GEAR = [
@@ -3876,6 +3943,9 @@
       { id:"g37_magic_staff_mint", name:"Mint Magic Staff", price:76, shape:"magic_staff", color:"#7ed6a5" },
       { id:"g37_umbrella_lime", name:"Lime Umbrella", price:89, shape:"umbrella", color:"#a8d94e" },
       { id:"g37_lantern_storm", name:"Storm Lantern", price:102, shape:"lantern", color:"#39415a" },
+      /* .79 pack — each with in-hand + display buildGearMesh branches, gearSVG + GEAR_USE below */
+      { id:"v79_star_wand", name:"Star Wand", price:120, shape:"v79_star_wand", color:"#f5b301" },
+      { id:"v79_bubble_sword", name:"Bubble Sword", price:150, shape:"v79_bubble_sword", color:"#39c2e8" }
     ];
     function gearById(id){ for (var i=0;i<GEAR.length;i++) if (GEAR[i].id===id) return GEAR[i]; var c = customById(id); return (c && c.type==="gear") ? c : GEAR[0]; }
     var SHIRTS = [
@@ -3966,6 +4036,12 @@
       { id:"s37_tux_copper", name:"Copper Tuxedo Shirt", price:33, base:"#b5722e", style:"tux", accent:"#e5484d" },
       { id:"s37_solid_storm", name:"Storm Shirt", price:42, base:"#39415a", style:"solid" },
       { id:"s37_stripes_forest", name:"Forest Stripes Shirt", price:51, base:"#1f6b2a", style:"stripes", stripe:"#e56bb1" },
+      /* .79 pack — texture-only (new shirtTexture styles below, except Hoodie which reuses "hoodie") */
+      { id:"v79_hoodie", name:"Hoodie", price:35, base:"#3a3f4a", dark:"#23252b", style:"hoodie" },
+      { id:"v79_flannel", name:"Flannel", price:40, base:"#93272d", style:"flannel", accent:"#eef1f6" },
+      { id:"v79_sweater_vest", name:"Sweater Vest", price:45, base:"#2f6fd0", style:"vest", accent:"#f5b301" },
+      { id:"v79_rainbow_hoodie", name:"Rainbow Hoodie", price:55, base:"#8b4fa8", dark:"#5b2a86", style:"rainbowhoodie" },
+      { id:"v79_varsity", name:"Varsity Jacket", price:60, base:"#274e8c", style:"varsity", accent:"#eef1f6" }
     ];
     function shirtById(id){ for (var i=0;i<SHIRTS.length;i++) if (SHIRTS[i].id===id) return SHIRTS[i]; var c = customById(id); return (c && c.type==="shirt") ? c : SHIRTS[0]; }
     var PANTS = [
@@ -4055,6 +4131,11 @@
       { id:"p37_shorts_golden", name:"Golden Shorts Pants", price:36, base:"#f5b301", style:"shorts", accent:"#7ed6a5" },
       { id:"p37_camo_teal", name:"Teal Camo Pants", price:44, base:"#12808a", style:"camo", accent:"#ff8a7a" },
       { id:"p37_cargo_mint", name:"Mint Cargo Pants", price:52, base:"#7ed6a5", style:"cargo", accent:"#b5722e" },
+      /* .79 pack — texture-only (new pantsTexture styles below) */
+      { id:"v79_joggers", name:"Joggers", price:30, base:"#5b5d61", style:"joggers", accent:"#eef1f6" },
+      { id:"v79_bell_bottoms", name:"Bell Bottoms", price:40, base:"#274e8c", style:"flares", accent:"#f5b301" },
+      { id:"v79_overalls", name:"Overalls", price:45, base:"#2f5aa8", style:"overalls", accent:"#f5b301" },
+      { id:"v79_leather_pants", name:"Leather Pants", price:50, base:"#23252b", style:"leather", accent:"#5b5d61" }
     ];
     function pantsById(id){ for (var i=0;i<PANTS.length;i++) if (PANTS[i].id===id) return PANTS[i]; var c = customById(id); return (c && c.type==="pants") ? c : PANTS[0]; }
     /* T-Shirts are just decals: a picture printed on the FRONT of the torso,
@@ -4161,6 +4242,12 @@
       { id:"t37_mushroom_navy", name:"Mushroom Navy Tee", price:34, bg:"#274e8c", decal:"mushroom", decalColor:"#2f6fd0" },
       { id:"t37_wave_midnight", name:"Wave Midnight Tee", price:33, bg:"#171c2c", decal:"wave", decalColor:"#bfe8ff" },
       { id:"t37_wave_cloud", name:"Wave Cloud Tee", price:19, bg:"#eef1f6", decal:"wave", decalColor:"#8b4fa8" },
+      /* .79 pack — texture-only: existing decal + emoji paths in tshirtTexture (no new code) */
+      { id:"v79_comet_tee", name:"Comet Tee", price:20, bg:"#274e8c", emoji:"☄️" },
+      { id:"v79_heart_eyes_tee", name:"Heart Eyes Tee", price:25, bg:"#eef1f6", decal:"heart", decalColor:"#e5484d" },
+      { id:"v79_shooting_star_tee", name:"Shooting Star Tee", price:30, bg:"#171c2c", emoji:"🌠" },
+      { id:"v79_cherry_tee", name:"Cherry Tee", price:20, bg:"#eef1f6", emoji:"🍒" },
+      { id:"v79_skull_moon_tee", name:"Skull Moon Tee", price:35, bg:"#171c2c", decal:"skull", decalColor:"#eef1f6" }
     ];
     function tshirtById(id){ for (var i=0;i<TSHIRTS.length;i++) if (TSHIRTS[i].id===id) return TSHIRTS[i]; var c = customById(id); return (c && c.type==="tshirt") ? c : TSHIRTS[0]; }
     /* Dresses & skirts — their own clothing slot (u.dress / u.ownedDresses),
@@ -4184,7 +4271,12 @@
       { id:"emeralddress", name:"Emerald Dress", price:40, base:"#1f6b2a", accent:"#f5b301", kind:"dress" },
       { id:"goldgown", name:"Gold Gown", price:60, base:"#8a6d1f", accent:"#ffe08a", kind:"dress" },
       { id:"stormskirt", name:"Storm Skirt", price:30, base:"#39415a", accent:"#8f9bb0", kind:"skirt" },
-      { id:"lavadress", name:"Lava Dress", price:40, base:"#e5484d", accent:"#ffe08a", kind:"dress" }
+      { id:"lavadress", name:"Lava Dress", price:40, base:"#e5484d", accent:"#ffe08a", kind:"dress" },
+      /* .79 pack — texture-only; the flared skirt mesh is rebuilt with 8 radial segments by W1-6 (not touched here) */
+      { id:"v79_summer_dress", name:"Summer Dress", price:30, base:"#f5b301", accent:"#eef1f6", kind:"dress" },
+      { id:"v79_royal_gown", name:"Royal Gown", price:60, base:"#5b2a86", accent:"#f5b301", kind:"dress" },
+      { id:"v79_star_dress", name:"Star Dress", price:50, base:"#274e8c", accent:"#ffe08a", kind:"dress" },
+      { id:"v79_party_dress", name:"Party Dress", price:45, base:"#e56bb1", accent:"#39c2e8", kind:"dress" }
     ];
     function dressById(id){ for (var i=0;i<DRESSES.length;i++) if (DRESSES[i].id===id) return DRESSES[i]; return DRESSES[0]; }
     /* ================= Armory =================
@@ -4241,7 +4333,10 @@
       { id:"camo_vest", name:"Camo Vest", price:90, slot:"chest", color:"#5b6b3f", accent:"#3f4d2a" },
       { id:"tactical_pauldrons", name:"Tactical Pauldrons", price:60, slot:"shoulders", color:"#5b6b3f", accent:"#3f4d2a" },
       { id:"combat_gauntlets", name:"Combat Gauntlets", price:50, slot:"gauntlets", color:"#3f4d2a", accent:"#5b6b3f" },
-      { id:"combat_boots", name:"Combat Boots", price:55, slot:"boots", color:"#3f4d2a", accent:"#23252b" }
+      { id:"combat_boots", name:"Combat Boots", price:55, slot:"boots", color:"#3f4d2a", accent:"#23252b" },
+      /* .79 pack — Royal set: purple + gold */
+      { id:"v79_royal_helmet", name:"Royal Helmet", price:100, slot:"helmet", color:"#5b2a86", accent:"#f5b301" },
+      { id:"v79_royal_chest", name:"Royal Chestplate", price:90, slot:"chest", color:"#5b2a86", accent:"#f5b301" }
     ];
     function armoryById(id){ for (var i=0;i<ARMORY.length;i++) if (ARMORY[i].id===id) return ARMORY[i]; return ARMORY[0]; }
     function armoryBySlot(slot){ return ARMORY.filter(function(a){ return a.slot===slot && a.id!=="none"; }); }
@@ -4351,6 +4446,13 @@
       { id:"a37_mittens_lime", name:"Lime Mittens", price:51, slot:"hands", color:"#a8d94e", accent:"#e5484d" },
       { id:"a37_mittens_storm", name:"Storm Mittens", price:60, slot:"hands", color:"#39415a", accent:"#e56bb1" },
       { id:"a37_mittens_azure", name:"Azure Mittens", price:69, slot:"hands", color:"#2f6fd0", accent:"#39c2e8" },
+      /* .79 pack — one per slot; each has its own buildAccessoryMeshes + accSVG branch below */
+      { id:"v79_star_shades", name:"Star Shades", price:45, slot:"face", color:"#f5b301" },
+      { id:"v79_pearl_earrings", name:"Pearl Earrings", price:35, slot:"ears", color:"#eef1f6", accent:"#f5b301" },
+      { id:"v79_moon_necklace", name:"Moon Necklace", price:50, slot:"neck", color:"#f5b301", accent:"#bfe8ff" },
+      { id:"v79_angel_wings", name:"Angel Wings", price:90, slot:"back", color:"#eef1f6", accent:"#f5b301" },
+      { id:"v79_ribbon_gloves", name:"Ribbon Gloves", price:30, slot:"hands", color:"#e56bb1", accent:"#f7c6dd" },
+      { id:"v79_charm_bracelet", name:"Charm Bracelet", price:25, slot:"hands", color:"#f5b301", accent:"#e5484d" }
     ];
     function accById(id){ for (var i=0;i<ACCESSORIES.length;i++) if (ACCESSORIES[i].id===id) return ACCESSORIES[i]; var _c = customById(id); if (_c && _c.type === "acc") return _c; return { id:"none", name:"None", price:0, slot:"" }; }
     function accBySlot(slot){ return allAcc().filter(function(a){ return a.slot===slot; }); } /* .26: player-made accessories join the slot lists (Shop + Avatar pickers) */
@@ -4510,6 +4612,18 @@
       { id:"hr37_spiky_honey", name:"Honey Spiky Hair", price:36, kind:"spiky", base:"#b5722e" },
       { id:"hr37_long_mint", name:"Mint Long Hair", price:30, kind:"long", base:"#3f9e4d" },
       { id:"hr37_bob_chestnut", name:"Chestnut Bob Cut", price:35, kind:"bob", base:"#8a5a2b" },
+      /* .79 pack — 10 new styles, each with its own buildHairMesh branch below (no `kind`,
+         so the generic builder does not claim them) */
+      { id:"v79_long_waves", name:"Long Waves", price:35, base:"#54341c" },
+      { id:"v79_space_pigtails", name:"Space Pigtails", price:40, base:"#8b4fa8" },
+      { id:"v79_emo_fringe", name:"Emo Fringe", price:30, base:"#1c1a17" },
+      { id:"v79_bowl_cut", name:"Bowl Cut", price:25, base:"#b5722e" },
+      { id:"v79_braided_ponytail", name:"Braided Ponytail", price:40, base:"#7c4a1e" },
+      { id:"v79_swoop_bangs", name:"Swoop Bangs", price:30, base:"#e8c476" },
+      { id:"v79_twin_buns", name:"Twin Buns", price:35, base:"#2e2a26" },
+      { id:"v79_punk_spikes", name:"Punk Spikes", price:30, base:"#e5484d" },
+      { id:"v79_victorian_curls", name:"Victorian Curls", price:45, base:"#f2ead8" },
+      { id:"v79_dread_bun", name:"Dread Bun", price:35, base:"#3a2415" },
       { id:"none", name:"No Hair" }
     ];
     /* .25: lookup for the generic hair builder (styles with a kind). */
@@ -4601,6 +4715,9 @@
       { id:"w37_hero_hike", name:"Hero Hike", price:55, desc:"A hero hike kind of walk — with swagger to spare." },
       { id:"w37_iguana_crawl", name:"Iguana Crawl", price:25, desc:"A iguana crawl kind of walk — light on your feet." },
       { id:"w37_jolly_jaunt", name:"Jolly Jaunt", price:31, desc:"A jolly jaunt kind of walk — with a little extra bounce." },
+      /* .79 pack — each with its own GAITS49 row below */
+      { id:"v79_confident", name:"Confident", price:40, desc:"Chin up, chest out, shoulders back — pure confidence in every step." },
+      { id:"v79_dreamy", name:"Dreamy", price:35, desc:"Slow, floaty steps with a faraway gaze — lost in a daydream." }
     ];
     function walkById(id){ for (var i=0;i<WALK_STYLES.length;i++) if (WALK_STYLES[i].id===id) return WALK_STYLES[i]; return WALK_STYLES[0]; }
     /* ================= Emotes (.17 pack) =================
@@ -4784,6 +4901,9 @@
       { id:"b37_emerald_champion", name:"Emerald Champion", price:108, parts:{ head:"knight", torso:"skeleton", armL:"werewolf", armR:"werewolf", legL:"classic", legR:"classic" } },
       { id:"b37_obsidian_nomad", name:"Obsidian Nomad", price:121, parts:{ head:"zombie", torso:"cyborg", armL:"mummy", armR:"mummy", legL:"slim", legR:"slim" } },
       { id:"b37_radiant_avenger", name:"Radiant Avenger", price:134, parts:{ head:"alien", torso:"werewolf", armL:"vampire", armR:"vampire", legL:"robot", legR:"robot" } },
+      /* .79 pack — full-set bodies in the two new part styles above */
+      { id:"v79_midnight_shadow", name:"Midnight Shadow", price:120, parts:{ head:"midnight", torso:"midnight", armL:"midnight", armR:"midnight", legL:"midnight", legR:"midnight" } },
+      { id:"v79_candy_pop", name:"Candy Pop", price:90, parts:{ head:"candy", torso:"candy", armL:"candy", armR:"candy", legL:"candy", legR:"candy" } }
     ];
     /* Per-part styles. A missing color key means "keep the player's own
        body color" (slim / classic); w is the part's width factor. */
@@ -4804,7 +4924,10 @@
          a body. buildAvatarMesh renders the full Deathspeaker pieces for
          any slot set to "korblox" (skull head, plate torso, claw arms,
          floating legs). */
-      korblox:  { head:"#1b1c21", torso:"#9aa3b0", arms:"#3a3f4a", legs:"#1b1c21", w:1 }
+      korblox:  { head:"#1b1c21", torso:"#9aa3b0", arms:"#3a3f4a", legs:"#1b1c21", w:1 },
+      /* .79: Midnight Shadow — dark navy/purple set; Candy Pop — pastel pink/mint set */
+      midnight: { head:"#232946", torso:"#1b1c2e", arms:"#2e2a4a", legs:"#232946", w:1.02 },
+      candy:    { head:"#f7c6dd", torso:"#e56bb1", arms:"#f7c6dd", legs:"#bfe8ff", w:0.95 }
     };
     function bodyById(id){ for (var i = 0; i < BODIES.length; i++) if (BODIES[i].id === id) return BODIES[i]; return BODIES[0]; }
     function bodyPartsFor(look){
@@ -8723,6 +8846,40 @@
         }
         return best;
       }
+      /* .79 W0 B6: the crate actually CLICKED — a ray from the real camera
+         through the real click point (setFromCamera, the rbxlPickClick52
+         pattern), not the screen-centre ray. The click handler tested only
+         proximity (<= 4.5) and the centre ray, so clicking a crate's picture
+         at 5-12 studs off-centre fell through to tryShoot three rounds
+         running while the probes (centre-ray / proximity only) passed.
+         Same 12-stud range and raycastParts wall check as aimedCrate71;
+         looted crates and in-car clicks never match. */
+      var clickRay71 = null;
+      function clickedCrate71(e, canvas){
+        var h = H(); if (!h || !h.crates || !P || !P.cam || !canvas) return null;
+        if (h.player && h.player.inCar) return null;
+        var r = canvas.getBoundingClientRect();
+        if (!r.width || !r.height) return null;
+        if (!clickRay71) clickRay71 = new THREE.Raycaster();
+        var v = new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+        clickRay71.setFromCamera(v, P.cam);
+        var meshes = [];
+        for (var i = 0; i < h.crates.length; i++){ if (!h.crates[i].looted && h.crates[i].mesh) meshes.push(h.crates[i].mesh); }
+        if (!meshes.length) return null;
+        var d = clickRay71.ray.direction, o = clickRay71.ray.origin;
+        var wallD = 12;
+        try { if (typeof raycastParts === "function") wallD = Math.min(12, raycastParts(o.x, o.y, o.z, d.x, d.y, d.z, 12)); } catch(e2){}
+        var hits = clickRay71.intersectObjects(meshes, true);
+        for (var j = 0; j < hits.length; j++){
+          if (hits[j].distance > 12 || hits[j].distance > wallD) continue;
+          var obj = hits[j].object;
+          while (obj){
+            for (var k = 0; k < h.crates.length; k++){ if (h.crates[k].mesh === obj) return h.crates[k]; }
+            obj = obj.parent;
+          }
+        }
+        return null;
+      }
       function carEdgeDist71(car, px, pz){
         /* .77 P3: distance to the car's nearest edge point (oriented box),
            not its center — a rear approach sits ~2.7 from center straight-on
@@ -10542,7 +10699,7 @@
         SECURE_CAP: SECURE_CAP, EXTRACT_DWELL: EXTRACT_DWELL, INTERACT_R: INTERACT_R,
         CAR_NEAR_R: CAR_NEAR_R, FLARE_R: FLARE_R, RAID_TIME: RAID_TIME,
         spawnCrates: spawnCrates71, spawnFlare: spawnFlare71,
-        nearestCrate: nearestCrate71, openCrate: openCrate71, aimedCrate: aimedCrate71,
+        nearestCrate: nearestCrate71, openCrate: openCrate71, aimedCrate: aimedCrate71, clickedCrate: clickedCrate71,
         closeRaid: closeRaid71, drawMinimap: drawMinimap71, onETap: onETap71,
         SCALE_PX: SCALE_PX71, WORLD: WORLD71, CAR: CAR71,
         get MAPS(){ return maps71(); },
@@ -10905,7 +11062,7 @@
         following:[], /* .52 A2: UIDs I follow — followers are DERIVED (fetchFollowers52), not stored */
         inventory48:["inv-knife","inv-axe"], hotbar48:["combat_knife","battle_axe"],
         stealEgg: defaultStealEgg(), bloxburg: defaultBloxburg(), garden: defaultGarden(), playing:null, sfxOn:true, musicOn:true, toolbox:[],
-        bio:"", msgFrom:"everyone", friendReqFrom:"everyone", theme70:"dark",
+        bio:"", msgFrom:"everyone", friendReqFrom:"everyone", theme70:"light",
         lang78:"en", textSize78:"normal", reduceMotion78:false, highContrast78:false, /* .78 §14: UI language + accessibility prefs */
         notifPrefs70:{ friendRequests:true, tradeOffers:true, dailyReward:true, events:true, achievements:true }
       };
@@ -10943,7 +11100,7 @@
       if (u.friendReqFrom !== "everyone" && u.friendReqFrom !== "nobody") u.friendReqFrom = "everyone";
       if (typeof u.profileBg78 !== "string") u.profileBg78 = ""; /* .78 §4 */
       if (!Array.isArray(u.favCreators78)) u.favCreators78 = []; /* .78 §4 */
-      if (u.theme70 !== "light" && u.theme70 !== "dark") u.theme70 = "dark";
+      if (u.theme70 !== "light" && u.theme70 !== "dark") u.theme70 = "light";
       /* .78 §14: language + accessibility prefs — validated to known values */
       if (u.lang78 !== "es") u.lang78 = "en";
       if (u.textSize78 !== "large") u.textSize78 = "normal";
@@ -11235,7 +11392,7 @@
         devSalesCredited68: Array.isArray(u.devSalesCredited68) ? u.devSalesCredited68.slice(-100) : [], /* .68 W2: credited dev-sale ids (mirrors limitedSalesCredited67 slice(-100)) */
         following: (u.following || []).slice(0, 1000), /* .52 A2: followers NOT persisted — derived via fetchFollowers52 */
         stealEgg: u.stealEgg || null, bloxburg: u.bloxburg || null, garden: u.garden || null, hush69: u.hush69 || null, sfxOn: u.sfxOn !== false, musicOn: u.musicOn !== false, /* .70 W3: musicOn was never persisted — the toggle reset to On on every reload */
-        bio: typeof u.bio === "string" ? u.bio.slice(0, 140) : "", msgFrom: u.msgFrom || "everyone", friendReqFrom: u.friendReqFrom || "everyone", theme70: u.theme70 || "dark",
+        bio: typeof u.bio === "string" ? u.bio.slice(0, 140) : "", msgFrom: u.msgFrom || "everyone", friendReqFrom: u.friendReqFrom || "everyone", theme70: u.theme70 || "light",
         lang78: u.lang78 === "es" ? "es" : "en", textSize78: u.textSize78 === "large" ? "large" : "normal", reduceMotion78: !!u.reduceMotion78, highContrast78: !!u.highContrast78, /* .78 §14 */
         notifPrefs70: u.notifPrefs70 || { friendRequests:true, tradeOffers:true, dailyReward:true, events:true, achievements:true },
         toolbox: Array.isArray(u.toolbox) ? u.toolbox.slice(0, 12) : [],
@@ -11326,7 +11483,7 @@
       if (typeof data.bio === "string") u.bio = data.bio.slice(0, 140);
       if (data.msgFrom === "friends" || data.msgFrom === "nobody") u.msgFrom = data.msgFrom;
       if (data.friendReqFrom === "nobody") u.friendReqFrom = data.friendReqFrom;
-      if (data.theme70 === "dark" || data.theme70 === "light") u.theme70 = data.theme70; /* .77 W1: an explicit light choice survives sign-in — the default is dark, the choice is the user's */
+      if (data.theme70 === "dark" || data.theme70 === "light") u.theme70 = data.theme70; /* .77 W1: an explicit light choice survives sign-in — the default is light, the choice is the user's */
       if (data.lang78 === "es" || data.lang78 === "en") u.lang78 = data.lang78; /* .78 §14 */
       if (data.textSize78 === "large" || data.textSize78 === "normal") u.textSize78 = data.textSize78; /* .78 §14 */
       if (typeof data.reduceMotion78 === "boolean") u.reduceMotion78 = data.reduceMotion78; /* .78 §14 */
@@ -15605,8 +15762,8 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
         if (sb) sb.hidden = false;
         if (hb) hb.textContent = "📲 Install Blox as an app";
         if (sb) sb.textContent = "📲 Install Blox";
-        installMsg74("Installs Blox as an app on this device.", false);
-        installMsg74("Installs Blox as an app on this device.", true);
+        installMsg74("Installs Blox as an app on this device — no file to download.", false);
+        installMsg74("Installs Blox as an app on this device — no file to download.", true);
         return;
       }
       if (isIOS74()){
@@ -15619,9 +15776,32 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
         installMsg74("On iPhone / iPad: tap Share, then “Add to Home Screen”.", true);
         return;
       }
-      if (hw) hw.hidden = true;
+      /* .79 W7-3: Chromium shows the Install button ALWAYS — the .76
+         failure was "no Install button on Home" because
+         beforeinstallprompt never fired and the old fall-through below
+         hid the whole row. Without a prompt the button reads
+         "How to install" and its click shows the manual steps
+         (promptInstall74) — never a dead button, never a file. */
+      if (browserKind75() === "chromium"){
+        if (hw) hw.hidden = false;
+        if (hb) hb.hidden = false;
+        if (sb) sb.hidden = false;
+        if (hb) hb.textContent = "📲 How to install Blox";
+        if (sb) sb.textContent = "📲 How to install Blox";
+        installMsg74("No install prompt yet — tap the button for the manual steps (browser menu → Install app, or the install icon in the address bar). No file to download.", false);
+        installMsg74("No install prompt yet — tap the button for the steps.", true);
+        return;
+      }
+      /* Safari-mac / Firefox / unknown: leave the row visible with the
+         buttons hidden and no message here — syncInstall75() (called
+         right after this by the wrapper) fills in the honest per-browser
+         note. The old fall-through hid the row and blamed the browser
+         for not offering install "once the page has loaded", which is
+         exactly the .76 failure mode. */
+      if (hw) hw.hidden = false;
+      if (hb) hb.hidden = true;
       if (sb) sb.hidden = true;
-      installMsg74("Install isn't offered in this browser right now — Chrome on a Chromebook or Android offers it once the page has loaded.", false);
+      installMsg74("", false);
       installMsg74("", true);
     }
     function promptInstall74(){
@@ -15639,7 +15819,23 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
         toast("📲 Share → Add to Home Screen");
         return;
       }
-      toast("Install isn't offered in this browser right now.");
+      /* .79 W7-3: no prompt yet — show the manual steps instead of a
+         dead toast. Chromium: browser menu → Install app, or the
+         address-bar install icon. Safari macOS: File menu → Add to
+         Dock. Anything else: honest note, no dead button, no file. */
+      if (browserKind75() === "chromium"){
+        var tChrom = "No install prompt yet — in your browser, open the menu (⋮) and choose “Install Blox” / “Install app”, or tap the install icon in the address bar. No file to download.";
+        installMsg74(tChrom, false); installMsg74("Browser menu → Install app, or the install icon in the address bar.", true);
+        toast("📲 Browser menu → Install app");
+        return;
+      }
+      if (browserKind75() === "safari-mac"){
+        var tMac = "On a Mac (macOS Sonoma or newer): in Safari, open the File menu, then “Add to Dock”. Blox gets its own Dock icon and window.";
+        installMsg74(tMac, false); installMsg74(tMac, true);
+        toast("📲 Safari → File menu → Add to Dock");
+        return;
+      }
+      toast("This browser doesn't offer an install button for Blox — it still works right here, no install needed.");
     }
     function registerSW74(){
       if (!("serviceWorker" in navigator)) return;
@@ -15683,43 +15879,12 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       if (/Chrome|Chromium|Edg|OPR|SamsungBrowser/i.test(ua)) return "chromium";
       return "other";
     }
-    function downloadBlob75(){
-      var html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-      if (!html || html.length < 100000) return false;
-      /* Trigger: when this page is opened inside a sandboxed preview
-         without allow-downloads, or on iOS Chrome/WebKit (which does not
-         support the download attribute), the anchor's download attribute
-         is ignored and the browser navigates to the blob: URL instead.
-         A text/html blob then RENDERS as a page in a tab rather than
-         saving. An application/octet-stream blob can never render as a
-         page, so Chrome downloads it instead. Honest iOS limit: on iOS
-         no code can force a download — this is only the best chance; the
-         blob still cannot open as a page. If building the File/Blob
-         throws, we return false so the caller falls through to the plain
-         same-origin link. */
-      var b;
-      try {
-        b = (typeof File !== "undefined") ? new File([html], "blox.html", {type: "application/octet-stream"}) : new Blob([html], {type: "application/octet-stream"});
-      } catch (e) { return false; }
-      var u = URL.createObjectURL(b);
-      var a = document.createElement("a");
-      a.href = u; a.download = "blox.html";
-      document.body.appendChild(a); a.click();
-      setTimeout(function(){ try { URL.revokeObjectURL(u); } catch (e) {} if (a.parentNode) a.parentNode.removeChild(a); }, 2000);
-      return true;
-    }
-    function downloadClick75(e){
-      try {
-        if (downloadBlob75()){
-          if (e && e.preventDefault) e.preventDefault();
-          return;
-        }
-      } catch (err) { /* fall through: the plain ./index.html link downloads instead */ }
-    }
+
     /* ================= .78 §11: Download my data =================
-       Same File/octet-stream/anchor pattern as downloadBlob75 above,
-       generalized to arbitrary text + filename. Octet-stream so the
-       browser downloads the JSON instead of rendering it. */
+       File/octet-stream/anchor pattern, generalized to arbitrary text +
+       filename. Octet-stream so the browser downloads the JSON instead
+       of rendering it. (The .75 page-file download this pattern was
+       copied from is retired in .79 — this JSON export is unrelated.) */
     function downloadText78(filename, text){
       var b;
       try {
@@ -15801,10 +15966,11 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
     function syncInstall75(){
       var installed = isStandalone74();
       var inApp = !!window.BLOX_IS_APP;
-      var db = $("btnDownload75");
-      if (db) db.hidden = inApp;
-      var dw = $("downloadWrap75");
-      if (dw) dw.hidden = installed || inApp;
+      /* .79 W7-1: the old page-download wrapper/button lines are gone with
+         the retired file download — this function no longer touches any
+         download element. Early returns below are unchanged: installed /
+         in-app, prompt-ready, iOS and Chromium are all owned by
+         syncInstall74() (W7-3) and must not be overridden here. */
       if (installed || inApp) return;
       if (deferredPrompt74) return;
       if (isIOS74()) return;
@@ -15817,26 +15983,21 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       if (hb) hb.hidden = true;
       if (sb) sb.hidden = true;
       if (kind === "safari-mac"){
-        installMsg74("On a Mac (macOS Sonoma or newer): in Safari, open the File menu, then “Add to Dock”. Blox gets its own Dock icon and window. Or download the page file below — it plays as a guest in any browser.", false);
-        installMsg74("On a Mac: Safari → File menu → “Add to Dock”. Or download the page below.", true);
+        installMsg74("On a Mac (macOS Sonoma or newer): in Safari, open the File menu, then “Add to Dock”. Blox gets its own Dock icon and window.", false);
+        installMsg74("On a Mac: Safari → File menu → “Add to Dock”.", true);
         return;
       }
       if (kind === "firefox"){
-        installMsg74("Firefox can't install Blox as an app — Firefox on desktop doesn't support installing web apps. Download the page file below instead: it plays as a guest in any browser, no install needed.", false);
-        installMsg74("Firefox can't install web apps — use “Download Blox page” below.", true);
+        installMsg74("Firefox can't install Blox as an app — Firefox on desktop doesn't support installing web apps. Blox still works right here in Firefox, no install needed.", false);
+        installMsg74("Firefox can't install web apps — Blox works right here in Firefox.", true);
         return;
       }
-      installMsg74("This browser doesn't offer an install button for Blox — download the page file below instead. It plays as a guest, no install needed.", false);
-      installMsg74("No install button in this browser — download the page file below.", true);
+      installMsg74("This browser doesn't offer an install button for Blox — Blox still works right here in your browser, no install needed.", false);
+      installMsg74("No install button in this browser — Blox works right here.", true);
     }
     var _syncInstall74o75 = syncInstall74;
     syncInstall74 = function(){ _syncInstall74o75(); syncInstall75(); };
-    (function(){
-      var d1 = $("btnDownloadHome75");
-      if (d1) d1.addEventListener("click", downloadClick75);
-      var d2 = $("btnDownload75");
-      if (d2) d2.addEventListener("click", downloadClick75);
-    })();
+
     syncInstall75();
     function syncTopBar(){
       applyDownloadVisibility();
@@ -15861,6 +16022,8 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       var inApp = !!window.BLOX_IS_APP;
       var a = $("btnDownloadApp"); if (a) a.hidden = inApp;
       var b = $("btnDownloadAuth"); if (b) b.hidden = inApp;
+      var c = $("btnPCAppHome79"); if (c) c.hidden = inApp;
+      var d = $("btnPCAppSettings79"); if (d) d.hidden = inApp;
     }
 
     /* .68 W3: the header menu is deleted. Messages / Inventory /
@@ -15870,12 +16033,12 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
     /* ----- Settings panel ----- */
     function syncSfxBtn(){
       var on = !S.user || S.user.sfxOn !== false;
-      $("btnSfxToggle").textContent = on ? "🔊 Sound effects: On" : "🔇 Sound effects: Off";
+      $("btnSfxToggle").textContent = on ? (LANG78 === "es" ? "🔊 Efectos de sonido: Sí" : "🔊 Sound effects: On") : (LANG78 === "es" ? "🔇 Efectos de sonido: No" : "🔇 Sound effects: Off");
     }
     /* .37: music on/off — same shape as the sfx toggle, saved to the profile */
     function syncMusicBtn37(){
       var on = !S.user || S.user.musicOn !== false;
-      var b = $("btnMusicToggle"); if (b) b.textContent = on ? "🎵 Music: On" : "🔇 Music: Off";
+      var b = $("btnMusicToggle"); if (b) b.textContent = on ? (LANG78 === "es" ? "🎵 Música: Sí" : "🎵 Music: On") : (LANG78 === "es" ? "🔇 Música: No" : "🔇 Music: Off");
     }
     function syncMusicMuteBtn37(){
       var b = $("btnMusicMute"); if (b) b.textContent = (!S || !S.user || S.user.musicOn !== false) ? "🎵" : "🔇";
@@ -15946,6 +16109,30 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
        on-device guest save for guests) and read back by the code that must
        respect it. No control is decorative. */
     var THEME70_KEY = "blox70-theme";
+    /* .79 W2-3: stage backgrounds — localStorage only, same pattern as
+       THEME70_KEY (try/catch, validated key, default White); no profile
+       field, no Firestore rules change. css paints .stage-disc; disc tints
+       the 3D disc mesh so a dark background never leaves a glowing white
+       disc. Sunset is a gradient, Checkered is a studio checkerboard. */
+    var STAGE_BG79_KEY = "blox79-stage-bg";
+    var STAGE_BGS79 = {
+      white:   { label:"White",   css:"#ffffff", disc:"#eef1f6" },
+      navy:    { label:"Dark navy", css:"#16233d", disc:"#2a3a5c" },
+      sunset:  { label:"Sunset",  css:"linear-gradient(180deg,#ff9a5c 0%,#ff6b81 55%,#7b5cff 100%)", disc:"#7c4f68" },
+      checkered: { label:"Studio checkered", css:"repeating-conic-gradient(#dfe3ea 0% 25%, #ffffff 0% 50%) 0 0/28px 28px", disc:"#e8ebf0" }
+    };
+    function stageBgKey79(){ var k = "white"; try { var s = localStorage.getItem(STAGE_BG79_KEY); if (s && STAGE_BGS79[s]) k = s; } catch(e){} return k; }
+    function stageBg79(){ return STAGE_BGS79[stageBgKey79()]; }
+    function applyStageBg79(){
+      var d = $("stageDisc"); if (d) d.style.background = stageBg79().css;
+      document.querySelectorAll("[data-stage-bg]").forEach(function(b){ b.classList.toggle("btn-blue", b.getAttribute("data-stage-bg") === stageBgKey79()); });
+    }
+    function setStageBg79(key){
+      if (!STAGE_BGS79[key]) return;
+      try { localStorage.setItem(STAGE_BG79_KEY, key); } catch(e){}
+      applyStageBg79();
+      if (window.THREE && S.user) refreshStageOnly(); /* re-tint the 3D disc mesh */
+    }
     var NOTIF_TYPES70 = [
       { key:"friendRequests", label:"Friend requests", desc:"Someone sends you a friend request" },
       { key:"tradeOffers", label:"Trade offers", desc:"Someone offers you a trade" },
@@ -15969,7 +16156,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       return S.user.notifPrefs70[type] !== false;
     }
     function applyTheme70(){
-      var t = "dark";
+      var t = "light";
       try {
         if (S.user && S.user.theme70) t = S.user.theme70;
         else { var saved = null; try { saved = localStorage.getItem(THEME70_KEY); } catch(e){} if (saved === "dark" || saved === "light") t = saved; }
@@ -16003,6 +16190,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
         sp.innerHTML = "<b>" + esc(t.label) + "</b><br><span class=\"prof-note\" style=\"margin:0\">" + esc(t.desc) + "</span>";
         row.appendChild(cb); row.appendChild(sp); host.appendChild(row);
       });
+      i18nSwap78(host, I18N78.es.text); /* .79 W0 B3: the <b> labels are leaves, so the walker translates them once B3-a supplies the entries — run it here because this list is rebuilt by syncSettings70() and a later language swap must not be the only thing that translates it. The desc lines have no entries and are left in English, like the rest of Settings body copy. */
     }
     function syncSettings70(){
       if (!S.user) return;
@@ -16211,7 +16399,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
         "🗑️ Data — download or clear":"🗑️ Datos — descargar o borrar", "👤 Account":"👤 Cuenta",
         "Save bio":"Guardar biografía", "👤 My profile (change username)":"👤 Mi perfil (cambiar nombre de usuario)",
         "🎨 Avatar colors":"🎨 Colores del avatar", "Email me a password reset link":"Enviarme un enlace para restablecer la contraseña",
-        "📲 Install Blox":"📲 Instalar Blox", "⬇ Download Blox page":"⬇ Descargar la página de Blox",
+        "📲 Install Blox":"📲 Instalar Blox", "📲 How to install Blox":"📲 Cómo instalar Blox",
         "📋 Copy my Save Code":"📋 Copiar mi código de guardado", "⬇️ Load Save Code":"⬇️ Cargar código de guardado",
         "⭐ GitHub Pages (main link)":"⭐ GitHub Pages (enlace principal)", "Vercel (backup)":"Vercel (respaldo)", "Neocities (backup)":"Neocities (respaldo)",
         "⬇️ Download my data (.json)":"⬇️ Descargar mis datos (.json)", "🗑️ Clear local progress":"🗑️ Borrar progreso local",
@@ -16226,10 +16414,17 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
         "Featured Creators":"Creadores destacados", "Daily Rewards":"Recompensas diarias", "Achievements":"Logros",
         "Upcoming Events":"Próximos eventos", "Published games":"Juegos publicados",
         "See all in Discover →":"Ver todo en Descubrir →",
-        "21 games to play, and a studio to build your own.":"21 juegos para jugar y un estudio para crear los tuyos."
+        "21 games to play, and a studio to build your own.":"21 juegos para jugar y un estudio para crear los tuyos.",
+        "🔊 Sound effects: On":"🔊 Efectos de sonido: Sí", "🔇 Sound effects: Off":"🔇 Efectos de sonido: No",
+        "🎵 Music: On":"🎵 Música: Sí", "🔇 Music: Off":"🔇 Música: No",
+        "🎮 Controller: On":"🎮 Mando: Sí", "🎮 Controller: Off":"🎮 Mando: No",
+        "🔠 Text size: Normal":"🔠 Tamaño de texto: Normal", "🔠 Text size: Large":"🔠 Tamaño de texto: Grande",
+        "🎞️ Reduce motion: On":"🎞️ Reducir movimiento: Sí", "🎞️ Reduce motion: Off":"🎞️ Reducir movimiento: No",
+        "◐ High-contrast text: On":"◐ Texto de alto contraste: Sí", "◐ High-contrast text: Off":"◐ Texto de alto contraste: No",
+        "Your purchases":"Tus compras", "Item sales":"Ventas de artículos", "Creator milestones":"Hitos de creador"
       }
     } };
-    var I18N_SKIP78 = { btnThemeToggle:1, btnSfxToggle:1, btnMusicToggle:1, btnPadToggle78:1, btnTextSize78:1, btnReduceMotion78:1, btnHighContrast78:1, btnSideCollapse62:1, setSignOut78:1 };
+    var I18N_SKIP78 = { btnThemeToggle:1, btnSideCollapse62:1, setSignOut78:1 }; /* .79 W0 B3: the six stateful toggle buttons are NO LONGER skipped — their labels are translated now (B3-a) and their sync fns write the active language (B3-c). btnThemeToggle STAYS skipped by design — its exclusion from Spanish translation is deliberate, do not remove it. */
     function i18nSwap78(root, dict){
       if (!root) return;
       var els = root.querySelectorAll("*");
@@ -16279,6 +16474,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
         } else n.nodeValue = n.__en78;
       });
       syncLangSeg78();
+      syncSfxBtn(); syncMusicBtn37(); syncPad78(); syncA11yBtns78(); /* .79 W0 B3: the stateful toggle labels are rewritten by their sync fns — re-run them after the swap so a language switch lands them in the right language too (B3-c makes each sync language-aware). */
     }
     function syncLangSeg78(){
       var seg = $("langSeg78"); if (!seg) return;
@@ -16288,9 +16484,10 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
     }
     function syncA11yBtns78(){
       var u = S.user;
-      var ts = $("btnTextSize78"); if (ts) ts.textContent = "🔠 Text size: " + ((u && u.textSize78 === "large") ? "Large" : "Normal");
-      var rm = $("btnReduceMotion78"); if (rm) rm.textContent = "🎞️ Reduce motion: " + ((u && u.reduceMotion78) ? "On" : "Off");
-      var hc = $("btnHighContrast78"); if (hc) hc.textContent = "◐ High-contrast text: " + ((u && u.highContrast78) ? "On" : "Off");
+      var es78 = (LANG78 === "es");
+      var ts = $("btnTextSize78"); if (ts) ts.textContent = es78 ? ("🔠 Tamaño de texto: " + ((u && u.textSize78 === "large") ? "Grande" : "Normal")) : ("🔠 Text size: " + ((u && u.textSize78 === "large") ? "Large" : "Normal"));
+      var rm = $("btnReduceMotion78"); if (rm) rm.textContent = es78 ? ("🎞️ Reducir movimiento: " + ((u && u.reduceMotion78) ? "Sí" : "No")) : ("🎞️ Reduce motion: " + ((u && u.reduceMotion78) ? "On" : "Off"));
+      var hc = $("btnHighContrast78"); if (hc) hc.textContent = es78 ? ("◐ Texto de alto contraste: " + ((u && u.highContrast78) ? "Sí" : "No")) : ("◐ High-contrast text: " + ((u && u.highContrast78) ? "On" : "Off"));
     }
     /* .78 §14: connected devices = the account's passkey devices — the
        closest thing to a device list that exists on free Spark, labelled
@@ -18955,11 +19152,11 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
     function gamepadOn78(){ return !S.user || S.user.gamepadOn78 !== false; }
     function syncPad78(){
       var chip = $("padChip78");
-      if (chip) chip.hidden = !(P && GP78.connected && gamepadOn78());
+      if (chip) chip.hidden = !(P && GP78 && GP78.connected && gamepadOn78()); /* .79 W0 B3 fix: GP78 is assigned later in the file than applyLang78's boot call — guard so the pre-assignment call cannot throw. */
       var b = $("btnPadToggle78");
-      if (b) b.textContent = gamepadOn78() ? "🎮 Controller: On" : "🎮 Controller: Off";
+      if (b) b.textContent = gamepadOn78() ? (LANG78 === "es" ? "🎮 Mando: Sí" : "🎮 Controller: On") : (LANG78 === "es" ? "🎮 Mando: No" : "🎮 Controller: Off");
       var st = $("padStatus78");
-      if (st) st.textContent = GP78.connected
+      if (st) st.textContent = (GP78 && GP78.connected)
         ? ("Connected: " + (GP78.id || "gamepad") + ". Left stick / D-pad moves, A jumps, X interacts, Y uses gear/attacks, Start pauses — keyboard and mouse keep working too. The left stick feeds the same input as the touch joystick, so it also steers a HUSH car while you drive, just like the touch stick does.")
         : "No controller connected. Plug one in or pair it, then press any button — in games it works alongside keyboard and mouse: left stick / D-pad moves, A jumps, X interacts, Start pauses.";
     }
@@ -19045,6 +19242,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
     function renderGameDetail(){
       var game = S.detailGame;
       if (!game){ show("home"); return; }
+      loadPlatform77(false); /* .79 W0 B7: the header below reads the platform total — make sure the scan that fills it is running on this view too (Discover / Games / Home already trigger it; the detail view never did). */
       var kind = S.detailKind || game.id;
       var gid = gameIdOf(game);
       $("detailThumb").innerHTML = thumbHTML(game, kind);
@@ -19060,7 +19258,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       var liked = S.user && S.user.likedGames && S.user.likedGames.indexOf(gid) >= 0;
       var favd = S.user && S.user.favGames && S.user.favGames.indexOf(gid) >= 0;
       var likeCount = likeCount66(game);
-      $("detailMeta").innerHTML = "<span>▶ " + fmtPlays66(publicPlays67(game)) + "</span><span>♥ " + fmtLikes66(likeCount) + "</span><span data-rating78=\"" + gid + "\">" + ratingText78(game) + "</span>" + (game.goal ? "<span>🎯 " + esc(game.goal) + "</span>" : "") + (game.difficulty78 && game.difficulty78 !== "normal" ? "<span>🎚️ Difficulty: " + esc(game.difficulty78) + "</span>" : "") + (game.chat78 === "off" ? "<span>💬 Chat off</span>" : ""); /* .78 §7B: owner difficulty / chat shown honestly */
+      $("detailMeta").innerHTML = "<span data-plays77=\"" + gid + "\">▶ " + fmtPlays66(publicPlaysTotal77(game)) + "</span><span>♥ " + fmtLikes66(likeCount) + "</span><span data-rating78=\"" + gid + "\">" + ratingText78(game) + "</span>" + (game.goal ? "<span>🎯 " + esc(game.goal) + "</span>" : "") + (game.difficulty78 && game.difficulty78 !== "normal" ? "<span>🎚️ Difficulty: " + esc(game.difficulty78) + "</span>" : "") + (game.chat78 === "off" ? "<span>💬 Chat off</span>" : ""); /* .78 §7B: owner difficulty / chat shown honestly. .79 W0 B7: plays is the platform total now (same source as the Top players board + the game cards), repainted by paintCardCounts77 when the scan lands — not my own plays. */
       var servers = serversFor(game);
       var sel = Math.min(S.selectedServer || 0, servers.length - 1);
       $("detailServerNote").textContent = "Joining " + servers[sel].name + " · " + servers[sel].players.length + "/" + maxPlayersFor(game) + " players";
@@ -20090,6 +20288,25 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
         var gid2 = nows[j].getAttribute("data-now77");
         var n2 = PLATFORM77_CACHE.now[gid2] || 0;
         nows[j].textContent = n2 > 0 ? "• " + n2 + " playing now" : "";
+      }
+    }
+    /* .79 W0 B9: pin one row's cards to MY plays. gameCard() always stamps
+       data-plays77 (platform total, repainted by paintCardCounts77), which
+       is wrong on a row labelled "Your most played" — the row is ranked by
+       my counts (playsOf62) but displayed the platform total, and the
+       number flipped between my count and the platform total as the scan
+       landed. Removing data-plays77 both sets the right number and opts
+       the span out of every future platform repaint; the data-mine77 tag
+       records why. Re-applied on every renderHome, since fillRow62 rebuilds
+       the cards from scratch. */
+    function paintMinePlays77(rowId){
+      var row = $(rowId); if (!row) return;
+      var spans = row.querySelectorAll("[data-plays77]");
+      for (var i = 0; i < spans.length; i++){
+        var gid = spans[i].getAttribute("data-plays77");
+        spans[i].removeAttribute("data-plays77");
+        spans[i].setAttribute("data-mine77", gid);
+        spans[i].textContent = "▶ " + fmtPlays66(playsOf62(gid));
       }
     }
     /* .78 W1: game ratings engine — data + transaction + cache only (the
@@ -21187,6 +21404,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
         return byLikes62(a, b);
       });
       fillRow62("mostPlayedRow62", mine62, { limit: 8, emptyId: "mostPlayedEmpty62" });
+      paintMinePlays77("mostPlayedRow62"); /* .79 W0 B9: this row is "Your most played" — its cards show MY plays, not the platform total. */
       renderGlobalMostPlayed77(); /* .77 W2: global most-played board */
       renderBecause77(); /* .77 W2: Because You Played */
       fillRow62("updatedRow62", all62.slice().sort(byUpdated62), { limit: 8, emptyId: "updatedEmpty62" });
@@ -21941,6 +22159,20 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
     function renderFollowRow52(){
       var row = $("followRow52"); if (!row) return;
       var list52 = $("followList52"); if (list52) list52.hidden = true; FOLLOW_LIST_OPEN52 = null;
+      /* .79 W0 B2: Trade / Block / Favorite / Report are appended to this
+         row by renderTradeRow67 / renderSocialRow78 on ANOTHER player's
+         profile, but renderProfile() never calls those renderers — so the
+         buttons they left behind (e.g. "Unblock", the blocked-state text
+         of btnBlock67) stayed in my own profile header, where
+         renderFollowRow52() unhides the row to show my follower counts.
+         This function renders on BOTH paths (own + public), so clear them
+         here; the public path re-adds them right after via
+         renderTradeRow67() / renderSocialRow78(). The static btnUnblock78
+         inside the #profBlocked78 panel is NOT the culprit — renderProfile()
+         already hides that panel; the stray button was btnBlock67. */
+      ["btnTrade67", "btnBlock67", "btnFavCreator78", "btnReportUser78"].forEach(function(id){
+        var o = $(id); if (o && o.parentNode) o.parentNode.removeChild(o);
+      });
       var isPublic = (typeof S_VIEWING32 !== "undefined" && !!S_VIEWING32);
       var target, raw, isBot = false, own = false;
       if (isPublic){
@@ -22321,6 +22553,38 @@ function openTradeComposer67(puid, pname){
     var STAGE_YAW78 = 0, STAGE_SPIN78 = false;
     var STAGE_DRAG78 = { active:false, id:null, startX:0, startYaw:0 };
     function syncAutoRotateBtn78(){ var b = $("btnAutoRotate78"); if (b) b.classList.toggle("btn-blue", STAGE_SPIN78); }
+    /* .79 W2-1: stage zoom (main stage only). STAGE_FIT79 is the auto-fit
+       distance from W2-4 (5.4 for a default avatar); STAGE_ZOOM_OFF79 is
+       the user's zoom offset on top of it. Effective distance is always
+       clamped to 3.2–8 studs, default 5.4. */
+    var STAGE_ZOOM_MIN79 = 3.2, STAGE_ZOOM_MAX79 = 8, STAGE_ZOOM_DEF79 = 5.4;
+    var STAGE_FIT79 = 5.4, STAGE_ZOOM_OFF79 = 0, STAGE_CAM79 = null;
+    function stageEffDist79(){ return Math.min(STAGE_ZOOM_MAX79, Math.max(STAGE_ZOOM_MIN79, STAGE_FIT79 + STAGE_ZOOM_OFF79)); }
+    function stageClampOff79(off){ return Math.min(STAGE_ZOOM_MAX79 - STAGE_FIT79, Math.max(STAGE_ZOOM_MIN79 - STAGE_FIT79, off)); }
+    function applyStageZoom79(){
+      STAGE_ZOOM_OFF79 = stageClampOff79(STAGE_ZOOM_OFF79);
+      if (STAGE_CAM79){ STAGE_CAM79.position.set(0, 2.0, stageEffDist79()); STAGE_CAM79.lookAt(0, 1.15, 0); }
+      var zl = $("stageZoomLabel79"); if (zl) zl.textContent = Math.round(stageEffDist79() * 10) / 10 + " studs";
+    }
+    /* .79 W2-2: stage poses — Idle / Wave / Dance / Hero. Poses reuse the
+       emote system (startEmote + EMOTE_DUR): wave (2.8s), dance (4.0s) and
+       heropose (3.0s) all exist there with pose blocks in updateAvatarAnim,
+       so no new animation is needed. Pose preview is free on the stage — it
+       does not grant or equip the emote, and the in-game emote bar still
+       only lists emotes the player owns. A pose re-triggers every time its
+       emote expires, so it holds while the stage is open; it resets to Idle
+       only on an Avatar-tab switch (see the [data-atab] handler). Equipping
+       an item does NOT reset the pose (unlike a one-shot emote, which a
+       stage rebuild clears). */
+    var STAGE_POSE79 = "idle";
+    var STAGE_POSE_EMOTE79 = { wave:"wave", dance:"dance", hero:"heropose" };
+    function syncStagePose79(){ document.querySelectorAll("[data-stage-pose]").forEach(function(b){ b.classList.toggle("btn-blue", b.getAttribute("data-stage-pose") === STAGE_POSE79); }); }
+    function setStagePose79(pose){
+      if (!STAGE_POSE_EMOTE79[pose] && pose !== "idle") return;
+      STAGE_POSE79 = pose;
+      if (STAGE_AV){ var a79 = getAnim(STAGE_AV); if (pose === "idle") a79.emote = null; else startEmote(STAGE_AV, STAGE_POSE_EMOTE79[pose]); }
+      syncStagePose79();
+    }
     function wearingText(u){
       var faceName = u.face === "custom" ? "Custom" : faceById(u.face).name;
       var hairName = hairById(u.hair).name + (u.hairColor ? " (" + hairColorName(u.hairColor).toLowerCase() + ")" : "");
@@ -23515,8 +23779,8 @@ function renderDevMarketPage69(){
              ownedPk ? '<span class="own">Owned — tap to equip</span>' :
              shopHint36(pk.price));
           b.addEventListener("click", function(){
-            if (S.user.package === pk.id){ S.user.package = "none"; saveProfile(); renderAvatar(); toast(pk.name + " taken off."); return; }
-            if (ownedPk){ S.user.package = pk.id; saveProfile(); renderAvatar(); toast(pk.name + " equipped!"); return; }
+            if (S.user.package === pk.id){ S.user.package = "none"; saveProfile(); refreshAvatarLook79(b, false); toast(pk.name + " taken off."); return; }
+            if (ownedPk){ S.user.package = pk.id; saveProfile(); refreshAvatarLook79(b, true); toast(pk.name + " equipped!"); return; }
             gotoShop36("packages");
           });
           pkgG.appendChild(b);
@@ -23532,7 +23796,9 @@ function renderDevMarketPage69(){
       $("stageWearing").textContent = wearingText(S.user);
       var wp = $("btnWalkPreview");
       if (wp) wp.classList.toggle("btn-blue", STAGE_WALK);
+      applyStageBg79(); /* .79 W2-3: restore the saved stage background */
       syncAutoRotateBtn78(); /* .78 §2 */
+      syncStagePose79(); /* .79 W2-2: pose buttons reflect the held pose */
       /* tabs */
       document.querySelectorAll("[data-atab]").forEach(function(b){
         b.classList.toggle("active", b.getAttribute("data-atab")===S.atab);
@@ -23560,7 +23826,7 @@ function renderDevMarketPage69(){
             if (!ownedB){ gotoShop36("bodies"); return; }
             S.user.body = bd.id;
             S.user.bodyParts = Object.assign({}, bd.parts);
-            saveProfile(); renderAvatar();
+            saveProfile(); refreshAvatarLook79(b, true);
           });
           bdG.appendChild(b);
         });
@@ -23583,7 +23849,7 @@ function renderDevMarketPage69(){
             if (opt.locked){ gotoShop36("packages"); return; } /* .47: locked Korblox part — off to the Shop's Packages tab */
             var bp = bodyPartsFor(S.user); bp[S.bpart] = opt.style;
             S.user.bodyParts = bp;
-            saveProfile(); renderAvatar();
+            saveProfile(); refreshAvatarLook79(b, true);
             toast(slotNames25[S.bpart] + " set to " + (opt.style === "korblox" ? "Korblox" : opt.style) + ".");
           });
           bpG.appendChild(b);
@@ -23634,7 +23900,7 @@ function renderDevMarketPage69(){
         var b = document.createElement("button");
         b.type = "button"; b.className = "swatch" + (S.user.colors[S.apart]===c ? " sel" : "");
         b.style.background = c; b.setAttribute("aria-label", "Color " + c);
-        b.addEventListener("click", function(){ S.user.colors[S.apart] = c; $("userDot").style.background = S.user.colors.torso; saveProfile(); renderAvatar(); });
+        b.addEventListener("click", function(){ S.user.colors[S.apart] = c; $("userDot").style.background = S.user.colors.torso; saveProfile(); refreshAvatarLook79(b, true); });
         sg.appendChild(b);
       });
       /* faces — owned set is shared with the Shop */
@@ -23649,7 +23915,7 @@ function renderDevMarketPage69(){
            shopHint36(f.price));
         b.addEventListener("click", function(){
           if (S.user.face === f.id) return;
-          if (ownedF){ S.user.face = f.id; saveProfile(); renderAvatar(); return; }
+          if (ownedF){ S.user.face = f.id; saveProfile(); refreshAvatarLook79(b, true); return; }
           gotoShop36("faces");
         });
         fg.appendChild(b);
@@ -23669,8 +23935,8 @@ function renderDevMarketPage69(){
            shopHint36(g.price));
         b.addEventListener("click", function(){
           if (g.id === "none"){ S.user.gear = "none"; saveProfile(); renderAvatar(); return; }
-          if (S.user.gear === g.id){ S.user.gear = "none"; saveProfile(); renderAvatar(); toast(g.name + " removed."); return; }
-          if (ownedG){ S.user.gear = g.id; saveProfile(); renderAvatar(); return; }
+          if (S.user.gear === g.id){ S.user.gear = "none"; saveProfile(); refreshAvatarLook79(b, false); toast(g.name + " removed."); return; }
+          if (ownedG){ S.user.gear = g.id; saveProfile(); refreshAvatarLook79(b, true); return; }
           gotoShop36("gear");
         });
         gg.appendChild(b);
@@ -23692,8 +23958,8 @@ function renderDevMarketPage69(){
              ownedG2 ? '<span class="own">Owned — tap to equip</span>' :
              shopHint36(g.price));
           b2.addEventListener("click", function(){
-            if (S.user.gear === g.id){ S.user.gear = "none"; saveProfile(); renderAvatar(); toast(g.name + " removed."); return; }
-            if (ownedG2){ S.user.gear = g.id; saveProfile(); renderAvatar(); return; }
+            if (S.user.gear === g.id){ S.user.gear = "none"; saveProfile(); refreshAvatarLook79(b2, false); toast(g.name + " removed."); return; }
+            if (ownedG2){ S.user.gear = g.id; saveProfile(); refreshAvatarLook79(b2, true); return; }
             gotoShop36("armory");
           });
           ag.appendChild(b2);
@@ -23711,7 +23977,7 @@ function renderDevMarketPage69(){
            shopHint36(h.price));
         b.addEventListener("click", function(){
           if (S.user.hat === h.id) return;
-          if (owned){ S.user.hat = h.id; saveProfile(); renderAvatar(); return; }
+          if (owned){ S.user.hat = h.id; saveProfile(); refreshAvatarLook79(b, true); return; }
           gotoShop36("hats");
         });
         hg.appendChild(b);
@@ -23734,7 +24000,7 @@ function renderDevMarketPage69(){
            shopHint36(h.price));
         b.addEventListener("click", function(){
           if (S.user.hair === h.id) return;
-          if (ownedH){ S.user.hair = h.id; saveProfile(); renderAvatar(); if (h.id === "none") toast("Hair off — you're bald! Hats still work."); return; }
+          if (ownedH){ S.user.hair = h.id; saveProfile(); refreshAvatarLook79(b, true); if (h.id === "none") toast("Hair off — you're bald! Hats still work."); return; }
           gotoShop36("hats");
         });
         hairG.appendChild(b);
@@ -23746,7 +24012,7 @@ function renderDevMarketPage69(){
         b.type = "button"; b.className = "swatch" + ((S.user.hairColor || "") === hc.id ? " sel" : "");
         b.style.background = hc.id ? hc.id : "conic-gradient(#7c4a1e 0 25%, #e8c476 0 50%, #e56bb1 0 75%, #2f6fd0 0)";
         b.title = hc.name; b.setAttribute("aria-label", "Hair color " + hc.name);
-        b.addEventListener("click", function(){ S.user.hairColor = hc.id; saveProfile(); renderAvatar(); });
+        b.addEventListener("click", function(){ S.user.hairColor = hc.id; saveProfile(); refreshAvatarLook79(b, true); });
         hcG.appendChild(b);
       });
       $("hairColorName").textContent = "Hair color: " + hairColorName(S.user.hairColor);
@@ -23807,7 +24073,7 @@ function renderDevMarketPage69(){
         b.addEventListener("click", function(){
           if (S.user.walkStyle === w.id) return;
           if (!ownsWalk(w.id)){ gotoShop36("anims"); return; }
-          S.user.walkStyle = w.id; STAGE_WALK = true; saveProfile(); renderAvatar();
+          S.user.walkStyle = w.id; STAGE_WALK = true; saveProfile(); refreshAvatarLook79(b, true);
         });
         wg.appendChild(b);
       });
@@ -23831,18 +24097,20 @@ function renderDevMarketPage69(){
           b.addEventListener("click", function(){
             if (S.user.animPack === pk.id) return;
             if (!ownsAnimPack(pk.id)){ gotoShop36("anims"); return; }
-            S.user.animPack = pk.id; STAGE_WALK = true; saveProfile(); renderAvatar();
+            S.user.animPack = pk.id; STAGE_WALK = true; saveProfile(); refreshAvatarLook79(b, true);
           });
           pg52.appendChild(b);
         });
       }
       /* the emote bars (stage + in-game) mirror what's owned */
       renderEmoteBars();
-      /* .78 §2: outfit presets + recently-worn cards under the stage;
-         noteRecentOutfit78 records the look now being worn (every equip
-         path funnels through renderAvatar) */
-      renderOutfitTools78();
+      /* .79 W0 B1: noteRecentOutfit78 MUST run BEFORE renderOutfitTools78 —
+         the tools render the "Wearing now" tile from recentOutfits78[0],
+         and recording the new look after rendering left the tile one
+         outfit behind until the next render. Every equip path funnels
+         through renderAvatar, so this order fixes every tab. */
       noteRecentOutfit78();
+      renderOutfitTools78();
     }
     /* shared clothing picker: equip or take off owned pieces (one at a
        time); a piece you don't own opens the Shop on its tab (.36) */
@@ -23859,9 +24127,9 @@ function renderDevMarketPage69(){
            owned ? '<span class="own">Owned — tap to wear</span>' :
            shopHint36(it.price));
         b.addEventListener("click", function(){
-          if (it.id === "none"){ setFn("none"); saveProfile(); renderAvatar(); return; }
-          if (curId === it.id){ setFn("none"); saveProfile(); renderAvatar(); toast(it.name + " taken off."); return; }
-          if (owned){ setFn(it.id); saveProfile(); renderAvatar(); return; }
+          if (it.id === "none"){ setFn("none"); saveProfile(); refreshAvatarLook79(b, true); return; }
+          if (curId === it.id){ setFn("none"); saveProfile(); refreshAvatarLook79(b, false); toast(it.name + " taken off."); return; }
+          if (owned){ setFn(it.id); saveProfile(); refreshAvatarLook79(b, true); return; }
           gotoShop36(stab36 || "shirts");
         });
         gridEl.appendChild(b);
@@ -23882,8 +24150,8 @@ function renderDevMarketPage69(){
            owned ? '<span class="own">Owned — tap to equip</span>' :
            shopHint36(it.price));
         b.addEventListener("click", function(){
-          if (equippedArmory(S.user, slot) === it.id){ unequipArmory(S.user, slot); saveProfile(); renderAvatar(); toast(it.name + " removed."); return; }
-          if (owned){ equipArmory(S.user, it); saveProfile(); renderAvatar(); return; }
+          if (equippedArmory(S.user, slot) === it.id){ unequipArmory(S.user, slot); saveProfile(); refreshAvatarLook79(b, false); toast(it.name + " removed."); return; }
+          if (owned){ equipArmory(S.user, it); saveProfile(); refreshAvatarLook79(b, true); return; }
           gotoShop36("armory");
         });
         gridEl.appendChild(b);
@@ -23913,7 +24181,7 @@ function renderDevMarketPage69(){
           b.addEventListener("click", function(){
             S.user.faceParts[row[2]] = opt.id;
             S.user.face = "custom";
-            saveProfile(); renderAvatar();
+            saveProfile(); refreshAvatarLook79(b, true);
           });
           el.appendChild(b);
         });
@@ -23939,8 +24207,8 @@ function renderDevMarketPage69(){
            owned ? '<span class="own">Owned — tap to equip</span>' :
            shopHint36(it.price));
         b.addEventListener("click", function(){
-          if (equippedAcc(S.user, slot) === it.id){ unequipAcc(S.user, slot); saveProfile(); renderAvatar(); toast(it.name + " removed."); return; }
-          if (owned){ equipAcc(S.user, it); saveProfile(); renderAvatar(); return; }
+          if (equippedAcc(S.user, slot) === it.id){ unequipAcc(S.user, slot); saveProfile(); refreshAvatarLook79(b, false); toast(it.name + " removed."); return; }
+          if (owned){ equipAcc(S.user, it); saveProfile(); refreshAvatarLook79(b, true); return; }
           gotoShop36("accessories");
         });
         gridEl.appendChild(b);
@@ -23953,6 +24221,35 @@ function renderDevMarketPage69(){
       var disc = $("stageDisc");
       if (disc){ disc.innerHTML = ""; if (window.THREE) stageRenderer = makeAvatarStage(disc, S.user, true); }
       $("stageWearing").textContent = wearingText(S.user);
+    }
+    /* .79 W2-6: instant try-on. Equip handlers call this instead of the
+       full renderAvatar(): it rebuilds ONLY the 3D stage (via
+       refreshStageOnly, which also refreshes the "Wearing now" line) and
+       moves the .sel ring + Owned/Wearing label inside the tapped grid,
+       without rebuilding any of the ~15 pick grids. saveProfile() is still
+       called by the handler before this, so nothing about saving changes.
+       noteRecentOutfit78() records the new look for Recently worn (data
+       only — the recents list itself refreshes on the next full render).
+       Deliberately NOT converted: outfit save/load/delete, preset
+       save/delete, randomize/share/load-code, body-type toggle, Reset
+       proportions — those change many fields or need their own list
+       refreshed, so they keep the full renderAvatar(). */
+    function refreshAvatarLook79(btn, isNowEquipped){
+      if (!S.user) return;
+      refreshStageOnly();
+      if (btn && btn.parentNode){
+        btn.parentNode.querySelectorAll(".pick-card, .swatch, .fb-chip").forEach(function(x){
+          if (x === btn) return;
+          x.classList.remove("sel");
+          var ow = x.querySelector(".own");
+          if (ow && /Wearing|Equipped/.test(ow.textContent)) ow.textContent = "Owned";
+        });
+        if (isNowEquipped !== false){
+          btn.classList.add("sel");
+          var ob = btn.querySelector(".own"); if (ob) ob.textContent = "Wearing";
+        } else btn.classList.remove("sel");
+      }
+      noteRecentOutfit78();
     }
     /* owned player-made items in the Avatar pickers — equip / unequip, buying happens in the Shop */
     function customPicks(gridEl, type){
@@ -23967,13 +24264,13 @@ function renderDevMarketPage69(){
         b.addEventListener("click", function(){
           if (equippedId(S.user, type) === it.id){ unequipItem(S.user, type); toast(it.name + " removed."); }
           else equipItem(S.user, type, it.id);
-          saveProfile(); renderAvatar();
+          saveProfile(); refreshAvatarLook79(b, equippedId(S.user, type) === it.id);
         });
         gridEl.appendChild(b);
       });
     }
     document.querySelectorAll("[data-atab]").forEach(function(b){
-      b.addEventListener("click", function(){ S.atab = b.getAttribute("data-atab"); renderAvatar(); });
+      b.addEventListener("click", function(){ S.atab = b.getAttribute("data-atab"); STAGE_POSE79 = "idle"; renderAvatar(); });
     });
     document.querySelectorAll("[data-btype]").forEach(function(b){
       b.addEventListener("click", function(){
@@ -24035,6 +24332,8 @@ function renderDevMarketPage69(){
        from the EMOTES catalog by renderEmoteBars(), so clicks are delegated. */
     document.addEventListener("click", function(ev){
       if (!ev.target || !ev.target.closest) return;
+      var ps79 = ev.target.closest("[data-stage-pose]");
+      if (ps79){ setStagePose79(ps79.getAttribute("data-stage-pose")); return; }
       var sb = ev.target.closest("[data-emote-stage]");
       if (sb){ if (STAGE_AV) startEmote(STAGE_AV, sb.getAttribute("data-emote-stage")); return; }
       var gb = ev.target.closest("[data-emote]");
@@ -24049,6 +24348,10 @@ function renderDevMarketPage69(){
       STAGE_WALK = !STAGE_WALK;
       $("btnWalkPreview").classList.toggle("btn-blue", STAGE_WALK);
     });
+    /* .79 W2-3: stage background swatches (static buttons, wired once). */
+    document.querySelectorAll("[data-stage-bg]").forEach(function(b){
+      b.addEventListener("click", function(){ setStageBg79(b.getAttribute("data-stage-bg")); });
+    });
     /* .78 §2: auto-rotate toggle — spins the stage until the user drags it.
        .78 §14: Reduce motion (Settings → Accessibility) wins over the spin. */
     $("btnAutoRotate78").addEventListener("click", function(){
@@ -24059,6 +24362,9 @@ function renderDevMarketPage69(){
       STAGE_SPIN78 = !STAGE_SPIN78;
       syncAutoRotateBtn78();
     });
+    /* .79 W2-1: zoom buttons — 0.6 studs per tap, clamped by applyStageZoom79. */
+    $("btnZoomIn79").addEventListener("click", function(){ STAGE_ZOOM_OFF79 = stageClampOff79(STAGE_ZOOM_OFF79 - 0.6); applyStageZoom79(); });
+    $("btnZoomOut79").addEventListener("click", function(){ STAGE_ZOOM_OFF79 = stageClampOff79(STAGE_ZOOM_OFF79 + 0.6); applyStageZoom79(); });
     /* .78 §2: save the current outfit as a named preset (max 5) */
     $("btnSavePreset78").addEventListener("click", function(){
       if (!S.user) return;
@@ -25261,6 +25567,10 @@ function renderDevMarketPage69(){
       else if (sh.style === "jersey") inner += '<rect x="18" y="28" width="13" height="10" fill="' + acc + '"/><rect x="69" y="28" width="13" height="10" fill="' + acc + '"/><rect x="30" y="20" width="40" height="8" fill="' + acc + '"/><text x="50" y="64" text-anchor="middle" font-size="30" font-weight="900" fill="' + acc + '" font-family="Rubik,sans-serif">7</text>';
       else if (sh.style === "tux") inner += '<path d="M38 20 L50 44 L62 20 L62 78 L38 78 Z" fill="' + acc + '"/><path d="M44 24 L50 30 L56 24 L52 34 L48 34 Z" fill="#17181c"/><circle cx="50" cy="52" r="2.6" fill="#17181c"/><circle cx="50" cy="64" r="2.6" fill="#17181c"/>';
       else if (sh.style === "hawaii") inner += '<g fill="' + acc + '"><circle cx="40" cy="34" r="5"/><circle cx="62" cy="48" r="5"/><circle cx="42" cy="64" r="5"/></g><g fill="#ffe08a"><circle cx="40" cy="34" r="2.2"/><circle cx="62" cy="48" r="2.2"/><circle cx="42" cy="64" r="2.2"/></g><g fill="#3f9e4d"><ellipse cx="58" cy="30" rx="7" ry="3.4" transform="rotate(-24 58 30)"/><ellipse cx="38" cy="50" rx="7" ry="3.4" transform="rotate(20 38 50)"/><ellipse cx="60" cy="66" rx="7" ry="3.4" transform="rotate(-14 60 66)"/></g>';
+      else if (sh.style === "flannel") inner += '<g fill="' + acc + '"><rect x="30" y="20" width="10" height="10"/><rect x="50" y="20" width="10" height="10"/><rect x="40" y="30" width="10" height="10"/><rect x="60" y="30" width="10" height="10"/><rect x="30" y="40" width="10" height="10"/><rect x="50" y="40" width="10" height="10"/><rect x="40" y="50" width="10" height="10"/><rect x="60" y="50" width="10" height="10"/><rect x="30" y="60" width="10" height="10"/><rect x="50" y="60" width="10" height="10"/></g><rect x="56" y="54" width="10" height="12" fill="' + sh.base + '" stroke="' + acc + '"/>';
+      else if (sh.style === "vest") inner += '<path d="M38 20 L50 44 L62 20 L62 78 L38 78 Z" fill="' + acc + '"/><path d="M44 20 L50 30 L56 20 Z" fill="#eef1f6"/><circle cx="50" cy="52" r="2.6" fill="#17181c"/><circle cx="50" cy="64" r="2.6" fill="#17181c"/>';
+      else if (sh.style === "varsity") inner += '<rect x="30" y="20" width="40" height="7" fill="' + acc + '"/><path d="M37 27 L50 40 L63 27 L63 34 L50 47 L37 34 Z" fill="rgba(0,0,0,.4)"/><text x="50" y="68" text-anchor="middle" font-size="30" font-weight="900" fill="' + acc + '" font-family="Rubik,sans-serif">B</text>';
+      else if (sh.style === "rainbowhoodie") inner += '<g><rect x="30" y="26" width="40" height="8" fill="#e5484d"/><rect x="30" y="34" width="40" height="8" fill="#f2780c"/><rect x="30" y="42" width="40" height="8" fill="#f5cd30"/><rect x="30" y="50" width="40" height="8" fill="#3f9e4d"/><rect x="30" y="58" width="40" height="8" fill="#2f6fd0"/></g><path d="M37 21 Q50 7 63 21 L63 28 L37 28 Z" fill="' + sh.dark + '"/>';
       else inner += '<rect x="30" y="68" width="40" height="10" fill="rgba(0,0,0,.18)"/>';
       /* .27: an uploaded picture covers the shirt front in the card art too */
       if (sh.img) inner += '<image href="' + esc(sh.img) + '" x="30" y="20" width="40" height="58" preserveAspectRatio="xMidYMid slice"/>';
@@ -25288,6 +25598,10 @@ function renderDevMarketPage69(){
         else if (pn.style === "royal") inner += '<rect x="30" y="18" width="5" height="62" fill="' + pacc + '"/><rect x="65" y="18" width="5" height="62" fill="' + pacc + '"/><rect x="28" y="12" width="44" height="8" fill="' + pacc + '"/>';
         else if (pn.style === "track") inner += '<rect x="32" y="18" width="5" height="62" fill="' + pacc + '"/><rect x="63" y="18" width="5" height="62" fill="' + pacc + '"/><rect x="28" y="72" width="44" height="8" fill="rgba(255,255,255,.25)"/>';
         else if (pn.style === "galaxy") inner += '<g fill="#ffffff"><circle cx="38" cy="34" r="2"/><circle cx="61" cy="48" r="1.7"/><circle cx="39" cy="62" r="2.1"/><circle cx="62" cy="70" r="1.5"/></g><g fill="' + pacc + '"><circle cx="60" cy="28" r="2.2"/><circle cx="38" cy="48" r="1.6"/></g>';
+        else if (pn.style === "joggers") inner += '<rect x="32" y="18" width="5" height="62" fill="' + pacc + '"/><rect x="63" y="18" width="5" height="62" fill="' + pacc + '"/><rect x="28" y="72" width="44" height="8" fill="rgba(0,0,0,.3)"/>';
+        else if (pn.style === "flares") inner += '<path d="M30 44 L70 44 L72 80 L28 80 Z" fill="rgba(255,255,255,.14)"/><rect x="28" y="72" width="44" height="8" fill="' + pacc + '"/>';
+        else if (pn.style === "overalls") inner += '<rect x="34" y="12" width="8" height="22" fill="' + pn.base + '"/><rect x="58" y="12" width="8" height="22" fill="' + pn.base + '"/><g fill="' + pacc + '"><circle cx="38" cy="16" r="2.6"/><circle cx="62" cy="16" r="2.6"/></g><rect x="30" y="32" width="40" height="6" fill="rgba(0,0,0,.22)"/>';
+        else if (pn.style === "leather") inner += '<path d="M30 70 L70 30 L70 42 L30 80 Z" fill="rgba(255,255,255,.16)"/><g stroke="' + pacc + '" stroke-width="1.6"><line x1="34" y1="24" x2="34" y2="78"/><line x1="66" y1="24" x2="66" y2="78"/></g>';
         else inner += '<rect x="28" y="12" width="44" height="10" rx="4" fill="rgba(0,0,0,.25)"/>';
       }
       /* .27: an uploaded picture covers the legs in the card art too */
@@ -25388,6 +25702,16 @@ function renderDevMarketPage69(){
       else if (id === "spacebuns") top = '<circle cx="24" cy="12" r="11" fill="#54341c"/><circle cx="76" cy="12" r="11" fill="#54341c"/><rect x="14" y="14" width="72" height="17" rx="8" fill="#54341c"/><circle cx="24" cy="14" r="3.5" fill="#39c2e8"/><circle cx="76" cy="14" r="3.5" fill="#39c2e8"/>';
       else if (id === "shaggy") top = '<path d="M14 36 L14 20 Q14 12 24 13 L30 8 L38 14 L48 6 L56 13 L66 8 L72 14 L86 16 L86 36 L72 30 L64 38 L52 30 L40 38 L28 30 Z" fill="#54341c"/><rect x="14" y="30" width="9" height="26" fill="#54341c"/><rect x="77" y="30" width="9" height="22" fill="#54341c"/>';
       else if (id === "sidepart") top = '<rect x="14" y="14" width="72" height="16" rx="8" fill="#2e2a26"/><path d="M22 16 Q50 2 84 14 L84 22 Q48 12 22 24 Z" fill="#2e2a26"/>';
+      else if (id === "v79_long_waves") top = '<path d="M14 86 L14 34 Q14 14 34 14 L66 14 Q86 14 86 34 L86 86 L71 86 L71 42 L29 42 L29 86 Z" fill="#54341c"/><g fill="#54341c"><circle cx="18" cy="52" r="7"/><circle cx="18" cy="70" r="7"/><circle cx="82" cy="52" r="7"/><circle cx="82" cy="70" r="7"/></g>';
+      else if (id === "v79_space_pigtails") top = '<rect x="14" y="14" width="72" height="19" rx="8" fill="#8b4fa8"/><rect x="2" y="22" width="13" height="38" rx="6" fill="#8b4fa8" transform="rotate(14 8 40)"/><rect x="85" y="22" width="13" height="38" rx="6" fill="#8b4fa8" transform="rotate(-14 92 40)"/><circle cx="12" cy="24" r="4.5" fill="#f5b301"/><circle cx="88" cy="24" r="4.5" fill="#f5b301"/>';
+      else if (id === "v79_emo_fringe") top = '<rect x="14" y="14" width="72" height="19" rx="8" fill="#1c1a17"/><path d="M14 30 L58 30 L50 52 L14 46 Z" fill="#1c1a17"/><rect x="14" y="26" width="10" height="22" fill="#1c1a17"/><rect x="76" y="26" width="10" height="22" fill="#1c1a17"/><rect x="62" y="38" width="5" height="10" fill="#e5484d"/>';
+      else if (id === "v79_bowl_cut") top = '<path d="M14 40 A36 30 0 0 1 86 40 L86 46 L14 46 Z" fill="#b5722e"/><rect x="14" y="40" width="72" height="8" fill="#b5722e"/>';
+      else if (id === "v79_braided_ponytail") top = '<rect x="14" y="14" width="72" height="19" rx="8" fill="#7c4a1e"/><g fill="#7c4a1e"><circle cx="76" cy="42" r="7"/><circle cx="70" cy="56" r="7"/><circle cx="76" cy="70" r="7"/></g><circle cx="73" cy="82" r="4" fill="#e5484d"/>';
+      else if (id === "v79_swoop_bangs") top = '<rect x="14" y="14" width="72" height="16" rx="8" fill="#e8c476"/><path d="M20 16 Q56 0 84 18 L84 26 Q50 10 20 24 Z" fill="#e8c476"/>';
+      else if (id === "v79_twin_buns") top = '<circle cx="14" cy="26" r="11" fill="#2e2a26"/><circle cx="86" cy="26" r="11" fill="#2e2a26"/><rect x="14" y="14" width="72" height="17" rx="8" fill="#2e2a26"/><circle cx="14" cy="28" r="3.5" fill="#e56bb1"/><circle cx="86" cy="28" r="3.5" fill="#e56bb1"/>';
+      else if (id === "v79_punk_spikes") top = '<path d="M18 38 L26 10 L35 30 L45 4 L54 28 L63 8 L70 30 L82 12 L82 38 Z" fill="#e5484d"/>';
+      else if (id === "v79_victorian_curls") top = '<g fill="#f2ead8"><circle cx="28" cy="27" r="10"/><circle cx="43" cy="19" r="11"/><circle cx="58" cy="19" r="11"/><circle cx="72" cy="27" r="10"/><circle cx="20" cy="46" r="8"/><circle cx="80" cy="46" r="8"/></g><circle cx="50" cy="14" r="3.5" fill="#39c2e8"/>';
+      else if (id === "v79_dread_bun") top = '<circle cx="50" cy="10" r="10" fill="#3a2415"/><rect x="14" y="14" width="72" height="17" rx="8" fill="#3a2415"/><g fill="#3a2415"><rect x="14" y="28" width="8" height="26" rx="4"/><rect x="78" y="28" width="8" height="26" rx="4"/></g><circle cx="50" cy="12" r="3.5" fill="#f5b301"/>';
       return open + top + '</svg>';
     }
     function dressSVG(id){
@@ -25413,9 +25737,11 @@ function renderDevMarketPage69(){
         if (id === "gold_helmet") return open + '<path d="M22 62 L22 38 Q22 16 50 16 Q78 16 78 38 L78 62 L64 62 L64 42 L36 42 L36 62 Z" fill="' + col + '"/><path d="M34 22 L40 12 L47 20 L50 8 L53 20 L60 12 L66 22 Z" fill="' + acc + '"/><rect x="36" y="42" width="28" height="6" fill="#8a6d1f"/><rect x="22" y="62" width="56" height="7" fill="' + acc + '"/><circle cx="50" cy="30" r="4.5" fill="#e5484d"/></svg>';
         if (id === "frost_helmet") return open + '<path d="M22 62 L22 38 Q22 16 50 16 Q78 16 78 38 L78 62 L64 62 L64 42 L36 42 L36 62 Z" fill="' + col + '"/><g stroke="' + acc + '" stroke-width="3.5" stroke-linecap="round"><line x1="50" y1="20" x2="50" y2="34"/><line x1="43" y1="24" x2="57" y2="30"/><line x1="57" y1="24" x2="43" y2="30"/></g><rect x="22" y="62" width="56" height="7" fill="' + acc + '"/><rect x="36" y="42" width="28" height="6" fill="' + acc + '"/></svg>';
         if (id === "emerald_helmet") return open + '<path d="M22 62 L22 38 Q22 16 50 16 Q78 16 78 38 L78 62 L64 62 L64 42 L36 42 L36 62 Z" fill="' + col + '"/><path d="M34 22 L40 12 L47 20 L50 8 L53 20 L60 12 L66 22 Z" fill="' + acc + '"/><rect x="36" y="42" width="28" height="6" fill="#0d3316"/><rect x="22" y="62" width="56" height="7" fill="' + acc + '"/><path d="M50 26 L56 34 L50 44 L44 34 Z" fill="#39e07a"/></svg>';
+        if (id === "v79_royal_helmet") return open + '<path d="M22 62 L22 38 Q22 16 50 16 Q78 16 78 38 L78 62 L64 62 L64 42 L36 42 L36 62 Z" fill="' + col + '"/><path d="M34 22 L40 12 L47 20 L50 8 L53 20 L60 12 L66 22 Z" fill="' + acc + '"/><rect x="36" y="42" width="28" height="6" fill="#8a6d1f"/><rect x="22" y="62" width="56" height="7" fill="' + acc + '"/><path d="M50 26 L56 34 L50 44 L44 34 Z" fill="#e5484d"/><rect x="46" y="6" width="8" height="14" fill="#e5484d"/></svg>';
         return open + '<circle cx="50" cy="42" r="26" fill="' + col + '"/></svg>';
       }
       if (a.slot === "chest"){
+        if (id === "v79_royal_chest") return open + '<rect x="18" y="30" width="13" height="34" rx="5" fill="' + acc + '"/><rect x="69" y="30" width="13" height="34" rx="5" fill="' + acc + '"/><path d="M30 18 L70 18 L74 42 L68 78 L32 78 L26 42 Z" fill="' + col + '"/><rect x="30" y="18" width="40" height="7" fill="' + acc + '"/><path d="M50 30 L58 42 L50 58 L42 42 Z" fill="#e5484d"/><rect x="32" y="64" width="36" height="6" fill="' + acc + '"/><path d="M38 12 L44 4 L50 12 L56 4 L62 12 Z" fill="' + acc + '"/></svg>';
         return open + '<rect x="18" y="30" width="13" height="34" rx="5" fill="' + acc + '"/><rect x="69" y="30" width="13" height="34" rx="5" fill="' + acc + '"/><path d="M30 18 L70 18 L74 42 L68 78 L32 78 L26 42 Z" fill="' + col + '"/><rect x="30" y="18" width="40" height="7" fill="' + acc + '"/><path d="M50 30 L58 42 L50 58 L42 42 Z" fill="' + acc + '"/><rect x="32" y="64" width="36" height="6" fill="' + acc + '"/></svg>';
       }
       if (a.slot === "shoulders"){
@@ -25461,6 +25787,12 @@ function renderDevMarketPage69(){
       if (id === "foxtail") return open + '<path d="M48 92 Q28 66 40 42 Q50 22 68 28 Q82 33 78 48" fill="none" stroke="' + col + '" stroke-width="14" stroke-linecap="round"/><circle cx="78" cy="49" r="8" fill="' + (a.accent || "#eef1f6") + '"/></svg>';
       if (id === "bunnytail") return open + '<g fill="' + col + '"><circle cx="50" cy="58" r="17"/><circle cx="38" cy="48" r="10"/><circle cx="62" cy="48" r="10"/><circle cx="50" cy="42" r="11"/></g><circle cx="44" cy="52" r="5" fill="' + (a.accent || "#f7c6dd") + '"/></svg>';
       if (id === "catpaws" || id === "dogpaws") return open + '<g fill="' + col + '"><ellipse cx="30" cy="62" rx="13" ry="11"/><ellipse cx="70" cy="62" rx="13" ry="11"/></g><g fill="' + (a.accent || "#e56bb1") + '"><circle cx="21" cy="46" r="4.5"/><circle cx="31" cy="42" r="4.5"/><circle cx="40" cy="47" r="4.5"/><circle cx="61" cy="46" r="4.5"/><circle cx="70" cy="42" r="4.5"/><circle cx="79" cy="47" r="4.5"/><ellipse cx="30" cy="64" rx="6" ry="5"/><ellipse cx="70" cy="64" rx="6" ry="5"/></g></svg>';
+      if (id === "v79_star_shades") return open + headBg + '<g fill="' + col + '"><path d="M36 32 L39.5 42 L50 42.5 L41.5 48.5 L44.5 58.5 L36 52.5 L27.5 58.5 L30.5 48.5 L22 42.5 L32.5 42 Z" transform="translate(-8 -2) scale(0.92)"/><path d="M64 32 L67.5 42 L78 42.5 L69.5 48.5 L72.5 58.5 L64 52.5 L55.5 58.5 L58.5 48.5 L50 42.5 L60.5 42 Z" transform="translate(8 -2) scale(0.92)"/></g><circle cx="50" cy="38" r="3" fill="#e5484d"/></svg>';
+      if (id === "v79_pearl_earrings") return open + '<g fill="' + col + '" stroke="#c9cfda" stroke-width="1"><circle cx="30" cy="52" r="8"/><circle cx="70" cy="52" r="8"/></g><g fill="none" stroke="' + (a.accent || "#f5b301") + '" stroke-width="3"><line x1="30" y1="30" x2="30" y2="44"/><line x1="70" y1="30" x2="70" y2="44"/></g></svg>';
+      if (id === "v79_moon_necklace") return open + '<path d="M26 22 Q50 66 74 22" fill="none" stroke="' + col + '" stroke-width="6"/><path d="M50 42 A10 10 0 1 0 50 64 A8 8 0 1 1 50 42 Z" fill="' + (a.accent || "#bfe8ff") + '"/><circle cx="64" cy="50" r="3" fill="' + (a.accent || "#bfe8ff") + '"/></svg>';
+      if (id === "v79_angel_wings") return open + '<path d="M48 52 C28 30 10 28 6 34 C16 44 14 52 8 56 C20 62 34 62 48 62 Z" fill="' + col + '" stroke="#c9cfda" stroke-width="2"/><path d="M52 52 C72 30 90 28 94 34 C84 44 86 52 92 56 C80 62 66 62 52 62 Z" fill="' + col + '" stroke="#c9cfda" stroke-width="2"/><rect x="44" y="48" width="12" height="24" rx="4" fill="' + (a.accent || "#f5b301") + '"/></svg>';
+      if (id === "v79_ribbon_gloves") return open + '<g fill="' + col + '"><rect x="16" y="36" width="26" height="34" rx="9"/><rect x="58" y="36" width="26" height="34" rx="9"/></g><g fill="' + (a.accent || "#f7c6dd") + '"><path d="M29 44 L20 38 L20 50 Z"/><path d="M29 44 L38 38 L38 50 Z"/><circle cx="29" cy="44" r="3.5" fill="#e56bb1"/><path d="M71 44 L62 38 L62 50 Z"/><path d="M71 44 L80 38 L80 50 Z"/><circle cx="71" cy="44" r="3.5" fill="#e56bb1"/></g></svg>';
+      if (id === "v79_charm_bracelet") return open + '<g fill="none" stroke="' + col + '" stroke-width="7"><circle cx="30" cy="52" r="15"/><circle cx="70" cy="52" r="15"/></g><g><circle cx="30" cy="68" r="3.5" fill="#e5484d"/><circle cx="70" cy="68" r="3.5" fill="#39c2e8"/><circle cx="30" cy="38" r="3" fill="#ffe08a"/><circle cx="70" cy="38" r="3" fill="#ffe08a"/></g></svg>';
       /* .25: slot-generic icon for newer accessories in their own color */
       if (a.slot === "face") return open + headBg + '<rect x="22" y="38" width="56" height="17" rx="7" fill="' + col + '"/><rect x="28" y="42" width="18" height="5" rx="2.5" fill="#5b6b8c"/></svg>';
       if (a.slot === "ears") return open + '<g fill="none" stroke="' + col + '" stroke-width="5"><circle cx="30" cy="52" r="14"/><circle cx="70" cy="52" r="14"/></g></svg>';
@@ -25470,10 +25802,10 @@ function renderDevMarketPage69(){
       /* mittens */
       return open + '<g fill="' + col + '"><path d="M18 66 L18 44 Q18 30 29 30 Q40 30 40 44 L40 66 Z"/><path d="M60 66 L60 44 Q60 30 71 30 Q82 30 82 44 L82 66 Z"/></g><g fill="#eef1f6"><rect x="16" y="62" width="26" height="10" rx="4"/><rect x="58" y="62" width="26" height="10" rx="4"/></g></svg>';
     }
-    var GEAR_PRIMARY_SVG = { sword:"#dbe2f5", shield:"#0b7fd4", wings:"#e8e8e8", balloon:"#e5484d", kite_shield:"#0b7fd4", tower_shield:"#5b6b8c", battle_axe:"#dbe2f5", war_hammer:"#8f9bb0", katana:"#dbe2f5", trident:"#39c2e8", archer_bow:"#7a4a21", magic_staff:"#8b4fa8", guitar:"#f2780c", umbrella:"#e5484d", lantern:"#f5b301", blaster:"#39c2e8", slingshot:"#7a4a21", crossbow:"#8a5a2b", spear:"#dbe2f5", battle_hammer:"#f5b301", dual_daggers:"#39c2e8", pistol:"#23252b", rifle:"#5b6b3f", shotgun:"#8a5a2b", sniper:"#39415a" }; /* .52: gun shapes */
-    var HAT_PRIMARY_SVG = { cap:"#e5484d", beanie:"#0b7fd4", cone:"#f2780c", tophat:"#23252b", catears:"#e56bb1", horns:"#e5484d", halo:"#f5b301", party:"#8b4fa8", flower:"#e56bb1", headphones:"#23252b", pirate:"#23252b", wizard:"#274e8c", crown:"#f5b301", bow:"#e5484d", headband:"#e56bb1", sombrero:"#ecd28a", chef:"#eef1f6", antlers:"#7a4a21", propeller:"#0b7fd4", tiara:"#b26ae0", santa:"#e5484d", dogears:"#7a4a21", wolfears:"#8f9bb0", foxears:"#f2780c", bunnyears:"#e56bb1", bearears:"#8a5a2b" };
-    var GEAR_PRIMARY_3D = { sword:0xdbe2f5, shield:0x0b7fd4, wings:0xeef1f6, balloon:0xe5484d, kite_shield:0x0b7fd4, tower_shield:0x5b6b8c, battle_axe:0xdbe2f5, war_hammer:0x8f9bb0, katana:0xdbe2f5, trident:0x39c2e8, archer_bow:0x7a4a21, magic_staff:0x8b4fa8, guitar:0xf2780c, umbrella:0xe5484d, lantern:0xf5b301, blaster:0x39c2e8, slingshot:0x7a4a21, crossbow:0x8a5a2b, spear:0xdbe2f5, battle_hammer:0xf5b301, dual_daggers:0x39c2e8, pistol:0x23252b, rifle:0x5b6b3f, shotgun:0x8a5a2b, sniper:0x39415a }; /* .52: gun shapes */
-    var HAT_PRIMARY_3D = { cap:0xe5484d, beanie:0x0b7fd4, cone:0xf2780c, tophat:0x23252b, catears:0xe56bb1, horns:0xe5484d, halo:0xf5b301, party:0x8b4fa8, flower:0xe56bb1, headphones:0x23252b, pirate:0x23252b, wizard:0x274e8c, crown:0xf5b301, bow:0xe5484d, headband:0xe56bb1, sombrero:0xecd28a, chef:0xeef1f6, antlers:0x7a4a21, propeller:0x0b7fd4, tiara:0xb26ae0, santa:0xe5484d, dogears:0x7a4a21, wolfears:0x8f9bb0, foxears:0xf2780c, bunnyears:0xe56bb1, bearears:0x8a5a2b };
+    var GEAR_PRIMARY_SVG = { sword:"#dbe2f5", shield:"#0b7fd4", wings:"#e8e8e8", balloon:"#e5484d", kite_shield:"#0b7fd4", tower_shield:"#5b6b8c", battle_axe:"#dbe2f5", war_hammer:"#8f9bb0", katana:"#dbe2f5", trident:"#39c2e8", archer_bow:"#7a4a21", magic_staff:"#8b4fa8", guitar:"#f2780c", umbrella:"#e5484d", lantern:"#f5b301", blaster:"#39c2e8", slingshot:"#7a4a21", crossbow:"#8a5a2b", spear:"#dbe2f5", battle_hammer:"#f5b301", dual_daggers:"#39c2e8", pistol:"#23252b", rifle:"#5b6b3f", shotgun:"#8a5a2b", sniper:"#39415a", v79_star_wand:"#f5b301", v79_bubble_sword:"#bfe8ff" }; /* .52: gun shapes */
+    var HAT_PRIMARY_SVG = { cap:"#e5484d", beanie:"#0b7fd4", cone:"#f2780c", tophat:"#23252b", catears:"#e56bb1", horns:"#e5484d", halo:"#f5b301", party:"#8b4fa8", flower:"#e56bb1", headphones:"#23252b", pirate:"#23252b", wizard:"#274e8c", crown:"#f5b301", bow:"#e5484d", headband:"#e56bb1", sombrero:"#ecd28a", chef:"#eef1f6", antlers:"#7a4a21", propeller:"#0b7fd4", tiara:"#b26ae0", santa:"#e5484d", dogears:"#7a4a21", wolfears:"#8f9bb0", foxears:"#f2780c", bunnyears:"#e56bb1", bearears:"#8a5a2b", v79_baseball_cap:"#e5484d", v79_sun_hat:"#f5b301", v79_night_cap:"#274e8c", v79_feather_hat:"#8b4fa8", v79_sailor_hat:"#eef1f6", v79_paper_crown:"#f5b301", v79_flower_band:"#e56bb1", v79_earmuffs:"#e5484d" };
+    var GEAR_PRIMARY_3D = { sword:0xdbe2f5, shield:0x0b7fd4, wings:0xeef1f6, balloon:0xe5484d, kite_shield:0x0b7fd4, tower_shield:0x5b6b8c, battle_axe:0xdbe2f5, war_hammer:0x8f9bb0, katana:0xdbe2f5, trident:0x39c2e8, archer_bow:0x7a4a21, magic_staff:0x8b4fa8, guitar:0xf2780c, umbrella:0xe5484d, lantern:0xf5b301, blaster:0x39c2e8, slingshot:0x7a4a21, crossbow:0x8a5a2b, spear:0xdbe2f5, battle_hammer:0xf5b301, dual_daggers:0x39c2e8, pistol:0x23252b, rifle:0x5b6b3f, shotgun:0x8a5a2b, sniper:0x39415a, v79_star_wand:0xf5b301, v79_bubble_sword:0xbfe8ff }; /* .52: gun shapes */
+    var HAT_PRIMARY_3D = { cap:0xe5484d, beanie:0x0b7fd4, cone:0xf2780c, tophat:0x23252b, catears:0xe56bb1, horns:0xe5484d, halo:0xf5b301, party:0x8b4fa8, flower:0xe56bb1, headphones:0x23252b, pirate:0x23252b, wizard:0x274e8c, crown:0xf5b301, bow:0xe5484d, headband:0xe56bb1, sombrero:0xecd28a, chef:0xeef1f6, antlers:0x7a4a21, propeller:0x0b7fd4, tiara:0xb26ae0, santa:0xe5484d, dogears:0x7a4a21, wolfears:0x8f9bb0, foxears:0xf2780c, bunnyears:0xe56bb1, bearears:0x8a5a2b, v79_baseball_cap:0xe5484d, v79_sun_hat:0xf5b301, v79_night_cap:0x274e8c, v79_feather_hat:0x8b4fa8, v79_sailor_hat:0xeef1f6, v79_paper_crown:0xf5b301, v79_flower_band:0xe56bb1, v79_earmuffs:0xe5484d };
     function gearSVG(id){
       var gdef = gearById(id);
       if (gdef.shape && gdef.shape !== id){ var gout = gearSVG(gdef.shape), gprim = GEAR_PRIMARY_SVG[gdef.shape]; if (gprim && gdef.color) gout = gout.split(gprim).join(gdef.color); return gout; }
@@ -25510,6 +25842,8 @@ function renderDevMarketPage69(){
       /* Player-made gear with no built-in shape: a proper custom-gear icon —
          a star-tipped creator wand in the item's own color (never the balloon). */
       var cc = (gdef && gdef.color) || "#8b4fa8";
+      if (id==="v79_star_wand") return open + '<rect x="47" y="34" width="7" height="58" rx="3" fill="#5f3713" transform="rotate(18 50 63)"/><path d="M50 2 L56.5 15 L71 15.5 L59.5 24 L63.5 38 L50 30.5 L36.5 38 L40.5 24 L29 15.5 L43.5 15 Z" fill="#f5b301" stroke="#ffffff" stroke-width="2"/><circle cx="50" cy="22" r="4" fill="#ffffff"/><circle cx="66" cy="44" r="3" fill="#ffe08a"/><circle cx="36" cy="58" r="3" fill="#ffe08a"/></svg>';
+      if (id==="v79_bubble_sword") return open + '<rect x="46" y="52" width="8" height="22" rx="3" fill="#23252b"/><rect x="34" y="48" width="32" height="7" rx="3" fill="#f5b301"/><path d="M50 4 L58 48 L42 48 Z" fill="#bfe8ff" stroke="#39c2e8" stroke-width="2"/><circle cx="62" cy="30" r="5" fill="#eef1f6" stroke="#39c2e8" stroke-width="1.5"/><circle cx="40" cy="20" r="3.5" fill="#eef1f6" stroke="#39c2e8" stroke-width="1.5"/></svg>';
       return open + '<rect x="47" y="34" width="7" height="58" rx="3" fill="#5f3713" transform="rotate(18 50 63)"/><path d="M50 2 L56.5 15 L71 15.5 L59.5 24 L63.5 38 L50 30.5 L36.5 38 L40.5 24 L29 15.5 L43.5 15 Z" fill="' + cc + '" stroke="#ffffff" stroke-width="2"/><circle cx="50" cy="22" r="4" fill="#ffffff"/></svg>';
     }
     function faceSVG(id){
@@ -25534,6 +25868,16 @@ function renderDevMarketPage69(){
       /* .36 furry faces: a muzzle, nose and tongue / fangs over the standard eyes */
       else if (id==="dogface") inner = eye + '<ellipse cx="50" cy="68" rx="21" ry="15" fill="#e8dcc3"/><ellipse cx="50" cy="60" rx="8" ry="6" fill="' + ink + '"/><path d="M50 66 L50 72 M50 72 Q42 79 36 73 M50 72 Q58 79 64 73" stroke="' + ink + '" stroke-width="3.5" fill="none" stroke-linecap="round"/><rect x="44" y="76" width="12" height="13" rx="5" fill="#e56bb1"/><ellipse cx="24" cy="34" rx="7" ry="11" fill="#7a4a21"/><ellipse cx="76" cy="34" rx="7" ry="11" fill="#7a4a21"/>';
       else if (id==="wolfface") inner = '<path d="M29 32 L46 40 M71 32 L54 40" stroke="' + ink + '" stroke-width="4.5" stroke-linecap="round"/>' + eye + '<ellipse cx="50" cy="69" rx="20" ry="14" fill="#c9cfda"/><ellipse cx="50" cy="61" rx="7.5" ry="5.5" fill="' + ink + '"/><path d="M34 74 Q50 82 66 74" stroke="' + ink + '" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M38 76 L41 84 L44 77 Z" fill="#ffffff"/><path d="M56 77 L59 84 L62 76 Z" fill="#ffffff"/>';
+      else if (id==="v79_starstruck") inner = '<g fill="' + ink + '"><path d="M38 28 L41 37 L50 37 L43 43 L45 52 L38 46 L31 52 L33 43 L26 37 L35 37 Z"/><path d="M62 28 L65 37 L74 37 L67 43 L69 52 L62 46 L55 52 L57 43 L50 37 L59 37 Z"/></g><ellipse cx="50" cy="66" rx="7" ry="9" fill="' + ink + '"/>';
+      else if (id==="v79_determined") inner = '<path d="M29 30 L46 40 M71 30 L54 40" stroke="' + ink + '" stroke-width="5" stroke-linecap="round"/>' + eye + '<path d="M36 68 L64 68" stroke="' + ink + '" stroke-width="4.5" stroke-linecap="round"/>';
+      else if (id==="v79_nervous") inner = eye + '<path d="M32 70 Q41 62 50 70 Q59 78 68 70" stroke="' + ink + '" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="82" cy="34" rx="3.5" ry="5" fill="#39c2e8"/>';
+      else if (id==="v79_smug") inner = '<path d="M31 44 Q38 36 45 44" stroke="' + ink + '" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M55 44 Q62 36 69 44" stroke="' + ink + '" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M38 62 Q56 74 66 60" stroke="' + ink + '" stroke-width="4.5" fill="none" stroke-linecap="round"/>';
+      else if (id==="v79_zany") inner = '<circle cx="38" cy="40" r="8" fill="' + ink + '"/><circle cx="62" cy="42" r="4" fill="' + ink + '"/><path d="M36 60 Q50 72 64 60" stroke="' + ink + '" stroke-width="4.5" fill="none" stroke-linecap="round"/><rect x="52" y="66" width="10" height="12" rx="4" fill="#e56bb1"/>';
+      else if (id==="v79_drowsy") inner = '<path d="M31 42 L45 42 M55 42 L69 42" stroke="' + ink + '" stroke-width="4.5" stroke-linecap="round"/><ellipse cx="50" cy="68" rx="8" ry="10" fill="' + ink + '"/><text x="66" y="30" font-size="17" font-weight="900" fill="' + ink + '" font-family="Rubik,sans-serif">Z</text>';
+      else if (id==="v79_bunnyface") inner = eye + '<path d="M46 56 L54 56 L50 62 Z" fill="#e56bb1"/><g fill="#ffffff" stroke="' + ink + '" stroke-width="2"><rect x="43" y="64" width="7" height="11" rx="3"/><rect x="50" y="64" width="7" height="11" rx="3"/></g>';
+      else if (id==="v79_froggy") inner = '<g fill="none" stroke="' + ink + '" stroke-width="4"><circle cx="36" cy="34" r="10"/><circle cx="64" cy="34" r="10"/></g>' + eye + '<path d="M32 62 Q50 76 68 62" stroke="' + ink + '" stroke-width="4.5" fill="none" stroke-linecap="round"/>';
+      else if (id==="v79_mooneyes") inner = '<path d="M38 30 A12 12 0 1 0 38 54 A9 9 0 1 1 38 30 Z" fill="' + ink + '"/><path d="M62 30 A12 12 0 1 0 62 54 A9 9 0 1 1 62 30 Z" fill="' + ink + '"/><path d="M36 64 Q50 76 64 64" stroke="' + ink + '" stroke-width="4.5" fill="none" stroke-linecap="round"/>';
+      else if (id==="v79_joyfultears") inner = '<path d="M31 44 Q38 36 45 44" stroke="' + ink + '" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M55 44 Q62 36 69 44" stroke="' + ink + '" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M32 56 Q50 86 68 56 Q50 68 32 56 Z" fill="' + ink + '"/><g fill="#39c2e8"><ellipse cx="22" cy="48" rx="3" ry="4.5"/><ellipse cx="78" cy="48" rx="3" ry="4.5"/></g>';
       else inner = eye + '<ellipse cx="50" cy="66" rx="7" ry="9" fill="' + ink + '"/>';
       return '<svg class="face-art" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="84" height="84" rx="14" fill="#f5cd30"/>' + inner + '</svg>';
     }
@@ -25574,6 +25918,14 @@ function renderDevMarketPage69(){
       else if (id==="bunnyears") top = '<rect x="29" y="2" width="13" height="48" rx="6.5" fill="#e56bb1" transform="rotate(-7 35 50)"/><rect x="58" y="2" width="13" height="48" rx="6.5" fill="#e56bb1" transform="rotate(7 65 50)"/><rect x="33" y="10" width="6" height="32" rx="3" fill="#f7c6dd" transform="rotate(-7 35 50)"/><rect x="61" y="10" width="6" height="32" rx="3" fill="#f7c6dd" transform="rotate(7 65 50)"/>';
       else if (id==="bearears") top = '<circle cx="28" cy="34" r="13" fill="#8a5a2b"/><circle cx="72" cy="34" r="13" fill="#8a5a2b"/><circle cx="28" cy="34" r="6.5" fill="#c2a878"/><circle cx="72" cy="34" r="6.5" fill="#c2a878"/>';
       else if (id==="frost-crown") top = '<path d="M28 50 L28 22 L39 34 L50 16 L61 34 L72 22 L72 50 Z" fill="#bfe8ff" stroke="#39c2e8" stroke-width="2"/><circle cx="50" cy="40" r="4.5" fill="#39c2e8"/><circle cx="36" cy="42" r="3" fill="#ffffff"/><circle cx="64" cy="42" r="3" fill="#ffffff"/><circle cx="50" cy="12" r="3" fill="#ffffff"/><circle cx="28" cy="18" r="2.2" fill="#ffffff"/><circle cx="72" cy="18" r="2.2" fill="#ffffff"/>'; /* .78 §6 Frost Crown */
+      else if (id==="v79_baseball_cap") top = '<path d="M26 52 A24 24 0 0 1 74 52 Z" fill="#e5484d"/><rect x="52" y="48" width="34" height="7" rx="3.5" fill="#c23337"/><circle cx="50" cy="28" r="4" fill="#eef1f6"/>';
+      else if (id==="v79_sun_hat") top = '<ellipse cx="50" cy="50" rx="44" ry="9" fill="#f5b301"/><path d="M28 50 A22 20 0 0 1 72 50 Z" fill="#ffe08a"/><rect x="28" y="44" width="44" height="6" fill="#e56bb1"/>';
+      else if (id==="v79_night_cap") top = '<path d="M26 52 A24 24 0 0 1 74 52 Z" fill="#274e8c"/><path d="M30 50 Q28 22 52 20 Q74 20 84 34 Q90 44 78 46 Q86 30 66 32 L30 44 Z" fill="#274e8c"/><rect x="24" y="46" width="52" height="9" rx="4.5" fill="#bfe8ff"/><circle cx="82" cy="42" r="7" fill="#eef1f6"/>';
+      else if (id==="v79_feather_hat") top = '<ellipse cx="50" cy="52" rx="40" ry="8" fill="#8b4fa8"/><path d="M32 52 L36 24 L64 24 L68 52 Z" fill="#5b2a86"/><rect x="32" y="42" width="36" height="6" fill="#f5b301"/><circle cx="50" cy="45" r="3.5" fill="#e5484d"/><path d="M66 26 Q78 8 86 6 Q82 22 70 30 Z" fill="#39c2e8"/><path d="M70 24 Q80 6 88 4 Q86 20 74 28 Z" fill="#e5484d"/>';
+      else if (id==="v79_sailor_hat") top = '<ellipse cx="50" cy="50" rx="40" ry="8" fill="#eef1f6"/><rect x="28" y="42" width="44" height="8" rx="4" fill="#274e8c"/><path d="M44 52 L40 72 L48 72 Z" fill="#274e8c"/><path d="M56 52 L60 72 L52 72 Z" fill="#274e8c"/>';
+      else if (id==="v79_paper_crown") top = '<path d="M28 50 L28 24 L39 36 L50 20 L61 36 L72 24 L72 50 Z" fill="#f5b301" stroke="#c78d00" stroke-width="2"/><circle cx="39" cy="40" r="3" fill="#e56bb1"/><circle cx="61" cy="40" r="3" fill="#e56bb1"/>';
+      else if (id==="v79_flower_band") top = '<path d="M24 50 A26 25 0 0 1 76 50 L76 41 A26 24 0 0 0 24 41 Z" fill="#3f9e4d"/><g fill="#e56bb1"><circle cx="30" cy="36" r="6"/><circle cx="50" cy="28" r="6"/><circle cx="70" cy="36" r="6"/></g><g fill="#f5b301"><circle cx="30" cy="36" r="2.5"/><circle cx="50" cy="28" r="2.5"/><circle cx="70" cy="36" r="2.5"/></g>';
+      else if (id==="v79_earmuffs") top = '<path d="M24 52 A26 26 0 0 1 76 52" stroke="#23252b" stroke-width="8" fill="none"/><circle cx="22" cy="52" r="11" fill="#e5484d"/><circle cx="78" cy="52" r="11" fill="#e5484d"/><circle cx="22" cy="52" r="5" fill="#f7c6dd"/><circle cx="78" cy="52" r="5" fill="#f7c6dd"/>';
       return base + top + '</svg>';
     }
 
@@ -25655,7 +26007,12 @@ function renderDevMarketPage69(){
       var c = document.createElement("canvas"); c.width = c.height = 256;
       var g = c.getContext("2d"), ink = inkColor || "#26221f";
       g.clearRect(0,0,256,256); g.fillStyle = ink; g.strokeStyle = ink; g.lineCap = "round";
-      function eye(x,y){ g.beginPath(); g.arc(x,y,13,0,7); g.fill(); }
+      function eye(x,y){ g.beginPath(); g.arc(x,y,13,0,7); g.fill();
+        /* .79 W1-4: eye shine — a small white highlight dot, upper-left of
+           each round eye, so eyes stop looking flat. One change inside the
+           shared eye() helper; the fillStyle is restored to ink so the
+           mouth / muzzle code that follows each eye() call is unaffected. */
+        g.fillStyle = "#ffffff"; g.beginPath(); g.arc(x+4.5, y-4.5, 4, 0, 7); g.fill(); g.fillStyle = ink; }
       function smile(y0){ g.lineWidth = 12; g.beginPath(); g.arc(128, y0, 52, 0.25, Math.PI-0.25); g.stroke(); }
       if (faceId==="happy"){
         g.lineWidth = 12; g.beginPath(); g.arc(88,108,20,Math.PI,0); g.stroke(); g.beginPath(); g.arc(168,108,20,Math.PI,0); g.stroke(); smile(118);
@@ -25724,6 +26081,72 @@ function renderDevMarketPage69(){
         g.beginPath(); g.moveTo(94,192); g.lineTo(106,192); g.lineTo(100,210); g.closePath(); g.fill();
         g.beginPath(); g.moveTo(150,192); g.lineTo(162,192); g.lineTo(156,210); g.closePath(); g.fill();
         g.fillStyle = ink;
+      } else if (faceId==="v79_starstruck"){
+        /* .79: big 5-point star eyes + open amazed mouth + sparkles */
+        function star79(cx,cy){ g.beginPath(); for (var k=0;k<10;k++){ var a=-Math.PI/2 + k*Math.PI/5, r=k%2?14:32, px=cx+Math.cos(a)*r, py=cy+Math.sin(a)*r; if(k===0) g.moveTo(px,py); else g.lineTo(px,py); } g.closePath(); g.fill(); }
+        star79(88,100); star79(168,100);
+        g.beginPath(); g.ellipse(128,168,17,23,0,0,7); g.fill();
+        g.fillStyle = "#f5b301"; g.beginPath(); g.arc(52,64,5,0,7); g.fill(); g.beginPath(); g.arc(204,72,4,0,7); g.fill(); g.fillStyle = ink;
+      } else if (faceId==="v79_determined"){
+        /* .79: hard angled brows, dot eyes, flat straight mouth */
+        g.lineWidth = 13; g.beginPath(); g.moveTo(60,70); g.lineTo(114,90); g.moveTo(196,70); g.lineTo(142,90); g.stroke();
+        eye(88,112); eye(168,112);
+        g.lineWidth = 12; g.beginPath(); g.moveTo(92,176); g.lineTo(164,176); g.stroke();
+      } else if (faceId==="v79_nervous"){
+        /* .79: sideways-glancing eyes, wavy worried mouth, one sweat drop */
+        eye(78,100); eye(158,100);
+        g.fillStyle = "#39c2e8"; g.beginPath(); g.ellipse(206,84,9,13,0.3,0,7); g.fill(); g.fillStyle = ink;
+        g.lineWidth = 11; g.beginPath(); g.moveTo(80,176); g.quadraticCurveTo(104,162,128,176); g.quadraticCurveTo(152,190,176,176); g.stroke();
+      } else if (faceId==="v79_smug"){
+        /* .79: half-lidded eyes, one raised brow, lopsided smirk */
+        g.lineWidth = 11; g.beginPath(); g.arc(88,100,20,Math.PI,0); g.stroke(); g.beginPath(); g.arc(168,100,20,Math.PI,0); g.stroke();
+        g.beginPath(); g.moveTo(148,64); g.lineTo(188,56); g.stroke();
+        g.lineWidth = 12; g.beginPath(); g.arc(140,150,44,0.15,Math.PI-0.55); g.stroke();
+      } else if (faceId==="v79_zany"){
+        /* .79: mismatched eyes (one big, one small), tongue out sideways */
+        g.beginPath(); g.arc(88,98,20,0,7); g.fill();
+        g.beginPath(); g.arc(168,102,10,0,7); g.fill();
+        g.lineWidth = 10; g.beginPath(); g.moveTo(64,66); g.lineTo(108,58); g.moveTo(150,60); g.lineTo(192,70); g.stroke();
+        g.fillStyle = "#e56bb1"; g.beginPath(); g.roundRect(128,168,34,40,10); g.fill(); g.fillStyle = ink;
+        g.lineWidth = 11; g.beginPath(); g.arc(128,150,46,0.15,Math.PI-0.15); g.stroke();
+      } else if (faceId==="v79_drowsy"){
+        /* .79: heavy half-closed lids, tiny yawn mouth, a small Z */
+        g.lineWidth = 11; g.beginPath(); g.moveTo(66,100); g.lineTo(110,100); g.moveTo(146,100); g.lineTo(190,100); g.stroke();
+        g.beginPath(); g.arc(88,106,14,0,Math.PI); g.stroke(); g.beginPath(); g.arc(168,106,14,0,Math.PI); g.stroke();
+        g.beginPath(); g.ellipse(128,172,14,18,0,0,7); g.fill();
+        g.font = "900 30px Rubik, sans-serif"; g.fillText("Z", 198, 62);
+      } else if (faceId==="v79_bunnyface"){
+        /* .79: buck teeth, pink triangle nose, whiskers, dot eyes */
+        eye(88,100); eye(168,100);
+        g.fillStyle = "#e56bb1"; g.beginPath(); g.moveTo(128,138); g.lineTo(112,156); g.lineTo(144,156); g.closePath(); g.fill(); g.fillStyle = ink;
+        g.lineWidth = 9; g.beginPath(); g.moveTo(128,156); g.lineTo(128,168); g.stroke();
+        g.fillStyle = "#ffffff"; g.strokeStyle = ink; g.lineWidth = 5;
+        g.beginPath(); g.roundRect(112,168,16,26,5); g.fill(); g.stroke();
+        g.beginPath(); g.roundRect(128,168,16,26,5); g.fill(); g.stroke();
+        g.lineWidth = 7; g.beginPath();
+        g.moveTo(18,132); g.lineTo(58,142); g.moveTo(18,160); g.lineTo(58,154);
+        g.moveTo(238,132); g.lineTo(198,142); g.moveTo(238,160); g.lineTo(198,154); g.stroke();
+      } else if (faceId==="v79_froggy"){
+        /* .79: wide stalked eyes, huge flat smile (green ink via entry color) */
+        g.lineWidth = 10; g.beginPath(); g.arc(88,84,26,0,7); g.stroke(); g.beginPath(); g.arc(168,84,26,0,7); g.stroke();
+        eye(88,84); eye(168,84);
+        g.lineWidth = 12; g.beginPath(); g.moveTo(64,158); g.quadraticCurveTo(128,196,192,158); g.stroke();
+        g.beginPath(); g.moveTo(64,158); g.lineTo(64,146); g.moveTo(192,158); g.lineTo(192,146); g.stroke();
+      } else if (faceId==="v79_mooneyes"){
+        /* .79: crescent-moon eyes (blue ink via entry color), small smile */
+        g.lineWidth = 12;
+        g.beginPath(); g.arc(88,102,22,Math.PI*0.15,Math.PI*1.35); g.stroke();
+        g.beginPath(); g.arc(168,102,22,Math.PI*1.65,Math.PI*0.85); g.stroke();
+        g.beginPath(); g.arc(88,102,12,Math.PI*0.2,Math.PI*1.3); g.stroke();
+        g.beginPath(); g.arc(168,102,12,Math.PI*1.7,Math.PI*0.8); g.stroke();
+        smile(126);
+      } else if (faceId==="v79_joyfultears"){
+        /* .79: laughing shut eyes, open laughing mouth, blue tears at the corners */
+        g.lineWidth = 12; g.beginPath(); g.arc(88,108,20,Math.PI,0); g.stroke(); g.beginPath(); g.arc(168,108,20,Math.PI,0); g.stroke();
+        g.beginPath(); g.moveTo(76,152); g.quadraticCurveTo(128,214,180,152); g.quadraticCurveTo(128,178,76,152); g.fill();
+        g.fillStyle = "#39c2e8";
+        g.beginPath(); g.ellipse(52,124,8,12,0.4,0,7); g.fill();
+        g.beginPath(); g.ellipse(204,124,8,12,-0.4,0,7); g.fill(); g.fillStyle = ink;
       } else { eye(88,100); eye(168,100); smile(112); }
       var tex = new THREE.CanvasTexture(c); return tex;
     }
@@ -25803,6 +26226,37 @@ function renderDevMarketPage69(){
           g.fillStyle = "#ffe08a"; g.beginPath(); g.arc(hx, hy, 4, 0, 7); g.fill();
           g.fillStyle = "#3f9e4d"; g.beginPath(); g.ellipse((hx + 22) % 128, (hy + 14) % 128, 11, 5, 0.6, 0, 7); g.fill();
         }
+      } else if (sh.style === "flannel"){
+        /* .79: plaid checks in the accent color + chest pocket + buttons */
+        g.fillStyle = acc;
+        for (var fx3 = 0; fx3 < 8; fx3++) for (var fy3 = 0; fy3 < 8; fy3++) if ((fx3 + fy3) % 2 === 0) g.fillRect(fx3 * 16, fy3 * 16, 16, 16);
+        g.fillStyle = "rgba(0,0,0,.25)"; g.fillRect(0, 60, 128, 6); g.fillRect(60, 0, 6, 128);
+        g.fillStyle = sh.base; g.fillRect(84, 66, 28, 30); g.strokeStyle = acc; g.lineWidth = 3; g.strokeRect(84, 66, 28, 30);
+        g.fillStyle = "#17181c"; g.beginPath(); g.arc(64, 40, 4, 0, 7); g.fill(); g.beginPath(); g.arc(64, 66, 4, 0, 7); g.fill(); g.beginPath(); g.arc(64, 92, 4, 0, 7); g.fill();
+      } else if (sh.style === "vest"){
+        /* .79: sweater vest — V-neck opening, buttons, ribbed hem */
+        g.fillStyle = acc;
+        g.beginPath(); g.moveTo(38, 0); g.lineTo(64, 46); g.lineTo(90, 0); g.lineTo(90, 128); g.lineTo(38, 128); g.closePath(); g.fill();
+        g.fillStyle = "#eef1f6";
+        g.beginPath(); g.moveTo(44, 0); g.lineTo(64, 34); g.lineTo(84, 0); g.closePath(); g.fill();
+        g.fillStyle = "#17181c"; g.beginPath(); g.arc(64, 62, 4, 0, 7); g.fill(); g.beginPath(); g.arc(64, 88, 4, 0, 7); g.fill();
+        g.fillStyle = "rgba(0,0,0,.25)"; g.fillRect(0, 114, 128, 14);
+      } else if (sh.style === "varsity"){
+        /* .79: varsity jacket — contrast collar + big B + striped hem and cuffs */
+        g.fillStyle = acc; g.fillRect(0, 0, 128, 12);
+        g.fillStyle = "rgba(0,0,0,.4)";
+        g.beginPath(); g.moveTo(36, 12); g.lineTo(64, 40); g.lineTo(92, 12); g.lineTo(92, 24); g.lineTo(64, 52); g.lineTo(36, 24); g.closePath(); g.fill();
+        g.fillStyle = acc; g.font = "900 62px Rubik, sans-serif"; g.textAlign = "center"; g.fillText("B", 64, 108);
+        g.fillRect(0, 114, 128, 8);
+      } else if (sh.style === "rainbowhoodie"){
+        /* .79: rainbow stripes + hoodie hood + pocket (base is the violet ground) */
+        var rb79 = ["#e5484d", "#f2780c", "#f5cd30", "#3f9e4d", "#2f6fd0"];
+        for (var r79 = 0; r79 < 5; r79++){ g.fillStyle = rb79[r79]; g.fillRect(0, 18 + r79 * 20, 128, 16); }
+        g.fillStyle = sh.dark;
+        g.beginPath(); g.ellipse(64, 4, 32, 17, 0, 0, 7); g.fill();
+        g.fillRect(34, 86, 60, 34);
+        g.strokeStyle = "#e8e8e8"; g.lineWidth = 3;
+        g.beginPath(); g.moveTo(54, 16); g.lineTo(54, 32); g.moveTo(74, 16); g.lineTo(74, 32); g.stroke();
       } else {
         g.fillStyle = "rgba(0,0,0,.18)"; g.fillRect(0, 114, 128, 14);
         g.fillStyle = "rgba(255,255,255,.15)"; g.fillRect(44, 34, 40, 34);
@@ -25860,6 +26314,34 @@ function renderDevMarketPage69(){
       } else if (pn.style === "galaxy"){
         var pcols = ["#ffffff", pn.accent || "#e56bb1", "#39c2e8"];
         for (var pi = 0; pi < 36; pi++){ g.fillStyle = pcols[pi % 3]; g.beginPath(); g.arc((pi * 31) % 128, (pi * 43) % 128, 1 + (pi % 3), 0, 7); g.fill(); }
+      } else if (pn.style === "joggers"){
+        /* .79: side stripe + drawstring + cuff bands */
+        g.fillStyle = pn.accent || "#ffffff"; g.fillRect(6, 0, 9, 128); g.fillRect(113, 0, 9, 128);
+        g.fillStyle = "rgba(0,0,0,.3)"; g.fillRect(0, 0, 128, 12); g.fillRect(0, 112, 128, 16);
+        g.strokeStyle = "#e8e8e8"; g.lineWidth = 3;
+        g.beginPath(); g.moveTo(56, 6); g.lineTo(56, 18); g.moveTo(72, 6); g.lineTo(72, 18); g.stroke();
+      } else if (pn.style === "flares"){
+        /* .79: bell bottoms — flare shading widening toward the hem + gold hem band */
+        g.fillStyle = "rgba(255,255,255,.14)";
+        g.beginPath(); g.moveTo(20, 60); g.lineTo(108, 60); g.lineTo(128, 128); g.lineTo(0, 128); g.closePath(); g.fill();
+        g.fillStyle = pn.accent || "#f5b301"; g.fillRect(0, 116, 128, 12);
+        g.fillStyle = "rgba(0,0,0,.25)"; g.fillRect(0, 0, 128, 12);
+      } else if (pn.style === "overalls"){
+        /* .79: denim overalls — bib, straps, buttons, stitching */
+        g.fillStyle = pn.accent || "#f5b301";
+        g.beginPath(); g.arc(34, 22, 5, 0, 7); g.fill(); g.beginPath(); g.arc(94, 22, 5, 0, 7); g.fill();
+        g.fillRect(28, 8, 12, 46); g.fillRect(88, 8, 12, 46);
+        g.fillStyle = "rgba(0,0,0,.22)"; g.fillRect(28, 54, 72, 10);
+        g.strokeStyle = "rgba(255,200,120,.55)"; g.lineWidth = 2; g.setLineDash([5,4]);
+        g.beginPath(); g.moveTo(10, 54); g.lineTo(10, 128); g.moveTo(118, 54); g.lineTo(118, 128); g.stroke(); g.setLineDash([]);
+      } else if (pn.style === "leather"){
+        /* .79: leather — diagonal sheen bands + seams */
+        g.fillStyle = "rgba(255,255,255,.13)";
+        g.beginPath(); g.moveTo(0, 90); g.lineTo(128, 20); g.lineTo(128, 44); g.lineTo(0, 114); g.closePath(); g.fill();
+        g.beginPath(); g.moveTo(0, 120); g.lineTo(128, 50); g.lineTo(128, 62); g.lineTo(0, 128); g.closePath(); g.fill();
+        g.fillStyle = "rgba(0,0,0,.35)"; g.fillRect(0, 0, 128, 10);
+        g.strokeStyle = pn.accent || "#5b5d61"; g.lineWidth = 2;
+        g.beginPath(); g.moveTo(10, 10); g.lineTo(10, 128); g.moveTo(118, 10); g.lineTo(118, 128); g.stroke();
       } else {
         g.fillStyle = "rgba(0,0,0,.25)"; g.fillRect(0, 0, 128, 12);
       }
@@ -26133,6 +26615,20 @@ function renderDevMarketPage69(){
       parent.add(j);
       return j;
     }
+    /* .79 W1-1: blob shadow — ONE shared radial-gradient CanvasTexture for
+       every avatar (created lazily, never per avatar, never per frame). */
+    var blobShadowTex79 = null;
+    function getBlobShadowTex79(){
+      if (blobShadowTex79) return blobShadowTex79;
+      var c = document.createElement("canvas"); c.width = c.height = 128;
+      var g = c.getContext("2d");
+      var grad = g.createRadialGradient(64, 64, 4, 64, 64, 62);
+      grad.addColorStop(0, "rgba(0,0,0,1)"); grad.addColorStop(0.6, "rgba(0,0,0,0.5)");
+      grad.addColorStop(1, "rgba(0,0,0,0)");
+      g.fillStyle = grad; g.fillRect(0, 0, 128, 128);
+      blobShadowTex79 = new THREE.CanvasTexture(c);
+      return blobShadowTex79;
+    }
     function buildAvatarMesh(look){
       look = look || {};
       var grp = new THREE.Group();
@@ -26314,6 +26810,27 @@ function renderDevMarketPage69(){
           face.position.set(0,0,0.315);
           headPivot.add(head, face);
         }
+        /* .79 W1-5: rounded skull top — a slightly flattened sphere cap in
+           the head's own color, parented to headPivot so it scales with
+           P.head and rides the head bob/tilt. The cap is an ellipsoid:
+           x-radius = the head half-width (0.33 x the head part-style width
+           factor), z-radius = the head half-depth (0.31), so its base ring
+           sits flush inside the head box on all four sides and nothing
+           pokes through the box faces. It rounds the crown; the head box's
+           top corners remain by design (no centred sphere can cover a box
+           corner without bulging the sides). Skipped for the Korblox skull
+           (horns + helmet slab already crown it — the cap tip would poke
+           0.03 through the helmet top slab) and for headless (no head at
+           all: this whole block only runs when !headless). Face plane
+           untouched. Fit-checked vs rosecrown, catears, wizard, beanie,
+           tophat — see W1-10 probe (capFit: all PASS). */
+        if (!kbHead){
+          var cap79 = new THREE.Mesh(new THREE.SphereGeometry(0.33, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2),
+            new THREE.MeshLambertMaterial({ color: head.material.color.getHex() }));
+          cap79.scale.set((BST("head").w || 1), 0.55, 0.31 / 0.33);
+          cap79.position.y = 0.28;
+          headPivot.add(cap79);
+        }
       }
       if (legL && legR) grp.add(legL, legR); /* .36: Korblox floats — no legs are added at all */
       grp.add(torso, armL, armR, headPivot);
@@ -26458,13 +26975,14 @@ function renderDevMarketPage69(){
       var tsDef = tshirtById(look.tshirt || "none");
       if (!kbTorso && tsDef && (tsDef.decal || tsDef.img)){
         var tee = new THREE.Mesh(new THREE.PlaneGeometry(0.68, 0.68),
-          new THREE.MeshBasicMaterial({ map: tshirtTexture(tsDef), transparent:true }));
+          new THREE.MeshLambertMaterial({ map: tshirtTexture(tsDef), transparent:true }));
         tee.position.set(0, torsoY + 0.02, torsoD/2 + 0.013);
         tee.scale.set(P.torsoW, P.torsoH, 1);
         grp.add(tee);
       }
       /* Dress / skirt: a bodice over the torso (dresses) plus a flared,
-         four-sided skirt that sits over the legs — blocky, like everything */
+         eight-sided skirt that sits over the legs — smoother flare, same
+         radii and footprint as the old four-sided one. */
       var dressDef = dressById(look.dress || "none");
       if (dressDef && dressDef.base){
         var dMat = new THREE.MeshLambertMaterial({ color: dressDef.base });
@@ -26473,13 +26991,13 @@ function renderDevMarketPage69(){
         if (dressDef.kind === "dress"){
           var bodice = new THREE.Mesh(new THREE.BoxGeometry(torsoW + 0.07, 0.66 * P.torsoH, torsoD + 0.07), dMat);
           bodice.position.set(0, torsoY + 0.12 * P.torsoH, 0); grp.add(bodice);
-          var flare = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.82, 0.8, 4), dMat);
-          flare.rotation.y = Math.PI/4; flare.position.set(0, waistY - 0.39, 0); flare.scale.x = flare.scale.z = P.torsoW; grp.add(flare);
-          var hem = new THREE.Mesh(new THREE.CylinderGeometry(0.83, 0.85, 0.09, 4), dAcc);
-          hem.rotation.y = Math.PI/4; hem.position.set(0, waistY - 0.75, 0); hem.scale.x = hem.scale.z = P.torsoW; grp.add(hem);
+          var flare = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.82, 0.8, 8), dMat);
+          flare.rotation.y = Math.PI/8; flare.position.set(0, waistY - 0.39, 0); flare.scale.x = flare.scale.z = P.torsoW; grp.add(flare);
+          var hem = new THREE.Mesh(new THREE.CylinderGeometry(0.83, 0.85, 0.09, 8), dAcc);
+          hem.rotation.y = Math.PI/8; hem.position.set(0, waistY - 0.75, 0); hem.scale.x = hem.scale.z = P.torsoW; grp.add(hem);
         } else {
-          var flare2 = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.7, 0.52, 4), dMat);
-          flare2.rotation.y = Math.PI/4; flare2.position.set(0, waistY - 0.25, 0); flare2.scale.x = flare2.scale.z = P.torsoW; grp.add(flare2);
+          var flare2 = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.7, 0.52, 8), dMat);
+          flare2.rotation.y = Math.PI/8; flare2.position.set(0, waistY - 0.25, 0); flare2.scale.x = flare2.scale.z = P.torsoW; grp.add(flare2);
         }
         var waist = new THREE.Mesh(new THREE.BoxGeometry(torsoW + 0.1, 0.1, torsoD + 0.1), dAcc);
         waist.position.set(0, waistY, 0); grp.add(waist);
@@ -26489,14 +27007,26 @@ function renderDevMarketPage69(){
       grp.scale.setScalar(Math.max(0.85, Math.min(1.15, (look.avatarHeight || 1))));
       grp.userData = { legL:legL, legR:legR, armL:armL, armR:armR, head:head, torso:torso, faceMesh:face, legLen: legH, armX: armX,
         legThickF: P.legThick, armThickF: P.armThick, headPivot: headPivot };
+      /* .79 W1-1: blob shadow disc — a flat 1.6-stud circle parented to the
+         avatar group (so it hides with the group in first-person, and rides
+         along when gear is swapped), unlit, depthWrite off. Its local Y is
+         re-pinned to the ground every frame in updateAvatarAnim (Anchor C),
+         so it never rises with jumps, bobs, or a floating Korblox body. */
+      var blob79 = new THREE.Mesh(new THREE.CircleGeometry(0.8, 24),
+        new THREE.MeshBasicMaterial({ map: getBlobShadowTex79(), transparent: true, opacity: 0.25, depthWrite: false }));
+      blob79.rotation.x = -Math.PI / 2;
+      blob79.position.y = 0.02;
+      blob79.renderOrder = 1;
+      grp.add(blob79);
+      grp.userData.blobShadow79 = blob79;
       /* .25: hair and hats float at the head spot even when Headless is on —
          only the head itself, the face, the helmet and face/ear accessories
          stay hidden. */
       var hair = buildHairMesh(look.hair, look.hairColor);
-      if (hair){ hair.position.y = -headY; headPivot.add(hair); }
+      if (hair){ hair.position.y = -1.96; headPivot.add(hair); } /* .79 W1-10: anchor the hair to the HEAD, not to fixed world height — hair part coordinates are authored with the head centre at y=1.96, so -1.96 keeps them at headY + (partY - 1.96). At default props headY IS 1.96, so this is byte-identical there; only the legLen/torsoH extremes move (by up to 0.37). */
       var hatDef = hatById(look.hat);
       var hat = buildHatMesh(hatDef.shape || look.hat, hatDef.color);
-      if (hat){ hat.position.y = -headY; headPivot.add(hat); }
+      if (hat){ hat.position.y = -1.96; headPivot.add(hat); } /* .79 W1-10: same head-anchor fix as the hair (see Anchor A). */
       var gearDef = gearById(look.gear || "none");
       var gear = buildGearMesh(gearDef.shape || (look.gear || "none"), grp.userData, gearDef.color);
       if (gear) grp.add(gear);
@@ -26514,7 +27044,7 @@ function renderDevMarketPage69(){
       var shoulderMesh = buildShoulderMesh(look.shoulders || "none", armX);
       if (shoulderMesh){ shoulderMesh.position.y = dy + (torsoH - 0.85); grp.add(shoulderMesh); }
       var helmetMesh = headless ? null : buildHelmetMesh(look.helmet || "none");
-      if (helmetMesh){ helmetMesh.position.y = -headY; headPivot.add(helmetMesh); }
+      if (helmetMesh){ helmetMesh.position.y = -1.96; headPivot.add(helmetMesh); } /* .79 W1-10: same head-anchor fix as the hair (see Anchor A). */
       buildGauntletMeshes(look.gauntlets || "none", grp.userData);
       buildBootMeshes(look.boots || "none", grp.userData);
       /* Accessories — glasses & earrings ride the head pivot, gloves parent
@@ -26570,6 +27100,15 @@ function renderDevMarketPage69(){
           s1.rotation.x = Math.PI / 2;
         });
         M(new THREE.BoxGeometry(0.13, 0.04, 0.04), f.color, 0, 0.05, 0.325, R.pivot);
+      } else if (fId === "v79_star_shades"){
+        /* .79: gold 5-point star lenses + bridge, riding the head pivot like other shades */
+        [-0.165, 0.165].forEach(function(x){
+          var st79 = M(new THREE.ConeGeometry(0.13, 0.05, 5), f.color, x, 0.03, 0.33, R.pivot, 0x443300);
+          st79.rotation.x = Math.PI / 2;
+          M(new THREE.SphereGeometry(0.045, 8, 8), "#eef1f6", x, 0.03, 0.36, R.pivot);
+        });
+        M(new THREE.BoxGeometry(0.13, 0.04, 0.04), f.color, 0, 0.05, 0.325, R.pivot);
+        M(new THREE.BoxGeometry(0.05, 0.05, 0.05), "#e5484d", 0, 0.05, 0.35, R.pivot);
       } else if (fId === "heartshades"){
         [-0.165, 0.165].forEach(function(x){
           var hs = M(new THREE.SphereGeometry(0.115, 10, 8), f.color, x, 0.03, 0.33, R.pivot, 0x330011);
@@ -26591,10 +27130,16 @@ function renderDevMarketPage69(){
         [-0.35, 0.35].forEach(function(x){ M(new THREE.TorusGeometry(0.055, 0.017, 8, 18), e.color, x, -0.15, 0, R.pivot, 0x443300); });
       } else if (eId === "studs"){
         [-0.345, 0.345].forEach(function(x){ M(new THREE.SphereGeometry(0.048, 10, 8), e.color, x, -0.06, 0, R.pivot, 0x113344); });
+      } else if (eId === "v79_pearl_earrings"){
+        /* .79: gold hook + dangling pearl drop on each ear */
+        [-0.345, 0.345].forEach(function(x){
+          M(new THREE.CylinderGeometry(0.012, 0.012, 0.09, 6), e.accent || "#f5b301", x, -0.1, 0, R.pivot, 0x443300);
+          M(new THREE.SphereGeometry(0.055, 10, 8), e.color, x, -0.18, 0, R.pivot, 0x222222);
+        });
       }
       var n = accById(look.accNeck || "none");
       var nId = n.shape || n.id;
-      if (renderScratchAcc(n, R.grp, R.torsoY + R.torsoH / 2)){ /* .31 */ } else if (nId === "chain" || nId === "gempendant" || nId === "pearl" || nId === "dogtags" || nId === "rubynecklace"){
+      if (renderScratchAcc(n, R.grp, R.torsoY + R.torsoH / 2)){ /* .31 */ } else if (nId === "chain" || nId === "gempendant" || nId === "pearl" || nId === "dogtags" || nId === "rubynecklace" || nId === "v79_moon_necklace"){
         var topY = R.torsoY + R.torsoH / 2;
         var ch = M(new THREE.TorusGeometry(0.16, 0.028, 8, 22), n.color, 0, topY - 0.17, R.torsoD / 2 - 0.01, R.grp, 0x443300);
         ch.rotation.x = 1.05;
@@ -26608,6 +27153,12 @@ function renderDevMarketPage69(){
           [-0.13, -0.07, 0, 0.07, 0.13].forEach(function(dx, pi2){
             M(new THREE.SphereGeometry(0.032, 8, 8), n.color, dx, topY - 0.17 - Math.cos(dx * 6) * 0.09 + 0.09, R.torsoD / 2 + 0.045, R.grp, 0x222222);
           });
+        }
+        if (nId === "v79_moon_necklace"){
+          /* .79: crescent-moon pendant on the gold chain + one blue star */
+          var mn79 = M(new THREE.TorusGeometry(0.075, 0.028, 8, 20, Math.PI * 1.5), n.accent || "#bfe8ff", 0, topY - 0.38, R.torsoD / 2 + 0.06, R.grp, 0x113344);
+          mn79.rotation.z = Math.PI * 0.75;
+          M(new THREE.SphereGeometry(0.03, 8, 8), n.accent || "#bfe8ff", 0.09, topY - 0.32, R.torsoD / 2 + 0.06, R.grp, 0x113344);
         }
       } else if (nId === "scarf"){
         var topY2 = R.torsoY + R.torsoH / 2;
@@ -26639,6 +27190,23 @@ function renderDevMarketPage69(){
         var qv = M(new THREE.CylinderGeometry(0.13, 0.11, 0.62, 12), bk.color, 0.1, R.torsoY + 0.05, -(R.torsoD / 2) - 0.15, R.grp);
         qv.rotation.z = 0.35;
         M(new THREE.CylinderGeometry(0.14, 0.14, 0.08, 12), "#5f3713", 0.02, R.torsoY + 0.33, -(R.torsoD / 2) - 0.15, R.grp).rotation.z = 0.35;
+      } else if (bkId === "v79_angel_wings"){
+        /* .79: white feathered wings — layered ShapeGeometry feathers + gold trim, like gear wings */
+        var wmat79 = new THREE.MeshLambertMaterial({ color: bk.color, side: THREE.DoubleSide });
+        [-1, 1].forEach(function(side){
+          var shape79 = new THREE.Shape();
+          shape79.moveTo(0, 0); shape79.quadraticCurveTo(0.55 * side, 0.4, 0.95 * side, 0.2);
+          shape79.quadraticCurveTo(0.6 * side, -0.05, 0.85 * side, -0.32);
+          shape79.quadraticCurveTo(0.45 * side, -0.38, 0, -0.48); shape79.lineTo(0, 0);
+          var wing79 = new THREE.Mesh(new THREE.ShapeGeometry(shape79), wmat79);
+          wing79.position.set(0.08 * side, R.torsoY + 0.3, -(R.torsoD / 2) - 0.12);
+          R.grp.add(wing79);
+          [-0.1, -0.26].forEach(function(dy){
+            var f79 = new THREE.Mesh(new THREE.ShapeGeometry(shape79), new THREE.MeshLambertMaterial({ color: bk.accent || "#f5b301", side: THREE.DoubleSide }));
+            f79.scale.set(0.62, 0.55, 1); f79.position.set(0.08 * side, R.torsoY + 0.3 + dy, -(R.torsoD / 2) - 0.14);
+            R.grp.add(f79);
+          });
+        });
         [-0.05, 0.06, 0.16].forEach(function(dx){
           M(new THREE.CylinderGeometry(0.018, 0.018, 0.3, 6), "#c9cfda", dx, R.torsoY + 0.48, -(R.torsoD / 2) - 0.15, R.grp);
           var tip = M(new THREE.ConeGeometry(0.045, 0.12, 4), bk.accent, dx, R.torsoY + 0.68, -(R.torsoD / 2) - 0.15, R.grp, 0x330000);
@@ -26670,18 +27238,31 @@ function renderDevMarketPage69(){
       var hvId = hv.shape || hv.id;
       var _hvScratch = renderScratchAcc(hv, R.armL, -0.55);
       if (renderScratchAcc(hv, R.armR, -0.55)) _hvScratch = true; /* .31: a hands-slot scratch accessory renders on both arms, like gloves */
-      if (_hvScratch){ /* rendered above */ } else if (hvId === "gloves" || hvId === "mittens" || hvId === "leathergloves" || hvId === "camo_gloves"){
+      if (_hvScratch){ /* rendered above */ } else if (hvId === "gloves" || hvId === "mittens" || hvId === "leathergloves" || hvId === "camo_gloves" || hvId === "v79_ribbon_gloves"){
         [R.armL, R.armR].forEach(function(arm){
           var gm = M(new THREE.BoxGeometry(0.42, hvId === "mittens" ? 0.36 : 0.3, 0.52), hv.color, 0, -0.66, 0, arm);
           gm.scale.x = gm.scale.z = R.armThickF || 1;
           if (hvId === "mittens"){ var cuff = M(new THREE.BoxGeometry(0.44, 0.09, 0.54), "#eef1f6", 0, -0.5, 0, arm); cuff.scale.x = cuff.scale.z = R.armThickF || 1; }
+          if (hvId === "v79_ribbon_gloves"){
+            /* .79: pale ribbon bow on the back of each glove + cuff band */
+            var rb79a = M(new THREE.ConeGeometry(0.08, 0.18, 4), hv.accent || "#f7c6dd", -0.1, -0.56, 0.27, arm); rb79a.rotation.z = Math.PI / 2 - 0.25; rb79a.rotation.y = Math.PI / 4;
+            var rb79b = M(new THREE.ConeGeometry(0.08, 0.18, 4), hv.accent || "#f7c6dd", 0.1, -0.56, 0.27, arm); rb79b.rotation.z = -Math.PI / 2 + 0.25; rb79b.rotation.y = Math.PI / 4;
+            M(new THREE.SphereGeometry(0.045, 8, 8), "#e56bb1", 0, -0.56, 0.28, arm);
+            var rc79 = M(new THREE.BoxGeometry(0.44, 0.09, 0.54), hv.accent || "#f7c6dd", 0, -0.5, 0, arm); rc79.scale.x = rc79.scale.z = R.armThickF || 1;
+          }
         });
-      } else if (hvId === "bracelet"){
+      } else if (hvId === "bracelet" || hvId === "v79_charm_bracelet"){
         [R.armL, R.armR].forEach(function(arm){
           var brc = M(new THREE.TorusGeometry(0.14, 0.032, 8, 20), hv.color, 0, -0.52, 0, arm, 0x443300);
           brc.rotation.x = Math.PI / 2;
           brc.scale.set(R.armThickF || 1, R.armThickF || 1, 1);
           M(new THREE.SphereGeometry(0.04, 8, 8), "#ffe08a", 0, -0.52, 0.15, arm, 0x443300);
+          if (hvId === "v79_charm_bracelet"){
+            /* .79: three dangling charms — red heart, blue star, gold moon */
+            M(new THREE.SphereGeometry(0.035, 8, 8), hv.accent || "#e5484d", 0, -0.62, 0.15, arm, 0x330000);
+            var ch79 = M(new THREE.ConeGeometry(0.035, 0.07, 5), "#39c2e8", 0.09, -0.6, 0.13, arm, 0x113344); ch79.rotation.x = Math.PI / 2;
+            M(new THREE.TorusGeometry(0.03, 0.012, 6, 14, Math.PI * 1.5), "#ffe08a", -0.09, -0.6, 0.13, arm, 0x443300);
+          }
         });
       } else if (hvId === "sportband"){
         [R.armL, R.armR].forEach(function(arm){
@@ -26784,6 +27365,17 @@ function renderDevMarketPage69(){
         M(new THREE.BoxGeometry(0.7, 0.16, 0.08), col, 0, 1.76, 0.34);
         [-0.24, 0, 0.24].forEach(function(dx){ M(new THREE.ConeGeometry(0.06, 0.2, 6), acc, dx, 2.46, -0.1, 0x443300); });
         var egm = M(new THREE.OctahedronGeometry(0.075), "#39e07a", 0, 2.28, 0.36, 0x0d3316); egm.scale.y = 1.4;
+      } else if (id === "v79_royal_helmet"){
+        /* .79: open-front royal helm — purple shell, gold crown ridge, ruby brow gem, plume */
+        M(new THREE.BoxGeometry(0.78, 0.14, 0.76), acc, 0, 2.32, 0);
+        M(new THREE.BoxGeometry(0.76, 0.6, 0.13), col, 0, 2.0, -0.32);
+        M(new THREE.BoxGeometry(0.13, 0.6, 0.62), col, -0.32, 2.0, 0);
+        M(new THREE.BoxGeometry(0.13, 0.6, 0.62), col, 0.32, 2.0, 0);
+        M(new THREE.BoxGeometry(0.7, 0.15, 0.08), col, 0, 2.2, 0.34);
+        M(new THREE.BoxGeometry(0.7, 0.16, 0.08), col, 0, 1.76, 0.34);
+        [-0.24, 0, 0.24].forEach(function(dx){ M(new THREE.ConeGeometry(0.07, 0.24, 6), acc, dx, 2.48, -0.1, 0x443300); });
+        var rgm79 = M(new THREE.OctahedronGeometry(0.08), "#e5484d", 0, 2.28, 0.36, 0x330000); rgm79.scale.y = 1.4;
+        M(new THREE.BoxGeometry(0.1, 0.34, 0.06), "#e5484d", 0, 2.56, -0.05, 0x330000);
       }
       if (!g.children.length){
         /* .25 generic helm: any helmet id without its own branch still renders
@@ -26813,6 +27405,7 @@ function renderDevMarketPage69(){
       if (id === "samurai_armor"){ M(new THREE.BoxGeometry(1.11, 0.09, 0.65), "#23252b", 0, 1.42, 0); M(new THREE.BoxGeometry(1.11, 0.09, 0.65), "#23252b", 0, 1.08, 0); }
       if (id === "royal_armor"){ M(new THREE.SphereGeometry(0.07, 8, 8), "#e5484d", 0, 1.3, 0.35, 0x330000); }
       if (id === "frost_armor"){ var fa2 = M(new THREE.OctahedronGeometry(0.1), "#ffffff", 0, 1.3, 0.35, 0x224455); fa2.scale.y = 1.5; M(new THREE.ConeGeometry(0.06, 0.18, 6), acc, -0.28, 0.78, 0); M(new THREE.ConeGeometry(0.06, 0.18, 6), acc, 0.28, 0.78, 0); }
+      if (id === "v79_royal_chest"){ var rc79 = M(new THREE.OctahedronGeometry(0.09), "#e5484d", 0, 1.3, 0.35, 0x330000); rc79.scale.y = 1.5; M(new THREE.BoxGeometry(1.11, 0.09, 0.65), acc, 0, 1.48, 0); M(new THREE.ConeGeometry(0.06, 0.2, 6), acc, -0.3, 1.74, -0.1); M(new THREE.ConeGeometry(0.06, 0.2, 6), acc, 0.3, 1.74, -0.1); }
       return g;
     }
     function buildShoulderMesh(id, armX){
@@ -27058,6 +27651,26 @@ function renderDevMarketPage69(){
         });
         return null;
       }
+      if (id === "v79_star_wand" && ud && ud.armR){
+        /* .79: gold wand — brown handle, gold star head, sparkle orbs */
+        M(new THREE.BoxGeometry(0.07, 0.62, 0.07), "#5f3713", 0, -0.72, 0.12, 0, ud.armR);
+        M(new THREE.BoxGeometry(0.1, 0.08, 0.1), "#f5b301", 0, -0.44, 0.12, 0x443300, ud.armR);
+        var sw79 = M(new THREE.OctahedronGeometry(0.17), "#f5b301", 0, -0.2, 0.12, 0x664d00, ud.armR); sw79.scale.y = 1.35;
+        M(new THREE.SphereGeometry(0.05, 8, 8), "#ffe08a", 0, -0.2, 0.12, 0x665500, ud.armR);
+        M(new THREE.SphereGeometry(0.04, 8, 8), "#ffe08a", 0.14, -0.08, 0.12, 0x665500, ud.armR);
+        M(new THREE.SphereGeometry(0.04, 8, 8), "#ffe08a", -0.14, -0.32, 0.12, 0x665500, ud.armR);
+        return null;
+      }
+      if (id === "v79_bubble_sword" && ud && ud.armR){
+        /* .79: bubble sword — dark grip, gold guard, ice-blue blade, bubbles along the edge */
+        M(new THREE.BoxGeometry(0.09, 0.32, 0.09), "#23252b", 0, -0.84, 0.12, 0, ud.armR);
+        M(new THREE.BoxGeometry(0.4, 0.08, 0.12), "#f5b301", 0, -0.66, 0.12, 0x443300, ud.armR);
+        M(new THREE.BoxGeometry(0.13, 0.72, 0.04), "#bfe8ff", 0, -0.28, 0.12, 0x224455, ud.armR);
+        var bs79 = M(new THREE.ConeGeometry(0.065, 0.22, 4), "#bfe8ff", 0, 0.2, 0.12, 0x224455, ud.armR); bs79.rotation.y = Math.PI / 4;
+        M(new THREE.SphereGeometry(0.05, 8, 8), "#eef1f6", 0.1, -0.1, 0.16, 0x224455, ud.armR);
+        M(new THREE.SphereGeometry(0.04, 8, 8), "#eef1f6", -0.09, -0.4, 0.16, 0x224455, ud.armR);
+        return null;
+      }
       if (id === "wings"){
         var wmat = new THREE.MeshLambertMaterial({ color: tint || "#eef1f6", side:THREE.DoubleSide });
         [-1,1].forEach(function(side){
@@ -27163,6 +27776,15 @@ function renderDevMarketPage69(){
           M(new THREE.BoxGeometry(0.3, 0.06, 0.09), "#f5b301", dx, 0.92, 0.2, 0x443300);
           M(new THREE.ConeGeometry(0.06, 0.44, 4), "#39c2e8", dx, 1.2, 0.2, 0x0b3542);
         });
+      } else if (id === "v79_star_wand"){
+        M(new THREE.BoxGeometry(0.07, 0.5, 0.07), "#5f3713", 0.85, 0.85, 0.2);
+        var swd79 = M(new THREE.OctahedronGeometry(0.16), "#f5b301", 0.85, 1.2, 0.2, 0x664d00); swd79.scale.y = 1.3;
+        M(new THREE.SphereGeometry(0.05, 8, 8), "#ffe08a", 0.85, 1.2, 0.2, 0x665500);
+      } else if (id === "v79_bubble_sword"){
+        M(new THREE.BoxGeometry(0.09, 0.3, 0.09), "#23252b", 0.85, 0.55, 0.2);
+        M(new THREE.BoxGeometry(0.42, 0.08, 0.12), "#f5b301", 0.85, 0.76, 0.2, 0x443300);
+        M(new THREE.BoxGeometry(0.13, 0.72, 0.04), "#bfe8ff", 0.85, 1.15, 0.2, 0x224455);
+        M(new THREE.SphereGeometry(0.05, 8, 8), "#eef1f6", 0.95, 1.3, 0.24, 0x224455);
       }
       if (!g.children.length){
         /* Player-made gear with no built-in shape: a creator wand — a short
@@ -27500,6 +28122,91 @@ function renderDevMarketPage69(){
         M(new THREE.BoxGeometry(0.13, 0.3, 0.56), "#2e2a26", -0.32, 2.14, 0);
         M(new THREE.BoxGeometry(0.13, 0.36, 0.56), "#2e2a26", 0.32, 2.12, 0);
         M(new THREE.BoxGeometry(0.74, 0.4, 0.13), "#2e2a26", 0, 2.1, -0.29);
+      } else if (id === "v79_long_waves"){
+        /* .79: long wavy hair — cap, full-length back panel, wave puffs down both sides */
+        M(new THREE.BoxGeometry(0.74, 0.16, 0.7), "#54341c", 0, 2.31, 0);
+        M(new THREE.BoxGeometry(0.74, 0.14, 0.1), "#54341c", 0, 2.22, 0.3);
+        M(new THREE.BoxGeometry(0.74, 1.1, 0.14), "#54341c", 0, 1.75, -0.29);
+        [-0.34, 0.34].forEach(function(x){
+          [2.16, 1.96, 1.76, 1.56].forEach(function(y, i){
+            M(new THREE.SphereGeometry(0.115, 9, 8), "#54341c", x + (i % 2 ? 0.025 : -0.025), y, 0);
+          });
+        });
+      } else if (id === "v79_space_pigtails"){
+        /* .79: purple cap, two high tails angled outwards, gold star beads */
+        M(new THREE.BoxGeometry(0.74, 0.16, 0.7), "#8b4fa8", 0, 2.31, 0);
+        M(new THREE.BoxGeometry(0.74, 0.14, 0.1), "#8b4fa8", 0, 2.22, 0.3);
+        [-1, 1].forEach(function(sd){
+          var t79 = M(new THREE.BoxGeometry(0.2, 0.72, 0.22), "#8b4fa8", sd * 0.48, 2.0, 0); t79.rotation.z = -sd * 0.22;
+          M(new THREE.SphereGeometry(0.09, 8, 8), "#f5b301", sd * 0.42, 2.34, 0, 0x443300);
+        });
+      } else if (id === "v79_emo_fringe"){
+        /* .79: black cap, long diagonal fringe sweeping across one eye */
+        M(new THREE.BoxGeometry(0.74, 0.16, 0.7), "#1c1a17", 0, 2.31, 0);
+        M(new THREE.BoxGeometry(0.13, 0.42, 0.56), "#1c1a17", -0.32, 2.1, 0);
+        M(new THREE.BoxGeometry(0.13, 0.42, 0.56), "#1c1a17", 0.32, 2.1, 0);
+        M(new THREE.BoxGeometry(0.74, 0.52, 0.15), "#1c1a17", 0, 2.06, -0.29);
+        var fr79 = M(new THREE.BoxGeometry(0.56, 0.34, 0.1), "#1c1a17", -0.08, 2.14, 0.3); fr79.rotation.z = 0.28;
+        M(new THREE.BoxGeometry(0.2, 0.22, 0.1), "#1c1a17", 0.22, 2.2, 0.3);
+        M(new THREE.BoxGeometry(0.06, 0.14, 0.04), "#e5484d", 0.28, 2.16, 0.36);
+      } else if (id === "v79_bowl_cut"){
+        /* .79: smooth rounded bowl — half-dome cap + straight fringe band + even sides */
+        M(new THREE.SphereGeometry(0.4, 14, 10, 0, Math.PI * 2, 0, Math.PI / 2), "#b5722e", 0, 2.24, 0);
+        M(new THREE.BoxGeometry(0.74, 0.16, 0.1), "#b5722e", 0, 2.18, 0.3);
+        M(new THREE.BoxGeometry(0.13, 0.34, 0.56), "#b5722e", -0.32, 2.12, 0);
+        M(new THREE.BoxGeometry(0.13, 0.34, 0.56), "#b5722e", 0.32, 2.12, 0);
+        M(new THREE.BoxGeometry(0.74, 0.4, 0.13), "#b5722e", 0, 2.1, -0.29);
+      } else if (id === "v79_braided_ponytail"){
+        /* .79: high pony braided into stacked puffs down the back, red tie */
+        M(new THREE.BoxGeometry(0.74, 0.16, 0.7), "#7c4a1e", 0, 2.31, 0);
+        M(new THREE.BoxGeometry(0.74, 0.14, 0.1), "#7c4a1e", 0, 2.22, 0.3);
+        M(new THREE.BoxGeometry(0.13, 0.3, 0.56), "#7c4a1e", -0.32, 2.14, 0);
+        M(new THREE.BoxGeometry(0.13, 0.3, 0.56), "#7c4a1e", 0.32, 2.14, 0);
+        [[0.05, 2.28], [-0.05, 2.1], [0.05, 1.92], [-0.05, 1.74], [0.05, 1.56]].forEach(function(p){
+          M(new THREE.SphereGeometry(0.13, 10, 8), "#7c4a1e", p[0], p[1], -0.38);
+        });
+        M(new THREE.SphereGeometry(0.07, 8, 8), "#e5484d", 0, 1.4, -0.38);
+      } else if (id === "v79_swoop_bangs"){
+        /* .79: blonde cap with one big swooped fringe panel curling to the side */
+        M(new THREE.BoxGeometry(0.74, 0.16, 0.7), "#e8c476", 0, 2.31, 0);
+        M(new THREE.BoxGeometry(0.13, 0.3, 0.56), "#e8c476", -0.32, 2.14, 0);
+        M(new THREE.BoxGeometry(0.13, 0.3, 0.56), "#e8c476", 0.32, 2.14, 0);
+        M(new THREE.BoxGeometry(0.74, 0.4, 0.13), "#e8c476", 0, 2.1, -0.29);
+        var sw79 = M(new THREE.BoxGeometry(0.6, 0.2, 0.1), "#e8c476", 0.06, 2.26, 0.3); sw79.rotation.z = -0.35;
+        var sw79b = M(new THREE.BoxGeometry(0.24, 0.26, 0.1), "#e8c476", 0.3, 2.14, 0.3); sw79b.rotation.z = -0.3;
+      } else if (id === "v79_twin_buns"){
+        /* .79: low side buns at ear level with pink bead ties (differs from top Double Buns) */
+        M(new THREE.BoxGeometry(0.74, 0.15, 0.7), "#2e2a26", 0, 2.3, 0);
+        M(new THREE.BoxGeometry(0.74, 0.13, 0.1), "#2e2a26", 0, 2.21, 0.3);
+        M(new THREE.SphereGeometry(0.17, 12, 10), "#2e2a26", -0.42, 2.12, 0);
+        M(new THREE.SphereGeometry(0.17, 12, 10), "#2e2a26", 0.42, 2.12, 0);
+        M(new THREE.SphereGeometry(0.06, 8, 8), "#e56bb1", -0.42, 2.12, 0.15);
+        M(new THREE.SphereGeometry(0.06, 8, 8), "#e56bb1", 0.42, 2.12, 0.15);
+      } else if (id === "v79_punk_spikes"){
+        /* .79: two rows of tall red spikes, taller and denser than Wild Spikes */
+        M(new THREE.BoxGeometry(0.72, 0.13, 0.68), "#e5484d", 0, 2.3, 0);
+        [[-0.26, 0.34, 0.28], [0, 0.5, 0.3], [0.26, 0.34, 0.28], [-0.26, 0.3, -0.24], [0, 0.44, -0.26], [0.26, 0.3, -0.24], [-0.13, 0.4, 0], [0.13, 0.4, 0]].forEach(function(s){
+          M(new THREE.ConeGeometry(0.09, s[1], 6), "#e5484d", s[0], 2.36 + s[1] / 2, s[2]);
+        });
+      } else if (id === "v79_victorian_curls"){
+        /* .79: platinum ringlet curls framing the face + curled back */
+        M(new THREE.BoxGeometry(0.74, 0.16, 0.7), "#f2ead8", 0, 2.31, 0);
+        [[-0.24, 2.36, 0.08], [0, 2.42, -0.08], [0.24, 2.36, 0.08], [-0.12, 2.4, -0.2], [0.14, 2.44, 0.18], [-0.3, 2.2, 0.12], [0.3, 2.2, 0.12], [-0.32, 1.98, 0], [0.32, 1.98, 0], [0, 2.0, -0.3]].forEach(function(p){
+          M(new THREE.SphereGeometry(0.14, 10, 8), "#f2ead8", p[0], p[1], p[2]);
+        });
+        M(new THREE.BoxGeometry(0.74, 0.5, 0.14), "#f2ead8", 0, 2.04, -0.29);
+        M(new THREE.SphereGeometry(0.07, 8, 8), "#39c2e8", 0, 2.44, 0.2, 0x113344);
+      } else if (id === "v79_dread_bun"){
+        /* .79: dreadlock tubes at the sides and back, gathered into a top bun */
+        M(new THREE.BoxGeometry(0.74, 0.15, 0.7), "#3a2415", 0, 2.3, 0);
+        M(new THREE.BoxGeometry(0.74, 0.13, 0.1), "#3a2415", 0, 2.21, 0.3);
+        [-0.32, 0.32].forEach(function(x){
+          var d79 = M(new THREE.CylinderGeometry(0.05, 0.05, 0.5, 8), "#3a2415", x, 1.98, 0); d79.rotation.z = x < 0 ? 0.12 : -0.12;
+        });
+        M(new THREE.CylinderGeometry(0.06, 0.06, 0.44, 8), "#3a2415", -0.1, 1.96, -0.32);
+        M(new THREE.CylinderGeometry(0.06, 0.06, 0.44, 8), "#3a2415", 0.1, 1.96, -0.32);
+        M(new THREE.SphereGeometry(0.19, 12, 10), "#3a2415", 0, 2.52, -0.04);
+        M(new THREE.SphereGeometry(0.06, 8, 8), "#f5b301", 0, 2.52, 0.14, 0x443300);
       }
       if (tint) recolorHairGroup(g, tint);
       return g.children.length ? g : null;
@@ -27665,6 +28372,55 @@ function renderDevMarketPage69(){
           var bri = M(new THREE.SphereGeometry(0.075, 8, 8), "#c2a878", sd * 0.27, 2.44, 0.06);
           bri.scale.set(1, 1, 0.4);
         });
+      } else if (id==="v79_baseball_cap"){
+        /* .79: two-tone dome + front brim + top button */
+        M(new THREE.SphereGeometry(0.42, 18, 10, 0, Math.PI*2, 0, Math.PI/2), "#e5484d", 0, 2.24, 0);
+        M(new THREE.BoxGeometry(0.5, 0.07, 0.42), "#c23337", 0, 2.26, 0.5);
+        M(new THREE.SphereGeometry(0.06, 8, 8), "#eef1f6", 0, 2.66, 0);
+        M(new THREE.BoxGeometry(0.06, 0.3, 0.06), "#eef1f6", 0, 2.42, 0.4);
+      } else if (id==="v79_sun_hat"){
+        /* .79: wide floppy brim + dome + ribbon band */
+        M(new THREE.CylinderGeometry(0.85, 0.95, 0.07, 22), "#f5b301", 0, 2.3, 0);
+        M(new THREE.SphereGeometry(0.42, 18, 10, 0, Math.PI*2, 0, Math.PI/2), "#ffe08a", 0, 2.3, 0);
+        M(new THREE.CylinderGeometry(0.43, 0.45, 0.1, 18), "#e56bb1", 0, 2.33, 0);
+        M(new THREE.SphereGeometry(0.06, 8, 8), "#e56bb1", 0, 2.36, 0.42, 0x330011);
+      } else if (id==="v79_night_cap"){
+        /* .79: floppy cone bent to one side + pompom + rolled brim */
+        var nc79 = M(new THREE.ConeGeometry(0.4, 0.8, 16), "#274e8c", 0.12, 2.62, 0); nc79.rotation.z = -0.35;
+        M(new THREE.CylinderGeometry(0.45, 0.47, 0.14, 18), "#bfe8ff", 0, 2.28, 0);
+        M(new THREE.SphereGeometry(0.11, 10, 8), "#eef1f6", 0.38, 2.72, 0);
+      } else if (id==="v79_feather_hat"){
+        /* .79 PREMIUM: wide brim + tall crown + gold band + ruby + three-feather plume */
+        M(new THREE.CylinderGeometry(0.72, 0.78, 0.08, 22), "#8b4fa8", 0, 2.3, 0);
+        M(new THREE.CylinderGeometry(0.4, 0.46, 0.42, 18), "#5b2a86", 0, 2.52, 0);
+        M(new THREE.CylinderGeometry(0.47, 0.47, 0.09, 18), "#f5b301", 0, 2.36, 0);
+        M(new THREE.SphereGeometry(0.07, 8, 8), "#e5484d", 0, 2.36, 0.44, 0x330000);
+        [-0.16, 0, 0.16].forEach(function(dx, fi){
+          var f79 = M(new THREE.BoxGeometry(0.09, 0.55, 0.03), fi === 1 ? "#e5484d" : "#39c2e8", dx + 0.3, 2.85, -0.1);
+          f79.rotation.z = -0.35 - fi * 0.12;
+        });
+      } else if (id==="v79_sailor_hat"){
+        /* .79: flat white sailor cap + navy band + ribbon tails at the back */
+        M(new THREE.CylinderGeometry(0.46, 0.48, 0.12, 18), "#eef1f6", 0, 2.32, 0);
+        M(new THREE.CylinderGeometry(0.47, 0.47, 0.07, 18), "#274e8c", 0, 2.28, 0);
+        M(new THREE.BoxGeometry(0.16, 0.3, 0.04), "#274e8c", 0, 2.12, -0.44);
+        M(new THREE.BoxGeometry(0.07, 0.22, 0.04), "#274e8c", -0.1, 2.1, -0.44);
+        M(new THREE.BoxGeometry(0.07, 0.22, 0.04), "#274e8c", 0.1, 2.1, -0.44);
+      } else if (id==="v79_paper_crown"){
+        /* .79: five-point paper crown, alternating gold and pink points */
+        M(new THREE.CylinderGeometry(0.36, 0.32, 0.22, 6), "#f5b301", 0, 2.4, 0, 0x553f00);
+        for (var pc79 = 0; pc79 < 5; pc79++){ var pa79 = (pc79 / 5) * Math.PI * 2; M(new THREE.ConeGeometry(0.07, 0.22, 6), pc79 % 2 ? "#e56bb1" : "#f5b301", Math.cos(pa79) * 0.3, 2.6, Math.sin(pa79) * 0.3, 0x553f00); }
+      } else if (id==="v79_flower_band"){
+        /* .79: slim band ringed with five small flowers */
+        var fb79 = M(new THREE.TorusGeometry(0.37, 0.05, 8, 22, Math.PI), "#3f9e4d", 0, 2.26, 0);
+        for (var fl79 = 0; fl79 < 5; fl79++){ var fa79 = (fl79 / 5) * Math.PI * 2; M(new THREE.SphereGeometry(0.1, 8, 8), "#e56bb1", Math.cos(fa79) * 0.3, 2.34 + Math.abs(Math.sin(fa79)) * 0.04, Math.sin(fa79) * 0.3); M(new THREE.SphereGeometry(0.045, 8, 8), "#f5b301", Math.cos(fa79) * 0.3, 2.38 + Math.abs(Math.sin(fa79)) * 0.04, Math.sin(fa79) * 0.3, 0x443300); }
+      } else if (id==="v79_earmuffs"){
+        /* .79: band over the head + two fluffy cups over the ears */
+        var eb79 = M(new THREE.TorusGeometry(0.4, 0.055, 8, 20, Math.PI), "#23252b", 0, 2.3, 0);
+        M(new THREE.SphereGeometry(0.15, 12, 10), "#e5484d", -0.42, 2.05, 0);
+        M(new THREE.SphereGeometry(0.15, 12, 10), "#e5484d", 0.42, 2.05, 0);
+        M(new THREE.SphereGeometry(0.1, 10, 8), "#f7c6dd", -0.42, 2.05, 0.08);
+        M(new THREE.SphereGeometry(0.1, 10, 8), "#f7c6dd", 0.42, 2.05, 0.08);
       }
       return g.children.length ? g : null;
     }
@@ -27713,7 +28469,9 @@ function renderDevMarketPage69(){
       "swagger":   { stride:0.20, legSwing:0.55, kneeBend:0.12, armSwing:0.38, armBase:0,    armZ:0.12, bob:0.05,  bobBase:0,     lean:-0.02, head:-0.04, sway:0.09, stepRate:6.8 },
       "glide":     { stride:0.05, legSwing:0.20, kneeBend:0.03, armSwing:0.16, armBase:0,    armZ:0.30, bob:0.03,  bobBase:0.10,  lean:0.02,  head:0,     sway:0,    stepRate:6.4, hover:true, legBase:0.18, armRate:0.5 },
       "hopscotch": { stride:0.18, legSwing:0.78, kneeBend:0.34, armSwing:0.70, armBase:0,    armZ:0.16, bob:0.16,  bobBase:0,     lean:0.10,  head:0,     sway:0.05, stepRate:11.5, hop:0.09 },
-      "lumber":    { stride:0.78, legSwing:0.16, kneeBend:0.18, armSwing:0.42, armBase:0,    armZ:0.14, bob:0.05,  bobBase:0,     lean:0.14,  head:0.05,  sway:0.07, stepRate:5.4, bobDip:true }
+      "lumber":    { stride:0.78, legSwing:0.16, kneeBend:0.18, armSwing:0.42, armBase:0,    armZ:0.14, bob:0.05,  bobBase:0,     lean:0.14,  head:0.05,  sway:0.07, stepRate:5.4, bobDip:true },
+      "v79_confident": { stride:0.24, legSwing:0.75, kneeBend:0.12, armSwing:0.55, armBase:0, armZ:0.08, bob:0.06, bobBase:0, lean:-0.06, head:-0.08, sway:0.04, stepRate:8.2 },
+      "v79_dreamy":    { stride:0.10, legSwing:0.40, kneeBend:0.08, armSwing:0.20, armBase:0.10, armZ:0.30, bob:0.04, bobBase:0.08, lean:0.03, head:0.10, sway:0.06, stepRate:6, hover:true, legBase:0.15, armRate:0.5 }
     };
     var GAIT_CACHE49 = {};
     function gaitFor49(id){
@@ -27807,7 +28565,8 @@ function renderDevMarketPage69(){
       if (!ud.anim) ud.anim = { phase:0, t:0, emote:null, emoteT:0,
         armLX:0, armLZ:0.06, armRX:0, armRZ:-0.06, legLX:0, legLZ:0, legRX:0, legRZ:0,
         bob:0, lean:0, tilt:0, spinYaw:0, headTilt:0, headYaw:0, lie:0, headPitch:0, headDip:0,
-        idleVar:null, idleVarT:0, idleVarDur:0, idleNext:3.5, zzz:null };
+        idleVar:null, idleVarT:0, idleVarDur:0, idleNext:3.5, zzz:null,
+        blinkNext: 2 + Math.random() * 4, blinkT: 0, prevState: null, transT: 0 };
       return ud.anim;
     }
     function startEmote(grp, name){
@@ -27848,6 +28607,12 @@ function renderDevMarketPage69(){
       else state = "idle";
       if (ctx.dead) state = "dead"; /* .37: death — fall over flat */
       grp.userData.animState = state;
+      /* .79 W1-8: pose-change blend — the first 0.3s after ANY state change
+         ease at about half rate (see Anchor B), so walk<->jump, emote
+         entry/release and landings blend instead of snapping. Steady-state
+         rates are unchanged, so walk/run cycles look identical once going. */
+      if (state !== a.prevState){ a.prevState = state; a.transT = 0.3; }
+      if (a.transT > 0) a.transT -= dt;
       if (state !== "idle"){ a.idleVar = null; a.idleVarT = 0; } /* idle variations only ever run while standing still */
       /* --- Sleep's floating Zzz, in the chat-bubble sprite style --- */
       if (state === "sleep"){
@@ -28274,13 +29039,32 @@ function renderDevMarketPage69(){
         T.bob += 0.04; T.headTilt = -0.12;
       }
       /* --- ease current pose toward target (smooth, no snapping) --- */
-      var k = 1 - Math.exp(-dt * (a.emote || !ctx.grounded ? 14 : 11));
-      var kBob = 1 - Math.exp(-dt * 16);
+      var k = 1 - Math.exp(-dt * (a.transT > 0 ? 6 : (a.emote || !ctx.grounded ? 14 : 11)));
+      var kBob = 1 - Math.exp(-dt * (a.transT > 0 ? 8 : 16));
       ["armLX","armLZ","armRX","armRZ","legLX","legLZ","legRX","legRZ","lean","tilt","headTilt","headYaw","lie","headPitch","headDip"].forEach(function(key){
         a[key] += (T[key] - a[key]) * k;
       });
       a.bob += (T.bob - a.bob) * kBob;
       a.spinYaw = T.spinYaw; /* spin is progress-driven; easing is in the curve itself */
+      /* .79 W1-2: blink — every 3–6s (randomized per avatar in getAnim, so
+         bots never blink in sync) the face plane squashes vertically to
+         0.1 scale for ~120ms, then returns. A scale squash on the existing
+         face plane, so it works for ALL faces (built-in, emoji, custom,
+         decal) with zero new textures and zero per-frame canvas work.
+         Skipped automatically when there is no face plane (headless,
+         Korblox skull). The squash is about the plane centre, so the eyes
+         close while the mouth barely moves. */
+      if (ud.faceMesh){
+        if (a.blinkNext == null) a.blinkNext = 2 + Math.random() * 4;
+        if (a.blinkT > 0){
+          a.blinkT -= dt;
+          ud.faceMesh.scale.y = 0.1;
+          if (a.blinkT <= 0){ ud.faceMesh.scale.y = 1; a.blinkNext = 3 + Math.random() * 3; }
+        } else {
+          a.blinkNext -= dt;
+          if (a.blinkNext <= 0) a.blinkT = 0.12;
+        }
+      }
       /* --- apply --- */
       if (ud.armL){ ud.armL.rotation.x = a.armLX; ud.armL.rotation.z = a.armLZ; }
       if (ud.armR){ ud.armR.rotation.x = a.armRX; ud.armR.rotation.z = a.armRZ; }
@@ -28297,6 +29081,26 @@ function renderDevMarketPage69(){
       grp.rotation.y = (ctx.baseYaw || 0) + a.spinYaw;
       grp.rotation.x = -a.lie * 1.45; /* Sleep: pitch back until lying flat */
       grp.position.y = (ctx.baseY || 0) + a.bob + a.lie * 0.34; /* …and rest on the ground, not in it */
+      /* .79 W1-1: keep the blob shadow ON THE GROUND. The group Y already
+         holds baseY + bob + lie, so the shadow's local Y is the ground Y
+         minus the group Y (divided by the avatar-height scale, which also
+         scales child positions). groundY79 is re-recorded on every grounded
+         frame, so a jump keeps the last ground under the avatar and the
+         shadow does not follow the avatar into the air; a Korblox avatar
+         (no legs, body floating) still gets a shadow at its feet. Hidden
+         while lying down (dead / sleep pitch the whole group, which would
+         tip the disc) and on the stage (Anchor D). */
+      if (ud.blobShadow79){
+        var sh79 = ud.blobShadow79;
+        if (ud.onStage79){ sh79.visible = false; }
+        else {
+          if (ctx.grounded) a.groundY79 = ctx.baseY || 0;
+          var gy79 = (a.groundY79 == null ? (ctx.baseY || 0) : a.groundY79);
+          var sc79 = (grp.scale && grp.scale.x) || 1;
+          sh79.position.y = (gy79 + 0.02 - grp.position.y) / sc79;
+          sh79.visible = a.lie < 0.3;
+        }
+      }
       /* .53: crouch gaits (Sneaky) shorten the legs by the same amount the
          body drops, so the feet stay planted instead of sinking under the
          floor — a dropped group alone moves the head-top and the feet down
@@ -28333,16 +29137,49 @@ function renderDevMarketPage69(){
     var STAGE_AV = null;
     function makeAvatarStage(container, look, isMain){
       look = look || {}; /* .40: an empty/missing look (or skinTone = {}) must still stage — buildAvatarMesh fills the color defaults */
-      var w = 250, h = 250;
+      /* .79 W2-4: render at the container's real size — 320px on the desktop
+         Avatar stage, 230px on mobile, and each profile circle's own size —
+         instead of a hardcoded 250px. A detached container (pfpDisc builds
+         the stage before appending it) has no layout yet, so it keeps the
+         250px fallback; the main stage falls back to 320px. The canvas CSS
+         (.stage-disc canvas { width:100% !important }) already stretches to
+         the container, so this only changes render sharpness, not layout. */
+      var cs79 = (container.clientWidth > 0 ? container.clientWidth : (isMain ? 320 : 250));
+      var w = cs79, h = cs79;
       var renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true, preserveDrawingBuffer: !isMain });
       renderer.setSize(w,h); renderer.setPixelRatio(Math.min(2, window.devicePixelRatio||1));
       container.appendChild(renderer.domElement);
       var scene = new THREE.Scene();
-      scene.add(new THREE.AmbientLight(0xffffff, 0.85));
+      scene.add(new THREE.AmbientLight(0xffffff, 0.95)); /* .79 W2-5: ambient 0.85 → 0.95 */
       var dl = new THREE.DirectionalLight(0xffffff, 0.7); dl.position.set(3,6,4); scene.add(dl);
-      var disc = new THREE.Mesh(new THREE.CylinderGeometry(1.7,1.85,0.28,36), new THREE.MeshLambertMaterial({ color:"#eef1f6" }));
+      /* .79 W2-5: rim/back light — cool white from behind-top, so the
+         avatar's edges read against dark stage backgrounds (W2-3 Navy) and
+         the silhouette separates from the disc. Added here, before the
+         isMain split, so the static-snapshot path (profile circles, friends
+         list, community members) shares the exact same lighting as the
+         live stage — no separate lighting code to drift. */
+      var rim79 = new THREE.DirectionalLight(0xdfe8ff, 0.35); rim79.position.set(-1.2, 6, -4.5); scene.add(rim79);
+      var disc = new THREE.Mesh(new THREE.CylinderGeometry(1.7,1.85,0.28,36), new THREE.MeshLambertMaterial({ color:(isMain ? stageBg79().disc : "#eef1f6") }));
       disc.position.y = -0.14; scene.add(disc);
       var av = buildAvatarMesh(look); av.position.y = 0; scene.add(av);
+      av.userData.onStage79 = true; /* .79 W1-1: no blob shadow on the stage (it already has a disc); this also covers the static profile-circle snapshots, which are built through makeAvatarStage. */
+      /* .79 W2-4: auto-fit framing — measure the whole avatar INCLUDING
+         hats, wings, gear and packages (THREE.Box3 over the built mesh),
+         and pull the camera back just enough that it fits the disc with
+         margin. Never closer than the 5.4 default, so the familiar framing
+         is unchanged for a plain avatar; a Wizard Hat (cone top ~3.26
+         studs, needs ~6.9) and wide wings pull it back instead of clipping.
+         FOV stays 38°. The typeof guard keeps this safe if W2-1's state
+         block was not applied. */
+      if (isMain && typeof STAGE_FIT79 !== "undefined"){
+        try {
+          var bb79 = new THREE.Box3().setFromObject(av);
+          var halfH79 = Math.max(bb79.max.y - 1.15, 1.15 - Math.min(0, bb79.min.y));
+          var halfW79 = Math.max(Math.abs(bb79.min.x), Math.abs(bb79.max.x));
+          var req79 = Math.max(halfH79, halfW79) * 1.12 / Math.tan(19 * Math.PI / 180);
+          STAGE_FIT79 = Math.min(8, Math.max(5.4, req79));
+        } catch(e){ STAGE_FIT79 = 5.4; }
+      }
       if (isMain){
         STAGE_AV = av;
         /* .78 §2: drag the stage to spin the avatar — pointer events cover
@@ -28363,6 +29200,33 @@ function renderDevMarketPage69(){
           if (!STAGE_DRAG78.active || ev.pointerId !== STAGE_DRAG78.id) return;
           STAGE_YAW78 = STAGE_DRAG78.startYaw + (ev.clientX - STAGE_DRAG78.startX) * 0.014;
         });
+        /* .79 W2-1: wheel zoom + pinch zoom, main stage only. A second
+           pointer turns the gesture into a pinch (drag-rotate is cancelled
+           for that gesture); lifting a finger ends the pinch. Wheel over the
+           stage zooms instead of scrolling the page (the stage is small and
+           the canvas already has touch-action:none). */
+        var pinch79 = { ptrs:{}, startDist:0, startOff:0 };
+        function pinchDist79(){ var ks = Object.keys(pinch79.ptrs); if (ks.length < 2) return 0; var a = pinch79.ptrs[ks[0]], b = pinch79.ptrs[ks[1]]; return Math.hypot(a.x - b.x, a.y - b.y); }
+        cvs78.addEventListener("pointerdown", function(ev){
+          pinch79.ptrs[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
+          if (Object.keys(pinch79.ptrs).length === 2){ pinch79.startDist = pinchDist79(); pinch79.startOff = STAGE_ZOOM_OFF79; STAGE_DRAG78.active = false; }
+        });
+        cvs78.addEventListener("pointermove", function(ev){
+          if (!pinch79.ptrs[ev.pointerId]) return;
+          pinch79.ptrs[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
+          if (Object.keys(pinch79.ptrs).length === 2 && pinch79.startDist > 0){
+            STAGE_ZOOM_OFF79 = stageClampOff79(pinch79.startOff + (pinch79.startDist - pinchDist79()) * 0.008);
+            applyStageZoom79();
+          }
+        });
+        var pinchEnd79 = function(ev){ delete pinch79.ptrs[ev.pointerId]; };
+        cvs78.addEventListener("pointerup", pinchEnd79);
+        cvs78.addEventListener("pointercancel", pinchEnd79);
+        cvs78.addEventListener("wheel", function(ev){
+          ev.preventDefault();
+          STAGE_ZOOM_OFF79 = stageClampOff79(STAGE_ZOOM_OFF79 + ev.deltaY * 0.0022);
+          applyStageZoom79();
+        }, { passive:false });
         var stageDragEnd78 = function(ev){
           if (ev.pointerId !== STAGE_DRAG78.id) return;
           STAGE_DRAG78.active = false; STAGE_DRAG78.id = null;
@@ -28371,7 +29235,8 @@ function renderDevMarketPage69(){
         cvs78.addEventListener("pointerup", stageDragEnd78);
         cvs78.addEventListener("pointercancel", stageDragEnd78);
       }
-      var cam = new THREE.PerspectiveCamera(38, 1, 0.1, 100); cam.position.set(0, 2.0, 5.4); cam.lookAt(0,1.15,0);
+      var cam = new THREE.PerspectiveCamera(38, 1, 0.1, 100); cam.position.set(0, 2.0, isMain ? (typeof stageEffDist79 === "function" ? stageEffDist79() : 5.4) : 5.4); cam.lookAt(0,1.15,0);
+      if (isMain){ STAGE_CAM79 = cam; if (typeof applyStageZoom79 === "function") applyStageZoom79(); }
       if (!isMain){
         /* .42: list/profile circles are STATIC snapshots — one frame, then
            the WebGL context is released. A live animated stage per circle
@@ -28438,6 +29303,12 @@ function renderDevMarketPage69(){
           document.querySelectorAll("[data-emote-stage]").forEach(function(b){
             b.classList.toggle("btn-blue", getAnim(av).emote === b.getAttribute("data-emote-stage"));
           });
+          /* .79 W2-2: hold the selected pose — when its emote expires,
+             re-trigger it, so the pose holds while the stage is open. The
+             stage ctx has inGame:false, so updateAvatarAnim never cancels
+             the emote for moving; Walk preview only shows while no pose
+             (and no emote) is active. */
+          if (STAGE_POSE79 && STAGE_POSE79 !== "idle" && STAGE_POSE_EMOTE79[STAGE_POSE79] && !getAnim(av).emote) startEmote(av, STAGE_POSE_EMOTE79[STAGE_POSE79]);
         }
         renderer.render(scene, cam);
         requestAnimationFrame(loop);
@@ -28597,6 +29468,15 @@ function renderDevMarketPage69(){
       var c = document.createElement("canvas"); c.width = 256; c.height = 80;
       var g = c.getContext("2d");
       g.font = "700 34px Rubik, sans-serif"; g.textAlign = "center";
+      /* .79 W1-9: rounded dark pill behind the name so tags stay readable
+         over bright sky / snow / lava. Pill width follows the wider of the
+         name and sub-line text (capped at the canvas width); height covers
+         one line (40) or two (68). White bold text, sub-line, depthTest,
+         world size and the stacked-fade logic are all untouched. */
+      var pillW79 = Math.min(248, g.measureText(text).width + 28);
+      if (sub){ g.font = "800 20px Rubik, sans-serif"; pillW79 = Math.max(pillW79, Math.min(248, g.measureText(sub).width + 28)); g.font = "700 34px Rubik, sans-serif"; }
+      g.fillStyle = "rgba(0,0,0,0.45)";
+      g.beginPath(); g.roundRect(128 - pillW79 / 2, 4, pillW79, sub ? 68 : 40, 16); g.fill();
       g.shadowColor = "rgba(0,0,0,.8)"; g.shadowBlur = 6;
       g.fillStyle = "#ffffff"; g.fillText(text, 128, 36);
       if (sub){ g.font = "800 20px Rubik, sans-serif"; g.fillStyle = "#bcd2ff"; g.fillText(sub, 128, 64); }
@@ -28792,6 +29672,13 @@ function renderDevMarketPage69(){
       scene.fog = new THREE.Fog(0x87b5e0, qSpec78.fogNear, qSpec78.fogFar); /* .78 §7B: quality fog band (high/medium keep today's 90/220) */
       scene.add(new THREE.AmbientLight(0xffffff, 0.75));
       var sun = new THREE.DirectionalLight(0xffffff, 0.65); sun.position.set(30, 50, 20); scene.add(sun);
+      /* .79 W1-3: character lighting — a sky/ground hemisphere wash plus a
+         warm fill from the opposite side, so avatar backs stop rendering
+         flat black. World light values are unchanged. Both new lights are
+         tagged (userData.hemi79 / fill79) so the night code can find them
+         among the scene's other lights (Anchors D–G). */
+      var hemi79 = new THREE.HemisphereLight(0xcfe8ff, 0x5b4636, 0.35); hemi79.userData.hemi79 = true; scene.add(hemi79);
+      var fill79 = new THREE.DirectionalLight(0xffd9a8, 0.25); fill79.position.set(-25, 18, -16); fill79.userData.fill79 = true; scene.add(fill79);
       var world = new THREE.Group(); scene.add(world);
       var colliders = [], coins = [], spawnPoint = { x:0, y:3, z:0 };
       var pickups = [];
@@ -29164,7 +30051,9 @@ function renderDevMarketPage69(){
       sniper:{ kind:"gun", dmg:70, cd:0.4, speed:95, color:0x39c2e8, name:"bullet" },
       shield:{ kind:"shield" }, kite_shield:{ kind:"shield" }, tower_shield:{ kind:"shield" },
       balloon:{ kind:"balloon" }, wings:{ kind:"wings" }, pinkwings:{ kind:"wings" },
-      guitar:{ kind:"fun" }, umbrella:{ kind:"fun" }, lantern:{ kind:"fun" }
+      guitar:{ kind:"fun" }, umbrella:{ kind:"fun" }, lantern:{ kind:"fun" },
+      v79_star_wand:{ kind:"ranged", dmg:30, cd:0.6, speed:30, color:0xf5b301, name:"star bolt" },
+      v79_bubble_sword:{ kind:"melee", dmg:32, range:3.4, cd:0.4 }
     };
     function gearShapeOf(id){ var d = gearById(id); return (d && d.shape) || id; }
     function gearUseDef(id){
@@ -29721,7 +30610,8 @@ function renderDevMarketPage69(){
         if (P && P.hush71 && !P.paused && P.hush71._shootArm71 && (e.pointerType === "mouse" ? e.button === 0 : true) &&
             performance.now() - tapT < 350 && tapMoved < 6 && typeof HUSH71 !== "undefined"){ /* .72 F4: clean click (not a drag) — the shot fires here, once, instead of on pointerdown. Loot wins over shooting when a crate is in range (F1 click-to-loot). */
           P.hush71._shootArm71 = false;
-          var _nc71 = (!P.hush71.player || !P.hush71.player.inCar) && typeof HUSH71.nearestCrate === "function" ? HUSH71.nearestCrate() : null;
+          var _nc71 = (!P.hush71.player || !P.hush71.player.inCar) && typeof HUSH71.clickedCrate === "function" ? HUSH71.clickedCrate(e, canvas) : null; /* .79 W0 B6: the crate under the cursor wins — this is the channel the handler was missing. */
+          if (!_nc71) _nc71 = (!P.hush71.player || !P.hush71.player.inCar) && typeof HUSH71.nearestCrate === "function" ? HUSH71.nearestCrate() : null;
           if (!_nc71 && (!P.hush71.player || !P.hush71.player.inCar) && typeof HUSH71.aimedCrate === "function") _nc71 = HUSH71.aimedCrate(); /* .73 F1: aim channel too — the click looted by proximity only, so clicking a crate 5-12 studs away fell through to tryShoot and fired the pistol. Loot (proximity OR the aimedCrate ray) first; fire only if no crate is hit. E-key loot is unchanged. */
           if (_nc71 && typeof HUSH71.openCrate === "function") HUSH71.openCrate(_nc71);
           else if (typeof HUSH71.tryShoot === "function") HUSH71.tryShoot();
@@ -34544,6 +35434,8 @@ function renderDevMarketPage69(){
       scene.traverse(function(o){
         if (o.isAmbientLight && !N.amb) N.amb = o;
         if (o.isDirectionalLight && !N.sun) N.sun = o;
+        if (o.userData && o.userData.hemi79) N.hemi79 = o; /* .79 W1-3 */
+        if (o.userData && o.userData.fill79) N.fill79 = o; /* .79 W1-3 */
       });
       /* ---- the campfire: three flame cones + the light that keeps you alive ---- */
       var flameCols = [0xff5a1f, 0xff8c3a, 0xffd34d];
@@ -35152,6 +36044,8 @@ function renderDevMarketPage69(){
       var L = N.phase === "day" ? 1 : N.phase === "night" ? 0.05 : N.phase === "dusk" ? Math.max(0, N.phaseT / 6) : 1 - Math.max(0, N.phaseT / 6);
       if (N.amb) N.amb.intensity = 0.15 + 0.6 * L;
       if (N.sun) N.sun.intensity = 0.04 + 0.61 * L;
+      if (N.hemi79) N.hemi79.intensity = 0.03 + 0.32 * L; /* .79 W1-3: day 0.35 -> night 0.03 */
+      if (N.fill79) N.fill79.intensity = 0.02 + 0.23 * L; /* .79 W1-3: day 0.25 -> night 0.02 */
       if (P.scene.background && P.scene.background.lerpColors){
         P.scene.background.lerpColors(N.nightCol, N.dayCol, L);
         if (P.scene.fog){ P.scene.fog.color.copy(P.scene.background); P.scene.fog.near = 9 + 81 * L; P.scene.fog.far = 68 + 152 * L; }
@@ -35437,6 +36331,7 @@ function renderDevMarketPage69(){
       scene.traverse(function(o){
         if (o.isAmbientLight) o.intensity = 0.22;
         if (o.isDirectionalLight) o.intensity = 0.1;
+        if (o.isHemisphereLight) o.intensity = 0.08; /* .79 W1-3: the fill is a DirectionalLight, so the branch above already dims it to 0.1; only the hemisphere needs its own branch. */
       });
       if (scene.background && scene.background.setHex) scene.background.setHex(0x05060d);
       scene.fog = new THREE.Fog(0x05060d, 6, bright ? 58 : 46);
@@ -38112,6 +39007,8 @@ function renderDevMarketPage69(){
       scene.children.forEach(function(c){
         if (c.isAmbientLight && !BB.amb) BB.amb = c;
         if (c.isDirectionalLight && !BB.sunL) BB.sunL = c;
+        if (c.userData && c.userData.hemi79) BB.hemi79 = c; /* .79 W1-3 */
+        if (c.userData && c.userData.fill79) BB.fill79 = c; /* .79 W1-3 */
       });
       BB.sunMesh = new THREE.Mesh(new THREE.SphereGeometry(3.2, 14, 10), new THREE.MeshBasicMaterial({ color: 0xffd94d }));
       scene.add(BB.sunMesh);
@@ -39397,6 +40294,8 @@ function renderDevMarketPage69(){
       if (P.scene.background && P.scene.background.isColor) P.scene.background.copy(BB_SKY_TMP);
       if (P.scene.fog) P.scene.fog.color.copy(BB_SKY_TMP);
       if (BB.amb) BB.amb.intensity = 0.34 + day * 0.41;
+      if (BB.hemi79) BB.hemi79.intensity = 0.05 + 0.3 * day; /* .79 W1-3: day 0.35 -> night 0.05 */
+      if (BB.fill79) BB.fill79.intensity = 0.03 + 0.22 * day; /* .79 W1-3: day 0.25 -> night 0.03 */
       if (BB.sunL){
         BB.sunL.intensity = 0.12 + day * 0.55;
         if (sy > -8) BB.sunL.position.set(sx * 0.4, Math.max(14, sy * 0.5), 20);
@@ -47059,7 +47958,36 @@ function renderDevMarketPage69(){
     var MSG_SEEDED = false;  /* first chat-list snapshot only seeds — no unread for old history */
     var BOT_CHATS = {};      /* botUid -> [{ mine, text, at }] */
     var BOT_CHAT_META = {};  /* botUid -> { lastMessage, lastAt } */
-    var BOT_UNREAD = {};     /* botUid -> unread count (this session) */
+    var BOT_UNREAD = {};     /* botUid -> unread count (persisted per account on this device — see saveBotChats78) */
+    /* .79 W0 B4: practice-bot chats (maya/leo/zara/tom) have no accounts, so
+       they can never live in Firestore `chats` — but they must not live only
+       in memory either: closeMessages() wiped them on every sign-out, so a
+       whole thread vanished even though Messages promises chats are saved.
+       Persist bot threads per account in localStorage (same try/catch
+       pattern as the guest save); real chats are untouched — they already
+       reload from Firestore via attachChatListeners. */
+    var BOT_CHATS_KEY78 = "blox_bot_chats78_";
+    function saveBotChats78(){
+      if (!S.user || !S.user.uid) return;
+      try {
+        var chats = {};
+        Object.keys(BOT_CHATS || {}).forEach(function(uid){
+          chats[uid] = (BOT_CHATS[uid] || []).slice(-100);
+        });
+        localStorage.setItem(BOT_CHATS_KEY78 + S.user.uid, JSON.stringify({ chats: chats, meta: BOT_CHAT_META || {}, unread: BOT_UNREAD || {} }));
+      } catch(e){}
+    }
+    function loadBotChats78(uid){
+      if (!uid) return;
+      try {
+        var raw = localStorage.getItem(BOT_CHATS_KEY78 + uid);
+        if (!raw) return;
+        var d = JSON.parse(raw) || {};
+        if (d.chats && typeof d.chats === "object") BOT_CHATS = d.chats;
+        if (d.meta && typeof d.meta === "object") BOT_CHAT_META = d.meta;
+        if (d.unread && typeof d.unread === "object") BOT_UNREAD = d.unread;
+      } catch(e){}
+    }
     var DM_BOT_LINES = [
       "hii! what's up?", "omg hi!! are you joining my game later?", "lol that's awesome 😄",
       "i just beat lava leap again, it never gets old", "race you in coin rush?? loser builds the snacks",
@@ -47097,6 +48025,7 @@ function renderDevMarketPage69(){
     }
     function attachChatListeners(myUid){
       CHATS = []; MSG_UNREAD = {}; MSG_PREV_LAST = {}; MSG_LAST_SENT = {}; MSG_SEEDED = false;
+      loadBotChats78(myUid); /* .79 W0 B4: restore this account's bot threads after the reset — keyed by uid, so the previous account's threads can never leak in. */
       if (!FB.ok) return;
       listeners.push(FB.db.collection("chats").where("participants", "array-contains", myUid).onSnapshot(function(snap){
         if (!S.user || S.user.uid !== myUid) return;
@@ -47133,6 +48062,7 @@ function renderDevMarketPage69(){
       }, function(){}));
     }
     function closeMessages(){
+      saveBotChats78(); /* .79 W0 B4: persist bot threads BEFORE the wipe below — this is the line that used to destroy them on sign-out. */
       if (threadUnsub){ try { threadUnsub(); } catch(e){} threadUnsub = null; }
       threadChatId = null;
       OPEN_CHAT = null; OPEN_MSGS = [];
@@ -47261,6 +48191,7 @@ function renderDevMarketPage69(){
         if (!BOT_CHATS[otherUid]) BOT_CHATS[otherUid] = [];
         BOT_CHATS[otherUid].push({ mine: true, text: text, at: Date.now() });
         BOT_CHAT_META[otherUid] = { lastMessage: text, lastAt: Date.now() };
+        saveBotChats78(); /* .79 W0 B4: a sent bot DM must survive sign-out, not just this tab. */
         renderMessages();
         setTimeout(function(){
           if (!S.user) return;
@@ -47269,13 +48200,23 @@ function renderDevMarketPage69(){
           if (!botChatOK54(bot42)) return; /* .54 W1: DM replies share the 10s/3s chat gate. */
           botChatNote54(bot42);
           var line = DM_BOT_LINES[Math.floor(Math.random() * DM_BOT_LINES.length)];
-          BOT_CHATS[otherUid].push({ mine: false, text: line, at: Date.now() });
-          BOT_CHAT_META[otherUid] = { lastMessage: line, lastAt: Date.now() };
+          var replyAt78 = Date.now();
+          BOT_CHATS[otherUid].push({ mine: false, text: line, at: replyAt78 });
+          BOT_CHAT_META[otherUid] = { lastMessage: line, lastAt: replyAt78 };
           var looking = OPEN_CHAT && OPEN_CHAT.otherUid === otherUid && $("view-messages").classList.contains("active");
           if (!looking){
             BOT_UNREAD[otherUid] = (BOT_UNREAD[otherUid] || 0) + 1;
             toast("💬 " + chatOtherName(otherUid) + " replied to your message");
+            /* .79 W0 B5: a bot reply is an incoming DM — derive the same
+               new_message notification the real-DM listener derives, so it
+               lands in the Inbox list + badge (before: toast only). The key
+               embeds the reply timestamp, so each reply notifies exactly
+               once; an open thread and my own sends never reach here, and
+               writeNotify70 no-ops for guests and honours the messages pref. */
+            writeNotify70("dm", otherUid + "_" + replyAt78, "new_message", "New message from " + chatOtherName(otherUid),
+              chatOtherName(otherUid) + ": " + String(line).slice(0, 80), "messages", chatIdFor(S.user.uid, otherUid));
           }
+          saveBotChats78(); /* .79 W0 B4: persist the reply too */
           if ($("view-messages").classList.contains("active")) renderMessages();
         }, 900 + Math.random() * 900);
         return;
@@ -47848,6 +48789,25 @@ function renderDevMarketPage69(){
         bar.appendChild(b);
       });
       host.appendChild(bar);
+      /* .79 W6: Dismiss all — one button for every open report, count in
+         the label, disabled when none are open. Rendered here, inside
+         renderAdmReports70, which only ever runs from the owner-gated
+         Admin panel (openAdmin returns early for non-owners; the Admin
+         button itself is hidden unless the signed-in user is the owner),
+         so non-admins never see it. The count is of ALL open reports in
+         the cached queue, whatever filter tab is showing; it refreshes
+         on every render (filter change, load, and after each dismiss,
+         when admMarkReport78 reloads the queue). */
+      var openCount79 = ADM70.reports.filter(function(r){ return (r.data.status || "open") === "open"; }).length;
+      var disBar79 = document.createElement("div");
+      disBar79.style.cssText = "display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.4rem";
+      var disBtn79 = document.createElement("button");
+      disBtn79.type = "button"; disBtn79.id = "admDismissAll79"; disBtn79.className = "btn sm btn-red";
+      disBtn79.textContent = "Dismiss all (" + openCount79 + ")";
+      disBtn79.disabled = (openCount79 === 0);
+      disBtn79.addEventListener("click", function(){ admDismissAllReports79(); });
+      disBar79.appendChild(disBtn79);
+      host.appendChild(disBar79);
       var shown = ADM70.reports.filter(function(r){
         var st = r.data.status || "open";
         return ADM70.reportFilter === "all" || st === ADM70.reportFilter;
@@ -47951,6 +48911,63 @@ function renderDevMarketPage69(){
          point). The rules' owner delete stays as an unused cleanup
          fallback. */
       admMarkReport78(id, admReportData78(id), "dismissed", "Dismissed — no action taken");
+    }
+    /* .79 W6: Dismiss all — entry point for the button renderAdmReports70
+       adds (W6-1). Snapshots the open reports FIRST, then asks through
+       the page's own confirm modal (confirmAction, .24 — the sandboxed
+       page has no browser-native confirm/alert/prompt anywhere). Cancel,
+       No, or clicking the backdrop just closes the modal: confirmAction's
+       callback never runs, so nothing is written and every report stays
+       open. The confirmed batch runs in admDismissAllConfirmed79 (W6-3).
+       Admin-only twice over: the button only renders inside the
+       owner-gated Admin panel, and this function re-checks isOwnerUid. */
+    function admDismissAllReports79(){
+      if (!S.user || !isOwnerUid(S.user.uid)) return;
+      if (!FB.ok){ admSay("Online data couldn't load — check your connection.", true); return; }
+      var open79 = ADM70.reports.filter(function(r){ return (r.data.status || "open") === "open"; }).map(function(r){ return { id: r.id, data: r.data }; });
+      if (!open79.length){ admSay("There are no open reports to dismiss.", true); return; }
+      ADM70.confirmReport = null; ADM70.confirmReportAct = null; /* clear any stale per-row two-tap confirm so the re-render after the batch is clean */
+      confirmAction("Dismiss all " + open79.length + (open79.length === 1 ? " report?" : " reports?"),
+        "Dismiss all " + open79.length + (open79.length === 1 ? " open report" : " open reports") + "? Each one stays on record as dismissed — nothing is deleted.",
+        "Dismiss all",
+        function(){ admDismissAllConfirmed79(open79); });
+    }
+    /* .79 W6: the confirmed batch — runs the SAME per-report dismiss the
+       single-dismiss button uses, admMarkReport78(id, data, "dismissed",
+       …), one report at a time, in order, waiting for each write before
+       starting the next (no duplicated write logic, no parallel writes).
+       Each success logs its own report.dismiss entry (inside
+       admMarkReport78, one per report — the .78 §11 design, not one
+       batch entry) and reloads the queue, so the button count falls as
+       the batch proceeds. FAILURE BEHAVIOR: on the FIRST refused write
+       the batch stops immediately — the remaining reports are never
+       attempted and stay open, and nothing is ever deleted. If nothing
+       had been dismissed yet, admMarkReport78's own honest refusal is
+       left standing untouched (W6-4); if some already landed, a
+       partial-progress summary says so, reusing the same rules
+       sentence. The snapshot is {id, data} pairs taken before the
+       confirm, so the per-report reloads mid-batch cannot disturb it. */
+    function admDismissAllConfirmed79(list79){
+      var total79 = list79.length, done79 = 0;
+      function stopped79(){
+        if (done79 === 0){ admLoadReports70(); return; }
+        var left79 = total79 - done79;
+        admSay("⚠️ Dismissed " + done79 + " of " + total79 + " reports — the database refused the next update. The reports rules currently forbid updates; the drafted owner status-update exception has to be published before statuses stick. The remaining " + left79 + " report" + (left79 === 1 ? " is" : "s are") + " still open; nothing was deleted.", true);
+        admLoadReports70();
+      }
+      function step79(i){
+        if (i >= list79.length){
+          admSay("✓ Dismissed all " + total79 + (total79 === 1 ? " report." : " reports."));
+          admLoadReports70();
+          return;
+        }
+        admSay("Working… dismissing report " + (i + 1) + " of " + total79 + "…");
+        admMarkReport78(list79[i].id, list79[i].data, "dismissed", "Dismissed — no action taken").then(function(ok){
+          if (ok){ done79++; step79(i + 1); }
+          else stopped79();
+        }, function(){ stopped79(); });
+      }
+      step79(0);
     }
     /* .78 §11: act on an open report with the existing Admin tools —
        content removal reuses admRemoveGame36 / admRemoveItem36 (which
@@ -48309,8 +49326,8 @@ function renderDevMarketPage69(){
               loginAs(u0);
               toast("📶 You're offline — showing your profile saved on this device. Changes will sync when you're back online.");
               bootDone = true;
-            } else { show("auth"); bootDone = true; }
-          }).catch(function(){ if (!bootDone){ show("auth"); bootDone = true; } });
+            } else { show("auth"); var ae79 = $("authErr"); if (ae79) ae79.textContent = "Couldn't load your profile — check your connection, then try signing in again."; bootDone = true; }
+          }).catch(function(){ if (!bootDone){ show("auth"); var ae79 = $("authErr"); if (ae79) ae79.textContent = "Couldn't load your profile — check your connection, then try signing in again."; bootDone = true; } });
         });
       });
     } else {
