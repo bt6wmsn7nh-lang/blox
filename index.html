@@ -1294,7 +1294,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.80</p>
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.81</p>
         </div>
       </div>
     </section>
@@ -2197,7 +2197,7 @@
       <div id="notifyHost70"></div>
     </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.80</span></footer>
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.81</span></footer>
     </div>
 
     <!-- ======================= EDITOR ======================= -->
@@ -2714,6 +2714,31 @@
             <div class="scoreboard" id="gardenBoard"></div>
           </div>
           <div class="arena-msg" id="gardenMsg" hidden></div>
+        </div>
+        <div id="pizzaHud" hidden>
+          <div class="egg-hud">
+            <div class="egg-stats">
+              <span>💵 Tips <b id="pizzaTips">0</b></span>
+              <span>💼 Job <b id="pizzaJob">—</b></span>
+              <span id="pizzaClock">🕗 Day 1, 8:00</span>
+              <span id="pizzaEvent"></span>
+            </div>
+            <div class="egg-stats">
+              <span>📦 Stock <b id="pizzaStock">—</b></span>
+              <span>🚗 Deliveries <b id="pizzaDeliveries">0</b></span>
+              <span>📋 Orders <b id="pizzaOrders">0</b></span>
+            </div>
+            <div class="egg-btns">
+              <button class="btn btn-green sm" type="button" data-ptab="jobs">💼 Jobs</button>
+              <button class="btn sm" type="button" data-ptab="house">🏠 House</button>
+              <button class="btn sm" type="button" data-ptab="shop">🛒 Shop</button>
+              <button class="btn sm" type="button" data-ptab="manager">👔 Manager</button>
+            </div>
+            <div class="dad-prompt" id="pizzaPrompt" hidden></div>
+            <div class="dad-jobs" id="pizzaPanel" hidden></div>
+            <div class="scoreboard" id="pizzaBoard"></div>
+          </div>
+          <div class="arena-msg" id="pizzaMsg" hidden></div>
         </div>
         <div class="chatbox" id="chatBox">
           <button class="chat-hide-btn" id="btnChatHide" type="button" aria-label="Hide chat">✕</button>
@@ -3337,7 +3362,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.80"; /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
+    window.BLOX_VERSION = "2026-11-30.81"; /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
        .49 Dad fixes (from the .47 live play-test): the staircase is unmissable now (red-carpet steps, handrail, runner rug, glowing newel, floating STAIRS sign), the laundry doorway is widened to 2.8 with the washer + dryer facing it, and the camera raises over furniture / fades occluders / only hides the avatar inside-the-head close instead of filling the screen with wall.
        .49 99 Nights fixes: bot rescues are paced (player finds a site first, or one bot rescue per day from day 2), rescued children's tags say HOME SAFE, holding E by a pine chops it down (with the chop prompt + progress), chop power respects axe/class again, owls are repelled by firelight, and the 99 Nights byline reads BLOX on the card and the detail page alike.
        .49 Blade Ball fixes (from the .48 live play-test): the block window is widened and a block pressed while the ball closes in stays live until it arrives (deflect verified end-to-end), the Block READY pill is a real clickable button on desktop, a player elimination no longer ends the round — in Solo Practice the round ends there and the eliminated player returns to the lobby instead of auto-starting the next round; the winner is named in chat + banner with +10 Coins to the winning player/team.
@@ -7710,7 +7735,8 @@
       { id:"bladeball", name:"Blade Ball", author:"jeffloftin11", createdAt: Date.UTC(2026,11,1), updatedAt: Date.UTC(2026,11,1), build:buildBladeBall, plays:0, likes:358, goal:"Be the last one standing — block the ball!", mode:"bladeball", desc:"A fast-paced dodgeball-style PvP, Blox style — based on the Roblox game by Wiggity. A homing ball hunts the arena: when it turns RED with a warning aura, it's coming for YOU. Press E, F or click (or tap ⚔️ BLOCK) at the right moment to block — your sword deflects the ball toward wherever you're facing, and it gets FASTER with every block. Miss, and you're out: the ball resets from the centre. Last player — or last team — standing wins +10 Coins! Solo Practice is just you vs the ball — block 10 times to win. Pick your mode (Classic free-for-all, Two Teams or Four Teams) and one ability per round: Dash, Freeze, Pull or Force Field. Your equipped sword skin is the blade in your hand. Coins ring the arena at +5 each." },
       { id:"99-nights", name:"99 Nights in the Forest", author:"BLOX", createdAt: Date.UTC(2026,11,1), updatedAt: Date.UTC(2026,11,1), build:build99Nights, plays:0, likes:342, goal:"Survive 99 nights — or rescue all four missing children!", mode:"nights", desc:"A co-op survival horror, Blox style! You and the practice bots are stranded in a dark forest with one campfire between you and the night. By day: chop pines, gather wood, food and scrap, hunt bunnies, craft axes, spears, traps and walls, and search the cave, the old cabin, the cultist camp and the mushroom clearing for the four missing children — Milo, Poppy, Finn and Wren. By night: keep the fire fed or The Deer — tall, antlered, red-eyed — comes out of the trees, with cultist raids, wolves and swooping owls behind it. Every child you bring home cuts 25 nights off the 99. Survive to night 99 or rescue all four to win +10 Coins… then keep playing past 99 if you dare. Pick your class: Hunter, Lumberjack or Medic. Based on the Roblox game by Grandma's Favourite Games." },
       { id:"growagarden", name:"Grow a Garden", author:"jeffloftin11", createdAt: Date.UTC(2026,11,1), updatedAt: Date.UTC(2026,11,1), build:buildGrowGarden, plays:0, likes:0, goal:"Grow a legendary garden — finish 5 quests to become Master Gardener!", mode:"garden", musicTheme:"calm", desc:"A cozy farming game, Blox style! Plant seeds in your own garden plots, water them, and watch them grow — rain, snow and rainbows can mutate your crops into Wet, Frozen, Golden or Rainbow versions worth up to 10x more. Sell your harvest for Sheckles, buy more plots, seeds, gear and pet eggs, hatch a Bunny, Cat or Dog to help you farm, and finish quests — plus a weekly seasonal event. Your crops keep growing while you are away, so come back to a ripe garden! Real players share the map: visit the stalls, chat, and show off your garden." },
-      { id:"hush", name:"HUSH [Zombie Extraction]", author:"BLOX", createdAt: Date.UTC(2026,11,3), updatedAt: Date.UTC(2026,11,3), build:buildHush69, plays:0, likes:0, goal:"Loot the zone and extract before the 6:00 timer runs out!", mode:"hush", desc:"They are blind. They hunt by sound. Deploy solo or with a 3-bot squad into Stillwater, The Hollow or Kestrel Field on Normal, Hard or Nightmare — loot gold crates against a 6-minute timer and extract at the green flare. Crouch to move silent; sprinting, gunfire and cars draw every Listener in the street. Drive cars, run over infected, pull off silent knife takedowns, and keep your secure container safe — die, and your backpack is gone. Extract to win +10 Coins!" }
+      { id:"hush", name:"HUSH [Zombie Extraction]", author:"BLOX", createdAt: Date.UTC(2026,11,3), updatedAt: Date.UTC(2026,11,3), build:buildHush69, plays:0, likes:0, goal:"Loot the zone and extract before the 6:00 timer runs out!", mode:"hush", desc:"They are blind. They hunt by sound. Deploy solo or with a 3-bot squad into Stillwater, The Hollow or Kestrel Field on Normal, Hard or Nightmare — loot gold crates against a 6-minute timer and extract at the green flare. Crouch to move silent; sprinting, gunfire and cars draw every Listener in the street. Drive cars, run over infected, pull off silent knife takedowns, and keep your secure container safe — die, and your backpack is gone. Extract to win +10 Coins!" },
+      { id:"pizza-place", name:"Work at a Pizza Place", author:"BLOX", createdAt: Date.UTC(2026,11,4), updatedAt: Date.UTC(2026,11,4), build:buildPizzaPlace, plays:0, likes:0, goal:"Work all six jobs and buy the Pizza Palace!", mode:"pizza", musicTheme:"upbeat", desc:"The Roblox classic by Dued1 (2007/2008), Blox style! Team up at the Pizza Place: take orders at the counter, cook pizzas at the topping stations and ovens, box them up, and deliver them to houses 1–12 all over town to earn Tips. Restock supplies at the depot, drive the scooter, car or supplier truck, and spend your Tips on house upgrades — from your starter home all the way up to the Pizza Palace — plus furniture, gear and vehicles. Party on Party Island, poke around The Dump, and work your way to Employee of the Day. Buy the Pizza Palace to win +10 Coins!" }
     ];
         /* .26: the 50 games added in .25 were deleted at Jeffery's request
        (Nov 30, 2026) — their defs, maps, card art, passes, badges and
@@ -7719,7 +7745,8 @@
        .47: 99 Nights in the Forest joins as the 18th built-in game.
        .48: Blade Ball joins as the 19th built-in game.
        .52: Grow a Garden joins as the 20th built-in game.
-       .69: HUSH [Zombie Extraction] joins as the 21st built-in game. */
+       .69: HUSH [Zombie Extraction] joins as the 21st built-in game.
+       .81: Work at a Pizza Place joins as the 22nd built-in game. */
     /* .69 W0: HUSH [Zombie Extraction] — ported from the standalone build
        (~/workspace/your_files/hush-zombie-extraction/hush-zombie-extraction.html).
        EVERYTHING lives under HUSH69 (one IIFE, one top-level var) so no HUSH
@@ -10794,7 +10821,7 @@
     function hushStart69(game, opts){
       opts = opts || {};
       hideToast();
-      ["arenaHud","mmHud","disasterHud","eggHud","eggPanel","tycoonHud","tycPanel","towerHud","bloxHud","bloxPanel","rpgHud","rivalsHud","brainrotHud","horrorHud","dadHud","nightsHud","bladeHud","gardenHud","gardenPanel","hushHud"].forEach(function(id){
+      ["arenaHud","mmHud","disasterHud","eggHud","eggPanel","tycoonHud","tycPanel","towerHud","bloxHud","bloxPanel","rpgHud","rivalsHud","brainrotHud","horrorHud","dadHud","nightsHud","bladeHud","gardenHud","gardenPanel","pizzaHud","pizzaPanel","hushHud"].forEach(function(id){
         var el = document.getElementById(id);
         if (el) el.hidden = true;
       });
@@ -11011,6 +11038,15 @@
       if (kind==="user-candy") return '<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">' + sky +
         '<rect y="140" width="320" height="60" fill="#f2a7c3"/><circle cx="60" cy="110" r="28" fill="#e56bb1"/><circle cx="60" cy="110" r="17" fill="#fff"/><circle cx="60" cy="110" r="8" fill="#e56bb1"/><circle cx="258" cy="104" r="24" fill="#39c2e8"/><circle cx="258" cy="104" r="14" fill="#fff"/><circle cx="258" cy="104" r="6" fill="#39c2e8"/>' +
         '<rect x="146" y="60" width="12" height="84" fill="#fff"/><g fill="#e5484d"><rect x="146" y="66" width="12" height="10"/><rect x="146" y="90" width="12" height="10"/><rect x="146" y="114" width="12" height="10"/></g><circle cx="152" cy="52" r="17" fill="#f5b301"/></svg>';
+      if (kind==="pizza-place") return '<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">' + sky +
+        '<circle cx="282" cy="34" r="18" fill="#ffe89a"/>' +
+        '<rect y="150" width="320" height="50" fill="#7ec850"/><rect y="168" width="320" height="14" fill="#434a57"/>' +
+        '<rect x="52" y="86" width="118" height="66" fill="#f2e3c6"/><polygon points="42,88 111,44 180,88" fill="#c0392b"/>' +
+        '<rect x="100" y="116" width="22" height="36" fill="#f5b301"/><rect x="66" y="100" width="20" height="18" fill="#bfe6f5"/><rect x="138" y="100" width="20" height="18" fill="#bfe6f5"/>' +
+        '<circle cx="216" cy="118" r="34" fill="#f5b301"/><circle cx="216" cy="118" r="26" fill="#f2780c"/><g fill="#c0392b"><circle cx="204" cy="108" r="5"/><circle cx="228" cy="110" r="5"/><circle cx="216" cy="128" r="5"/><circle cx="206" cy="126" r="4"/><circle cx="226" cy="126" r="4"/></g>' +
+        '<rect x="196" y="118" width="86" height="24" rx="8" fill="#0b7fd4"/><rect x="216" y="102" width="40" height="18" rx="6" fill="#bfe6f5"/>' +
+        '<circle cx="216" cy="144" r="9" fill="#17181d"/><circle cx="262" cy="144" r="9" fill="#17181d"/>' +
+        '<rect x="24" y="112" width="7" height="40" fill="#7a4a21"/><circle cx="27" cy="98" r="20" fill="#3f9e4d"/></svg>';
       if (kind==="hush") return '<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">' + sky + '<rect y="140" width="320" height="60" fill="#1a2416"/><circle cx="258" cy="52" r="26" fill="#7bc47a" opacity="0.85"/><circle cx="258" cy="52" r="14" fill="#c9f5c2"/><rect x="40" y="150" width="26" height="26" fill="#e8b33a"/><rect x="76" y="158" width="22" height="18" fill="#e8b33a"/><rect x="180" y="152" width="24" height="24" fill="#e8b33a"/><circle cx="120" cy="120" r="10" fill="#e8b33a"/><circle cx="200" cy="100" r="12" fill="#c0392b"/><circle cx="90" cy="80" r="11" fill="#6b7c4f"/><rect x="20" y="170" width="280" height="6" fill="#2e3626"/></svg>';
       return '<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">' + sky +
         '<rect y="140" width="320" height="60" fill="#7ec850"/><rect x="120" y="84" width="80" height="58" fill="#e8dcc3"/><rect x="108" y="70" width="104" height="16" fill="#93272d"/><rect x="150" y="106" width="20" height="36" fill="#7a4a21"/></svg>';
@@ -11067,7 +11103,7 @@
         lastDailyDay:"", dailyStreak:0, lastClaim66:"", /* .62 W3: daily visit streak; .66 W1: lastClaim66 is the last UTC claim date ("YYYY-MM-DD", "" = never claimed) */
         following:[], /* .52 A2: UIDs I follow — followers are DERIVED (fetchFollowers52), not stored */
         inventory48:["inv-knife","inv-axe"], hotbar48:["combat_knife","battle_axe"],
-        stealEgg: defaultStealEgg(), bloxburg: defaultBloxburg(), garden: defaultGarden(), playing:null, sfxOn:true, musicOn:true, toolbox:[],
+        stealEgg: defaultStealEgg(), bloxburg: defaultBloxburg(), garden: defaultGarden(), pizza: defaultPizza(), playing:null, sfxOn:true, musicOn:true, toolbox:[],
         bio:"", msgFrom:"everyone", friendReqFrom:"everyone", theme70:"light",
         lang78:"en", textSize78:"normal", reduceMotion78:false, highContrast78:false, /* .78 §14: UI language + accessibility prefs */
         notifPrefs70:{ friendRequests:true, tradeOffers:true, dailyReward:true, events:true, achievements:true }
@@ -11285,6 +11321,28 @@
       if (!bb.friends || typeof bb.friends !== "object") bb.friends = {};
       if (!bb.talkDay || typeof bb.talkDay !== "object") bb.talkDay = {};
       if (typeof bb.schoolDay !== "number") bb.schoolDay = 0;
+      /* Work at a Pizza Place save state (.81 W7): Tips / house / furniture /
+         vehicles / gear / job stats / stock / day / clock — same pattern as Bloxburg */
+      if (!u.pizza || typeof u.pizza !== "object") u.pizza = defaultPizza();
+      var pza = u.pizza, dpz = defaultPizza();
+      if (typeof pza.tips !== "number" || pza.tips < 0) pza.tips = 0;
+      if (typeof pza.lifetime !== "number" || pza.lifetime < 0) pza.lifetime = 0;
+      if (typeof pza.deliveries !== "number" || pza.deliveries < 0) pza.deliveries = 0;
+      if (PZ_HOUSE_TIERS81.indexOf(pza.house) < 0) pza.house = "starter";
+      if (!Array.isArray(pza.build)) pza.build = [];
+      if (!Array.isArray(pza.decor)) pza.decor = [];
+      if (!Array.isArray(pza.vehicles)) pza.vehicles = [];
+      if (typeof pza.vehicle !== "string") pza.vehicle = "";
+      if (!Array.isArray(pza.gear)) pza.gear = [];
+      if (typeof pza.job !== "string") pza.job = "";
+      if (!pza.jobStats || typeof pza.jobStats !== "object") pza.jobStats = dpz.jobStats;
+      Object.keys(dpz.jobStats).forEach(function(j){ if (typeof pza.jobStats[j] !== "number" || pza.jobStats[j] < 0) pza.jobStats[j] = 0; });
+      if (typeof pza.eotd !== "number" || pza.eotd < 0) pza.eotd = 0;
+      if (typeof pza.bonusesGiven !== "number" || pza.bonusesGiven < 0) pza.bonusesGiven = 0;
+      if (!pza.stock || typeof pza.stock !== "object") pza.stock = dpz.stock;
+      Object.keys(dpz.stock).forEach(function(k){ if (typeof pza.stock[k] !== "number" || pza.stock[k] < 0) pza.stock[k] = 0; });
+      if (typeof pza.day !== "number" || pza.day < 1) pza.day = 1;
+      if (typeof pza.clock !== "number" || pza.clock < 0 || pza.clock >= 24) pza.clock = 8;
       /* Grow a Garden save state (.52): Sheckles / plots / seeds / gear /
          pets / basket / quests / plot crops — same pattern as Bloxburg */
       if (!u.garden || typeof u.garden !== "object") u.garden = defaultGarden();
@@ -11397,7 +11455,7 @@
         limitedSalesCredited67: Array.isArray(u.limitedSalesCredited67) ? u.limitedSalesCredited67.slice(-100) : [], /* .67 W3: credited resale-sale ids (mirrors creditedSales slice(-100)) */
         devSalesCredited68: Array.isArray(u.devSalesCredited68) ? u.devSalesCredited68.slice(-100) : [], /* .68 W2: credited dev-sale ids (mirrors limitedSalesCredited67 slice(-100)) */
         following: (u.following || []).slice(0, 1000), /* .52 A2: followers NOT persisted — derived via fetchFollowers52 */
-        stealEgg: u.stealEgg || null, bloxburg: u.bloxburg || null, garden: u.garden || null, hush69: u.hush69 || null, sfxOn: u.sfxOn !== false, musicOn: u.musicOn !== false, /* .70 W3: musicOn was never persisted — the toggle reset to On on every reload */
+        stealEgg: u.stealEgg || null, bloxburg: u.bloxburg || null, garden: u.garden || null, pizza: u.pizza || null, hush69: u.hush69 || null, sfxOn: u.sfxOn !== false, musicOn: u.musicOn !== false, /* .70 W3: musicOn was never persisted — the toggle reset to On on every reload */
         bio: typeof u.bio === "string" ? u.bio.slice(0, 140) : "", msgFrom: u.msgFrom || "everyone", friendReqFrom: u.friendReqFrom || "everyone", theme70: u.theme70 || "light",
         lang78: u.lang78 === "es" ? "es" : "en", textSize78: u.textSize78 === "large" ? "large" : "normal", reduceMotion78: !!u.reduceMotion78, highContrast78: !!u.highContrast78, /* .78 §14 */
         notifPrefs70: u.notifPrefs70 || { friendRequests:true, tradeOffers:true, dailyReward:true, events:true, achievements:true },
@@ -11481,6 +11539,7 @@
       if (data.stealEgg && typeof data.stealEgg === "object") u.stealEgg = data.stealEgg;
       if (data.bloxburg && typeof data.bloxburg === "object") u.bloxburg = data.bloxburg;
       if (data.garden && typeof data.garden === "object") u.garden = data.garden;
+      if (data.pizza && typeof data.pizza === "object") u.pizza = data.pizza; /* .81 W7 */
       if (data.hush69 && typeof data.hush69 === "object") u.hush69 = data.hush69;
       if (Array.isArray(data.toolbox)) u.toolbox = data.toolbox;
       if (typeof data.sfxOn === "boolean") u.sfxOn = data.sfxOn;
@@ -17407,6 +17466,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
         if (JSON.stringify(u.stealEgg) === JSON.stringify(defaultStealEgg()) && JSON.stringify(g.stealEgg) !== JSON.stringify(defaultStealEgg())) u.stealEgg = g.stealEgg;
         mergeHush69(u, g, opts71);
         u.garden = gardenMerge(u.garden, g.garden); /* .52: Sheckles keep the best, seeds add, gear/pets union, fuller garden wins */
+        u.pizza = pizzaMerge(u.pizza, g.pizza); /* .81 W7: best Tips, union of owned house/furniture/vehicles/gear, max of counters — never mints (see pizzaMerge) */
       } catch(e){}
       /* .29: a merged save can carry passes for the 50 deleted games (the
          union above re-adds them) — they come off again here, before
@@ -18161,6 +18221,14 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
         { id:"ghost", icon:"👻", name:"Ghost", desc:"Extract 3 times." },
         { id:"wheelman", icon:"🚗", name:"Wheelman", desc:"Run over 5 infected in a car." },
         { id:"silent", icon:"🔪", name:"Silent Hunter", desc:"Take down 15 infected with the knife." }
+      ],
+      "pizza-place": [
+        { id:"first-delivery", icon:"🛵", name:"First Delivery", desc:"Deliver a pizza to a numbered house for the first time." },
+        { id:"deliveries-25", icon:"🏠", name:"25 Deliveries", desc:"Complete 25 pizza deliveries." },
+        { id:"employee-of-the-day", icon:"🏅", name:"Employee of the Day", desc:"Name an Employee of the Day as Manager." },
+        { id:"palace-owner", icon:"🏰", name:"Palace Owner", desc:"Buy the Pizza Palace and beat Work at a Pizza Place." },
+        { id:"supplier-pro", icon:"🚚", name:"Supplier Pro", desc:"Complete 10 supply restock runs." },
+        { id:"generous-manager", icon:"⭐", name:"Generous Manager", desc:"Award 5 bonuses as Manager." }
       ]
     };
         /* .26: the .25 games' badges were deleted with the games. */
@@ -18562,7 +18630,8 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       "bladeball": "When the ball turns RED it's coming for you — press E, F or click to block it toward where you're facing. It gets faster every block. Last one standing wins. Pick a mode and one ability on the game page first.",
       "99-nights": "By day: chop wood, gather food, craft gear and rescue the four missing children. By night: keep the campfire fed or The Deer comes out. Survive to night 99 or rescue all four to win. Pick a class first.",
       "growagarden": "Plant seeds in your plots, water them, and sell the harvest for Sheckles. Rain, snow and rainbows can mutate crops worth up to 10x. Finish 5 quests to become Master Gardener.",
-      "hush": "Loot gold crates and extract at the green flare before the 6:00 timer runs out. The infected are blind and hunt by sound — crouch to move silent. E loots and enters cars, V knife, Q medkit, C crouch. Die and your backpack is gone."
+      "hush": "Loot gold crates and extract at the green flare before the 6:00 timer runs out. The infected are blind and hunt by sound — crouch to move silent. E loots and enters cars, V knife, Q medkit, C crouch. Die and your backpack is gone.",
+      "pizza-place": "Pick a job in the Jobs tab — Cashier takes orders at the counter (E), Cook adds toppings then bakes in the ovens (E), Boxer boxes finished pizzas (E), Delivery drives a boxed pizza to its numbered house (E at the door), Supplier hauls supply boxes from the depot, Manager awards bonuses. Press E within 3.5 studs at every station. Tips buy house upgrades, furniture, gear and vehicles. Buy the Pizza Palace to win."
     };
     var GENERIC_HOWTO78 = "Move with WASD, jump with Space, and look around with the mouse — the arrow keys turn the camera too. Grab coins for +5 Coins each and reach the finish pad to win +10 Coins. This game's creator hasn't written their own how-to yet, so hit Play and explore!";
     function howtoFor78(game){
@@ -24466,8 +24535,8 @@ function renderDevMarketPage69(){
     bindTouchHold48($("btnJump"), function(){ keys["Space"] = true; }, function(){ keys["Space"] = false; });
     bindTouchHold48($("btnSprint"), function(){ keys["ShiftLeft"] = true; }, function(){ keys["ShiftLeft"] = false; });
     bindTouchHold48($("btnAct"),
-      function(){ keys["KeyE"] = true; if (P && !P.paused && P.blade) bladeBlock(); if (P && P.dad){ P.dad.actHeld = true; P.dad.actTap46 = true; } if (P && P.nights){ P.nights.actHeld = true; P.nights.actTap = true; } },
-      function(){ keys["KeyE"] = false; if (P && P.dad) P.dad.actHeld = false; if (P && P.nights) P.nights.actHeld = false; });
+      function(){ keys["KeyE"] = true; if (P && !P.paused && P.blade) bladeBlock(); if (P && P.dad){ P.dad.actHeld = true; P.dad.actTap46 = true; } if (P && P.nights){ P.nights.actHeld = true; P.nights.actTap = true; } if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } },
+      function(){ keys["KeyE"] = false; if (P && P.dad) P.dad.actHeld = false; if (P && P.nights) P.nights.actHeld = false; if (P && P.pizza) P.pizza.actHeld = false; });
     bindTouchHold48($("btnGear"), function(){ if (P && !P.paused) useGear(); }, function(){});
     bindTouchHold48($("btnShoot"), function(){ if (P && P.arena && !P.paused){ P.arena.firing = true; if (P.arena.cool <= 0) tryShoot(); } }, function(){ if (P && P.arena) P.arena.firing = false; });
     bindTouchHold48($("btnAttack"), function(){ if (P && P.mm && !P.paused){ P.mm.firing = true; mmAttack(); } }, function(){ if (P && P.mm) P.mm.firing = false; });
@@ -29422,6 +29491,16 @@ function renderDevMarketPage69(){
           var carInner80 = HUSH71.buildCarMesh(p.color || "#e5484d");
           carInner80.position.y = -p.sy / 2;
           carInner80.scale.set(p.sx / 2.2, p.sy / 1.6, p.sz / 4.4);
+          /* .81 W0-A B7: buildCarMesh71's wheels ARE in the group, but they sit almost flush with the black base slab (outer face 1.23 vs slab half-width 1.125 — 0.1 proud) in the same near-black, so in the editor and in play the car reads as three stacked boxes with no wheels. The wheels are the only CylinderGeometry meshes in the group (carBox71 builds boxes), so push each one out, grow it a touch, and give it a light hubcap — still buildCarMesh71's own wheel meshes, just visible. */
+          var wheels81 = [];
+          carInner80.children.forEach(function(c81){ if (c81.geometry && c81.geometry.type === "CylinderGeometry") wheels81.push(c81); });
+          wheels81.forEach(function(wm81){
+            var sgn81 = wm81.position.x < 0 ? -1 : 1;
+            wm81.position.x = sgn81 * 1.25; wm81.position.y = 0.5;
+            wm81.scale.set(1.14, 1, 1.14); /* radius 0.44 -> ~0.5 (local Y is the axle, so the 0.3 width is untouched); bottom stays at inner y 0 = ground */
+            var hub81 = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.06, 14), new THREE.MeshLambertMaterial({ color: "#c7ccd4" }));
+            hub81.rotation.z = Math.PI / 2; hub81.position.set(sgn81 * 1.43, 0.5, wm81.position.z); carInner80.add(hub81);
+          });
           mesh.add(carInner80);
         } else {
           mesh.add(new THREE.Mesh(new THREE.BoxGeometry(p.sx, p.sy, p.sz), partMaterial(p)));
@@ -29459,12 +29538,22 @@ function renderDevMarketPage69(){
         var dFace = dec.face || "front";
         var dSize = Math.max(0.2, Math.min(1, Number(dec.size) || 0.7));
         var dOx = Number(dec.ox) || 0, dOy = Number(dec.oy) || 0;
+        /* .81 W0-B4: a car part's mesh sticks out past its own box — buildCarMesh71
+           (scale 1) reaches 0.12 studs past the front/back faces (headlights/
+           taillights at z ±2.32 vs the 4.4-long box's ±2.2), 0.13 past the sides
+           (wheel outer faces at x ±1.23 vs ±1.1) and 0.095 past the top (cabin
+           top 0.895 vs 0.8). The old flat 0.06 offset left the decal plane INSIDE
+           that geometry, so a front-face Star on a truck showed only a sliver.
+           Cars get a bigger outward offset on ALL six faces, scaled with the
+           part so a resized car stays clear (0.20 at default size, clearing the
+           worst 0.13 protrusion by 0.07); every other part keeps 0.06. */
+        var dOff81 = (p.behavior === "car" || p.type === "car") ? 0.06 + 0.14 * Math.max(1, p.sx / 2.2, p.sy / 1.6, p.sz / 4.4) : 0.06; /* .81 fix81 B4: partMesh builds the car mesh on p.type === "car", so the offset must key on type too — a type-car part without behavior got the protruding mesh (to 2.32) with the flat 0.06 offset (the .80 sliver, back). Same (type || behavior) shape as the W0-B5 car-kind label. */
         var pw = p.sx, ph = p.sy, dpx = 0, dpy = 0, dpz = 0, drx = 0, dry = 0;
-        if (dFace === "top"){ pw = p.sx; ph = p.sz; dpy = p.sy / 2 + 0.06; drx = -Math.PI / 2; dpx = dOx; dpz = -dOy; }
-        else if (dFace === "back"){ dpz = -p.sz / 2 - 0.06; dry = Math.PI; dpx = -dOx; dpy = dOy; }
-        else if (dFace === "left"){ pw = p.sz; ph = p.sy; dpx = -p.sx / 2 - 0.06; dry = -Math.PI / 2; dpz = -dOx; dpy = dOy; }
-        else if (dFace === "right"){ pw = p.sz; ph = p.sy; dpx = p.sx / 2 + 0.06; dry = Math.PI / 2; dpz = dOx; dpy = dOy; }
-        else { dpz = p.sz / 2 + 0.06; dpx = dOx; dpy = dOy; }
+        if (dFace === "top"){ pw = p.sx; ph = p.sz; dpy = p.sy / 2 + dOff81; drx = -Math.PI / 2; dpx = dOx; dpz = -dOy; }
+        else if (dFace === "back"){ dpz = -p.sz / 2 - dOff81; dry = Math.PI; dpx = -dOx; dpy = dOy; }
+        else if (dFace === "left"){ pw = p.sz; ph = p.sy; dpx = -p.sx / 2 - dOff81; dry = -Math.PI / 2; dpz = -dOx; dpy = dOy; }
+        else if (dFace === "right"){ pw = p.sz; ph = p.sy; dpx = p.sx / 2 + dOff81; dry = Math.PI / 2; dpz = dOx; dpy = dOy; }
+        else { dpz = p.sz / 2 + dOff81; dpx = dOx; dpy = dOy; }
         var dmat = new THREE.MeshBasicMaterial({ map: decalFaceTexture(dec), transparent: true });
         var dpl = new THREE.Mesh(new THREE.PlaneGeometry(pw * dSize, ph * dSize), dmat);
         dpl.position.set(dpx, dpy, dpz);
@@ -29745,6 +29834,7 @@ function renderDevMarketPage69(){
         yaw: Math.PI, pitch: 0.32, faceYaw: Math.PI, camDist: 10.5,
         arena: null, gunMesh: null, fpGun: null, arenaSpawns: null, egg: null, mm: null, disaster: null, tycoon: null, tower: null, bloxburg: null,
         rpg: null, rivals: null, brainrot: null, obby26: null, dad: null, nights: null, blade: null, garden: null, hush71: null, /* .71 W2: P.hush71 slot — set by initHush71, cleared by cleanupHush71 */
+        pizza: null, /* .81 W1: P.pizza slot — set by initPizzaPlace, cleared by cleanupPizzaPlace */
         serverId: srvId, serverIndex: srvIdx, joinedFriend: opts.joinedFriend || null,
         quality78: qSpec78, fxCap78: qSpec78.fxCap, /* .78 §7B: the quality spec this session launched with + its live-effects cap */
         diffMult78: (game.difficulty78 === "easy" ? 0.75 : game.difficulty78 === "hard" ? 1.3 : 1), /* .78 §7B: owner difficulty — wandering-bot pace (built-ins have no difficulty78: normal) */
@@ -29806,6 +29896,8 @@ function renderDevMarketPage69(){
       $("nightsHud").hidden = game.mode !== "nights";
       $("bladeHud").hidden = game.mode !== "bladeball"; /* .48 */
       $("gardenHud").hidden = game.mode !== "garden"; /* .52 */
+      var pzHud81 = $("pizzaHud"); if (pzHud81) pzHud81.hidden = game.mode !== "pizza"; /* .81 W1: guarded — the div is added to the page HTML by the coordinator (see PATCH-pzb.md); a missing div must never throw here. */
+      var pzPan81 = $("pizzaPanel"); if (pzPan81) pzPan81.hidden = true; /* .81 W1: the pizza panel starts closed every game */
       var hh71 = $("hushHud"); if (hh71) hh71.hidden = game.mode !== "hush"; /* .71 W2: raid HUD shell (W5 fills it); guarded — a missing div must never throw here. */
       $("hushHud").hidden = game.mode !== "hush"; /* .71 W5: HUSH raid HUD (health/ammo/timer/noise/credits/minimap/dwell) */
       $("gardenPanel").hidden = true; /* .52: the garden shop panel starts closed every game */
@@ -29885,6 +29977,11 @@ function renderDevMarketPage69(){
         initGarden(scene, avatar, bots);
         chatSys("🌻 Grow a Garden! Plant seeds in your plots (press E), water them, and harvest when they are ripe — then sell your crops at the 💰 stand for Sheckles.");
         chatSys("🌦️ Weather can mutate your crops: Wet ×2, Golden ×5, Frozen ×5, Rainbow ×10! Your crops keep growing while you are away. Finish 5 quests to become Master Gardener (+10 Coins)!");
+      }
+      if (game.mode === "pizza"){
+        initPizzaPlace(scene, avatar, bots);
+        chatSys("🍕 Work at a Pizza Place! Your restaurant is the big red-roofed building up north — spawn is at its front door. The bots are your coworkers and your customers.");
+        chatSys("💼 Open Jobs and pick work — Cashier, Cook, Pizza Boxer, Delivery, Supplier or Manager. Earn 💵 Tips, then spend them in 🏠 House, 🛒 Shop and 👔 Manager. Deliver to houses 1–12 and buy the Pizza Palace to win +10 Coins!");
       }
       if (game.mode === "hush"){
         initHush71(scene, avatar, bots);
@@ -29999,16 +30096,30 @@ function renderDevMarketPage69(){
       if (!P || !car || P.studioDriving) return false;
       if (typeof car.y !== "number") car.y = P.py;
       if (typeof car.speed !== "number") car.speed = 0;
-      car.speed = 0;
+      car.speed = 0; car.blocked = false; /* .81 W0-A B1: entry resets the car's driver state — a blocked latch left over from before the exit must never make a freshly entered car refuse to drive */
       P.studioDriving = car;
       P.px = car.x; P.pz = car.z; P.py = car.y; P.vy = 0; P.faceYaw = car.a;
       if (car.mesh){ car.mesh.position.set(car.x, car.y + (car.part.sy || 1.6) / 2, car.z); car.mesh.rotation.y = car.a; } /* .80: mesh Group origin is the part CENTER (partMesh tail), car.y is GROUND — position at center height or the wheels sink */
       toast("🚗 Driving! WASD to drive");
       return true;
     }
+    function studioSpotBlockers(x, z, y){
+      /* .81 W0-A B3: how many solid parts a player-sized AABB at (x, y, z) overlaps. Same skips as HUSH71.carFreeSpot71, but a count — so the exit can pick the least-blocked side spot instead of the car roof. */
+      if (!P || !P.colliders) return 0;
+      var n81 = 0;
+      for (var i = 0; i < P.colliders.length; i++){
+        var p = P.colliders[i];
+        if (p.behavior === "coin" || p.behavior === "checkpoint" || p.behavior === "finish") continue;
+        if (p.canCollide === false) continue;
+        if (aabbHit(x, y, z, p)) n81++;
+      }
+      return n81;
+    }
     function exitStudioCar(){
       if (!P || !P.studioDriving) return false;
       var car = P.studioDriving;
+      car.blocked = false; car.speed = 0; /* .81 W0-A B1: the car's driver state is fully cleared on exit — a blocked latch / leftover speed must never survive into the next entry (the .80 play-test's post-respawn car would not drive) */
+      if (P){ P._studioCarETap = false; try { P._studioCarEPrev = !!keys["KeyE"]; } catch(e){ P._studioCarEPrev = false; } } /* .81 W0-A B1: drop any stale latched E tap (it must not re-enter the car the instant the next tick runs); _studioCarEPrev stays honest to the key's current state so a held E does not re-trigger */
       var fx = Math.sin(car.a), fz = Math.cos(car.a);
       var rx = Math.cos(car.a), rz = -Math.sin(car.a);
       var ED = (typeof HUSH71 !== "undefined" && HUSH71.CAR_EXIT_D71) || 2.8;
@@ -30018,12 +30129,14 @@ function renderDevMarketPage69(){
         { x: car.x + fx * 3.6, z: car.z + fz * 3.6 },
         { x: car.x - fx * 3.6, z: car.z - fz * 3.6 }
       ];
-      var spot = null;
+      var spot = null, bestSpot81 = null, bestN81 = Infinity;
       var freeFn = (typeof HUSH71 !== "undefined" && typeof HUSH71.carFreeSpot71 === "function") ? HUSH71.carFreeSpot71 : null;
       for (var i = 0; i < spots.length; i++){
         if (!freeFn || freeFn(spots[i].x, spots[i].z, car.y)){ spot = spots[i]; break; }
+        var n81 = studioSpotBlockers(spots[i].x, spots[i].z, car.y);
+        if (n81 < bestN81){ bestN81 = n81; bestSpot81 = spots[i]; }
       }
-      if (!spot) spot = { x: car.x, z: car.z }; /* nowhere free — step out in place rather than inside a wall (exitCar71 pattern) */
+      if (!spot) spot = bestSpot81 || spots[0]; /* .81 W0-A B3: NEVER the car centre — that spot IS the roof. The least-blocked SIDE spot instead (even if all four are hemmed in); spots[0] if the free-spot test itself is unavailable */
       P.studioDriving = null;
       P.px = spot.x; P.pz = spot.z; P.py = car.y; P.vy = 0;
       setStudioPrompt("");
@@ -30038,6 +30151,59 @@ function renderDevMarketPage69(){
       else if (code === "KeyS") car.speed = Math.max(car.speed - 3, -((typeof HUSH71 !== "undefined" && HUSH71.CAR_MAX_REV71) || 8));
       else return false;
       return true;
+    }
+    function studioCarStepTop(x, z, a, y){
+      /* .81 W0-A B2: the highest top among the solid parts the car's rect would hit at (x, z) — the lip the car is nosing into. Same skips and SAT test as HUSH71.carHitsWall71 (rotation-aware via partExtents; half-extents 1.15/2.35 are CAR_HALF_W71/CAR_HALF_L71, base line ~7107 — not exported, so cited here); null when nothing blocks. Studio-side only — HUSH71 internals untouched. */
+      if (!P || !P.colliders) return null;
+      var fx = Math.sin(a), fz = Math.cos(a);
+      var rx = Math.cos(a), rz = -Math.sin(a);
+      var axes = [[fx, fz], [rx, rz], [1, 0], [0, 1]];
+      var top81 = null;
+      for (var i = 0; i < P.colliders.length; i++){
+        var p = P.colliders[i];
+        if (p.behavior === "coin" || p.behavior === "checkpoint" || p.behavior === "finish") continue;
+        if (p.canCollide === false) continue;
+        var pTop = p.y + p.sy / 2, pBot = p.y - p.sy / 2;
+        if (pTop <= y + 0.05 || pBot >= y + 1.5) continue;
+        var ex = partExtents(p);
+        var dx = x - p.x, dz = z - p.z, hit = true;
+        for (var k = 0; k < 4; k++){
+          var ax = axes[k][0], az = axes[k][1];
+          var cProj = Math.abs(dx * ax + dz * az);
+          var cRad = 1.15 * Math.abs(rx * ax + rz * az) + 2.35 * Math.abs(fx * ax + fz * az);
+          var bRad = ex.hx * Math.abs(ax) + ex.hz * Math.abs(az);
+          if (cProj > cRad + bRad){ hit = false; break; }
+        }
+        if (hit && (top81 == null || pTop > top81)) top81 = pTop;
+      }
+      return top81;
+    }
+    function studioCarGroundY(x, z, a, y){
+      /* .81 W0-A B2: the highest solid top under the car's footprint that the car could stand on (top at or just below the car's current ground). Same SAT overlap as studioCarStepTop; null when nothing supports the car (off the baseplate edge — car.y is left alone, so .80 off-edge behaviour is unchanged). */
+      if (!P || !P.colliders) return null;
+      var fx = Math.sin(a), fz = Math.cos(a);
+      var rx = Math.cos(a), rz = -Math.sin(a);
+      var axes = [[fx, fz], [rx, rz], [1, 0], [0, 1]];
+      var top81 = null;
+      for (var i = 0; i < P.colliders.length; i++){
+        var p = P.colliders[i];
+        if (p.behavior === "coin" || p.behavior === "checkpoint" || p.behavior === "finish") continue;
+        if (p.canCollide === false) continue;
+        var pTop = p.y + p.sy / 2, pBot = p.y - p.sy / 2;
+        if (pTop > y + 0.05) continue; /* above the car's ground — a wall or lip, not support */
+        if (pBot >= y + 1.5) continue;
+        var ex = partExtents(p);
+        var dx = x - p.x, dz = z - p.z, hit = true;
+        for (var k = 0; k < 4; k++){
+          var ax = axes[k][0], az = axes[k][1];
+          var cProj = Math.abs(dx * ax + dz * az);
+          var cRad = 1.15 * Math.abs(rx * ax + rz * az) + 2.35 * Math.abs(fx * ax + fz * az);
+          var bRad = ex.hx * Math.abs(ax) + ex.hz * Math.abs(az);
+          if (cProj > cRad + bRad){ hit = false; break; }
+        }
+        if (hit && (top81 == null || pTop > top81)) top81 = pTop;
+      }
+      return top81;
     }
     function tickStudioCars(dt){
       if (!P || !P.studioCars || !P.studioCars.length) return;
@@ -30099,11 +30265,19 @@ function renderDevMarketPage69(){
       var nx = car.x + dx, nz = car.z + dz, moved = false;
       if (!HUSH71.carHitsWall71(nx, nz, car.a, car.y)){ car.x = nx; car.z = nz; moved = true; }
       else {
-        if (Math.abs(dx) > 1e-9 && !HUSH71.carHitsWall71(car.x + dx, car.z, car.a, car.y)){ car.x = car.x + dx; moved = true; }
-        if (Math.abs(dz) > 1e-9 && !HUSH71.carHitsWall71(car.x, car.z + dz, car.a, car.y)){ car.z = car.z + dz; moved = true; }
+        /* .81 W0-A B2: step-up — if everything blocking the move is a low lip (its top within 0.6 studs above the car's ground), lift the car onto it and retry the move at the new height. A real wall on (or behind) the lip still blocks at the new height, so walls stay unclimbable. */
+        var stepTop81 = studioCarStepTop(nx, nz, car.a, car.y);
+        if (stepTop81 != null && stepTop81 > car.y && stepTop81 - car.y <= 0.6 && !HUSH71.carHitsWall71(nx, nz, car.a, stepTop81)){ car.y = stepTop81; car.x = nx; car.z = nz; moved = true; }
+        else {
+          if (Math.abs(dx) > 1e-9 && !HUSH71.carHitsWall71(car.x + dx, car.z, car.a, car.y)){ car.x = car.x + dx; moved = true; }
+          if (Math.abs(dz) > 1e-9 && !HUSH71.carHitsWall71(car.x, car.z + dz, car.a, car.y)){ car.z = car.z + dz; moved = true; }
+        }
       }
       if (moved) car.blocked = false;
       else { car.speed = 0; car.blocked = true; } /* fully blocked — stop dead, never wedge */
+      /* .81 W0-A B2: ground-following — after the move, settle the car onto the highest solid top under its footprint (the slab it just climbed, or the baseplate it rolled back down to). Only settles within 1 stud of the current height, and never when nothing supports the car (off the baseplate edge) — so .80 off-edge behaviour is unchanged. */
+      var gy81 = studioCarGroundY(car.x, car.z, car.a, car.y);
+      if (gy81 != null && gy81 !== car.y && gy81 >= car.y - 1.0) car.y = gy81;
       /* NO HUSH map clamp here (Studio places have no fixed bounds — driving
          off the baseplate edge falls + respawns like walking off). NO engine
          noise, NO run-over, NO HUSH69.gear read: base stats always. */
@@ -32401,10 +32575,11 @@ function renderDevMarketPage69(){
       }
       /* .77 P9: clamp the player inside the HUSH map (130x95) — the boundary walls have colliders, but exitCar71 can drop the player past them and moveAxis's push-out then shoves them further out; without this the player walks off the map edge into the void. Gated on P.hush71 (moveAxis is shared — other games have larger maps). Runs every moveAxis call, incl. the per-frame gravity moveAxis("y"), so it self-heals. */
       if (P.hush71){ P.px = Math.max(0.39, Math.min(129.61, P.px)); P.pz = Math.max(0.39, Math.min(94.61, P.pz)); }
+      if (P.pizza){ P.px = Math.max(-74.61, Math.min(74.61, P.px)); P.pz = Math.max(-84.61, Math.min(84.61, P.pz)); } /* .81 W2: clamp the player inside the pizza map (150x170, centred on 0,0) — same .77 P9 pattern as HUSH, gated on P.pizza (moveAxis is shared). Runs every moveAxis call, incl. the per-frame gravity moveAxis("y"), so it self-heals. */
     }
     function doRespawn(force){
       if (!P) return;
-      if (P.studioDriving){ try { exitStudioCar(); } catch(e){} P.studioDriving = null; setStudioPrompt(""); } /* .80: respawning while driving — exit first, car stays parked where it is; the teleport below then respawns on foot. Placed at the top so it covers the Safety Net saves too (they return before the teleport). */
+      if (P.studioDriving){ var _rc81 = P.studioDriving; try { exitStudioCar(); } catch(e){} if (_rc81){ _rc81.blocked = false; _rc81.speed = 0; } P.studioDriving = null; P._studioCarETap = false; setStudioPrompt(""); } /* .80: respawning while driving — exit first, car stays parked where it is; the teleport below then respawns on foot. Placed at the top so it covers the Safety Net saves too (they return before the teleport). .81 W0-A B1: the car's blocked/speed and the stale E latch are cleared here too, so a throw inside exitStudioCar can never leave a ghost driver behind. */
       P.falls = (P.falls || 0) + 1;
       if (P.respawnWait > 0) return;
       /* Tower of Hell's Safety Net pass: once per round, a fall puts you
@@ -32446,6 +32621,7 @@ function renderDevMarketPage69(){
       var rt = (!force && P.game && P.game.respawnTime) || 0;
       if (rt > 0){ P.respawnWait = rt; chatSys("⏳ Respawning in " + Math.ceil(rt) + "…"); return; }
       P.px = P.respawn.x; P.py = P.respawn.y; P.pz = P.respawn.z; P.vy = 0; P.won = false;
+      if (typeof PZ !== "undefined" && PZ && PZ.driving  ) { PZ.driving = false; } /* .81 PZ-C (B1): respawn clears the pizza driver state so the car is re-enterable; do NOT call pzParkVehicle here - it would move P back beside the car after the respawn teleport */
     }
     function onWin(){
       if (P.tower){ towerReachTop(); return; } /* Tower of Hell pays per round, not per first finish */
@@ -32529,6 +32705,7 @@ function renderDevMarketPage69(){
         if (P.hush71 && P.hush71.player && P.hush71.player.inCar){ f = 0; s = 0; } /* .71 W2: driving — W6's tickCars moves the car; the on-foot controller must not also move P. */
         if (P.hush71 && P.hush71.driving){ f = 0; s = 0; } /* .71 W6: driving — WASD belongs to the car controller; on-foot movement suppressed (mx/mz lines untouched) */
         if (P.studioDriving){ f = 0; s = 0; } /* .80: Studio driving — WASD belongs to tickStudioCars; on-foot movement suppressed (mx/mz lines untouched) */
+        if (typeof PZ !== "undefined" && PZ && PZ.driving){ f = 0; s = 0; } /* .81 PZ-C: pizza driving — WASD belongs to PZ.updateVehicles; mx/mz lines untouched */
         var len = Math.hypot(f, s); if (len > 1){ f/=len; s/=len; }
         var sprint = !typing && (keys["ShiftLeft"] || keys["ShiftRight"]);
         P.sprintNow = sprint;
@@ -32541,6 +32718,7 @@ function renderDevMarketPage69(){
         if (P.egg) speed = eggWalkSpeed() * (sprint ? 1.45 : 1);
         if (P.tycoon) speed = tycoonWalkSpeed() * (sprint ? 1.45 : 1);
         if (P.bloxburg) speed = bloxWalkSpeed() * (sprint ? 1.35 : 1);
+        if (P.pizza) speed = pzWalkSpeed() * (sprint ? 1.35 : 1);
         if (P.brainrot){
           if (!P.test && hasPass("steal-a-brainrot", "swift-feet")) speed *= 1.2; /* Swift Feet pass */
           if (P.brainrot.carrying) speed *= 0.82; /* hauling a brainrot overhead slows you down — that's the risk */
@@ -32604,7 +32782,7 @@ function renderDevMarketPage69(){
         if (!P.test && P.time - (P.badgeT || 0) > 2){ P.badgeT = P.time; checkPlayBadges(); }
         /* bots */
         P.bots.forEach(function(b){
-          if (P.egg || P.mm || P.disaster || P.tycoon || P.tower || P.bloxburg || P.brainrot || P.horror || P.dad || P.nights || P.blade) return; /* Steal an Egg, Murder Mystery, Natural Disaster, Super Hero Tycoon, Tower of Hell, Bloxburg, Steal a Brainrot, Haunted Escape, Impress Your Dad and 99 Nights drive their own bots — Rivals bots wander here like Arena bots, and updateRivals handles their shooting */
+          if (P.egg || P.mm || P.disaster || P.tycoon || P.tower || P.bloxburg || P.brainrot || P.horror || P.dad || P.nights || P.blade || P.pizza) return; /* Steal an Egg, Murder Mystery, Natural Disaster, Super Hero Tycoon, Tower of Hell, Bloxburg, Steal a Brainrot, Haunted Escape, Impress Your Dad, 99 Nights and Pizza Place (.81 PZ-D) drive their own bots — Rivals bots wander here like Arena bots, and updateRivals handles their shooting */
           b.wait -= dt;
           var dx = b.tx - b.x, dz = b.tz - b.z, dist = Math.hypot(dx, dz);
           var spd = 0;
@@ -32652,6 +32830,8 @@ function renderDevMarketPage69(){
       if (P.nights && !P.paused) update99Nights(dt);
       if (P.blade && !P.paused) updateBladeBall(dt); /* .48 */
       if (P.garden && !P.paused) updateGarden(dt); /* .52 */
+      if (P.pizza && !P.paused) pzPizzaTick81(dt); /* .81 PZ-D: bots + events tick (updatePizzaPlace itself is PZ-B's, already wired) */
+      if (P.pizza && !P.paused) updatePizzaPlace(dt); /* .81 W1 */
       if (P.hush71 && !P.paused) HUSH71.tick(dt); /* .71 W2: master raid tick — calls tickPlayer/tickSquad/tickZombies/tickCombat/tickLoot/tickCars/tickNoise/tickHud in order (each typeof-guarded inside tick). */
       if (P.obby26 && !P.paused) obby26Tick(dt);
       if (MP) mpTick(dt);
@@ -38839,11 +39019,14 @@ function renderDevMarketPage69(){
       if (P.obby26) obby26Cleanup();
       if (P.blade) cleanupBladeBall(); /* .48 */
       if (P.garden) cleanupGarden(); /* .52 */
+      if (P.pizza) cleanupPizzaPlace(); /* .81 W1 */
       if (P.hush71) cleanupHush71(); /* .71 W2: HUSH raid teardown (E1) — deactivates HUSH69, hides hushHud, clears P.hush71. */
       P.renderer.dispose();
       $("arenaHud").hidden = true;
       $("bladeHud").hidden = true; /* .48 */
       $("gardenHud").hidden = true; /* .52 */
+      var pzHud81l = $("pizzaHud"); if (pzHud81l) pzHud81l.hidden = true; /* .81 W1: pizza HUD must not leak into the next game */
+      var pzPan81l = $("pizzaPanel"); if (pzPan81l) pzPan81l.hidden = true; /* .81 W1 */
       var hh71l = $("hushHud"); if (hh71l) hh71l.hidden = true; /* .71 W2: raid HUD must not leak into the next game. */
       $("hushHud").hidden = true; /* .71 W5: HUSH raid HUD must not leak into the next game */
       setStudioPrompt(""); /* .80: Studio car prompt must not leak into the next game */
@@ -38881,6 +39064,729 @@ function renderDevMarketPage69(){
        the town's pads (a low need halves your pay). The Dream Mansion
        Makeover finishes your home and wins the game for +10 Coins. */
     var BB = null; /* active Bloxburg session (also P.bloxburg) */
+    /* ================= .81 PZ-C: Work at a Pizza Place — jobs + money (W3/W4) ================= */
+    /* PZ is the pizza session object (module var, same object as P.pizza).
+       PZ-B (initPizzaPlace) creates the session object; pzAttach(PZ)
+       attaches the PZ-C methods to it at init (R8) and lazily on first tick —
+       after all top-level code has run. Tables are guarded so a re-run /
+       PZ-B definition never wipes them. */
+    /* NO game pass for pizza-place (brief W4 stretch, SKIPPED FOR CAUSE):
+       DELETED_50_IDS (base line 8218) already contains "pizza-place" and
+       pruneDeletedGamePasses deletes u.gamePasses["pizza-place"] on profile
+       load — a pizza pass would be silently pruned from every profile. */
+    var PZ = (typeof PZ !== "undefined" && PZ) ? PZ : null;
+    var PZ_JOBS = (typeof PZ_JOBS !== "undefined" && PZ_JOBS && PZ_JOBS.length) ? PZ_JOBS : [
+      { id:"cashier", name:"Cashier", icon:"🧾", place:"Front counter + drive-thru", pay:5, desc:"Take orders at the counter or the drive-thru window. +5 Tips per order taken." },
+      { id:"cook", name:"Cook", icon:"🍕", place:"Kitchen", pay:8, desc:"Sauce, cheese, topping at the topping stations, then bake in the oven. +8 Tips per pizza out of the oven." },
+      { id:"boxer", name:"Pizza Boxer", icon:"📦", place:"Boxing counter", pay:5, desc:"Box finished pizzas for the delivery shelf. +5 Tips per box." },
+      { id:"delivery", name:"Delivery Driver", icon:"🛵", place:"All over town", pay:15, desc:"Take a boxed pizza to a numbered house. 15 / 25 / 40 Tips by distance, plus a +2 team bonus." },
+      { id:"supplier", name:"Supplier", icon:"🚚", place:"Supply depot (west)", pay:12, desc:"Truck supply boxes from the depot to the supply room. +12 Tips per run + 4 per box." },
+      { id:"manager", name:"Manager", icon:"⭐", place:"Manager office", pay:10, desc:"Award bonuses and name an Employee of the Day from the Manager tab. +10 Tips per bonus given." }
+    ];
+    var PZ_HOUSE_TIERS = (typeof PZ_HOUSE_TIERS !== "undefined" && PZ_HOUSE_TIERS && PZ_HOUSE_TIERS.length) ? PZ_HOUSE_TIERS : [
+      { id:"starter", name:"Starter House", price:0, desc:"Your little starter home on the south plot. Already yours." },
+      { id:"cottage", name:"Cozy Cottage", price:600, desc:"A porch, a proper roof and room to breathe." },
+      { id:"family", name:"Family Home", price:1500, desc:"An extra room and a bigger garden." },
+      { id:"suburban", name:"Suburban House", price:3000, desc:"A garage, a garden wall and a proper driveway." },
+      { id:"palace", name:"Pizza Palace", price:6000, desc:"Columns, a gold door and your own fountain. Buying this WINS Work at a Pizza Place (+10 Coins, once)." }
+    ];
+    var PZ_HOUSES = (typeof PZ_HOUSES !== "undefined" && PZ_HOUSES && PZ_HOUSES.length) ? PZ_HOUSES : [
+      { n:1, x:-60, z:-18 }, { n:2, x:-40, z:-18 }, { n:3, x:-20, z:-18 },
+      { n:4, x:20, z:-18 }, { n:5, x:40, z:-18 }, { n:6, x:60, z:-18 },
+      { n:7, x:-60, z:18 }, { n:8, x:-40, z:18 }, { n:9, x:-20, z:18 },
+      { n:10, x:20, z:18 }, { n:11, x:40, z:18 }, { n:12, x:60, z:18 }
+    ];
+    /* PZ-B defines PZ_HOUSES_MAP (the map's numbered houses). If it has not
+       (yet) run, fall back to PZ_HOUSES — same 12 houses as PZ-B (PZ_HOUSES_MAP); payouts derived from distance (pzHousePay). */
+    function pzHouses(){ try { if (typeof PZ_HOUSES_MAP !== "undefined" && PZ_HOUSES_MAP && PZ_HOUSES_MAP.length) return PZ_HOUSES_MAP; } catch(e){} return PZ_HOUSES; }
+    /* PZ-B's PZ_HOUSES_MAP carries only {n,x,z} — payout is by distance
+       from the restaurant (0,-58): <50 studs near 15, <70 mid 25, else far 40. */
+    function pzHouseDist(h){ return Math.hypot((h.x || 0) - 0, (h.z || 0) - (-58)); }
+    function pzHousePay(h){ var d = pzHouseDist(h); return d < 50 ? 15 : (d < 70 ? 25 : 40); }
+    function pzHouseTier(h){ var d = pzHouseDist(h); return d < 50 ? "near" : (d < 70 ? "mid" : "far"); }
+    var PZ_DECOR = (typeof PZ_DECOR !== "undefined" && PZ_DECOR && PZ_DECOR.length) ? PZ_DECOR : [
+      { id:"rug", name:"Pizza Rug", price:40, desc:"A big round rug shaped like a pepperoni pizza." },
+      { id:"dining", name:"Dining Table Set", price:150, desc:"A table with four chairs for pizza night." },
+      { id:"sofa", name:"Comfy Sofa", price:180, desc:"A big soft sofa for the living room." },
+      { id:"arcade", name:"Arcade Machine", price:300, desc:"A glowing arcade cabinet — pure nostalgia." },
+      { id:"tv", name:"Big TV", price:350, desc:"A huge TV for the living-room wall." },
+      { id:"gaming", name:"Gaming Setup", price:450, desc:"A desk, a glowing monitor and a proper gamer chair." },
+      { id:"trophy", name:"Pizza Trophy Shelf", price:500, desc:"A shelf for your pizza trophies. The fanciest thing in the house." },
+      { id:"lamp", name:"Pizza Lamp", price:90, desc:"Warm light, pizza-shaped shade." },
+      { id:"plant", name:"Potted Plant", price:60, desc:"A cheerful plant for the front-room corner." },
+      { id:"poster", name:"Pizza Poster", price:120, desc:"A giant framed pizza poster for the wall." }
+    ];
+    var PZ_GEAR = (typeof PZ_GEAR !== "undefined" && PZ_GEAR && PZ_GEAR.length) ? PZ_GEAR : [
+      { id:"cap", name:"Delivery Cap", price:100, desc:"A red delivery cap. Looks fast, feels faster." },
+      { id:"chefhat", name:"Chef Hat", price:150, desc:"A tall white chef hat. The kitchen respects it." },
+      { id:"spatula", name:"Golden Spatula", price:800, desc:"Cooks 25% faster at every topping station and the boxing counter." }
+    ];
+    var PZ_VEHICLES = (typeof PZ_VEHICLES !== "undefined" && PZ_VEHICLES && PZ_VEHICLES.length) ? PZ_VEHICLES : [
+      { id:"scooter", name:"Delivery Scooter", price:500, color:"#e5484d", speed:18, desc:"Zippy little scooter for quick deliveries. Top speed 18." },
+      { id:"car", name:"Pizza Car", price:1200, color:"#f5b301", speed:20, desc:"A proper pizza car with a roof sign. Top speed 20." },
+      { id:"truck", name:"Supplier Truck", price:2000, color:"#3f9e4d", speed:17, desc:"Hauls the 3 supply boxes per run. Top speed 17." },
+      { id:"bus", name:"Party Bus", price:3500, color:"#8b4fa8", speed:19, desc:"A big purple party bus. Cosmetic — it just looks great. Top speed 19." }
+    ];
+    /* Station contract (SHARED with PZ-B's map): restaurant centre-north (0,-58),
+       spawn (0,-38). Station points sit on PZ-B map blocks: counter (0,-52),
+       toppings (-14/0/14,-62), ovens (-16/16,-68), boxing (10,-55), supply (-30,-58),
+       depot (-62,-52); the delivery shelf (16,-53) is a PZ-C marker only. If PZ-B
+       ever builds its own station meshes it must set PZ.stationsBuilt=true. E range is
+       3.5 studs everywhere; the hint radius always equals the E range (.72 F10). */
+    var PZ_STATIONS = (typeof PZ_STATIONS !== "undefined" && PZ_STATIONS && PZ_STATIONS.length) ? PZ_STATIONS : [
+      { id:"counter", kind:"counter", name:"Front Counter", icon:"🧾", x:0, z:-50, label:"🧾 Counter", hint:"E — Take an order" },
+      { id:"drivethru", kind:"drivethru", name:"Drive-Thru Window", icon:"🚗", x:21, z:-58, label:"🚗 Drive-Thru", hint:"E — Serve the drive-thru" },
+      { id:"topping1", kind:"topping", name:"Sauce Station", icon:"🍅", x:-14, z:-60, label:"🍅 Sauce", hint:"Hold E — Add sauce" },
+      { id:"topping2", kind:"topping", name:"Cheese Station", icon:"🧀", x:0, z:-60, label:"🧀 Cheese", hint:"Hold E — Add cheese" },
+      { id:"topping3", kind:"topping", name:"Topping Station", icon:"🍕", x:14, z:-60, label:"🍕 Toppings", hint:"Hold E — Add toppings" },
+      { id:"oven1", kind:"oven", name:"Oven 1", icon:"🔥", x:-16, z:-66, label:"🔥 Oven 1", hint:"E — Load / take out" },
+      { id:"oven2", kind:"oven", name:"Oven 2", icon:"🔥", x:16, z:-66, label:"🔥 Oven 2", hint:"E — Load / take out" },
+      { id:"boxing", kind:"boxing", name:"Boxing Counter", icon:"📦", x:10, z:-53, label:"📦 Boxing", hint:"Hold E — Box a pizza" },
+      { id:"shelf", kind:"shelf", name:"Delivery Shelf", icon:"🛵", x:16, z:-53, label:"🛵 Delivery Shelf", hint:"E — Take a delivery" },
+      { id:"supply", kind:"supply", name:"Supply Room", icon:"📥", x:-30, z:-56, label:"📥 Supply Room", hint:"E — Unload supply boxes" },
+      { id:"depot", kind:"depot", name:"Supply Depot", icon:"🏭", x:-62, z:-50, label:"🏭 Supply Depot", hint:"E — Load a supply box (max 3)" }
+    ];
+    var PZ_OVEN_TIME = 20; /* seconds in the oven; past 40s it burns */
+    var PZ_HOUSE_PLOT = { x: 0, z: 62 }; /* player's south-plot house */
+    function pzDefault(){
+      return { tips:0, lifetime:0, deliveries:0, house:"starter", build:[], decor:[], vehicles:[], vehicle:"", gear:[], job:"",
+        jobStats:{ cashier:0, cook:0, boxer:0, delivery:0, supplier:0, manager:0 }, eotd:0, bonusesGiven:0,
+        stock:{ dough:10, cheese:10, pepperoni:10, drinks:10 }, day:1, clock:8 };
+    }
+    function pzState(){
+      if (!S.user) return pzDefault();
+      if (typeof ensureShopFields === "function") ensureShopFields(S.user);
+      if (!S.user.pizza || typeof S.user.pizza !== "object") S.user.pizza = (typeof defaultPizza === "function") ? defaultPizza() : pzDefault();
+      return S.user.pizza;
+    }
+    function pzJobById(id){ for (var i=0;i<PZ_JOBS.length;i++) if (PZ_JOBS[i].id === id) return PZ_JOBS[i]; return null; }
+    function pzTierById(id){ for (var i=0;i<PZ_HOUSE_TIERS.length;i++) if (PZ_HOUSE_TIERS[i].id === id) return PZ_HOUSE_TIERS[i]; return null; }
+    function pzDecorById(id){ for (var i=0;i<PZ_DECOR.length;i++) if (PZ_DECOR[i].id === id) return PZ_DECOR[i]; return null; }
+    function pzGearById(id){ for (var i=0;i<PZ_GEAR.length;i++) if (PZ_GEAR[i].id === id) return PZ_GEAR[i]; return null; }
+    function pzVehicleById(id){ for (var i=0;i<PZ_VEHICLES.length;i++) if (PZ_VEHICLES[i].id === id) return PZ_VEHICLES[i]; return null; }
+    function pzStationById(id){ for (var i=0;i<PZ_STATIONS.length;i++) if (PZ_STATIONS[i].id === id) return PZ_STATIONS[i]; return null; }
+    function pzHasGear(id){ var st = pzState(); return st.gear && st.gear.indexOf(id) >= 0; }
+    function pzCookSpeed(){ return pzHasGear("spatula") ? 1.25 : 1; } /* .81 fix81 F4: the Golden Spatula 25% cook-speed factor, extracted from the inline ternary in pzUpdateJobs so it is observable (was unobservable: no PZ.cookMult/cookSpeedMult field existed) */
+    /* Event multiplier — DEFAULT implementation. PZ-D owns events and may
+       replace PZ.eventMult at init; addTips always calls it guarded with
+       fallback 1, so payouts are never blocked by the other worker. */
+    function pzEventMultDefault(){
+      var now = new Date();
+      if (now.getMinutes() < 10) return 2; /* Double Time: 2x, first 10 min of every hour, keyed to the real clock */
+      var st = null; try { st = pzState(); } catch(e){}
+      if (st && typeof st.clock === "number" && st.clock >= 20 && st.clock < 22) return 1.5; /* Neon Time: in-game night 20:00-22:00 */
+      return 1;
+    }
+    function pzEventName(){ var m = (PZ && typeof PZ.eventMult === "function") ? PZ.eventMult() : pzEventMultDefault(); return m >= 2 ? "Double Time ×2" : (m > 1 ? "Neon Time ×1.5" : "No event"); }
+    function pzMsg(text, secs){ var m = null; try { m = $("pizzaMsg"); } catch(e){} if (m){ m.textContent = text; m.hidden = false; clearTimeout(pzMsgT); pzMsgT = setTimeout(function(){ if (m) m.hidden = true; }, (secs || 2.6) * 1000); } else if (typeof toast === "function") toast(text); }
+    var pzMsgT = null;
+    /* ----- session ----- */
+    function pzNewSession(){
+      var st = pzState();
+      var s = { job: st.job || "", jobStats: st.jobStats || {}, stock: st.stock || { dough:10, cheese:10, pepperoni:10, drinks:10 },
+        orders: [], customers: [], orderSeq: 0, prepped: 0, finished: 0, boxed: 0, carrying: false, deliveryHouse: null,
+        supplyCarrying: 0, bonusesGiven: st.bonusesGiven || 0, eotdGiven: false,
+        shift: { orders:0, deliveries:0, tips:0, boxes:0, runs:0 },
+        ovens: [ { slot:0, state:"empty", t:0 }, { slot:1, state:"empty", t:0 } ],
+        cookStep: 0, holdStation: null, holdProg: 0, actHeld: false, actTap: false, eWasDown: false,
+        driving: false, carMesh: null, carId: st.vehicle || "", carPos: { x: 12.5, z: 39 },
+        stationsBuilt: false, stationMeshes: [], houseGroup: null, houseTierBuilt: "", decorMeshes: {},
+        hudT: 0, won: (S.user && S.user.beaten && !!S.user.beaten["pizza-place"]), tab: "jobs", panelOpen: false,
+        eventMult: pzEventMultDefault };
+      pzAttach(s);
+      PZ = s; if (typeof P !== "undefined" && P) P.pizza = s;
+      return s;
+    }
+    /* Attach the contract methods to a session object (created by PZ-B or by
+       pzNewSession). Idempotent — safe to call twice. */
+    function pzAttach(s){
+      if (!s || s._pzAttached) return s;
+      s._pzAttached = true;
+      pzInitState(s);
+      if (!s.addTips) s.addTips = pzAddTips; /* PZ-B owns addTips — never overwrite it */
+      if (!s.setJob) s.setJob = pzSetJob; /* PZ-B owns setJob — never overwrite it */
+      if (!s.eventMult) s.eventMult = pzEventMultDefault; /* PZ-B / PZ-D own eventMult */
+      if (!s.updateJobs) s.updateJobs = function(dt){ pzUpdateJobs(dt); };
+      if (!s.updateVehicles) s.updateVehicles = function(dt){ pzUpdateVehicles(dt); };
+      if (!s.spawnVehicle) s.spawnVehicle = function(id, x, z){ pzSpawnVehicle(id, x, z); };
+      if (!s.parkVehicle) s.parkVehicle = function(){ pzParkVehicle(); };
+      if (!s.toggleDrive) s.toggleDrive = function(){ pzToggleDrive(); };
+      if (!s.awardBonus) s.awardBonus = function(name, uid){ pzAwardBonus(name, uid); };
+      if (!s.nameEotd) s.nameEotd = function(name, uid){ pzNameEotd(name, uid); };
+      if (!s.reportPlayer) s.reportPlayer = function(uid, name){ pzReportPlayer(uid, name); };
+      return s;
+    }
+    /* Fill the session state PZ-C needs that PZ-B's literal does not
+       carry (ovens, pipeline counters, hold/drive state, decor meshes).
+       Never overwrites a field PZ-B or PZ-D already set. */
+    function pzInitState(s){
+      if (!s.orders) s.orders = []; 
+      if (!s.orderSeq && s.orderSeq !== 0) s.orderSeq = 0;
+      if (!s.prepped && s.prepped !== 0) s.prepped = 0;
+      if (!s.finished && s.finished !== 0) s.finished = 0;
+      if (!s.boxed && s.boxed !== 0) s.boxed = 0;
+      if (!s.carrying) s.carrying = false;
+      if (!s.deliveryHouse) s.deliveryHouse = null;
+      if (!s.supplyCarrying && s.supplyCarrying !== 0) s.supplyCarrying = 0;
+      if (!s.bonusesGiven && s.bonusesGiven !== 0) s.bonusesGiven = 0;
+      if (!s.eotdGiven) s.eotdGiven = false;
+      if (!s.shift) s.shift = { orders:0, deliveries:0, tips:0, boxes:0, runs:0 };
+      if (!s.ovens) s.ovens = [{ slot:0, state:"empty", t:0 }, { slot:1, state:"empty", t:0 }];
+      if (!s.cookStep && s.cookStep !== 0) s.cookStep = 0;
+      if (!s.holdStation) s.holdStation = null;
+      if (!s.holdProg && s.holdProg !== 0) s.holdProg = 0;
+      if (!s.actHeld) s.actHeld = false;
+      if (!s.actTap) s.actTap = false;
+      if (!s.eWasDown) s.eWasDown = false;
+      if (s.carId == null) s.carId = "";
+      if (!s.carPos) s.carPos = { x: 12.5, z: 39 };
+      if (!s.stationMeshes) s.stationMeshes = []; 
+      if (!s.decorMeshes) s.decorMeshes = {}; 
+      if (s.houseTierBuilt == null) s.houseTierBuilt = "";
+      if (!s.tab) s.tab = "jobs";
+      if (!s.panelOpen) s.panelOpen = false;
+      if (!s.hudT && s.hudT !== 0) s.hudT = 0;
+      return s;
+    }
+    function pzAddTips(n, why){
+      if (PZ && PZ.addTips && PZ.addTips !== pzAddTips){ var amt0 = PZ.addTips(n, why); if (PZ.shift) PZ.shift.tips += amt0; try { saveProfile(); } catch(e){} return amt0; }
+      if (!PZ || !n) return 0;
+      var mult = 1;
+      try { mult = (PZ && typeof PZ.eventMult === "function") ? PZ.eventMult() : pzEventMultDefault(); } catch(e){ mult = 1; }
+      if (!(mult > 0)) mult = 1;
+      var amt = Math.max(0, Math.round(n * mult));
+      var st = pzState();
+      st.tips = (st.tips || 0) + amt; st.lifetime = (st.lifetime || 0) + amt;
+      PZ.shift.tips += amt;
+      if (PZ){ PZ.tips = st.tips; PZ.lifetime = st.lifetime; }
+      if (typeof gameStat === "function") gameStat("pizza-place", "tips", amt);
+      if (typeof saveProfile === "function") saveProfile(); /* debounced save (PZ-D owns the blob) */
+      if (typeof refreshPizzaHud === "function") refreshPizzaHud();
+      return amt;
+    }
+    function pzSetJob(id){
+      if (!PZ) return;
+      var job = pzJobById(id); if (!job) return;
+      if (PZ.setJob && PZ.setJob !== pzSetJob) PZ.setJob(id);
+      var st = pzState();
+      PZ.job = id; st.job = id;
+      if (!st.jobStats) st.jobStats = {};
+      if (typeof st.jobStats[id] !== "number") st.jobStats[id] = 0;
+      PZ.jobStats = st.jobStats;
+      pzMsg(job.icon + " You are now the " + job.name + " — " + job.desc, 3.2);
+      if (typeof chatSys === "function") chatSys(job.icon + " " + (S.user ? S.user.name : "You") + " switched to " + job.name + ".");
+      if (typeof saveProfile === "function") saveProfile();
+      if (typeof refreshPizzaHud === "function") refreshPizzaHud();
+      if (PZ.panelOpen && typeof renderPizzaPanel === "function") renderPizzaPanel();
+    }
+    function pzBumpJob(id, n){ var st = pzState(); if (!st.jobStats) st.jobStats = {}; st.jobStats[id] = (st.jobStats[id] || 0) + (n || 1); if (PZ) PZ.jobStats = st.jobStats; }
+    function pzSyncTips(){ if (!PZ) return; var st = null; try { st = pzState(); } catch(e){} if (st){ PZ.tips = st.tips; PZ.lifetime = st.lifetime; } }
+    function pzSyncStock(){ if (!PZ || !PZ.stock) return; var st = null; try { st = pzState(); } catch(e){} if (st && st.stock){ PZ.stock.dough = st.stock.dough; PZ.stock.cheese = st.stock.cheese; PZ.stock.pepperoni = st.stock.pepperoni; PZ.stock.drinks = st.stock.drinks; } }
+    /* ----- stations (Dad shape: gold ring + depth-tested label + hint, 3.5 studs) ----- */
+    function pzEnsureStations(){
+      if (!PZ || PZ.stationsBuilt || !P || !P.scene || typeof THREE === "undefined" || typeof labelSprite !== "function") return;
+      PZ.stationMeshes = [];
+      PZ_STATIONS.forEach(function(def){
+        var grp = new THREE.Group(); grp.position.set(def.x, 0, def.z);
+        var ring = new THREE.Mesh(new THREE.RingGeometry(1.45, 1.85, 40), new THREE.MeshBasicMaterial({ color: 0xffd34d, transparent: true, opacity: 0.85, side: THREE.DoubleSide, depthWrite: false }));
+        ring.rotation.x = -Math.PI / 2; ring.position.y = 1.12; grp.add(ring);
+        var lab = labelSprite(def.label); lab.position.y = 3.2; lab.material.depthTest = true; grp.add(lab);
+        var hint = labelSprite(def.hint); hint.position.y = 2.35; hint.visible = false; hint.material.depthTest = true; grp.add(hint);
+        P.scene.add(grp);
+        PZ.stationMeshes.push({ def: def, grp: grp, hint: hint });
+      });
+      PZ.stationsBuilt = true;
+    }
+    function pzNearestStation(r){
+      if (!PZ) return null;
+      var best = null, bestD = r * r;
+      PZ_STATIONS.forEach(function(def){ var dx = P.px - def.x, dz = P.pz - def.z, d = dx * dx + dz * dz; if (d < bestD){ bestD = d; best = def; } });
+      return best;
+    }
+    function pzStationMesh(def){ if (!PZ || !PZ.stationMeshes) return null; for (var i=0;i<PZ.stationMeshes.length;i++) if (PZ.stationMeshes[i].def.id === def.id) return PZ.stationMeshes[i]; return null; }
+    /* ----- cashier ----- */
+    function pzTakeOrder(fromDriveThru){
+      if (!PZ) return;
+      var pizzas = 1 + Math.floor(Math.random() * 3), drinks = Math.floor(Math.random() * 3);
+      var cust = null;
+      if (PZ.customers && PZ.customers.length){ cust = PZ.customers.shift(); } /* PZ-D spawns customers; consume one if waiting */
+      var id = ++PZ.orderSeq;
+      PZ.orders.push({ id: id, pizzas: pizzas, drinks: drinks, cooked: 0, boxed: 0, status: "waiting", customer: cust ? (cust.name || "Customer") : "Walk-in" });
+      PZ.shift.orders++; pzBumpJob("cashier", 1);
+      var got = PZ.addTips(5, "cashier order");
+      pzMsg("🧾 Order #" + id + " taken (" + pizzas + " pizza" + (pizzas > 1 ? "s" : "") + (drinks ? ", " + drinks + " drink" + (drinks > 1 ? "s" : "") : "") + ") — +💵 " + got + " Tips. It is on YOUR kitchen board.", 3.2);
+      if (typeof chatSys === "function") chatSys("🧾 Order #" + id + " is on the kitchen board — " + pizzas + " pizza" + (pizzas > 1 ? "s" : "") + " to cook!");
+    }
+    /* ----- cook ----- */
+    function pzCookStep(station){
+      if (!PZ) return false;
+      var step = PZ.cookStep; /* 0 sauce, 1 cheese, 2 topping — one pizza per 3 steps */
+      var need = step === 0 ? "dough" : (step === 1 ? "cheese" : "pepperoni");
+      var st = pzState();
+      if (!st.stock) st.stock = { dough:10, cheese:10, pepperoni:10, drinks:10 };
+      if ((st.stock[need] || 0) <= 0){ pzMsg("⛔ Out of stock — no " + need + " left. A Supplier needs to restock from the depot!", 3); return false; }
+      st.stock[need]--;
+      pzSyncStock();
+      PZ.cookStep++;
+      if (PZ.cookStep >= 3){ PZ.cookStep = 0; PZ.prepped++; pzMsg("🍕 Pizza prepped and ready for the oven! (" + PZ.prepped + " waiting)", 2.6); }
+      else pzMsg((step === 0 ? "🍅 Sauce on!" : "🧀 Cheese on!") + " One more step to finish this pizza.", 2);
+      if (typeof refreshPizzaHud === "function") refreshPizzaHud();
+      return true;
+    }
+    function pzOvenTap(station){
+      if (!PZ) return;
+      var slot = station.id === "oven2" ? 1 : 0, ov = PZ.ovens[slot];
+      if (ov.state === "empty"){
+        if (PZ.prepped <= 0){ pzMsg("🔥 The oven is empty — prep a pizza at the topping stations first.", 2.6); return; }
+        PZ.prepped--; ov.state = "baking"; ov.t = 0;
+        pzMsg("🔥 Pizza in Oven " + (slot + 1) + " — about " + PZ_OVEN_TIME + "s. Do not leave it too long or it burns!", 2.6);
+      } else if (ov.state === "ready"){
+        ov.state = "empty"; ov.t = 0; PZ.finished++;
+        PZ.shift.orders = PZ.shift.orders; pzBumpJob("cook", 1);
+        var got = PZ.addTips(8, "cook pizza");
+        var ord = pzOldestWaitingOrder(); if (ord) ord.cooked++;
+        pzMsg("🍕 Pizza out of the oven — +💵 " + got + " Tips. It is on the boxing counter.", 2.6);
+      } else if (ov.state === "burnt"){
+        ov.state = "empty"; ov.t = 0;
+        pzMsg("🔥 That pizza burnt — it is ruined, no Tips for it. The order is still on the board: cook a fresh one. (Nothing was taken silently — the burnt pizza is gone, the ticket stays.)", 3.4);
+      } else { pzMsg("🔥 Still baking… " + Math.max(0, Math.ceil(PZ_OVEN_TIME - ov.t)) + "s left.", 1.6); }
+      if (typeof refreshPizzaHud === "function") refreshPizzaHud();
+    }
+    function pzOldestWaitingOrder(){ if (!PZ) return null; for (var i=0;i<PZ.orders.length;i++){ var o = PZ.orders[i]; if (o.cooked < o.pizzas) return o; } return null; }
+    /* ----- boxer ----- */
+    function pzBoxOne(){
+      if (!PZ) return false;
+      if (PZ.finished <= 0){ pzMsg("📦 Nothing to box — the boxing counter is empty. Cook a pizza first.", 2.4); return false; }
+      PZ.finished--; PZ.boxed++; PZ.shift.boxes++; pzBumpJob("boxer", 1);
+      var got = PZ.addTips(5, "boxer box");
+      var ord = null; for (var i=0;i<PZ.orders.length;i++){ if (PZ.orders[i].boxed < PZ.orders[i].cooked){ ord = PZ.orders[i]; break; } }
+      if (ord) ord.boxed++;
+      pzMsg("📦 Boxed! +💵 " + got + " Tips. " + PZ.boxed + " boxed pizza" + (PZ.boxed === 1 ? "" : "s") + " on the delivery shelf.", 2.4);
+      return true;
+    }
+    /* ----- delivery ----- */
+    function pzTakeDelivery(){
+      if (!PZ) return;
+      if (PZ.carrying){ pzMsg("🛵 You are already carrying a pizza — deliver it first!", 2.4); return; }
+      if (PZ.boxed <= 0){ pzMsg("🛵 The delivery shelf is empty — box a finished pizza first.", 2.4); return; }
+      var houses = pzHouses();
+      var h = houses[Math.floor(Math.random() * houses.length)];
+      PZ.boxed--; PZ.carrying = true; PZ.deliveryHouse = h;
+      pzMsg("🛵 Delivery! Take this pizza to House " + h.n + " (" + pzHouseTier(h) + " — 💵 " + pzHousePay(h) + " Tips). Drive there, then E at the door.", 3.4);
+      if (typeof chatSys === "function") chatSys("🛵 A delivery is on its way to House " + h.n + "!");
+    }
+    function pzDeliver(){
+      if (!PZ || !PZ.carrying || !PZ.deliveryHouse) return;
+      var h = PZ.deliveryHouse;
+      PZ.carrying = false; PZ.deliveryHouse = null;
+      var st = pzState(); st.deliveries = (st.deliveries || 0) + 1;
+      PZ.shift.deliveries++; pzBumpJob("delivery", 1);
+      var got = PZ.addTips(pzHousePay(h), "delivery house " + h.n);
+      var bonus = PZ.addTips(2, "team bonus");
+      if (typeof gameStat === "function") gameStat("pizza-place", "deliveries", 1);
+      var ord = null; for (var i=0;i<PZ.orders.length;i++){ if (PZ.orders[i].status !== "done" && PZ.orders[i].boxed > 0){ ord = PZ.orders[i]; break; } }
+      if (ord){ ord.status = "done"; }
+      if (typeof earnBadge === "function"){
+        earnBadge("pizza-place", "first-delivery");
+        if (st.deliveries >= 25) earnBadge("pizza-place", "deliveries-25");
+      }
+      pzMsg("🏠 Delivered to House " + h.n + "! +💵 " + got + " Tips + 💵 " + bonus + " team bonus.", 3.2);
+      if (typeof chatSys === "function") chatSys("🏠 " + (S.user ? S.user.name : "Someone") + " delivered a pizza to House " + h.n + "! Team bonus +2 Tips for the crew.");
+      if (typeof refreshPizzaHud === "function") refreshPizzaHud();
+      if (PZ.panelOpen && typeof renderPizzaPanel === "function") renderPizzaPanel();
+    }
+    /* ----- supplier ----- */
+    function pzLoadBox(){
+      if (!PZ) return;
+      if (PZ.supplyCarrying >= 3){ pzMsg("🚚 The truck is full — 3 boxes max per run. Drive back to the supply room!", 2.6); return; }
+      PZ.supplyCarrying++;
+      pzMsg("📦 Supply box loaded (" + PZ.supplyCarrying + "/3). Drive back to the supply room to unload.", 2.4);
+    }
+    function pzUnloadBoxes(){
+      if (!PZ) return;
+      if (PZ.supplyCarrying <= 0){ pzMsg("📥 Nothing to unload — pick up supply boxes at the depot first.", 2.4); return; }
+      var n = PZ.supplyCarrying; PZ.supplyCarrying = 0;
+      var st = pzState(); if (!st.stock) st.stock = { dough:10, cheese:10, pepperoni:10, drinks:10 };
+      st.stock.dough += 5 * n; st.stock.cheese += 5 * n; st.stock.pepperoni += 5 * n; st.stock.drinks += 3 * n;
+      pzSyncStock();
+      PZ.shift.runs++; pzBumpJob("supplier", 1);
+      var got = PZ.addTips(12 + 4 * n, "supplier run");
+      if (typeof earnBadge === "function" && (st.jobStats.supplier || 0) >= 10) earnBadge("pizza-place", "supplier-pro");
+      pzMsg("📥 Unloaded " + n + " box" + (n > 1 ? "es" : "") + " — restocked dough/cheese/pepperoni/drinks. +💵 " + got + " Tips.", 3);
+      if (typeof refreshPizzaHud === "function") refreshPizzaHud();
+    }
+    /* ----- manager ----- */
+    function pzCrewList(){
+      var crew = [];
+      if (P && P.bots) P.bots.forEach(function(b){ crew.push({ name: (b.name || b.username || "Bot"), uid: "", bot: true }); });
+      try { if (typeof MP !== "undefined" && MP && MP.players) Object.keys(MP.players).forEach(function(uid){ var p = MP.players[uid] || {}; crew.push({ name: p.username || p.name || "Player", uid: uid, bot: false }); }); } catch(e){}
+      return crew;
+    }
+    function pzAwardBonus(name, uid){
+      if (!PZ) return;
+      if (PZ.bonusesGiven >= 3){ pzMsg("⭐ You have already given 3 bonuses this shift — that is the max. Next shift you can give 3 more.", 3); return; }
+      PZ.bonusesGiven++; pzBumpJob("manager", 1);
+      var st = pzState(); st.bonusesGiven = (st.bonusesGiven || 0) + 1;
+      var got = PZ.addTips(10, "manager bonus");
+      if (typeof earnBadge === "function" && st.bonusesGiven >= 5) earnBadge("pizza-place", "generous-manager");
+      pzMsg("⭐ Bonus! " + name + " gets the honour — +💵 " + got + " Tips from the team pot lands in YOUR Tips. One player can never write another player's profile, so a bonus to a real player is announced in chat and the Tips stay with the manager who gave it.", 4);
+      if (typeof chatSys === "function") chatSys("⭐ Manager gave a +10 Tips bonus to " + name + " — great work!");
+      if (typeof saveProfile === "function") saveProfile();
+      if (PZ.panelOpen && typeof renderPizzaPanel === "function") renderPizzaPanel();
+    }
+    function pzNameEotd(name, uid){
+      if (!PZ) return;
+      if (PZ.eotdGiven){ pzMsg("🏅 Employee of the Day is already named this shift — once per shift.", 2.6); return; }
+      PZ.eotdGiven = true; pzBumpJob("manager", 1);
+      PZ.eotd = (PZ.eotd || 0) + 1; /* .81 fix81 E2: the session counter must move with the blob counter (pzAwardBonus increments both; pzNameEotd only did the blob, so PZ.eotd stayed 0) */
+      var st = pzState(); st.eotd = (st.eotd || 0) + 1;
+      var got = PZ.addTips(50, "employee of the day");
+      if (typeof earnBadge === "function") earnBadge("pizza-place", "employee-of-the-day");
+      pzMsg("🏅 " + name + " is Employee of the Day! +💵 " + got + " Tips from the team pot to you, the manager. The badge is yours for running the shift.", 3.6);
+      if (typeof chatSys === "function") chatSys("🏅 Employee of the Day: " + name + "! The whole crew cheers!");
+      if (typeof saveProfile === "function") saveProfile();
+      if (PZ.panelOpen && typeof renderPizzaPanel === "function") renderPizzaPanel();
+    }
+    function pzReportPlayer(uid, name){
+      if (typeof openReport78 === "function"){ openReport78("user", uid || name || "", uid || "", name || "a player"); return; }
+      pzMsg("⚑ Reporting is not available right now — the report system did not load.", 2.6);
+    }
+    /* ----- vehicles (Bloxburg car pattern: spawnBloxCar + BB.driving + Drive/Park) ----- */
+    /* Mapping: spawnBloxCar -> pzSpawnVehicle | BB.driving -> PZ.driving |
+       BB.carMesh -> PZ.carMesh | bbCarById -> pzVehicleById |
+       bloxWalkSpeed -> pzWalkSpeed | toggleBloxDrive -> pzToggleDrive |
+       buyBloxCar -> pzBuyVehicle. Mesh: makeBloxCarMesh (Bloxburg fn, reused,
+       never edited). HUSH car fns are NOT used; only the exported helpers
+       HUSH71.carEdgeDist71 / carHitsWall71 are reused, guarded, for near-car
+       distance and the exit-spot search. .80 Studio cars are NOT used. */
+    function pzSpawnVehicle(id, x, z){
+      var def = pzVehicleById(id); if (!def || !P || !PZ) return;
+      if (PZ.carMesh && P.scene) P.scene.remove(PZ.carMesh);
+      if (typeof makeBloxCarMesh !== "function") return;
+      PZ.carMesh = makeBloxCarMesh(def);
+      PZ.carMesh.position.set(x, 1.08, z);
+      PZ.carMesh.rotation.y = Math.PI;
+      P.scene.add(PZ.carMesh);
+      PZ.carId = id; PZ.carPos = { x: x, z: z };
+      var st = pzState(); st.vehicle = id;
+    }
+    function pzFreeExitSpot(){
+      if (!PZ || !PZ.carMesh) return null;
+      var cx = PZ.carMesh.position.x, cz = PZ.carMesh.position.z;
+      var spots = [ [3.2, 0], [-3.2, 0], [0, 3.2], [0, -3.2] ]; /* .81 B3 lesson: never exit onto the roof — a free ground spot beside the car */
+      for (var i=0;i<spots.length;i++){
+        var nx = cx + spots[i][0], nz = cz + spots[i][1], ok = true;
+        try { if (typeof HUSH71 !== "undefined" && HUSH71 && typeof HUSH71.carHitsWall71 === "function" && HUSH71.carHitsWall71(nx, nz, 0, 1)) ok = false; } catch(e){}
+        if (ok) return { x: nx, z: nz };
+      }
+      return { x: cx + 3.2, z: cz };
+    }
+    function pzNearVehicle(){
+      if (!PZ || !PZ.carMesh || !P) return false;
+      try {
+        if (typeof HUSH71 !== "undefined" && HUSH71 && typeof HUSH71.carEdgeDist71 === "function")
+          return HUSH71.carEdgeDist71({ x: PZ.carMesh.position.x, z: PZ.carMesh.position.z, a: PZ.carMesh.rotation.y }, P.px, P.pz) <= 3.5;
+      } catch(e){}
+      return Math.hypot(P.px - PZ.carMesh.position.x, P.pz - PZ.carMesh.position.z) <= 3.5;
+    }
+    function pzParkVehicle(){
+      if (!PZ) return;
+      if (!PZ.driving) return;
+      PZ.driving = false; /* B1 lesson: driver state is cleared fully here AND on respawn, so the car is always re-enterable */
+      var spot = pzFreeExitSpot();
+      if (spot && P){ P.px = spot.x; P.pz = spot.z; if (PZ.carMesh) PZ.carPos = { x: PZ.carMesh.position.x, z: PZ.carMesh.position.z }; }
+      pzMsg("🅿️ Parked — your vehicle stays right here. E near it to drive again.", 2);
+      if (typeof refreshPizzaHud === "function") refreshPizzaHud();
+    }
+    function pzToggleDrive(){
+      if (!PZ || !P) return;
+      if (PZ.driving){ pzParkVehicle(); return; }
+      var st = pzState();
+      if (!st.vehicle || !PZ.carMesh){ pzMsg("You do not own a vehicle yet — buy one in the 🛵 Shop tab!", 2.6); if (typeof openPizzaPanel === "function") openPizzaPanel("shop"); return; }
+      PZ.carMesh.position.set(P.px, P.py, P.pz);
+      PZ.driving = true;
+      var def = pzVehicleById(PZ.carId) || {};
+      pzMsg("🚗 You are driving the " + (def.name || "vehicle") + "! WASD to drive — tap 🅿️ Park (or E) to get out.", 2.6);
+      if (typeof refreshPizzaHud === "function") refreshPizzaHud();
+    }
+    function pzWalkSpeed(){
+      if (!P || !P.pizza || !PZ) return 8;
+      if (PZ.driving){ var c = pzVehicleById(PZ.carId); return c ? c.speed : 17; }
+      return 8;
+    }
+    function pzBuyVehicle(id){
+      if (!PZ) return;
+      var st = pzState(), def = pzVehicleById(id); if (!def) return;
+      if (st.vehicles.indexOf(id) >= 0){ st.vehicle = id; pzSpawnVehicle(id, 12.5, 39); if (typeof saveProfileNow === "function") saveProfileNow(); else if (typeof saveProfile === "function") saveProfile(); if (typeof refreshPizzaHud === "function") refreshPizzaHud(); if (PZ.panelOpen && typeof renderPizzaPanel === "function") renderPizzaPanel(); return; }
+      if ((st.tips || 0) < def.price){ pzMsg("Not enough Tips — the " + def.name + " costs 💵 " + def.price + " and you have 💵 " + Math.floor(st.tips || 0) + ". Work some shifts!", 3); return; }
+      st.tips -= def.price; st.vehicles.push(id); st.vehicle = id;
+      pzSyncTips();
+      PZ.driving = false;
+      pzSpawnVehicle(id, 12.5, 39);
+      if (typeof saveProfileNow === "function") saveProfileNow(); else if (typeof saveProfile === "function") saveProfile();
+      pzMsg("🚗 You bought the " + def.name + "! It is parked by the restaurant — tap 🚗 Drive to hop in.", 3.2);
+      if (typeof refreshPizzaHud === "function") refreshPizzaHud();
+      if (PZ.panelOpen && typeof renderPizzaPanel === "function") renderPizzaPanel();
+    }
+    /* ----- house tiers / furniture / gear (Tips only — never Coins) ----- */
+    function pzBox(g, w, h, d, color, x, y, z){ var m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshLambertMaterial({ color: color })); m.position.set(x, y, z); g.add(m); return m; }
+    function pzApplyHouse(){
+      if (!PZ || !P || !P.scene || typeof THREE === "undefined") return;
+      var st = pzState(); var tier = st.house || "starter";
+      if (PZ.houseGroup && PZ.houseTierBuilt === tier) return;
+      if (PZ.houseGroup) P.scene.remove(PZ.houseGroup);
+      var g = new THREE.Group(); g.position.set(PZ_HOUSE_PLOT.x, 0, PZ_HOUSE_PLOT.z);
+      pzBox(g, 10, 4, 8, "#e8dcc8", 0, 2, 0); /* walls */
+      pzBox(g, 11, 0.6, 9, "#e5484d", 0, 4.3, 0); /* roof */
+      pzBox(g, 1.6, 2.6, 0.3, "#7a4a21", 0, 1.3, 4.05); /* door */
+      if (tier !== "starter"){ pzBox(g, 4, 0.3, 2, "#b08954", 0, 0.15, 5); pzBox(g, 0.3, 2.2, 0.3, "#8a6d4b", -2, 1.1, 5); pzBox(g, 0.3, 2.2, 0.3, "#8a6d4b", 2, 1.1, 5); } /* cottage+: porch */
+      if (tier === "family" || tier === "suburban" || tier === "palace"){ pzBox(g, 5, 3.5, 6, "#d9c9a8", -7, 1.75, 0); pzBox(g, 5.6, 0.5, 6.6, "#e5484d", -7, 3.75, 0); } /* extra room */
+      if (tier === "suburban" || tier === "palace"){ pzBox(g, 5, 3, 6, "#c9c9c9", 7.5, 1.5, 0); pzBox(g, 4, 2.4, 0.3, "#3f9e4d", 7.5, 1.2, 3.05); } /* garage */
+      if (tier === "palace"){ pzBox(g, 0.6, 4.5, 0.6, "#f5f5f5", -3, 2.25, 4.6); pzBox(g, 0.6, 4.5, 0.6, "#f5f5f5", 3, 2.25, 4.6); pzBox(g, 8, 0.5, 1.2, "#f5b301", 0, 4.8, 4.6); pzBox(g, 2.4, 0.8, 2.4, "#39c2e8", 0, 0.4, 8); } /* palace: columns, gold portico, fountain */
+      P.scene.add(g); PZ.houseGroup = g; PZ.houseTierBuilt = tier;
+      (st.decor || []).forEach(function(id){ pzApplyDecor(id); });
+    }
+    function pzBuyHouse(id){
+      if (!PZ) return;
+      var st = pzState(), tier = pzTierById(id); if (!tier) return;
+      if (st.house === id){ pzMsg("That is already your house.", 1.6); return; }
+      if ((st.tips || 0) < tier.price){ pzMsg("Not enough Tips — the " + tier.name + " costs 💵 " + tier.price + " and you have 💵 " + Math.floor(st.tips || 0) + ". Work some shifts!", 3); return; }
+      st.tips -= tier.price; st.house = id;
+      pzSyncTips();
+      pzApplyHouse();
+      if (typeof saveProfileNow === "function") saveProfileNow(); else if (typeof saveProfile === "function") saveProfile();
+      if (id === "palace" && S.user){
+        if (!S.user.beaten["pizza-place"]){ S.user.beaten["pizza-place"] = true; P.earned = (P.earned || 0) + 10; if (typeof earnCoins === "function") earnCoins(10); } /* win: Garden pattern — +10 Coins ONCE */
+        if (typeof earnBadge === "function") earnBadge("pizza-place", "palace-owner");
+        pzMsg("🏰 PIZZA PALACE! You beat Work at a Pizza Place — +10 Coins (once) and the Palace Owner badge!", 4);
+        if (typeof chatSys === "function") chatSys("🏰 " + (S.user ? S.user.name : "Someone") + " bought the Pizza Palace and beat Work at a Pizza Place!");
+      } else pzMsg("🏠 Your house is now the " + tier.name + "!", 2.6);
+      if (typeof refreshPizzaHud === "function") refreshPizzaHud();
+      if (PZ.panelOpen && typeof renderPizzaPanel === "function") renderPizzaPanel();
+    }
+    function pzApplyDecor(id){
+      if (!PZ || !P || !P.scene || typeof THREE === "undefined" || !PZ.houseGroup) return;
+      if (PZ.decorMeshes[id]) return;
+      var idx = PZ_DECOR.findIndex ? PZ_DECOR.findIndex(function(d){ return d.id === id; }) : -1;
+      var g = new THREE.Group();
+      var colors = { rug:"#e5484d", dining:"#8a6d4b", sofa:"#0b7fd4", arcade:"#8b4fa8", tv:"#23252b", gaming:"#39c2e8", trophy:"#f5b301", lamp:"#ffe08a", plant:"#3f9e4d", poster:"#e56bb1" };
+      var ox = -3 + (idx % 4) * 2, oz = -2 + Math.floor(idx / 4) * 2.5;
+      if (id === "rug") pzBox(g, 3, 0.15, 3, colors.rug, ox, 0.1, oz);
+      else if (id === "tv" || id === "poster") pzBox(g, 2.4, 1.4, 0.2, colors[id], ox, 1.6, oz);
+      else if (id === "trophy"){ pzBox(g, 2, 0.2, 0.6, colors.trophy, ox, 1.8, oz); pzBox(g, 0.4, 0.8, 0.4, colors.trophy, ox - 0.5, 2.3, oz); pzBox(g, 0.4, 0.8, 0.4, colors.trophy, ox + 0.5, 2.3, oz); }
+      else pzBox(g, 1.8, 1, 1.2, colors[id] || "#888888", ox, 0.5, oz);
+      g.position.set(0, 0, 0);
+      PZ.houseGroup.add(g); PZ.decorMeshes[id] = g;
+    }
+    function pzBuyDecor(id){
+      if (!PZ) return;
+      var st = pzState(), it = pzDecorById(id); if (!it) return;
+      if (st.decor.indexOf(id) >= 0) return;
+      if ((st.tips || 0) < it.price){ pzMsg("Not enough Tips — the " + it.name + " costs 💵 " + it.price + " and you have 💵 " + Math.floor(st.tips || 0) + ".", 3); return; }
+      st.tips -= it.price; st.decor.push(id); pzApplyDecor(id);
+      pzSyncTips();
+      if (typeof saveProfileNow === "function") saveProfileNow(); else if (typeof saveProfile === "function") saveProfile();
+      pzMsg("🛋️ " + it.name + " placed in your house!", 2.4);
+      if (typeof refreshPizzaHud === "function") refreshPizzaHud();
+      if (PZ.panelOpen && typeof renderPizzaPanel === "function") renderPizzaPanel();
+    }
+    function pzBuyGear(id){
+      if (!PZ) return;
+      var st = pzState(), it = pzGearById(id); if (!it) return;
+      if (st.gear.indexOf(id) >= 0) return;
+      if ((st.tips || 0) < it.price){ pzMsg("Not enough Tips — the " + it.name + " costs 💵 " + it.price + " and you have 💵 " + Math.floor(st.tips || 0) + ".", 3); return; }
+      st.tips -= it.price; st.gear.push(id);
+      pzSyncTips();
+      if (typeof saveProfileNow === "function") saveProfileNow(); else if (typeof saveProfile === "function") saveProfile();
+      pzMsg("🎒 You bought the " + it.name + (id === "spatula" ? " — you now cook 25% faster!" : "!") , 2.6);
+      if (typeof refreshPizzaHud === "function") refreshPizzaHud();
+      if (PZ.panelOpen && typeof renderPizzaPanel === "function") renderPizzaPanel();
+    }
+    /* ----- HUD + panel (PZ-B wires the pizzaHud / pizzaPanel divs + tab dispatch) ----- */
+    function refreshPizzaHud(){
+      if (!PZ || !P) return;
+      var st = pzState();
+      function set(id, txt){ try { var el = $(id); if (el) el.textContent = txt; } catch(e){} }
+      set("pizzaTips", "💵 " + Math.floor(st.tips || 0));
+      set("pizzaJob", (pzJobById(PZ.job) || { name: "No job yet" }).name);
+      set("pizzaStock", "🍞" + (st.stock.dough || 0) + " 🧀" + (st.stock.cheese || 0) + " 🍕" + (st.stock.pepperoni || 0) + " 🥤" + (st.stock.drinks || 0));
+      set("pizzaOrders", PZ.orders.filter(function(o){ return o.status !== "done"; }).length + " orders · " + PZ.prepped + " prepped · " + PZ.finished + " baked · " + PZ.boxed + " boxed");
+      set("pizzaDeliveries", String(st.deliveries || 0));
+      try { set("pizzaClock", pzClockText()); } catch(e){}
+      set("pizzaEvent", pzEventName());
+      set("pizzaCar", PZ.driving ? "Driving!" : (st.vehicle ? ((pzVehicleById(st.vehicle) || {}).name || "Vehicle") : "On foot"));
+      set("pizzaHouse", (pzTierById(st.house) || { name: "Starter House" }).name);
+      set("pizzaShift", "Shift: " + PZ.shift.orders + " orders · " + PZ.shift.deliveries + " deliveries · 💵 " + PZ.shift.tips + " Tips");
+      try { var b = $("btnPizzaDrive"); if (b) b.textContent = PZ.driving ? "🅿️ Park" : "🚗 Drive"; } catch(e){}
+    }
+    function openPizzaPanel(tab){
+      if (!P || !P.pizza || !PZ) return;
+      PZ.tab = tab || PZ.tab || "jobs";
+      PZ.panelOpen = true;
+      try { $("pizzaPanel").hidden = false; } catch(e){}
+      try { document.querySelectorAll("#pizzaTabs [data-pztab]").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-pztab") === PZ.tab); }); } catch(e){}
+      renderPizzaPanel();
+    }
+    function closePizzaPanel(){ try { $("pizzaPanel").hidden = true; } catch(e){} if (PZ) PZ.panelOpen = false; }
+    /* One delegated click listener on #pizzaHud (panel is nested inside it):
+       tab buttons carry [data-ptab], panel buttons carry [data-pact]. */
+    function pzWirePanel(){
+      var hud = null; try { hud = $("pizzaHud"); } catch(e){}
+      if (!hud || hud._pzWired) return; hud._pzWired = true;
+      hud.addEventListener("click", function(e){
+        var t = (e.target && e.target.closest) ? e.target.closest("[data-ptab]") : null;
+        if (t){ openPizzaPanel(t.getAttribute("data-ptab")); return; }
+        var b = (e.target && e.target.closest) ? e.target.closest("[data-pact]") : null;
+        if (b) pzHandlePanelAction(b.getAttribute("data-pact"), b.getAttribute("data-arg"), b.getAttribute("data-uid"));
+      });
+    }
+    function renderPizzaPanel(){
+      pzWirePanel();
+      if (!PZ) return;
+      var body = null; try { body = $("pizzaPanel"); } catch(e){}
+      if (!body) return;
+      body.innerHTML = PZ.tab === "house" ? pzHouseHTML() : PZ.tab === "shop" ? pzShopHTML() : PZ.tab === "manager" ? pzManagerHTML() : pzJobsHTML();
+      body.scrollTop = 0;
+    }
+    function pzJobsHTML(){
+      var st = pzState();
+      var h = '<div class="egg-sec">Tips: 💵 ' + Math.floor(st.tips || 0) + ' · Lifetime: 💵 ' + Math.floor(st.lifetime || 0) + ' · Deliveries: ' + (st.deliveries || 0) + '</div>';
+      h += '<p class="egg-note">Pick a job any time — stats stick to each job. Your order queue is YOUR OWN: every player in a server has their own tickets (there is no shared server queue). When a delivery completes, every player in the server gets a +2 Tips team bonus, credited locally by their own client — nobody can ever write another player\'s profile.</p>';
+      PZ_JOBS.forEach(function(job){
+        var cur = PZ.job === job.id, done = (st.jobStats && st.jobStats[job.id]) || 0;
+        h += '<div class="egg-row"><div class="grow"><div class="nm">' + job.icon + ' ' + esc(job.name) + '</div>' +
+          '<div class="sub">' + esc(job.place) + ' · 💵 ' + job.pay + ' base per task · done: ' + done + '</div><div class="sub">' + esc(job.desc) + '</div></div>' +
+          (cur ? '<span class="price">Working ✓</span>' : '<button class="btn btn-green sm" type="button" data-pact="setjob" data-arg="' + job.id + '">Start</button>') + '</div>';
+      });
+      return h;
+    }
+    function pzHouseHTML(){
+      var st = pzState();
+      var h = '<div class="egg-sec">Tips: 💵 ' + Math.floor(st.tips || 0) + ' · House: ' + esc((pzTierById(st.house) || {}).name || "Starter House") + '</div>';
+      h += '<p class="egg-note">Each tier visibly upgrades your south-plot house. Buying the Pizza Palace wins the game (+10 Coins, once). Tips never convert to Blox Coins.</p>';
+      PZ_HOUSE_TIERS.forEach(function(t){
+        var owned = st.house === t.id;
+        h += '<div class="egg-row"><div class="grow"><div class="nm">🏠 ' + esc(t.name) + '</div><div class="sub">' + esc(t.desc) + '</div></div>' +
+          (owned ? '<span class="price">Yours ✓</span>' : '<span class="price">💵 ' + t.price + '</span><button class="btn btn-green sm" type="button" data-pact="buyhouse" data-arg="' + t.id + '">Buy</button>') + '</div>';
+      });
+      h += '<div class="egg-sec">Furniture (' + st.decor.length + '/' + PZ_DECOR.length + ') — appears in your house</div>';
+      PZ_DECOR.forEach(function(it){
+        var owned = st.decor.indexOf(it.id) >= 0;
+        h += '<div class="egg-row"><div class="grow"><div class="nm">🛋️ ' + esc(it.name) + '</div><div class="sub">' + esc(it.desc) + '</div></div>' +
+          (owned ? '<span class="price">Placed ✓</span>' : '<span class="price">💵 ' + it.price + '</span><button class="btn btn-green sm" type="button" data-pact="buydecor" data-arg="' + it.id + '">Buy</button>') + '</div>';
+      });
+      return h;
+    }
+    function pzShopHTML(){
+      var st = pzState();
+      var h = '<div class="egg-sec">Tips: 💵 ' + Math.floor(st.tips || 0) + ' · Vehicles: ' + st.vehicles.length + '/' + PZ_VEHICLES.length + '</div>';
+      h += '<p class="egg-note">Gear and vehicles are bought with Tips. Vehicles use the Bloxburg car pattern: tap 🚗 Drive in the HUD to hop in, WASD to drive, 🅿️ Park (or E near the car) to get out.</p>';
+      h += '<div class="egg-sec">Gear</div>';
+      PZ_GEAR.forEach(function(it){
+        var owned = st.gear.indexOf(it.id) >= 0;
+        h += '<div class="egg-row"><div class="grow"><div class="nm">🎒 ' + esc(it.name) + '</div><div class="sub">' + esc(it.desc) + '</div></div>' +
+          (owned ? '<span class="price">Owned ✓</span>' : '<span class="price">💵 ' + it.price + '</span><button class="btn btn-green sm" type="button" data-pact="buygear" data-arg="' + it.id + '">Buy</button>') + '</div>';
+      });
+      h += '<div class="egg-sec">Vehicles</div>';
+      PZ_VEHICLES.forEach(function(v){
+        var owned = st.vehicles.indexOf(v.id) >= 0, sel = st.vehicle === v.id;
+        h += '<div class="egg-row"><div class="grow"><div class="nm">🚗 ' + esc(v.name) + '</div><div class="sub">' + esc(v.desc) + '</div></div>' +
+          (owned ? (sel ? '<span class="price">Selected ✓</span>' : '<button class="btn btn-blue sm" type="button" data-pact="selvehicle" data-arg="' + v.id + '">Select</button>') : '<span class="price">💵 ' + v.price + '</span><button class="btn btn-green sm" type="button" data-pact="buyvehicle" data-arg="' + v.id + '">Buy</button>') + '</div>';
+      });
+      return h;
+    }
+    function pzManagerHTML(){
+      var st = pzState();
+      var h = '<div class="egg-sec">Shift: ' + PZ.shift.orders + ' orders · ' + PZ.shift.deliveries + ' deliveries · ' + PZ.shift.boxes + ' boxes · 💵 ' + PZ.shift.tips + ' Tips · Bonuses given: ' + PZ.bonusesGiven + '/3</div>';
+      h += '<p class="egg-note">Award a bonus (+10 Tips from the team pot, max 3 per shift) or name an Employee of the Day (once per shift, +50 Tips). The Tips land in YOUR Tips: one player can never write another player\'s profile, so a bonus to a real player is announced in chat and the Tips stay with the manager who gave it. Bots are fictional crew — no profile is written for them either.</p>';
+      h += '<p class="egg-note">⚑ Reporting goes to the existing report system (the owner reviews every report). Kicking/banning is owner/Admin-only — the Manager cannot ban.</p>';
+      var crew = pzCrewList();
+      if (!crew.length) h += '<p class="egg-note">No crew in the server right now — bots join as coworkers when the game starts.</p>';
+      crew.forEach(function(c){
+        h += '<div class="egg-row"><div class="grow"><div class="nm">' + (c.bot ? "🤖 " : "🧑 ") + esc(c.name) + (c.bot ? ' <span class="sub">(BOT coworker)</span>' : ' <span class="sub">(player in server)</span>') + '</div></div>' +
+          '<button class="btn btn-blue sm" type="button" data-pact="bonus" data-arg="' + esc(c.name) + '" data-uid="' + esc(c.uid || "") + '">+10 Bonus</button>' +
+          '<button class="btn btn-green sm" type="button" data-pact="eotd" data-arg="' + esc(c.name) + '" data-uid="' + esc(c.uid || "") + '">Employee of the Day</button>' +
+          (c.bot ? '' : '<button class="btn btn-red sm" type="button" data-pact="report" data-arg="' + esc(c.name) + '" data-uid="' + esc(c.uid || "") + '">Report</button>') + '</div>';
+      });
+      return h;
+    }
+    /* Panel click dispatcher — PZ-B wires pizzaPanel clicks to this (data-pact). */
+    function pzHandlePanelAction(act, arg, uid){
+      if (!PZ) return;
+      if (act === "setjob") pzSetJob(arg);
+      else if (act === "buyhouse") pzBuyHouse(arg);
+      else if (act === "buydecor") pzBuyDecor(arg);
+      else if (act === "buygear") pzBuyGear(arg);
+      else if (act === "buyvehicle") pzBuyVehicle(arg);
+      else if (act === "selvehicle"){ var st = pzState(); if (st.vehicles.indexOf(arg) >= 0){ st.vehicle = arg; pzSpawnVehicle(arg, 12.5, 39); if (typeof saveProfile === "function") saveProfile(); if (typeof refreshPizzaHud === "function") refreshPizzaHud(); renderPizzaPanel(); } }
+      else if (act === "bonus") pzAwardBonus(arg, uid);
+      else if (act === "eotd") pzNameEotd(arg, uid);
+      else if (act === "report") pzReportPlayer(uid, arg);
+      else if (act === "drive") pzToggleDrive();
+      else if (act === "close") closePizzaPanel();
+    }
+    /* ----- per-frame ----- */
+    function pzUpdateJobs(dt){
+      if (PZ && !PZ._pzAttached) pzAttach(PZ);
+      if (!PZ || !P || P.paused) return;
+      pzEnsureStations(); pzApplyHouse();
+      var eDown = !!(typeof keys !== "undefined" && keys["KeyE"]) || !!PZ.actHeld;
+      var eEdge = (eDown && !PZ.eWasDown) || !!PZ.actTap;
+      PZ.actTap = false; PZ.eWasDown = eDown;
+      /* oven timers tick regardless of E */
+      PZ.ovens.forEach(function(ov){
+        if (ov.state === "baking"){ ov.t += dt; if (ov.t >= PZ_OVEN_TIME){ ov.state = "ready"; pzMsg("🔥 Ding! A pizza is ready in the oven — E to take it out.", 2.4); } }
+        else if (ov.state === "ready"){ ov.t += dt; if (ov.t >= PZ_OVEN_TIME * 2){ ov.state = "burnt"; pzMsg("🔥 A pizza burnt in the oven! E to clear it and cook a fresh one.", 3); } }
+      });
+      var near = pzNearestStation(3.5);
+      var hintEl = null; try { hintEl = $("pizzaPrompt"); } catch(e){}
+      /* delivery hand-off beats stations: E at the assigned house door delivers */
+      var nearHouse = false;
+      if (PZ.carrying && PZ.deliveryHouse){ var hd = Math.hypot(P.px - PZ.deliveryHouse.x, P.pz - PZ.deliveryHouse.z); nearHouse = hd <= 4; }
+      if (eEdge && nearHouse){ pzDeliver(); }
+      else if (eEdge && near){ pzTapStation(near); }
+      else if (eEdge && !near && !nearHouse && pzNearVehicle()){ pzToggleDrive(); }
+      /* hold-E work (Dad pattern: hold, progress, tap-E toggles off via the edge above) */
+      var holdable = near && (near.kind === "topping" || near.kind === "boxing");
+      if (holdable && eDown && !PZ.holdSupp){
+        if (PZ.holdStation !== near.id){ PZ.holdStation = near.id; PZ.holdProg = 0; }
+        var speed = pzCookSpeed();
+        var work = near.kind === "topping" ? 2.5 : 2;
+        PZ.holdProg += dt * speed / work;
+        if (PZ.holdProg >= 1){ PZ.holdProg = 0; if (near.kind === "topping") pzCookStep(near); else pzBoxOne(); }
+      } else { PZ.holdStation = null; PZ.holdProg = 0; }
+      if (!eDown) PZ.holdSupp = false;
+      /* station hints: radius == E range, so the hint never lies (.72 F10) */
+      if (PZ.stationMeshes) PZ.stationMeshes.forEach(function(sm){ if (sm.hint) sm.hint.visible = (near && sm.def.id === near.id && !(holdable && PZ.holdProg > 0)); });
+      if (hintEl){
+        if (nearHouse) { hintEl.hidden = false; hintEl.textContent = "🏠 E — Deliver the pizza to House " + PZ.deliveryHouse.n + " (💵 " + pzHousePay(PZ.deliveryHouse) + " Tips)"; }
+        else if (near && PZ.holdProg > 0) { hintEl.hidden = false; hintEl.textContent = "🔨 Working… " + Math.round(PZ.holdProg * 100) + "%"; }
+        else if (near) { hintEl.hidden = false; hintEl.textContent = near.hint + (near.kind === "oven" ? "" : ""); }
+        else if (pzNearVehicle()) { hintEl.hidden = false; hintEl.textContent = PZ.driving ? "🅿️ E — Park" : "🚗 E — Drive"; }
+        else hintEl.hidden = true;
+      }
+      PZ.hudT -= dt;
+      if (PZ.hudT <= 0){ PZ.hudT = 0.25; refreshPizzaHud(); if (PZ.panelOpen && PZ.tab === "jobs") renderPizzaPanel(); }
+    }
+    function pzTapStation(station){
+      if (!PZ) return;
+      if (station.kind === "counter" || station.kind === "drivethru") pzTakeOrder(station.kind === "drivethru");
+      else if (station.kind === "oven") pzOvenTap(station);
+      else if (station.kind === "shelf") pzTakeDelivery();
+      else if (station.kind === "depot") pzLoadBox();
+      else if (station.kind === "supply") pzUnloadBoxes();
+      else if (station.kind === "topping" || station.kind === "boxing"){ /* hold-E stations: a tap starts the hold hint; the hold itself runs in pzUpdateJobs */ pzMsg("🖐️ Hold E to work at the " + station.name + "!", 1.8); }
+    }
+    function pzUpdateVehicles(dt){
+      if (PZ && !PZ._pzAttached) pzAttach(PZ);
+      if (!PZ || !P) return;
+      if (PZ.driving && PZ.carMesh){
+        PZ.carMesh.position.set(P.px, P.py, P.pz);
+        PZ.carMesh.rotation.y = P.faceYaw;
+        PZ.carPos = { x: P.px, z: P.pz };
+      }
+    }
+    /* ================= end .81 PZ-C ================= */
     var bloxMsgTimer = null;
     function bloxMsg(text, secs){
       var m = $("bloxMsg"); if (!m) return;
@@ -38891,6 +39797,50 @@ function renderDevMarketPage69(){
     function defaultBloxburg(){
       return { cash: 250, lifetime: 0, build: [], decor: [], cars: [], car: "", role: "", job: "", tasks: 0, shifts: 0,
         day: 1, clock: 8, stage: "kid", stageDays: 0, levels: {}, jobShifts: {}, friends: {}, talkDay: {}, schoolDay: 0 };
+    }
+    function defaultPizza(){
+      /* .81 W7: Work at a Pizza Place save blob — EXACT contract shape. */
+      return { tips:0, lifetime:0, deliveries:0, house:"starter", build:[], decor:[], vehicles:[], vehicle:"", gear:[], job:"",
+        jobStats:{cashier:0, cook:0, boxer:0, delivery:0, supplier:0, manager:0}, eotd:0, bonusesGiven:0,
+        stock:{dough:10, cheese:10, pepperoni:10, drinks:10}, day:1, clock:8 };
+    }
+    function pizzaState(){
+      if (!S.user) return defaultPizza();
+      ensureShopFields(S.user);
+      return S.user.pizza;
+    }
+    function pizzaMerge(uPizza, gPizza){
+      /* .81 W7: guest -> account merge. Max/union ONLY — never adds a full
+         starter grant on top of what either side already has (the .72 B12
+         no-minting lesson). Mirrors gardenMerge's max/union shape. */
+      if (!gPizza || typeof gPizza !== "object") return uPizza;
+      if (!uPizza || typeof uPizza !== "object") uPizza = defaultPizza();
+      uPizza.tips = Math.max(uPizza.tips || 0, gPizza.tips || 0);
+      uPizza.lifetime = Math.max(uPizza.lifetime || 0, gPizza.lifetime || 0);
+      uPizza.deliveries = Math.max(uPizza.deliveries || 0, gPizza.deliveries || 0);
+      uPizza.eotd = Math.max(uPizza.eotd || 0, gPizza.eotd || 0);
+      uPizza.bonusesGiven = Math.max(uPizza.bonusesGiven || 0, gPizza.bonusesGiven || 0);
+      uPizza.day = Math.max(uPizza.day || 1, gPizza.day || 1);
+      /* house: keep the BETTER tier, never downgrade, never grant a tier */
+      var tu = PZ_HOUSE_TIERS81.indexOf(uPizza.house), tg = PZ_HOUSE_TIERS81.indexOf(gPizza.house);
+      if (tg > tu) uPizza.house = gPizza.house;
+      if (PZ_HOUSE_TIERS81.indexOf(uPizza.house) < 0) uPizza.house = "starter";
+      ["build", "decor", "vehicles", "gear"].forEach(function(k){
+        if (!Array.isArray(uPizza[k])) uPizza[k] = [];
+        (gPizza[k] || []).forEach(function(v){
+          var key = (v && typeof v === "object") ? JSON.stringify(v) : String(v);
+          var has = uPizza[k].some(function(w){ return (((w && typeof w === "object") ? JSON.stringify(w) : String(w)) === key); });
+          if (!has) uPizza[k].push(v);
+        });
+      });
+      /* selected vehicle: keep the account's unless it is unowned and the guest's is owned */
+      if ((!uPizza.vehicle || (uPizza.vehicles || []).indexOf(uPizza.vehicle) < 0) && gPizza.vehicle && (uPizza.vehicles || []).indexOf(gPizza.vehicle) >= 0) uPizza.vehicle = gPizza.vehicle;
+      if (!uPizza.jobStats || typeof uPizza.jobStats !== "object") uPizza.jobStats = defaultPizza().jobStats;
+      Object.keys(defaultPizza().jobStats).forEach(function(j){ uPizza.jobStats[j] = Math.max(uPizza.jobStats[j] || 0, (gPizza.jobStats || {})[j] || 0); });
+      if (!uPizza.stock || typeof uPizza.stock !== "object") uPizza.stock = defaultPizza().stock;
+      Object.keys(uPizza.stock).forEach(function(k){ uPizza.stock[k] = Math.max(uPizza.stock[k] || 0, (gPizza.stock || {})[k] || 0); });
+      if (!uPizza.job && gPizza.job) uPizza.job = gPizza.job;
+      return uPizza;
     }
     function bloxState(){
       if (!S.user) return defaultBloxburg();
@@ -39239,6 +40189,221 @@ function renderDevMarketPage69(){
     function cleanupBloxburg(){
       if (BB && S.user){ var st = bloxState(); st.clock = BB.clock; saveProfile(); }
       BB = null;
+    }
+
+    /* ================= Work at a Pizza Place (.81 W1+W2) =================
+       The Roblox classic by Dued1 (2007/2008), Blox style. Map is 150x170
+       studs centred on (0,0) — restaurant centre-north, town with crossing
+       roads, 12 numbered houses, supply depot west, Party Island east,
+       The Dump south, 4 corner plots + the player's south starter-house plot.
+       Session state lives on PZ (module-level) and P.pizza (same object).
+       Shared contract (fixed — other Pizza workers use exactly these names):
+       buildPizzaPlace / initPizzaPlace / updatePizzaPlace / cleanupPizzaPlace /
+       defaultPizza (owned by the W7/persistence worker — called guarded here),
+       PZ_JOBS / PZ_HOUSES / PZ_DECOR / PZ_GEAR / PZ_VEHICLES (owned by PZ-C),
+       PZ.PZ_HOUSES_MAP, PZ.eventMult / PZ.addTips / PZ.setJob (defined here —
+       other workers CALL them, never redefine them), PZ.spawnVehicle /
+       PZ.parkVehicle (owned by the vehicle worker — attached by that patch),
+       refreshPizzaHud / openPizzaPanel / renderPizzaPanel (owned by the HUD/panel
+       worker — called guarded here). PZ.updateJobs / updateBots / updateEvents /
+       updateVehicles are method hooks the job/bot/event/vehicle workers attach
+       to the PZ object; updatePizzaPlace calls each one guarded (see below).
+       Economy: in-game Tips only. Blox Coins are touched ONLY by the platform
+       rules (map coins +5 each, +10 once for the Pizza Palace win — the win
+       itself is wired by the W4/progression worker via modeWin/gameStat). */
+    var PZ = null; /* .81 W1: module-level pizza session (P.pizza is the same object) */
+    /* .81 W2: the 12 delivery houses — {n, x, z}. Module-level so
+       buildPizzaPlace() (which runs BEFORE init, in startPlay) can place
+       them; initPizzaPlace copies the same table onto PZ as PZ.PZ_HOUSES_MAP
+       for the delivery job to use. Two rows flanking the E-W road (z=0):
+       houses 1-6 face south from z=-18, houses 7-12 face north from z=18. */
+    var PZ_HOUSES_MAP = [
+      { n:1, x:-60, z:-18 }, { n:2, x:-40, z:-18 }, { n:3, x:-20, z:-18 },
+      { n:4, x:20, z:-18 }, { n:5, x:40, z:-18 }, { n:6, x:60, z:-18 },
+      { n:7, x:-60, z:18 }, { n:8, x:-40, z:18 }, { n:9, x:-20, z:18 },
+      { n:10, x:20, z:18 }, { n:11, x:40, z:18 }, { n:12, x:60, z:18 }
+    ];
+    var PZ_HOUSE_COLORS = ["#f2a7c3", "#a7d7f2", "#f2d5a7", "#d9c7f2", "#a7e8b0", "#f2b8a7", "#b8d7f2", "#f2e3c6", "#d5f2a7", "#e8b8d5", "#b8f2e8", "#f2c9a7"];
+    var PZ_HOUSE_ROOFS = ["#8b4fa8", "#0b7fd4", "#c75b06", "#5b3a8c", "#3f9e4d", "#c0392b", "#39415a", "#93272d", "#5b6b8c", "#8b4fa8", "#0b7fd4", "#c0392b"];
+    function buildPizzaPlace(){
+      var parts = [];
+      /* baseplate 150x170 + crossing roads (Bloxburg pattern) */
+      parts.push(mkPart("block", 0, 0.5, 0, { sx: 150, sy: 1, sz: 170, color: "#7ec850" }));
+      parts.push(mkPart("block", 0, 1.03, 0, { sx: 10, sy: 0.06, sz: 170, color: "#434a57" }));
+      parts.push(mkPart("block", 0, 1.03, 0, { sx: 150, sy: 0.06, sz: 10, color: "#434a57" }));
+      parts.push(mkPart("block", 0, 1.03, -30, { sx: 150, sy: 0.06, sz: 10, color: "#434a57" }));
+      parts.push(mkPart("block", 0, 1.03, 32, { sx: 150, sy: 0.06, sz: 10, color: "#434a57" }));
+      /* perimeter hedges keep everyone in town */
+      parts.push(mkPart("block", 0, 2.1, -84.5, { sx: 150, sy: 2.2, sz: 1.6, color: "#2c5d24" }));
+      parts.push(mkPart("block", 0, 2.1, 84.5, { sx: 150, sy: 2.2, sz: 1.6, color: "#2c5d24" }));
+      parts.push(mkPart("block", -74.5, 2.1, 0, { sx: 1.6, sy: 2.2, sz: 170, color: "#2c5d24" }));
+      parts.push(mkPart("block", 74.5, 2.1, 0, { sx: 1.6, sy: 2.2, sz: 170, color: "#2c5d24" }));
+      /* ---- restaurant, centre-north (0,-58): shell + big sign ---- */
+      bbHouseP(parts, 0, -58, 44, 24, 4, "#f2e3c6", "#c0392b", "z+", 6);
+      parts.push(mkPart("block", 0, 6.6, -45.6, { sx: 22, sy: 1.8, sz: 0.6, color: "#e5484d" }));
+      /* dining room (south half): counter + 2 tables + chairs */
+      parts.push(mkPart("block", 0, 1.6, -52, { sx: 28, sy: 1.2, sz: 1.2, color: "#8f5c2a" }));
+      parts.push(mkPart("block", -13, 1.4, -49, { sx: 4, sy: 0.9, sz: 2.6, color: "#e8dcc3" }));
+      parts.push(mkPart("block", 13, 1.4, -49, { sx: 4, sy: 0.9, sz: 2.6, color: "#e8dcc3" }));
+      parts.push(mkPart("block", -13, 1.25, -47.2, { sx: 1.4, sy: 0.6, sz: 1, color: "#c0392b" }));
+      parts.push(mkPart("block", 13, 1.25, -47.2, { sx: 1.4, sy: 0.6, sz: 1, color: "#0b7fd4" }));
+      /* kitchen (north half): 3 topping stations + 2 ovens + boxing counter */
+      parts.push(mkPart("block", -14, 1.5, -62, { sx: 5, sy: 1.1, sz: 2, color: "#e5484d" }));
+      parts.push(mkPart("block", 0, 1.5, -62, { sx: 5, sy: 1.1, sz: 2, color: "#f5b301" }));
+      parts.push(mkPart("block", 14, 1.5, -62, { sx: 5, sy: 1.1, sz: 2, color: "#c0392b" }));
+      parts.push(mkPart("block", -16, 2.2, -68, { sx: 5, sy: 3.4, sz: 2.5, color: "#39415a" }));
+      parts.push(mkPart("block", 16, 2.2, -68, { sx: 5, sy: 3.4, sz: 2.5, color: "#39415a" }));
+      parts.push(mkPart("block", -16, 4.05, -68, { sx: 5.4, sy: 0.3, sz: 2.9, color: "#f5b301" }));
+      parts.push(mkPart("block", 16, 4.05, -68, { sx: 5.4, sy: 0.3, sz: 2.9, color: "#f5b301" }));
+      parts.push(mkPart("block", 10, 1.5, -55, { sx: 6, sy: 1.1, sz: 2, color: "#0b7fd4" }));
+      /* supply room (west annex) + manager office (east annex) */
+      bbHouseP(parts, -30, -58, 12, 16, 3.4, "#dfe8dd", "#3f9e4d", "x+", 3);
+      parts.push(mkPart("block", -30, 1.6, -61, { sx: 3.2, sy: 1.2, sz: 3.2, color: "#8f5c2a" }));
+      parts.push(mkPart("block", -30, 1.6, -55, { sx: 3.2, sy: 1.2, sz: 3.2, color: "#5b6b8c" }));
+      bbHouseP(parts, 30, -58, 12, 16, 3.4, "#dfe8dd", "#0b7fd4", "x-", 3);
+      parts.push(mkPart("block", 30, 1.5, -60, { sx: 4, sy: 1, sz: 2, color: "#8f5c2a" }));
+      /* drive-thru lane + window, east side */
+      parts.push(mkPart("block", 52, 1.03, -58, { sx: 8, sy: 0.06, sz: 34, color: "#434a57" }));
+      parts.push(mkPart("block", 22.3, 2.6, -58, { sx: 0.3, sy: 1.6, sz: 4, color: "#bfe6f5" }));
+      parts.push(mkPart("block", 48, 2.5, -72, { sx: 4, sy: 3, sz: 0.4, color: "#f5b301" }));
+      /* spawn at the restaurant front door */
+      parts.push(mkPart("spawn", 0, 1.25, -38));
+      /* ---- supply depot, west ---- */
+      bbHouseP(parts, -62, -52, 16, 14, 3.6, "#9aa3ad", "#39415a", "x+", 4);
+      parts.push(mkPart("block", -62, 1.6, -55, { sx: 3.4, sy: 1.2, sz: 3.4, color: "#8f5c2a" }));
+      parts.push(mkPart("block", -62, 1.6, -49, { sx: 3.4, sy: 1.2, sz: 3.4, color: "#5b6b8c" }));
+      parts.push(mkPart("block", -62, 2.9, -55, { sx: 3.4, sy: 1.2, sz: 3.4, color: "#f5b301" }));
+      /* ---- the 12 numbered houses (PZ_HOUSES_MAP) + gold number signs ---- */
+      PZ_HOUSES_MAP.forEach(function(h){
+        var southRow = h.z < 0;
+        bbHouseP(parts, h.x, h.z, 12, 10, 3.4, PZ_HOUSE_COLORS[(h.n - 1) % PZ_HOUSE_COLORS.length], PZ_HOUSE_ROOFS[(h.n - 1) % PZ_HOUSE_ROOFS.length], southRow ? "z+" : "z-", 2.6);
+        parts.push(mkPart("block", h.x, 2.0, h.z + (southRow ? 6.2 : -6.2), { sx: 2.4, sy: 1.6, sz: 0.3, color: "#f5b301" }));
+      });
+      /* ---- 4 corner plots (BB_HOMES pattern) ---- */
+      bbHouseP(parts, -62, -72, 14, 12, 3.4, "#f2a7c3", "#8b4fa8", "x+", 2.6);
+      bbHouseP(parts, 62, -72, 14, 12, 3.4, "#a7d7f2", "#0b7fd4", "x-", 2.6);
+      bbHouseP(parts, -62, 72, 14, 12, 3.4, "#d9c7f2", "#5b3a8c", "x+", 2.6);
+      bbHouseP(parts, 62, 72, 14, 12, 3.4, "#f2d5a7", "#c75b06", "x-", 2.6);
+      /* ---- player's south plot: starter home (PZ-C house tiers upgrade this) ---- */
+      parts.push(mkPart("block", 0, 1.04, 68, { sx: 38, sy: 0.08, sz: 32, color: "#cbb98a" }));
+      parts.push(mkPart("block", 0, 1.07, 57.5, { sx: 3.2, sy: 0.06, sz: 9.5, color: "#e8dcc3" }));
+      parts.push(mkPart("block", 12, 1.07, 57, { sx: 7.5, sy: 0.06, sz: 10.5, color: "#8f9bb0" }));
+      bbHouseP(parts, 0, 68, 19, 14, 3.4, "#f2e3c6", "#93272d", "z-", 2.6);
+      parts.push(mkPart("block", -5.4, 3.2, 60.95, { sx: 2.8, sy: 1.4, sz: 0.25, color: "#bfe6f5" }));
+      parts.push(mkPart("block", 5.4, 3.2, 60.95, { sx: 2.8, sy: 1.4, sz: 0.25, color: "#bfe6f5" }));
+      /* ---- Party Island, east (deck + bridge + dance floor + disco ball) ---- */
+      parts.push(mkPart("block", 69, 1.05, 2, { sx: 10, sy: 0.1, sz: 18, color: "#e8dcc3" }));
+      parts.push(mkPart("block", 59, 1.05, 2, { sx: 8, sy: 0.1, sz: 4, color: "#8f5c2a" }));
+      parts.push(mkPart("block", 69, 1.15, 2, { sx: 6, sy: 0.1, sz: 6, color: "#8b4fa8" }));
+      parts.push(mkPart("ball", 69, 4.6, 2, { sx: 1.6, sy: 1.6, sz: 1.6, color: "#dbe2f5" }));
+      parts.push(mkPart("block", 69, 1.5, -4, { sx: 3, sy: 0.8, sz: 2, color: "#e5484d" }));
+      parts.push(mkPart("block", 69, 1.5, 8, { sx: 3, sy: 0.8, sz: 2, color: "#0b7fd4" }));
+      parts.push(mkPart("ball", 66, 3.2, -6, { sx: 1.2, sy: 1.2, sz: 1.2, color: "#e56bb1" }));
+      parts.push(mkPart("ball", 72, 3.2, 8, { sx: 1.2, sy: 1.2, sz: 1.2, color: "#f5b301" }));
+      /* ---- The Dump, south (junk props + hidden coins) ---- */
+      parts.push(mkPart("block", -38, 1.4, 76, { sx: 4, sy: 1.8, sz: 3, color: "#5b6b8c", rot: 0.4 }));
+      parts.push(mkPart("block", -33, 1.2, 78, { sx: 3, sy: 1.4, sz: 2.4, color: "#39415a", rot: -0.3 }));
+      parts.push(mkPart("block", -43, 1.3, 79, { sx: 3.4, sy: 1.6, sz: 2.6, color: "#7a4a21" }));
+      parts.push(mkPart("ball", -36, 1.5, 74, { sx: 1.8, sy: 1.8, sz: 1.8, color: "#17181d" }));
+      parts.push(mkPart("ball", -41, 1.5, 75, { sx: 1.8, sy: 1.8, sz: 1.8, color: "#23252b" }));
+      parts.push(mkPart("block", -38, 2.6, 76, { sx: 3, sy: 1, sz: 2, color: "#3f9e4d", rot: 0.2 }));
+      /* ---- street trees (kept off roads, houses and plots) ---- */
+      [[9,20],[-9,20],[9,-20],[-9,-20],[20,9],[-20,9],[20,-9],[-20,-9],[24,24],[-24,24],[24,-24],[-24,-24],[48,44],[-48,44],[48,-44],[-48,-44]].forEach(function(tp){ bbTreeP(parts, tp[0], tp[1]); });
+      /* ---- coins scattered around town (+5 Coins each, standard) ---- */
+      [[6,8],[-8,10],[20,-18],[-20,18],[48,-30],[-48,30],[69,2],[-38,76],[-62,-52],[0,-38],[30,45],[-30,-45]].forEach(function(cp){
+        parts.push(mkPart("coin", cp[0], 1.9, cp[1]));
+      });
+      return parts;
+    }
+    function initPizzaPlace(scene, avatar, bots){
+      /* Profile blob: W7/persistence owns defaultPizza() + userFromProfile +
+         save wiring. If it has landed, S.user.pizza is the live blob; if not,
+         fall back to the guarded defaultPizza() call, then to this inline
+         shape (same fields as the brief §W7 blob) so the game still runs. */
+      var st = null;
+      if (S.user && S.user.pizza) st = S.user.pizza;
+      else if (typeof defaultPizza === "function"){ try { st = defaultPizza(); } catch(e){ st = null; } }
+      if (!st) st = { tips: 0, lifetime: 0, deliveries: 0, house: "starter", build: [], decor: [], vehicles: [], vehicle: "", gear: [], job: "", jobStats: { cashier: 0, cook: 0, boxer: 0, delivery: 0, supplier: 0, manager: 0 }, eotd: 0, bonusesGiven: 0, stock: { dough: 10, cheese: 10, pepperoni: 10, drinks: 10 }, day: 1, clock: 8 };
+      PZ = { tab: "jobs", panelOpen: false, job: st.job || "", jobStats: st.jobStats || {},
+        tips: (typeof st.tips === "number" ? st.tips : 0), lifetime: (typeof st.lifetime === "number" ? st.lifetime : 0),
+        deliveries: (typeof st.deliveries === "number" ? st.deliveries : 0),
+        house: st.house || "starter", build: st.build || [], decor: st.decor || [],
+        vehicles: st.vehicles || [], vehicle: st.vehicle || "", gear: st.gear || [],
+        eotd: st.eotd || 0, bonusesGiven: st.bonusesGiven || 0,
+        stock: st.stock || { dough: 10, cheese: 10, pepperoni: 10, drinks: 10 },
+        orders: [], day: (typeof st.day === "number" ? st.day : 1), clock: (typeof st.clock === "number" ? st.clock : 8), clockT: 0, dayT: 0, hudT: 0,
+        bots: bots || [], timers: [], labels: [], driving: false, car: null, carMesh: null, delivery: null,
+        PZ_HOUSES_MAP: PZ_HOUSES_MAP,
+        /* .81 W1 contract methods — defined here, other workers CALL them. */
+        eventMult: function(){
+          var m = 1;
+          if (PZ && typeof PZ.clock === "number" && PZ.clock >= 20 && PZ.clock < 22) m = 1.5; /* Neon Time: in-game 20:00-22:00, 1.5x */
+          try { if (new Date().getMinutes() < 10) m = 2; } catch(e){} /* Double Time: top 10 minutes of every real hour, 2x — keyed to the real clock so every client agrees */
+          return m;
+        },
+        addTips: function(n, why){
+          var mult = 1; try { mult = PZ.eventMult(); } catch(e){}
+          var amt = Math.round(n * mult);
+          PZ.tips += amt; PZ.lifetime += amt;
+          if (S.user && S.user.pizza){ S.user.pizza.tips = PZ.tips; S.user.pizza.lifetime = PZ.lifetime; }
+          try { if (typeof gameStat === "function") gameStat("pizza-place", "tips", amt); } catch(e){}
+          try { if (typeof refreshPizzaHud === "function") refreshPizzaHud(); } catch(e){}
+          if (why && typeof chatSys === "function") chatSys("💵 +" + amt + " Tips" + (mult > 1 ? " (x" + mult + " event!)" : "") + " — " + why);
+          return amt;
+        },
+        setJob: function(id){
+          if (typeof PZ_JOBS !== "undefined" && PZ_JOBS){ var ok = false; for (var i = 0; i < PZ_JOBS.length; i++) if (PZ_JOBS[i].id === id) ok = true; if (!ok && id) return false; }
+          PZ.job = id || "";
+          if (id){ PZ.jobStats[id] = PZ.jobStats[id] || 0; if (S.user && S.user.pizza){ S.user.pizza.job = id; S.user.pizza.jobStats = PZ.jobStats; } }
+          try { if (typeof refreshPizzaHud === "function") refreshPizzaHud(); } catch(e){}
+          return true;
+        }
+      };
+      P.pizza = PZ;
+      if (typeof pzAttach === "function"){ try { pzAttach(PZ); } catch(e){} } /* .81 PZ-C: attach job/vehicle methods to the PZ-B session */
+      /* depth-tested labels (Dad lesson): house numbers + station signs. */
+      if (typeof addBloxLabel === "function"){
+        try {
+          PZ_HOUSES_MAP.forEach(function(h){ PZ.labels.push(addBloxLabel("House " + h.n, "Deliver here", h.x, 7.2, h.z)); });
+          PZ.labels.push(addBloxLabel("🍕 Pizza Place", "Work • Eat • Deliver", 0, 8.8, -45));
+          PZ.labels.push(addBloxLabel("🍅 Toppings", "Cook: sauce, cheese, topping", 0, 5.4, -62));
+          PZ.labels.push(addBloxLabel("🔥 Ovens", "Cook: bake ~20s, don't burn it", 0, 6.2, -68));
+          PZ.labels.push(addBloxLabel("📦 Boxing", "Boxer: box finished pizzas", 10, 4.4, -55));
+          PZ.labels.push(addBloxLabel("🚚 Supply Depot", "Supplier: load boxes here", -62, 6.4, -52));
+          PZ.labels.push(addBloxLabel("🎉 Party Island", "Dance floor — cross the bridge", 69, 7.2, 2));
+          PZ.labels.push(addBloxLabel("🗑️ The Dump", "Junk — and hidden coins", -38, 5.2, 76));
+          PZ.labels.push(addBloxLabel("🏠 Your Home", "Starter house — upgrade it!", 0, 8.6, 60));
+        } catch(e){}
+      }
+      /* cross-worker hooks, all guarded: the HUD/panel worker owns these. */
+      try { if (typeof refreshPizzaHud === "function") refreshPizzaHud(); } catch(e){}
+      try { if (typeof openPizzaPanel === "function" && PZ.panelOpen) openPizzaPanel(PZ.tab || "jobs"); } catch(e){}
+    }
+    function updatePizzaPlace(dt){
+      var Z = PZ; if (!Z || !P || !P.pizza) return;
+      /* in-game clock: 1 game-hour per 30s, day rolls at midnight (Bloxburg pattern). */
+      Z.clockT = (Z.clockT || 0) + dt;
+      if (Z.clockT >= 30){ Z.clockT -= 30; Z.clock = (Z.clock + 1) % 24; if (Z.clock === 0) Z.day = (Z.day || 1) + 1; }
+      /* job/bot/event/vehicle updaters are method hooks the owning workers
+         attach to the PZ object (PZ.updateJobs etc.). Guarded, so the chained
+         extract works even before those patches land. */
+      try { if (Z.updateJobs) Z.updateJobs(dt); } catch(e){}
+      try { if (Z.updateBots) Z.updateBots(dt); } catch(e){}
+      try { if (Z.updateEvents) Z.updateEvents(dt); } catch(e){}
+      try { if (Z.updateVehicles) Z.updateVehicles(dt); } catch(e){}
+      /* throttled HUD refresh (same shape as Bloxburg's hudT gate). */
+      Z.hudT = (Z.hudT || 0) + dt;
+      if (Z.hudT >= 0.5){ Z.hudT = 0; try { if (typeof refreshPizzaHud === "function") refreshPizzaHud(); } catch(e){} }
+    }
+    function cleanupPizzaPlace(){
+      /* PZ-D owns the timer list shape; cancelTimers() is its hook — guarded. */
+      try { if (PZ && typeof PZ.cancelTimers === "function") PZ.cancelTimers(); } catch(e){}
+      try { if (PZ && PZ.timers) PZ.timers.forEach(function(t){ clearTimeout(t); clearInterval(t); }); } catch(e){}
+      try { var pan = $("pizzaPanel"); if (pan) pan.hidden = true; var hud = $("pizzaHud"); if (hud) hud.hidden = true; } catch(e){}
+      try { if (PZ && PZ.labels) PZ.labels.forEach(function(l){ if (P && P.scene) P.scene.remove(l); }); } catch(e){}
+      if (P) P.pizza = null;
+      PZ = null;
+      try { if (typeof saveProfile === "function") saveProfile(); } catch(e){}
     }
 
     /* ================= .23 modes: shared bits ================= */
@@ -40791,6 +41956,649 @@ function renderDevMarketPage69(){
       BB.bots.forEach(function(bs){ updateBloxBot(bs, dt); });
       BB.hudT -= dt;
       if (BB.hudT <= 0){ BB.hudT = 0.25; refreshBloxHud(); if (BB.panelOpen && BB.tab === "jobs") renderBloxPanel(); }
+    }
+    /* ============ Work at a Pizza Place — PZ-D (.81 W5/W6/W7) ============
+       Bots (coworkers + customers), events + day cycle, session helpers.
+       CONTRACT (shared with PZ-B / PZ-C — do not rename):
+       - module var PZ is the session object, same object as P.pizza.
+       - PZ.job / PZ.jobStats / PZ.stock / PZ.orders / PZ.addTips(n, why) /
+         PZ.setJob / PZ_JOBS / PZ_HOUSES / PZ_DECOR / PZ_GEAR / PZ_VEHICLES /
+         PZ.spawnVehicle / PZ.parkVehicle / PZ.driving / PZ.car are PZ-C's.
+       - refreshPizzaHud() / openPizzaPanel(tab) / renderPizzaPanel(tab) are PZ-C's.
+       - This file ADDS: PZ.eventMult / PZ.updateBots / PZ.updateEvents /
+         PZ.botAdvance / PZ.cancelTimers / PZ.endShift (attached by
+         pzAttachPZ81, called every frame from pzPizzaTick81).
+       - Bot -> queue interface: pzBotAdvance(kind, house) tries, in
+         order, PZ.advanceOrder(kind), PZ.completePizzaStep(kind),
+         PZ.botAdvance(kind) (another worker’s), then a direct fallback
+         on PZ-C’s counters (see pzBotAdvance). Order shape (PZ-C):
+         { id, pizzas, drinks, cooked, boxed, status, customer };
+         counters PZ.prepped / PZ.finished / PZ.boxed. Bot work moves
+         counters only — never Tips, never jobStats, never the
+         player-pay functions. Only a completed delivery pays, via
+         PZ.addTips (house pay, event multiplier applied there).
+       - Clock: PZ-B owns the in-game clock (updatePizzaPlace advances
+         it 1 game-hour per 30s). pzUpdateEvents NEVER advances it.
+       - PZ.eventMult is REPLACED by pzAttachPZ81 with pzEventMult
+         (PZ-C invited this; math identical to pzEventMultDefault).
+       - Bots never trade, hold items, or buy anything. Bot payouts are
+         fictional: only the CUSTOMER's payment for a completed order ever
+         reaches the player's Tips (via PZ.addTips, guarded).
+       ================================================================ */
+    var PZ = null; /* active pizza session (also P.pizza). PZ-B owns creation in initPizzaPlace; this duplicate `var` is the same module-scope slot and assigns the same null at load. */
+    var PZ_TICK81 = 0; /* incremented once per pzPizzaTick81 call */
+    var PZ_HOUSE_TIERS81 = ["starter", "cottage", "family", "suburban", "palace"];
+    var PZ_BOT_JOBS81 = ["cook", "boxer", "delivery", "cashier"]; /* supplier + manager stay player-only */
+    var PZ_CUST_NAMES81 = ["sam", "ruby", "max", "ivy", "noah", "luna"]; /* none overlap BOT_DEFS (maya/leo/zara/tom); every customer mesh also carries a CUSTOMER sub-label, so a customer can never be mistaken for a player */
+    var PZ_CUST_COLORS81 = [
+      { head:"#f2c894", torso:"#e5484d", arms:"#f2c894", legs:"#23252b" },
+      { head:"#c68642", torso:"#0b7fd4", arms:"#c68642", legs:"#e8e8e8" },
+      { head:"#8d5524", torso:"#f5b301", arms:"#8d5524", legs:"#274e13" },
+      { head:"#f5cd30", torso:"#8b4fa8", arms:"#f5cd30", legs:"#0b7fd4" },
+      { head:"#f2c894", torso:"#3f9e4d", arms:"#f2c894", legs:"#e8e8e8" },
+      { head:"#c68642", torso:"#e56bb1", arms:"#c68642", legs:"#23252b" }
+    ];
+    function pzPizzaState(){
+      if (!S.user) return defaultPizza();
+      ensureShopFields(S.user);
+      return S.user.pizza;
+    }
+    function pzPizzaSave(){ if (typeof saveProfile === "function"){ try { saveProfile(); } catch(e){} } }
+    function pzPizzaSaveNow(){ if (typeof saveProfileNow === "function"){ try { saveProfileNow(); } catch(e){} } }
+    /* ---- station / house positions. PZ-B's initPizzaPlace should set
+       PZ.stations = { counter, cook, box, window, door, table1..4, depot }
+       with exact map coords; until / unless it does, these spawn-relative
+       fallbacks keep every bot working. PZ_HOUSES (PZ-C) wins for houses. */
+    function pzStationById81(id){
+      if (typeof PZ_STATIONS !== "undefined" && PZ_STATIONS && PZ_STATIONS.length){
+        for (var i = 0; i < PZ_STATIONS.length; i++) if (PZ_STATIONS[i] && PZ_STATIONS[i].id === id && typeof PZ_STATIONS[i].x === "number") return { x: PZ_STATIONS[i].x, z: PZ_STATIONS[i].z };
+      }
+      return null;
+    }
+    /* ---- station / house positions. PZ_STATIONS (PZ-C, exact map coords)
+       wins by id; PZ.stations (a PZ-B map, if it ever sets one) second;
+       absolute fallbacks last (PZ-B's map as read from apply-pzb.js:
+       restaurant centre-north (0,-58), counter z=-46, tables z=-49). */
+    function pzStationPos(kind){
+      var alias = { cook:"topping1", box:"boxing", window:"drivethru", shelf:"shelf", depot:"depot", counter:"counter", oven:"oven1", supply:"supply" };
+      var id = alias[kind] || kind;
+      var hit = pzStationById81(id);
+      if (hit) return hit;
+      if (PZ && PZ.stations && PZ.stations[kind] && typeof PZ.stations[kind].x === "number") return PZ.stations[kind];
+      var fb = { counter:{ x: 0, z: -46 }, cook:{ x: -10, z: -60 }, box:{ x: -14, z: -54 }, oven:{ x: 6, z: -62 },
+        window:{ x: 14, z: -46 }, door:{ x: 0, z: -44 }, shelf:{ x: 16, z: -54 }, supply:{ x: -18, z: -64 }, depot:{ x: -62, z: 0 },
+        table1:{ x: -13, z: -49 }, table2:{ x: 13, z: -49 }, table3:{ x: -13, z: -44 }, table4:{ x: 13, z: -44 }, exit:{ x: 0, z: -40 } };
+      if (fb[kind]) return fb[kind];
+      var home = (P && P.botHome) ? P.botHome : { x: 0, z: 0 };
+      return { x: home.x, z: home.z };
+    }
+    function pzPickHouse81(){
+      /* A delivery house WITH its pay. PZ_HOUSES (PZ-C) carries positions
+         only ({n,x,z}) — pay is derived by DISTANCE from the restaurant
+         (pzHousePay, the brief/PZ-C rule: <50 near 15, <70 mid 25, else
+         far 40), the same rule a player delivery uses. The old
+         number-tier derivation (1-4 -> 15, 5-8 -> 25, 9-12 -> 40) paid
+         the same house differently by deliverer (e.g. House 1: 15 by
+         number, 40 by distance) and survives only as a fallback. */
+      var list = null, i;
+      if (typeof PZ_HOUSES !== "undefined" && PZ_HOUSES && PZ_HOUSES.length) list = PZ_HOUSES;
+      else if (typeof pzHouses === "function"){ try { list = pzHouses(); } catch(e){ list = null; } }
+      if (!list || !list.length){
+        if (typeof PZ_HOUSES_MAP !== "undefined" && PZ_HOUSES_MAP && PZ_HOUSES_MAP.length) list = PZ_HOUSES_MAP;
+        else if (PZ && PZ.PZ_HOUSES_MAP && PZ.PZ_HOUSES_MAP.length) list = PZ.PZ_HOUSES_MAP;
+      }
+      if (!list || !list.length) return null;
+      var h = list[Math.floor(Math.random() * list.length)];
+      if (typeof h.pay === "number") return h;
+      var n = h.n || 1;
+      if (typeof pzHousePay === "function") return { n: n, x: h.x, z: h.z, tier: (typeof pzHouseTier === "function" ? pzHouseTier(h) : "far"), pay: pzHousePay(h) }; /* .81 fix81 H4: distance pay (see comment above) */
+      return { n: n, x: h.x, z: h.z, tier: (n <= 4 ? "near" : n <= 8 ? "mid" : "far"), pay: (n <= 4 ? 15 : n <= 8 ? 25 : 40) };
+    }
+    function pzHousePos(n){
+      var list = null;
+      if (typeof PZ_HOUSES !== "undefined" && PZ_HOUSES && PZ_HOUSES.length) list = PZ_HOUSES;
+      else if (typeof pzHouses === "function"){ try { list = pzHouses(); } catch(e){ list = null; } }
+      if (!list || !list.length){
+        if (typeof PZ_HOUSES_MAP !== "undefined" && PZ_HOUSES_MAP && PZ_HOUSES_MAP.length) list = PZ_HOUSES_MAP;
+        else if (PZ && PZ.PZ_HOUSES_MAP && PZ.PZ_HOUSES_MAP.length) list = PZ.PZ_HOUSES_MAP;
+      }
+      if (list) for (var i = 0; i < list.length; i++) if (list[i] && list[i].n === n && typeof list[i].x === "number") return { x: list[i].x, z: list[i].z };
+      var home = (P && P.botHome) ? P.botHome : { x: 0, z: 0 };
+      var ang = (n - 1) / 12 * Math.PI * 2;
+      return { x: home.x + Math.cos(ang) * 45, z: home.z + Math.sin(ang) * 45 };
+    }
+    /* ---- W6: event math. Deterministic from clocks, never stored. ----
+       Double Time: 2x, 10 minutes every hour, keyed to the REAL clock
+       (top of the hour, minutes 0-9) so every client agrees.
+       Neon Time: 1.5x during the IN-GAME night window 20:00-22:00.
+       Double Time wins when both apply (2x, not 3x). */
+    function pzNeonActive(){
+      var c = (PZ && typeof PZ.clock === "number") ? PZ.clock : pzPizzaState().clock;
+      return c >= 20 && c < 22;
+    }
+    function pzEventMult(){
+      if (new Date().getMinutes() < 10) return 2;
+      if (pzNeonActive()) return 1.5;
+      return 1;
+    }
+    function pzEventName81(){
+      if (new Date().getMinutes() < 10) return "Double Time";
+      if (pzNeonActive()) return "Neon Time";
+      return null;
+    }
+    function pzDoubleSecsLeft(){
+      var now = new Date();
+      return Math.max(0, (10 - now.getMinutes()) * 60 - now.getSeconds());
+    }
+    function pzClockText(){
+      var c = (PZ && typeof PZ.clock === "number") ? PZ.clock : 8, h = Math.floor(c), m = Math.floor((c - h) * 60);
+      var ap = h >= 12 ? "PM" : "AM", h12 = h % 12; if (h12 === 0) h12 = 12;
+      return ((h >= 6 && h < 18) ? "\u2600\uFE0F " : "\uD83C\uDF19 ") + h12 + ":" + String(m).padStart(2, "0") + " " + ap;
+    }
+    function pzAttachPZ81(){
+      if (!PZ || typeof PZ !== "object") return;
+      PZ.eventMult = pzEventMult; /* .81 PZ-D owns events: replaces PZ-B’s inline fn / PZ-C’s pzEventMultDefault (both invited this; math identical, mine reads the live session clock PZ.clock) */
+      if (typeof PZ.updateBots !== "function") PZ.updateBots = pzUpdateBots;
+      if (typeof PZ.updateEvents !== "function") PZ.updateEvents = pzUpdateEvents;
+      if (typeof PZ.botAdvance !== "function") PZ.botAdvance = pzBotAdvance;
+      if (typeof PZ.cancelTimers !== "function") PZ.cancelTimers = pzCancelTimers;
+      if (typeof PZ.endShift !== "function") PZ.endShift = pzEndShift81;
+    }
+    function pzSetTimeout81(fn, ms){
+      var id = setTimeout(fn, ms);
+      if (PZ){ if (!Array.isArray(PZ._timers81)) PZ._timers81 = []; PZ._timers81.push(id); }
+      return id;
+    }
+    function pzCancelTimers(){
+      /* .81 W7: cancels every pizza timer/timeout. PZ-B's cleanupPizzaPlace
+         stub calls this guarded; mesh removal stays with cleanup. */
+      if (!PZ) return;
+      (PZ._timers81 || []).forEach(function(id){ try { clearTimeout(id); } catch(e){} try { clearInterval(id); } catch(e){} });
+      PZ._timers81 = [];
+      PZ._cancelled81 = true;
+    }
+    /* ---- W5: bot -> queue interface. kind is one of
+       "cook" | "box" | "deliver" | "cashier". Returns true when a ticket
+       actually advanced (so bots idle instead of spinning).
+       PZ-C's order shape (authoritative — read from apply-pzc.js):
+       { id (number, ++PZ.orderSeq), pizzas, drinks, cooked, boxed,
+       status: "waiting" | "done", customer: name | "Walk-in" }, plus
+       session counters PZ.prepped (prepped, awaiting oven), PZ.finished
+       (baked, on the boxing counter), PZ.boxed (on the delivery shelf).
+       Bot work moves those counters DIRECTLY and never pays Tips, never
+       bumps jobStats, and never calls pzCookStep / pzBoxOne / pzDeliver
+       (those pay the PLAYER). The ONLY Tips bot work ever produces is
+       the customer's payment when a delivery completes (house pay via
+       PZ.addTips, which applies PZ.eventMult itself). If a later worker
+       defines PZ.advanceOrder / PZ.completePizzaStep, those are tried
+       first. PZ.botAdvance(kind, house) IS this fallback, attached to
+       the session object, so other workers may call it too. ---- */
+    function pzBumpCounter81(key, d){
+      if (!PZ) return 0;
+      PZ[key] = (typeof PZ[key] === "number" ? PZ[key] : 0) + d;
+      return PZ[key];
+    }
+    function pzOrderById81(id){
+      if (!PZ || !Array.isArray(PZ.orders)) return null;
+      for (var i = 0; i < PZ.orders.length; i++) if (PZ.orders[i] && PZ.orders[i].id === id) return PZ.orders[i];
+      return null;
+    }
+    function pzOrderByCustomer81(name){
+      if (!PZ || !Array.isArray(PZ.orders) || !name) return null;
+      var done = null;
+      for (var i = PZ.orders.length - 1; i >= 0; i--){ var o = PZ.orders[i]; if (o && o.customer === name){ if (o.status !== "done") return o; if (!done) done = o; } }
+      return done;
+    }
+    function pzOrderIdForCustomer81(name){
+      var o = pzOrderByCustomer81(name);
+      return o ? o.id : null;
+    }
+    function pzOrderStage81(idOrName){
+      var o = null;
+      if (typeof idOrName === "number") o = pzOrderById81(idOrName);
+      else if (typeof idOrName === "string") o = pzOrderByCustomer81(idOrName);
+      if (!o) return null; /* no such ticket (yet) — NOT "done" */
+      if (o.status === "done") return "done";
+      return "waiting";
+    }
+    function pzHasBoxed81(){
+      if (PZ && typeof PZ.boxed === "number" && PZ.boxed > 0) return true;
+      if (PZ && Array.isArray(PZ.orders)) for (var i = 0; i < PZ.orders.length; i++){ var o = PZ.orders[i]; if (o && o.status !== "done" && o.boxed > 0) return true; }
+      return false;
+    }
+    function pzQueueCustomer81(c){
+      /* Add a customer object to the SHARED PZ.customers handoff queue
+         (PZ-C's pzTakeOrder consumes it with .shift() when the player
+         takes the order). No-op when already queued. */
+      if (!PZ || !c) return;
+      if (!Array.isArray(PZ.customers)) PZ.customers = [];
+      if (PZ.customers.indexOf(c) < 0) PZ.customers.push(c);
+    }
+    function pzUnqueueCustomer81(objOrName){
+      if (!PZ || !Array.isArray(PZ.customers)) return null;
+      for (var i = 0; i < PZ.customers.length; i++){ var c = PZ.customers[i];
+        if (c === objOrName || (typeof objOrName === "string" && c && c.name === objOrName)){ return PZ.customers.splice(i, 1)[0]; } }
+      return null;
+    }
+    function pzNewOrder81(customerName){
+      /* Bot cashier takes an order for a waiting customer: the SAME
+         ticket shape as PZ-C's pzTakeOrder, but WITHOUT the +5 Tips and
+         without the jobStats bump — bot payouts are fictional. Consumes
+         the named customer from the shared PZ.customers queue, mirroring
+         pzTakeOrder's shift(). Capped at 8 open tickets. */
+      if (!PZ) return null;
+      if (typeof PZ.addOrder === "function"){ try { var id0 = PZ.addOrder(customerName); if (id0) return id0; } catch(e){} }
+      if (!Array.isArray(PZ.orders)) return null;
+      var open = 0;
+      for (var i = 0; i < PZ.orders.length; i++) if (PZ.orders[i] && PZ.orders[i].status !== "done") open++;
+      if (open >= 8) return null;
+      if (typeof PZ.orderSeq !== "number") PZ.orderSeq = 0;
+      var pizzas = 1 + Math.floor(Math.random() * 3);
+      var order = { id: ++PZ.orderSeq, pizzas: pizzas, drinks: Math.floor(Math.random() * 3), cooked: 0, boxed: 0, status: "waiting", customer: customerName || "Walk-in" };
+      PZ.orders.push(order);
+      pzUnqueueCustomer81(customerName);
+      if (typeof refreshPizzaHud === "function"){ try { refreshPizzaHud(); } catch(e){} }
+      return order.id;
+    }
+    function pzPayCustomer81(order){
+      /* The customer's payment for a completed delivery: house pay, via
+         PZ.addTips (which applies PZ.eventMult itself). The direct-credit
+         fallback applies the multiplier once here, so it is never doubled. */
+      if (!order) return;
+      var amount = (typeof order.pay === "number") ? order.pay : 15;
+      if (PZ && typeof PZ.addTips === "function"){ try { PZ.addTips(amount, "customer " + (order.customer || "")); return; } catch(e){} }
+      var st = pzPizzaState();
+      var credited = Math.round(amount * pzEventMult());
+      st.tips += credited; st.lifetime += credited;
+      if (PZ) PZ.tips = st.tips;
+      if (typeof refreshPizzaHud === "function"){ try { refreshPizzaHud(); } catch(e){} }
+      pzPizzaSave();
+    }
+    function pzBotAdvance(kind, house){
+      if (!PZ || PZ._cancelled81) return false;
+      /* 1) A canonical advancer wins when present (none exists in PZ-C). */
+      if (typeof PZ.advanceOrder === "function"){ try { if (PZ.advanceOrder(kind)) return true; } catch(e){} }
+      if (typeof PZ.completePizzaStep === "function"){ try { if (PZ.completePizzaStep(kind)) return true; } catch(e){} }
+      /* 2) PZ.botAdvance as defined by another worker under this exact
+         name — but never recurse into this same function (it is attached
+         as PZ.botAdvance by pzAttachPZ81). */
+      if (typeof PZ.botAdvance === "function" && PZ.botAdvance !== pzBotAdvance){ try { if (PZ.botAdvance(kind, house)) return true; } catch(e){} }
+      /* 3) Fallback: PZ-C counters, no Tips, no jobStats, no player-pay
+         functions. A differently-shaped queue simply yields nothing here. */
+      if (!Array.isArray(PZ.orders)) return false;
+      var i, o;
+      if (kind === "cook"){
+        var ord = null;
+        for (i = 0; i < PZ.orders.length; i++){ o = PZ.orders[i]; if (o && o.status !== "done" && o.cooked < o.pizzas){ ord = o; break; } }
+        if (!ord) return false;
+        var st = pzPizzaState();
+        if (!st.stock) return false;
+        if ((st.stock.dough || 0) <= 0 || (st.stock.cheese || 0) <= 0 || (st.stock.pepperoni || 0) <= 0) return false; /* out of stock — Supplier needed; bot waits, nothing consumed */
+        st.stock.dough--; st.stock.cheese--; st.stock.pepperoni--;
+        /* one bot pizza ≈ 45s all-in (prep 3 steps + ~20s bake): it comes
+           straight out of the oven onto the boxing counter. */
+        pzBumpCounter81("finished", 1);
+        ord.cooked++;
+        if (typeof refreshPizzaHud === "function"){ try { refreshPizzaHud(); } catch(e){} }
+        return true;
+      }
+      if (kind === "box"){
+        if ((PZ.finished || 0) <= 0) return false;
+        pzBumpCounter81("finished", -1); pzBumpCounter81("boxed", 1);
+        var ord2 = null;
+        for (i = 0; i < PZ.orders.length; i++){ o = PZ.orders[i]; if (o && o.status !== "done" && o.boxed < o.cooked){ ord2 = o; break; } }
+        if (ord2) ord2.boxed++;
+        if (typeof refreshPizzaHud === "function"){ try { refreshPizzaHud(); } catch(e){} }
+        return true;
+      }
+      if (kind === "deliver"){
+        if ((PZ.boxed || 0) <= 0) return false;
+        var h = house || pzPickHouse81();
+        if (!h) return false;
+        pzBumpCounter81("boxed", -1);
+        var ord3 = null;
+        for (i = 0; i < PZ.orders.length; i++){ o = PZ.orders[i]; if (o && o.status !== "done" && o.boxed > 0){ ord3 = o; break; } }
+        if (ord3) ord3.status = "done";
+        var st3 = pzPizzaState();
+        st3.deliveries = (st3.deliveries || 0) + 1;
+        if (PZ.shift && typeof PZ.shift.deliveries === "number") PZ.shift.deliveries++;
+        PZ.deliveries = st3.deliveries;
+        if (typeof gameStat === "function"){ try { gameStat("pizza-place", "deliveries", 1); } catch(e){} }
+        pzPayCustomer81({ pay: h.pay, customer: ord3 ? ord3.customer : "customer" });
+        return true;
+      }
+      if (kind === "cashier"){
+        var cust = (PZ.customers && PZ.customers.length) ? PZ.customers[0] : null;
+        if (!cust) return false;
+        return !!pzNewOrder81(cust.name || "Customer");
+      }
+      return false;
+    }
+    function pzEndShift81(silent){
+      /* .81 W7: copy session totals into u.pizza and save (debounced).
+         Called on day rollover and (by PZ-B's cleanupPizzaPlace) on leave.
+         Only ever writes the player's OWN profile fields. */
+      if (!PZ) return;
+      var st = pzPizzaState();
+      if (typeof PZ.tips === "number") st.tips = PZ.tips;
+      if (typeof PZ.deliveries === "number") st.deliveries = Math.max(st.deliveries || 0, PZ.deliveries);
+      if (typeof PZ.day === "number") st.day = PZ.day;
+      if (typeof PZ.clock === "number") st.clock = PZ.clock;
+      if (typeof PZ.job === "string") st.job = PZ.job;
+      if (PZ.jobStats && typeof PZ.jobStats === "object") Object.keys(PZ.jobStats).forEach(function(k){ if (typeof st.jobStats[k] === "number") st.jobStats[k] = Math.max(st.jobStats[k] || 0, PZ.jobStats[k] || 0); });
+      if (PZ.stock && typeof PZ.stock === "object") Object.keys(PZ.stock).forEach(function(k){ if (typeof PZ.stock[k] === "number") st.stock[k] = PZ.stock[k]; });
+      if (!silent) pzPizzaSave();
+    }
+    /* ---- W5: coworkers. The 4 generic bots (maya/leo/zara/tom) are
+       assigned crew jobs; a bot Cook finishes a pizza every ~45s, a bot
+       Boxer boxes every ~20s, a bot Cashier takes an order every ~30s,
+       a bot Delivery drives a boxed order to a house on a ~60s cycle.
+       If the player switches jobs, pzAssignCoworkers81 re-runs and the
+       freed job is backfilled (the 4th bot doubles Cook when the player
+       holds one of the 4 crew jobs). Per-frame cost is one botStep per
+       bot — the same cost class as updateBloxBot. ---- */
+    function pzSyncBotMesh81(b, dt){
+      if (!b || !b.mesh) return;
+      b.mesh.position.x = b.x; b.mesh.position.z = b.z;
+      if (typeof updateAvatarAnim === "function"){ try { updateAvatarAnim(b.mesh, dt, { moving: b.moving > 0, sprint:false, grounded:true, vy:0, baseYaw: b.faceYaw || 0, baseY: 1, inGame:false }); } catch(e){} }
+    }
+    function pzAssignCoworkers81(){
+      if (!P || !Array.isArray(P.bots)) return;
+      var pj = (typeof PZ.job === "string") ? PZ.job : "";
+      var jobs = PZ_BOT_JOBS81.filter(function(j){ return j !== pj; });
+      PZ.coworkers = [];
+      for (var k = 0; k < P.bots.length; k++){
+        var b = P.bots[k];
+        var job = (k < jobs.length) ? jobs[k] : "cook"; /* 4th bot doubles Cook when the player holds a crew job */
+        var st = pzStationPos(job === "boxer" ? "box" : job === "cook" ? "cook" : "counter");
+        PZ.coworkers.push({ bot: b, job: job, t: 5 + k * 7, state: "work", tx: st.x, tz: st.z, house: null, carMesh: null });
+      }
+    }
+    function pzInitBots81(){
+      if (!P || !Array.isArray(P.bots) || !P.bots.length) return false;
+      PZ.coworkers = []; PZ._custList81 = []; PZ.driveThru = [];
+      if (!Array.isArray(PZ.customers)) PZ.customers = []; /* shared handoff queue (PZ-C owns the field; never reset it when present) */
+      PZ._custT81 = 0; PZ._custSpawnT81 = 0; PZ._dtT81 = 20;
+      PZ._lastJob81 = (typeof PZ.job === "string") ? PZ.job : "";
+      PZ._lastDay81 = (typeof PZ.day === "number") ? PZ.day : 1;
+      PZ._doubleWas81 = new Date().getMinutes() < 10;
+      PZ._neonWas81 = pzNeonActive();
+      pzAssignCoworkers81();
+      PZ._botsInit81 = true;
+      return true;
+    }
+    function pzMakeBotCar81(color){
+      if (typeof THREE === "undefined") return null;
+      var g = new THREE.Group();
+      var body = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.6, 3.2), new THREE.MeshLambertMaterial({ color: color || 0xe5484d }));
+      body.position.y = 0.7; g.add(body);
+      var cab = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.6, 1.5), new THREE.MeshLambertMaterial({ color: 0x9fd8ff }));
+      cab.position.set(0, 1.25, -0.2); g.add(cab);
+      [[-0.85, 1.1], [0.85, 1.1], [-0.85, -1.1], [0.85, -1.1]].forEach(function(p){
+        var w = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.55, 0.55), new THREE.MeshLambertMaterial({ color: 0x1a1a1a }));
+        w.position.set(p[0], 0.35, p[1]); g.add(w);
+      });
+      return g;
+    }
+    function pzShowBotCar81(cw, show){
+      if (!P || !P.scene) return;
+      if (show && !cw.carMesh){ cw.carMesh = pzMakeBotCar81(0xe5484d); if (cw.carMesh) P.scene.add(cw.carMesh); }
+      if (!show && cw.carMesh){ P.scene.remove(cw.carMesh); cw.carMesh = null; }
+      if (cw.carMesh && cw.bot){ cw.carMesh.position.set(cw.bot.x, 0, cw.bot.z); cw.carMesh.rotation.y = cw.bot.faceYaw || 0; }
+    }
+    function pzTickCoworker81(cw, dt){
+      var b = cw.bot; if (!b || !b.mesh) return;
+      cw.t -= dt;
+      if (cw.job === "delivery" && (cw.state === "toHouse" || cw.state === "return")){
+        var tx = cw.state === "toHouse" ? cw.house.x : pzStationPos("counter").x;
+        var tz = cw.state === "toHouse" ? cw.house.z : pzStationPos("counter").z;
+        if (typeof botStep === "function") botStep(b, tx, tz, 6, dt);
+        pzSyncBotMesh81(b, dt); pzShowBotCar81(cw, true);
+        var d = Math.hypot(tx - b.x, tz - b.z);
+        if (d < 1.5){
+          if (cw.state === "toHouse"){ pzBotAdvance("deliver", cw.house); cw.state = "return"; }
+          else { cw.state = "work"; cw.t = 60; pzShowBotCar81(cw, false); }
+        }
+        return;
+      }
+      var st = pzStationPos(cw.job === "boxer" ? "box" : cw.job === "cook" ? "cook" : "counter");
+      if (cw.tx !== st.x || cw.tz !== st.z){ cw.tx = st.x; cw.tz = st.z; }
+      var dist = 999;
+      if (typeof botStep === "function") dist = botStep(b, cw.tx, cw.tz, 3.3, dt);
+      pzSyncBotMesh81(b, dt);
+      if (cw.t > 0) return;
+      if (dist > 1.5){ cw.t = 2; return; } /* still walking to the station — retry soon, do not work from across the room */
+      if (cw.job === "cook"){ cw.t = 45; pzBotAdvance("cook"); }
+      else if (cw.job === "boxer"){ cw.t = 20; pzBotAdvance("box"); }
+      else if (cw.job === "cashier"){ cw.t = 30; pzBotAdvance("cashier"); }
+      else if (cw.job === "delivery"){
+        cw.t = 60;
+        if (pzHasBoxed81()){ cw.state = "toHouse"; cw.house = pzPickHouse81(); }
+      }
+    }
+    /* ---- W5: customers. Up to 6 extra meshes, labelSprite(name,
+       "CUSTOMER") — clearly not players, clearly not staff. Loop: walk
+       in -> queue at the counter (joining the SHARED PZ.customers queue,
+       so the PLAYER cashier can serve them via PZ-C's pzTakeOrder) ->
+       order (ticket joins YOUR queue, placed by the player or by the bot
+       Cashier) -> wait at a table -> leave when the order completes.
+       The delivery payout IS the customer's payment (credited by whoever
+       delivers, player or bot) — the customer never pays twice. Count
+       scales with time of day and events. ---- */
+    function pzCustomerTarget81(){
+      var n = 2;
+      var c = (PZ && typeof PZ.clock === "number") ? PZ.clock : 8;
+      if (c >= 11 && c < 14) n += 2; /* lunch rush */
+      if (c >= 17 && c < 20) n += 1; /* dinner */
+      if (pzEventName81()) n += 1; /* events draw a crowd */
+      if (PZ && Array.isArray(PZ.orders)){ var open = 0; for (var i = 0; i < PZ.orders.length; i++) if (PZ.orders[i] && PZ.orders[i].status !== "done") open++; if (open >= 6) n = Math.min(n, 2); } /* kitchen slammed — fewer new orders */
+      return Math.max(0, Math.min(6, n));
+    }
+    function pzSpawnCustomer81(){
+      if (!P || !P.scene || typeof buildAvatarMesh !== "function" || typeof labelSprite !== "function") return false;
+      var used = {};
+      PZ._custList81.forEach(function(c){ used[c.name] = true; });
+      var name = null;
+      for (var i = 0; i < PZ_CUST_NAMES81.length; i++) if (!used[PZ_CUST_NAMES81[i]]){ name = PZ_CUST_NAMES81[i]; break; }
+      if (!name) return false;
+      var ci = PZ_CUST_NAMES81.indexOf(name);
+      var def = { name: name, colors: PZ_CUST_COLORS81[ci % PZ_CUST_COLORS81.length], face: "smile", bodyType: (ci % 2 === 0) ? "girl" : "boy" };
+      var mesh = buildAvatarMesh(def);
+      var label = labelSprite(name, "CUSTOMER"); label.position.y = 2.85; mesh.add(label);
+      var door = pzStationPos("door");
+      mesh.position.set(door.x, 0, door.z);
+      P.scene.add(mesh);
+      var q = pzStationPos("counter");
+      PZ._custList81.push({ name: name, mesh: mesh, x: door.x, z: door.z, tx: q.x + 2, tz: q.z + 2, faceYaw: 0, moving: 0,
+        state: "enter", t: 0, orderId: null, table: null, waitT: 0 });
+      return true;
+    }
+    function pzRemoveCustomer81(idx){
+      var c = PZ._custList81[idx]; if (!c) return;
+      pzUnqueueCustomer81(c);
+      if (P && P.scene && c.mesh) P.scene.remove(c.mesh);
+      PZ._custList81.splice(idx, 1);
+    }
+    function pzCustomerToTable81(c){
+      c.table = "table" + (1 + Math.floor(Math.random() * 4));
+      var tp = pzStationPos(c.table); c.tx = tp.x; c.tz = tp.z; c.state = "toTable";
+    }
+    function pzTickCustomer81(c, dt, idx){
+      c.t -= dt;
+      if (c.state === "enter" || c.state === "toTable" || c.state === "leave"){
+        if (typeof botStep === "function") botStep(c, c.tx, c.tz, 3.3, dt);
+        pzSyncBotMesh81(c, dt);
+        var d = Math.hypot(c.tx - c.x, c.tz - c.z);
+        if (d > 1.2) return;
+        if (c.state === "enter"){ c.state = "queue"; c.t = 4 + Math.random() * 4; pzQueueCustomer81(c); }
+        else if (c.state === "toTable"){ c.state = "wait"; c.t = 0; c.waitT = 0; }
+        else if (c.state === "leave"){ pzRemoveCustomer81(idx); }
+        return;
+      }
+      if (c.state === "queue"){
+        if (!PZ.customers || PZ.customers.indexOf(c) < 0){
+          /* served by the PLAYER cashier (pzTakeOrder shifted us out of
+             the shared queue) — find our ticket and go sit down. */
+          var oid = pzOrderIdForCustomer81(c.name);
+          if (oid){ c.orderId = oid; pzCustomerToTable81(c); }
+          else c.t = 2; /* shifted but no ticket visible yet — wait briefly */
+          return;
+        }
+        if (c.t > 0) return;
+        /* queue timer expired: the bot Cashier serves the oldest waiter. */
+        pzBotAdvance("cashier");
+        if (!PZ.customers || PZ.customers.indexOf(c) < 0){
+          var oid2 = pzOrderIdForCustomer81(c.name);
+          if (oid2){ c.orderId = oid2; pzCustomerToTable81(c); }
+          else { var ex0 = pzStationPos("exit"); c.tx = ex0.x; c.tz = ex0.z; c.state = "leave"; }
+        } else c.t = 6; /* not oldest yet — keep waiting */
+        return;
+      }
+      if (c.state === "wait"){
+        c.waitT += dt;
+        var stage = pzOrderStage81(c.orderId);
+        if (stage === "done"){
+          if (typeof toast === "function" && Math.random() < 0.5) toast("\uD83C\uDF55 " + c.name + " enjoyed their pizza and headed out!");
+          var ex2 = pzStationPos("exit"); c.tx = ex2.x; c.tz = ex2.z; c.state = "leave";
+          return;
+        }
+        if (stage === null || c.waitT > 150){ var ex3 = pzStationPos("exit"); c.tx = ex3.x; c.tz = ex3.z; c.state = "leave"; } /* order gone, or waited too long — leaves without paying; honest, no free Tips */
+        return;
+      }
+    }
+    /* ---- W5: drive-thru customers. A bot car mesh arrives at the window
+       on a ~50s timer, joins the SHARED PZ.customers queue (so the player
+       can serve it from inside at the window, PZ-C's pzTakeOrder), waits
+       up to 25s, then drives off — early if its order completes. The
+       delivery payout is its payment; it never pays twice. ---- */
+    function pzSpawnDriveThru81(){
+      if (!P || !P.scene || typeof buildAvatarMesh !== "function" || typeof labelSprite !== "function") return;
+      if (PZ.driveThru.length >= 2) return; /* at most 2 waiting at the window */
+      var ci = Math.floor(Math.random() * PZ_CUST_NAMES81.length);
+      var name = PZ_CUST_NAMES81[ci];
+      var def = { name: name, colors: PZ_CUST_COLORS81[ci % PZ_CUST_COLORS81.length], face: "smile", bodyType: "boy" };
+      var mesh = buildAvatarMesh(def);
+      var label = labelSprite(name, "CUSTOMER"); label.position.y = 2.85; mesh.add(label);
+      var win = pzStationPos("window");
+      var car = pzMakeBotCar81(0x0b7fd4);
+      var startX = win.x + 30, startZ = win.z;
+      mesh.position.set(startX, 1.1, startZ);
+      if (car){ car.position.set(startX, 0, startZ); P.scene.add(car); }
+      P.scene.add(mesh);
+      PZ.driveThru.push({ name: name, mesh: mesh, carMesh: car, x: startX, z: startZ, tx: win.x + 3, tz: win.z,
+        faceYaw: 0, moving: 0, state: "arrive", t: 25, orderId: null });
+    }
+    function pzTickDriveThru81(d, dt, idx){
+      d.t -= dt;
+      if (d.state === "arrive"){
+        if (typeof botStep === "function") botStep(d, d.tx, d.tz, 6, dt);
+        d.mesh.position.set(d.x, 1.1, d.z);
+        if (d.carMesh){ d.carMesh.position.set(d.x, 0, d.z); d.carMesh.rotation.y = d.faceYaw || 0; }
+        if (Math.hypot(d.tx - d.x, d.tz - d.z) < 1.5){ d.state = "wait"; pzQueueCustomer81(d); }
+        return;
+      }
+      if (d.state === "wait"){
+        var oid = d.orderId || pzOrderIdForCustomer81(d.name);
+        if (oid) d.orderId = oid;
+        var stage = oid ? pzOrderStage81(oid) : null;
+        if (stage === "done" || d.t <= 0){
+          if (stage === "done" && typeof toast === "function" && Math.random() < 0.5) toast("\uD83D\uDE97 " + d.name + " got their drive-thru order and drove off!");
+          pzUnqueueCustomer81(d);
+          d.state = "leave"; d.tx = d.x + 30; d.tz = d.z;
+        }
+        return;
+      }
+      if (d.state === "leave"){
+        if (typeof botStep === "function") botStep(d, d.tx, d.tz, 7, dt);
+        d.mesh.position.set(d.x, 1.1, d.z);
+        if (d.carMesh){ d.carMesh.position.set(d.x, 0, d.z); d.carMesh.rotation.y = d.faceYaw || 0; }
+        if (Math.hypot(d.tx - d.x, d.tz - d.z) < 1.5 || d.t < -15){
+          pzUnqueueCustomer81(d);
+          if (P && P.scene){ if (d.mesh) P.scene.remove(d.mesh); if (d.carMesh) P.scene.remove(d.carMesh); }
+          PZ.driveThru.splice(idx, 1);
+        }
+        return;
+      }
+    }
+    function pzUpdateBots(dt){
+      /* W5 master bot tick. Frame-guarded on P.time so a second caller in
+         the same frame (e.g. PZ-B's updatePizzaPlace AND pzPizzaTick81)
+         can never double-advance timers or the queue. */
+      if (!PZ || !P || P.paused) return;
+      var f = P.time; if (PZ._botFrame81 === f) return; PZ._botFrame81 = f;
+      if (PZ._cancelled81) return;
+      pzAttachPZ81();
+      if (!PZ._botsInit81 && !pzInitBots81()) return;
+      var pj = (typeof PZ.job === "string") ? PZ.job : "";
+      if (pj !== PZ._lastJob81){ PZ._lastJob81 = pj; pzAssignCoworkers81(); } /* job switch: a bot backfills the freed job */
+      var i;
+      for (i = 0; i < PZ.coworkers.length; i++) pzTickCoworker81(PZ.coworkers[i], dt);
+      PZ._custT81 = (PZ._custT81 || 0) - dt;
+      if (PZ._custT81 <= 0){
+        PZ._custT81 = 1;
+        if (PZ._custList81.length < pzCustomerTarget81()){
+          PZ._custSpawnT81 = (PZ._custSpawnT81 || 0) - 1;
+          if (PZ._custSpawnT81 <= 0){ PZ._custSpawnT81 = 8; pzSpawnCustomer81(); }
+        }
+      }
+      for (i = PZ._custList81.length - 1; i >= 0; i--) pzTickCustomer81(PZ._custList81[i], dt, i);
+      PZ._dtT81 = (PZ._dtT81 || 0) - dt;
+      if (PZ._dtT81 <= 0){ PZ._dtT81 = 50; pzSpawnDriveThru81(); }
+      for (i = PZ.driveThru.length - 1; i >= 0; i--) pzTickDriveThru81(PZ.driveThru[i], dt, i);
+    }
+    function pzApplyNeon81(on){
+      /* Neon Time visuals — best effort only. The payout multiplier and
+         the announcement are the guaranteed parts; if PZ-B runs its own
+         sky update each frame it owns the sky and this tint is overwritten
+         next frame, which is fine. Never touches another game's scene. */
+      if (!P || !P.scene) return;
+      try {
+        if (on){
+          if (P.scene.background && P.scene.background.isColor){ if (!PZ._skySaved81) PZ._skySaved81 = P.scene.background.clone(); P.scene.background.setHex(0x2a1650); if (P.scene.fog) P.scene.fog.color.setHex(0x2a1650); }
+          (PZ.neonSigns || []).forEach(function(m){ try { if (m && m.material && m.material.emissive){ if (!m.userData) m.userData = {}; if (!m.userData._neonSaved81){ m.userData._neonSaved81 = m.material.emissive.getHex(); } m.material.emissive.setHex(0xff2fd6); } } catch(e){} });
+        } else {
+          if (PZ._skySaved81 && P.scene.background && P.scene.background.isColor){ P.scene.background.copy(PZ._skySaved81); if (P.scene.fog) P.scene.fog.color.copy(PZ._skySaved81); PZ._skySaved81 = null; }
+          (PZ.neonSigns || []).forEach(function(m){ try { if (m && m.material && m.material.emissive && m.userData && typeof m.userData._neonSaved81 === "number") m.material.emissive.setHex(m.userData._neonSaved81); } catch(e){} });
+        }
+      } catch(e){}
+    }
+    function pzUpdateEvents(dt){
+      /* W6 master event tick. PZ-B OWNS the in-game clock (updatePizzaPlace
+         advances it 1 game-hour per 30s and rolls the day) — this tick
+         NEVER advances it, or the day would run double-speed. It only
+         watches the clock PZ-B maintains: Double/Neon transitions, day
+         rollover (sync + save), and the throttled HUD refresh. Also
+         frame-guarded on P.time like pzUpdateBots. */
+      if (!PZ || !P || P.paused) return;
+      var f = P.time; if (PZ._evFrame81 === f) return; PZ._evFrame81 = f;
+      if (PZ._cancelled81) return;
+      pzAttachPZ81();
+      if (typeof PZ.clock !== "number" || !isFinite(PZ.clock)){ var _st81 = pzPizzaState(); PZ.clock = _st81.clock; if (typeof PZ.day !== "number") PZ.day = _st81.day; } /* heal a session shape without a clock (PZ-C's pzNewSession carries none) */
+      if (typeof PZ._doubleWas81 !== "boolean") PZ._doubleWas81 = new Date().getMinutes() < 10;
+      if (typeof PZ._neonWas81 !== "boolean") PZ._neonWas81 = pzNeonActive();
+      if (typeof PZ._lastDay81 !== "number") PZ._lastDay81 = PZ.day || 1;
+      var dbl = new Date().getMinutes() < 10, neon = pzNeonActive();
+      if (dbl && !PZ._doubleWas81){ PZ._doubleWas81 = true; toast("\u26A1 Double Time! All Tips payouts are DOUBLED for the next " + Math.ceil(pzDoubleSecsLeft() / 60) + " minutes!"); if (typeof chatSys === "function") chatSys("\u26A1 Double Time at the Pizza Place — 2x Tips!"); }
+      else if (!dbl && PZ._doubleWas81){ PZ._doubleWas81 = false; toast("Double Time is over — back to normal Tips."); }
+      if (neon && !PZ._neonWas81){ PZ._neonWas81 = true; toast("\uD83C\uDF03 Neon Time! 1.5x Tips and the restaurant glows neon until 22:00."); if (typeof chatSys === "function") chatSys("\uD83C\uDF03 Neon Time at the Pizza Place — 1.5x Tips!"); pzApplyNeon81(true); }
+      else if (!neon && PZ._neonWas81){ PZ._neonWas81 = false; toast("Neon Time is over — the lights are back to normal."); pzApplyNeon81(false); }
+      if ((PZ.day || 1) !== PZ._lastDay81){ PZ._lastDay81 = PZ.day || 1; PZ.bonusesGiven = 0; PZ.eotdGiven = false; /* .81 FIX81-SHIFT: new day = new shift */ pzEndShift81(false); toast("\uD83C\uDF05 Day " + PZ._lastDay81 + " at the Pizza Place!"); }
+      PZ._hudT81 = (PZ._hudT81 || 0) - dt;
+      var minNow = Math.floor(PZ.clock * 60);
+      if ((PZ._hudT81 <= 0 || minNow !== PZ._hudMin81) && typeof refreshPizzaHud === "function"){ PZ._hudT81 = 1; PZ._hudMin81 = minNow; try { refreshPizzaHud(); } catch(e){} }
+    }
+    function pzPizzaTick81(dt){
+      /* Per-frame entry point wired into playLoop (O1). Syncs the module
+         PZ with P.pizza (PZ-B sets both; this covers any order), attaches
+         the PZ.* API, then runs events + bots. The two update fns are
+         frame-guarded, so PZ-B's updatePizzaPlace may ALSO call
+         PZ.updateBots/PZ.updateEvents without double-running them. */
+      if (!P || !P.pizza) return;
+      if (PZ !== P.pizza) PZ = P.pizza;
+      PZ_TICK81++;
+      pzAttachPZ81();
+      pzUpdateEvents(dt);
+      pzUpdateBots(dt);
     }
     /* ----- HUD + panel ----- */
     function refreshBloxHud(){
@@ -42709,8 +44517,20 @@ function renderDevMarketPage69(){
         var pz77 = $("selPZ"); if (pz77) pz77.value = p.z;
         return;
       }
+      /* .81 W0-B5: the plain Car, Race Car and Truck all share PART_TYPES.car
+         ("Car ·car"), so the panel could not tell them apart. The kind rides
+         on p.carKind — set by tbCar/insertTbSpecs and kept through save/load
+         (prunePlaceParts keeps unknown fields) — so show the kind's own name
+         and kind tag; a car with no carKind stays "Car ·car". Sizes are
+         per-part already (p.sx/p.sy/p.sz), and all three kinds are
+         2.2 × 1.6 × 4.4, so no size change is needed. */
+      var carKind81 = (p.type === "car" || p.behavior === "car") ? (p.carKind || "car") : null;
+      var selName81 = t.label;
+      if (carKind81 === "truck") selName81 = "Drivable Truck";
+      else if (carKind81 === "race") selName81 = "Drivable Race Car";
+      var selKind81 = carKind81 || p.behavior;
       panel.innerHTML =
-        '<div class="sel-name">' + t.label + (p.behavior ? ' · <span style="color:var(--muted);font-size:.82rem">' + p.behavior + '</span>' : '') + '</div>' +
+        '<div class="sel-name">' + selName81 + (selKind81 ? ' · <span style="color:var(--muted);font-size:.82rem">' + selKind81 + '</span>' : '') + '</div>' +
         '<div class="sel-empty" id="selPos">Position ' + p.x + ", " + p.y + ", " + p.z + '</div>' +
         '<div class="sel-empty" id="selRot">Rotation ' + Math.round(p.rot || 0) + '°</div>' +
         '<div class="side-label">Move</div>' +
