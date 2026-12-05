@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Blox Launcher</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; }
+  body {
+    background: #0f141c;
+    color: #eef1f6;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    display: flex;
+    overflow: hidden;
+  }
+  /* ---- left sidebar (Epic-style, Blox only) ---- */
+  .side {
+    width: 212px; flex: 0 0 212px; height: 100%;
+    background: #161c28; border-right: 1px solid #232c3d;
+    display: flex; flex-direction: column; padding: 18px 0;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; padding: 0 18px 18px; }
+  .brand .mini {
+    width: 34px; height: 34px; flex: 0 0 34px;
+    background: linear-gradient(135deg, #4f8ff7, #8b4fa8);
+    border-radius: 9px; transform: rotate(-8deg);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-weight: 900; color: #fff;
+  }
+  .brand .name { font-size: 15px; font-weight: 800; letter-spacing: 2px; line-height: 1.2; }
+  .brand .name small { display: block; font-size: 10px; letter-spacing: 3px; color: #7c8798; font-weight: 700; }
+  .nav { padding: 4px 10px; }
+  .nav a {
+    display: block; padding: 11px 12px; border-radius: 9px;
+    color: #c6d0de; text-decoration: none; font-size: 14px; font-weight: 700;
+  }
+  .nav a.active { background: #232c3d; color: #fff; }
+  .nav a .ico { margin-right: 9px; }
+  .side .foot {
+    margin-top: auto; padding: 14px 18px 0; font-size: 11px; color: #5b6678; line-height: 1.6;
+  }
+  /* ---- main area ---- */
+  .main { flex: 1; height: 100%; overflow-y: auto; padding: 20px 28px; }
+  /* ---- top bar: who is signed in ---- */
+  #topBar {
+    display: none; align-items: center; justify-content: space-between;
+    margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid #232c3d;
+  }
+  #topBar.on { display: flex; }
+  #userLine { font-size: 14px; color: #c6d0de; }
+  #userLine b { color: #fff; }
+  #signOutBtn {
+    background: none; border: 1px solid #2a3342; color: #9aa7bd;
+    border-radius: 8px; padding: 7px 14px; font-size: 13px; cursor: pointer;
+  }
+  #signOutBtn:hover { border-color: #4f8ff7; color: #eef1f6; }
+  /* ---- login screen (shown first — the library stays hidden until sign-in) ---- */
+  #loginView { display: none; }
+  #loginView.on { display: block; }
+  .login-card {
+    max-width: 400px; margin: 56px auto 0;
+    background: #1a2230; border: 1px solid #2a3342; border-radius: 16px;
+    padding: 28px 28px 24px; box-shadow: 0 14px 36px rgba(0, 0, 0, .4);
+    text-align: center;
+  }
+  .login-card .logo {
+    width: 64px; height: 64px; margin: 0 auto 14px;
+    background: linear-gradient(135deg, #4f8ff7, #8b4fa8);
+    border-radius: 15px; transform: rotate(-8deg);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 38px; font-weight: 900; color: #fff;
+  }
+  .login-card h1 { margin: 0 0 4px; font-size: 24px; letter-spacing: 2px; }
+  .login-card .sub { margin: 0 0 20px; font-size: 13px; color: #9aa7bd; line-height: 1.6; }
+  .login-card input {
+    display: block; width: 100%; margin: 0 0 10px; padding: 12px 14px;
+    background: #0f141c; border: 1px solid #2a3342; border-radius: 9px;
+    color: #eef1f6; font-size: 14px; outline: none;
+  }
+  .login-card input:focus { border-color: #4f8ff7; }
+  #loginErr { min-height: 20px; margin: 2px 0 10px; font-size: 13px; color: #ff8a8a; text-align: left; }
+  .btn-primary {
+    display: block; width: 100%; padding: 13px 0;
+    background: #0b7fd4; color: #fff; border: none; border-radius: 10px;
+    font-size: 16px; font-weight: 800; letter-spacing: 1px; cursor: pointer;
+  }
+  .btn-primary:hover:not(:disabled) { background: #1493e8; }
+  .btn-primary:disabled { background: #2a3342; color: #7c8798; cursor: not-allowed; }
+  .or { display: flex; align-items: center; gap: 12px; margin: 16px 0; color: #5b6678; font-size: 12px; }
+  .or::before, .or::after { content: ''; flex: 1; height: 1px; background: #2a3342; }
+  #googleBtn {
+    display: block; width: 100%; padding: 12px 0;
+    background: #fff; color: #1f1f1f; border: none; border-radius: 10px;
+    font-size: 15px; font-weight: 700; cursor: pointer;
+  }
+  #googleBtn:hover:not(:disabled) { background: #e8e8e8; }
+  #googleBtn:disabled { opacity: .55; cursor: not-allowed; }
+  .login-card .fine { margin: 16px 0 0; font-size: 12px; color: #7c8798; line-height: 1.6; }
+  .login-card .fine a { color: #4f8ff7; cursor: pointer; text-decoration: underline; }
+  /* ---- library: ONE compact Blox card, not a full-page hero ---- */
+  #libraryView { display: none; }
+  #libraryView.on { display: block; }
+  .lib-head { font-size: 13px; font-weight: 800; letter-spacing: 2px; color: #7c8798; margin: 2px 0 12px; }
+  .game-card {
+    max-width: 560px;
+    background: #1a2230; border: 1px solid #2a3342; border-radius: 16px;
+    overflow: hidden; box-shadow: 0 10px 28px rgba(0, 0, 0, .35);
+  }
+  .game-card .cover {
+    height: 84px; padding: 14px 18px;
+    background: linear-gradient(120deg, #12315e 0%, #4f8ff7 55%, #8b4fa8 100%);
+    display: flex; align-items: center; gap: 14px;
+  }
+  .game-card .cover .logo {
+    width: 54px; height: 54px; flex: 0 0 54px;
+    background: rgba(255, 255, 255, .16);
+    border: 2px solid rgba(255, 255, 255, .35);
+    border-radius: 13px; transform: rotate(-8deg);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px; font-weight: 900; color: #fff;
+  }
+  .game-card .cover h2 { margin: 0; font-size: 30px; letter-spacing: 3px; }
+  .game-card .cover .pill {
+    margin-left: auto; padding: 4px 10px;
+    background: rgba(0, 0, 0, .28); border-radius: 999px;
+    font-size: 11px; font-weight: 700; letter-spacing: 1px; white-space: nowrap;
+  }
+  .game-card .body { padding: 16px 18px 18px; }
+  .title-row { display: flex; align-items: baseline; gap: 12px; margin: 0 0 4px; }
+  .title-row h3 { margin: 0; font-size: 20px; }
+  .title-row .ver { font-size: 13px; color: #7c8798; }
+  #sizeLine { font-size: 13px; color: #9aa7bd; margin: 2px 0 14px; line-height: 1.7; }
+  #sizeLine b { color: #eef1f6; }
+  #actionBtn {
+    display: block; width: 100%; padding: 13px 0;
+    background: #0b7fd4; color: #fff; border: none; border-radius: 10px;
+    font-size: 17px; font-weight: 800; letter-spacing: 2px; cursor: pointer;
+  }
+  #actionBtn:hover:not(:disabled) { background: #1493e8; }
+  #actionBtn:disabled { background: #2a3342; color: #7c8798; cursor: not-allowed; }
+  #actionBtn.download { background: #22a06b; }
+  #actionBtn.download:hover:not(:disabled) { background: #28b978; }
+  #status { margin: 12px 0 6px; min-height: 20px; font-size: 13px; color: #c6d0de; }
+  #barWrap {
+    height: 10px; border-radius: 5px; background: #1c2433;
+    overflow: hidden; visibility: hidden; margin: 8px 0 12px;
+  }
+  #barFill { height: 100%; width: 0%; background: linear-gradient(90deg, #4f8ff7, #8b4fa8); transition: width .2s; }
+  .row { display: flex; align-items: center; gap: 14px; }
+  #checkBtn {
+    background: none; border: 1px solid #2a3342; color: #9aa7bd;
+    border-radius: 8px; padding: 8px 16px; font-size: 13px; cursor: pointer;
+  }
+  #checkBtn:hover { border-color: #4f8ff7; color: #eef1f6; }
+  #uninstallBtn {
+    background: none; border: 1px solid #5b2b2b; color: #e07878;
+    border-radius: 8px; padding: 8px 16px; font-size: 13px; cursor: pointer;
+  }
+  #uninstallBtn:hover { border-color: #e05252; color: #ff8a8a; background: rgba(224, 82, 82, .08); }
+  .hint { font-size: 12px; color: #5b6678; }
+  /* ---- uninstall confirm modal (the launcher's own dialog) ---- */
+  #modalWrap {
+    position: fixed; inset: 0; background: rgba(5, 8, 14, .72);
+    display: none; align-items: center; justify-content: center; z-index: 50;
+  }
+  #modalWrap.open { display: flex; }
+  .modal {
+    width: 420px; max-width: calc(100% - 48px);
+    background: #1a2230; border: 1px solid #2a3342; border-radius: 14px;
+    padding: 22px 24px; box-shadow: 0 18px 48px rgba(0, 0, 0, .5);
+  }
+  .modal h3 { margin: 0 0 10px; font-size: 19px; }
+  .modal p { margin: 0 0 10px; font-size: 14px; color: #c6d0de; line-height: 1.6; }
+  .modal p b { color: #fff; }
+  .modal .mrow { display: flex; gap: 10px; margin-top: 16px; }
+  #modalUninstall {
+    flex: 1; padding: 11px 0; background: #c93a3a; color: #fff; border: none;
+    border-radius: 9px; font-size: 15px; font-weight: 800; cursor: pointer;
+  }
+  #modalUninstall:hover { background: #d94a4a; }
+  #modalCancel {
+    flex: 1; padding: 11px 0; background: #2a3342; color: #eef1f6; border: none;
+    border-radius: 9px; font-size: 15px; font-weight: 700; cursor: pointer;
+  }
+  #modalCancel:hover { background: #36415a; }
+</style>
+</head>
+<body>
+  <div class="side">
+    <div class="brand">
+      <div class="mini">B</div>
+      <div class="name">BLOX<small>LAUNCHER</small></div>
+    </div>
+    <div class="nav">
+      <a href="#" class="active" onclick="return false"><span class="ico">▦</span>Library</a>
+    </div>
+    <div class="foot">Only Blox lives here.<br>No store, no other games — just Blox.</div>
+  </div>
+
+  <div class="main">
+    <div id="topBar">
+      <span id="userLine">Signed in as <b id="userName"></b></span>
+      <button id="signOutBtn" type="button">Sign out</button>
+    </div>
+
+    <!-- Login first: the library stays hidden until you sign in. -->
+    <div id="loginView">
+      <div class="login-card">
+        <div class="logo">B</div>
+        <h1>Sign in to Blox</h1>
+        <p class="sub">Use your Blox account — the same one you use on the Blox website.</p>
+        <input id="loginEmail" type="email" placeholder="Email" autocomplete="username">
+        <input id="loginPass" type="password" placeholder="Password" autocomplete="current-password">
+        <div id="loginErr"></div>
+        <button id="emailSignInBtn" class="btn-primary" type="button">Sign in</button>
+        <div class="or">or</div>
+        <button id="googleBtn" type="button">Sign in with Google</button>
+        <p class="fine">Google sign-in opens the Blox website in a window — sign in there and you're in. Your account has no Blox password? Use Google: it works with a Google-only Blox account too.<br>Don't have a Blox account yet? <a id="createAccountLink">Create one</a>.</p>
+      </div>
+    </div>
+
+    <!-- Library: one compact Blox card. -->
+    <div id="libraryView">
+      <div class="lib-head">LIBRARY</div>
+      <div class="game-card">
+        <div class="cover">
+          <div class="logo">B</div>
+          <h2>BLOX</h2>
+          <span class="pill" id="cardPill">BLOX</span>
+        </div>
+        <div class="body">
+          <div class="title-row">
+            <h3>Blox</h3>
+            <span class="ver" id="verLine"></span>
+          </div>
+          <div id="sizeLine">Checking…</div>
+          <button id="actionBtn" type="button" disabled>CHECKING…</button>
+          <div id="status">Starting…</div>
+          <div id="barWrap"><div id="barFill"></div></div>
+          <div class="row">
+            <button id="checkBtn" type="button">Check for updates</button>
+            <button id="uninstallBtn" type="button">Uninstall Blox</button>
+            <span class="hint">Blox downloads through this launcher — you always get the latest version.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modalWrap">
+    <div class="modal">
+      <h3>Uninstall Blox?</h3>
+      <p>This removes the downloaded Blox file from this computer and frees <b id="modalSize">…</b>.</p>
+      <p>Your Blox account is saved online, so uninstalling does <b>not</b> delete your account or your online progress.</p>
+      <div class="mrow">
+        <button id="modalUninstall" type="button">Uninstall</button>
+        <button id="modalCancel" type="button">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  var loginView = document.getElementById('loginView');
+  var libraryView = document.getElementById('libraryView');
+  var topBar = document.getElementById('topBar');
+  var userName = document.getElementById('userName');
+  var signOutBtn = document.getElementById('signOutBtn');
+  var loginEmail = document.getElementById('loginEmail');
+  var loginPass = document.getElementById('loginPass');
+  var loginErr = document.getElementById('loginErr');
+  var emailSignInBtn = document.getElementById('emailSignInBtn');
+  var googleBtn = document.getElementById('googleBtn');
+  var createAccountLink = document.getElementById('createAccountLink');
+  var actionBtn = document.getElementById('actionBtn');
+  var statusEl = document.getElementById('status');
+  var verLine = document.getElementById('verLine');
+  var sizeLine = document.getElementById('sizeLine');
+  var cardPill = document.getElementById('cardPill');
+  var barWrap = document.getElementById('barWrap');
+  var barFill = document.getElementById('barFill');
+  var checkBtn = document.getElementById('checkBtn');
+  var uninstallBtn = document.getElementById('uninstallBtn');
+  var modalWrap = document.getElementById('modalWrap');
+  var modalSize = document.getElementById('modalSize');
+  var modalUninstall = document.getElementById('modalUninstall');
+  var modalCancel = document.getElementById('modalCancel');
+  var last = null;
+  var signedIn = false;
+
+  // Which view is showing: the login screen until the launcher knows
+  // who you are, then the library. Nothing else switches views.
+  function applyAuth(a) {
+    signedIn = !!(a && a.signedIn);
+    if (signedIn) {
+      userName.textContent = a.username || '';
+      loginView.classList.remove('on');
+      libraryView.classList.add('on');
+      topBar.classList.add('on');
+      loginErr.textContent = '';
+    } else {
+      loginView.classList.add('on');
+      libraryView.classList.remove('on');
+      topBar.classList.remove('on');
+    }
+  }
+
+  // Uninstall confirm: the launcher's own modal. Cancel only closes
+  // the modal — it never touches the installed copy. Only the modal's
+  // Uninstall button sends the uninstall request.
+  function openUninstallModal() {
+    if (!last || !last.installed) return;
+    modalSize.textContent = fmtBytes(last.installedSize) || 'the downloaded file';
+    modalWrap.classList.add('open');
+  }
+  function closeUninstallModal() { modalWrap.classList.remove('open'); }
+
+  function fmt(v) { return v ? 'v' + v : '—'; }
+  function fmtBytes(n) {
+    if (n === null || n === undefined || typeof n !== 'number' || isNaN(n)) return null;
+    if (n < 1024) return n + ' B';
+    if (n < 1024 * 1024) return (n / 1024).toFixed(1) + ' KB';
+    return (n / (1024 * 1024)).toFixed(1) + ' MB';
+  }
+
+  function render(s) {
+    last = s;
+    statusEl.textContent = s.message || '';
+    verLine.textContent = 'Installed: ' + fmt(s.installedVersion) + '  ·  Latest online: ' + fmt(s.liveVersion);
+    cardPill.textContent = s.installed ? 'INSTALLED' : 'NOT INSTALLED';
+
+    // Uninstall is only there when there is something to uninstall.
+    uninstallBtn.style.display = s.installed ? '' : 'none';
+    if (!s.installed) closeUninstallModal();
+
+    // Storage, honestly: real download size + real installed size.
+    var parts = [];
+    if (s.installedSize !== null && s.installedSize !== undefined) {
+      parts.push('Installed: <b>' + fmtBytes(s.installedSize) + '</b> on this computer');
+    } else if (s.downloadSize !== null && s.downloadSize !== undefined) {
+      parts.push('Download size: <b>' + fmtBytes(s.downloadSize) + '</b>');
+    } else {
+      parts.push('Download size: <b>unknown</b> — will show when the download starts');
+    }
+    if (s.installed && s.downloadSize !== null && s.downloadSize !== undefined) {
+      parts.push('Latest download: ' + fmtBytes(s.downloadSize));
+    }
+    sizeLine.innerHTML = parts.join(' &nbsp;·&nbsp; ');
+
+    // The one action button: DOWNLOAD / PLAY. (Updates download
+    // automatically when a newer version is found, with progress —
+    // there is no separate UPDATE button state to click.)
+    actionBtn.className = '';
+    if (s.action === 'download') {
+      actionBtn.textContent = '⬇ DOWNLOAD BLOX' + (s.downloadSize ? '  ·  ' + fmtBytes(s.downloadSize) : '');
+      actionBtn.className = 'download';
+      actionBtn.disabled = false;
+    } else if (s.action === 'play') {
+      actionBtn.textContent = '▶ PLAY';
+      actionBtn.disabled = !s.canPlay;
+    } else {
+      actionBtn.textContent = s.type === 'downloading' ? 'DOWNLOADING…' : (s.type === 'checking' ? 'CHECKING…' : 'BLOX');
+      actionBtn.disabled = true;
+    }
+
+    if (s.type === 'downloading' && typeof s.percent === 'number') {
+      barWrap.style.visibility = 'visible';
+      barFill.style.width = s.percent + '%';
+    } else {
+      barWrap.style.visibility = 'hidden';
+      barFill.style.width = '0%';
+    }
+  }
+
+  window.launcher.onStatus(function (s) { render(s); });
+  window.launcher.onAuth(function (a) { applyAuth(a); });
+
+  // Email/password sign-in: the button stays disabled with
+  // "Signing in…" until the answer comes back, so a slow reply never
+  // looks like a dead click and a second submit can't fire mid-load.
+  emailSignInBtn.addEventListener('click', function () {
+    var email = loginEmail.value.trim();
+    var pass = loginPass.value;
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { loginErr.textContent = 'Enter a valid email address.'; return; }
+    if (pass.length < 6) { loginErr.textContent = 'Password needs at least 6 characters.'; return; }
+    loginErr.textContent = '';
+    emailSignInBtn.disabled = true;
+    googleBtn.disabled = true;
+    emailSignInBtn.textContent = 'Signing in…';
+    window.launcher.signIn(email, pass).then(function (r) {
+      emailSignInBtn.disabled = false;
+      googleBtn.disabled = false;
+      emailSignInBtn.textContent = 'Sign in';
+      if (!r || !r.ok) loginErr.textContent = (r && r.error) || "Couldn't sign in — check your connection and try again.";
+      // On success the main process sends launcher:auth, which flips
+      // the view to the library — nothing else to do here.
+    }).catch(function () {
+      emailSignInBtn.disabled = false;
+      googleBtn.disabled = false;
+      emailSignInBtn.textContent = 'Sign in';
+      loginErr.textContent = "Couldn't sign in — check your connection and try again.";
+    });
+  });
+  loginPass.addEventListener('keydown', function (e) { if (e.key === 'Enter') emailSignInBtn.click(); });
+  loginEmail.addEventListener('keydown', function (e) { if (e.key === 'Enter') loginPass.focus(); });
+
+  googleBtn.addEventListener('click', function () {
+    loginErr.textContent = '';
+    window.launcher.signInWithGoogle();
+  });
+  createAccountLink.addEventListener('click', function () { window.launcher.createAccount(); });
+  signOutBtn.addEventListener('click', function () { window.launcher.signOut(); });
+
+  actionBtn.addEventListener('click', function () {
+    if (!last) return;
+    if (last.action === 'download') window.launcher.download();
+    else if (last.action === 'play') window.launcher.play();
+  });
+  checkBtn.addEventListener('click', function () { window.launcher.checkAgain(); });
+  uninstallBtn.addEventListener('click', openUninstallModal);
+  modalCancel.addEventListener('click', closeUninstallModal);
+  modalWrap.addEventListener('click', function (e) { if (e.target === modalWrap) closeUninstallModal(); });
+  modalUninstall.addEventListener('click', function () {
+    closeUninstallModal();
+    window.launcher.uninstall();
+  });
+
+  // Ask the main process who is signed in (a saved session stays
+  // signed in across restarts) — the answer flips the view.
+  window.launcher.getAuthState().then(function (a) { applyAuth(a); });
+</script>
+</body>
+</html>
