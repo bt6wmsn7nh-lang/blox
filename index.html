@@ -895,6 +895,8 @@
       .joy.gear{ right:10.5rem; background:rgba(245,179,1,.88); padding:12px; }
       .joy.gear svg{ width:100%; height:100%; display:block; }
       .joy.act{ right:10.5rem; bottom:9.6rem; background:rgba(139,79,168,.88); font-weight:900; }
+      .joy.drivefwd84{ right:.9rem; bottom:9.6rem; background:rgba(63,158,77,.88); }
+      .joy.driverev84{ right:5.7rem; bottom:9.6rem; background:rgba(229,72,77,.88); }
       .stick{ position:absolute; left:.9rem; bottom:4.2rem; width:104px; height:104px; border-radius:50%; background:rgba(255,255,255,.1); border:2px solid rgba(255,255,255,.3); pointer-events:auto; touch-action:none; }
       .play-wrap{ -webkit-touch-callout:none; }
       .stick-knob{ position:absolute; left:50%; top:50%; width:44px; height:44px; border-radius:50%; background:rgba(255,255,255,.45); transform:translate(-50%,-50%); }
@@ -1319,7 +1321,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.83</p> <!-- .83 W1: version bump -->
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.84</p> <!-- .83 W1: version bump -->
         </div>
       </div>
     </section>
@@ -1622,6 +1624,9 @@
                 <h3 class="tools78-head">Recently worn</h3>
                 <div class="face-grid" id="recentList78"></div>
                 <p class="tools78-note" id="recentEmpty78">Outfits you wear show up here — tap one to wear it again.</p>
+                <h3 class="tools78-head">Recently viewed</h3>
+                <div class="face-grid" id="recentRowAvatar84"></div>
+                <p class="tools78-note" id="recentEmpty84">Items you look at will show up here.</p>
               </div>
             </div>
             <div class="panel">
@@ -1789,6 +1794,26 @@
             </span>
           </div>
           <p style="color:var(--muted);margin:0 0 1.1rem;line-height:1.55">Everything here is bought with Coins you earn by playing — grab a coin in a game for +5, beat a game for +10. No real money, ever. You can also design your own clothes and cosmetics with the Create button — when someone buys one, you earn 70% of the price.</p>
+          <div class="shop-tools84" style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:0 0 .8rem">
+            <input type="search" id="shopSearch84" placeholder="Search the Shop…" aria-label="Search the Shop" style="flex:1 1 12rem;min-width:10rem;padding:.5rem .6rem;border:1px solid var(--line);border-radius:.5rem;background:var(--surface);color:var(--ink)">
+            <select id="shopSort84" aria-label="Sort Shop items" style="padding:.5rem .4rem;border:1px solid var(--line);border-radius:.5rem;background:var(--surface);color:var(--ink)">
+              <option value="newest">Sort: Newest</option>
+              <option value="price-asc">Price: low → high</option>
+              <option value="price-desc">Price: high → low</option>
+              <option value="rating">Highest rated</option>
+              <option value="owned">Most owned</option>
+            </select>
+            <select id="shopOwned84" aria-label="Filter by ownership" style="padding:.5rem .4rem;border:1px solid var(--line);border-radius:.5rem;background:var(--surface);color:var(--ink)">
+              <option value="all">All items</option>
+              <option value="owned">Owned only</option>
+              <option value="notowned">Not owned</option>
+            </select>
+            <button class="btn sm" type="button" id="shopClear84">✕ Clear</button>
+          </div>
+          <p id="shopNoMatch84" class="empty-note" hidden>No items match — clear the search or change the filters.</p>
+          <h3 class="sub-head" style="margin-top:0">Recently viewed</h3>
+          <div class="face-grid" id="recentRowShop84"></div>
+          <p class="tools78-note" id="recentEmptyShop84">Items you look at will show up here.</p>
           <div class="tabs" role="tablist" id="shopTabs">
             <button type="button" data-stab="hats" class="active">Hats</button>
             <button type="button" data-stab="faces">Faces</button>
@@ -2228,7 +2253,7 @@
       <div id="notifyHost70"></div>
     </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.83</span></footer> <!-- .83 W1: version bump -->
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.84</span></footer> <!-- .83 W1: version bump -->
     </div>
 
     <!-- ======================= EDITOR ======================= -->
@@ -2825,6 +2850,8 @@
           <button class="joy gear" id="btnGear" type="button" aria-label="Use gear" style="display:none"></button>
           <button class="joy act" id="btnAct" type="button" aria-label="Interact" style="display:none">E</button>
           <button class="joy" id="btnJump" type="button" aria-label="Jump">↑</button>
+          <button class="joy drivefwd84" id="btnDriveFwd84" type="button" aria-label="Drive forward" style="display:none">▲</button>
+          <button class="joy driverev84" id="btnDriveRev84" type="button" aria-label="Reverse" style="display:none">▼</button>
         </div>
         <div id="hotbar48" hidden aria-label="Inventory hotbar — tap or press 1-4 to switch the item in your hand"></div>
         <div class="win-banner" id="winBanner" hidden>
@@ -3306,6 +3333,19 @@
         </div>
       </div>
     </div>
+    <div class="bot-modal" id="itemDetail84" hidden>
+      <div class="bot-card creator-card">
+        <button class="btn sm bot-close" id="itemDetailClose84" type="button" aria-label="Close item details">✕</button>
+        <div style="text-align:center" id="itemDetailArt84"></div>
+        <h3 style="margin:.4rem 0;text-align:center" id="itemDetailName84"></h3>
+        <p style="text-align:center;color:var(--muted);margin:.2rem 0" id="itemDetailMeta84"></p>
+        <div id="itemDetailRate84"></div>
+        <div id="itemDetailActions84" style="display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin:.6rem 0"></div>
+        <h4 style="margin:.8rem 0 .3rem;text-align:left">💬 Comments</h4>
+        <div id="itemDetailComments84" style="text-align:left"></div>
+        <div id="itemDetailPost84" style="margin-top:.6rem"></div>
+      </div>
+    </div>
 
     <div class="bot-modal" id="confirmModal" hidden>
       <div class="bot-card creator-card">
@@ -3432,7 +3472,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.83"; /* .83 W1: version bump */ /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
+    window.BLOX_VERSION = "2026-11-30.84"; /* .83 W1: version bump */ /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
        .49 Dad fixes (from the .47 live play-test): the staircase is unmissable now (red-carpet steps, handrail, runner rug, glowing newel, floating STAIRS sign), the laundry doorway is widened to 2.8 with the washer + dryer facing it, and the camera raises over furniture / fades occluders / only hides the avatar inside-the-head close instead of filling the screen with wall.
        .49 99 Nights fixes: bot rescues are paced (player finds a site first, or one bot rescue per day from day 2), rescued children's tags say HOME SAFE, holding E by a pine chops it down (with the chop prompt + progress), chop power respects axe/class again, owls are repelled by firelight, and the 99 Nights byline reads BLOX on the card and the detail page alike.
        .49 Blade Ball fixes (from the .48 live play-test): the block window is widened and a block pressed while the ball closes in stays live until it arrives (deflect verified end-to-end), the Block READY pill is a real clickable button on desktop, a player elimination no longer ends the round — in Solo Practice the round ends there and the eliminated player returns to the lobby instead of auto-starting the next round; the winner is named in chat + banner with +10 Coins to the winning player/team.
@@ -9300,7 +9340,7 @@
           cr.textContent = String(lootVal) + "c";
         }
         var lc = document.getElementById("hushLoot");
-        if (lc) lc.textContent = (h.backpack || []).length + " / " + BACKPACK_CAP + " · E " + (h._eSeen83 || 0) + "/" + (h._eLoot83 || 0) + "/" + (h._eCar83 || 0); /* .83 E8: E presses seen / crates looted / car enters-exits (E6/E7) */
+        if (lc) lc.textContent = (h.backpack || []).length + " / " + BACKPACK_CAP + " · E " + (h._eSeen83 || 0) + "/" + (h._eLoot83 || 0) + "/" + (h._eCar83 || 0) + " · 🚗" + (h._wTap84 || 0); /* .83 E8: E presses seen / crates looted / car enters-exits (E6/E7). .84 B4: W/S drive taps (carStepOnce71 counter) so the play-test can see taps landing. */
         var kc = document.getElementById("hushKills");
         if (kc) kc.textContent = String(h.kills || 0);
         var cp = document.getElementById("hushCarPill");
@@ -10629,6 +10669,8 @@
         if (typeof car.y !== "number") car.y = P.py;
         if (typeof car.speed !== "number") car.speed = 0;
         h.driving = true; h.car = car; if (h.player) h.player.inCar = car;
+        /* .84 B4 (H2): entering a car blurs any focused chat/field — a keydown while chat has focus returns early in the typing guard, so W/S taps never reached carStepOnce71 (VM: 0 calls, 0 studs with chat focused; 1 call, 2.69 studs unfocused). Without the blur, a player who enters via the on-screen E button while typing can never drive. */
+        try { if (typeof document !== "undefined" && document.activeElement && document.activeElement.blur) document.activeElement.blur(); } catch(e){}
         car.speed = 0;
         P.px = car.x; P.pz = car.z; P.py = car.y; P.vy = 0; P.faceYaw = car.a;
         if (car.mesh){ car.mesh.position.set(car.x, car.y, car.z); car.mesh.rotation.y = car.a; }
@@ -10666,6 +10708,19 @@
         if (code === "KeyW") car.speed = Math.min(car.speed + 3, CAR_MAX_SPEED71);
         else if (code === "KeyS") car.speed = Math.max(car.speed - 3, -CAR_MAX_REV71);
         else return false;
+        /* .84 B4: tap counter (same pattern as h._eCar83) so the play-test can see taps landing — shown on the raid HUD loot line. */
+        P.hush71._wTap84 = (P.hush71._wTap84 || 0) + 1;
+        /* .84 B4: the tap impulse must attempt the move HERE, not only on the next tick — a wedged car's next tick zeroes the +3 speed before it can do anything (live .83: W taps into a wall moved the car 0 studs, forward or diagonal; VM: the blocked latch oscillates true/false every frame because the zero-speed "move" at rest succeeds as a no-op). Try one frame's worth (speed * 0.016) with the tick's own axis-separated wall test, so a tap moves the car whenever ANY axis is free (slide along a wall, reverse out); a move clears the blocked latch. A fully-blocked tap toasts guidance once per 1.5 s instead of failing silently — "tap S to reverse out" when the reverse step is free, "boxed in, press E to get out" when it is not. */
+        var fx84 = Math.sin(car.a), fz84 = Math.cos(car.a);
+        var dx84 = fx84 * car.speed * 0.016, dz84 = fz84 * car.speed * 0.016;
+        var nx84 = car.x + dx84, nz84 = car.z + dz84, moved84 = false;
+        if (!carHitsWall71(nx84, nz84, car.a, car.y)){ car.x = nx84; car.z = nz84; moved84 = true; }
+        else {
+          if (Math.abs(dx84) > 1e-9 && !carHitsWall71(car.x + dx84, car.z, car.a, car.y)){ car.x = car.x + dx84; moved84 = true; }
+          if (Math.abs(dz84) > 1e-9 && !carHitsWall71(car.x, car.z + dz84, car.a, car.y)){ car.z = car.z + dz84; moved84 = true; }
+        }
+        if (moved84){ car.blocked71 = false; if (car.mesh){ car.mesh.position.set(car.x, car.y, car.z); car.mesh.rotation.y = car.a; } }
+        else if (typeof toast === "function"){ var now84 = Date.now ? Date.now() : 0; if (!car._blkToast84 || now84 - car._blkToast84 > 1500){ car._blkToast84 = now84; var rev84 = !carHitsWall71(car.x - dx84, car.z - dz84, car.a, car.y); toast(rev84 ? "🚧 Blocked — tap S to reverse out" : "🚧 Boxed in — press E to get out"); } }
         return true;
       }
       /* Master-tick sub-step (W2 calls this from HUSH71.tick, after
@@ -10677,6 +10732,11 @@
       function tickCars71(dt){
         if (!P || !P.hush71) return;
         var h = P.hush71;
+        /* .84 B4: hold-to-drive buttons show only while driving (hidden on leave by cleanupHush71). */
+        var _df84 = document.getElementById("btnDriveFwd84"), _dr84 = document.getElementById("btnDriveRev84");
+        var _drv84 = !!h.driving && !h.over;
+        if (_df84) _df84.style.display = _drv84 ? "" : "none";
+        if (_dr84) _dr84.style.display = _drv84 ? "" : "none";
         if (h.over || !h.cars) return;
         if (typeof dt !== "number" || !(dt > 0)) dt = 0.016;
         var typing = false;
@@ -10876,6 +10936,7 @@
     function cleanupHush71(){
       try { if (typeof HUSH69 !== "undefined" && typeof HUSH69.exitToBlox === "function") HUSH69.exitToBlox(); } catch(e){}
       try { var hh = document.getElementById("hushHud"); if (hh) hh.hidden = true; } catch(e){}
+      try { var df84 = document.getElementById("btnDriveFwd84"); if (df84) df84.style.display = "none"; var dr84 = document.getElementById("btnDriveRev84"); if (dr84) dr84.style.display = "none"; } catch(e){}
       try { if (typeof HUSH71 !== "undefined" && typeof HUSH71.cleanup === "function") HUSH71.cleanup(); } catch(e){}
       if (P) P.hush71 = null;
     }
@@ -11179,9 +11240,9 @@
         ownedLimiteds67: [], /* .67 W2: owned limited copies, [{ id, serial }] */
       body:"classic", bodyParts:{ head:"classic", torso:"classic", armL:"classic", armR:"classic", legL:"classic", legR:"classic" },
       ownedBodies:["classic"], ownedHairs:["bacon"], outfits:[null, null, null, null, null], avatarHeight:1,
-        outfitPresets78:[], recentOutfits78:[], /* .78 §2: named outfit presets [{ name, outfit }] + last 5 distinct worn outfits */
+        outfitPresets78:[], recentOutfits78:[], recentlyViewed84:[], /* .78 §2: named outfit presets [{ name, outfit }] + last 5 distinct worn outfits */
         places:[], beaten:{}, earnedTotal:0, creatorEarned:0, salesLog:[], spendLog:[], tradeLog:[], blockedUids:[], appliedTrades67:[], pendingTrades67:[], devSalesCredited68:[],
-        gamePasses:{}, unlockedGames:{}, gameBadges:{}, achievementsClaimed:{}, likedGames:[], likedAt77:{}, gameRatings78:{}, favGames:[], eventsRsvp:[], gameStats:{}, profileBg78:"", favCreators78:[], seenGameVers78:{},
+        gamePasses:{}, unlockedGames:{}, gameBadges:{}, achievementsClaimed:{}, likedGames:[], likedAt77:{}, gameRatings78:{}, itemRatings84:{}, favGames:[], eventsRsvp:[], gameStats:{}, profileBg78:"", favCreators78:[], seenGameVers78:{},
         quests78:null, season78:null, favItems78:[], tradesCompleted78:0, /* .78 §6: platform quests + Frost Season track + item favorites + lifetime completed trades (quests78/season78 are built by ensureShopFields via defaultQuests78/defaultSeason78) */
         competitionWins78:[], eventAtt78:{}, eventClaims78:{}, /* .78 §8: Play Champion wins + event attendance / reward claims (built by ensureShopFields via ensureEventFields78) */
         gameSaves78:{}, gameSettings78:{}, gamepadOn78:true, quality78:"high", /* .78 §7B: per-game save slots { gid: { slot1, slot2, slot3 } } + per-game player settings { gid: { musicOn, quality, invertY } } + controller toggle + graphics quality (low/med/high) */
@@ -11289,6 +11350,9 @@
          shapes only, capped at 5 each like the outfit slots above */
       if (!Array.isArray(u.outfitPresets78)) u.outfitPresets78 = [];
       u.outfitPresets78 = u.outfitPresets78.filter(function(p){ return p && typeof p.name === "string" && p.outfit && typeof p.outfit === "object"; }).slice(0, 5);
+      /* .84 W1-3: last 12 viewed item ids, most-recent-first — validated shape only, capped at 12 */
+      if (!Array.isArray(u.recentlyViewed84)) u.recentlyViewed84 = [];
+      u.recentlyViewed84 = u.recentlyViewed84.filter(function(id){ return typeof id === "string" && !!id; }).slice(0, 12);
       if (!Array.isArray(u.recentOutfits78)) u.recentOutfits78 = [];
       u.recentOutfits78 = u.recentOutfits78.filter(function(s){ return s && typeof s === "object"; }).slice(0, 5);
       /* .40: a profile can arrive with colors missing entirely, missing
@@ -11333,6 +11397,7 @@
       if (!u.gameStats || typeof u.gameStats !== "object") u.gameStats = {};
       if (!u.likedAt77 || typeof u.likedAt77 !== "object") u.likedAt77 = {};
       if (!u.gameRatings78 || typeof u.gameRatings78 !== "object") u.gameRatings78 = {}; /* .78 W1: my star votes by game id — display/optimistic mirror only; the ratings vote doc is the source of truth */
+      if (!u.itemRatings84 || typeof u.itemRatings84 !== "object") u.itemRatings84 = {}; /* .84 W1-1: my star votes by item key — display/optimistic mirror only; the itemRatings vote doc is the source of truth */
       if (!u.firstPlayedAt78 || typeof u.firstPlayedAt78 !== "object") u.firstPlayedAt78 = {}; /* .78 §9: { gameId: first-play timestamp } — stamped once by recordLastPlayed62, never overwritten; feeds the Creator Dashboard retention estimate */
       /* .78 §7B: save slots + per-game player settings + controller + graphics quality */
       if (!u.gameSaves78 || typeof u.gameSaves78 !== "object") u.gameSaves78 = {};
@@ -11538,7 +11603,7 @@
         package: u.package || "none", ownedPackages: u.ownedPackages || [], deactivated: !!u.deactivated,
         body: u.body || "classic", bodyParts: Object.assign({}, bodyPartsFor(u)),
         outfits: Array.isArray(u.outfits) ? u.outfits.slice(0, 5) : [null, null, null, null, null],
-        outfitPresets78: Array.isArray(u.outfitPresets78) ? u.outfitPresets78.slice(0, 5) : [], recentOutfits78: Array.isArray(u.recentOutfits78) ? u.recentOutfits78.slice(0, 5) : [], /* .78 §2 */
+        outfitPresets78: Array.isArray(u.outfitPresets78) ? u.outfitPresets78.slice(0, 5) : [], recentOutfits78: Array.isArray(u.recentOutfits78) ? u.recentOutfits78.slice(0, 5) : [], recentlyViewed84: Array.isArray(u.recentlyViewed84) ? u.recentlyViewed84.filter(function(id){ return typeof id === "string" && !!id; }).slice(0, 12) : [], /* .78 §2 */
         avatarHeight: typeof u.avatarHeight === "number" ? u.avatarHeight : 1,
         creatorEarned: u.creatorEarned || 0, salesLog: (u.salesLog || []).slice(0, 30),
         tradeLog: (u.tradeLog || []).slice(0, 20), blockedUids: (u.blockedUids || []).slice(0, 500), appliedTrades67: (u.appliedTrades67 || []).slice(-100), pendingTrades67: (u.pendingTrades67 || []).slice(0, 20), tradedAway67: Array.isArray(u.tradedAway67) ? u.tradedAway67.slice(0, 100) : [],
@@ -11547,7 +11612,7 @@
         gamePasses: u.gamePasses || {}, unlockedGames: u.unlockedGames || {}, gameBadges: u.gameBadges || {}, achievementsClaimed: u.achievementsClaimed || {},
         ownedLimiteds67: Array.isArray(u.ownedLimiteds67) ? u.ownedLimiteds67.slice(0, 100) : [], /* .67 W2 */
         inventory48: u.inventory48 || [], hotbar48: u.hotbar48 || [], /* .48 */
-        likedGames: u.likedGames || [], likedAt77: u.likedAt77 || {}, gameRatings78: u.gameRatings78 || {}, firstPlayedAt78: (u.firstPlayedAt78 && typeof u.firstPlayedAt78 === "object") ? u.firstPlayedAt78 : {}, /* .78 §9 */ favGames: u.favGames || [], eventsRsvp: Array.isArray(u.eventsRsvp) ? u.eventsRsvp.slice() : [], gameStats: u.gameStats || {},
+        likedGames: u.likedGames || [], likedAt77: u.likedAt77 || {}, gameRatings78: u.gameRatings78 || {}, itemRatings84: u.itemRatings84 || {}, firstPlayedAt78: (u.firstPlayedAt78 && typeof u.firstPlayedAt78 === "object") ? u.firstPlayedAt78 : {}, /* .78 §9 */ favGames: u.favGames || [], eventsRsvp: Array.isArray(u.eventsRsvp) ? u.eventsRsvp.slice() : [], gameStats: u.gameStats || {},
         gameSaves78: (u.gameSaves78 && typeof u.gameSaves78 === "object") ? u.gameSaves78 : {}, gameSettings78: (u.gameSettings78 && typeof u.gameSettings78 === "object") ? u.gameSettings78 : {}, gamepadOn78: u.gamepadOn78 !== false, quality78: (u.quality78 === "low" || u.quality78 === "med") ? u.quality78 : "high", /* .78 §7B */
         profileBg78: typeof u.profileBg78 === "string" ? u.profileBg78 : "", favCreators78: Array.isArray(u.favCreators78) ? u.favCreators78.slice(0, 200) : [], /* .78 §4 */
         seenGameVers78: (u.seenGameVers78 && typeof u.seenGameVers78 === "object") ? u.seenGameVers78 : {}, /* .78 §10: last-seen versions78 lengths per game (game-update notifications) */
@@ -11591,6 +11656,7 @@
       if (Array.isArray(data.outfits)) { u.outfits = data.outfits.slice(0, 5); while (u.outfits.length < 5) u.outfits.push(null); }
       if (Array.isArray(data.outfitPresets78)) u.outfitPresets78 = data.outfitPresets78.filter(function(p){ return p && typeof p.name === "string" && p.outfit && typeof p.outfit === "object"; }).slice(0, 5); /* .78 §2 */
       if (Array.isArray(data.recentOutfits78)) u.recentOutfits78 = data.recentOutfits78.filter(function(s){ return s && typeof s === "object"; }).slice(0, 5); /* .78 §2 */
+      if (Array.isArray(data.recentlyViewed84)) u.recentlyViewed84 = data.recentlyViewed84.filter(function(id){ return typeof id === "string" && !!id; }).slice(0, 12); /* .84 W1-3 */
       if (typeof data.outfitRepair42 === "boolean") u.outfitRepair42 = data.outfitRepair42;
       if (Array.isArray(data.importedSaveHashes71)) u.importedSaveHashes71 = data.importedSaveHashes71.filter(function(h){ return typeof h === "string"; }).slice(-20); /* .71 W0 (bug 1): hashes of Save Codes already imported — re-import is a no-op */
       if (Array.isArray(data.passkeys)) u.passkeys = data.passkeys.filter(function(p){ return p && typeof p.id === "string" && p.pub && p.pub.kty === "EC" && typeof p.pub.x === "string" && typeof p.pub.y === "string"; }).slice(0, 5); /* .73 W7: passkeys — credential ID + public key (JWK) + sign count only; the private key never leaves the device */
@@ -11623,6 +11689,7 @@
       if (data.gameStats && typeof data.gameStats === "object") u.gameStats = data.gameStats;
       if (data.likedAt77 && typeof data.likedAt77 === "object") u.likedAt77 = data.likedAt77;
       if (data.gameRatings78 && typeof data.gameRatings78 === "object") u.gameRatings78 = data.gameRatings78; /* .78 W1: my star votes mirror */
+      if (data.itemRatings84 && typeof data.itemRatings84 === "object") u.itemRatings84 = data.itemRatings84; /* .84 W1-1: my item star votes mirror */
       if (data.firstPlayedAt78 && typeof data.firstPlayedAt78 === "object") u.firstPlayedAt78 = data.firstPlayedAt78; /* .78 §9: first-play stamps by game id */
       if (data.gameSaves78 && typeof data.gameSaves78 === "object") u.gameSaves78 = data.gameSaves78; /* .78 §7B: save slots */
       if (data.gameSettings78 && typeof data.gameSettings78 === "object") u.gameSettings78 = data.gameSettings78; /* .78 §7B: per-game player settings */
@@ -12619,7 +12686,7 @@
     }
 
     /* ================= View switching ================= */
-    var VIEWS = ["auth","home","game","avatar","shop","profile","friends","communities","messages","studio","editor","play","modnotice","discover","games","events","trading","leaderboards","badges","creator","daily69","devmarket69","notify70"];
+    var VIEWS = ["auth","home","game","avatar","shop","profile","friends","communities","messages","studio","editor","play","modnotice","discover","games","events","trading","leaderboards","badges","creator","daily69","devmarket69","notify70","storefront84"];
     function show(view, keepToast70){
       /* .70 D7: a toast belongs to the moment that raised it — navigating
          clears it (and cancels its timer) so a stale toast never greets the
@@ -14774,7 +14841,8 @@ function reassignGuestTrades67(u){
          list before the first snapshot for this sign-in has landed. */
       if (typeof FRIENDS_OWNER70 === "undefined" || !FRIENDS_OWNER70 || !S.user || FRIENDS_OWNER70 !== S.user.uid) return 0;
       if (typeof FRIENDS_LOADED70 !== "undefined" && !FRIENDS_LOADED70) return 0;
-      return FRIENDS.filter(function(f){ return f && !(typeof isBotUid === "function" && isBotUid(f.friendUid)); }).length;
+      /* .84 W0-B7: bots COUNT toward Social — the Friends widget presents a bot (e.g. maya BOT) as a friend, so the achievement must match what the player sees. The .73 B1 owner/loaded guard above stays intact. */
+      return FRIENDS.filter(function(f){ return !!f; }).length;
     }
     function achievementProgress66(a){
       if (!S.user) return { cur: 0, target: a.target, done: false, claimed: false };
@@ -20761,6 +20829,429 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
         })(btns[i]);
       }
     }
+    /* .84 W1-1: item ratings engine — mirror of the .78 game ratings
+       (rateGame78): one vote per signed-in player per item, stored as
+       itemRatings/{itemKey}_{uid}; itemRatingTotals/{itemKey} keeps the
+       running { ratingSum, ratingCount }. The item key is the shop
+       favKey ("type:id", e.g. "hat:crown") — unique across every tab —
+       falling back to "item:" + itemId. The profile mirror
+       itemRatings84 is display / optimistic only; the vote doc is the
+       source of truth. Guests see the average with a sign-in note and
+       no tappable stars. Until the .84 rules draft is published the
+       transaction is refused online, so a failed write falls back to
+       device-only (profile mirror + local totals cache) with an honest
+       toast — never a fake online average, never a silent fail. */
+    function itemKey84(opts){
+      if (!opts) return "";
+      if (opts.favKey) return String(opts.favKey);
+      return "item:" + String(opts.itemId || "");
+    }
+    var ITEM_RATING_TOTALS84 = { map: {}, at: 0 };
+    var ITEM_RATING_TOTALS84_TTL = 5 * 60 * 1000;
+    var ITEM_RATING_TOTALS84_LOADING = false;
+    function loadItemRatingTotals84(force){
+      if (ITEM_RATING_TOTALS84_LOADING) return;
+      if (!force && ITEM_RATING_TOTALS84.at && Date.now() - ITEM_RATING_TOTALS84.at < ITEM_RATING_TOTALS84_TTL) return;
+      if (typeof FB === "undefined" || !FB.db || !FB.ok) return;
+      ITEM_RATING_TOTALS84_LOADING = true;
+      try {
+        FB.db.collection("itemRatingTotals").get().then(function(snap){
+          var map = {};
+          (snap.docs || []).forEach(function(d){
+            var dd = d.data() || {};
+            map[d.id] = { sum: Number(dd.ratingSum) || 0, count: Number(dd.ratingCount) || 0 };
+          });
+          ITEM_RATING_TOTALS84 = { map: map, at: Date.now() };
+          ITEM_RATING_TOTALS84_LOADING = false;
+          paintItemRatingCounts84();
+        }).catch(function(){ ITEM_RATING_TOTALS84_LOADING = false; });
+      } catch(e){ ITEM_RATING_TOTALS84_LOADING = false; }
+    }
+    function avgItemRating84(key){
+      var t = ITEM_RATING_TOTALS84.map[key];
+      if (!t || !t.count) return null;
+      return { avg: t.sum / t.count, count: t.count };
+    }
+    function paintItemRatingCounts84(){
+      var spans = document.querySelectorAll("[data-itemrating84]");
+      for (var i = 0; i < spans.length; i++){
+        var key = spans[i].getAttribute("data-itemrating84");
+        var r = avgItemRating84(key);
+        spans[i].textContent = r ? fmtRating78(r.avg, r.count) : "★ –";
+      }
+    }
+    /* .84 W1-4 hook: the Highest-rated sort reads the totals cache
+       through this comparator (key strings, e.g. "hat:crown").
+       Unrated items (avg null) sort last. */
+    function byItemRating84(keyA, keyB){
+      var ra = avgItemRating84(keyA), rb = avgItemRating84(keyB);
+      var aa = ra ? ra.avg : -1, ab = rb ? rb.avg : -1;
+      if (ab !== aa) return ab - aa;
+      var ca = ra ? ra.count : 0, cb = rb ? rb.count : 0;
+      return cb - ca;
+    }
+    function itemRatingText84(key){
+      var r = avgItemRating84(key);
+      return r ? fmtRating78(r.avg, r.count) : "★ –";
+    }
+    function getMyItemRating84(key){
+      if (!S.user) return 0;
+      var v = Number((S.user.itemRatings84 || {})[key]) || 0;
+      return (v >= 1 && v <= 5) ? v : 0;
+    }
+    function loadMyItemRating84(key){
+      if (!S.user || S.user.guest || !FB.ok || !FB.db) return;
+      FB.db.collection("itemRatings").doc(key + "_" + S.user.uid).get().then(function(doc){
+        if (!S.user) return;
+        var truth = (doc.exists && doc.data() && Number(doc.data().stars)) || 0;
+        ensureShopFields(S.user);
+        if (getMyItemRating84(key) === truth) return;
+        if (truth >= 1 && truth <= 5) S.user.itemRatings84[key] = truth;
+        else delete S.user.itemRatings84[key];
+        saveProfile();
+      }).catch(function(){});
+    }
+    /* Apply a vote to the local mirror + totals cache (shared by the
+       online success path and the device-only fallback below). */
+    function applyItemVoteLocal84(key, stars, oldStars){
+      var t = ITEM_RATING_TOTALS84.map[key] || { sum: 0, count: 0 };
+      if (oldStars){ t.sum += stars - oldStars; }
+      else { t.sum += stars; t.count += 1; }
+      ITEM_RATING_TOTALS84.map[key] = t;
+      ensureShopFields(S.user);
+      S.user.itemRatings84[key] = stars;
+      saveProfile();
+      paintItemRatingCounts84();
+    }
+    function rateItem84(key, stars){
+      if (!S.user){ toast("Sign in to rate items."); return; }
+      if (S.user.guest){ toast("Guests can't rate items — sign in to rate."); return; }
+      stars = Number(stars);
+      if (!Number.isInteger(stars) || stars < 1 || stars > 5){ toast("Pick a rating from 1 to 5 stars."); return; }
+      if (!FB.ok || !FB.db){ toast("Ratings need an online connection"); return; }
+      var myUid = S.user.uid;
+      var voteRef = FB.db.collection("itemRatings").doc(key + "_" + myUid);
+      var totalsRef = FB.db.collection("itemRatingTotals").doc(key);
+      var oldStars = 0, changed = false;
+      FB.db.runTransaction(function(tx){
+        return tx.get(voteRef).then(function(vdoc){
+          return tx.get(totalsRef).then(function(tdoc){
+            if (!vdoc.exists){
+              changed = true;
+              tx.set(voteRef, { itemId: key, uid: myUid, stars: stars, updatedAt: fbTs() });
+              if (!tdoc.exists) tx.set(totalsRef, { ratingSum: stars, ratingCount: 1 });
+              else tx.update(totalsRef, { ratingSum: fbInc(stars), ratingCount: fbInc(1) });
+            } else {
+              oldStars = (vdoc.data() && Number(vdoc.data().stars)) || 0;
+              if (oldStars === stars) return;
+              changed = true;
+              tx.set(voteRef, { stars: stars, updatedAt: fbTs() }, { merge: true });
+              tx.update(totalsRef, { ratingSum: fbInc(stars - oldStars) });
+            }
+          });
+        });
+      }).then(function(){
+        if (!changed) return;
+        applyItemVoteLocal84(key, stars, oldStars);
+        if (ITEM_DETAIL84 && ITEM_DETAIL84.key === key) renderItemRateWidget84();
+        toast("You rated this item " + stars + " star" + (stars === 1 ? "" : "s") + ".");
+      }).catch(function(){
+        /* .84: the item-ratings rules are a draft until Jeffery
+           approves + publishes them, so the transaction is refused
+           online. Keep the vote on this device only (profile mirror
+           + local totals cache) and say so — the card shows the
+           device-local average, never a fake shared one. */
+        applyItemVoteLocal84(key, stars, getMyItemRating84(key));
+        if (ITEM_DETAIL84 && ITEM_DETAIL84.key === key) renderItemRateWidget84();
+        toast("Rating saved on this device only — item ratings aren't online yet (the rules for them aren't published).");
+      });
+    }
+    var itemRateWidgetKey84 = null;
+    function renderItemRateWidget84(){
+      var host = $("itemDetailRate84");
+      if (!host) return;
+      if (!ITEM_DETAIL84){ host.innerHTML = ""; itemRateWidgetKey84 = null; return; }
+      var key = ITEM_DETAIL84.key;
+      var r = avgItemRating84(key);
+      var head = r ? ("★ " + r.avg.toFixed(1) + " · " + fmtCoins(r.count) + (r.count === 1 ? " rating" : " ratings")) : "No ratings yet — be the first!";
+      var html = '<div style="text-align:center;margin-top:.35rem"><div style="font-weight:600">' + head + "</div>";
+      if (S.user && !S.user.guest){
+        if (itemRateWidgetKey84 !== key){
+          itemRateWidgetKey84 = key;
+          loadMyItemRating84(key);
+          setTimeout(function(){ if (ITEM_DETAIL84 && ITEM_DETAIL84.key === key) renderItemRateWidget84(); }, 700);
+        }
+        var mine = getMyItemRating84(key);
+        html += '<div style="margin-top:.15rem">';
+        for (var n = 1; n <= 5; n++){
+          html += '<button type="button" data-rateitem84="' + n + '" aria-label="Rate ' + n + " star" + (n === 1 ? "" : "s") + '" style="background:none;border:none;cursor:pointer;font-size:1.45rem;line-height:1;padding:.1rem .18rem;color:' + (n <= mine ? "#ffb020" : "var(--muted)") + '">' + (n <= mine ? "★" : "☆") + "</button>";
+        }
+        html += "</div>";
+        html += '<div style="color:var(--muted);font-size:.85rem;margin-top:.15rem">' + (mine ? ("Your rating: " + mine + "★ — tap another star to change it") : "Tap a star to rate this item") + "</div>";
+      } else {
+        html += '<div style="color:var(--muted);font-size:.85rem;margin-top:.15rem">Sign in to rate this item</div>';
+      }
+      html += "</div>";
+      host.innerHTML = html;
+      var btns = host.querySelectorAll("[data-rateitem84]");
+      for (var i = 0; i < btns.length; i++){
+        (function(btn){
+          btn.addEventListener("click", function(){ rateItem84(key, Number(btn.getAttribute("data-rateitem84"))); });
+        })(btns[i]);
+      }
+    }
+    /* .84 W1-2: item comments — ONE comment per person per item
+       (the .78-ratings-consistent choice), stored as a flat doc
+       itemComments/{itemKey}_{uid} so the rules can enforce own-doc
+       only, exactly like the vote docs. Fields: { itemId, uid,
+       authorName, text, createdAt, updatedAt }. authorName is copied
+       from the signed-in profile at write time, never typed free.
+       Lists are fetched per item when its detail opens and cached
+       for the session; newest first. Abusive comments reuse the
+       existing report path (openReport78, kind "item") — no second
+       moderation system. Until the .84 rules draft is published,
+       posts are refused online, so a failed post toasts honestly
+       and keeps the text in the box — never a fake posted comment. */
+    var ITEM_COMMENTS84 = { key: "", list: [], loading: false, at: 0, offline: false };
+    function loadItemComments84(key, force){
+      if (!key) return;
+      if (ITEM_COMMENTS84.loading) return;
+      if (!force && ITEM_COMMENTS84.key === key && ITEM_COMMENTS84.at){ renderItemComments84(); return; }
+      if (typeof FB === "undefined" || !FB.db || !FB.ok){ ITEM_COMMENTS84 = { key: key, list: [], loading: false, at: 0, offline: true }; renderItemComments84(); return; }
+      ITEM_COMMENTS84.loading = true;
+      ITEM_COMMENTS84.key = key;
+      ITEM_COMMENTS84.offline = false;
+      try {
+        FB.db.collection("itemComments").where("itemId", "==", key).get().then(function(snap){
+          var list = [];
+          (snap.docs || []).forEach(function(d){
+            var dd = d.data() || {};
+            list.push({ id: d.id, itemId: dd.itemId || key, uid: dd.uid || "", authorName: dd.authorName || "Someone", text: dd.text || "", createdAt: dd.createdAt || null, updatedAt: dd.updatedAt || null });
+          });
+          list.sort(function(a, b){ return (tsToMillis(b.createdAt) || 0) - (tsToMillis(a.createdAt) || 0); });
+          ITEM_COMMENTS84 = { key: key, list: list, loading: false, at: Date.now(), offline: false };
+          renderItemComments84();
+        }).catch(function(){
+          ITEM_COMMENTS84.loading = false;
+          ITEM_COMMENTS84.offline = true;
+          renderItemComments84();
+        });
+      } catch(e){ ITEM_COMMENTS84.loading = false; ITEM_COMMENTS84.offline = true; renderItemComments84(); }
+    }
+    function fmtItemCommentTime84(v){
+      var ms = tsToMillis(v);
+      if (!ms) return "";
+      var d = new Date(ms);
+      try { return d.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }) + " · " + d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" }); }
+      catch(e){ return ""; }
+    }
+    function renderItemComments84(){
+      var host = $("itemDetailComments84");
+      var post = $("itemDetailPost84");
+      if (!ITEM_DETAIL84) return;
+      var key = ITEM_DETAIL84.key;
+      if (host){
+        if (ITEM_COMMENTS84.loading){ host.innerHTML = '<p style="color:var(--muted)">Loading comments…</p>'; }
+        else if (ITEM_COMMENTS84.offline){ host.innerHTML = '<p style="color:var(--muted)">Comments need an online connection — check your connection and try again.</p>'; }
+        else if (!ITEM_COMMENTS84.list.length){ host.innerHTML = '<p style="color:var(--muted)">No comments yet — be the first to say something about this item.</p>'; }
+        else {
+          var html = "";
+          ITEM_COMMENTS84.list.forEach(function(c){
+            var mine = S.user && !S.user.guest && c.uid === S.user.uid;
+            html += '<div data-comment84="' + esc(c.id) + '" style="border-top:1px solid var(--line);padding:.5rem 0">';
+            html += '<div style="font-weight:600">' + esc(c.authorName) + ' <span style="color:var(--muted);font-weight:400;font-size:.82rem">' + esc(fmtItemCommentTime84(c.createdAt)) + '</span></div>';
+            html += '<div class="comment-text84" style="white-space:pre-wrap;word-break:break-word">' + esc(c.text) + '</div>';
+            html += '<div style="display:flex;gap:.4rem;margin-top:.3rem;flex-wrap:wrap">';
+            if (mine){
+              html += '<button type="button" class="btn sm" data-comment-edit84="' + esc(c.id) + '">Edit</button>';
+              html += '<button type="button" class="btn sm" data-comment-del84="' + esc(c.id) + '">Delete</button>';
+            } else {
+              html += '<button type="button" class="btn sm" data-comment-report84="' + esc(c.id) + '">⚑ Report</button>';
+            }
+            html += '</div></div>';
+          });
+          host.innerHTML = html;
+          host.querySelectorAll("[data-comment-edit84]").forEach(function(b){ b.addEventListener("click", function(){ startItemCommentEdit84(b.getAttribute("data-comment-edit84")); }); });
+          host.querySelectorAll("[data-comment-del84]").forEach(function(b){ b.addEventListener("click", function(){ deleteItemComment84(b.getAttribute("data-comment-del84"), b); }); });
+          host.querySelectorAll("[data-comment-report84]").forEach(function(b){
+            b.addEventListener("click", function(){
+              var c = null;
+              ITEM_COMMENTS84.list.forEach(function(x){ if (x.id === b.getAttribute("data-comment-report84")) c = x; });
+              openReport78("item", b.getAttribute("data-comment-report84"), c ? c.uid : "", (ITEM_DETAIL84 && ITEM_DETAIL84.opts ? ITEM_DETAIL84.opts.name : "item") + (c ? " — comment by " + c.authorName : ""));
+            });
+          });
+        }
+      }
+      if (post){
+        if (S.user && !S.user.guest){
+          var draft = "";
+          var oldTa = $("itemDetailText84");
+          if (oldTa) draft = oldTa.value;
+          post.innerHTML = '<textarea id="itemDetailText84" rows="2" maxlength="500" placeholder="Say something about this item…" style="width:100%;box-sizing:border-box;border-radius:10px;border:1.5px solid var(--line);background:var(--panel-2);color:var(--ink);padding:.6rem"></textarea><div style="display:flex;gap:.5rem;margin-top:.4rem;flex-wrap:wrap"><button class="btn btn-blue sm" id="itemDetailPostBtn84" type="button">Post comment</button><span style="color:var(--muted);font-size:.82rem;align-self:center">One comment per person — posting again replaces yours.</span></div>';
+          var ta = $("itemDetailText84");
+          if (ta && draft) ta.value = draft;
+          var pb = $("itemDetailPostBtn84");
+          if (pb) pb.addEventListener("click", function(){ postItemComment84(key); });
+        } else {
+          post.innerHTML = '<p style="color:var(--muted);font-size:.9rem">Sign in to comment on this item.</p>';
+        }
+      }
+    }
+    function postItemComment84(key){
+      if (!S.user){ toast("Sign in to comment."); return; }
+      if (S.user.guest){ toast("Guests can't comment — sign in to join the conversation."); return; }
+      var ta = $("itemDetailText84");
+      var text = ta ? String(ta.value || "").trim() : "";
+      if (!text){ toast("Write your comment first."); return; }
+      if (text.length > 500) text = text.slice(0, 500);
+      if (!FB.ok || !FB.db){ toast("Comments need an online connection"); return; }
+      if (!rateOk78("itemComment84", 1, 10000) || !rateOk78("itemCommentHour84", 20, 3600000)){ toast("You're commenting too fast — try again in a bit."); return; }
+      rateNote78("itemComment84"); rateNote78("itemCommentHour84");
+      var docId = key + "_" + S.user.uid;
+      var mine = null;
+      ITEM_COMMENTS84.list.forEach(function(x){ if (x.uid === S.user.uid) mine = x; });
+      var write = mine
+        ? FB.db.collection("itemComments").doc(docId).update({ text: text, authorName: S.user.name || "Someone", updatedAt: fbTs() })
+        : FB.db.collection("itemComments").doc(docId).set({ itemId: key, uid: S.user.uid, authorName: S.user.name || "Someone", text: text, createdAt: fbTs(), updatedAt: fbTs() });
+      write.then(function(){
+        if (ta) ta.value = "";
+        loadItemComments84(key, true);
+        toast("Comment posted.");
+      }).catch(function(){
+        toast("Couldn't post your comment — item comments aren't online yet (the rules for them aren't published). Nothing was posted.");
+      });
+    }
+    function startItemCommentEdit84(docId){
+      var row = document.querySelector('[data-comment84="' + docId + '"]');
+      if (!row || row.querySelector("[data-comment-save84]")) return;
+      var c = null;
+      ITEM_COMMENTS84.list.forEach(function(x){ if (x.id === docId) c = x; });
+      if (!c) return;
+      var textEl = row.querySelector(".comment-text84");
+      if (!textEl) return;
+      textEl.style.display = "none";
+      var ta = document.createElement("textarea");
+      ta.rows = 2; ta.maxLength = 500; ta.value = c.text;
+      ta.style.cssText = "width:100%;box-sizing:border-box;border-radius:10px;border:1.5px solid var(--line);background:var(--panel-2);color:var(--ink);padding:.6rem;margin-top:.3rem";
+      textEl.parentNode.insertBefore(ta, textEl.nextSibling);
+      var editBtn = row.querySelector("[data-comment-edit84]");
+      var btnRow = editBtn ? editBtn.parentNode : null;
+      if (btnRow){
+        btnRow.innerHTML = "";
+        var save = document.createElement("button"); save.type = "button"; save.className = "btn btn-blue sm"; save.textContent = "Save";
+        save.setAttribute("data-comment-save84", docId);
+        save.addEventListener("click", function(){ saveItemCommentEdit84(docId, ta.value); });
+        var cancel = document.createElement("button"); cancel.type = "button"; cancel.className = "btn sm"; cancel.textContent = "Cancel";
+        cancel.addEventListener("click", function(){ renderItemComments84(); });
+        btnRow.appendChild(save); btnRow.appendChild(cancel);
+      }
+      ta.focus();
+    }
+    function saveItemCommentEdit84(docId, text){
+      if (!S.user || S.user.guest){ toast("Sign in to edit comments."); return; }
+      text = String(text == null ? "" : text).trim();
+      if (!text){ toast("Write something first — or Delete to remove your comment."); return; }
+      if (text.length > 500) text = text.slice(0, 500);
+      if (!FB.ok || !FB.db){ toast("Comments need an online connection"); return; }
+      if (!rateOk78("itemCommentEdit84", 1, 10000)){ toast("You're editing too fast — try again in a bit."); return; }
+      rateNote78("itemCommentEdit84");
+      FB.db.collection("itemComments").doc(docId).update({ text: text, authorName: S.user.name || "Someone", updatedAt: fbTs() }).then(function(){
+        ITEM_COMMENTS84.list.forEach(function(x){ if (x.id === docId) x.text = text; });
+        renderItemComments84();
+        toast("Comment updated.");
+      }).catch(function(){
+        toast("Couldn't save your edit — item comments aren't online yet (the rules for them aren't published). Nothing was changed.");
+      });
+    }
+    function deleteItemComment84(docId, btn){
+      if (!S.user || S.user.guest){ toast("Sign in to delete comments."); return; }
+      if (btn && btn.getAttribute("data-confirm84") !== "1"){
+        btn.setAttribute("data-confirm84", "1");
+        btn.textContent = "Tap again to delete";
+        setTimeout(function(){ if (btn.isConnected){ btn.removeAttribute("data-confirm84"); btn.textContent = "Delete"; } }, 4000);
+        return;
+      }
+      if (!FB.ok || !FB.db){ toast("Comments need an online connection"); return; }
+      FB.db.collection("itemComments").doc(docId).delete().then(function(){
+        ITEM_COMMENTS84.list = ITEM_COMMENTS84.list.filter(function(x){ return x.id !== docId; });
+        renderItemComments84();
+        toast("Comment deleted.");
+      }).catch(function(){
+        toast("Couldn't delete your comment — item comments aren't online yet (the rules for them aren't published). Nothing was deleted.");
+      });
+    }
+    /* .84 W1-1/W1-2: the item detail view. No item detail existed in
+       .83 — shop cards were the only surface — so this is a minimal
+       modal over the card's own opts (art, name, price, owned /
+       equipped, buy/equip callbacks): rating average + star widget
+       on top, comments underneath. Opened from the Details button
+       on every shopCard. Buy/Equip reuse the card's callbacks, then
+       the modal re-renders from the same (mutated) opts. */
+    var ITEM_DETAIL84 = null;
+    function openItemDetail84(opts){
+      if (!opts) return;
+      ITEM_DETAIL84 = { key: itemKey84(opts), opts: opts };
+      var m = $("itemDetail84");
+      if (!m) return;
+      itemRateWidgetKey84 = null;
+      renderItemDetail84();
+      loadItemComments84(ITEM_DETAIL84.key);
+      m.hidden = false;
+    }
+    function closeItemDetail84(){
+      var m = $("itemDetail84");
+      if (m) m.hidden = true;
+      ITEM_DETAIL84 = null;
+      itemRateWidgetKey84 = null;
+      var host = $("itemDetailRate84"); if (host) host.innerHTML = "";
+    }
+    function renderItemDetail84(){
+      if (!ITEM_DETAIL84) return;
+      var o = ITEM_DETAIL84.opts;
+      var art = $("itemDetailArt84"); if (art) art.innerHTML = '<span class="art">' + (o.artHTML || "") + "</span>";
+      var nm = $("itemDetailName84"); if (nm) nm.textContent = o.name || "Item";
+      var meta = $("itemDetailMeta84");
+      if (meta){
+        var bits = [];
+        if (o.byline) bits.push("by " + o.byline);
+        if (typeof o.price === "number") bits.push(o.price > 0 ? fmtCoins(o.price) + " Coins" : "FREE");
+        if (o.equipped) bits.push("Equipped");
+        else if (o.owned) bits.push("Owned");
+        meta.textContent = bits.join(" · ");
+      }
+      renderItemDetailActions84();
+      renderItemRateWidget84();
+    }
+    function renderItemDetailActions84(){
+      var host = $("itemDetailActions84");
+      if (!host || !ITEM_DETAIL84) return;
+      var o = ITEM_DETAIL84.opts;
+      host.innerHTML = "";
+      function mkBtn84(label, cls, fn, disabled){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "btn sm " + cls; b.textContent = label;
+        if (disabled) b.disabled = true;
+        else b.addEventListener("click", fn);
+        host.appendChild(b);
+        return b;
+      }
+      if (o.equipped && !o.noneItem && o.onUnequip){
+        mkBtn84("Unequip", "", function(){ o.onUnequip(); o.equipped = false; renderItemDetail84(); });
+      } else if (o.owned && !o.noneItem && o.onEquip){
+        mkBtn84("Equip", "btn-blue", function(){ o.onEquip(); o.equipped = true; renderItemDetail84(); });
+      } else if (!o.noneItem && o.onBuy){
+        var afford = S.user && S.user.coins >= o.price;
+        mkBtn84(o.price > 0 ? "Buy · " + fmtCoins(o.price) + " Coins" : "Get it FREE", "btn-green", function(){ o.onBuy(); o.owned = true; o.equipped = true; renderItemDetail84(); }, !afford);
+      } else if (o.noneItem){
+        var sp = document.createElement("span"); sp.style.cssText = "color:var(--muted);font-size:.85rem"; sp.textContent = "This is the default — nothing to buy here."; host.appendChild(sp);
+      }
+    }
+    (function bindItemDetail84(){
+      var c = $("itemDetailClose84");
+      if (c) c.addEventListener("click", closeItemDetail84);
+      var m = $("itemDetail84");
+      if (m) m.addEventListener("click", function(e){ if (e.target === m) closeItemDetail84(); });
+    })();
     function recordWeeklyPlay77(gid){
       if (!S.user || !gid) return;
       ensureShopFields(S.user);
@@ -21575,6 +22066,9 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
         shown++;
         var card = document.createElement("div");
         card.className = "shop-card";
+        card.setAttribute("data-itemid84", r.id);
+        card.setAttribute("data-price84", r.price);
+        card.setAttribute("data-name84", r.name);
         card.innerHTML = '<span class="art">' + r.artHTML + '</span><span class="nm">' + esc(r.name) + '</span>' + rarityChip78(r) +
           (r.price > 0 ? '<span class="pr"><span class="coin-ico"></span>' + fmtCoins(r.price) + ' Coins</span>' : '<span class="own-label">FREE</span>');
         var star = document.createElement("button");
@@ -22532,7 +23026,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
          renderTradeRow67() / renderSocialRow78(). The static btnUnblock78
          inside the #profBlocked78 panel is NOT the culprit — renderProfile()
          already hides that panel; the stray button was btnBlock67. */
-      ["btnTrade67", "btnBlock67", "btnFavCreator78", "btnReportUser78"].forEach(function(id){
+      ["btnTrade67", "btnBlock67", "btnFavCreator78", "btnReportUser78", "btnStorefront84"].forEach(function(id){
         var o = $(id); if (o && o.parentNode) o.parentNode.removeChild(o);
       });
       var isPublic = (typeof S_VIEWING32 !== "undefined" && !!S_VIEWING32);
@@ -22592,6 +23086,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
           });
         }
       }
+      renderStorefrontRow84(); /* .84 W1-6: storefront button lives on the same row — re-added on every follow-row repaint (follow toggles, follow-list closes) */
     }
     function toggleFollow52(){
       var t = FOLLOW_TARGET52;
@@ -23220,7 +23715,7 @@ function listLimited67(itemId, itemName, serial, price, confirmed67){
     toast(e && e.message === "already-sold" ? "This copy already sold — it can't be listed again." : e && e.message === "already-listed" ? "This copy is already listed — cancel the listing first to change the price." : "Couldn't list that copy right now — try again in a moment.");
   });
 }
-function buyListing67(listingId){
+function buyListing67(listingId, btn){
   if (!S.user) return;
   if (S.user.guest || !FB.ok){ toast("Sign in to buy limiteds from other players."); return; }
   var listing = null;
@@ -23231,6 +23726,9 @@ function buyListing67(listingId){
   var price = Math.floor(Number(listing.price) || 0);
   if (S.user.coins < price){ toast("Not enough Coins — you need " + fmtCoins(price) + " Coins for this copy."); return; }
   var paid67 = 0;
+  var listBtnLabel84 = (btn && btn.textContent) || "";
+  if (btn){ btn.disabled = true; btn.textContent = "⏳ Buying…"; }
+  toast("Buying your copy…");
   FB.db.runTransaction(function(tx){
     var listingRef = FB.db.collection("limitedListings").doc(listingId);
     var saleRef = FB.db.collection("limitedSales").doc(listingId);
@@ -23274,6 +23772,7 @@ function buyListing67(listingId){
       });
     });
   }).then(function(){
+    if (btn){ btn.disabled = false; btn.textContent = listBtnLabel84; }
     var sp2 = resaleSplit67(paid67);
     S.user.coins -= paid67;
     addLimitedCopy67(S.user, listing.itemId, listing.itemName || listing.itemId, listing.serial);
@@ -23286,6 +23785,7 @@ function buyListing67(listingId){
     if ($("view-shop").classList.contains("active")) renderShop();
     if ($("view-profile").classList.contains("active")) renderProfile();
   }).catch(function(e){
+    if (btn){ btn.disabled = false; btn.textContent = listBtnLabel84; }
     var m = e && e.message ? e.message : "";
     if (m === "listing-gone") toast("That listing just sold or was cancelled — nothing was charged.");
     else if (m === "already-sold") toast("That copy just sold — nothing was charged.");
@@ -23371,7 +23871,7 @@ function renderListings67(host){
       bb.type = "button"; bb.className = "btn btn-green sm";
       bb.textContent = S.user.coins >= Math.floor(Number(l.price) || 0) ? "Buy · " + fmtCoins(l.price) + " Coins" : "Not enough Coins";
       bb.disabled = S.user.coins < Math.floor(Number(l.price) || 0);
-      if (!bb.disabled) bb.addEventListener("click", function(){ buyListing67(l.id); });
+      if (!bb.disabled) bb.addEventListener("click", function(){ buyListing67(l.id, bb); });
       host.appendChild(bb);
     }
   });
@@ -23664,7 +24164,7 @@ function listDevAsset68(assetKey, assetName, description, price){
     toast(e && e.message === "already-listed" ? "That asset is already listed — delist it first to change the price." : "Couldn't list that asset right now — try again in a moment.");
   });
 }
-function buyDevListing68(listingId){
+function buyDevListing68(listingId, btn){
   if (!S.user) return;
   if (S.user.guest || !FB.ok){ toast("Sign in to buy dev assets from other players."); return; }
   if (typeof isBotUid === "function" && isBotUid(S.user.uid)){ toast("Bots can't buy dev assets."); return; }
@@ -23679,6 +24179,9 @@ function buyDevListing68(listingId){
   if (!entry){ toast("That listing is missing its asset data — nothing was charged."); return; }
   var paid68 = 0;
   var saleId = devSaleId68(listingId, S.user.uid);
+  var devBtnLabel84 = (btn && btn.textContent) || "";
+  if (btn){ btn.disabled = true; btn.textContent = "⏳ Buying…"; }
+  toast("Buying this asset…");
   FB.db.runTransaction(function(tx){
     var listingRef = FB.db.collection("devListings").doc(listingId);
     var saleRef = FB.db.collection("devSales").doc(saleId);
@@ -23717,6 +24220,7 @@ function buyDevListing68(listingId){
       });
     });
   }).then(function(){
+    if (btn){ btn.disabled = false; btn.textContent = devBtnLabel84; }
     var sp2 = devSplit68(paid68);
     S.user.coins -= paid68;
     if (!Array.isArray(S.user.toolbox)) S.user.toolbox = [];
@@ -23730,6 +24234,7 @@ function buyDevListing68(listingId){
     if ($("view-shop").classList.contains("active")) renderShop();
     if ($("view-devmarket69").classList.contains("active")) renderDevMarketPage69();
   }).catch(function(e){
+    if (btn){ btn.disabled = false; btn.textContent = devBtnLabel84; }
     var m = e && e.message ? e.message : "";
     if (m === "listing-gone") toast("That listing was just delisted — nothing was charged.");
     else if (m === "own-listing") toast("That's your own listing — delist it from the Dev Marketplace if you want it off the market.");
@@ -23949,7 +24454,7 @@ function renderDevMarketInto69(sec, suffix){
       bb.type = "button"; bb.className = "btn btn-green sm";
       bb.textContent = S.user.coins >= Math.floor(Number(l.price) || 0) ? "Buy · " + fmtCoins(Math.floor(Number(l.price) || 0)) + " Coins" : "Not enough Coins";
       bb.disabled = S.user.coins < Math.floor(Number(l.price) || 0);
-      if (!bb.disabled) bb.addEventListener("click", function(){ buyDevListing68(l.id); });
+      if (!bb.disabled) bb.addEventListener("click", function(){ buyDevListing68(l.id, bb); });
       card.appendChild(bb);
     }
     var rbD78 = document.createElement("button"); /* .78 §4: Report on dev-market cards too */
@@ -24473,6 +24978,7 @@ function renderDevMarketPage69(){
          through renderAvatar, so this order fixes every tab. */
       noteRecentOutfit78();
       renderOutfitTools78();
+      renderRecentRow84($("recentRowAvatar84"), $("recentEmpty84"));
     }
     /* shared clothing picker: equip or take off owned pieces (one at a
        time); a piece you don't own opens the Shop on its tab (.36) */
@@ -24823,6 +25329,9 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
     }
     bindTouchHold48($("btnJump"), function(){ keys["Space"] = true; }, function(){ keys["Space"] = false; });
     bindTouchHold48($("btnSprint"), function(){ keys["ShiftLeft"] = true; }, function(){ keys["ShiftLeft"] = false; });
+    /* .84 B4: hold-to-drive buttons — holding ▲/▼ sets keys[] so tickCars71 drives exactly like a held W/S key (second channel for tap players and the cloud browser); releasing clears it. Buttons only show while HUSH-driving (tickCars71 toggles display). bindTouchHold48 is null-safe, so a missing button can never throw here. */
+    bindTouchHold48($("btnDriveFwd84"), function(){ keys["KeyW"] = true; }, function(){ keys["KeyW"] = false; });
+    bindTouchHold48($("btnDriveRev84"), function(){ keys["KeyS"] = true; }, function(){ keys["KeyS"] = false; });
     bindTouchHold48($("btnAct"),
       function(){ keys["KeyE"] = true; if (P && !P.paused && P.blade) bladeBlock(); if (P && P.dad){ P.dad.actHeld = true; P.dad.actTap46 = true; } if (P && P.nights){ P.nights.actHeld = true; P.nights.actTap = true; } if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } if (P && P.ragdoll){ P.ragdoll.actHeld = true; P.ragdoll.actTap = true; } if (P && P.hush71 && !P.paused && typeof HUSH71 !== "undefined" && typeof HUSH71.onETap === "function") HUSH71.onETap(); }, /* .82 W3: touch E also latches the ragdoll pair; .83 E9: touch E latches HUSH taps too */
       function(){ keys["KeyE"] = false; if (P && P.dad) P.dad.actHeld = false; if (P && P.nights) P.nights.actHeld = false; if (P && P.pizza) P.pizza.actHeld = false; if (P && P.ragdoll) P.ragdoll.actHeld = false; }); /* .82 W3: touch E release clears the ragdoll hold */
@@ -24939,6 +25448,9 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         var win78 = limitedWindow78(item); /* .78 §6: upcoming / live / ended — the window governs the primary sale only */
         var card = document.createElement("div");
         card.className = "shop-card" + (owned ? " equipped" : "");
+        card.setAttribute("data-itemid84", item.id);
+        card.setAttribute("data-price84", item.price);
+        card.setAttribute("data-name84", item.name);
         var html = '<span class="art"><span style="font-size:2.3rem;line-height:1.1">' + item.icon + '</span></span>' +
           '<span class="nm">' + esc(item.name) + ' <span class="made-tag">LIMITED</span></span>' +
           '<span style="color:var(--muted);font-size:.82rem">' + esc(item.desc) + '</span>' + rarityChip78(item);
@@ -24955,7 +25467,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
           bb.type = "button"; bb.className = "btn btn-green sm";
           bb.textContent = "Buy · " + fmtCoins(item.price) + " Coins";
           bb.disabled = S.user.coins < item.price;
-          if (S.user.coins >= item.price) bb.addEventListener("click", function(){ buyLimited67(item); });
+          if (S.user.coins >= item.price) bb.addEventListener("click", function(){ buyLimited67(item, bb); });
           card.appendChild(bb);
           if (S.user.coins < item.price){
             var msg = document.createElement("p");
@@ -24985,6 +25497,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       grid.parentNode.appendChild(wrap);
       loadListings67(); /* .67 W3: fill W2's market container with the real listings (see w3-edit-spec-v2.md H6) */
       renderListings67(wrap);
+      applyShopFilters84(); /* .84 W1-4: counter refreshes re-render this tab on their own — re-apply the search / sort / filter */
     }
     /* Buy one limited copy. The serial is claimed inside ONE Firestore
        transaction: read the counter, refuse if sold out, re-read the profile
@@ -24995,7 +25508,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
        profile, and a guest has none — they are told to sign in, and no Coins
        are taken. Offline (FB.ok false) the same rule applies: no sale without
        a live counter, never a locally invented serial. */
-    function buyLimited67(item){
+    function buyLimited67(item, btn){
       if (!S.user || !item) return;
       /* .78 §6: the sale-window check runs FIRST, before any counter read or
          transaction — no sale outside the window. Client-enforced only:
@@ -25009,6 +25522,9 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       if (limitedLeft67(item) <= 0){ toast("Sorry — the " + item.name + " is sold out."); loadLimitedCounts67(); return; }
       if (S.user.guest){ toast("Limiteds live on your online profile — sign in to claim a numbered copy."); return; }
       if (!FB.ok){ toast("Limiteds need an online connection — your serial comes from the live counter. Check your connection and try again."); return; }
+      var limBtnLabel84 = (btn && btn.textContent) || "";
+      if (btn){ btn.disabled = true; btn.textContent = "⏳ Claiming…"; }
+      toast("Claiming your serial…");
       var counterRef = FB.db.collection("limitedCounters").doc(item.id);
       var profileRef = FB.db.collection("profiles").doc(S.user.uid);
       FB.db.runTransaction(function(tx){
@@ -25028,6 +25544,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
           });
         });
       }).then(function(serial){
+        if (btn){ btn.disabled = false; btn.textContent = limBtnLabel84; }
         S.user.coins -= item.price;
         if (!Array.isArray(S.user.ownedLimiteds67)) S.user.ownedLimiteds67 = [];
         S.user.ownedLimiteds67.push({ id: item.id, serial: serial });
@@ -25036,6 +25553,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         updateCoins(); saveProfile(); renderShop();
         toast("You got the " + item.name + " — #" + serial + " of " + item.total + "!");
       }).catch(function(err){
+        if (btn){ btn.disabled = false; btn.textContent = limBtnLabel84; }
         if (err && err.message === "sold-out"){ toast("Sorry — the " + item.name + " just sold out."); loadLimitedCounts67(); }
         else if (err && err.message === "no-coins"){ toast("Not enough Coins for the " + item.name + "."); }
         else { toast("Couldn't claim a serial right now — no Coins were taken. Try again."); }
@@ -25105,9 +25623,13 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       /* opts: artHTML, name, price, owned, equipped, onBuy, onEquip, onUnequip, noneItem */
       var card = document.createElement("div");
       card.className = "shop-card" + (opts.equipped ? " equipped" : "");
+      if (opts.itemId) card.setAttribute("data-itemid84", opts.itemId);
+      if (typeof opts.price === "number") card.setAttribute("data-price84", opts.price);
+      card.setAttribute("data-name84", opts.name || "");
       var html = '<span class="art">' + opts.artHTML + '</span><span class="nm">' + esc(opts.name) + '</span>';
       if (opts.byline) html += '<span class="byline-sm">by ' + esc(opts.byline) + '</span><span class="made-tag">PLAYER-MADE</span>';
       if (!opts.noneItem && typeof opts.price === "number") html += rarityChip78({ id: opts.itemId || "", price: opts.price }); /* .78 §6: rule-based rarity tier on every shop card */
+      if (!opts.noneItem && (opts.favKey || opts.itemId)) html += '<span class="rate-sm" data-itemrating84="' + esc(itemKey84(opts)) + '" style="color:var(--muted);font-size:.85rem">' + itemRatingText84(itemKey84(opts)) + '</span>'; /* .84 W1-1: average + count on every shop card (repainted by paintItemRatingCounts84 when totals land) */
       if (opts.equipped) html += '<span class="own-label">Equipped</span>';
       else if (opts.owned) html += '<span class="own-label">Owned</span>';
       else if (!opts.noneItem) html += opts.price > 0
@@ -25168,6 +25690,12 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         });
         card.appendChild(rb78);
       }
+      if (!opts.noneItem && (opts.favKey || opts.itemId)){
+        var dt84 = document.createElement("button");
+        dt84.type = "button"; dt84.className = "btn sm"; dt84.textContent = "Details";
+        dt84.addEventListener("click", function(e){ e.stopPropagation(); openItemDetail84(opts); });
+        card.appendChild(dt84);
+      }
       return card;
     }
     /* one card for a player-made item, in its category tab and in Player-made */
@@ -25192,6 +25720,688 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         onUnequip: function(){ unequipItem(S.user, it.type, it.slot); renderShop(); toast(it.name + " removed."); }
       });
     }
+    /* ================= .84 W1-5 — OUTFIT BUNDLES — begin =================
+       A bundle is a named set of EXISTING catalog items sold as ONE Shop
+       card at 10% off (Math.floor, whole Coins). No new art, no new
+       catalog entries: every piece below is a built-in id already on the
+       shelf, so no creator payout is involved (recordSale is never
+       called for a bundle buy).
+       ALREADY-OWNED DECISION (the brief left it open — this build picks
+       skip-and-discount): already-owned pieces are SKIPPED and the buyer
+       is charged only for the unowned ones, with the 10% discount applied
+       to the unowned subtotal only. A bundle whose pieces are all owned
+       costs 0, shows "Owned", cannot be bought again, and offers
+       Equip-all instead. The card lists every piece (mini icon + name +
+       price or "Owned") so the discount is auditable at a glance. */
+    var OUTFIT_BUNDLES84 = [
+      { id: "royal84", name: "Royal Outfit", icon: "👑", desc: "Crown, golden grin and full royal dress — fit for the owner of Blox.",
+        pieces: [
+          { type: "hat", id: "crown" },
+          { type: "face", id: "goldgrin" },
+          { type: "shirt", id: "royalshirt" },
+          { type: "pants", id: "royalpants" },
+          { type: "acc", id: "chain", slot: "neck" }
+        ] },
+      { id: "explorer84", name: "Explorer Outfit", icon: "🧭", desc: "Trail-ready: bucket hat, camo shirt and pants, backpack and a cool head.",
+        pieces: [
+          { type: "hat", id: "bucket" },
+          { type: "face", id: "cool" },
+          { type: "shirt", id: "camoshirt" },
+          { type: "pants", id: "camo" },
+          { type: "acc", id: "backpack", slot: "back" }
+        ] },
+      { id: "beach84", name: "Beach Outfit", icon: "🏖️", desc: "Sombrero, Hawaiian shirt, shorts and shades — straight to the coast.",
+        pieces: [
+          { type: "hat", id: "sombrero" },
+          { type: "face", id: "happy" },
+          { type: "shirt", id: "hawaiishirt" },
+          { type: "pants", id: "shorts" },
+          { type: "acc", id: "sunshades", slot: "face" }
+        ] },
+      { id: "spooky84", name: "Spooky Outfit", icon: "🎃", desc: "Wizard hat, flame shirt and an eye patch — haunt the plaza in style.",
+        pieces: [
+          { type: "hat", id: "wizard" },
+          { type: "face", id: "angryface" },
+          { type: "shirt", id: "flameshirt" },
+          { type: "pants", id: "blackpants" },
+          { type: "acc", id: "eyepatch", slot: "face" }
+        ] },
+      { id: "snow84", name: "Snow Day Outfit", icon: "❄️", desc: "Santa hat, teal hoodie, white pants, mittens and a sleepy face.",
+        pieces: [
+          { type: "hat", id: "santa" },
+          { type: "face", id: "sleepyface" },
+          { type: "shirt", id: "tealhoody" },
+          { type: "pants", id: "whitepants" },
+          { type: "acc", id: "mittens", slot: "hands" }
+        ] }
+    ];
+    /* Catalog entry for one bundle piece, or null when the id is not in
+       its catalog (the byId helpers fall back to a "none" placeholder on
+       a miss, so the id must match — a null piece is skipped, never
+       priced as "none"). */
+    function bundlePieceDef84(piece){
+      if (!piece || !piece.id) return null;
+      var def = null;
+      if (piece.type === "hat") def = hatById(piece.id);
+      else if (piece.type === "face") def = faceById(piece.id);
+      else if (piece.type === "shirt") def = shirtById(piece.id);
+      else if (piece.type === "pants") def = pantsById(piece.id);
+      else if (piece.type === "acc") def = accById(piece.id);
+      else def = customById(piece.id);
+      return (def && def.id === piece.id) ? def : null;
+    }
+    function bundleOwnsPiece84(piece, u){
+      if (!u || !piece) return false;
+      return ownedListFor(u, piece.type).indexOf(piece.id) >= 0;
+    }
+    /* full = sum of every piece; price = 10% off the UNOWNED subtotal
+       only (floor). ownedCount/unownedCount drive the card + buy gate. */
+    function bundleSums84(bundle, u){
+      var full = 0, unownedSum = 0, ownedCount = 0, unownedCount = 0;
+      (bundle.pieces || []).forEach(function(piece){
+        var def = bundlePieceDef84(piece);
+        if (!def) return;
+        var price = Math.floor(Number(def.price) || 0);
+        full += price;
+        if (bundleOwnsPiece84(piece, u)) ownedCount++;
+        else { unownedCount++; unownedSum += price; }
+      });
+      return { full: full, unownedSum: unownedSum, ownedCount: ownedCount, unownedCount: unownedCount, price: Math.floor(unownedSum * 0.9) };
+    }
+    function buyBundle84(bundle){
+      if (!S.user || !bundle) return;
+      var sums = bundleSums84(bundle, S.user);
+      if (sums.unownedCount === 0){ toast("You already own every piece of the " + bundle.name + " — hit Equip-all to wear it."); return; }
+      if (S.user.coins < sums.price){ toast("Not enough Coins for the " + bundle.name + " — you need " + fmtCoins(sums.price) + " Coins."); return; }
+      S.user.coins -= sums.price;
+      recordSpend("Bundle: " + bundle.name, sums.price);
+      (bundle.pieces || []).forEach(function(piece){
+        if (bundleOwnsPiece84(piece, S.user)) return;
+        var list = ownedListFor(S.user, piece.type);
+        if (list.indexOf(piece.id) < 0) list.push(piece.id);
+      });
+      updateCoins(); saveProfile(); renderShop();
+      toast("You got the " + bundle.name + "! " + sums.unownedCount + " new piece" + (sums.unownedCount === 1 ? "" : "s") + " added to your inventory — Equip-all is on its card.");
+    }
+    function equipBundle84(bundle){
+      if (!S.user || !bundle) return;
+      var n = 0;
+      (bundle.pieces || []).forEach(function(piece){
+        if (!bundleOwnsPiece84(piece, S.user)) return;
+        equipItem(S.user, piece.type, piece.id, piece.slot);
+        n++;
+      });
+      if (!n){ toast("You don't own any piece of the " + bundle.name + " yet."); return; }
+      updateCoins(); saveProfile(); renderShop();
+      toast("You're wearing the " + bundle.name + "!");
+    }
+    /* The ensureFavTab78 pattern: the Shop's tab buttons and sections live
+       in page HTML, so both are created here. The Bundles tab sits right
+       after Favorites (after Player-made when Favorites is not built yet). */
+    var BUNDLES_TAB_BUILT84 = false;
+    function ensureBundlesTab84(){
+      if (BUNDLES_TAB_BUILT84) return;
+      var favBtn = document.querySelector('[data-stab="favorites"]');
+      var madeBtn = document.querySelector('[data-stab="made"]');
+      var anchorBtn = favBtn || madeBtn;
+      if (anchorBtn && anchorBtn.parentNode && !document.querySelector('[data-stab="bundles"]')){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = anchorBtn.className;
+        b.setAttribute("data-stab", "bundles"); b.textContent = "🎁 Bundles";
+        b.addEventListener("click", function(){ S.stab = "bundles"; renderShop(); });
+        anchorBtn.parentNode.insertBefore(b, anchorBtn.nextSibling);
+      }
+      var favSec = $("stab-favorites");
+      var madeSec = $("stab-made");
+      var anchorSec = favSec || madeSec;
+      if (anchorSec && anchorSec.parentNode && !$("stab-bundles")){
+        var sec = document.createElement("div");
+        sec.id = "stab-bundles"; sec.className = anchorSec.className;
+        sec.hidden = true;
+        var h = document.createElement("h3");
+        h.textContent = "Outfit bundles — a full look for 10% less than buying each piece. Pieces you already own are never charged twice.";
+        sec.appendChild(h);
+        var g = document.createElement("div");
+        g.id = "shopBundleGrid84"; g.className = "shop-grid";
+        sec.appendChild(g);
+        anchorSec.parentNode.insertBefore(sec, anchorSec.nextSibling);
+      }
+      BUNDLES_TAB_BUILT84 = true;
+    }
+    function renderBundles84(){
+      var grid = $("shopBundleGrid84");
+      if (!grid || !S.user) return;
+      grid.innerHTML = "";
+      OUTFIT_BUNDLES84.forEach(function(bundle){
+        var sums = bundleSums84(bundle, S.user);
+        var card = document.createElement("div");
+        card.className = "shop-card" + (sums.unownedCount === 0 ? " equipped" : "");
+        var head = '<span class="art"><span style="font-size:2.3rem;line-height:1.1">' + bundle.icon + '</span></span>' +
+          '<span class="nm">' + esc(bundle.name) + '</span>' +
+          '<span style="color:var(--muted);font-size:.82rem">' + esc(bundle.desc) + '</span>';
+        var contents = '<div style="text-align:left;font-size:.82rem;line-height:1.5;width:100%">';
+        (bundle.pieces || []).forEach(function(piece){
+          var def = bundlePieceDef84(piece);
+          if (!def) return;
+          var owned = bundleOwnsPiece84(piece, S.user);
+          var art = "";
+          try { art = itemArt(piece).replace("<svg ", "<svg width=\"30\" height=\"30\" "); } catch (e) { art = ""; }
+          contents += '<div style="display:flex;align-items:center;gap:.35rem"><span style="flex:0 0 auto;line-height:0">' + art + '</span><span style="flex:1">' + esc(def.name) + '</span><span style="color:var(--muted)">' + (owned ? "✓ Owned" : fmtCoins(def.price) + " 🪙") + '</span></div>';
+        });
+        contents += "</div>";
+        var priceLine = sums.unownedCount === 0
+          ? '<span class="own-label">Owned — every piece is yours</span>'
+          : '<span class="pr"><span class="coin-ico"></span><s style="opacity:.6">' + fmtCoins(sums.unownedSum) + '</s> ' + fmtCoins(sums.price) + ' Coins</span>' +
+            '<span style="color:var(--green);font-size:.82rem;font-weight:700">Save ' + fmtCoins(sums.unownedSum - sums.price) + ' Coins · 10% off' + (sums.ownedCount ? ' · ' + sums.ownedCount + ' piece' + (sums.ownedCount === 1 ? '' : 's') + ' already owned, not charged' : '') + '</span>';
+        card.innerHTML = head + contents + priceLine;
+        if (sums.unownedCount === 0){
+          var eb = document.createElement("button");
+          eb.type = "button"; eb.className = "btn btn-blue sm"; eb.textContent = "👗 Equip all";
+          eb.addEventListener("click", function(){ equipBundle84(bundle); });
+          card.appendChild(eb);
+        } else {
+          var bb = document.createElement("button");
+          bb.type = "button"; bb.className = "btn btn-green sm";
+          bb.textContent = "Buy bundle · " + fmtCoins(sums.price) + " Coins";
+          bb.disabled = S.user.coins < sums.price;
+          if (!bb.disabled) bb.addEventListener("click", function(){ buyBundle84(bundle); });
+          card.appendChild(bb);
+          if (bb.disabled){
+            var msg = document.createElement("p");
+            msg.className = "afford-msg"; msg.textContent = "Not enough Coins — play games to earn more";
+            card.appendChild(msg);
+          }
+        }
+        grid.appendChild(card);
+      });
+    }
+    /* ================= .84 W1-6 — STOREFRONTS — begin =================
+       A storefront is a PUBLIC per-creator shelf: a VIEW over data that
+       already exists — their published games (+ passes), their
+       player-made items (customItems), their active resale listings.
+       No new listing flow, no new payout logic: items are bought through
+       the SAME customShopCard the Shop uses (same price, same 70%
+       creator payout via recordSale), passes through the SAME buy logic
+       as the game detail page, listings through buyListing67. The
+       owner's own storefront shows Edit/Delete on their games (the same
+       gameCard opts creatorManage68 uses) and Cancel on their listings;
+       anyone else's shows neither. "Follow" here is the EXISTING friend
+       flow — the button is honestly labelled "Add Friend", never
+       "Follow", because there is no separate follow system. */
+    var STOREFRONT84 = { uid: "", name: "player", back: "shop" };
+    function ensureStorefrontView84(){
+      if ($("view-storefront84")) return;
+      var host = $("view-shop");
+      if (!host || !host.parentNode) return;
+      var sec = document.createElement("section");
+      sec.id = "view-storefront84"; sec.className = "view";
+      sec.innerHTML = '<div style="display:flex;gap:.5rem;align-items:center;margin-bottom:.6rem"><button type="button" class="btn sm" id="storefrontBack84">← Back</button><h2 style="margin:0">🏪 Storefront</h2></div><div id="storefrontHead84"></div><div id="storefrontBody84"></div>';
+      host.parentNode.appendChild(sec);
+      var bk = $("storefrontBack84");
+      if (bk) bk.addEventListener("click", function(){ show(STOREFRONT84.back || "shop"); });
+    }
+    function openStorefront84(uid, name){
+      if (!uid) return;
+      if (!S.user){ show("auth"); return; }
+      var cur = document.querySelector(".view.active");
+      STOREFRONT84 = { uid: uid, name: name || "player", back: cur ? cur.id.replace("view-", "") : "shop" };
+      if (STOREFRONT84.back === "storefront84") STOREFRONT84.back = "shop";
+      ensureStorefrontView84();
+      show("storefront84");
+      renderStorefront84();
+    }
+    /* The ONE games list, mirroring renderPublicProfile32: the owner's
+       built-ins + every published place by this uid (single-field query
+       + client-side published filter — the compound query needs a
+       composite index Firestore doesn't have). The owner's own shelf
+       also merges their in-session published places, like
+       creatorGamesAll68 does, so a just-published place is never missing. */
+    function storefrontGames84(uid, done){
+      var base = isOwnerUid(uid) ? BUILTIN_GAMES.slice() : [];
+      if (S.user && uid === S.user.uid) base = dedupeGames(base.concat(creatorGamesAll68()));
+      if (!FB.ok){ done(dedupeGames(base)); return; }
+      FB.db.collection("places").where("ownerUid", "==", uid).get().then(function(snap){
+        var games = base.slice();
+        snap.docs.forEach(function(d){ var pl = placeFromDoc(d); if (pl.published) games.push(pl); });
+        done(dedupeGames(games));
+      }).catch(function(){ done(dedupeGames(base)); });
+    }
+    function renderStorefront84(){
+      var head = $("storefrontHead84"), body = $("storefrontBody84");
+      if (!head || !body || !S.user) return;
+      var uid = STOREFRONT84.uid, name = STOREFRONT84.name;
+      var mine = uid === S.user.uid;
+      var cached = (typeof FRIEND_PROFILES !== "undefined") ? FRIEND_PROFILES[uid] : null;
+      var col = "#0b7fd4";
+      if (mine && S.user.colors && S.user.colors.torso) col = S.user.colors.torso;
+      else if (cached && cached.colors && cached.colors.torso) col = cached.colors.torso;
+      head.innerHTML = "";
+      var dot = document.createElement("span");
+      dot.className = "avatar-dot"; dot.style.background = col;
+      dot.textContent = (name || "?").charAt(0).toUpperCase();
+      head.appendChild(dot);
+      var nm = document.createElement("h2");
+      nm.style.cssText = "display:inline;margin-left:.5rem";
+      nm.textContent = name + (mine ? " (you)" : "") + "'s storefront";
+      head.appendChild(nm);
+      var vp = document.createElement("button");
+      vp.type = "button"; vp.className = "btn sm"; vp.style.marginLeft = ".6rem"; vp.textContent = "👤 Full profile";
+      vp.addEventListener("click", function(){
+        if (mine){ S_VIEWING32 = null; show("profile"); }
+        else openUidProfile52(uid, name);
+      });
+      head.appendChild(vp);
+      if (!mine){
+        var fb84 = document.createElement("button");
+        fb84.type = "button"; fb84.className = "btn btn-blue sm"; fb84.style.marginLeft = ".4rem";
+        var already84 = isFriendUid(uid);
+        fb84.textContent = already84 ? "✓ Friends" : "➕ Add Friend";
+        fb84.disabled = already84;
+        if (!already84) fb84.addEventListener("click", function(){ sendFriendRequest(uid, name); });
+        head.appendChild(fb84);
+        var fnote = document.createElement("p");
+        fnote.className = "prof-note";
+        fnote.textContent = "There is no separate follow system on Blox — following a creator means adding them as a friend, so this shelf uses the friend flow.";
+        head.appendChild(fnote);
+      } else {
+        var mnote = document.createElement("p");
+        mnote.className = "prof-note";
+        mnote.textContent = "This is your storefront — your games below show Edit buttons and your listings show Cancel. Other players see the same shelf without them.";
+        head.appendChild(mnote);
+      }
+      body.innerHTML = "";
+      var gamesSec = document.createElement("div");
+      gamesSec.innerHTML = "<h3>Games</h3><p class=\"prof-note\">Loading games…</p>";
+      body.appendChild(gamesSec);
+      var passSec = document.createElement("div");
+      passSec.innerHTML = "<h3>Game passes</h3>";
+      body.appendChild(passSec);
+      var itemSec = document.createElement("div");
+      body.appendChild(itemSec);
+      var listSec = document.createElement("div");
+      body.appendChild(listSec);
+      storefrontGames84(uid, function(games){
+        if (STOREFRONT84.uid !== uid) return;
+        gamesSec.innerHTML = "<h3>Games (" + games.length + ")</h3>";
+        if (!games.length){
+          var ge = document.createElement("p"); ge.className = "empty-note";
+          ge.textContent = name + " hasn't published any games yet.";
+          gamesSec.appendChild(ge);
+        } else {
+          games.forEach(function(g){
+            var kind = (typeof g.build === "function") ? g.id : "user";
+            gamesSec.appendChild(gameCard(g, kind, { edit: mine, del: mine }));
+          });
+        }
+        passSec.innerHTML = "<h3>Game passes</h3>";
+        var passGrid = document.createElement("div");
+        passGrid.className = "pass-grid";
+        passSec.appendChild(passGrid);
+        var anyPass = false;
+        games.forEach(function(g){
+          (passesFor(g) || []).forEach(function(ps){
+            anyPass = true;
+            var gid = gameIdOf(g);
+            var owned = hasPass(gid, ps.id);
+            var card = document.createElement("div");
+            card.className = "pass-card" + (owned ? " owned" : "");
+            card.innerHTML = "<h3>" + (ps.icon ? esc(ps.icon) + " " : "") + esc(ps.name) + "</h3><p>" + esc(ps.desc || "") + "</p><p style=\"color:var(--muted);font-size:.82rem\">for " + esc(g.name || "a game") + "</p>" +
+              (owned ? '<span class="own" style="color:var(--green);font-weight:800">✓ Owned — active in game</span>' : '<span class="pr"><span class="coin-ico"></span>' + fmtCoins(ps.price) + " Coins</span>");
+            if (!owned){
+              var bb = document.createElement("button");
+              bb.type = "button"; bb.className = "btn btn-green"; bb.textContent = "Buy pass";
+              if (S.user.guest){ bb.disabled = true; bb.textContent = "Sign in to buy"; }
+              else bb.addEventListener("click", function(){
+                if (S.user.coins < ps.price){ toast("Not enough Coins for the " + ps.name + " pass — play games to earn more (+5 per coin, +10 per win)."); return; }
+                S.user.coins -= ps.price; recordSpend("Game pass: " + ps.name + " (" + g.name + ")", ps.price);
+                ensureShopFields(S.user);
+                if (!S.user.gamePasses[gid]) S.user.gamePasses[gid] = [];
+                S.user.gamePasses[gid].push(ps.id);
+                updateCoins(); saveProfile();
+                toast("You got the " + ps.name + " pass! It's active in " + g.name + " now.");
+                renderStorefront84();
+              });
+              card.appendChild(bb);
+            }
+            passGrid.appendChild(card);
+          });
+        });
+        if (!anyPass){
+          var pe = document.createElement("p"); pe.className = "empty-note";
+          pe.textContent = "No passes on these games yet.";
+          passSec.appendChild(pe);
+        }
+      });
+      var items = CUSTOM_ITEMS.filter(function(it){ return it && !it.removed && (it.creatorUid === uid || (!it.creatorUid && it.creator === name)); });
+      itemSec.innerHTML = "<h3>Player-made items (" + items.length + ")</h3>";
+      if (!items.length){
+        var ie = document.createElement("p"); ie.className = "empty-note";
+        ie.textContent = "No player-made items on the shelf yet.";
+        itemSec.appendChild(ie);
+      } else {
+        var ig = document.createElement("div");
+        ig.className = "shop-grid";
+        items.forEach(function(it){ ig.appendChild(customShopCard(it)); });
+        itemSec.appendChild(ig);
+        var inote = document.createElement("p"); inote.className = "prof-note";
+        inote.textContent = "Buying here costs exactly what the Shop charges — player-made items pay their creator 70% of the price.";
+        itemSec.appendChild(inote);
+      }
+      listSec.innerHTML = "<h3>Resale listings</h3>";
+      if (!LISTINGS67_LOADED){
+        var ld = document.createElement("p"); ld.className = "prof-note";
+        ld.textContent = FB.ok ? "Loading listings…" : "Resale listings need an online connection.";
+        listSec.appendChild(ld);
+        if (FB.ok){
+          loadListings67();
+          setTimeout(function(){ if (STOREFRONT84.uid === uid && $("view-storefront84") && $("view-storefront84").classList.contains("active")) renderStorefront84(); }, 1500);
+        }
+      } else {
+        var mineList = LISTINGS67.filter(function(l){ return l && l.sellerUid === uid && l.status !== "sold" && l.status !== "cancelled"; });
+        if (!mineList.length){
+          var le = document.createElement("p"); le.className = "empty-note";
+          le.textContent = "No limited copies listed for resale right now.";
+          listSec.appendChild(le);
+        } else {
+          var lnote = document.createElement("p"); lnote.className = "prof-note"; lnote.style.margin = "0 0 .5rem";
+          lnote.textContent = "When a copy sells, the buyer pays the full price and the seller keeps 70% — credited by the seller's own client when they next sign in. Blox keeps a 30% platform cut.";
+          listSec.appendChild(lnote);
+          mineList.slice().sort(function(a, b){ return (Number(a.price) || 0) - (Number(b.price) || 0); }).forEach(function(l){
+            var row = document.createElement("div");
+            row.className = "coin-txn";
+            row.innerHTML = '<span><span class="txn-name">' + esc(l.itemName || l.itemId) + ' #' + Math.floor(Number(l.serial)) + '</span><br><span class="txn-date">Seller: ' + esc(l.sellerName || "player") + '</span></span>' +
+              '<span class="txn-price">' + fmtCoins(l.price) + ' 🪙</span>';
+            listSec.appendChild(row);
+            if (mine){
+              var cb = document.createElement("button");
+              cb.type = "button"; cb.className = "btn btn-red sm"; cb.textContent = "Cancel listing";
+              cb.addEventListener("click", function(){ cancelListing67(l.id); setTimeout(function(){ if (STOREFRONT84.uid === uid) renderStorefront84(); }, 1500); });
+              listSec.appendChild(cb);
+            } else if (S.user.guest){
+              var gb = document.createElement("button");
+              gb.type = "button"; gb.className = "btn sm"; gb.disabled = true; gb.textContent = "Sign in to buy";
+              listSec.appendChild(gb);
+            } else {
+              var lb = document.createElement("button");
+              lb.type = "button"; lb.className = "btn btn-green sm";
+              lb.textContent = S.user.coins >= Math.floor(Number(l.price) || 0) ? "Buy · " + fmtCoins(l.price) + " Coins" : "Not enough Coins";
+              lb.disabled = S.user.coins < Math.floor(Number(l.price) || 0);
+              if (!lb.disabled) lb.addEventListener("click", function(){ buyListing67(l.id); setTimeout(function(){ if (STOREFRONT84.uid === uid) renderStorefront84(); }, 1500); });
+              listSec.appendChild(lb);
+            }
+          });
+        }
+      }
+    }
+    /* The Shop's "Storefronts" entry: a button beside the Shop tabs that
+       opens the signed-in player's own storefront. Other creators'
+       storefronts open from the Storefront button on their profile. */
+    var STOREFRONT_ENTRY_BUILT84 = false;
+    function ensureStorefrontEntry84(){
+      if (STOREFRONT_ENTRY_BUILT84) return;
+      var bBtn = document.querySelector('[data-stab="bundles"]');
+      var madeBtn = document.querySelector('[data-stab="made"]');
+      var anchorBtn = bBtn || madeBtn;
+      if (anchorBtn && anchorBtn.parentNode && !$("shopStorefrontBtn84")){
+        var b = document.createElement("button");
+        b.type = "button"; b.id = "shopStorefrontBtn84"; b.className = anchorBtn.className;
+        b.textContent = "🏪 My storefront";
+        b.addEventListener("click", function(){ if (S.user) openStorefront84(S.user.uid, S.user.name); });
+        anchorBtn.parentNode.insertBefore(b, anchorBtn.nextSibling);
+      }
+      STOREFRONT_ENTRY_BUILT84 = true;
+    }
+    /* Storefront button on every profile header (own + public), on the
+       same row as Follow / Trade / Block. Called at the tail of
+       renderFollowRow52 so it is re-added on every repaint of that row
+       (follow toggles, follow-list closes). Bots have no shelf. */
+    function renderStorefrontRow84(){
+      var row = $("followRow52");
+      if (!row) return;
+      var old = $("btnStorefront84"); if (old && old.parentNode) old.parentNode.removeChild(old);
+      if (typeof FOLLOW_TARGET52 === "undefined" || !FOLLOW_TARGET52) return;
+      var t = FOLLOW_TARGET52;
+      if (t.isBot) return;
+      var b = document.createElement("button");
+      b.id = "btnStorefront84"; b.type = "button"; b.className = "btn sm";
+      b.textContent = t.own ? "🏪 My storefront" : "🏪 Storefront";
+      b.addEventListener("click", function(){ openStorefront84(t.uid, t.name); });
+      row.appendChild(b);
+    }
+    /* ================= .84 W1-5 + W1-6 — end ================= */
+    /* ================= .84 W1-3 + W1-4 — Recently viewed + Shop search / sort / filter — begin =================
+       W1-3: the last 12 items the player tapped, most-recent-first, deduped,
+       kept on the profile (S.user.recentlyViewed84) so it rides the normal
+       saveProfile path (Firestore + guest localStorage both go through
+       profileDocData — see Edits 5–6). Local-only: no new collections, no
+       rules. A row at the top of the Shop (above the tabs) and on the Avatar
+       page; tapping a row item re-opens it in the Shop.
+       W1-4: client-side search + sort + owned filter over the already-loaded
+       catalogs. Cards carry data-itemid84 / data-price84 / data-name84 (set
+       in shopCard + the limiteds / favorites renderers); anything without
+       them falls back to reading .nm / .pr / .own-label from the DOM, so
+       dev-market listings still filter even though they carry no item id.
+       "Highest rated" reads the W1-1 totals cache (itemRatingTotals — see
+       the DEPENDENCY note on avgItemRating84); with no totals yet every
+       item reads as unrated and sorts last. "Most owned" uses the limiteds
+       sold counts (LIMITED_SOLD67); catalog items have no global owned
+       counts, so they sort owned-by-me first, then by name. */
+    var RECENT_VIEWED_MAX84 = 12;
+    var shopSearch84 = "";
+    var shopSort84 = "newest";
+    var shopOwned84 = "all";
+    var shopToolbarWired84 = false;
+    function ensureRecentViewed84(u){
+      if (!u) return;
+      if (!Array.isArray(u.recentlyViewed84)) u.recentlyViewed84 = [];
+    }
+    /* .84 W1-4: "Highest rated" reads W1-1's avgItemRating84 (ITEM_RATING_TOTALS84 cache) — defined by the W1-1 package; do not redefine it here. */
+    function isItemOwned84(id){
+      if (!S.user || typeof id !== "string" || !id) return false;
+      try { if (typeof hasEverything === "function" && hasEverything(S.user)) return true; } catch(e){}
+      var lists = [S.user.owned, S.user.ownedFaces, S.user.ownedGear, S.user.ownedShirts, S.user.ownedPants, S.user.ownedTshirts, S.user.ownedDresses, S.user.ownedArmory, S.user.ownedAcc, S.user.ownedHairs, S.user.ownedEmotes, S.user.ownedWalks, S.user.ownedAnimPacks, S.user.ownedPackages, S.user.ownedBodies];
+      for (var i = 0; i < lists.length; i++) if (Array.isArray(lists[i]) && lists[i].indexOf(id) >= 0) return true;
+      var lim = S.user.ownedLimiteds67 || [];
+      for (var j = 0; j < lim.length; j++) if (lim[j] && lim[j].id === id) return true;
+      return false;
+    }
+    /* Serials claimed per limited (LIMITED_SOLD67) is the only global
+       owned-count the client has; catalog items have none. */
+    function ownedCount84(id){
+      try {
+        if (typeof LIMITED_SOLD67 !== "undefined" && LIMITED_SOLD67 && typeof LIMITED_SOLD67[id] === "number") return LIMITED_SOLD67[id];
+      } catch(e){}
+      return 0;
+    }
+    function recordRecentView84(itemId){
+      if (!S.user || typeof itemId !== "string" || !itemId) return;
+      if (itemId === "none" || itemId === "smile") return; /* placeholder "no item" cards are not items */
+      ensureRecentViewed84(S.user);
+      var list = S.user.recentlyViewed84;
+      var at = list.indexOf(itemId);
+      if (at >= 0) list.splice(at, 1);
+      list.unshift(itemId);
+      if (list.length > RECENT_VIEWED_MAX84) list.length = RECENT_VIEWED_MAX84;
+      saveProfile();
+    }
+    /* Resolve a bare item id to { id, name, price, artHTML, tab } for the
+       Recently-viewed row, reusing the favorites resolver (favItem78) so
+       the catalogs are never scanned twice in two places. Custom items
+       re-open on their type tab (same mapping as the Create "View in Shop"
+       jump); built-ins re-open on the tab favItem78 reports. */
+    function findRecentItem84(id){
+      if (typeof id !== "string" || !id) return null;
+      var ci = null;
+      try { ci = (typeof customById === "function") ? customById(id) : null; } catch(e){}
+      if (ci){
+        var r0 = null;
+        try { r0 = favItem78(ci.type + ":" + id); } catch(e){}
+        if (r0){
+          r0.tab = ci.type === "shirt" ? "shirts" : ci.type === "pants" ? "pants" : ci.type === "tshirt" ? "tshirts" : ci.type === "acc" ? "accessories" : ci.type === "decal" ? "made" : ci.type + "s";
+          return r0;
+        }
+      }
+      var types = ["hat", "hair", "face", "gear", "armory", "shirt", "pants", "tshirt", "dress", "acc", "emote", "walk", "animpack", "body", "package", "limited"];
+      for (var i = 0; i < types.length; i++){
+        var r = null;
+        try { r = favItem78(types[i] + ":" + id); } catch(e){}
+        if (r) return r;
+      }
+      return null;
+    }
+    function renderRecentRow84(host, emptyEl){
+      if (!host || !S.user) return;
+      ensureRecentViewed84(S.user);
+      host.innerHTML = "";
+      var shown = 0;
+      S.user.recentlyViewed84.forEach(function(id){
+        var r = findRecentItem84(id);
+        if (!r) return;
+        shown++;
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "pick-card";
+        b.innerHTML = '<span class="art">' + r.artHTML + '</span><span class="nm">' + esc(r.name) + '</span>';
+        b.addEventListener("click", function(){ openRecentItem84(id); });
+        host.appendChild(b);
+      });
+      if (emptyEl) emptyEl.hidden = shown > 0;
+    }
+    /* Re-open a recently-viewed item: clear the search / sort / filter so
+       the card cannot be hidden by them, jump to its tab (show("shop")
+       renders the Shop), then scroll to the card and flash it. */
+    function openRecentItem84(id){
+      var r = findRecentItem84(id);
+      if (!r || !S.user) return;
+      recordRecentView84(id); /* tapping it again counts as viewing it — it moves to the front */
+      shopSearch84 = ""; shopSort84 = "newest"; shopOwned84 = "all";
+      S.stab = r.tab;
+      show("shop");
+      setTimeout(function(){
+        var sec = $("stab-" + r.tab);
+        if (!sec) return;
+        var card = sec.querySelector('[data-itemid84="' + id + '"]');
+        if (!card) return;
+        try { card.scrollIntoView({ block: "center" }); } catch(e){ try { card.scrollIntoView(); } catch(e2){} }
+        card.style.outline = "3px solid #8b4fa8";
+        card.style.outlineOffset = "2px";
+        setTimeout(function(){ card.style.outline = ""; card.style.outlineOffset = ""; }, 1600);
+      }, 60);
+    }
+    /* --- W1-4: pure filter / sort helpers (probed in the VM; the DOM half
+       of applyShopFilters84 just feeds these) --- */
+    function shopCardMatches84(d, q, ownedFilter){
+      if (q && (d.name || "").toLowerCase().indexOf(q) < 0) return false;
+      if (ownedFilter === "owned" && !d.owned) return false;
+      if (ownedFilter === "notowned" && d.owned) return false;
+      return true;
+    }
+    function compareShopCards84(a, b, sort){
+      if (sort === "price-asc"){
+        if (a.price !== b.price) return a.price - b.price;
+      } else if (sort === "price-desc"){
+        if (a.price !== b.price) return b.price - a.price;
+      } else if (sort === "rating"){
+        var aa = a.rating ? a.rating.avg : -1, ab = b.rating ? b.rating.avg : -1;
+        if (ab !== aa) return ab - aa;
+        var ca = a.rating ? a.rating.count : 0, cb = b.rating ? b.rating.count : 0;
+        if (cb !== ca) return cb - ca;
+      } else if (sort === "owned"){
+        if (b.count !== a.count) return b.count - a.count;
+        if (a.owned !== b.owned) return a.owned ? -1 : 1;
+      }
+      return 0; /* "newest" keeps catalog order (reversed by the caller); ties keep DOM order */
+    }
+    /* Read one card's filter/sort data: data-* attributes when the renderer
+       set them, DOM text otherwise. A card with no readable price sorts as
+       Infinity (last ascending, first descending — those are the owned cards
+       whose price the card no longer shows, plus dev listings without one). */
+    function shopCardData84(card){
+      var nm = card.querySelector(".nm");
+      var pr = card.querySelector(".pr");
+      var id = card.getAttribute("data-itemid84") || "";
+      var price = null;
+      var pa = card.getAttribute("data-price84");
+      if (pa !== null && pa !== "") price = Number(pa);
+      if ((price === null || isNaN(price)) && pr){
+        var m = (pr.textContent || "").replace(/[^0-9]/g, "");
+        price = m ? Number(m) : null;
+      }
+      if (price === null || isNaN(price)) price = Infinity;
+      var name = card.getAttribute("data-name84") || (nm ? (nm.textContent || "") : "");
+      var owned;
+      if (id) owned = isItemOwned84(id);
+      else {
+        owned = false;
+        var labels = card.querySelectorAll(".own-label");
+        for (var i = 0; i < labels.length; i++){
+          var t = labels[i].textContent || "";
+          if (t.indexOf("Owned") === 0 || t.indexOf("Equipped") === 0){ owned = true; break; }
+        }
+      }
+      return { id: id, name: name, price: price, owned: owned, rating: id ? avgItemRating84(id) : null, count: id ? ownedCount84(id) : 0 };
+    }
+    function wireShopToolbar84(){
+      if (shopToolbarWired84) return;
+      var q = $("shopSearch84"), s = $("shopSort84"), o = $("shopOwned84"), c = $("shopClear84");
+      if (!q || !s || !o) return; /* toolbar HTML not on this page copy — filters stay off, the Shop still works */
+      shopToolbarWired84 = true;
+      q.addEventListener("input", function(){ shopSearch84 = q.value || ""; applyShopFilters84(); });
+      s.addEventListener("change", function(){ shopSort84 = s.value || "newest"; applyShopFilters84(); });
+      o.addEventListener("change", function(){ shopOwned84 = o.value || "all"; applyShopFilters84(); });
+      if (c) c.addEventListener("click", function(){ shopSearch84 = ""; shopSort84 = "newest"; shopOwned84 = "all"; applyShopFilters84(); });
+      /* One delegated tap recorder for every Shop card, all tabs: limiteds,
+         favorites and dev-market cards included (they are re-created on
+         every renderShop, so per-card listeners would not survive). Only
+         ids the catalogs can resolve are recorded — dev-market listing ids
+         carry no data-itemid84 and are skipped. */
+      var view = $("view-shop");
+      if (view) view.addEventListener("click", function(e){
+        var card = (e.target && e.target.closest) ? e.target.closest(".shop-card") : null;
+        if (!card || !view.contains(card)) return;
+        var id = card.getAttribute("data-itemid84");
+        if (id && findRecentItem84(id)) recordRecentView84(id);
+      });
+    }
+    /* Filter + sort the visible tab's grids in place. renderShop rebuilds
+       every grid from scratch, so this runs at the end of renderShop (and
+       at the end of renderLimiteds67, whose counter refresh re-renders the
+       Limiteds tab on its own). Non-card children (empty notes) are left
+       alone; hidden cards are kept in the DOM after the visible ones. */
+    function applyShopFilters84(){
+      wireShopToolbar84();
+      var qi = $("shopSearch84");
+      if (qi && document.activeElement !== qi) qi.value = shopSearch84;
+      var si = $("shopSort84"); if (si) si.value = shopSort84;
+      var oi = $("shopOwned84"); if (oi) oi.value = shopOwned84;
+      var sec = $("stab-" + S.stab);
+      if (!sec) return;
+      var q = (shopSearch84 || "").toLowerCase();
+      var visibleTotal = 0;
+      var grids = sec.querySelectorAll(".shop-grid");
+      for (var gi = 0; gi < grids.length; gi++){
+        var grid = grids[gi];
+        var cards = [];
+        for (var ci = 0; ci < grid.children.length; ci++){
+          var ch = grid.children[ci];
+          if (ch.classList && ch.classList.contains("shop-card")) cards.push(ch);
+        }
+        var kept = [];
+        cards.forEach(function(card){
+          var d = shopCardData84(card);
+          var showIt = shopCardMatches84(d, q, shopOwned84);
+          card.style.display = showIt ? "" : "none";
+          if (showIt) kept.push({ card: card, d: d });
+        });
+        visibleTotal += kept.length;
+        if (shopSort84 === "newest") kept.reverse();
+        else kept.sort(function(a, b){ return compareShopCards84(a.d, b.d, shopSort84); });
+        kept.forEach(function(k){ grid.appendChild(k.card); });
+        cards.forEach(function(card){ if (card.style.display === "none") grid.appendChild(card); });
+      }
+      var nm84 = $("shopNoMatch84");
+      if (nm84) nm84.hidden = visibleTotal > 0;
+    }
+    /* ================= .84 W1-3 + W1-4 — end ================= */
     function renderShop(){
       if (!S.user) return;
       ensureShopFields(S.user);
@@ -25200,11 +26410,14 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       ensureLimitedsTab67();
       ensureDevMarketTab68();
       ensureFavTab78(); /* .78 §6 */
+      ensureBundlesTab84(); /* .84 W1-5: Bundles tab + section (created like the Favorites tab) */
+      ensureStorefrontEntry84(); /* .84 W1-6: "My storefront" button beside the Shop tabs */
       loadLimitedCounts67();
+      loadItemRatingTotals84(false); /* .84 W1-1: item rating totals for the card spans */
       document.querySelectorAll("[data-stab]").forEach(function(b){
         b.classList.toggle("active", b.getAttribute("data-stab")===S.stab);
       });
-      ["hats","faces","gear","armory","shirts","pants","tshirts","dresses","accessories","anims","packages","bodies","made","limiteds","devmarket","favorites"].forEach(function(t){ $("stab-"+t).hidden = S.stab !== t; });
+      ["hats","faces","gear","armory","shirts","pants","tshirts","dresses","accessories","anims","packages","bodies","made","limiteds","devmarket","favorites","bundles"].forEach(function(t){ $("stab-"+t).hidden = S.stab !== t; });
       /* hats — same owned list as the Avatar page */
       var hg = $("shopHatGrid"); hg.innerHTML = "";
       HATS.forEach(function(h){
@@ -25505,6 +26718,9 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       renderLimiteds67();
       renderDevMarket68();
       renderFavItems78(); /* .78 §6 */
+      renderRecentRow84($("recentRowShop84"), $("recentEmptyShop84"));
+      applyShopFilters84();
+      renderBundles84(); /* .84 W1-5: repaint the bundle cards (prices depend on what is already owned) */
     }
     /* ================= .26 CUSTOM AVATAR ITEMS — designer extras =================
        Jeffery: "make it so your able to make customized avatar items". The Create
@@ -29123,7 +30339,13 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       if (!P || !P.ragdoll) return;
       var RG = P.ragdoll;
       if (m !== "sandbox" && m !== "powers" && m !== "hangout") return;
+      if (m === RG.mode) return; /* .84 W0 B9/B11: same-mode switch is a no-op — no announcement, no Powers re-init, no teleport. Kills the ~27x chat spam and the walk-past Powers -> Sandbox revert. */
+      if (typeof ragdollCloseShrine82 === "function"){ try { ragdollCloseShrine82(); } catch(e){} }
       RG.mode = m;
+      /* .84 W0 B13: a mode switch teleports the player to that mode's zone. Hangout -> plaza by the fountain (0,47) — NOT (0,40): that is the centre of the solid 7x2x7 fountain pillar (y 1..3), spawning there puts the player inside a collider. Powers -> arena gate (24,0, inside the west-wall gap z -6..6). Sandbox -> yard centre (-28,0). y 1.6 = the game's own spawn height (spawn part y 1.25 + sy/2 0.25 + 0.1). P.respawn moves too, so a later pit fall returns to the zone; obby checkpoints still override P.respawn afterwards. */
+      var zone84 = m === "hangout" ? { x: 0, y: 1.6, z: 47 } : m === "powers" ? { x: 24, y: 1.6, z: 0 } : { x: -28, y: 1.6, z: 0 };
+      P.px = zone84.x; P.py = zone84.y; P.pz = zone84.z; P.vy = 0;
+      P.respawn = { x: zone84.x, y: zone84.y, z: zone84.z };
       RG.limp = false; RG.getUpT = 0; RG.forceLimpT = 0; RG.kvx = 0; RG.kvz = 0;
       if (m === "powers"){ RG.score = 0; RG.towerBlocks = 0; ragdollResetArena82(); } /* .82 FIX82 F5: Tower Toppler counts 24 blocks in ONE Powers session — the counter must reset on Powers entry (W4's comment assumed W3 did this; it did not). */
       if (typeof refreshRagdollHud82 === "function"){ try { refreshRagdollHud82(); } catch(e){} }
@@ -29151,18 +30373,26 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
     }
     function ragdollOnETap(){
       /* .82 W3: discrete E tap latch (HUSH71.onETap pattern) — the tick
-         consumes RG.actTap; hold-E is read live from keys[] / actHeld. */
+         consumes RG.actTap; hold-E is read live from keys[] / actHeld.
+         .84 W0 B9/B11: keyboard E sets ONLY actTap. actHeld is
+         touch-button-only (pointer/touch release clears it) — setting it
+         here stuck eDown true FOREVER after one keyboard E tap, so the
+         station dispatch re-fired every station walked past, every 0.6 s. */
       if (!P || !P.ragdoll) return;
       P.ragdoll.actTap = true;
-      P.ragdoll.actHeld = true;
     }
-    function ragdollMakePrompt82(x, z, labelText, promptText){
+    function ragdollMakePrompt82(x, z, labelText, promptText, ox, oz){
       /* .82 W3: trap/station prompt, Dad pattern (dadSpawnJob): gold ring
          + depth-tested label sprite + depth-tested Hold-E prompt, so the
          label never shines through walls. The prompt radius (3.5) equals
-         the E range in updateRagdoll, so prompt and action always agree. */
+         the E range in updateRagdoll, so prompt and action always agree.
+         .84 W0 B12: ox/oz shift the whole prompt GROUP (ring + label +
+         prompt) away from the station point — the mode boards and the
+         shrine are solid blocks, and a prompt at the block's own x/z sits
+         INSIDE the block, invisible. The station's E centre (returned x/z)
+         stays at the board/shrine. */
       if (typeof THREE === "undefined" || typeof labelSprite !== "function") return null;
-      var grp = new THREE.Group(); grp.position.set(x, 0, z);
+      var grp = new THREE.Group(); grp.position.set(x + (ox || 0), 0, z + (oz || 0));
       var ring = new THREE.Mesh(new THREE.RingGeometry(1.45, 1.85, 40),
         new THREE.MeshBasicMaterial({ color: 0xffd34d, transparent: true, opacity: 0.85, side: THREE.DoubleSide, depthWrite: false }));
       ring.rotation.x = -Math.PI / 2; ring.position.y = 1.12; grp.add(ring);
@@ -29211,9 +30441,10 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       try {
         var el;
         el = document.getElementById("ragdollPoints"); if (el) el.textContent = "⭐ " + Math.floor(pts);
+        el = document.getElementById("ragdollShrinePoints"); if (el) el.textContent = "⭐ " + Math.floor(pts) + " Points";
         el = document.getElementById("ragdollScore"); if (el) el.textContent = "" + Math.floor(RG.score || 0);
-        el = document.getElementById("ragdollClock"); if (el) el.textContent = clockTxt;
-        el = document.getElementById("ragdollEvent"); if (el) el.textContent = evTxt;
+        el = document.getElementById("ragdollClock"); if (el) el.textContent = ragdollClockText82(); /* .84 W0 B10: clock element keeps the icon format ("🌙 Day 2, 11:01 PM") — the static HTML initial value and the brief's acceptance example use it; the plain clockTxt ("Day 2 23:00") stays in #ragdollStats only. ragdollClockText82 is hoisted, so calling it here is safe. */
+        /* .84 W0 B10: #ragdollEvent is owned by ragdollRefreshEventHud82 — this fn must not touch it. (evTxt is always "" here — RG.event / RG.eventName are never assigned anywhere — so the old write blanked the event suffix every 0.25 s.) */
         el = document.getElementById("ragdollStats");
         if (el) el.textContent = "⭐ " + Math.floor(pts) + " Points · Score " + Math.floor(RG.score || 0) + (clockTxt ? " · " + clockTxt : "") + (evTxt ? " · " + evTxt : "");
         el = document.getElementById("ragdollMode"); if (el) el.textContent = RG.mode ? (RG.mode.charAt(0).toUpperCase() + RG.mode.slice(1)) : "";
@@ -29352,7 +30583,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       var near = null, nearD2 = 3.5 * 3.5;
       (RG.stations || []).forEach(function(st){
         var dx = P.px - st.x, dz = P.pz - st.z, d2 = dx * dx + dz * dz;
-        if (st.prompt) st.prompt.visible = d2 < nearD2;
+        if (st.prompt) st.prompt.visible = d2 < nearD2 && !(st.kind === "mode" && st.mode === RG.mode); /* .84 W0 B9: a mode station whose mode you are already in shows no Hold-E prompt — it can do nothing (ragdollSetMode82 no-ops). The board name label stays visible. */
         if (d2 < nearD2 && (!near || d2 < near.d2)) near = { st: st, d2: d2 };
       });
       if (!near && RG.shrine){ /* .82 W4: the shrine is a single station (RG.shrine), not in RG.stations — E here opens it */
@@ -29366,7 +30597,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         RG.actTap = false;
         var st = near.st;
         if (typeof st.action === "function"){ try { st.action(); } catch(e){} }
-        else if (st.kind === "shrine" && typeof ragdollOpenShrine82 === "function"){ try { ragdollOpenShrine82(); } catch(e){} }
+        else if (st.kind === "shrine" && typeof ragdollOpenShrine82 === "function"){ try { if (P.ragdoll && P.ragdoll.panelOpen && typeof ragdollCloseShrine82 === "function") ragdollCloseShrine82(); else ragdollOpenShrine82(); } catch(e){} }
         else if (st.kind === "mode" && st.mode) ragdollSetMode82(st.mode);
         else if (st.kind === "reset") ragdollResetArena82();
       } else if (!eDown) RG.actTap = false;
@@ -30425,6 +31656,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       if (e.code === "Escape"){
         e.preventDefault();
         if (P.pizza && typeof PZ !== "undefined" && PZ && PZ.panelOpen && typeof closePizzaPanel === "function"){ closePizzaPanel(); return; }
+        if (P.ragdoll && P.ragdoll.panelOpen && typeof ragdollCloseShrine82 === "function"){ ragdollCloseShrine82(); return; }
         togglePause(!P.paused);
       }
       if (e.code === "KeyR" && !P.paused){
@@ -30440,6 +31672,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         else if ((e.code === "KeyW" || e.code === "KeyA" || e.code === "KeyS" || e.code === "KeyD") && P.hush71.player && !P.hush71.player.inCar) HUSH71.stepOnce71(e.code); /* .71 W2: D12b port — a tap shorter than one rAF frame must still move the player one frame's worth (the engine has no key buffer; verified §0.1). */
       }
       if ((e.code === "KeyW" || e.code === "KeyS") && !e.repeat && !P.paused && P.studioDriving) studioCarStepOnce(e.code); /* .80: W/S tap while Studio-driving impulses the car (same .72 F2 lesson as HUSH — a sub-frame tap never reaches the tick) */
+      if ((e.code === "KeyW" || e.code === "KeyS") && !e.repeat && !P.paused && P.pizza && typeof PZ !== "undefined" && PZ && PZ.driving && typeof pzStepOnce84 === "function") pzStepOnce84(e.code); /* .84 B4: W/S tap while pizza-driving impulses the scooter — a sub-frame tap never reaches the per-frame movement, so taps moved the scooter 0 studs even after the f/s fix. */
       if (e.code === "KeyF" && !P.paused && !e.repeat){ if (P.ragdoll) ragdollToySwing82(); else if (P.nights) nightsAttack(); else if (P.blade) bladeBlock(); else useGear(); } /* .47: F is the attack swing in 99 Nights; .48: F blocks in Blade Ball. .82 W3: F swings the toy weapon in ragdoll mode only. */
       /* .71 W4: HUSH combat keys — V knife, Q medkit, 1/2/3 weapon. F is NOT
          reused (engine useGear owns F above); V and Q are free in every other
@@ -31872,6 +33105,9 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       $("btnJump").onpointerup = $("btnJump").onpointerleave = $("btnJump").onpointercancel = function(){ keys["Space"] = false; };
       $("btnSprint").onpointerdown = function(e){ e.preventDefault(); keys["ShiftLeft"] = true; };
       $("btnSprint").onpointerup = $("btnSprint").onpointerleave = $("btnSprint").onpointercancel = function(){ keys["ShiftLeft"] = false; };
+      /* .84 B4: drive buttons answer pointer events too (mouse / cloud browser), same pattern as btnJump/btnSprint above; guarded so a missing button can never throw at startup. */
+      var _df84p = $("btnDriveFwd84"); if (_df84p){ _df84p.onpointerdown = function(e){ e.preventDefault(); keys["KeyW"] = true; }; _df84p.onpointerup = _df84p.onpointerleave = _df84p.onpointercancel = function(){ keys["KeyW"] = false; }; }
+      var _dr84p = $("btnDriveRev84"); if (_dr84p){ _dr84p.onpointerdown = function(e){ e.preventDefault(); keys["KeyS"] = true; }; _dr84p.onpointerup = _dr84p.onpointerleave = _dr84p.onpointercancel = function(){ keys["KeyS"] = false; }; }
     }
     /* pointer-lock mouse look: while the right button holds the lock, mouse
        motion turns yaw a full 360° and pitch up/down (clamped, no flipping).
@@ -33632,6 +34868,20 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         var overG58 = guarantee56(over58);
         if (overG58.dist > best.dist && segClear58(hx, hy, hz, overG58.x, overG58.y, overG58.z)) best = overG58;
       }
+      /* .84 B3: cd-scaled zoom diagonals — while wedged, every fallback above is cd-independent (fixed 2.76 diagonal / 3.32 steep), so O does nothing and I does nothing: the lens sits at ~2.7 no matter what cd the player asked for (live .83 HUSH-south wedge). When the delivered distance falls well short of the request (blocked58, best << cd, cd > 2.76), try a diagonal whose offset SCALES with cd, steep first (60 deg clears a 5-tall wall 2 studs out: tan 60 = 1.73, so the ray passes over the wall instead of walking down to its face), then the 43 deg family. Straight yaw first, then the same swings the D2 loop uses (never a flip: <= 1.5 rad). Adopt only a CLEAR win (dist > best + 1 and >= 3.5) so a good walked-down steep (the .59 bathroom 2.02) is never replaced by a marginal diagonal. Every candidate is validated by guarantee56 (lens never inside geometry) + segClear58. */
+      if (blocked58 && best.dist < cd - 1.0 && cd > 2.76){
+        var swings84 = [0, 0.6, -0.6, 1.2, -1.2, 1.5, -1.5];
+        var elev84 = [[0.5, 0.866], [0.725, 0.688]]; /* [cos, sin]: 60 deg, then 43 deg */
+        var won84 = false;
+        for (var e84 = 0; e84 < elev84.length && !won84; e84++){
+          for (var s84 = 0; s84 < swings84.length; s84++){
+            var y84 = yaw + swings84[s84];
+            var over84 = { x: px - Math.sin(y84) * elev84[e84][0] * cd, y: py + 1.7 + elev84[e84][1] * cd, z: pz - Math.cos(y84) * elev84[e84][0] * cd, dist: cd };
+            var overG84 = guarantee56(over84);
+            if (overG84.dist > best.dist + 1.0 && overG84.dist >= 3.5 && segClear58(hx, hy, hz, overG84.x, overG84.y, overG84.z)){ best = overG84; overWon58 = true; won84 = true; break; }
+          }
+        }
+      }
 
       /* guarantee: never inside a part — nudge toward the head until
          the lens is in free space. (The nudge walks the head-to-lens
@@ -33659,11 +34909,13 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
             if (p.behavior === "bounce"){ P.py = p.y + p.sy/2; P.vy = 17; P.grounded = false; }
             else { P.py = p.y + p.sy/2; P.vy = 0; P.grounded = true; P.groundPart = p; }
           } else { P.py = p.y - p.sy/2 - 1.9; P.vy = Math.min(P.vy, 0); }
-        } else if (P.game && P.game.mode === "dad" && P.vy <= 0.01 && (p.y + p.sy/2) - P.py > 0.001 && (p.y + p.sy/2) - P.py <= 0.56 && dadStepUp46(p)){
-          /* .46 (Impress Your Dad only): a low step — a stair tread, the
-             porch edge, the path slab — is walked UP instead of blocking.
-             Every other game keeps the classic bump-into-it physics, and
-             the movement math in playLoop is untouched. */
+        } else if (P.game && (P.game.mode === "dad" || !!P.pizza) && P.vy <= 0.01 && (p.y + p.sy/2) - P.py > 0.001 && (p.y + p.sy/2) - P.py <= 0.56 && dadStepUp46(p)){
+          /* .46 (Impress Your Dad only — .84 W0 Bug 5: Pizza Place shares it):
+             a low step — a stair tread, the porch edge, the path slab, a
+             bbHouseP floor lip (0.2) or a road slab (0.06) — is walked UP
+             instead of blocking. Every game except Dad and Pizza Place keeps
+             the classic bump-into-it physics, and the movement math in
+             playLoop is untouched (mx/mz never change; only py lifts). */
           P.py = p.y + p.sy/2;
         } else if (axis === "x"){ var exx = partExtents(p); P.px = amt > 0 ? p.x - exx.hx - 0.39 : p.x + exx.hx + 0.39; }
         else { var exz = partExtents(p); P.pz = amt > 0 ? p.z - exz.hz - 0.39 : p.z + exz.hz + 0.39; }
@@ -33801,7 +35053,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         if (P.hush71 && P.hush71.player && P.hush71.player.inCar){ f = 0; s = 0; } /* .71 W2: driving — W6's tickCars moves the car; the on-foot controller must not also move P. */
         if (P.hush71 && P.hush71.driving){ f = 0; s = 0; } /* .71 W6: driving — WASD belongs to the car controller; on-foot movement suppressed (mx/mz lines untouched) */
         if (P.studioDriving){ f = 0; s = 0; } /* .80: Studio driving — WASD belongs to tickStudioCars; on-foot movement suppressed (mx/mz lines untouched) */
-        if (typeof PZ !== "undefined" && PZ && PZ.driving){ f = 0; s = 0; } /* .81 PZ-C: pizza driving — WASD belongs to PZ.updateVehicles; mx/mz lines untouched */
+        /* .84 B4: pizza driving NO LONGER zeroes f/s here — pzUpdateVehicles only ever pinned the car mesh to the player and never moved the player, so the scooter could not move with taps OR holds (live .83). Normal movement now carries the player at pzWalkSpeed() (17-18) with the mesh following (the Bloxburg BB.driving pattern); mx/mz lines untouched. */
         var len = Math.hypot(f, s); if (len > 1){ f/=len; s/=len; }
         var sprint = !typing && (keys["ShiftLeft"] || keys["ShiftRight"]);
         P.sprintNow = sprint;
@@ -40230,14 +41482,17 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       { id:"bus", name:"Party Bus", price:3500, color:"#8b4fa8", speed:19, desc:"A big purple party bus. Cosmetic — it just looks great. Top speed 19." }
     ];
     /* Station contract (SHARED with PZ-B's map): restaurant centre-north (0,-58),
-       spawn (0,-38). Station points sit on PZ-B map blocks: counter (0,-52),
-       toppings (-14/0/14,-62), ovens (-16/16,-68), boxing (10,-55), supply (-30,-58),
-       depot (-62,-52); the delivery shelf (16,-53) is a PZ-C marker only. If PZ-B
-       ever builds its own station meshes it must set PZ.stationsBuilt=true. E range is
-       3.5 studs everywhere; the hint radius always equals the E range (.72 F10). */
+       spawn (0,-38). Station points sit on the APPROACH side of their map block,
+       never inside one: counter (0,-50), drivethru (21,-58) + lane (23,-58),
+       toppings (-14/0/14,-60), ovens (-16/16,-66), boxing (10,-53), shelf (16,-53),
+       supply (-30,-58), depot (-62,-52). The delivery shelf (16,-53) is a PZ-C
+       marker only. If PZ-B ever builds its own station meshes it must set
+       PZ.stationsBuilt=true. E range is 3.5 studs everywhere; the hint radius
+       always equals the E range (.72 F10). */
     var PZ_STATIONS = (typeof PZ_STATIONS !== "undefined" && PZ_STATIONS && PZ_STATIONS.length) ? PZ_STATIONS : [
       { id:"counter", kind:"counter", name:"Front Counter", icon:"🧾", x:0, z:-50, label:"🧾 Counter", hint:"E — Take an order" },
       { id:"drivethru", kind:"drivethru", name:"Drive-Thru Window", icon:"🚗", x:21, z:-58, label:"🚗 Drive-Thru", hint:"E — Serve the drive-thru" },
+      { id:"drivethruLane", kind:"drivethru", name:"Drive-Thru Window (lane)", icon:"🚗", x:23, z:-58, label:"🚗 Drive-Thru Lane", hint:"E — Serve the drive-thru" },
       { id:"topping1", kind:"topping", name:"Sauce Station", icon:"🍅", x:-14, z:-60, label:"🍅 Sauce", hint:"Hold E — Add sauce" },
       { id:"topping2", kind:"topping", name:"Cheese Station", icon:"🧀", x:0, z:-60, label:"🧀 Cheese", hint:"Hold E — Add cheese" },
       { id:"topping3", kind:"topping", name:"Topping Station", icon:"🍕", x:14, z:-60, label:"🍕 Toppings", hint:"Hold E — Add toppings" },
@@ -40245,8 +41500,8 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       { id:"oven2", kind:"oven", name:"Oven 2", icon:"🔥", x:16, z:-66, label:"🔥 Oven 2", hint:"E — Load / take out" },
       { id:"boxing", kind:"boxing", name:"Boxing Counter", icon:"📦", x:10, z:-53, label:"📦 Boxing", hint:"Hold E — Box a pizza" },
       { id:"shelf", kind:"shelf", name:"Delivery Shelf", icon:"🛵", x:16, z:-53, label:"🛵 Delivery Shelf", hint:"E — Take a delivery" },
-      { id:"supply", kind:"supply", name:"Supply Room", icon:"📥", x:-30, z:-56, label:"📥 Supply Room", hint:"E — Unload supply boxes" },
-      { id:"depot", kind:"depot", name:"Supply Depot", icon:"🏭", x:-62, z:-50, label:"🏭 Supply Depot", hint:"E — Load a supply box (max 3)" }
+      { id:"supply", kind:"supply", name:"Supply Room", icon:"📥", x:-30, z:-58, label:"📥 Supply Room", hint:"E — Unload supply boxes" },
+      { id:"depot", kind:"depot", name:"Supply Depot", icon:"🏭", x:-62, z:-52, label:"🏭 Supply Depot", hint:"E — Load a supply box (max 3)" }
     ];
     var PZ_OVEN_TIME = 20; /* seconds in the oven; past 40s it burns */
     var PZ_HOUSE_PLOT = { x: 0, z: 62 }; /* player's south-plot house */
@@ -40395,7 +41650,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         var lab = labelSprite(def.label); lab.position.y = 3.2; lab.material.depthTest = true; grp.add(lab);
         var hint = labelSprite(def.hint); hint.position.y = 2.35; hint.visible = false; hint.material.depthTest = true; grp.add(hint);
         P.scene.add(grp);
-        PZ.stationMeshes.push({ def: def, grp: grp, hint: hint });
+        PZ.stationMeshes.push({ def: def, grp: grp, hint: hint, lab: lab, ring: ring });
       });
       PZ.stationsBuilt = true;
     }
@@ -40404,6 +41659,15 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       var best = null, bestD = r * r;
       PZ_STATIONS.forEach(function(def){ var dx = P.px - def.x, dz = P.pz - def.z, d = dx * dx + dz * dz; if (d < bestD){ bestD = d; best = def; } });
       return best;
+    }
+    function pzNearestStationAny(){
+      /* .84 W0 Bug 5 (b): nearest station at ANY distance — pzNearestStation
+         caps at its radius and returns null out of range. For the E guidance
+         toast in pzGuideE83. Returns { def, d } with d in studs, or null. */
+      if (!PZ) return null;
+      var best = null, bestD = Infinity;
+      PZ_STATIONS.forEach(function(def){ var dx = P.px - def.x, dz = P.pz - def.z, d = Math.sqrt(dx * dx + dz * dz); if (d < bestD){ bestD = d; best = def; } });
+      return best ? { def: best, d: bestD } : null;
     }
     function pzStationMesh(def){ if (!PZ || !PZ.stationMeshes) return null; for (var i=0;i<PZ.stationMeshes.length;i++) if (PZ.stationMeshes[i].def.id === def.id) return PZ.stationMeshes[i]; return null; }
     var clickRayPz83 = null; /* .83 E10: one shared raycaster for pizza click-to-interact — the clean-click branch calls clickedPizzaStation83 once and keeps the result in a temp, so a click raycasts exactly once */
@@ -40633,7 +41897,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
     function pzParkVehicle(){
       if (!PZ) return;
       if (!PZ.driving) return;
-      PZ.driving = false; /* B1 lesson: driver state is cleared fully here AND on respawn, so the car is always re-enterable */
+      PZ.driving = false; PZ._driveV84 = 0; /* B1 lesson: driver state is cleared fully here AND on respawn, so the car is always re-enterable. .84 B4: a parked coast must not survive into the next drive. */
       var spot = pzFreeExitSpot();
       if (spot && P){ P.px = spot.x; P.pz = spot.z; if (PZ.carMesh) PZ.carPos = { x: PZ.carMesh.position.x, z: PZ.carMesh.position.z }; }
       pzMsg("🅿️ Parked — your vehicle stays right here. E near it to drive again.", 2);
@@ -40759,7 +42023,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       set("pizzaEvent", pzEventName());
       set("pizzaCar", PZ.driving ? "Driving!" : (st.vehicle ? ((pzVehicleById(st.vehicle) || {}).name || "Vehicle") : "On foot"));
       set("pizzaHouse", (pzTierById(st.house) || { name: "Starter House" }).name);
-      set("pizzaShift", "Shift: " + PZ.shift.orders + " orders · " + PZ.shift.deliveries + " deliveries · 💵 " + PZ.shift.tips + " Tips · E " + (PZ._eSeen83 || 0) + "/" + (PZ._eAct83 || 0)); /* .83 E5: E presses seen / E actions run (E4) — if seen climbs and acted does not, the action is throwing */
+      set("pizzaShift", "Shift: " + PZ.shift.orders + " orders · " + PZ.shift.deliveries + " deliveries · 💵 " + PZ.shift.tips + " Tips · E " + (PZ._eSeen83 || 0) + "/" + (PZ._eAct83 || 0) + " · 🚗" + (PZ._wTap84 || 0)); /* .83 E5: E presses seen / E actions run (E4) — if seen climbs and acted does not, the action is throwing. .84 B4: W/S drive taps (pzStepOnce84 counter). */
       try { var b = $("btnPizzaDrive"); if (b){ b.hidden = !(st.vehicles && st.vehicles.length); b.textContent = PZ.driving ? "🅿️ Park" : "🚗 Drive"; } } catch(e){}
     }
     function openPizzaPanel(tab){
@@ -40886,12 +42150,13 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       var hintEl = null; try { hintEl = $("pizzaPrompt"); } catch(e){}
       /* delivery hand-off beats stations: E at the assigned house door delivers */
       var nearHouse = false;
-      if (PZ.carrying && PZ.deliveryHouse){ var hd = Math.hypot(P.px - PZ.deliveryHouse.x, P.pz - PZ.deliveryHouse.z); nearHouse = hd <= 4; }
+      if (PZ.carrying && PZ.deliveryHouse){ var hh84 = PZ.deliveryHouse; var hdz84 = hh84.z + (hh84.z < 0 ? 5 : -5); var hd = Math.hypot(P.px - hh84.x, P.pz - hdz84); nearHouse = hd <= 4; } /* .84 W0 Bug 5: measure to the FRONT DOOR (centre ±5 in z), not the house centre — standing at the door is 5.4 from the centre, so the old centre-4 check could never fire at the door it tells the player to use. */
       var eActed83 = false; /* .83 E5-fix: did an E action complete this frame? (repaint flag — see below) */
       try {
         if (eEdge && nearHouse){ pzDeliver(); PZ._eAct83 = (PZ._eAct83 || 0) + 1; eActed83 = true; }
         else if (eEdge && near){ pzTapStation(near); PZ._eAct83 = (PZ._eAct83 || 0) + 1; eActed83 = true; }
         else if (eEdge && !near && !nearHouse && pzNearVehicle()){ pzToggleDrive(); PZ._eAct83 = (PZ._eAct83 || 0) + 1; eActed83 = true; }
+        else if (eEdge){ pzGuideE83(); } /* .84 W0 Bug 5 (b): an E press with no station, no house door and no vehicle in range is GUIDED, never silent — pzGuideE83 names the nearest station/door + distance. _eAct83 is untouched: it counts real actions only. */
       } catch (err83){ console.error("[.83 E] pizza E action threw", err83 && err83.stack ? err83.stack : err83); if (typeof toast === "function") toast("⚠ E action failed — check the console"); } /* .83 E4: a throw in pzTapStation/pzTakeOrder must log the stack AND toast, never be silently swallowed by updatePizzaPlace's try/catch. _eAct83 counts only actions that completed without throwing. */
       if (eActed83 && typeof refreshPizzaHud === "function") refreshPizzaHud(); /* .83 E5-fix: repaint AFTER _eAct83++ — pzTakeOrder→addTips refreshes the HUD mid-action while _eAct83 still holds the old value, so the Shift line painted E n/(n-1) until the 1 s gate; this makes the post-tap paint show n/n. On a throw eActed83 stays false, so a failed action still counts 0. */
       /* hold-E work (Dad pattern: hold, progress, tap-E toggles off via the edge above) */
@@ -40905,7 +42170,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       } else { PZ.holdStation = null; PZ.holdProg = 0; }
       if (!eDown) PZ.holdSupp = false;
       /* station hints: radius == E range, so the hint never lies (.72 F10) */
-      if (PZ.stationMeshes) PZ.stationMeshes.forEach(function(sm){ if (sm.hint) sm.hint.visible = (near && sm.def.id === near.id && !(holdable && PZ.holdProg > 0)); });
+      if (PZ.stationMeshes) PZ.stationMeshes.forEach(function(sm){ var inR84 = !!(near && sm.def.id === near.id); if (sm.hint) sm.hint.visible = (inR84 && !(holdable && PZ.holdProg > 0)); if (sm.lab && sm.lab.material) sm.lab.material.opacity = inR84 ? 1 : 0.45; if (sm.ring && sm.ring.material) sm.ring.material.opacity = inR84 ? 0.85 : 0.25; }); /* .84 W0 Bug 5 (c): a station label is bright only in E range — out of range it dims to 0.45 (ring 0.25) so it reads as a sign, never as a prompt. The hint already shows only in range. */
       if (hintEl){
         if (nearHouse) { hintEl.hidden = false; hintEl.textContent = "🏠 E — Deliver the pizza to House " + PZ.deliveryHouse.n + " (💵 " + pzHousePay(PZ.deliveryHouse) + " Tips)"; }
         else if (near && PZ.holdProg > 0) { hintEl.hidden = false; hintEl.textContent = "🔨 Working… " + Math.round(PZ.holdProg * 100) + "%"; }
@@ -40925,10 +42190,62 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       else if (station.kind === "supply") pzUnloadBoxes();
       else if (station.kind === "topping" || station.kind === "boxing"){ /* hold-E stations: a tap starts the hold hint; the hold itself runs in pzUpdateJobs */ pzMsg("🖐️ Hold E to work at the " + station.name + "!", 1.8); }
     }
+    function pzGuideE83(){
+      /* .84 W0 Bug 5 (b): an E press with nothing in range must never be
+         silent. Point at the closest thing that CAN act — the delivery door
+         while carrying, else the nearest station — with its distance.
+         Deliberately does NOT touch _eAct83: that counts real actions only,
+         so the Shift line stays honest (a guided press is handled, not done). */
+      if (!PZ || !P) return;
+      if (PZ.carrying && PZ.deliveryHouse){
+        var hh = PZ.deliveryHouse;
+        var hdz = hh.z + (hh.z < 0 ? 5 : -5);
+        var hd = Math.hypot(P.px - hh.x, P.pz - hdz);
+        pzMsg("🏠 House " + hh.n + " is " + Math.round(hd) + " studs away — deliver at its front door, then press E.", 2.6);
+        return;
+      }
+      var na = pzNearestStationAny();
+      if (na) pzMsg("🚶 Move closer to the " + na.def.name + " — " + Math.round(na.d) + " studs away.", 2.6);
+      else if (typeof toast === "function") toast("🚶 Nothing to use here — walk to a station (🧾 Counter, 🔥 Ovens, 📦 Boxing…).");
+    }
+    /* .84 B4: discrete pizza-drive step (carStepOnce71 pattern) — a W/S tap shorter than one rAF frame never reaches the per-frame movement, so the tap adds one frame's worth of travel (speed * 0.016) along the camera yaw via moveAxis (walls block it, like walking). Also counts the tap (PZ._wTap84, shown on the Shift line) so the play-test can see taps landing. */
+    function pzStepOnce84(code){
+      if (!P || !P.pizza || typeof PZ === "undefined" || !PZ || !PZ.driving || P.paused) return false;
+      var f84 = 0;
+      if (code === "KeyW") f84 += 1;
+      else if (code === "KeyS") f84 -= 1;
+      else return false;
+      PZ._wTap84 = (PZ._wTap84 || 0) + 1;
+      /* .84 B4 (coast): the tap also sets a ±3 speed impulse (the carStepOnce71 pattern) — pzUpdateVehicles integrates it each frame so one tap carries the scooter ~3 studs, decaying ×0.4/s like the car's coast-down. A one-frame step alone is 0.29 studs/tap, which reads as "barely moves" live. */
+      if (code === "KeyW") PZ._driveV84 = Math.min((PZ._driveV84 || 0) + 3, 18);
+      else PZ._driveV84 = Math.max((PZ._driveV84 || 0) - 3, -8);
+      var speed84 = (typeof pzWalkSpeed === "function" ? pzWalkSpeed() : 8);
+      var sin84 = Math.sin(P.yaw), cos84 = Math.cos(P.yaw);
+      var mx84 = f84 * sin84 * speed84 * 0.016, mz84 = f84 * cos84 * speed84 * 0.016;
+      if (typeof moveAxis === "function"){ if (mx84) moveAxis("x", mx84); if (mz84) moveAxis("z", mz84); }
+      if (mx84 || mz84) P.faceYaw = Math.atan2(mx84, mz84);
+      return true;
+    }
     function pzUpdateVehicles(dt){
       if (PZ && !PZ._pzAttached) pzAttach(PZ);
       if (!PZ || !P) return;
       if (PZ.driving && PZ.carMesh){
+        /* .84 B4: tap-coast — a W/S tap set PZ._driveV84 (a ±3 impulse, the carStepOnce71 pattern); the coast carries the scooter ~3 studs per tap, decaying ×0.4/s like the car's coast-down. It only ADDS while no drive key is held (held-W already moves the player at pzWalkSpeed — adding the coast on top would double the speed); it still decays while a key is held so a stale impulse can never stack up. Walls block the coast step via moveAxis; a fully-blocked coast zeroes the speed. Runs before the mesh pin below so the mesh follows the coasted position. */
+        if (typeof PZ._driveV84 === "number" && PZ._driveV84){
+          var _dt84 = (typeof dt === "number" && dt > 0) ? dt : 0.016;
+          var _held84 = (typeof keys !== "undefined") && (keys["KeyW"] || keys["KeyS"]);
+          if (!_held84){
+            var _ox84 = P.px, _oz84 = P.pz;
+            var _mx84 = Math.sin(P.faceYaw) * PZ._driveV84 * _dt84, _mz84 = Math.cos(P.faceYaw) * PZ._driveV84 * _dt84;
+            if (_mx84) moveAxis("x", _mx84);
+            if (_mz84) moveAxis("z", _mz84);
+            if (Math.hypot(P.px - _ox84, P.pz - _oz84) <= 1e-9) PZ._driveV84 = 0;
+            else PZ._driveV84 *= Math.pow(0.4, _dt84);
+          } else {
+            PZ._driveV84 *= Math.pow(0.4, _dt84);
+          }
+          if (Math.abs(PZ._driveV84) < 0.05) PZ._driveV84 = 0;
+        }
         PZ.carMesh.position.set(P.px, P.py, P.pz);
         PZ.carMesh.rotation.y = P.faceYaw;
         PZ.carPos = { x: P.px, z: P.pz };
@@ -41363,7 +42680,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       if (!pan) return false;
       var b = ragdollBlob82();
       var sel = (typeof RG !== "undefined" && RG && typeof RG.sel === "number") ? RG.sel : 0;
-      var html = "<div style='font-weight:700;margin-bottom:6px'>⚡ Powers Shrine — ⭐ " + Math.floor(b ? (b.points || 0) : 0) + " Points</div>";
+      var html = "<div style='display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-bottom:6px'><span>⚡ Powers Shrine — <span id='ragdollShrinePoints'>⭐ " + Math.floor(b ? (b.points || 0) : 0) + " Points</span></span><button type='button' class='btn sm' data-rgclose82='1' aria-label='Close Powers Shrine'>✕</button></div>";
       POWERS82.forEach(function(def, i){
         var owned = b && (b.powers || []).indexOf(def.id) >= 0;
         html += "<div style='display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid rgba(128,128,128,.25)'>";
@@ -41385,6 +42702,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         var t = ev && ev.target ? ev.target : null;
         if (!t || typeof t.getAttribute !== "function") return;
         var buy = t.getAttribute("data-power82"), sel = t.getAttribute("data-sel82");
+        if (t.getAttribute("data-rgclose82")){ if (typeof ragdollCloseShrine82 === "function") ragdollCloseShrine82(); return; }
         if (buy) ragdollBuyPower82(buy);
         else if (sel !== null && sel !== undefined && sel !== ""){ ragdollSelectPower82(parseInt(sel, 10) + 1); try { renderRagdollPowers82(); } catch(e){} }
       });
@@ -41399,6 +42717,13 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       renderRagdollPowers82();
       pan.hidden = false;
       if (typeof RG !== "undefined" && RG) RG.panelOpen = true;
+      return true;
+    }
+    function ragdollCloseShrine82(){ /* .84 W0-B1: close the Powers Shrine panel — hides #ragdollPanel AND clears RG.panelOpen, so E can re-open it and Escape never leaves a trapped panel. Called by the ✕ button (bindRagdollPowers82), the E toggle, Escape, and mode switches. */
+      var pan = null;
+      try { pan = $("ragdollPanel"); } catch(e){}
+      if (pan) pan.hidden = true;
+      if (typeof RG !== "undefined" && RG) RG.panelOpen = false;
       return true;
     }
     /* .82 W4: end of the W4 block */
@@ -42196,15 +43521,24 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
           RG.tower.forEach(function(c){ RG.destructibles.push(c); });
           RG.stations = [];
           if (RG.board && typeof ragdollMakePrompt82 === "function"){
-            [["sandbox", "🫠 Sandbox"], ["powers", "💥 Powers"], ["hangout", "🎉 Hangout"]].forEach(function(bd){
+            /* .84 W0 B12: prompts sit 1.2 studs IN FRONT of the board face (z -8.8), not inside the solid 6x4x1 panels — the old call put ring/label/prompt at the panel's own x/z, so the depth-tested sprites were hidden inside the block. Prompt names the target mode (Edit 4 hides it when already in that mode). */
+            [["sandbox", "🫠 Sandbox", "🖐️ Hold E — switch to Sandbox mode!"], ["powers", "💥 Powers", "🖐️ Hold E — switch to Powers mode!"], ["hangout", "🎉 Hangout", "🖐️ Hold E — switch to Hangout mode!"]].forEach(function(bd){
               var bp = RG.board[bd[0]];
-              if (bp){ var st82 = ragdollMakePrompt82(bp.x, bp.z, bd[1], "🖐️ Hold E to switch mode!"); if (st82){ st82.kind = "mode"; st82.mode = bd[0]; RG.stations.push(st82); } }
+              if (bp){ var st82 = ragdollMakePrompt82(bp.x, bp.z, bd[1], bd[2], 0, 1.2); if (st82){ st82.kind = "mode"; st82.mode = bd[0]; RG.stations.push(st82); } }
             });
           }
           if (RG.shrine && typeof ragdollMakePrompt82 === "function"){ /* .83 W0-R2: the shrine never had a prompt — its E target was invisible and unfindable, so nobody ever found where to buy powers. Gold ring + a depth-tested floating "⚡ Powers Shrine" label (visible across the arena) + a Hold-E prompt in range, exactly like the mode boards above. */
-            var sh82 = ragdollMakePrompt82(RG.shrine.x, RG.shrine.z, "⚡ Powers Shrine", "🖐️ Hold E to open the Powers Shrine!");
+            var sh82 = ragdollMakePrompt82(RG.shrine.x, RG.shrine.z, "⚡ Powers Shrine", "🖐️ Hold E to open the Powers Shrine!", -2.2, 0); /* .84 W0 B12: prompt group 2.2 studs WEST of the shrine board — the board is solid (x 60.5..63.5, y 0.5..2.5), so the old prompt at (62,1.6) sat inside it and the Hold-E line was invisible; the label (y 3.2, above the board top) was the only visible part. Arena side is west (-x). E centre stays at (62,1.6). */
             if (sh82){ RG.shrine.prompt = sh82.prompt; RG.shrine.label = sh82.label; RG.shrine.group = sh82.group; if (RG.labels) RG.labels.push(sh82.group); }
           }
+        }
+      } catch(e){}
+      try { /* .84 W0 B12: obby wayfinding — the 10-stage tower at (22,54) had no sign anywhere, so nobody found it. A gold sign at spawn + one on the mode board ("Obby -> south plaza"), and a beacon at the tower: floating "OBBY" label above the tower top + a tall gold beam. addBloxLabel sprites are depthTest-off, so the signs/beacon stay visible through walls — a beacon must be findable from anywhere. All pushed to RG.labels so cleanupRagdoll removes them on leave. */
+        if (typeof addBloxLabel === "function" && P && P.scene){
+          var obSign84 = addBloxLabel("🏆 Obby → south plaza", "10 stages — climb to win!", 0, 4.5, 4); if (obSign84 && RG.labels) RG.labels.push(obSign84);
+          var obBoard84 = addBloxLabel("🏆 Obby → south plaza", "", 0, 7, -8.8); if (obBoard84 && RG.labels) RG.labels.push(obBoard84);
+          var obTower84 = addBloxLabel("🏆 OBBY", "10 stages — top wins!", 22, 17.5, 54); if (obTower84 && RG.labels) RG.labels.push(obTower84);
+          var beam84 = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.6, 18, 12), new THREE.MeshBasicMaterial({ color: 0xffd34d, transparent: true, opacity: 0.35, depthWrite: false })); beam84.position.set(22, 24, 54); P.scene.add(beam84); if (RG.labels) RG.labels.push(beam84);
         }
       } catch(e){}
       try { if (typeof ragdollInitBots82 === "function") ragdollInitBots82(bots); } catch(e){} /* .82 W1: W5 — dummies / NPCs / socializers */
@@ -42218,7 +43552,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         document.querySelectorAll("[data-rgmode]").forEach(function(b){
           b.addEventListener("click", function(){
             var m = b.getAttribute("data-rgmode");
-            if (RG) RG.mode = m;
+            /* .84 W0 B9/B13: NO direct RG.mode pre-set here — ragdollSetMode82 owns the mode (same-mode no-op guard + zone teleport). The old pre-set made the guard see every panel click as a same-mode click, so panel switches never announced, never reset Powers, and never teleported. (The W1 pre-set existed so the button worked "before the W3 functions land" — W3 landed in .82; the typeof-guarded call below is the path.) */
             if (typeof ragdollSetMode82 === "function") ragdollSetMode82(m);
             document.querySelectorAll("[data-rgmode]").forEach(function(x){ x.classList.toggle("btn-green", x.getAttribute("data-rgmode") === m); });
           });
@@ -44632,19 +45966,18 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       try { sfx(180, 0.18, "sine", 0.2); } catch(e){}
     }
     function ragdollRefreshEventHud82(){
-      /* .82 W6: clock + current event + countdown in #ragdollEvent (created on demand); #ragdollClock gets the clock alone when present. The text is only rewritten when it changes. */
+      /* .84 W0 B10: #ragdollEvent carries ONLY the event suffix — refreshRagdollHud82 owns #ragdollClock and this fn never writes it. (Before: it wrote clock + suffix into #ragdollEvent AND rewrote #ragdollClock, so the top line read the clock twice.) The text is only rewritten when it changes. */
       if (typeof RG === "undefined" || !RG) return;
-      var txt = ragdollClockText82();
+      var txt = "";
       var now = new Date();
-      if (ragdollWindActive82(now)) txt += " \u00B7 \uD83D\uDCA8 Wind Gusts " + ragdollFmtMMSS82(ragdollWindSecsLeft82(now)) + " left";
-      else if (ragdollMeteorActive82()) txt += " \u00B7 \u2604\uFE0F Meteor Shower \u2014 ends 22:00 (" + ragdollFmtMMSS82(ragdollMeteorSecsLeft82()) + ")";
-      else txt += " \u00B7 No event";
+      if (ragdollWindActive82(now)) txt = " \u00B7 \uD83D\uDCA8 Wind Gusts " + ragdollFmtMMSS82(ragdollWindSecsLeft82(now)) + " left";
+      else if (ragdollMeteorActive82()) txt = " \u00B7 \u2604\uFE0F Meteor Shower \u2014 ends 22:00 (" + ragdollFmtMMSS82(ragdollMeteorSecsLeft82()) + ")";
+      else txt = " \u00B7 No event";
       if (txt !== RG.evHudText82){
         RG.evHudText82 = txt;
         var el = ragdollEnsureEventLine82();
         if (el){ try { el.textContent = txt; } catch(e){} }
       }
-      try { var ck = $("ragdollClock"); if (ck) ck.textContent = ragdollClockText82(); } catch(e){}
     }
     function ragdollInitEvents82(){
       /* .82 W6: called from initRagdoll (W1); the tick lazy-inits if W1 never calls it. Derives the clock from the wall clock, seeds the event state, announces nothing yet. Idempotent. */
@@ -46645,9 +47978,9 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         var rotEl = $("selRot");
         if (rotEl) rotEl.textContent = "Rotation " + Math.round(p.rot || 0) + "°";
         /* .77 P16: value sync only — the X/Y/Z spinbuttons are built by the full render, so a light (nudge/drag) refresh left them stale. */
-        var px77 = $("selPX"); if (px77) px77.value = p.x;
-        var py77 = $("selPY"); if (py77) py77.value = p.y;
-        var pz77 = $("selPZ"); if (pz77) pz77.value = p.z;
+        var px77 = $("selPX"); if (px77 && document.activeElement !== px77) px77.value = p.x;
+        var py77 = $("selPY"); if (py77 && document.activeElement !== py77) py77.value = p.y;
+        var pz77 = $("selPZ"); if (pz77 && document.activeElement !== pz77) pz77.value = p.z;
         return;
       }
       /* .81 W0-B5: the plain Car, Race Car and Truck all share PART_TYPES.car
@@ -46772,6 +48105,18 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       numWire("selPX", function(v){ var nv = Math.round(v * 20) / 20; edMoveWithGroup(p, nv - p.x, 0, 0); renderSelPanel(); });
       numWire("selPY", function(v){ var nv = Math.max(0.25, Math.round(v * 20) / 20); edMoveWithGroup(p, 0, nv - p.y, 0); renderSelPanel(); });
       numWire("selPZ", function(v){ var nv = Math.round(v * 20) / 20; edMoveWithGroup(p, 0, 0, nv - p.z); renderSelPanel(); });
+      /* .84 W0-B6: live "input" refresh for the Position spinbuttons — "change" only fires on blur/Enter, so the #selPos header stayed stale while typing. On input, apply the same 0.05 rounding + edMoveWithGroup and refresh with renderSelPanel(true) (light: header + spinbuttons only) — NEVER the full render, which would rebuild the panel and destroy focus mid-typing. No savePlace here; "change" still owns the save. Invalid (non-numeric) input is ignored. */
+      function numWireLive(id, fn){
+        var el = $(id); if (!el) return;
+        el.addEventListener("input", function(){
+          var v = parseFloat(el.value);
+          if (!isFinite(v)) return;
+          fn(v);
+        });
+      }
+      numWireLive("selPX", function(v){ var nv = Math.round(v * 20) / 20; edMoveWithGroup(p, nv - p.x, 0, 0); renderSelPanel(true); });
+      numWireLive("selPY", function(v){ var nv = Math.max(0.25, Math.round(v * 20) / 20); edMoveWithGroup(p, 0, nv - p.y, 0); renderSelPanel(true); });
+      numWireLive("selPZ", function(v){ var nv = Math.round(v * 20) / 20; edMoveWithGroup(p, 0, 0, nv - p.z); renderSelPanel(true); });
       numWire("selSX", function(v){ p.sx = Math.max(0.5, Math.round(v * 20) / 20); refreshEdMesh(p); renderSelPanel(); });
       numWire("selSY", function(v){ p.sy = Math.max(0.25, Math.round(v * 20) / 20); refreshEdMesh(p); renderSelPanel(); });
       numWire("selSZ", function(v){ p.sz = Math.max(0.5, Math.round(v * 20) / 20); refreshEdMesh(p); renderSelPanel(); });
