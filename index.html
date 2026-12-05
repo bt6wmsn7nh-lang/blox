@@ -12705,7 +12705,7 @@
       }
       /* .77 P17: never show the login card before auth resolves — the card starts hidden (authCard77) and is only revealed here, i.e. on a real show("auth") after boot/auth has settled. The loading note (authLoading77) covers the server-forced profile read instead. */
       if (view === "auth"){ var al77 = $("authLoading77"); if (al77) al77.hidden = true; var ac77 = $("authCard77"); if (ac77) ac77.hidden = false; }
-      VIEWS.forEach(function(v){ $("view-"+v).classList.toggle("active", v===view); });
+      VIEWS.forEach(function(v){ var el = $("view-"+v); if (el) el.classList.toggle("active", v===view); });
       $("appShell").hidden = (view==="auth" || view==="editor" || view==="play"); /* .36: the notice page lives in the shell like every other view — the redirect above is what locks a timed-banned user onto it */
       if (view==="modnotice" && typeof renderModNotice36 === "function") renderModNotice36();
       document.querySelectorAll(".nav button").forEach(function(b){
