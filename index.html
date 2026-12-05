@@ -383,10 +383,28 @@
       .detail-scroll-btn{ position:fixed; right:1.1rem; bottom:1.1rem; z-index:70; width:3rem; height:3rem; border-radius:50%; border:1px solid var(--line); background:var(--accent); color:#fff; font-size:1.35rem; font-weight:900; cursor:pointer; box-shadow:0 6px 18px rgba(16,24,40,.25); display:flex; align-items:center; justify-content:center; }
       .detail-scroll-btn:hover{ filter:brightness(1.12); }
       @media (max-width:700px){ .detail-scroll-btn{ bottom:4.8rem; } }
+      /* .85 W2 — Play first on phones: the actions column (Play + Like/Fav/Rate) stacks ABOVE the title/description, so the big Play button is visible without scrolling at 390px. Desktop is untouched (side-by-side head). */
+      @media (max-width:700px){ .detail-actions{ order:-1; width:100%; } }
       .detail-desc{ color:var(--muted); line-height:1.6; margin:.7rem 0 0; max-width:640px; }
       .detail-meta{ display:flex; gap:1.1rem; flex-wrap:wrap; color:var(--muted); font-size:.92rem; margin-top:.7rem; font-weight:600; }
       .detail-actions{ background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:1rem; min-width:min(280px,100%); display:flex; flex-direction:column; gap:.6rem; }
-      .detail-play{ font-size:1.15rem; padding:.85rem 1rem; width:100%; }
+      .detail-play{ font-size:1.5rem; padding:1.1rem 1.2rem; width:100%; min-height:3.4rem; }
+      /* .85 W2 — Preview strip (game art only — no screenshots exist) + stats row + lightbox box */
+      .detail-shots85{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:.7rem; }
+      .shot85-tile{ padding:0; border:1.5px solid var(--line); border-radius:14px; overflow:hidden; background:var(--surface); cursor:pointer; font-family:inherit; display:block; width:100%; min-width:0; }
+      .shot85-tile:hover, .shot85-tile:focus-visible{ border-color:var(--accent); outline:none; }
+      .shot85-art{ aspect-ratio:16/10; overflow:hidden; }
+      #detailShots85 .shot85-art svg{ width:100%; height:100%; display:block; }
+      .shot85-zoom-a svg, .shot85-zoom-a img{ transform:scale(1.8); transform-origin:22% 78%; }
+      .shot85-zoom-b svg, .shot85-zoom-b img{ transform:scale(1.8); transform-origin:78% 22%; }
+      .shot85-cap{ display:block; padding:.45rem .6rem; font-size:.82rem; font-weight:700; color:var(--muted); text-align:left; }
+      .detail-stats85{ display:flex; gap:1.1rem; flex-wrap:wrap; }
+      .stat85{ min-width:0; }
+      .stat85-num{ display:block; font-size:1.25rem; font-weight:800; line-height:1.25; }
+      .stat85-label{ display:block; color:var(--muted); font-size:.82rem; font-weight:700; }
+      .shot85-box{ width:min(880px, 100%); text-align:left; }
+      #shotLightboxArt85 svg, #shotLightboxArt85 img{ width:100%; height:auto; display:block; border-radius:12px; }
+      @media (max-width:640px){ .detail-shots85{ gap:.45rem; } }
       .detail-sec{ font-size:1.3rem; font-weight:800; margin:2rem 0 .4rem; }
       .detail-sub{ color:var(--muted); margin:0 0 .9rem; line-height:1.5; }
       .server-row{ display:flex; align-items:center; gap:.9rem; background:var(--surface); border:1.5px solid var(--line); border-radius:14px; padding:.85rem 1rem; margin-bottom:.6rem; flex-wrap:wrap; }
@@ -781,6 +799,9 @@
       .pm-players-row{ display:flex; gap:.4rem; flex-wrap:wrap; justify-content:center; }
       .pm-you{ display:inline-flex; align-items:center; background:var(--bg2); border:1px solid var(--line); color:var(--ink); border-radius:8px; padding:.35rem .7rem; font-weight:700; font-size:.85rem; min-height:2rem; }
       .bot-modal{ position:fixed; inset:0; z-index:260; background:rgba(3,5,11,.7); display:grid; place-items:center; padding:1rem; }
+      /* .85 W1: maintenance lock overlay — full-viewport, z 400 sits above the play-wrap (100), the bot-modals (260) and the toast (300), so nothing underneath is clickable while maintenance is on. display:none is the default; renderStatusBanners() flips style.display to flex. #adminModal is lifted to 500 as belt-and-braces: the overlay is never shown to the owner, but if it ever were, the Admin panel would still sit above it. */
+      #maintLock85{ position:fixed; inset:0; z-index:400; background:rgba(3,5,11,.82); display:none; align-items:center; justify-content:center; padding:1rem; }
+      #adminModal{ z-index:500; }
       .bot-card{ background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:1.4rem 1.4rem 1.2rem; width:min(360px,100%); text-align:center; box-shadow:var(--shadow); position:relative; max-height:92dvh; overflow-y:auto; }
       .bot-card h3{ font-size:var(--fs-heading); font-weight:var(--fw-display); margin-top:.7rem; }
       .bot-card p{ color:var(--muted); line-height:1.55; margin:.45rem 0 0; font-size:.93rem; }
@@ -1048,7 +1069,6 @@
         .logo-word{ font-size:1rem; }
         .logo-mark{ width:26px; height:26px; }
         .top-right{ gap:.4rem; }
-        #btnDownloadApp{ display:none; }
         .coin-pill{ padding:.32rem .65rem; font-size:.88rem; }
         .user-chip{ font-size:.88rem; max-width:46vw; }
         #userName{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:26vw; }
@@ -1321,7 +1341,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.84</p> <!-- .83 W1: version bump -->
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.85</p> <!-- .83 W1: version bump -->
         </div>
       </div>
     </section>
@@ -1341,7 +1361,6 @@
             </nav>
           </div>
           <div class="top-right">
-            <a class="btn btn-download sm" id="btnDownloadApp" href="/blox-pc-app.zip" download title="Download the Blox app for Windows PC"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
             <button type="button" class="coin-pill" id="btnCoinTxns" title="Coins — tap to see what you've spent"><span class="coin-ico"></span><span id="coinCount">0</span></button>
             <button class="btn btn-ghost sm" id="btnNotifyBell70" type="button" title="Notifications" aria-label="Notifications">🔔<span class="unread-badge" id="notifyBellBadge70" hidden>0</span></button>
             <button class="user-chip" id="userChip" type="button" title="Your profile"><span class="avatar-dot" id="userDot">?</span><span id="userName">—</span></button>
@@ -1399,7 +1418,7 @@
             <h1>Hey, <span id="greetName">friend</span> 👋 — Jump into a game</h1>
             <p>21 games to play, and a studio to build your own.</p>
           </div>
-          <div id="installWrap74" hidden style="margin:.2rem 0 1rem;display:flex;gap:1.2rem;align-items:flex-start;flex-wrap:wrap"><div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap"><button class="btn btn-blue sm" id="btnInstallHome74" type="button">📲 Install Blox as an app</button><span class="prof-note" id="installMsgHome74" style="margin:0"></span></div><div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap"><a class="btn sm" id="btnPCAppHome79" href="/blox-pc-app.zip" download title="Download the Blox app for Windows PC">💻 Windows PC app</a><span class="prof-note" style="margin:0">The Windows app — this downloads the installer file. It isn't hosted yet, so the download may fail for now; Blox in your browser works fine meanwhile.</span></div></div>
+          <div id="installWrap74" style="margin:.2rem 0 1rem;display:flex;gap:1.2rem;align-items:flex-start;flex-wrap:wrap"><div style="display:flex;flex-direction:column;gap:.5rem;align-items:flex-start"><h2 style="margin:0;font-size:1.1rem">💻 Get Blox on PC — Blox Launcher</h2><p class="prof-note" style="margin:0">Download the Blox Launcher to install Blox on your computer. Blox downloads inside the launcher, and you open it from there.</p><!-- .85 W4: this button is NOT a download link yet — the launcher zip is not hosted anywhere, so there is no URL to point at. When it IS hosted, swap this <button> for a real download link (an <a> with the hosted zip URL) — a one-line change — and delete the honest-toast handler next to registerSW74(). Until then the button shows the "isn't hosted yet" toast and navigates nowhere. --><button class="btn btn-blue sm" id="btnLauncher85" type="button">⬇️ Download Blox Launcher</button></div></div>
 
           
           <div class="play-online" id="playOnlineWrap" hidden>
@@ -1515,8 +1534,6 @@
               <div class="detail-byline" id="detailByline"></div>
               <div class="detail-dates" id="detailDates"></div>
               <p class="detail-desc" id="detailDesc"></p>
-              <h2 class="detail-sec" id="detailHowtoHead78" style="margin-top:1.4rem" hidden>How to play</h2>
-              <p class="detail-sub" id="detailHowto78" hidden></p>
               <div class="detail-meta" id="detailMeta"></div>
               <div class="detail65-tags" id="detailTags65"></div>
               <div class="detail65-card" id="detailCreator65"></div>
@@ -1545,6 +1562,18 @@
             </div>
             <div id="dtEditors78" style="margin-top:1rem"></div>
           </div>
+          <h2 class="detail-sec">Preview</h2>
+          <p class="detail-sub">Preview art from the game's thumbnail — crops of the same artwork, not in-game screenshots. Tap a tile to view it large.</p>
+          <div class="detail-shots85" id="detailShots85"></div>
+          <h2 class="detail-sec">At a glance</h2>
+          <div class="detail-stats85" id="detailStats85"></div>
+          <h2 class="detail-sec" id="detailBadgesHead">Badges</h2>
+          <p class="detail-sub">Earn badges by actually playing this game. Earned badges show the date you got them.</p>
+          <div class="badge-grid" id="detailBadges"></div>
+          <h2 class="detail-sec">Your progress in this game</h2>
+          <div id="detailProgress78"></div>
+          <h2 class="detail-sec" id="detailHowtoHead78" style="margin-top:1.4rem" hidden>How to play</h2>
+          <p class="detail-sub" id="detailHowto78" hidden></p>
           <h2 class="detail-sec">Servers</h2>
           <p class="detail-sub">Pick a server, then hit Play. The big Play button joins the server you selected.</p>
           <p class="detail-sub">Simulated servers — Blox has no hosted servers yet, so every row here is a local/simulated session on your device, not a real hosted server. Friends who are actually playing show under “Live right now” below. Real servers need a server host.</p>
@@ -1556,11 +1585,6 @@
           <h2 class="detail-sec">Game Passes</h2>
           <p class="detail-sub">Passes cost Coins you earn by playing — no real money, ever. Owned passes work automatically in the game.</p>
           <div id="detailPasses"></div>
-          <h2 class="detail-sec" id="detailBadgesHead">Badges</h2>
-          <p class="detail-sub">Earn badges by actually playing this game. Earned badges show the date you got them.</p>
-          <div class="badge-grid" id="detailBadges"></div>
-          <h2 class="detail-sec">Your progress in this game</h2>
-          <div id="detailProgress78"></div>
           <h2 class="detail-sec">Save slots</h2>
           <div id="detailSaves78"></div>
           <h2 class="detail-sec">Your settings for this game</h2>
@@ -1576,6 +1600,14 @@
           <div id="detailPerGame65"></div>
           <button class="detail-scroll-btn" id="detailScrollBtn" type="button" aria-label="Scroll down to the badges">↓</button>
         </section>
+        <!-- .85 W2 — Preview lightbox (same .bot-modal pattern as the Admin / item-detail modals) -->
+        <div class="bot-modal" id="shotLightbox85" hidden>
+          <div class="bot-card shot85-box">
+            <button class="btn sm bot-close" id="shotLightboxClose85" type="button" aria-label="Close preview">✕</button>
+            <div id="shotLightboxArt85" style="margin-top:.4rem"></div>
+            <p class="prof-note" id="shotLightboxCap85" style="margin:.6rem 0 0;text-align:center"></p>
+          </div>
+        </div>
 
         <!-- ======================= AVATAR ======================= -->
         <section id="view-avatar" class="view">
@@ -2253,7 +2285,17 @@
       <div id="notifyHost70"></div>
     </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.84</span></footer> <!-- .83 W1: version bump -->
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.85</span></footer> <!-- .83 W1: version bump -->
+    </div>
+
+    <!-- .85 W1: maintenance lock overlay — full-viewport, OUTSIDE #appShell (the shell is hidden for editor/play views, so an in-shell overlay would vanish in a game). Big centered panel taking most of the screen. Covers the top bar, side nav and every view; pointer-events on, so it blocks ALL clicks underneath. Shown/hidden by renderStatusBanners(); never shown to the owner or on the auth view. No `hidden` attribute here on purpose: the CSS defaults it to display:none and JS toggles style.display (see E1). -->
+    <div id="maintLock85" role="alert" aria-live="assertive">
+      <div style="background:var(--card);border:2px solid var(--red);border-radius:20px;box-shadow:var(--shadow);width:min(680px,94vw);max-height:92vh;overflow:auto;padding:2rem 2.2rem;text-align:center">
+        <div style="font-size:3rem;line-height:1" aria-hidden="true">🛠️</div>
+        <h2 style="margin:.6rem 0 .4rem;font-size:1.7rem">Blox is under maintenance</h2>
+        <p id="maintLockMsg85" style="margin:.4rem 0 1rem;font-size:1.15rem;font-weight:700;line-height:1.5">Blox is under maintenance — check back soon!</p>
+        <p style="margin:0;color:var(--muted);font-weight:600;line-height:1.6">Nothing can be done right now — no playing, chatting, shopping or editing — until maintenance is turned off. Your stuff is safe; come back soon!</p>
+      </div>
     </div>
 
     <!-- ======================= EDITOR ======================= -->
@@ -2369,7 +2411,7 @@
             </div>
           </aside>
           <div id="edCanvasWrap">
-            <div class="ed-hint">Drag empty space to orbit · Scroll to zoom · Click a part to select it · Pick the Scale tool, then drag the gold handles to resize · Shift+click adds parts to a group · Arrow keys nudge the selected part (Shift+↑/↓ moves it up/down)</div>
+            <div class="ed-hint">Drag empty space to orbit · Scroll to zoom · Right-drag empty space (or drag with two fingers) to pan · Click a part to select it · Pick the Scale tool, then drag the gold handles to resize · Shift+click adds parts to a group · Arrow keys nudge the selected part (Shift+↑/↓ moves it up/down)</div>
             <div id="edUiPreview"></div>
           </div>
           <aside class="ed-side right">
@@ -3472,7 +3514,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.84"; /* .83 W1: version bump */ /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
+    window.BLOX_VERSION = "2026-11-30.85"; /* .83 W1: version bump */ /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
        .49 Dad fixes (from the .47 live play-test): the staircase is unmissable now (red-carpet steps, handrail, runner rug, glowing newel, floating STAIRS sign), the laundry doorway is widened to 2.8 with the washer + dryer facing it, and the camera raises over furniture / fades occluders / only hides the avatar inside-the-head close instead of filling the screen with wall.
        .49 99 Nights fixes: bot rescues are paced (player finds a site first, or one bot rescue per day from day 2), rescued children's tags say HOME SAFE, holding E by a pine chops it down (with the chop prompt + progress), chop power respects axe/class again, owls are repelled by firelight, and the 99 Nights byline reads BLOX on the card and the detail page alike.
        .49 Blade Ball fixes (from the .48 live play-test): the block window is widened and a block pressed while the ball closes in stays live until it arrives (deflect verified end-to-end), the Block READY pill is a real clickable button on desktop, a player elimination no longer ends the round — in Solo Practice the round ends there and the eliminated player returns to the lobby instead of auto-starting the next round; the winner is named in chat + banner with +10 Coins to the winning player/team.
@@ -12697,6 +12739,14 @@
       /* .36: an active 1-hour moderation ban replaces the whole app with
          the notice page — every navigation lands there until it expires */
       if (S.user && view !== "auth" && typeof isTimedBanned36 === "function" && isTimedBanned36(S.user) && !isOwnerUid(S.user.uid)) view = "modnotice";
+      /* .85 W1: maintenance lock — a locked non-owner navigating anywhere
+         lands on home WITH the overlay up (home + overlay IS the
+         maintenance screen; no new view). Never fires for view === "auth"
+         (the login screen must stay reachable), never for view ===
+         "modnotice" (a timed ban still wins over maintenance — the overlay
+         covers the notice page anyway), and never for the owner
+         (maintLock85 is false for isOwnerUid). */
+      if (view !== "auth" && view !== "modnotice" && typeof maintLock85 === "function" && maintLock85()) view = "home";
       if (!S.user && !S.browsing && view !== "auth"){ view = "auth"; }
       if (!S.user && S.browsing && ["avatar","shop","profile","friends","communities","messages","studio","editor","play","trading","devmarket69","notify70"].indexOf(view) >= 0 && !(view === "profile" && typeof S_VIEWING32 !== "undefined" && S_VIEWING32)){ /* .52: a signed-out browser may still VIEW a public profile — only the profile view, and only while one is being viewed; .68: guests may also VIEW the Creator Dashboard — it shows only a sign-in message, no creator data */
         S.browsing = false;
@@ -12737,6 +12787,13 @@
       if (view==="daily69") renderDailyPage69();
       if (view==="devmarket69") renderDevMarketPage69();
       if (view==="notify70") renderNotify70();
+      /* .85 W1: the overlay follows the view — hidden on auth, shown on
+         every other view while locked — and follows sign-in/out, because
+         loginAs ends in show("home") and the sign-out branch ends in
+         show("auth"). Re-entrancy is safe: the ejection inside
+         renderStatusBanners only fires while P/E exist, and they are
+         nulled by the exit before any nested show() runs. */
+      if (typeof renderStatusBanners === "function") renderStatusBanners();
       window.scrollTo(0,0);
     }
     document.querySelectorAll(".nav button").forEach(function(b){
@@ -13834,6 +13891,8 @@ function renderTradeComposer67(host){
 }
 function sendTrade67(){
   if (!S.user){ toast("Sign in to send a trade."); return; }
+  /* .85 W1: maintenance lock — no trade offers while locked. */
+  if (typeof maintLock85 === "function" && maintLock85()){ TRADE67.msg = "Blox is under maintenance right now — check back soon."; renderTrading62(); return; }
   var p = TRADE67.partner;
   if (!p || p.loading || !p.raw){ TRADE67.msg = "Find the player first — their items need to load before you can offer."; renderTrading62(); return; }
   if (p.raw.deactivated){ TRADE67.msg = "That account is deactivated — you can't trade with it."; renderTrading62(); return; }
@@ -16027,33 +16086,27 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
     function syncInstall74(){
       var installed = isStandalone74();
       var hw = $("installWrap74");
-      var hb = $("btnInstallHome74");
       var sb = $("btnInstall74");
+      /* .85 W4/W5: the home wrap now holds the Blox Launcher block, which is
+         always shown — it is never hidden, installed or not. The home PWA
+         button (#btnInstallHome74) is gone, so this function only drives the
+         Settings button (#btnInstall74) now. */
+      if (hw) hw.hidden = false;
       if (installed){
-        if (hw) hw.hidden = true;
         if (sb) sb.hidden = true;
         installMsg74("✓ Blox is installed on this device.", false);
-        installMsg74("", true);
         return;
       }
       if (deferredPrompt74){
-        if (hw) hw.hidden = false;
-        if (hb) hb.hidden = false;
         if (sb) sb.hidden = false;
-        if (hb) hb.textContent = "📲 Install Blox as an app";
         if (sb) sb.textContent = "📲 Install Blox";
         installMsg74("Installs Blox as an app on this device — no file to download.", false);
-        installMsg74("Installs Blox as an app on this device — no file to download.", true);
         return;
       }
       if (isIOS74()){
-        if (hw) hw.hidden = false;
-        if (hb) hb.hidden = false;
         if (sb) sb.hidden = false;
-        if (hb) hb.textContent = "📲 How to install Blox";
         if (sb) sb.textContent = "📲 How to install Blox";
         installMsg74("On iPhone / iPad there is no install button — tap Share, then “Add to Home Screen”.", false);
-        installMsg74("On iPhone / iPad: tap Share, then “Add to Home Screen”.", true);
         return;
       }
       /* .79 W7-3: Chromium shows the Install button ALWAYS — the .76
@@ -16063,26 +16116,16 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
          "How to install" and its click shows the manual steps
          (promptInstall74) — never a dead button, never a file. */
       if (browserKind75() === "chromium"){
-        if (hw) hw.hidden = false;
-        if (hb) hb.hidden = false;
         if (sb) sb.hidden = false;
-        if (hb) hb.textContent = "📲 How to install Blox";
         if (sb) sb.textContent = "📲 How to install Blox";
         installMsg74("No install prompt yet — tap the button for the manual steps (browser menu → Install app, or the install icon in the address bar). No file to download.", false);
-        installMsg74("No install prompt yet — tap the button for the steps.", true);
         return;
       }
-      /* Safari-mac / Firefox / unknown: leave the row visible with the
-         buttons hidden and no message here — syncInstall75() (called
-         right after this by the wrapper) fills in the honest per-browser
-         note. The old fall-through hid the row and blamed the browser
-         for not offering install "once the page has loaded", which is
-         exactly the .76 failure mode. */
-      if (hw) hw.hidden = false;
-      if (hb) hb.hidden = true;
+      /* Safari-mac / Firefox / unknown: leave the Settings button hidden
+         and no message here — syncInstall75() (called right after this by
+         the wrapper) fills in the honest per-browser note. */
       if (sb) sb.hidden = true;
       installMsg74("", false);
-      installMsg74("", true);
     }
     function promptInstall74(){
       if (deferredPrompt74){
@@ -16095,7 +16138,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       }
       if (isIOS74()){
         var t = "On iPhone / iPad: tap the Share button, then “Add to Home Screen”. Blox will sit on your home screen like an app.";
-        installMsg74(t, false); installMsg74(t, true);
+        installMsg74(t, false);
         toast("📲 Share → Add to Home Screen");
         return;
       }
@@ -16105,13 +16148,13 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
          Dock. Anything else: honest note, no dead button, no file. */
       if (browserKind75() === "chromium"){
         var tChrom = "No install prompt yet — in your browser, open the menu (⋮) and choose “Install Blox” / “Install app”, or tap the install icon in the address bar. No file to download.";
-        installMsg74(tChrom, false); installMsg74("Browser menu → Install app, or the install icon in the address bar.", true);
+        installMsg74(tChrom, false);
         toast("📲 Browser menu → Install app");
         return;
       }
       if (browserKind75() === "safari-mac"){
         var tMac = "On a Mac (macOS Sonoma or newer): in Safari, open the File menu, then “Add to Dock”. Blox gets its own Dock icon and window.";
-        installMsg74(tMac, false); installMsg74(tMac, true);
+        installMsg74(tMac, false);
         toast("📲 Safari → File menu → Add to Dock");
         return;
       }
@@ -16136,10 +16179,19 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       syncInstall74();
     });
     (function(){
-      var hb = $("btnInstallHome74");
-      if (hb) hb.addEventListener("click", promptInstall74);
       var sb = $("btnInstall74");
       if (sb) sb.addEventListener("click", promptInstall74);
+    })();
+    /* .85 W4: the launcher zip is NOT hosted anywhere yet, so #btnLauncher85
+       is deliberately a <button>, not a download link — it shows the honest
+       note and navigates nowhere. When the zip is hosted, swap the button
+       for a real download link (see the comment next to #btnLauncher85 in
+       the HTML) and delete this handler. */
+    (function(){
+      var lb = $("btnLauncher85");
+      if (lb) lb.addEventListener("click", function(){
+        toast("The Blox Launcher download isn't hosted yet — Blox in your browser works fine meanwhile. Once it's hosted, this button will download it.");
+      });
     })();
     registerSW74();
     syncInstall74();
@@ -16256,24 +16308,17 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       if (isIOS74()) return;
       var kind = browserKind75();
       if (kind === "chromium") return;
-      var hw = $("installWrap74");
-      var hb = $("btnInstallHome74");
       var sb = $("btnInstall74");
-      if (hw) hw.hidden = false;
-      if (hb) hb.hidden = true;
       if (sb) sb.hidden = true;
       if (kind === "safari-mac"){
         installMsg74("On a Mac (macOS Sonoma or newer): in Safari, open the File menu, then “Add to Dock”. Blox gets its own Dock icon and window.", false);
-        installMsg74("On a Mac: Safari → File menu → “Add to Dock”.", true);
         return;
       }
       if (kind === "firefox"){
         installMsg74("Firefox can't install Blox as an app — Firefox on desktop doesn't support installing web apps. Blox still works right here in Firefox, no install needed.", false);
-        installMsg74("Firefox can't install web apps — Blox works right here in Firefox.", true);
         return;
       }
       installMsg74("This browser doesn't offer an install button for Blox — Blox still works right here in your browser, no install needed.", false);
-      installMsg74("No install button in this browser — Blox works right here.", true);
     }
     var _syncInstall74o75 = syncInstall74;
     syncInstall74 = function(){ _syncInstall74o75(); syncInstall75(); };
@@ -16300,9 +16345,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
     /* The PC app sets window.BLOX_IS_APP — no point offering the download inside it */
     function applyDownloadVisibility(){
       var inApp = !!window.BLOX_IS_APP;
-      var a = $("btnDownloadApp"); if (a) a.hidden = inApp;
       var b = $("btnDownloadAuth"); if (b) b.hidden = inApp;
-      var c = $("btnPCAppHome79"); if (c) c.hidden = inApp;
       var d = $("btnPCAppSettings79"); if (d) d.hidden = inApp;
     }
 
@@ -16325,6 +16368,14 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
     }
     function openSettings(){
       if (!S.user){ toast("Log in to change your settings."); return; }
+      /* .85 W1: maintenance lock — Settings (bio, privacy, theme, sfx /
+         music / pad toggles, passkeys, deactivation) stays closed while
+         locked, so no settings write can start. saveProfile /
+         saveProfileNow themselves are deliberately NOT gated: sign-in,
+         profile merge and the .84 login fixes call them (lines 15876,
+         16919, 17106, 17165, 17974), and the overlay already blocks every
+         user-initiated write. */
+      if (typeof maintLock85 === "function" && maintLock85()){ toast("Blox is under maintenance right now — check back soon."); return; }
       $("setEmail").textContent = S.user.guest ? "guest mode — no email; your progress lives on this device" : (S.user.email || "your account email");
       $("setMsg").textContent = "";
       syncSfxBtn(); syncMusicBtn37();
@@ -18565,6 +18616,8 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
        and merges on sign-in like gamePasses). */
     function buyGameAccess(game){
       var price = gamePrice(game);
+      /* .85 W1: maintenance lock — before any Coins move. */
+      if (typeof maintLock85 === "function" && maintLock85()){ toast("Blox is under maintenance right now — check back soon."); return false; }
       if (!S.user){ toast("Log in or sign up to unlock this game — your progress saves online."); show("auth", true); return false; }
       if (canPlayGame(game)) return true;
       if (S.user.coins < price){ toast("Not enough Coins — “" + (game.name || "This game") + "” costs " + fmtCoins(price) + " Coins to unlock. Play games to earn more (+5 per coin, +10 per win)."); return false; }
@@ -19570,6 +19623,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       var kind = S.detailKind || game.id;
       var gid = gameIdOf(game);
       $("detailThumb").innerHTML = thumbHTML(game, kind);
+      renderShots85(game, kind); renderStats85(game); /* .85 W2: Preview strip + stats row, from the same game record */
       $("detailTitle").textContent = game.name;
       $("detailByline").innerHTML = "by " + (game.author ? gameAuthorHTML(game) : nameHTML("Blox Team"));
       /* .42: the author byline opens the author's public profile */
@@ -19671,6 +19725,8 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
             var bb = document.createElement("button");
             bb.type = "button"; bb.className = "btn btn-green"; bb.textContent = "Buy pass";
             bb.addEventListener("click", function(){
+              /* .85 W1: maintenance lock — before any Coins move. */
+              if (typeof maintLock85 === "function" && maintLock85()){ toast("Blox is under maintenance right now — check back soon."); return; }
               if (requireLoginForDetail()) return;
               if (S.user.coins < ps.price){ toast("Not enough Coins for the " + ps.name + " pass — play games to earn more (+5 per coin, +10 per win)."); return; }
               S.user.coins -= ps.price; recordSpend("Game pass: " + ps.name + " (" + game.name + ")", ps.price);
@@ -19710,6 +19766,123 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       renderLive65(game);
       renderPerGame65(game);
       syncDetailScrollBtn();
+    }
+    /* ================= .85 W2 — game page: Preview strip + stats row =================
+       PREVIEW — there are NO screenshot assets anywhere in Blox, so the three
+       tiles are the game's own thumbHTML art (full) plus two crops of the SAME
+       art (CSS scale on the SVG / uploaded thumb). Labelled "Preview", never
+       "Screenshots" and never "gameplay". A tile opens large in the page's
+       existing .bot-modal pattern (shotLightbox85).
+       STATS — every figure reuses an existing source + formatter: plays
+       publicPlaysTotal77 / fmtPlays66, likes likeCount66 / fmtLikes66,
+       rating ratingText78, dates gameDates / fmtGameDate. The beaten count is
+       the only async figure: the same profiles.beaten query as the Top-players
+       board (renderPerGame65 qBeaten) with limit(11) — an exact count up to 10,
+       "11+" when the cap is hit. Never an invented total. */
+    var BEATEN85 = { gid: "", n: null, at: 0 };
+    function beatenText85(){
+      if (BEATEN85.n == null) return "…";
+      if (BEATEN85.n < 0) return "—";
+      if (BEATEN85.n > 10) return "11+";
+      return fmtCoins(BEATEN85.n);
+    }
+    function paintBeaten85(){
+      var el = $("statBeaten85");
+      if (el) el.textContent = beatenText85();
+    }
+    function loadBeaten85(gid){
+      if (!gid) return;
+      if (BEATEN85.gid === gid && BEATEN85.n != null && Date.now() - BEATEN85.at < 60000){ paintBeaten85(); return; }
+      if (typeof FB === "undefined" || !FB.ok || !FB.db){ BEATEN85 = { gid: gid, n: -1, at: Date.now() }; paintBeaten85(); return; }
+      BEATEN85 = { gid: gid, n: null, at: Date.now() };
+      paintBeaten85();
+      FB.db.collection("profiles").where("beaten." + gid, "==", true).limit(11).get().then(function(snap){
+        if (!S.detailGame || gameIdOf(S.detailGame) !== gid) return;
+        BEATEN85 = { gid: gid, n: (snap.docs || []).length, at: Date.now() };
+        paintBeaten85();
+      }).catch(function(){
+        if (!S.detailGame || gameIdOf(S.detailGame) !== gid) return;
+        BEATEN85 = { gid: gid, n: -1, at: Date.now() };
+        paintBeaten85();
+      });
+    }
+    function renderStats85(game){
+      var host = $("detailStats85");
+      if (!host) return;
+      var gid = gameIdOf(game);
+      var gd = gameDates(game);
+      var cells = [
+        { num: fmtPlays66(publicPlaysTotal77(game)), label: "Plays", attr: "data-plays85", val: gid },
+        { num: fmtLikes66(likeCount66(game)), label: "Likes" },
+        { num: ratingText78(game), label: "Rating", attr: "data-rating78", val: gid },
+        { num: "…", label: "Beat it", id: "statBeaten85" },
+        { num: gd.created ? fmtGameDate(gd.created) : "—", label: "Created" },
+        { num: gd.updated ? fmtGameDate(gd.updated) : "—", label: "Updated" }
+      ];
+      host.innerHTML = "";
+      cells.forEach(function(c){
+        var d = document.createElement("div");
+        d.className = "stat85";
+        var n = document.createElement("span");
+        n.className = "stat85-num";
+        if (c.id) n.id = c.id;
+        if (c.attr) n.setAttribute(c.attr, c.val);
+        n.textContent = c.num;
+        var l = document.createElement("span");
+        l.className = "stat85-label";
+        l.textContent = c.label;
+        d.appendChild(n);
+        d.appendChild(l);
+        host.appendChild(d);
+      });
+      loadBeaten85(gid);
+    }
+    function renderShots85(game, kind){
+      var host = $("detailShots85");
+      if (!host) return;
+      host.innerHTML = "";
+      var art = thumbHTML(game, kind);
+      var tiles = [
+        { cls: "", cap: "Artwork", label: "Preview 1 — full artwork" },
+        { cls: "shot85-zoom-a", cap: "Artwork — close-up", label: "Preview 2 — close-up of the artwork" },
+        { cls: "shot85-zoom-b", cap: "Artwork — close-up", label: "Preview 3 — close-up of the artwork" }
+      ];
+      tiles.forEach(function(t, i){
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "shot85-tile";
+        b.setAttribute("aria-label", t.label + " — tap to view large. Preview art, not an in-game screenshot.");
+        var artDiv = document.createElement("div");
+        artDiv.className = "shot85-art" + (t.cls ? " " + t.cls : "");
+        artDiv.innerHTML = art;
+        var cap = document.createElement("span");
+        cap.className = "shot85-cap";
+        cap.textContent = t.cap;
+        b.appendChild(artDiv);
+        b.appendChild(cap);
+        b.addEventListener("click", function(){ openShot85(i); });
+        host.appendChild(b);
+      });
+    }
+    function shotArt85(i){
+      var game = S.detailGame;
+      if (!game) return "";
+      var zoom = i === 1 ? " shot85-zoom-a" : (i === 2 ? " shot85-zoom-b" : "");
+      return '<div class="shot85-art' + zoom + '">' + thumbHTML(game, S.detailKind || game.id) + "</div>";
+    }
+    function openShot85(i){
+      var artHost = $("shotLightboxArt85");
+      var box = $("shotLightbox85");
+      if (!artHost || !box) return;
+      artHost.innerHTML = shotArt85(i);
+      var caps = ["Full artwork", "Close-up of the artwork", "Close-up of the artwork"];
+      var capEl = $("shotLightboxCap85");
+      if (capEl) capEl.textContent = (caps[i] || "Artwork") + " — preview art from the game's thumbnail, not an in-game screenshot.";
+      box.hidden = false;
+    }
+    function closeShot85(){
+      var box = $("shotLightbox85");
+      if (box) box.hidden = true;
     }
     /* ================= .65 W1 — Game detail: tags, creator, live, similar, per-game board =================
        Real stored data only — nothing here invents a count. Tags come from
@@ -20060,6 +20233,11 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       });
       window.addEventListener("scroll", syncDetailScrollBtn, { passive: true });
     }
+    /* .85 W2 — Preview lightbox close: ✕ button + backdrop click (same pattern as the Admin modal). */
+    var shotBox85 = $("shotLightbox85");
+    var shotClose85 = $("shotLightboxClose85");
+    if (shotClose85) shotClose85.addEventListener("click", closeShot85);
+    if (shotBox85) shotBox85.addEventListener("click", function(e){ if (e.target === shotBox85) closeShot85(); });
     /* detail-page owner settings form (same fields as the Studio tab) */
     $("dtSettings").innerHTML = settingsFormHTML("dt");
     var dtSettingsFill = bindSettingsForm("dt", function(){ return S.detailGame; }, function(){ renderGameDetail(); renderHome(); });
@@ -20637,6 +20815,13 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
         var gid = plays[i].getAttribute("data-plays77");
         var n = PLATFORM77_CACHE.total[gid];
         if (typeof n === "number") plays[i].textContent = "▶ " + fmtPlays66(n);
+      }
+      /* .85 W2: the stats-row plays figure repaints with the same scan (no ▶ prefix — the "Plays" label supplies it). */
+      var plays85 = document.querySelectorAll("[data-plays85]");
+      for (var k = 0; k < plays85.length; k++){
+        var gid85 = plays85[k].getAttribute("data-plays85");
+        var n85 = PLATFORM77_CACHE.total[gid85];
+        if (typeof n85 === "number") plays85[k].textContent = fmtPlays66(n85);
       }
       var nows = document.querySelectorAll("[data-now77]");
       for (var j = 0; j < nows.length; j++){
@@ -23497,6 +23682,12 @@ function openTradeComposer67(puid, pname){
              type === "shirt" ? u.shirt : type === "pants" ? u.pants : u.tshirt;
     }
     function equipItem(u, type, id, slot){
+      /* .85 W1: maintenance lock — no avatar edits while locked. This is
+         the choke point for the Avatar-page wardrobe, the Shop Equip
+         buttons and bundle Equip-all (all funnel through here); the Shop
+         Buy buttons are gated earlier, in shopCard (E7), so Coins are
+         never deducted first. */
+      if (typeof maintLock85 === "function" && maintLock85()){ toast("Blox is under maintenance right now — check back soon."); return; }
       if (type === "decal") return; /* .27: decals aren't worn */
       if (type === "acc"){ var _sl = slot || (customById(id) || {}).slot || "face"; u[accField(_sl)] = id; return; } /* .26: accessories equip into their own slot field */
       if (type === "helmet" || type === "chest" || type === "shoulders" || type === "gauntlets" || type === "boots"){ u[armoryField(type)] = id; return; }
@@ -23731,6 +23922,8 @@ function listLimited67(itemId, itemName, serial, price, confirmed67){
 }
 function buyListing67(listingId, btn){
   if (!S.user) return;
+  /* .85 W1: maintenance lock — before any transaction. */
+  if (typeof maintLock85 === "function" && maintLock85()){ toast("Blox is under maintenance right now — check back soon."); return; }
   if (S.user.guest || !FB.ok){ toast("Sign in to buy limiteds from other players."); return; }
   var listing = null;
   LISTINGS67.forEach(function(l){ if (l && l.id === listingId) listing = l; });
@@ -24180,6 +24373,8 @@ function listDevAsset68(assetKey, assetName, description, price){
 }
 function buyDevListing68(listingId, btn){
   if (!S.user) return;
+  /* .85 W1: maintenance lock — before any transaction. */
+  if (typeof maintLock85 === "function" && maintLock85()){ toast("Blox is under maintenance right now — check back soon."); return; }
   if (S.user.guest || !FB.ok){ toast("Sign in to buy dev assets from other players."); return; }
   if (typeof isBotUid === "function" && isBotUid(S.user.uid)){ toast("Bots can't buy dev assets."); return; }
   var listing = devFindListing68(listingId);
@@ -24660,6 +24855,7 @@ function renderDevMarketPage69(){
              ownedPk ? '<span class="own">Owned — tap to equip</span>' :
              shopHint36(pk.price));
           b.addEventListener("click", function(){
+            if (typeof maintLock85 === "function" && maintLock85()){ toast("Blox is under maintenance right now — check back soon."); return; }
             if (S.user.package === pk.id){ S.user.package = "none"; saveProfile(); refreshAvatarLook79(b, false); toast(pk.name + " taken off."); return; }
             if (ownedPk){ S.user.package = pk.id; saveProfile(); refreshAvatarLook79(b, true); toast(pk.name + " equipped!"); return; }
             gotoShop36("packages");
@@ -24727,6 +24923,7 @@ function renderDevMarketPage69(){
           /* .46: the Korblox part wears the package's own art, not a body silhouette */
           b.innerHTML = (opt.style === "korblox" ? packageSVG("korblox") : bodySVG(opt.fromId)) + '<span class="nm">' + (opt.style === "classic" ? "Classic" : opt.style === "korblox" ? "Korblox" : opt.style) + '</span><span class="own">' + (opt.locked ? "🔒 Tap to buy in Shop" : curP ? "Wearing" : "from " + esc(opt.from)) + '</span>';
           b.addEventListener("click", function(){
+            if (typeof maintLock85 === "function" && maintLock85()){ toast("Blox is under maintenance right now — check back soon."); return; }
             if (opt.locked){ gotoShop36("packages"); return; } /* .47: locked Korblox part — off to the Shop's Packages tab */
             var bp = bodyPartsFor(S.user); bp[S.bpart] = opt.style;
             S.user.bodyParts = bp;
@@ -24750,11 +24947,11 @@ function renderDevMarketPage69(){
             var row = document.createElement("div");
             row.style.cssText = "display:flex;gap:.35rem;justify-content:center;flex-wrap:wrap";
             var bSave = document.createElement("button"); bSave.type = "button"; bSave.className = "btn sm"; bSave.textContent = snap ? "Save current" : "Save";
-            bSave.addEventListener("click", function(){ S.user.outfits[slot] = snapshotAvatar(S.user); saveProfile(); renderAvatar(); toast("Outfit " + (slot + 1) + " saved!"); });
+            bSave.addEventListener("click", function(){ if (typeof maintLock85 === "function" && maintLock85()){ toast("Blox is under maintenance right now — check back soon."); return; } S.user.outfits[slot] = snapshotAvatar(S.user); saveProfile(); renderAvatar(); toast("Outfit " + (slot + 1) + " saved!"); });
             var bLoad = document.createElement("button"); bLoad.type = "button"; bLoad.className = "btn btn-blue sm"; bLoad.textContent = "Load"; bLoad.disabled = !snap;
-            bLoad.addEventListener("click", function(){ if (!S.user.outfits[slot]) return; applyOutfit(S.user, S.user.outfits[slot]); saveProfile(); renderAvatar(); toast("Outfit " + (slot + 1) + " loaded!"); });
+            bLoad.addEventListener("click", function(){ if (typeof maintLock85 === "function" && maintLock85()){ toast("Blox is under maintenance right now — check back soon."); return; } if (!S.user.outfits[slot]) return; applyOutfit(S.user, S.user.outfits[slot]); saveProfile(); renderAvatar(); toast("Outfit " + (slot + 1) + " loaded!"); });
             var bDel = document.createElement("button"); bDel.type = "button"; bDel.className = "btn sm"; bDel.textContent = "✕"; bDel.disabled = !snap;
-            bDel.addEventListener("click", function(){ S.user.outfits[slot] = null; saveProfile(); renderAvatar(); });
+            bDel.addEventListener("click", function(){ if (typeof maintLock85 === "function" && maintLock85()){ toast("Blox is under maintenance right now — check back soon."); return; } S.user.outfits[slot] = null; saveProfile(); renderAvatar(); });
             row.appendChild(bSave); row.appendChild(bLoad); row.appendChild(bDel);
             card.appendChild(row);
             ofG.appendChild(card);
@@ -24781,7 +24978,7 @@ function renderDevMarketPage69(){
         var b = document.createElement("button");
         b.type = "button"; b.className = "swatch" + (S.user.colors[S.apart]===c ? " sel" : "");
         b.style.background = c; b.setAttribute("aria-label", "Color " + c);
-        b.addEventListener("click", function(){ S.user.colors[S.apart] = c; $("userDot").style.background = S.user.colors.torso; saveProfile(); refreshAvatarLook79(b, true); });
+        b.addEventListener("click", function(){ if (typeof maintLock85 === "function" && maintLock85()){ toast("Blox is under maintenance right now — check back soon."); return; } S.user.colors[S.apart] = c; $("userDot").style.background = S.user.colors.torso; saveProfile(); refreshAvatarLook79(b, true); });
         sg.appendChild(b);
       });
       /* faces — owned set is shared with the Shop */
@@ -25174,6 +25371,7 @@ function renderDevMarketPage69(){
     document.querySelectorAll(".prop-slider").forEach(function(sl){
       sl.addEventListener("input", function(){
         if (!S.user) return;
+        if (typeof maintLock85 === "function" && maintLock85()){ toast("Blox is under maintenance right now — check back soon."); return; }
         var k = sl.getAttribute("data-prop");
         if (!S.user.props) S.user.props = {};
         S.user.props[k] = parseInt(sl.value, 10) / 100;
@@ -25190,6 +25388,7 @@ function renderDevMarketPage69(){
     });
     $("btnResetProps").addEventListener("click", function(){
       if (!S.user) return;
+      if (typeof maintLock85 === "function" && maintLock85()){ toast("Blox is under maintenance right now — check back soon."); return; }
       S.user.props = { head:1, torsoW:1, torsoH:1, armLen:1, armThick:1, legLen:1, legThick:1 };
       saveProfile(); renderAvatar();
       toast("Proportions reset to the classic build.");
@@ -25199,6 +25398,7 @@ function renderDevMarketPage69(){
     if (hs25w){
       hs25w.addEventListener("input", function(){
         if (!S.user) return;
+        if (typeof maintLock85 === "function" && maintLock85()){ toast("Blox is under maintenance right now — check back soon."); return; }
         S.user.avatarHeight = parseInt(hs25w.value, 10) / 100;
         var hv = $("heightVal"); if (hv) hv.textContent = hs25w.value + "%";
         clearTimeout(stageRefreshTimer);
@@ -25524,6 +25724,8 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
        a live counter, never a locally invented serial. */
     function buyLimited67(item, btn){
       if (!S.user || !item) return;
+      /* .85 W1: maintenance lock — before any counter read or transaction. */
+      if (typeof maintLock85 === "function" && maintLock85()){ toast("Blox is under maintenance right now — check back soon."); return; }
       /* .78 §6: the sale-window check runs FIRST, before any counter read or
          transaction — no sale outside the window. Client-enforced only:
          true enforcement is server-side validation (blocked, paid infra).
@@ -25658,13 +25860,13 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       if (opts.equipped && !opts.noneItem){
         var ub = document.createElement("button");
         ub.type = "button"; ub.className = "btn sm"; ub.textContent = "Unequip";
-        ub.addEventListener("click", opts.onUnequip);
+        ub.addEventListener("click", function(){ if (typeof maintLock85 === "function" && maintLock85()){ toast("Blox is under maintenance right now — check back soon."); return; } opts.onUnequip(); });
         card.appendChild(ub);
       } else if (opts.owned){
         if (!opts.noneItem){
           var eb = document.createElement("button");
           eb.type = "button"; eb.className = "btn btn-blue sm"; eb.textContent = "Equip";
-          eb.addEventListener("click", opts.onEquip);
+          eb.addEventListener("click", function(){ if (typeof maintLock85 === "function" && maintLock85()){ toast("Blox is under maintenance right now — check back soon."); return; } opts.onEquip(); });
           card.appendChild(eb);
         } else {
           var sp = document.createElement("span"); sp.style.cssText = "color:var(--muted);font-size:.82rem"; sp.textContent = opts.equipped ? (opts.noneLabel || "Nothing equipped") : "Tap Equip on an item";
@@ -25675,7 +25877,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         var bb = document.createElement("button");
         bb.type = "button"; bb.className = "btn btn-green sm"; bb.textContent = opts.price > 0 ? "Buy · " + fmtCoins(opts.price) + " Coins" : "Get it FREE";
         bb.disabled = !afford;
-        if (afford) bb.addEventListener("click", opts.onBuy);
+        if (afford) bb.addEventListener("click", function(){ if (typeof maintLock85 === "function" && maintLock85()){ toast("Blox is under maintenance right now — check back soon."); return; } opts.onBuy(); });
         card.appendChild(bb);
         if (!afford){
           var msg = document.createElement("p");
@@ -25824,6 +26026,8 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
     }
     function buyBundle84(bundle){
       if (!S.user || !bundle) return;
+      /* .85 W1: maintenance lock — before any Coins move. (equipBundle84 funnels through equipItem, E6.) */
+      if (typeof maintLock85 === "function" && maintLock85()){ toast("Blox is under maintenance right now — check back soon."); return; }
       var sums = bundleSums84(bundle, S.user);
       if (sums.unownedCount === 0){ toast("You already own every piece of the " + bundle.name + " — hit Equip-all to wear it."); return; }
       if (S.user.coins < sums.price){ toast("Not enough Coins for the " + bundle.name + " — you need " + fmtCoins(sums.price) + " Coins."); return; }
@@ -31747,6 +31951,8 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
 
     function startPlay(game, opts){
       opts = opts || {};
+      /* .85 W1: maintenance lock — refuse before any play state is built. */
+      if (typeof maintLock85 === "function" && maintLock85()){ toast("Blox is under maintenance right now — check back soon."); return; }
       if (!S.user){ S.browsing = false; toast("Log in or sign up to play — your progress saves online."); show("auth", true); return; }
       if (S.user.banned){ toast("🚫 Your account is banned, so you can't play games right now. If you think this is a mistake, ask the owner to unban you."); return; }
       if (typeof isTimedBanned36 === "function" && isTimedBanned36(S.user)){ show("modnotice"); return; } /* .36: a timed ban blocks play too — the notice page explains */
@@ -33201,6 +33407,10 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
     $("chatForm").addEventListener("submit", function(e){
       e.preventDefault();
       var v = $("chatInput").value.trim(); if (!v) return;
+      /* .85 W1: maintenance lock — no in-game chat while locked. (A locked
+         player is ejected the moment maintenance flips on, so this only
+         fires in the flip-then-submit race.) */
+      if (typeof maintLock85 === "function" && maintLock85()){ toast("Blox is under maintenance right now — check back soon."); $("chatInput").value = ""; $("chatInput").blur(); return; }
       v = filterChat78(v); /* .78 §11: mask before send — covers the normal path, the HUSH local branch, showMyBubble and mpSendChat in one place; the message is still sent, masked, never dropped */
       if (P && P.game && P.game.chat78 === "off"){ toast("💬 Chat is turned off for this game by its creator."); $("chatInput").value = ""; $("chatInput").blur(); return; } /* .78 §7B: owner chat switch enforced on send too, not just hidden; .83 E1: blur — a focused chat input swallows every later E/WASD keydown via typingInField */
       /* .78 §11: client-side rate limit — 1 msg / 1 s, burst 5 / 10 s.
@@ -34453,12 +34663,43 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         list[a60].material.opacity = faded60 ? 0.12 : 1;
       }
     }
+    /* .85 W3 occluder-fade v2: one builder for the part -> mesh-LIST index,
+       shared by fadeOccluders49 and segClear58 (both used to build the same
+       stale one-mesh map). A part's root object is whatever scene object
+       carries userData.part (a Mesh for plain parts, a Group for cars);
+       every mesh under that root belongs to the part (body + wheels +
+       cabin + hubcaps for a car, decal plane + weapon visuals for a plain
+       part). traverse() visits parents before children, so a child mesh
+       that also carries userData.part never overwrites its own root's
+       list. The index is rebuilt whenever the part set changes (length,
+       a part missing from the map, or 60 frames since the last build —
+       the 60-frame cap catches a mesh swap for an existing part). A
+       stale index is a FAIL, not an optimization. */
+    function buildOccMap85(){
+      P.occMap49 = new Map();
+      P.scene.traverse(function(o){
+        if (o.userData && o.userData.part){
+          var p85 = o.userData.part;
+          if (P.occMap49.has(p85)) return;
+          var list85 = [];
+          o.traverse(function(m){ if (m.isMesh && m.material) list85.push(m); });
+          P.occMap49.set(p85, list85);
+        }
+      });
+      P.occLen85 = P.parts.length;
+      P.occAge85 = 0;
+      if (!P.faded49) P.faded49 = [];
+    }
     function fadeOccluders49(camPt){
       if (!P || !P.scene) return;
-      if (!P.occMap49){
-        P.occMap49 = new Map();
-        P.scene.traverse(function(o){ if (o.isMesh && o.userData && o.userData.part) P.occMap49.set(o.userData.part, o); });
-        P.faded49 = [];
+      /* .85 W3: occluder-fade v2 — the index is a part -> mesh LIST, rebuilt
+         whenever the part set changes (see buildOccMap85). */
+      if (!P.occMap49 || P.occLen85 !== P.parts.length || (P.occAge85 || 0) >= 60) buildOccMap85();
+      else {
+        P.occAge85 = (P.occAge85 || 0) + 1;
+        for (var cb85 = 0; cb85 < P.parts.length; cb85++){
+          if (!P.occMap49.has(P.parts[cb85])){ buildOccMap85(); break; }
+        }
       }
       var hx = P.px, hy = P.py + 1.7, hz = P.pz;
       var dx = camPt.x - hx, dy = camPt.y - hy, dz = camPt.z - hz;
@@ -34468,9 +34709,9 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         /* .52 FIX 3: iterate P.parts (ALL parts), not P.colliders — Dad furniture is built with HN/HNT (canCollide === false) and never entered P.colliders, so the .49 fade never saw the furniture that was actually hiding the avatar. Behaviour parts and the ground part still never fade; the floor-under-feet guard below still applies. */
         for (var i = 0; i < P.parts.length; i++){
           var p = P.parts[i];
-          if (!p || p.behavior || p === P.groundPart) continue;
-          var mesh = P.occMap49.get(p);
-          if (!mesh || !mesh.material) continue;
+          if (!p || p === P.groundPart) continue; /* .85 W3: behavior parts fade now — a drivable car between the lens and the avatar is an occluder like any other part (the old skip left it solid forever). P.groundPart still never fades. */
+          var meshes49 = P.occMap49.get(p);
+          if (!meshes49 || !meshes49.length) continue;
           var ex = partExtents(p), m = 0.15;
           /* .53: the lens itself sitting inside this part fades it, even
              when the floor-under-feet guard below would skip it — the
@@ -34647,11 +34888,14 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         }
       }
       nowFaded.forEach(function(p){
-        if (P.faded49.some(function(f){ return f.p === p; })) return;
-        var mesh2 = P.occMap49.get(p);
-        P.faded49.push({ p: p, mesh: mesh2, op: mesh2.material.opacity, tr: mesh2.material.transparent });
-        mesh2.material.transparent = true;
-        mesh2.material.opacity = Math.min(mesh2.material.opacity, 0.22);
+        var meshes85 = P.occMap49.get(p) || [];
+        meshes85.forEach(function(mesh2){
+          if (!mesh2.material) return;
+          if (P.faded49.some(function(f){ return !f.av && f.mesh === mesh2; })) return;
+          P.faded49.push({ p: p, mesh: mesh2, op: mesh2.material.opacity, tr: mesh2.material.transparent });
+          mesh2.material.transparent = true;
+          mesh2.material.opacity = Math.min(mesh2.material.opacity, 0.22);
+        });
       });
       /* .57: fade the avatars in nowFadedAv57 — every mesh under the
          avatar's root (body, face, hair, hat, gear), each saving its own
@@ -34727,11 +34971,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
        yet, so the two share one map. */
     function segClear58(hx, hy, hz, tx, ty, tz){
       if (!P || !P.parts) return true;
-      if (!P.occMap49){
-        P.occMap49 = new Map();
-        P.scene.traverse(function(o){ if (o.isMesh && o.userData && o.userData.part) P.occMap49.set(o.userData.part, o); });
-        if (!P.faded49) P.faded49 = [];
-      }
+      if (!P.occMap49) buildOccMap85(); /* .85 W3: shared part -> mesh-list index (see buildOccMap85). segClear58's own sampling/math is untouched. */
       var dx58 = tx - hx, dy58 = ty - hy, dz58 = tz - hz;
       var dist58 = Math.hypot(dx58, dy58, dz58);
       var steps58 = Math.max(1, Math.ceil(dist58 / 0.15));
@@ -34741,8 +34981,8 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         for (var i58 = 0; i58 < P.parts.length; i58++){
           var p58 = P.parts[i58];
           if (!p58 || p58.behavior) continue;
-          var mesh58 = P.occMap49.get(p58);
-          if (mesh58 && !mesh58.visible) continue; /* dollhouse-hidden: the renderer never draws it */
+          var meshes58 = P.occMap49.get(p58) || [];
+          if (meshes58.length && !meshes58.some(function(m58){ return m58.visible; })) continue; /* dollhouse-hidden: the renderer never draws it (a part counts as hidden only when NONE of its meshes is visible — the same test as before for single-mesh parts) */
           if (p58.sy <= 1.0) continue; /* .58: thin horizontal plane (roof/floor slab, step tread, tabletop) — it fades cleanly when it occludes the avatar (stock dadchair 48/48 shot straight up through the visible porch roof, sy 0.5); only TALL parts (walls sy 8.2 / partitions 3.9 / beams 2.4) mean the lens sits across a wall from the head. */
           var ex58 = partExtents(p58), m58 = 0.05;
           if (x58 > p58.x - ex58.hx - m58 && x58 < p58.x + ex58.hx + m58 && z58 > p58.z - ex58.hz - m58 && z58 < p58.z + ex58.hz + m58 &&
@@ -46727,6 +46967,8 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
     var ED_SNAP = true; /* .25 snap toggle: 0.5-stud snap when on, free placement when off */
     function openEditor(place){
       if (!window.THREE){ toast("3D failed to load — check your connection and try again."); return; }
+      /* .85 W1: maintenance lock — Studio stays closed while locked. */
+      if (typeof maintLock85 === "function" && maintLock85()){ toast("Blox is under maintenance right now — check back soon."); return; }
       /* .78 §9: edit access is owner-or-editor only. A place with an owner
          on record opens in Studio for its owner and for uids on its
          editors list — nobody else, whatever button they reached it from. */
@@ -47105,7 +47347,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
     function updatePartsCount(){ if (E) $("edPartsCount").textContent = "Parts: " + placedPartsCount(E.place) + " / " + rbxlCap52(E.place); }
     function bindEditorInput(canvas){
       var ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
-      var dragMode = null, lx = 0, ly = 0, startSX = 0, startRot = 0, rotAcc = 0, rotBase = null, rotMembers = null;
+      var dragMode = null, lx = 0, ly = 0, startSX = 0, startRot = 0, rotAcc = 0, rotBase = null, rotMembers = null, panPointers85 = new Map(), panMid85 = null;
       function pick(e){
         var r = canvas.getBoundingClientRect();
         ptr.x = ((e.clientX - r.left)/r.width)*2 - 1;
@@ -47132,6 +47374,22 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         var plane = new THREE.Plane(new THREE.Vector3(0,1,0), 0);
         var out = new THREE.Vector3();
         return ray.ray.intersectPlane(plane, out) ? out : null;
+      }
+      /* .85 W6: pan the editor camera target along the camera-relative
+         ground plane. Dragging right moves the scene right with the
+         pointer (target moves against camera-right); dragging down moves
+         the scene down (target moves against camera-forward). Scale is
+         dist/canvas-height studs per pixel (fov 55 deg, 2*tan(27.5 deg)
+         is ~1.04, so dist/h is within 4% of the exact perspective scale).
+         Only tx/tz move — theta/phi/dist are untouched. Clamped to the
+         120-stud grid bounds (+-60), the same bounds GridHelper uses. */
+      function panBy85(dx, dy){
+        if (!E) return;
+        var k85 = E.dist / Math.max(1, canvas.clientHeight || 600);
+        var rx85 = Math.cos(E.theta), rz85 = -Math.sin(E.theta);
+        var fx85 = -Math.sin(E.theta), fz85 = -Math.cos(E.theta);
+        E.tx = Math.max(-60, Math.min(60, E.tx - dx * k85 * rx85 - dy * k85 * fx85));
+        E.tz = Math.max(-60, Math.min(60, E.tz - dx * k85 * rz85 - dy * k85 * fz85));
       }
       var hnd = null, hStart = null, hPt = null, hCum = 0;
       var arrowAxis = null, arrowStart = null, arrowPt = null;
@@ -47169,6 +47427,25 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         return ray.ray.intersectPlane(plane, out) ? out : null;
       }
       canvas.onpointerdown = function(e){
+        if (e.pointerType === "touch"){
+          /* .85 W6: two-finger drag pans. The first finger keeps its
+             normal gesture (orbit on empty, part drag on a part); the
+             second finger only switches an EMPTY-canvas orbit into a pan.
+             A second finger during a part/handle/arrow drag is swallowed
+             so it cannot hijack the drag. The lx/ly assignment below is
+             deliberately AFTER this block, so a swallowed second finger
+             cannot corrupt the first finger's drag deltas. */
+          panPointers85.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          if (panPointers85.size === 2){
+            if (dragMode === "orbit"){
+              var pts85 = Array.from(panPointers85.values());
+              panMid85 = { x: (pts85[0].x + pts85[1].x)/2, y: (pts85[0].y + pts85[1].y)/2 };
+              dragMode = "pan";
+              try { canvas.setPointerCapture(e.pointerId); } catch(err85){}
+            }
+            return;
+          }
+        }
         lx = e.clientX; ly = e.clientY;
         if (e.shiftKey){
           /* Shift+click grows the group selection used by My Toolbox. */
@@ -47196,6 +47473,25 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
             else attach(pend.src);
           }
           canvas.setPointerCapture(e.pointerId);
+          return;
+        }
+        /* .85 W6: right-drag (button 2) or middle-drag (button 1) pans the
+           camera target — but ONLY when the drag starts on empty canvas,
+           the same condition the orbit drag uses. Handles, arrows and
+           parts win: a right/middle press on any of them does nothing
+           (no selection change, no part drag). The pan never clears the
+           multi-selection and never deselects — it is a view gesture, so
+           it runs before clearEdMulti()/selectPart(null) below. Pen barrel
+           button reports button 2, so it pans too. */
+        if (e.button === 1 || e.button === 2){
+          e.preventDefault();
+          var panH85 = pickHandle(e);
+          var panA85 = panH85 ? null : pickArrow(e);
+          var panHit85 = (panH85 || panA85) ? true : !!edPartFromHit(pick(e));
+          if (!panHit85){
+            dragMode = "pan";
+            try { canvas.setPointerCapture(e.pointerId); } catch(err85){}
+          } else dragMode = null;
           return;
         }
         clearEdMulti();
@@ -47240,6 +47536,25 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       canvas.onpointermove = function(e){
         if (!dragMode) return;
         var dx = e.clientX - lx, dy = e.clientY - ly;
+        if (dragMode === "pan"){
+          /* .85 W6: mouse/pen pan uses the pointer delta; touch pan uses
+             the two-finger midpoint delta so one finger lifting or sliding
+             cannot jump the target. lx/ly are NOT updated on the touch
+             path — the midpoint is the only position that matters there. */
+          if (e.pointerType === "touch" && panPointers85.has(e.pointerId)){
+            panPointers85.set(e.pointerId, { x: e.clientX, y: e.clientY });
+            var pts85 = Array.from(panPointers85.values());
+            if (pts85.length === 2 && panMid85){
+              var mid85 = { x: (pts85[0].x + pts85[1].x)/2, y: (pts85[0].y + pts85[1].y)/2 };
+              panBy85(mid85.x - panMid85.x, mid85.y - panMid85.y);
+              panMid85 = mid85;
+            }
+          } else if (e.pointerType !== "touch"){
+            panBy85(dx, dy);
+            lx = e.clientX; ly = e.clientY;
+          }
+          return;
+        }
         if (dragMode === "handle" && E.selected && hnd){
           var hp = E.selected;
           if (hnd.corner){
@@ -47320,8 +47635,15 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         }
         lx = e.clientX; ly = e.clientY;
       };
-      canvas.onpointerup = canvas.onpointercancel = function(){ if ((dragMode === "handle" || dragMode === "rotate" || dragMode === "arrow" || dragMode === "move") && E){ savePlace(E.place); renderSelPanel(); } dragMode = null; hnd = null; arrowAxis = null; arrowPt = null; arrowGroup = null; moveGroup = null; moveStart = null; rotBase = null; rotMembers = null; };
+      canvas.onpointerup = canvas.onpointercancel = function(e){ if (e) panPointers85.delete(e.pointerId); if (panPointers85.size < 2) panMid85 = null; if ((dragMode === "handle" || dragMode === "rotate" || dragMode === "arrow" || dragMode === "move") && E){ savePlace(E.place); renderSelPanel(); } dragMode = null; hnd = null; arrowAxis = null; arrowPt = null; arrowGroup = null; moveGroup = null; moveStart = null; rotBase = null; rotMembers = null; };
       canvas.onwheel = function(e){ e.preventDefault(); E.dist = Math.max(10, Math.min(110, E.dist + e.deltaY * 0.05)); };
+      /* .85 W6: right-drag pan needs the browser menu suppressed on this
+         canvas (there is no editor contextmenu handler today — the menu
+         would open on every right-drag), and middle-drag pan needs the
+         middle-click autoscroll suppressed. Neither affects the play
+         canvas, which has its own handlers. */
+      canvas.addEventListener("contextmenu", function(e){ e.preventDefault(); });
+      canvas.addEventListener("mousedown", function(e){ if (e.button === 1 || e.button === 2) e.preventDefault(); });
     }
     /* palette */
     (function buildPalette(){
@@ -48489,6 +48811,8 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
        exactly, no sale doc. In test mode nothing is spent: the creator is
        testing, so the button just says what a player would pay. */
     function buyUiPass52(gameId, passId){
+      /* .85 W1: maintenance lock — before any Coins move. */
+      if (typeof maintLock85 === "function" && maintLock85()){ toast("Blox is under maintenance right now — check back soon."); return; }
       if (!S.user){ toast("Log in or sign up to buy a game pass."); show("auth"); return; }
       var g = (P && P.game && gameIdOf(P.game) === gameId) ? P.game : { id: gameId, passes: [] };
       var ps = null;
@@ -48510,6 +48834,8 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
        player-made item so its creator gets the 70% payout, updateCoins,
        saveProfile). Already-owned just equips. Test mode spends nothing. */
     function buyUiItem52(itemId){
+      /* .85 W1: maintenance lock — before any Coins move. */
+      if (typeof maintLock85 === "function" && maintLock85()){ toast("Blox is under maintenance right now — check back soon."); return; }
       if (!S.user){ toast("Log in or sign up to buy shop items."); show("auth"); return; }
       var it = uiShopItem52(itemId);
       if (!it){ toast("That shop item no longer exists."); return; }
@@ -49109,6 +49435,10 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
     });
     $("btnPublish").addEventListener("click", function(){
       if (!E) return;
+      /* .85 W1: maintenance lock — no publishing (and no 100-Coin charge)
+         while locked. (A locked user cannot be in the editor at all — the
+         flip ejects them — so this only fires in the flip-then-click race.) */
+      if (typeof maintLock85 === "function" && maintLock85()){ toast("Blox is under maintenance right now — check back soon."); return; }
       /* .78 §9: publishing is owner-only — an editor's build edits already
          save as they work (through the restricted editor writer); this
          button must never charge an editor or flip the place's state. */
@@ -53430,6 +53760,9 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
     $("btnCreateComm").addEventListener("click", function(){
       var err = $("commErr"); err.textContent = "";
       if (!S.user){ err.textContent = "Log in first."; return; }
+      /* .85 W1: maintenance lock — no community creation (and no 100-Coin
+         charge) while locked. */
+      if (typeof maintLock85 === "function" && maintLock85()){ toast("Blox is under maintenance right now — check back soon."); return; }
       /* .78 §5 guest guard: BEFORE the name checks and the 100-Coin charge —
          a guest is never charged and nothing is created or changed. */
       if (S.user.guest){ toast("Sign in to create a community — guest accounts can't create groups, and you haven't been charged."); return; }
@@ -53696,6 +54029,8 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
     }
     function sendMessage(text){
       if (!OPEN_CHAT || !S.user || !text) return;
+      /* .85 W1: maintenance lock — no DMs while locked. */
+      if (typeof maintLock85 === "function" && maintLock85()){ toast("Blox is under maintenance right now — check back soon."); return; }
       text = filterChat78(text); /* .78 §11: mask before send — covers the bot branch and sendMessageWrite70 in one place; still sent, masked, never dropped */
       /* .78 §11: client-side rate limit — 1 / 2 s, 10 / 60 s. On a block
          the (masked) text goes back in the input, like the blocked70
@@ -53830,6 +54165,11 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
        Admin panel; everyone (signed in or browsing) sees the banners on the
        homepage, and the Blox Status page reads the same maintenance doc. */
     var SITE_MAINT = { active:false, message:"" }, SITE_ANN = { message:"" };
+    /* .85 W1: the maintenance lock — true iff maintenance is ON and the
+       signed-in user is NOT the owner. Guests (S.user == null) are locked:
+       isOwnerUid(null) is false, so there is no guest bypass. This is the
+       ONLY bypass test (the same isOwnerUid as the Admin gate). */
+    function maintLock85(){ return !!SITE_MAINT.active && !isOwnerUid(S.user && S.user.uid); }
     function renderStatusBanners(){
       var mb = $("maintBanner"), ab = $("announceBanner");
       if (mb){
@@ -53839,6 +54179,35 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       if (ab){
         ab.hidden = !SITE_ANN.message;
         if (SITE_ANN.message) $("announceBannerText").textContent = SITE_ANN.message;
+      }
+      /* .85 W1: the big lock overlay — shown to every locked non-owner on
+         every view EXCEPT auth (the owner must still be able to sign in,
+         and the owner never sees it at all). The auth view is detected
+         from the DOM because there is no S.view state (same
+         classList.contains("active") pattern as the window.onerror guard). */
+      var lk85 = $("maintLock85");
+      if (lk85){
+        var auth85 = $("view-auth");
+        var onAuth85 = !!(auth85 && auth85.classList.contains("active"));
+        var show85 = maintLock85() && !onAuth85;
+        lk85.style.display = show85 ? "flex" : "none";
+        if (show85){ var lm85 = $("maintLockMsg85"); if (lm85) lm85.textContent = SITE_MAINT.message || "Blox is under maintenance — check back soon!"; }
+      }
+      /* .85 W1: in-play / in-editor ejection — if the lock just became true
+         while a game or the editor is open, leave with the same cleanup
+         leavePlay/closeEditor already do on exit, then land on home with
+         the overlay up. P/E are nulled by the exit, so this cannot repeat;
+         the nested show("home") re-runs this function, but P and E are
+         null by then. P.from is forced to "home" first: leavePlay
+         otherwise routes back to the game page (P.from === "game") or the
+         editor. */
+      if (maintLock85() && (typeof P !== "undefined" && P)){
+        P.from = "home";
+        leavePlay();
+      }
+      if (maintLock85() && (typeof E !== "undefined" && E)){
+        closeEditor();
+        show("home");
       }
     }
     function startStatusListeners(){
