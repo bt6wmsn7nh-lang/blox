@@ -15502,6 +15502,13 @@ function reassignGuestTrades67(u){
       }
       return tryNext();
     }
+    function authTimeout84(ms, msg){
+      /* .84 HOTFIX #2 (RC1): the forced server profile read has no
+         client-side timeout — a stalled Firestore read hangs sign-in
+         30–60 s with no error. Race auth-path calls against this so a
+         stalled call rejects after ~12–15 s instead of hanging. */
+      return new Promise(function(_, reject){ setTimeout(function(){ reject(new Error(msg || "That took too long — check your connection and try again.")); }, ms); });
+    }
     function createProfileFor(fbUser, username){
       /* .26 NEVER RESET — see the profile-safety block above. A profile is
          created ONLY after the SERVER confirms this UID has no profile; a
@@ -15510,7 +15517,7 @@ function reassignGuestTrades67(u){
          loaded instead of created — creating over it was the Nov 30 bug. */
       if (CREATE_PROFILE_BUSY[fbUser.uid]) return CREATE_PROFILE_BUSY[fbUser.uid];
       var ref = FB.db.collection("profiles").doc(fbUser.uid);
-      var p = ref.get({ source: "server" }).then(function(doc){
+      var p = Promise.race([ref.get({ source: "server" }), authTimeout84(12000, "Your profile is taking too long to load — check your connection and try again.")]).then(function(doc){
         if (doc.exists) return userFromProfile(fbUser.uid, doc.data());
         var u = defaultLook(username);
         u.uid = fbUser.uid; u.email = fbUser.email || "";
@@ -15541,9 +15548,12 @@ function reassignGuestTrades67(u){
     }
     function waitForLogin70(){
       /* Poll for the navigation itself (loginAs sets S.user), not for the
-         sign-in promise — the profile read is the slow step. Called ONLY on
-         the success path (H7-3): a failed sign-in re-enables immediately
-         with the error instead of polling for a login that will never come. */
+         sign-in promise — the profile read is the slow step. Called as soon
+         as the Auth promise resolves (.84 HOTFIX #2, RC3: on sign-up this
+         used to run only after createProfileFor resolved, so a hung profile
+         create stranded the button forever). A failed Auth sign-in still
+         re-enables immediately with the error instead of polling for a
+         login that will never come. */
       var waited = 0;
       var iv = setInterval(function(){
         waited += 250;
@@ -15551,7 +15561,11 @@ function reassignGuestTrades67(u){
           clearInterval(iv);
           setAuthBusy70(false);
           if (!S.user && FB.ok && FB.auth && FB.auth.currentUser){
-            $("authErr").textContent = "Signed in, but your profile is taking a while to load — check your connection, then try again.";
+            /* .84 HOTFIX #2 (RC3): never overwrite a real error that the
+               submit-chain catch already showed (e.g. the 12 s profile
+               timeout) with this generic note — only fill an empty box. */
+            var ae70 = $("authErr");
+            if (ae70 && !ae70.textContent) ae70.textContent = "Signed in, but your profile is taking a while to load — check your connection, then try again.";
           }
         }
       }, 250);
@@ -15574,8 +15588,8 @@ function reassignGuestTrades67(u){
             if (taken){ setAuthBusy70(false); err.textContent = "That username is taken — try another."; return null; }
             PENDING_USERNAME = name;
             return FB.auth.createUserWithEmailAndPassword(email, pass)
-              .then(function(cred){ return createProfileFor(cred.user, name); })
-              .then(function(){ toast("Welcome to Blox, " + name + "! You got " + fmtCoins(startingCoins()) + " Coins and your own starter place — find it under Create."); waitForLogin70(); });
+              .then(function(cred){ waitForLogin70(); return createProfileFor(cred.user, name); })
+              .then(function(){ toast("Welcome to Blox, " + name + "! You got " + fmtCoins(startingCoins()) + " Coins and your own starter place — find it under Create."); });
           }).catch(function(ex){ setAuthBusy70(false); err.textContent = authErrText(ex); PENDING_USERNAME = null; });
         } else {
           FB.auth.signInWithEmailAndPassword(email, pass)
@@ -15801,9 +15815,9 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       var email = $("resetEmail").value.trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ msg.textContent = "Enter the email address for your account."; return; }
       msg.textContent = "Sending…";
-      FB.auth.sendPasswordResetEmail(email).then(function(){
-        msg.textContent = "✅ Email sent! Check your inbox for the reset link, set a new password, then come back and log in.";
-        toast("📧 Password reset email sent — check your inbox!");
+      Promise.race([FB.auth.sendPasswordResetEmail(email), authTimeout84(15000)]).then(function(){
+        msg.textContent = "If an account exists for that email, a reset link is on its way — check your inbox.";
+        toast("📧 If an account exists, a reset link is on its way.");
       }).catch(function(ex){
         if (ex && ex.code === "auth/user-not-found") msg.textContent = "There's no account with that email — check the address, or switch to Sign Up to make one.";
         else msg.textContent = authErrText(ex);
@@ -16863,9 +16877,9 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       var email = S.user.email || (FB.auth.currentUser && FB.auth.currentUser.email) || "";
       if (!email){ msg.textContent = "There's no email address on this account to send the reset link to."; return; }
       msg.textContent = "Sending…";
-      FB.auth.sendPasswordResetEmail(email).then(function(){
-        msg.textContent = "✅ Email sent! Check " + email + " for the reset link, set a new password, then log in with it.";
-        toast("📧 Password reset email sent — check your inbox!");
+      Promise.race([FB.auth.sendPasswordResetEmail(email), authTimeout84(15000)]).then(function(){
+        msg.textContent = "If an account exists for that email, a reset link is on its way — check " + email + " for the reset link, set a new password, then log in with it.";
+        toast("📧 If an account exists, a reset link is on its way.");
       }).catch(function(ex){
         msg.textContent = authErrText(ex);
       });
@@ -54587,8 +54601,8 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       if (!email){ ADM70.resetUid = e.uid; ADM70.resetMsg = "There's no email address on this account to send a reset link to."; ADM70.resetErr = true; renderAdmUsers70(); return; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ ADM70.resetUid = e.uid; ADM70.resetMsg = "That email address doesn't look right."; ADM70.resetErr = true; renderAdmUsers70(); return; }
       ADM70.resetUid = e.uid; ADM70.resetMsg = "Sending…"; ADM70.resetErr = false; renderAdmUsers70();
-      FB.auth.sendPasswordResetEmail(email).then(function(){
-        ADM70.resetUid = e.uid; ADM70.resetMsg = "✓ reset email sent"; ADM70.resetErr = false; renderAdmUsers70();
+      Promise.race([FB.auth.sendPasswordResetEmail(email), authTimeout84(15000)]).then(function(){
+        ADM70.resetUid = e.uid; ADM70.resetMsg = "✓ If an account exists, a reset link is on its way"; ADM70.resetErr = false; renderAdmUsers70();
         admLog78("user.password_reset_sent", e.uid, e.name || "", "user", "Password reset email sent"); /* .78 §11: logged on success only — this action has no Firestore write of its own */
       }).catch(function(ex){
         ADM70.resetUid = e.uid;
@@ -54780,7 +54794,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         /* .26: the existence check that decides "create a profile" must come
            from the SERVER — a cached read can report a real account as
            missing, and creating over it was the Nov 30 reset. */
-        ref.get({ source: "server" }).then(function(doc){
+        Promise.race([ref.get({ source: "server" }), authTimeout84(12000, "Your profile is taking too long to load — check your connection and try again.")]).then(function(doc){
           if (doc.exists){
             PENDING_USERNAME = null; /* .72 F7: the pending signup name is moot once a profile exists — clear it here so it can never leak into a later Google sign-up */
             /* existing account: load THE profile for this UID (never a
@@ -54823,7 +54837,11 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
              display only; saves stay blocked (PROFILE_FROM_CACHE) until a
              live server snapshot arrives, so a stale cache can never
              overwrite the real doc. */
-          if (bootDone) return;
+          /* .84 HOTFIX #2 (RC2): the old "if (bootDone) return;" gate made
+             this fallback dead for every real sign-in — bootDone is set true
+             on the first auth callback at boot and never reset, so a rejected
+             server read returned to the form silently. The cache fallback and
+             the "Couldn't load your profile" error below now always run. */
           ref.get({ source: "cache" }).then(function(cdoc){
             if (cdoc.exists){
               PROFILE_FROM_CACHE = true;
