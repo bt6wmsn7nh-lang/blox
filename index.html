@@ -1294,7 +1294,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.81</p>
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.82</p> <!-- .82 W1: version bump -->
         </div>
       </div>
     </section>
@@ -2197,7 +2197,7 @@
       <div id="notifyHost70"></div>
     </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.81</span></footer>
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.82</span></footer> <!-- .82 W1: version bump -->
     </div>
 
     <!-- ======================= EDITOR ======================= -->
@@ -2739,6 +2739,41 @@
             <div class="scoreboard" id="pizzaBoard"></div>
           </div>
           <div class="arena-msg" id="pizzaMsg" hidden></div>
+        </div>
+        <!-- .82 W1: Ragdoll HUD + panel (mirrors pizzaHud) — mode-switch buttons (data-rgmode), power bar (data-rgpower, digits 1–5), limp button (#ragdollLimpBtn, R). Wired in initRagdoll; W3 owns mode/power/limp behaviour, W6 owns the clock/event line. -->
+        <div id="ragdollHud" hidden>
+          <div class="egg-hud">
+            <div class="egg-stats">
+              <span>⭐ Points <b id="ragdollPoints">0</b></span>
+              <span>🏆 Score <b id="ragdollScore">0</b></span>
+              <span id="ragdollClock">🕗 Day 1, 8:00</span>
+              <span id="ragdollEvent"></span>
+            </div>
+            <div class="egg-stats">
+              <span>Mode <b id="ragdollMode">Sandbox</b></span>
+              <span>Power <b id="ragdollPower">Launch</b></span>
+              <span>Obby <b id="ragdollObby">0/10</b></span>
+            </div>
+            <div class="egg-btns">
+              <button class="btn btn-green sm" type="button" data-rgmode="sandbox">🧸 Sandbox</button>
+              <button class="btn sm" type="button" data-rgmode="powers">💥 Powers</button>
+              <button class="btn sm" type="button" data-rgmode="hangout">🎉 Hangout</button>
+            </div>
+            <div class="egg-btns">
+              <button class="btn btn-green sm" type="button" data-rgpower="0">🚀 Launch</button>
+              <button class="btn sm" type="button" data-rgpower="1">⚔️ Slice</button>
+              <button class="btn sm" type="button" data-rgpower="2">💥 Smash</button>
+              <button class="btn sm" type="button" data-rgpower="3">🦘 Super Jump</button>
+              <button class="btn sm" type="button" data-rgpower="4">🌌 Gravity Flip</button>
+            </div>
+            <div class="egg-btns">
+              <button class="btn sm" type="button" id="ragdollLimpBtn">🫠 Go Limp (R)</button>
+            </div>
+            <div class="dad-prompt" id="ragdollPrompt" hidden></div>
+            <div class="dad-jobs" id="ragdollPanel" hidden></div>
+            <div class="scoreboard" id="ragdollBoard"></div>
+          </div>
+          <div class="arena-msg" id="ragdollMsg" hidden></div>
         </div>
         <div class="chatbox" id="chatBox">
           <button class="chat-hide-btn" id="btnChatHide" type="button" aria-label="Hide chat">✕</button>
@@ -3362,7 +3397,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.81"; /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
+    window.BLOX_VERSION = "2026-11-30.82"; /* .82 W1: version bump */ /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
        .49 Dad fixes (from the .47 live play-test): the staircase is unmissable now (red-carpet steps, handrail, runner rug, glowing newel, floating STAIRS sign), the laundry doorway is widened to 2.8 with the washer + dryer facing it, and the camera raises over furniture / fades occluders / only hides the avatar inside-the-head close instead of filling the screen with wall.
        .49 99 Nights fixes: bot rescues are paced (player finds a site first, or one bot rescue per day from day 2), rescued children's tags say HOME SAFE, holding E by a pine chops it down (with the chop prompt + progress), chop power respects axe/class again, owls are repelled by firelight, and the 99 Nights byline reads BLOX on the card and the detail page alike.
        .49 Blade Ball fixes (from the .48 live play-test): the block window is widened and a block pressed while the ball closes in stays live until it arrives (deflect verified end-to-end), the Block READY pill is a real clickable button on desktop, a player elimination no longer ends the round — in Solo Practice the round ends there and the eliminated player returns to the lobby instead of auto-starting the next round; the winner is named in chat + banner with +10 Coins to the winning player/team.
@@ -4514,7 +4549,7 @@
     function allShirts(){ return SHIRTS.concat(customItems("shirt")); }
     function allPants(){ return PANTS.concat(customItems("pants")); }
     function allTshirts(){ return TSHIRTS.concat(customItems("tshirt")); }
-    function isBotName(name){ for (var i=0;i<BOT_DEFS.length;i++) if (BOT_DEFS[i].name === name) return true; return false; }
+    function isBotName(name){ for (var i=0;i<BOT_DEFS.length;i++) if (BOT_DEFS[i].name === name) return true; if (name === "dummy1" || name === "dummy2" || name === "dummy3" || name === "dummy4") return true; /* .82 W5: the 4 extra dummy meshes are bots too, never real player names */ return false; }
     function seedCustomItems(){
       if (SEED_ITEMS.length) return;
       /* .52: the four bot-made seed items (Kitty Heart Tee by maya, Sunset Stripes by leo, Mint Cap by zara, Starry Pants by tom) are deleted — the shop seeds with player-made items only now. SEED_ITEMS stays empty until a real player creates an item. */
@@ -6942,6 +6977,7 @@
     /* Plot expansion: +3, +3, +6, +6 plots from the 6 starters to 24. */
     var GARDEN_PLOT_COSTS = [250, 600, 1200, 2500];
     var GG = null; /* active garden session (also P.garden), like BB for Bloxburg */
+    var RG = null; /* .82 W1: active ragdoll session (also P.ragdoll), like GG for Garden */
     function defaultGarden(){
       var plots = [];
       for (var i = 0; i < 24; i++) plots.push({ crop:null, plantedAt:0, growAcc:0, mutation:null, watered:false, mature:false });
@@ -7736,7 +7772,8 @@
       { id:"99-nights", name:"99 Nights in the Forest", author:"BLOX", createdAt: Date.UTC(2026,11,1), updatedAt: Date.UTC(2026,11,1), build:build99Nights, plays:0, likes:342, goal:"Survive 99 nights — or rescue all four missing children!", mode:"nights", desc:"A co-op survival horror, Blox style! You and the practice bots are stranded in a dark forest with one campfire between you and the night. By day: chop pines, gather wood, food and scrap, hunt bunnies, craft axes, spears, traps and walls, and search the cave, the old cabin, the cultist camp and the mushroom clearing for the four missing children — Milo, Poppy, Finn and Wren. By night: keep the fire fed or The Deer — tall, antlered, red-eyed — comes out of the trees, with cultist raids, wolves and swooping owls behind it. Every child you bring home cuts 25 nights off the 99. Survive to night 99 or rescue all four to win +10 Coins… then keep playing past 99 if you dare. Pick your class: Hunter, Lumberjack or Medic. Based on the Roblox game by Grandma's Favourite Games." },
       { id:"growagarden", name:"Grow a Garden", author:"jeffloftin11", createdAt: Date.UTC(2026,11,1), updatedAt: Date.UTC(2026,11,1), build:buildGrowGarden, plays:0, likes:0, goal:"Grow a legendary garden — finish 5 quests to become Master Gardener!", mode:"garden", musicTheme:"calm", desc:"A cozy farming game, Blox style! Plant seeds in your own garden plots, water them, and watch them grow — rain, snow and rainbows can mutate your crops into Wet, Frozen, Golden or Rainbow versions worth up to 10x more. Sell your harvest for Sheckles, buy more plots, seeds, gear and pet eggs, hatch a Bunny, Cat or Dog to help you farm, and finish quests — plus a weekly seasonal event. Your crops keep growing while you are away, so come back to a ripe garden! Real players share the map: visit the stalls, chat, and show off your garden." },
       { id:"hush", name:"HUSH [Zombie Extraction]", author:"BLOX", createdAt: Date.UTC(2026,11,3), updatedAt: Date.UTC(2026,11,3), build:buildHush69, plays:0, likes:0, goal:"Loot the zone and extract before the 6:00 timer runs out!", mode:"hush", desc:"They are blind. They hunt by sound. Deploy solo or with a 3-bot squad into Stillwater, The Hollow or Kestrel Field on Normal, Hard or Nightmare — loot gold crates against a 6-minute timer and extract at the green flare. Crouch to move silent; sprinting, gunfire and cars draw every Listener in the street. Drive cars, run over infected, pull off silent knife takedowns, and keep your secure container safe — die, and your backpack is gone. Extract to win +10 Coins!" },
-      { id:"pizza-place", name:"Work at a Pizza Place", author:"BLOX", createdAt: Date.UTC(2026,11,4), updatedAt: Date.UTC(2026,11,4), build:buildPizzaPlace, plays:0, likes:0, goal:"Work all six jobs and buy the Pizza Palace!", mode:"pizza", musicTheme:"upbeat", desc:"The Roblox classic by Dued1 (2007/2008), Blox style! Team up at the Pizza Place: take orders at the counter, cook pizzas at the topping stations and ovens, box them up, and deliver them to houses 1–12 all over town to earn Tips. Restock supplies at the depot, drive the scooter, car or supplier truck, and spend your Tips on house upgrades — from your starter home all the way up to the Pizza Palace — plus furniture, gear and vehicles. Party on Party Island, poke around The Dump, and work your way to Employee of the Day. Buy the Pizza Palace to win +10 Coins!" }
+      { id:"pizza-place", name:"Work at a Pizza Place", author:"BLOX", createdAt: Date.UTC(2026,11,4), updatedAt: Date.UTC(2026,11,4), build:buildPizzaPlace, plays:0, likes:0, goal:"Work all six jobs and buy the Pizza Palace!", mode:"pizza", musicTheme:"upbeat", desc:"The Roblox classic by Dued1 (2007/2008), Blox style! Team up at the Pizza Place: take orders at the counter, cook pizzas at the topping stations and ovens, box them up, and deliver them to houses 1–12 all over town to earn Tips. Restock supplies at the depot, drive the scooter, car or supplier truck, and spend your Tips on house upgrades — from your starter home all the way up to the Pizza Palace — plus furniture, gear and vehicles. Party on Party Island, poke around The Dump, and work your way to Employee of the Day. Buy the Pizza Palace to win +10 Coins!" },
+      { id:"ragdoll", name:"Ragdoll", author:"BLOX", createdAt: Date.UTC(2026,11,4), updatedAt: Date.UTC(2026,11,4), build:buildRagdoll, plays:0, likes:0, goal:"Go limp, launch ragdolls, and master all three modes!", mode:"ragdoll", musicTheme:"upbeat", desc:"Go limp and tumble through three ways to play in one game! In Sandbox, flop around the yard, bonk toy dummies, smash crates and launch yourself off pads. In Powers, unlock five silly abilities — Launch, Slice, Smash, Super Jump and Gravity Flip — and rack up Points by tossing dummies into traps. In Hangout, chill at the plaza, emote with the bots and climb the 10-stage obby to win +10 Coins!" } /* .82 W1: Ragdoll joins as the 23rd built-in game */
     ];
         /* .26: the 50 games added in .25 were deleted at Jeffery's request
        (Nov 30, 2026) — their defs, maps, card art, passes, badges and
@@ -7746,7 +7783,8 @@
        .48: Blade Ball joins as the 19th built-in game.
        .52: Grow a Garden joins as the 20th built-in game.
        .69: HUSH [Zombie Extraction] joins as the 21st built-in game.
-       .81: Work at a Pizza Place joins as the 22nd built-in game. */
+       .81: Work at a Pizza Place joins as the 22nd built-in game.
+       .82: Ragdoll joins as the 23rd built-in game. */
     /* .69 W0: HUSH [Zombie Extraction] — ported from the standalone build
        (~/workspace/your_files/hush-zombie-extraction/hush-zombie-extraction.html).
        EVERYTHING lives under HUSH69 (one IIFE, one top-level var) so no HUSH
@@ -10855,6 +10893,9 @@
         recordLastPlayed62(game.id);
         recordWeeklyPlay77(game.id); /* .77 W2: dated play event for Popular This Week */
         var playsNow = gameStat(game.id, "plays", 1);
+        /* .82 W0-C P5: same cache lift as the startPlay tail — HUSH books its own launch, so this path needs its own invalidation (see P5b above). */
+        if (PLATFORM77_CACHE.total) PLATFORM77_CACHE.total[game.id] = Math.max(PLATFORM77_CACHE.total[game.id] || 0, playsNow);
+        if (typeof paintCardCounts77 === "function") paintCardCounts77();
         if (!GAME_BADGES[game.id]) earnBadge(game.id, "first-play");
         if (playsNow >= 3 && !GAME_BADGES[game.id]) earnBadge(game.id, "regular");
       }
@@ -11048,6 +11089,12 @@
         '<circle cx="216" cy="144" r="9" fill="#17181d"/><circle cx="262" cy="144" r="9" fill="#17181d"/>' +
         '<rect x="24" y="112" width="7" height="40" fill="#7a4a21"/><circle cx="27" cy="98" r="20" fill="#3f9e4d"/></svg>';
       if (kind==="hush") return '<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">' + sky + '<rect y="140" width="320" height="60" fill="#1a2416"/><circle cx="258" cy="52" r="26" fill="#7bc47a" opacity="0.85"/><circle cx="258" cy="52" r="14" fill="#c9f5c2"/><rect x="40" y="150" width="26" height="26" fill="#e8b33a"/><rect x="76" y="158" width="22" height="18" fill="#e8b33a"/><rect x="180" y="152" width="24" height="24" fill="#e8b33a"/><circle cx="120" cy="120" r="10" fill="#e8b33a"/><circle cx="200" cy="100" r="12" fill="#c0392b"/><circle cx="90" cy="80" r="11" fill="#6b7c4f"/><rect x="20" y="170" width="280" height="6" fill="#2e3626"/></svg>';
+      if (kind==="ragdoll") return '<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">' + sky + /* .82 W1: three-zone yard — green Sandbox, orange Powers arena, pink Hangout plaza; a yellow launch pad, a limp figure flopped flat, and a smashable tower stack */
+        '<rect y="140" width="320" height="60" fill="#7ec850"/><rect x="107" y="140" width="106" height="60" fill="#e8a33d"/><rect x="213" y="140" width="107" height="60" fill="#f2a7c3"/>' +
+        '<rect x="28" y="152" width="46" height="8" rx="4" fill="#f5b301"/><rect x="38" y="144" width="26" height="8" rx="4" fill="#ffd34d"/><polygon points="51,128 43,142 59,142" fill="#ffd34d"/>' +
+        '<g transform="rotate(78 250 168)"><rect x="232" y="162" width="26" height="12" rx="3" fill="#0b7fd4"/><circle cx="262" cy="168" r="7" fill="#23252b"/><rect x="230" y="160" width="8" height="5" fill="#3f9e4d"/></g>' +
+        '<rect x="276" y="118" width="14" height="14" fill="#e8dcc3"/><rect x="276" y="132" width="14" height="14" fill="#c9a86a"/><rect x="276" y="146" width="14" height="14" fill="#e8dcc3"/><rect x="276" y="160" width="14" height="14" fill="#c9a86a"/>' +
+        '<circle cx="150" cy="150" r="9" fill="#e5484d"/><rect x="146" y="158" width="8" height="14" fill="#23252b"/></svg>';
       return '<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">' + sky +
         '<rect y="140" width="320" height="60" fill="#7ec850"/><rect x="120" y="84" width="80" height="58" fill="#e8dcc3"/><rect x="108" y="70" width="104" height="16" fill="#93272d"/><rect x="150" y="106" width="20" height="36" fill="#7a4a21"/></svg>';
     }
@@ -11103,7 +11150,7 @@
         lastDailyDay:"", dailyStreak:0, lastClaim66:"", /* .62 W3: daily visit streak; .66 W1: lastClaim66 is the last UTC claim date ("YYYY-MM-DD", "" = never claimed) */
         following:[], /* .52 A2: UIDs I follow — followers are DERIVED (fetchFollowers52), not stored */
         inventory48:["inv-knife","inv-axe"], hotbar48:["combat_knife","battle_axe"],
-        stealEgg: defaultStealEgg(), bloxburg: defaultBloxburg(), garden: defaultGarden(), pizza: defaultPizza(), playing:null, sfxOn:true, musicOn:true, toolbox:[],
+        stealEgg: defaultStealEgg(), bloxburg: defaultBloxburg(), garden: defaultGarden(), pizza: defaultPizza(), ragdoll: defaultRagdoll(), /* .82 W7 */ playing:null, sfxOn:true, musicOn:true, toolbox:[],
         bio:"", msgFrom:"everyone", friendReqFrom:"everyone", theme70:"light",
         lang78:"en", textSize78:"normal", reduceMotion78:false, highContrast78:false, /* .78 §14: UI language + accessibility prefs */
         notifPrefs70:{ friendRequests:true, tradeOffers:true, dailyReward:true, events:true, achievements:true }
@@ -11343,6 +11390,23 @@
       Object.keys(dpz.stock).forEach(function(k){ if (typeof pza.stock[k] !== "number" || pza.stock[k] < 0) pza.stock[k] = 0; });
       if (typeof pza.day !== "number" || pza.day < 1) pza.day = 1;
       if (typeof pza.clock !== "number" || pza.clock < 0 || pza.clock >= 24) pza.clock = 8;
+      /* Ragdoll save state (.82 W7): Points / powers / obby best / counters /
+         last mode — same pattern as Pizza Place */
+      if (!u.ragdoll || typeof u.ragdoll !== "object") u.ragdoll = defaultRagdoll();
+      var rgd = u.ragdoll, drg = defaultRagdoll();
+      if (typeof rgd.points !== "number" || rgd.points < 0) rgd.points = 0;
+      if (typeof rgd.lifetime !== "number" || rgd.lifetime < 0) rgd.lifetime = 0;
+      if (!Array.isArray(rgd.powers)) rgd.powers = drg.powers.slice();
+      rgd.powers = rgd.powers.filter(function(pw){ return typeof pw === "string"; });
+      rgd.powers = rgd.powers.filter(function(pw, i){ return rgd.powers.indexOf(pw) === i; });
+      if (rgd.powers.indexOf("launch") < 0) rgd.powers.unshift("launch"); /* .82 W7: launch is the starter power — always unlocked, never lost */
+      if (typeof rgd.obbyBest !== "number" || rgd.obbyBest < 0) rgd.obbyBest = 0;
+      if (typeof rgd.obbyDone !== "boolean") rgd.obbyDone = false;
+      if (typeof rgd.tosses !== "number" || rgd.tosses < 0) rgd.tosses = 0;
+      if (typeof rgd.smashes !== "number" || rgd.smashes < 0) rgd.smashes = 0;
+      if (typeof rgd.launches !== "number" || rgd.launches < 0) rgd.launches = 0;
+      if (typeof rgd.limpTime !== "number" || rgd.limpTime < 0) rgd.limpTime = 0;
+      if (rgd.mode !== "sandbox" && rgd.mode !== "powers" && rgd.mode !== "hangout") rgd.mode = "sandbox";
       /* Grow a Garden save state (.52): Sheckles / plots / seeds / gear /
          pets / basket / quests / plot crops — same pattern as Bloxburg */
       if (!u.garden || typeof u.garden !== "object") u.garden = defaultGarden();
@@ -11455,7 +11519,7 @@
         limitedSalesCredited67: Array.isArray(u.limitedSalesCredited67) ? u.limitedSalesCredited67.slice(-100) : [], /* .67 W3: credited resale-sale ids (mirrors creditedSales slice(-100)) */
         devSalesCredited68: Array.isArray(u.devSalesCredited68) ? u.devSalesCredited68.slice(-100) : [], /* .68 W2: credited dev-sale ids (mirrors limitedSalesCredited67 slice(-100)) */
         following: (u.following || []).slice(0, 1000), /* .52 A2: followers NOT persisted — derived via fetchFollowers52 */
-        stealEgg: u.stealEgg || null, bloxburg: u.bloxburg || null, garden: u.garden || null, pizza: u.pizza || null, hush69: u.hush69 || null, sfxOn: u.sfxOn !== false, musicOn: u.musicOn !== false, /* .70 W3: musicOn was never persisted — the toggle reset to On on every reload */
+        stealEgg: u.stealEgg || null, bloxburg: u.bloxburg || null, garden: u.garden || null, pizza: u.pizza || null, ragdoll: u.ragdoll || null, /* .82 W7 */ hush69: u.hush69 || null, sfxOn: u.sfxOn !== false, musicOn: u.musicOn !== false, /* .70 W3: musicOn was never persisted — the toggle reset to On on every reload */
         bio: typeof u.bio === "string" ? u.bio.slice(0, 140) : "", msgFrom: u.msgFrom || "everyone", friendReqFrom: u.friendReqFrom || "everyone", theme70: u.theme70 || "light",
         lang78: u.lang78 === "es" ? "es" : "en", textSize78: u.textSize78 === "large" ? "large" : "normal", reduceMotion78: !!u.reduceMotion78, highContrast78: !!u.highContrast78, /* .78 §14 */
         notifPrefs70: u.notifPrefs70 || { friendRequests:true, tradeOffers:true, dailyReward:true, events:true, achievements:true },
@@ -11540,6 +11604,7 @@
       if (data.bloxburg && typeof data.bloxburg === "object") u.bloxburg = data.bloxburg;
       if (data.garden && typeof data.garden === "object") u.garden = data.garden;
       if (data.pizza && typeof data.pizza === "object") u.pizza = data.pizza; /* .81 W7 */
+      if (data.ragdoll && typeof data.ragdoll === "object") u.ragdoll = data.ragdoll; /* .82 W7 */
       if (data.hush69 && typeof data.hush69 === "object") u.hush69 = data.hush69;
       if (Array.isArray(data.toolbox)) u.toolbox = data.toolbox;
       if (typeof data.sfxOn === "boolean") u.sfxOn = data.sfxOn;
@@ -14075,6 +14140,10 @@ function planTradeApply67(t, meIsSender){
   if ((S.user.coins || 0) < giveCoins) return { ok: false, reason: "You no longer hold the Coins this trade needs from you." };
   for (var i = 0; i < getItems.length; i++){
     if (!tradeCatalog67(getItems[i])) return { ok: false, reason: "One item in this trade (“" + getItems[i] + "”) can't be identified anymore, so the trade can't complete safely." };
+  }
+  /* .82 W0-C P4: owned lists are sets — tradeAddItems67 drops a second copy while tradeRemoveItems67 splices the sender's, so an already-owned getItem would be destroyed and paid for. Reject before anything moves (applyTradeSide67 toasts the reason with "Nothing moved."). */
+  for (var i = 0; i < getItems.length; i++){
+    if (tradeOwns67(S.user, [getItems[i]])) return { ok: false, reason: "You already own " + tradeItemName67(getItems[i]) + " — it can't be traded to you twice." };
   }
   return { ok: true, giveItems: giveItems, giveCoins: giveCoins, getItems: getItems, getCoins: getCoins };
 }
@@ -17467,6 +17536,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
         mergeHush69(u, g, opts71);
         u.garden = gardenMerge(u.garden, g.garden); /* .52: Sheckles keep the best, seeds add, gear/pets union, fuller garden wins */
         u.pizza = pizzaMerge(u.pizza, g.pizza); /* .81 W7: best Tips, union of owned house/furniture/vehicles/gear, max of counters — never mints (see pizzaMerge) */
+        u.ragdoll = ragdollMerge(u.ragdoll, g.ragdoll); /* .82 W7: best Points, union of unlocked powers, max of counters, faster obby best — never mints (see ragdollMerge) */
       } catch(e){}
       /* .29: a merged save can carry passes for the 50 deleted games (the
          union above re-adds them) — they come off again here, before
@@ -18229,6 +18299,14 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
         { id:"palace-owner", icon:"🏰", name:"Palace Owner", desc:"Buy the Pizza Palace and beat Work at a Pizza Place." },
         { id:"supplier-pro", icon:"🚚", name:"Supplier Pro", desc:"Complete 10 supply restock runs." },
         { id:"generous-manager", icon:"⭐", name:"Generous Manager", desc:"Award 5 bonuses as Manager." }
+      ],
+      "ragdoll": [ /* .82 W4: Ragdoll badges — First Toss / 50 Tosses / Tower Toppler (24 tower blocks in ONE Powers session) / Power Collector (all 5 powers) / Obby Finisher (the win) / Limp Legend (60 s limp total). */
+        { id:"first-toss", icon:"🎯", name:"First Toss", desc:"Toss a dummy or NPC into a trap or pit for the first time." },
+        { id:"tosses-50", icon:"🎯", name:"50 Tosses", desc:"Toss 50 dummies or NPCs into traps or pits." },
+        { id:"tower-toppler", icon:"🗼", name:"Tower Toppler", desc:"Break 24 tower blocks in a single Powers session." },
+        { id:"power-collector", icon:"⚡", name:"Power Collector", desc:"Unlock all 5 powers." },
+        { id:"obby-finisher", icon:"🏁", name:"Obby Finisher", desc:"Complete the Hangout obby and beat Ragdoll." },
+        { id:"limp-legend", icon:"🫠", name:"Limp Legend", desc:"Stay limp for 60 seconds in total." }
       ]
     };
         /* .26: the .25 games' badges were deleted with the games. */
@@ -18631,7 +18709,8 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       "99-nights": "By day: chop wood, gather food, craft gear and rescue the four missing children. By night: keep the campfire fed or The Deer comes out. Survive to night 99 or rescue all four to win. Pick a class first.",
       "growagarden": "Plant seeds in your plots, water them, and sell the harvest for Sheckles. Rain, snow and rainbows can mutate crops worth up to 10x. Finish 5 quests to become Master Gardener.",
       "hush": "Loot gold crates and extract at the green flare before the 6:00 timer runs out. The infected are blind and hunt by sound — crouch to move silent. E loots and enters cars, V knife, Q medkit, C crouch. Die and your backpack is gone.",
-      "pizza-place": "Pick a job in the Jobs tab — Cashier takes orders at the counter (E), Cook adds toppings then bakes in the ovens (E), Boxer boxes finished pizzas (E), Delivery drives a boxed pizza to its numbered house (E at the door), Supplier hauls supply boxes from the depot, Manager awards bonuses. Press E within 3.5 studs at every station. Tips buy house upgrades, furniture, gear and vehicles. Buy the Pizza Palace to win."
+      "pizza-place": "Pick a job in the Jobs tab — Cashier takes orders at the counter (E), Cook adds toppings then bakes in the ovens (E), Boxer boxes finished pizzas (E), Delivery drives a boxed pizza to its numbered house (E at the door), Supplier hauls supply boxes from the depot, Manager awards bonuses. Press E within 3.5 studs at every station. Tips buy house upgrades, furniture, gear and vehicles. Buy the Pizza Palace to win.",
+      "ragdoll": "Press R (or the Go Limp button) to flop limp — while limp you cannot walk, so press R again to get back up after a short get-up. Digits 1–5 pick a power, Q fires it; buy powers at the shrine in the Powers arena with Points. Launch pads bounce you sky-high, hammers knock you flying, and pits send you back to spawn. In Hangout, climb all 10 obby stages to win +10 Coins. Dummies are bots — hit them all you like, they get back up!" /* .82 W1 */
     };
     var GENERIC_HOWTO78 = "Move with WASD, jump with Space, and look around with the mouse — the arrow keys turn the camera too. Grab coins for +5 Coins each and reach the finish pad to win +10 Coins. This game's creator hasn't written their own how-to yet, so hit Play and explore!";
     function howtoFor78(game){
@@ -18650,7 +18729,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       body.textContent = txt || "";
     }
     /* ---- BLOX Originals ---- */
-    var ORIGINALS78 = ["lava-leap", "coin-rush", "hangout-plaza", "rainbow-tower", "arena", "20-stage-obby", "super-hero-tycoon", "blox-quest-rpg", "impress-dad", "hush"];
+    var ORIGINALS78 = ["lava-leap", "coin-rush", "hangout-plaza", "rainbow-tower", "arena", "20-stage-obby", "super-hero-tycoon", "blox-quest-rpg", "impress-dad", "hush", "ragdoll"]; /* .82 W1: Ragdoll is a BLOX Original */
     var ORIGINALS_GREY78 = ["murder-mystery", "natural-disaster", "steal-egg"];
     BUILTIN_GAMES.forEach(function(g){ if (ORIGINALS78.indexOf(g.id) >= 0) g.original = true; });
     function originalsList78(){
@@ -18714,7 +18793,8 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       "bladeball": { first: "Added to Blox: Classic, team modes and Solo Practice." },
       "99-nights": { first: "Added to Blox." },
       "growagarden": { first: "Added to Blox." },
-      "hush": { first: "Added to Blox.", extra: [ { note: "Raid, trader and loot fixes.", kind: "update" } ] }
+      "hush": { first: "Added to Blox.", extra: [ { note: "Raid, trader and loot fixes.", kind: "update" } ] },
+      "ragdoll": { first: "Added to Blox." } /* .82 W1 */
     };
     function versionsFor78(game){
       if (game && Array.isArray(game.versions78) && game.versions78.length) return game.versions78;
@@ -18918,6 +18998,14 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
         var hu = S.user.hush69 || (typeof HUSH69 !== "undefined" && HUSH69 && typeof HUSH69.getState === "function" ? HUSH69.getState() : {});
         if (badgeId === "first-extract") return capped(hu.extracts, 1);
         if (badgeId === "ghost") return capped(hu.extracts, 3);
+      }
+      if (gid === "ragdoll"){ /* .82 W4: ragdoll badge bars — all from stored counters, never invented. Tower Toppler has NO bar: it needs 24 blocks in ONE Powers session (RG.towerBlocks, session-only), so a lifetime bar would lie. */
+        var rg78 = S.user.ragdoll || {};
+        if (badgeId === "first-toss") return fromStats("tosses", 1);
+        if (badgeId === "tosses-50") return fromStats("tosses", 50);
+        if (badgeId === "limp-legend") return capped(rg78.limpTime, 60);
+        if (badgeId === "power-collector") return capped((rg78.powers || []).length, 5);
+        if (badgeId === "obby-finisher") return capped(rg78.obbyDone ? 1 : 0, 1);
       }
       return null;
     }
@@ -20343,8 +20431,9 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
     }
     function publicPlaysTotal77(game){
       var gid = gameIdOf(game);
-      if (PLATFORM77_CACHE.at && PLATFORM77_CACHE.total[gid]) return PLATFORM77_CACHE.total[gid];
-      return publicPlays67(game);
+      var mine82 = publicPlays67(game); /* .82 W0-C P5: live floor — max(game.plays, my playsOf62). A cached platform total can never be below my own plays, so a stale 5-min scan must not under-report it. */
+      if (PLATFORM77_CACHE.at && PLATFORM77_CACHE.total[gid]) return Math.max(PLATFORM77_CACHE.total[gid], mine82);
+      return mine82;
     }
     function byWeek77(a, b){
       var d = weekScore77(gameIdOf(b)) - weekScore77(gameIdOf(a));
@@ -24496,9 +24585,10 @@ function renderDevMarketPage69(){
       if (P && !P.paused && P.blade) bladeBlock(); /* .48: E blocks in Blade Ball */
       if (P && P.dad){ P.dad.actHeld = true; P.dad.actTap46 = true; } /* .45: the touch E button works a Dad job station while held; .46: a tap also flips the work toggle in updateDad */
       if (P && P.nights){ P.nights.actHeld = true; P.nights.actTap = true; } /* .47: same Dad pattern in 99 Nights — hold to feed/free, a tap toggles */
+if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A P2: the missing pizza branch — pointerdown (mouse / cloud browser) never set it, so mouse E never reached pzUpdateJobs; the touchstart handler already does this */
     });
     ["pointerup","pointerleave","pointercancel"].forEach(function(ev){
-      $("btnAct").addEventListener(ev, function(){ keys["KeyE"] = false; if (P && P.dad) P.dad.actHeld = false; if (P && P.nights) P.nights.actHeld = false; });
+      $("btnAct").addEventListener(ev, function(){ keys["KeyE"] = false; if (P && P.dad) P.dad.actHeld = false; if (P && P.nights) P.nights.actHeld = false; if (P && P.pizza) P.pizza.actHeld = false; }); /* .82 W0-A P2: clear the pizza hold flag on release — pairs with the P2b pointerdown branch, so a mouse hold cannot stick eDown true */
     });
     /* .47: 99 Nights class picker + crafting buttons (one delegated listener) */
     $("nightsHud").addEventListener("click", function(e){
@@ -24535,8 +24625,8 @@ function renderDevMarketPage69(){
     bindTouchHold48($("btnJump"), function(){ keys["Space"] = true; }, function(){ keys["Space"] = false; });
     bindTouchHold48($("btnSprint"), function(){ keys["ShiftLeft"] = true; }, function(){ keys["ShiftLeft"] = false; });
     bindTouchHold48($("btnAct"),
-      function(){ keys["KeyE"] = true; if (P && !P.paused && P.blade) bladeBlock(); if (P && P.dad){ P.dad.actHeld = true; P.dad.actTap46 = true; } if (P && P.nights){ P.nights.actHeld = true; P.nights.actTap = true; } if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } },
-      function(){ keys["KeyE"] = false; if (P && P.dad) P.dad.actHeld = false; if (P && P.nights) P.nights.actHeld = false; if (P && P.pizza) P.pizza.actHeld = false; });
+      function(){ keys["KeyE"] = true; if (P && !P.paused && P.blade) bladeBlock(); if (P && P.dad){ P.dad.actHeld = true; P.dad.actTap46 = true; } if (P && P.nights){ P.nights.actHeld = true; P.nights.actTap = true; } if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } if (P && P.ragdoll){ P.ragdoll.actHeld = true; P.ragdoll.actTap = true; } }, /* .82 W3: touch E also latches the ragdoll pair */
+      function(){ keys["KeyE"] = false; if (P && P.dad) P.dad.actHeld = false; if (P && P.nights) P.nights.actHeld = false; if (P && P.pizza) P.pizza.actHeld = false; if (P && P.ragdoll) P.ragdoll.actHeld = false; }); /* .82 W3: touch E release clears the ragdoll hold */
     bindTouchHold48($("btnGear"), function(){ if (P && !P.paused) useGear(); }, function(){});
     bindTouchHold48($("btnShoot"), function(){ if (P && P.arena && !P.paused){ P.arena.firing = true; if (P.arena.cool <= 0) tryShoot(); } }, function(){ if (P && P.arena) P.arena.firing = false; });
     bindTouchHold48($("btnAttack"), function(){ if (P && P.mm && !P.paused){ P.mm.firing = true; mmAttack(); } }, function(){ if (P && P.mm) P.mm.firing = false; });
@@ -28641,7 +28731,7 @@ function renderDevMarketPage69(){
         armLX:0, armLZ:0.06, armRX:0, armRZ:-0.06, legLX:0, legLZ:0, legRX:0, legRZ:0,
         bob:0, lean:0, tilt:0, spinYaw:0, headTilt:0, headYaw:0, lie:0, headPitch:0, headDip:0,
         idleVar:null, idleVarT:0, idleVarDur:0, idleNext:3.5, zzz:null,
-        blinkNext: 2 + Math.random() * 4, blinkT: 0, prevState: null, transT: 0 };
+        blinkNext: 2 + Math.random() * 4, blinkT: 0, prevState: null, transT: 0, limpT: 0 }; /* .82 W3: timed limp (set by limpAvatar) — counts down in updateAvatarAnim */
       return ud.anim;
     }
     function startEmote(grp, name){
@@ -28661,6 +28751,437 @@ function renderDevMarketPage69(){
       if (!grp) return;
       getAnim(grp).flinchT = 0.28;
     }
+    /* ================= .82 W3: modes + limp + obby =================
+       The limp effect is animation + velocity state only — there is no
+       physics engine. A limp avatar is posed by the "limp" state in
+       updateAvatarAnim (W3-5/W3-6 below) while a decaying velocity on the
+       session (RG.kvx/RG.kvz, per-bot b.rgKvx/b.rgKvz) carries the tumble.
+       Limp NEVER touches P.dying37, death fns, the mx/mz movement lines,
+       or the camera pitch band. While limp, movement input is ignored by
+       clearing the movement keys in updateRagdoll (the tick runs after
+       the frame's movement, so the next frame sees no input) — the
+       shared movement math is never edited. A limp avatar that rolls
+       into a pit still falls and respawns via the existing P.py < -25
+       rule; doRespawn clears the limp state (W3-16). Cross-worker fns
+       (ragdollFirePower82, ragdollAddPoints82, ragdollTickPowers82,
+       ragdollTickEvents82, ragdollTickBots82, ragdollHitBot82,
+       ragdollScoreToss82, ragdollClaimObbyWin82, ragdollOpenShrine82,
+       ragdollSave) are all typeof-guarded; refreshRagdollHud82 is
+       defined here for W4 to call. This patch works
+       standalone and lights up fully once W1/W4/W5/W6 land. */
+    function limpAvatar(grp, dur){
+      /* .82 W3: one-shot limp setter — the flinchAvatar template (sets the
+         anim state + a timer). NOT an emote: emotes are cancelled on move,
+         limp is not. */
+      if (!grp) return;
+      var a = getAnim(grp);
+      a.emote = null; a.emoteT = 0;
+      a.limpT = dur || 1.5;
+    }
+    function ragdollGivePoints82(n, reason){
+      /* .82 W3: Points choke point — W4's ragdollAddPoints82 owns the
+         balance when present; the fallback keeps the session score alive
+         standalone (RG.score / RG.points only, no profile writes). */
+      if (!P || !P.ragdoll || !n) return;
+      var RG = P.ragdoll;
+      if (typeof ragdollAddPoints82 === "function"){ try { ragdollAddPoints82(n, reason); return; } catch(e){} }
+      RG.score = (RG.score || 0) + n;
+      RG.points = (RG.points || 0) + n;
+      if (typeof refreshRagdollHud82 === "function"){ try { refreshRagdollHud82(); } catch(e){} }
+    }
+    function refreshRagdollHud(){ /* .82 FIX82 F3: W4 calls this plain name (4 sites); W3 defined only refreshRagdollHud82 — alias so power buys/fires refresh the HUD. */ if (typeof refreshRagdollHud82 === "function") refreshRagdollHud82(); }
+    function ragdollSelectPower(n){
+      /* .82 W3: 1-BASED power select (digits 1-5 and W1's HUD power-bar
+         buttons both call ragdollSelectPower(i + 1)). Sets RG.sel = n - 1
+         clamped 0-4 and highlights the matching button in #ragdollHud. */
+      if (!P || !P.ragdoll) return;
+      var RG = P.ragdoll;
+      RG.sel = Math.max(0, Math.min(4, (parseInt(n, 10) || 1) - 1));
+      try {
+        var hud = document.getElementById("ragdollHud");
+        if (hud){
+          var btns = hud.querySelectorAll("[data-ragdoll-power], [data-rgpower]"); /* .82 FIX82 F11: the HUD uses data-rgpower (W1) — W3 queried only data-ragdoll-power, so digit-select never highlighted. */
+          for (var i = 0; i < btns.length; i++){
+            var raw82 = btns[i].getAttribute("data-ragdoll-power") || btns[i].getAttribute("data-rgpower"); var num82 = parseInt(raw82, 10); var on = btns[i].getAttribute("data-ragdoll-power") ? (num82 === RG.sel + 1) : (isNaN(num82) ? (i === RG.sel) : (num82 === RG.sel)); /* .82 FIX82 F17: the highlight compared every button to sel+1, but the HUD's data-rgpower values are 0-based (0-4, static HTML + the click handler's RG.sel = i) — selecting power 3 lit up button 4. data-rgpower compares to sel; data-ragdoll-power (W3's 1-based convention) still compares to sel+1. */
+            if (btns[i].classList){ btns[i].classList.toggle("sel", on); btns[i].classList.toggle("active", on); }
+            btns[i].setAttribute("aria-pressed", on ? "true" : "false");
+          }
+        }
+      } catch(e){}
+      if (typeof refreshRagdollHud82 === "function"){ try { refreshRagdollHud82(); } catch(e){} }
+    }
+    function ragdollSelectPower82(n){ ragdollSelectPower(n); } /* .82 W3: alias — same 1-based select, for callers using the 82-suffixed name */
+    function ragdollToggle(){
+      /* .82 W3: R / button / touch toggle. Standing up takes a short
+         0.6 s get-up (RG.getUpT); limp stays true until the timer ends in
+         updateRagdoll, so the pose holds through the get-up. A forced
+         limp (hammer, RG.forceLimpT) cannot be cancelled early. Cancels
+         any emote. Does nothing outside a session. */
+      if (!P || !P.ragdoll) return;
+      var RG = P.ragdoll;
+      if ((RG.forceLimpT || 0) > 0) return;
+      if ((RG.getUpT || 0) > 0) return;
+      if (RG.limp){ RG.getUpT = 0.6; }
+      else {
+        RG.limp = true;
+        if (P.playerMesh){ var a = getAnim(P.playerMesh); a.emote = null; a.emoteT = 0; }
+      }
+    }
+    function ragdollKnockback82(kx, kz){
+      /* .82 W3: player knockback into the decaying session velocity — the
+         tick applies it to P.px/P.pz, never the movement math. Getting hit
+         while limp sends you flying further (chaos multiplier x1.5). */
+      if (!P || !P.ragdoll) return;
+      var RG = P.ragdoll, m = RG.limp ? 1.5 : 1;
+      RG.kvx = (RG.kvx || 0) + kx * m;
+      RG.kvz = (RG.kvz || 0) + kz * m;
+    }
+    function ragdollHitDummy82(b, fromX, fromZ, power){
+      /* .82 W3: dummy/NPC hit — the gearHitBot shape, bigger: flash +
+         sound + flinch + limp + tumble. Routes through W5's
+         ragdollHitBot82(b, dur, kx, kz) when present (it owns the flinch
+         + limp flags + knockback slide); the fallback below is the same
+         shape, used only if W5's entry is absent. Dummies never die and
+         never pay Coins — Points only, awarded by the caller. */
+      if (!b || b.dead || !P || !P.ragdoll) return;
+      var dx = b.x - fromX, dz = b.z - fromZ, d = Math.hypot(dx, dz) || 1;
+      var kx = dx / d * (power || 9), kz = dz / d * (power || 9);
+      if (typeof ragdollHitBot82 === "function"){ try { ragdollHitBot82(b, 4, kx, kz); return; } catch(e){} }
+      spawnHitFx(b.x, (b.y || 0) + 1.3, b.z, 0xffe08a, true);
+      sfx(980, 0.08, "sine", 0.06);
+      if (b.mesh){ flinchAvatar(b.mesh); limpAvatar(b.mesh, 4); }
+      b.ragdollLimp = true; b.ragdollLimpT = 4;
+      b.rgKvx = (b.rgKvx || 0) + kx; b.rgKvz = (b.rgKvz || 0) + kz;
+      if (b.tx != null){ b.tx = b.x; b.tz = b.z; }
+    }
+    function ragdollTowerBlocks82(){
+      /* .82 W3/W4: tower-block list — W1's contract field is RG.tower;
+         this patch's own name is RG.towerBlocks. Accept either; the
+         coordinator reconciles the alias at chain time. */
+      if (!P || !P.ragdoll) return [];
+      var RG = P.ragdoll;
+      /* an empty array is truthy, so plain || would never reach RG.tower */
+      if (RG.towerBlocks && RG.towerBlocks.length) return RG.towerBlocks;
+      if (RG.tower && RG.tower.length) return RG.tower;
+      return RG.towerBlocks || RG.tower || [];
+    }
+    function ragdollSmashCrate82(c, isTower){
+      /* .82 W3: destructible hit — hide the mesh (the session clone only,
+         never the saved place), burst fx + sound, Points: crate +10
+         (meteor crate +20 while W6's meteor shower runs), tower block +5. */
+      if (!c || c.broken || !P || !P.ragdoll) return;
+      var RG = P.ragdoll;
+      c.broken = true;
+      if (!c.mesh && P.partMeshes && c.part) c.mesh = P.partMeshes[c.part.id]; /* .82 FIX82 F12: meshes resolve lazily — initRagdoll runs before P.partMeshes is filled. */
+      if (c.mesh) c.mesh.visible = false;
+      spawnHitFx(c.x, (c.y || 1) + 0.5, c.z, 0xffc861, true);
+      sfx(320, 0.12, "square", 0.05, 120);
+      if (isTower && typeof ragdollScoreTowerBlock82 === "function"){ try { ragdollScoreTowerBlock82(c); } catch(e){} } /* .82 FIX82 F7: tower breaks count toward Tower Toppler — W3's path never touched the counter. */
+      else if (!isTower && typeof ragdollScoreCrate82 === "function"){ try { ragdollScoreCrate82(c, !!c.meteor); } catch(e){} } /* .82 FIX82 F7: meteor crates pay +20 via the entry flag — RG.meteorActive was never set by anyone, so W3's old path paid +10. */
+      else { var pts = isTower ? 5 : (RG.meteorActive ? 20 : 10); ragdollGivePoints82(pts, isTower ? "tower" : "crate"); if (typeof gameStat === "function"){ try { gameStat("ragdoll", isTower ? "towerBlocks" : "smashes", 1); } catch(e){} } }
+    }
+    function ragdollToySwing82(){
+      /* .82 W3: F swings the equipped toy weapon (session only) — melee
+         arc, 3.5-stud range, gearHitBot shape on dummies/crates/tower
+         blocks in front of the player. useGear is left alone. */
+      if (!P || !P.ragdoll || P.paused) return;
+      var RG = P.ragdoll;
+      if ((RG.swingCd || 0) > 0) return;
+      RG.swingCd = 0.45;
+      if (P.playerMesh) swingArm(P.playerMesh, "melee", 0.32);
+      sfx(520, 0.08, "sine", 0.05, 200);
+      var fx = Math.sin(P.faceYaw), fz = Math.cos(P.faceYaw);
+      (P.bots || []).forEach(function(b){
+        if (b.dead) return;
+        var dx = b.x - P.px, dz = b.z - P.pz, d = Math.hypot(dx, dz);
+        if (d > 3.5) return;
+        var dot = d > 0.01 ? (dx * fx + dz * fz) / d : 1;
+        if (dot < 0.25 && d > 1.6) return;
+        ragdollHitDummy82(b, P.px, P.pz, 9);
+      });
+      (RG.crates || []).forEach(function(c){
+        if (c.broken) return;
+        var dx = c.x - P.px, dz = c.z - P.pz, d = Math.hypot(dx, dz);
+        if (d > 3.5) return;
+        var dot = d > 0.01 ? (dx * fx + dz * fz) / d : 1;
+        if (dot < 0.25 && d > 1.6) return;
+        ragdollSmashCrate82(c, false);
+      });
+      ragdollTowerBlocks82().forEach(function(c){
+        if (c.broken) return;
+        var dx = c.x - P.px, dz = c.z - P.pz, d = Math.hypot(dx, dz);
+        if (d > 3.5) return;
+        var dot = d > 0.01 ? (dx * fx + dz * fz) / d : 1;
+        if (dot < 0.25 && d > 1.6) return;
+        ragdollSmashCrate82(c, true);
+      });
+    }
+    function ragdollSetMode82(m){
+      /* .82 W3: mode switching is free, any time, from the panel or the
+         spawn board. Switching mode clears limp. Entering Powers starts
+         a fresh session score and a restored arena. */
+      if (!P || !P.ragdoll) return;
+      var RG = P.ragdoll;
+      if (m !== "sandbox" && m !== "powers" && m !== "hangout") return;
+      RG.mode = m;
+      RG.limp = false; RG.getUpT = 0; RG.forceLimpT = 0; RG.kvx = 0; RG.kvz = 0;
+      if (m === "powers"){ RG.score = 0; RG.towerBlocks = 0; ragdollResetArena82(); } /* .82 FIX82 F5: Tower Toppler counts 24 blocks in ONE Powers session — the counter must reset on Powers entry (W4's comment assumed W3 did this; it did not). */
+      if (typeof refreshRagdollHud82 === "function"){ try { refreshRagdollHud82(); } catch(e){} }
+      if (typeof ragdollSave === "function"){ try { ragdollSave(false); } catch(e){} } else if (typeof saveProfile === "function"){ try { saveProfile(); } catch(e){} } /* .82 W7: mode-switch save (debounced) */
+      chatSys(m === "sandbox" ? "🫠 Sandbox mode — practice going limp, hit dummies, smash crates. No timer, no losing." : m === "powers" ? "💥 Powers mode — everything scores! Launch, slice, smash, toss dummies into traps. Q fires your power." : "🎉 Hangout mode — plaza, emotes and the 10-stage obby. Reach the top to win!");
+    }
+    function ragdollResetArena82(){
+      /* .82 W3: Reset arena (panel button) — restores crates / tower
+         blocks and returns NPCs to their home spots. Free, instant, no
+         penalty. The session score is NOT reset here (mode entry does
+         that); the button only restores the world. */
+      if (!P || !P.ragdoll) return;
+      var RG = P.ragdoll;
+      (RG.crates || []).forEach(function(c){ c.broken = false; if (c.mesh){ try { if (P.scene && !c.mesh.parent) P.scene.add(c.mesh); } catch(e){} c.mesh.visible = true; } }); /* .82 FIX82 F8: W4's Smash removes the mesh from the scene — visible=true alone would not bring it back. */
+      ragdollTowerBlocks82().forEach(function(c){ c.broken = false; if (c.mesh){ try { if (P.scene && !c.mesh.parent) P.scene.add(c.mesh); } catch(e){} c.mesh.visible = true; } }); /* .82 FIX82 F8: same re-add as crates. */
+      (P.bots || []).forEach(function(b){
+        b.ragdollLimp = false; b.ragdollLimpT = 0; b.rgKvx = 0; b.rgKvz = 0;
+        var hx = (b.homeX != null ? b.homeX : (b.ragdollHome82 ? b.ragdollHome82[0] : (b.spawnX != null ? b.spawnX : b.x))); /* .82 FIX82 F16: arena reset returns NPCs to their pen/home instead of leaving them where they stand. */
+        var hz = (b.homeZ != null ? b.homeZ : (b.ragdollHome82 ? b.ragdollHome82[1] : (b.spawnZ != null ? b.spawnZ : b.z))); 
+        b.x = hx; b.z = hz;
+        if (b.tx != null){ b.tx = hx; b.tz = hz; }
+        if (b.mesh){ getAnim(b.mesh).limpT = 0; b.mesh.position.x = hx; b.mesh.position.z = hz; }
+      });
+      toast("🔄 Arena reset!");
+    }
+    function ragdollOnETap(){
+      /* .82 W3: discrete E tap latch (HUSH71.onETap pattern) — the tick
+         consumes RG.actTap; hold-E is read live from keys[] / actHeld. */
+      if (!P || !P.ragdoll) return;
+      P.ragdoll.actTap = true;
+      P.ragdoll.actHeld = true;
+    }
+    function ragdollMakePrompt82(x, z, labelText, promptText){
+      /* .82 W3: trap/station prompt, Dad pattern (dadSpawnJob): gold ring
+         + depth-tested label sprite + depth-tested Hold-E prompt, so the
+         label never shines through walls. The prompt radius (3.5) equals
+         the E range in updateRagdoll, so prompt and action always agree. */
+      if (typeof THREE === "undefined" || typeof labelSprite !== "function") return null;
+      var grp = new THREE.Group(); grp.position.set(x, 0, z);
+      var ring = new THREE.Mesh(new THREE.RingGeometry(1.45, 1.85, 40),
+        new THREE.MeshBasicMaterial({ color: 0xffd34d, transparent: true, opacity: 0.85, side: THREE.DoubleSide, depthWrite: false }));
+      ring.rotation.x = -Math.PI / 2; ring.position.y = 1.12; grp.add(ring);
+      var lab = labelSprite(labelText); lab.position.y = 3.2; lab.material.depthTest = true; grp.add(lab);
+      var prm = labelSprite(promptText || "🖐️ Hold E to interact!"); prm.position.y = 2.35; prm.visible = false; prm.material.depthTest = true; grp.add(prm);
+      if (P && P.scene) P.scene.add(grp);
+      return { group: grp, label: lab, prompt: prm, x: x, z: z };
+    }
+    function ragdollWireHud82(){
+      /* .82 W3: idempotent HUD wiring (W1 owns the HUD divs) — the limp
+         button, power-bar buttons, mode buttons and the arena-reset
+         button. Called every tick; each button is wired once. */
+      if (typeof document === "undefined") return;
+      try {
+        var limpBtn = document.getElementById("ragdollLimpBtn");
+        if (limpBtn && !limpBtn.dataset.rgWired82){ limpBtn.dataset.rgWired82 = "1"; limpBtn.addEventListener("click", function(){ if (P && P.ragdoll && !P.paused) ragdollToggle(); }); }
+        var resetBtn = document.getElementById("ragdollResetBtn");
+        if (resetBtn && !resetBtn.dataset.rgWired82){ resetBtn.dataset.rgWired82 = "1"; resetBtn.addEventListener("click", function(){ if (P && P.ragdoll && !P.paused) ragdollResetArena82(); }); }
+        var hud = document.getElementById("ragdollHud");
+        if (hud){
+          var pb = hud.querySelectorAll("[data-ragdoll-power]");
+          for (var i = 0; i < pb.length; i++){
+            if (!pb[i].dataset.rgWired82){ pb[i].dataset.rgWired82 = "1"; (function(el){ el.addEventListener("click", function(){ if (P && P.ragdoll && !P.paused) ragdollSelectPower(parseInt(el.getAttribute("data-ragdoll-power"), 10) || 1); }); })(pb[i]); }
+          }
+          var mb = hud.querySelectorAll("[data-ragdoll-mode]");
+          for (var j = 0; j < mb.length; j++){
+            if (!mb[j].dataset.rgWired82){ mb[j].dataset.rgWired82 = "1"; (function(el){ el.addEventListener("click", function(){ if (P && P.ragdoll && !P.paused) ragdollSetMode82(el.getAttribute("data-ragdoll-mode")); }); })(mb[j]); }
+          }
+        }
+      } catch(e){}
+    }
+    function refreshRagdollHud82(){
+      /* .82 W3/W4: HUD stats line — Points from u.ragdoll.points,
+         session score RG.score, clock RG.clock/RG.day, current event
+         (RG.event / RG.eventName). Called from updateRagdoll throttled
+         (~0.25 s) and from ragdollSelectPower. Defensive: every
+         element is optional (W1 owns the HUD divs). */
+      if (!P || !P.ragdoll || typeof document === "undefined") return;
+      var RG = P.ragdoll;
+      var pts = 0;
+      try { if (S.user && S.user.ragdoll && typeof S.user.ragdoll.points === "number") pts = S.user.ragdoll.points; } catch(e){}
+      if (!pts && RG.points) pts = RG.points;
+      var clockTxt = "";
+      if (RG.day != null || RG.clock != null) clockTxt = "Day " + (RG.day || 1) + " " + Math.floor(RG.clock || 0) + ":00";
+      var evTxt = RG.event || RG.eventName || "";
+      try {
+        var el;
+        el = document.getElementById("ragdollPoints"); if (el) el.textContent = "⭐ " + Math.floor(pts);
+        el = document.getElementById("ragdollScore"); if (el) el.textContent = "" + Math.floor(RG.score || 0);
+        el = document.getElementById("ragdollClock"); if (el) el.textContent = clockTxt;
+        el = document.getElementById("ragdollEvent"); if (el) el.textContent = evTxt;
+        el = document.getElementById("ragdollStats");
+        if (el) el.textContent = "⭐ " + Math.floor(pts) + " Points · Score " + Math.floor(RG.score || 0) + (clockTxt ? " · " + clockTxt : "") + (evTxt ? " · " + evTxt : "");
+      } catch(e){}
+    }
+    function ragdollObbyComplete82(){
+      /* .82 W3: Hangout obby win — +50 Points every completion; the WIN
+         (+10 Coins, once) is claimed through W4's ragdollClaimObbyWin82
+         when present, else the Garden-pattern fallback below (which also
+         awards the badge — earnBadge dedupes itself). */
+      if (!P || !P.ragdoll) return;
+      var RG = P.ragdoll;
+      /* .82 FIX82 F4: +50 moved into the fallback below — W4's ragdollClaimObbyWin82 already awards +50, so paying it here too doubled every win to +100. */
+      if (typeof ragdollClaimObbyWin82 === "function"){ try { ragdollClaimObbyWin82(); } catch(e){} } /* .82 W4: exactly once per completion — W4 owns the win claim */
+      else {
+        ragdollGivePoints82(50, "obby"); /* .82 FIX82 F4: fallback-only +50 (W4 absent) — with W4 present the claim above pays it. */
+        if (typeof earnBadge === "function"){ try { earnBadge("ragdoll", "obby-finisher"); } catch(e){} }
+        if (S.user && !S.user.beaten["ragdoll"]){
+          S.user.beaten["ragdoll"] = true;
+          P.earned = (P.earned || 0) + 10;
+          if (typeof earnCoins === "function") earnCoins(10);
+        }
+      }
+      toast("🏆 Obby complete! +50 Points — you beat the game! +10 Coins (once)");
+      chatSys("🏆 " + (S.user ? S.user.name : "Someone") + " finished the 10-stage obby and beat the game!");
+      if (typeof ragdollSave === "function"){ try { ragdollSave(true); } catch(e){} } else if (typeof saveProfile === "function"){ try { saveProfile(); } catch(e){} } /* .82 W7: obby win claim saves immediately */
+    }
+    function ragdollSessionEnd82(){
+      /* .82 W3: session-end save hook — W1's cleanupRagdoll calls this on
+         leave. Debounced save via W7's ragdollSave(false); falls back to
+         saveProfile() when W7 has not landed yet. */
+      if (typeof ragdollSave === "function"){ try { ragdollSave(false); return; } catch(e){} }
+      if (typeof saveProfile === "function"){ try { saveProfile(); } catch(e){} }
+    }
+    function updateRagdoll(dt){
+      /* .82 W3: the per-frame tick (W1 wires the playLoop call). Mode
+         behaviour, limp state + get-up timer, knockback decay +
+         application, trap AABB checks, dummy hit/pit handling, obby
+         checkpoint detection. Arena reset is a panel button
+         (ragdollResetArena82); mode switching is ragdollSetMode82.
+         Launch pads are bounce parts — free via collision. Pits are
+         holes in the floor — the existing P.py < -25 rule respawns. */
+      if (!P || !P.ragdoll || P.paused) return;
+      var RG = P.ragdoll;
+      ragdollWireHud82();
+      RG.hudT = (RG.hudT || 0) + dt;
+      /* .82 FIX82 F9: Gravity Flip (W4) — W4 sets/ticks RG.gravFlipT but nothing ever read it, so the power did nothing visible. While active: falls are slow, holding Space mid-air floats you up. Never while limp. */
+      if ((RG.gravFlipT || 0) > 0 && P && !RG.limp){
+        if (P.vy < -3) P.vy = -3;
+        if (keys["Space"] && !P.grounded && P.vy < 4) P.vy = 4;
+      }
+      if (RG.hudT >= 0.25){ RG.hudT = 0; refreshRagdollHud82(); } /* .82 W4: HUD stats refresh, throttled ~0.25 s */
+      /* --- limp: ignore movement input (keys cleared here; the tick runs
+         after the frame's movement, so the next frame sees no input) --- */
+      if (RG.limp){
+        keys["KeyW"] = false; keys["KeyA"] = false; keys["KeyS"] = false; keys["KeyD"] = false; keys["Space"] = false;
+        RG.limpTime = (RG.limpTime || 0) + dt;
+        if (RG.limpTime >= 60 && !RG.limpBadge){ RG.limpBadge = true; if (typeof earnBadge === "function"){ try { earnBadge("ragdoll", "limp-legend"); } catch(e){} } }
+      }
+      if ((RG.forceLimpT || 0) > 0){ RG.forceLimpT -= dt; if (RG.forceLimpT <= 0){ RG.forceLimpT = 0; if (RG.limp && !RG.getUpT) RG.getUpT = 0.6; } } /* .82 FIX82 F15: a forced limp must end on its own — W3's tick counted forceLimpT down to 0 but never stood the player back up, so a hammer hit left you limp until you pressed R. Expiry now starts the normal 0.6 s get-up. */
+      if ((RG.getUpT || 0) > 0){ RG.getUpT -= dt; if (RG.getUpT <= 0){ RG.getUpT = 0; RG.limp = false; } }
+      if ((RG.swingCd || 0) > 0) RG.swingCd -= dt;
+      if ((RG.eCd || 0) > 0) RG.eCd -= dt;
+      /* --- knockback: decay + apply to the avatar position (never mx/mz) --- */
+      RG.kvx = RG.kvx || 0; RG.kvz = RG.kvz || 0;
+      var dec = Math.exp(-3 * dt);
+      RG.kvx *= dec; RG.kvz *= dec;
+      if (Math.abs(RG.kvx) < 0.05) RG.kvx = 0;
+      if (Math.abs(RG.kvz) < 0.05) RG.kvz = 0;
+      if (RG.kvx || RG.kvz){
+        var bnd = (RG.bounds != null ? RG.bounds : 69.61); /* .82 W2 map ~140x140, same 0.39 margin as the moveAxis clamp */
+        P.px = Math.max(-bnd, Math.min(bnd, P.px + RG.kvx * dt));
+        P.pz = Math.max(-bnd, Math.min(bnd, P.pz + RG.kvz * dt));
+      }
+      /* --- cross-worker ticks (typeof-guarded, exact names) --- */
+      if (typeof ragdollTickPowers82 === "function"){ try { ragdollTickPowers82(dt); } catch(e){} }
+      if (typeof ragdollTickEvents82 === "function"){ try { ragdollTickEvents82(dt); } catch(e){} }
+      if (typeof ragdollTickBots82 === "function"){ try { ragdollTickBots82(dt); } catch(e){} }
+      /* --- dummies/NPCs: limp timers, tumble slide, pit toss --- */
+      (P.bots || []).forEach(function(b){
+        if ((b.ragdollLimpT || 0) > 0){
+          b.ragdollLimpT -= dt;
+          if (b.ragdollLimpT <= 0){ b.ragdollLimp = false; b.ragdollLimpT = 0; if (b.mesh) getAnim(b.mesh).limpT = 0; }
+        }
+        b.rgKvx = b.rgKvx || 0; b.rgKvz = b.rgKvz || 0;
+        var dd = Math.exp(-2.5 * dt);
+        b.rgKvx *= dd; b.rgKvz *= dd;
+        if (Math.abs(b.rgKvx) < 0.05) b.rgKvx = 0;
+        if (Math.abs(b.rgKvz) < 0.05) b.rgKvz = 0;
+        if (b.rgKvx || b.rgKvz){
+          b.x += b.rgKvx * dt; b.z += b.rgKvz * dt;
+          if (b.tx != null){ b.tx = b.x; b.tz = b.z; }
+          if (b.mesh){ b.mesh.position.x = b.x; b.mesh.position.z = b.z; }
+        }
+        if (!b.ragdollLimp) return; /* only a tossed (limp) dummy can score a pit toss */
+        (RG.pits || []).forEach(function(pit){
+          var dx = b.x - pit.x, dz = b.z - pit.z, pr = pit.r || 2.5;
+          if (dx * dx + dz * dz >= pr * pr) return;
+          var hx = (b.homeX != null ? b.homeX : (b.ragdollHome82 ? b.ragdollHome82[0] : (b.spawnX != null ? b.spawnX : 0))); /* .82 FIX82 F16: W5 extras keep home in ragdollHome82 — without it a pit toss sent the dummy to (0,0) instead of its pen. */
+          var hz = (b.homeZ != null ? b.homeZ : (b.ragdollHome82 ? b.ragdollHome82[1] : (b.spawnZ != null ? b.spawnZ : 0))); 
+          b.x = hx; b.z = hz; b.rgKvx = 0; b.rgKvz = 0; b.ragdollLimp = false; b.ragdollLimpT = 0;
+          if (b.mesh){ getAnim(b.mesh).limpT = 0; b.mesh.position.x = hx; b.mesh.position.z = hz; }
+          if (RG.mode === "powers"){
+            if (typeof ragdollScoreToss82 === "function"){ try { ragdollScoreToss82(b); } catch(e){} } /* .82 W4: the toss scorer owns the +25 when present (called with the dummy) */
+            else { ragdollGivePoints82(25, "toss"); toast("🎯 Tossed into the pit! +25 Points"); if (typeof gameStat === "function"){ try { gameStat("ragdoll", "tosses", 1); } catch(e){} } }
+          } else toast("🫠 Dummy splashed into the pit and waddled home!");
+        });
+      });
+      /* --- hammers: AABB hit on the player and on dummies --- */
+      (RG.hammers || []).forEach(function(h){
+        /* .82 FIX82 F14: spin the hammer — W2 promised the spin in updateRagdoll and W3 never implemented it, so the arm sat still while the pivot hit you. Arm mesh rotates in place; head mesh orbits at 3 studs. */
+        h.angle = (h.angle || 0) + dt * 1.2;
+        try { var am82 = (P.partMeshes && h.armPart) ? P.partMeshes[h.armPart.id] : null; if (am82) am82.rotation.y = h.angle; var hm82 = (P.partMeshes && h.headPart) ? P.partMeshes[h.headPart.id] : null; if (hm82) hm82.position.set(h.x + Math.cos(h.angle) * 3, (h.headY != null ? h.headY : 2.2), h.z + Math.sin(h.angle) * 3); } catch(e){}
+        if ((h.cd || 0) > 0){ h.cd -= dt; return; }
+        var hr = h.r || 2.4;
+        var dx = P.px - h.x, dz = P.pz - h.z;
+        if (dx * dx + dz * dz < hr * hr){
+          h.cd = 1.2;
+          var d = Math.hypot(dx, dz) || 1;
+          RG.limp = true; RG.forceLimpT = 1.5; RG.getUpT = 0; /* forced limp 1.5 s — R cannot cancel it */
+          if (P.playerMesh){ var pa = getAnim(P.playerMesh); pa.emote = null; }
+          ragdollKnockback82(dx / d * 14, dz / d * 14);
+          spawnHitFx(P.px, P.py + 1.3, P.pz, 0xffb020, true);
+          sfx(220, 0.15, "sawtooth", 0.06, 120);
+          toast("💥 Launched!");
+        }
+        (P.bots || []).forEach(function(b){
+          if (b.dead || b.ragdollLimp) return;
+          var bdx = b.x - h.x, bdz = b.z - h.z;
+          if (bdx * bdx + bdz * bdz < hr * hr) ragdollHitDummy82(b, h.x, h.z, 10);
+        });
+      });
+      /* --- stations / trap prompts + E interact (3.5-stud radius, Dad pattern) --- */
+      var near = null, nearD2 = 3.5 * 3.5;
+      (RG.stations || []).forEach(function(st){
+        var dx = P.px - st.x, dz = P.pz - st.z, d2 = dx * dx + dz * dz;
+        if (st.prompt) st.prompt.visible = d2 < nearD2;
+        if (d2 < nearD2 && (!near || d2 < near.d2)) near = { st: st, d2: d2 };
+      });
+      if (!near && RG.shrine){ /* .82 W4: the shrine is a single station (RG.shrine), not in RG.stations — E here opens it */
+        var sdx = P.px - RG.shrine.x, sdz = P.pz - RG.shrine.z, sd2 = sdx * sdx + sdz * sdz;
+        if (RG.shrine.prompt) RG.shrine.prompt.visible = sd2 < nearD2;
+        if (sd2 < nearD2) near = { st: { kind: "shrine" }, d2: sd2 };
+      }
+      var eDown = !!keys["KeyE"] || !!RG.actHeld || !!RG.actTap;
+      if (near && eDown && (RG.eCd || 0) <= 0){
+        RG.eCd = 0.6;
+        RG.actTap = false;
+        var st = near.st;
+        if (typeof st.action === "function"){ try { st.action(); } catch(e){} }
+        else if (st.kind === "shrine" && typeof ragdollOpenShrine82 === "function"){ try { ragdollOpenShrine82(); } catch(e){} }
+        else if (st.kind === "mode" && st.mode) ragdollSetMode82(st.mode);
+        else if (st.kind === "reset") ragdollResetArena82();
+      } else if (!eDown) RG.actTap = false;
+      /* --- obby checkpoints: pads in RG.obbyPads, 3.5-stud radius --- */
+      (RG.obbyPads || []).forEach(function(pad){
+        var dx = P.px - pad.x, dz = P.pz - pad.z;
+        if (dx * dx + dz * dz > 3.5 * 3.5) return;
+        if (pad.stage !== (RG.obbyStage || 0) + 1) return;
+        RG.obbyStage = pad.stage;
+        P.respawn = { x: pad.x, y: (pad.y != null ? pad.y + 0.1 : P.py), z: pad.z };
+        ragdollGivePoints82(2, "obby");
+        toast("✅ Obby stage " + pad.stage + "/10 — checkpoint! +2 Points");
+        if (typeof gameStat === "function"){ try { gameStat("ragdoll", "obbyStages", 1); } catch(e){} }
+        if (typeof ragdollSave === "function"){ try { ragdollSave(false); } catch(e){} } /* .82 W7: checkpoint save (debounced) */
+        else if (typeof saveProfile === "function"){ try { saveProfile(); } catch(e){} }
+        if (pad.stage >= 10){ ragdollObbyComplete82(); RG.obbyStage = 0; }
+      });
+    }
     function updateAvatarAnim(grp, dt, ctx){
       /* ctx: { moving, sprint, grounded, vy, baseYaw, baseY, inGame } */
       var ud = grp.userData, a = getAnim(grp);
@@ -28671,11 +29192,14 @@ function renderDevMarketPage69(){
         a.emoteT += dt;
         if (a.emoteT >= EMOTE_DUR[a.emote]){ a.emote = null; a.emoteT = 0; a.spinYaw = 0; }
       }
+      /* .82 W3: a timed limp (set by limpAvatar) counts down here; the session-driven limp (ctx.limp) needs no timer — updateRagdoll owns it. */
+      if (a.limpT > 0) a.limpT -= dt;
       /* --- pick state --- */
       var state;
       if (a.emote) state = EMOTE_ALIAS[a.emote] || a.emote;
       else if (ctx.climb) state = "climb"; /* .52: ladder / climbing-frame pose (ctx.climb) */
       else if (ctx.swim) state = "swim"; /* .52: in water — ctx.swim is wired from inWater48() in playLoop */
+      else if (ctx.limp || a.limpT > 0) state = "limp"; /* .82 W3: limp wins mid-air too — a launched body tumbles through the air, it does not snap to jump/fall. Gated: ctx.limp is only ever set from P.ragdoll (player) or b.ragdollLimp (bots); a.limpT is only ever set by limpAvatar. NOT an emote (emotes cancel on move, line 25308). */
       else if (!ctx.grounded) state = ctx.vy > 0.5 ? "jump" : "fall";
       else if (ctx.moving && ctx.sprint) state = "run";
       else if (ctx.moving) state = "walk";
@@ -28710,6 +29234,16 @@ function renderDevMarketPage69(){
            deathFade37() takes the avatar out over the respawn beat */
         T.lie = 1; T.armLX = -2.4; T.armRX = -2.4; T.armLZ = 0.4; T.armRZ = -0.4;
         T.legLX = 0.15; T.legRX = -0.15; T.lean = 0; T.bob = 0;
+      } else if (state === "limp"){
+        /* .82 W3: limp — flat-ish and flailing, reusing the backflip tumble pattern (T.lie = sin * 1.9). The body rolls as it tumbles (spinYaw), limbs splay and flail, the walk cycle is suspended (no phase advance: only walk/run/climb/swim advance a.phase). */
+        var ltm = Math.sin(t * 2.3), lfl = Math.sin(t * 5.1);
+        T.lie = 0.85 + ltm * 0.35;
+        T.spinYaw = Math.sin(t * 1.7) * 0.5;
+        T.armLX = -2.4 + lfl * 0.35; T.armRX = -2.4 - lfl * 0.35;
+        T.armLZ = 0.4 + lfl * 0.2; T.armRZ = -0.4 - lfl * 0.2;
+        T.legLX = 0.5 + lfl * 0.25; T.legRX = 0.35 - lfl * 0.25;
+        T.legLZ = 0.3; T.legRZ = -0.3;
+        T.bob = Math.abs(Math.sin(t * 2.3)) * 0.06; T.tilt = ltm * 0.12; T.headTilt = lfl * 0.15;
       } else if (state === "idle"){
         var br = Math.sin(t*1.9);
         T.armLX = br*0.09; T.armRX = -br*0.09;
@@ -29477,7 +30011,7 @@ function renderDevMarketPage69(){
       } else if (p.type === "torus"){
         /* upright ring — a portal ring, a wheel, a halo */
         mesh = new THREE.Mesh(new THREE.TorusGeometry(p.sx/2, Math.max(0.15, p.sy/2), 10, 24), partMaterial(p));
-      } else if (p.type === "car"){
+      } else if (p.type === "car" || p.behavior === "car"){ /* .82 W0-B B7: the car-mesh branch used to key ONLY on p.type, while car registration keys ONLY on p.behavior (line ~26444) — a driving block with type !== "car" (hand-built car, imported part) drove but rendered as a plain box with no wheels, exactly the live "three stacked boxes, flat sides" report. Any part that drives now also renders as a car, matching the decal-offset and kind-label conditions, which already key on (type || behavior). */
         /* .80 W1.2: drivable Studio car — reuses the HUSH car visuals via
            the HUSH71.buildCarMesh export (buildCarMesh71 itself is
            IIFE-private inside HUSH71; the export is already there).
@@ -29494,12 +30028,14 @@ function renderDevMarketPage69(){
           /* .81 W0-A B7: buildCarMesh71's wheels ARE in the group, but they sit almost flush with the black base slab (outer face 1.23 vs slab half-width 1.125 — 0.1 proud) in the same near-black, so in the editor and in play the car reads as three stacked boxes with no wheels. The wheels are the only CylinderGeometry meshes in the group (carBox71 builds boxes), so push each one out, grow it a touch, and give it a light hubcap — still buildCarMesh71's own wheel meshes, just visible. */
           var wheels81 = [];
           carInner80.children.forEach(function(c81){ if (c81.geometry && c81.geometry.type === "CylinderGeometry") wheels81.push(c81); });
+          /* .82 W0-B B7: make the wheels unmissable rather than merely proud — out to x ±1.45 (outer face ±1.60, ~0.5 proud of the slab), radius scale 1.35 (0.44 -> ~0.59), hubcaps out to ±1.63 at r 0.30, and the tyres lightened from near-black #17181d to #3a3f4a so they read against the #23252b slab even at distance. Radius 0.59 means y must rise 0.5 -> 0.59 or the wheels sink ~0.1 studs below ground (the .81 invariant is "wheel bottom at inner y 0 = ground"); the 0.3 axle width is untouched (local Y is the axle). */
           wheels81.forEach(function(wm81){
             var sgn81 = wm81.position.x < 0 ? -1 : 1;
-            wm81.position.x = sgn81 * 1.25; wm81.position.y = 0.5;
-            wm81.scale.set(1.14, 1, 1.14); /* radius 0.44 -> ~0.5 (local Y is the axle, so the 0.3 width is untouched); bottom stays at inner y 0 = ground */
-            var hub81 = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.06, 14), new THREE.MeshLambertMaterial({ color: "#c7ccd4" }));
-            hub81.rotation.z = Math.PI / 2; hub81.position.set(sgn81 * 1.43, 0.5, wm81.position.z); carInner80.add(hub81);
+            wm81.position.x = sgn81 * 1.45; wm81.position.y = 0.59;
+            wm81.scale.set(1.35, 1, 1.35); /* radius 0.44 -> ~0.59 (local Y is the axle, so the 0.3 width is untouched); bottom stays at inner y 0 = ground */
+            wm81.material = new THREE.MeshLambertMaterial({ color: "#3a3f4a" }); /* .82 W0-B B7: lighter tyre so the wheel reads against the dark slab */
+            var hub81 = new THREE.Mesh(new THREE.CylinderGeometry(0.30, 0.30, 0.06, 14), new THREE.MeshLambertMaterial({ color: "#c7ccd4" }));
+            hub81.rotation.z = Math.PI / 2; hub81.position.set(sgn81 * 1.63, 0.59, wm81.position.z); carInner80.add(hub81);
           });
           mesh.add(carInner80);
         } else {
@@ -29547,16 +30083,17 @@ function renderDevMarketPage69(){
            Cars get a bigger outward offset on ALL six faces, scaled with the
            part so a resized car stays clear (0.20 at default size, clearing the
            worst 0.13 protrusion by 0.07); every other part keeps 0.06. */
-        var dOff81 = (p.behavior === "car" || p.type === "car") ? 0.06 + 0.14 * Math.max(1, p.sx / 2.2, p.sy / 1.6, p.sz / 4.4) : 0.06; /* .81 fix81 B4: partMesh builds the car mesh on p.type === "car", so the offset must key on type too — a type-car part without behavior got the protruding mesh (to 2.32) with the flat 0.06 offset (the .80 sliver, back). Same (type || behavior) shape as the W0-B5 car-kind label. */
+        var dOff81 = (p.behavior === "car" || p.type === "car") ? 0.06 + 0.24 * Math.max(1, p.sx / 2.2, p.sy / 1.6, p.sz / 4.4) : 0.06; /* .82 W0-B B4: 0.20 -> 0.30 at default size (0.06 + 0.24), so the decal plane clears the headlights by 0.18 instead of 0.08 — the plane's base position is untouched, only the standoff grows. .81 note kept: partMesh builds the car mesh on p.type === "car", so the offset must key on type too — a type-car part without behavior got the protruding mesh (to 2.32) with the flat 0.06 offset (the .80 sliver, back). Same (type || behavior) shape as the W0-B5 car-kind label. */
         var pw = p.sx, ph = p.sy, dpx = 0, dpy = 0, dpz = 0, drx = 0, dry = 0;
         if (dFace === "top"){ pw = p.sx; ph = p.sz; dpy = p.sy / 2 + dOff81; drx = -Math.PI / 2; dpx = dOx; dpz = -dOy; }
         else if (dFace === "back"){ dpz = -p.sz / 2 - dOff81; dry = Math.PI; dpx = -dOx; dpy = dOy; }
         else if (dFace === "left"){ pw = p.sz; ph = p.sy; dpx = -p.sx / 2 - dOff81; dry = -Math.PI / 2; dpz = -dOx; dpy = dOy; }
         else if (dFace === "right"){ pw = p.sz; ph = p.sy; dpx = p.sx / 2 + dOff81; dry = Math.PI / 2; dpz = dOx; dpy = dOy; }
         else { dpz = p.sz / 2 + dOff81; dpx = dOx; dpy = dOy; }
-        var dmat = new THREE.MeshBasicMaterial({ map: decalFaceTexture(dec), transparent: true });
+        var dmat = new THREE.MeshBasicMaterial({ map: decalFaceTexture(dec), transparent: true, depthWrite: false }); /* .82 W0-B B4: the transparent decal plane must never lose the depth test to the body/slab/headlight fronts it floats 0.08-0.30 in front of */
         var dpl = new THREE.Mesh(new THREE.PlaneGeometry(pw * dSize, ph * dSize), dmat);
         dpl.position.set(dpx, dpy, dpz);
+        dpl.renderOrder = 10; /* .82 W0-B B4: draw the decal plane after the opaque car, so the star is unmissable on every face */
         dpl.rotation.set(drx, dry, 0);
         dpl.userData.decalPlane = true;
         mesh.add(dpl);
@@ -29689,6 +30226,7 @@ function renderDevMarketPage69(){
         else if (P.mm && P.mm.role === "sheriff") mmStartReload();
         else if (P.rivals) rivalsStartReload();
         else if (P.hush71 && typeof HUSH71 !== "undefined") HUSH71.startReload();
+        else if (P.ragdoll) ragdollToggle(); /* .82 W3: R toggles limp — the toggle does nothing outside ragdoll mode (ragdollToggle guards on P.ragdoll) */
       }
       if (P.hush71 && !P.paused && !e.repeat && typeof HUSH71 !== "undefined"){
         if (e.code === "KeyC") HUSH71.toggleCrouch(); /* .71 W2: C toggles crouch — the engine has no crouch (walk 8 / sprint 12.5 only). */
@@ -29696,7 +30234,7 @@ function renderDevMarketPage69(){
         else if ((e.code === "KeyW" || e.code === "KeyA" || e.code === "KeyS" || e.code === "KeyD") && P.hush71.player && !P.hush71.player.inCar) HUSH71.stepOnce71(e.code); /* .71 W2: D12b port — a tap shorter than one rAF frame must still move the player one frame's worth (the engine has no key buffer; verified §0.1). */
       }
       if ((e.code === "KeyW" || e.code === "KeyS") && !e.repeat && !P.paused && P.studioDriving) studioCarStepOnce(e.code); /* .80: W/S tap while Studio-driving impulses the car (same .72 F2 lesson as HUSH — a sub-frame tap never reaches the tick) */
-      if (e.code === "KeyF" && !P.paused && !e.repeat){ if (P.nights) nightsAttack(); else if (P.blade) bladeBlock(); else useGear(); } /* .47: F is the attack swing in 99 Nights; .48: F blocks in Blade Ball */
+      if (e.code === "KeyF" && !P.paused && !e.repeat){ if (P.ragdoll) ragdollToySwing82(); else if (P.nights) nightsAttack(); else if (P.blade) bladeBlock(); else useGear(); } /* .47: F is the attack swing in 99 Nights; .48: F blocks in Blade Ball. .82 W3: F swings the toy weapon in ragdoll mode only. */
       /* .71 W4: HUSH combat keys — V knife, Q medkit, 1/2/3 weapon. F is NOT
          reused (engine useGear owns F above); V and Q are free in every other
          mode (Q only fires bladeAbility when P.blade). !e.repeat so holding
@@ -29708,12 +30246,22 @@ function renderDevMarketPage69(){
         else if (e.code === "Digit2") HUSH71.selectWeapon(2);
         else if (e.code === "Digit3") HUSH71.selectWeapon(3);
       }
+      if (P.ragdoll && !P.paused && !e.repeat){ /* .82 W3: Q fires the selected power (W4 defines ragdollFirePower82); digits 1-5 select (ragdollSelectPower is 1-based). Q is free in ragdoll mode, like the HUSH-medkit / Blade-ability mode-gated pattern. */
+        if (e.code === "KeyQ"){ if (typeof ragdollFirePower82 === "function") ragdollFirePower82(); }
+        else if (e.code === "Digit1") ragdollSelectPower(1);
+        else if (e.code === "Digit2") ragdollSelectPower(2);
+        else if (e.code === "Digit3") ragdollSelectPower(3);
+        else if (e.code === "Digit4") ragdollSelectPower(4);
+        else if (e.code === "Digit5") ragdollSelectPower(5);
+      }
       if (e.code === "KeyE" && !P.paused && !e.repeat && P.brainrot) brainrotInteract();
       if (e.code === "KeyE" && !P.paused && !e.repeat && P.hush71 && typeof HUSH71 !== "undefined") HUSH71.onETap(); /* .71 W5: latch a discrete E tap — tickLoot polls keys[] per frame, so a tap shorter than one frame would otherwise be lost (2D .70 D12b lesson) */
+if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = true; /* .82 W0-A P2: pizza E-tap latch — pzUpdateJobs consumes PZ.actTap every frame, so a sub-frame keyboard tap was invisible. Tap only: keyboard holds already ride keys["KeyE"]; latching actHeld here would stick (no keyboard clear exists) and auto-run the hold stations. */
       if (e.code === "KeyE" && !P.paused && !e.repeat && P.studioCars && P.studioCars.length) studioCarETap(); /* .80: Studio-car E latch — tickStudioCars consumes it (same pattern as HUSH71.onETap) */
       if (e.code === "KeyE" && !P.paused && !e.repeat && P.blade) bladeBlock(); /* .48: E blocks in Blade Ball */
+      if (e.code === "KeyE" && !P.paused && !e.repeat && P.ragdoll) ragdollOnETap(); /* .82 W3: latch a discrete E tap — the tick consumes RG.actTap (HUSH71.onETap pattern) */
       if ((e.code === "KeyQ" || e.code === "Space") && !P.paused && !e.repeat && P.blade) bladeAbility(); /* .48: Q / Space fires your Blade Ball ability */
-      if (/^Digit[1-4]$/.test(e.code) && !P.paused && !e.repeat && !P.hush71) hotbarSelect48(parseInt(e.code.slice(5), 10) - 1); /* .48: hotbar keys 1-4 */
+      if (/^Digit[1-4]$/.test(e.code) && !P.paused && !e.repeat && !P.hush71 && !P.ragdoll) hotbarSelect48(parseInt(e.code.slice(5), 10) - 1); /* .48: hotbar keys 1-4. .82 W3: && !P.ragdoll so digits select powers in ragdoll mode instead of hotbar slots. */
       if (["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space"].indexOf(e.code) >= 0) e.preventDefault();
     });
     document.addEventListener("keyup", function(e){ keys[e.code] = false; });
@@ -29835,6 +30383,7 @@ function renderDevMarketPage69(){
         arena: null, gunMesh: null, fpGun: null, arenaSpawns: null, egg: null, mm: null, disaster: null, tycoon: null, tower: null, bloxburg: null,
         rpg: null, rivals: null, brainrot: null, obby26: null, dad: null, nights: null, blade: null, garden: null, hush71: null, /* .71 W2: P.hush71 slot — set by initHush71, cleared by cleanupHush71 */
         pizza: null, /* .81 W1: P.pizza slot — set by initPizzaPlace, cleared by cleanupPizzaPlace */
+        ragdoll: null, /* .82 W1: P.ragdoll slot — set by initRagdoll, cleared by cleanupRagdoll */
         serverId: srvId, serverIndex: srvIdx, joinedFriend: opts.joinedFriend || null,
         quality78: qSpec78, fxCap78: qSpec78.fxCap, /* .78 §7B: the quality spec this session launched with + its live-effects cap */
         diffMult78: (game.difficulty78 === "easy" ? 0.75 : game.difficulty78 === "hard" ? 1.3 : 1), /* .78 §7B: owner difficulty — wandering-bot pace (built-ins have no difficulty78: normal) */
@@ -29848,12 +30397,17 @@ function renderDevMarketPage69(){
         raf: 0, last: performance.now(), chatTimer: 4, over: false
       };
       P.dynParts = dynParts;
+      /* .82 W0-B B2: validate every registered car footprint now that P.colliders exists — a car placed overlapping a lip/wall (Toolbox drops it "in front of the camera" with no check) is un-wedged before the player ever gets in. Registration itself (the parts.forEach above) runs before P is built, so no wall test can run there; entry (enterStudioCar) and every driven tick re-check as well. */
+      if (P.studioCars) for (var ci82 = 0; ci82 < P.studioCars.length; ci82++){ try { studioCarUnwedge82(P.studioCars[ci82]); } catch(e){} }
       /* .55 (a): queue the local-join greeting — botGreetTick54 runs it from playLoop (by the A6 timer). Retried through the normal 10s/3s gate until it speaks (or 20s pass), never past it. */
       if (!P.test && !(BOT_GREET_LAST54[game.id] && Date.now() - BOT_GREET_LAST54[game.id] < 60000)) P.botGreet54 = { waited: 0, delay: 1.5, done: false };
       if (!P.test && game.id && game.mode !== "hush"){ /* .71 W2: HUSH books its own launch in hushStart71 (deploy) — the tail must not count the same raid twice. */
         recordLastPlayed62(game.id); /* .62 W3: Continue Playing / Recently Played recency — real launch time only, never test launches */
         recordWeeklyPlay77(game.id); /* .77 W2: dated play event for Popular This Week */
         var playsNow = gameStat(game.id, "plays", 1);
+        /* .82 W0-C P5: the 5-min platform-total cache predates this play — lift the cached entry to at least my new live count so the next home visit (and any repaint) never shows the pre-play total. */
+        if (PLATFORM77_CACHE.total) PLATFORM77_CACHE.total[game.id] = Math.max(PLATFORM77_CACHE.total[game.id] || 0, playsNow);
+        if (typeof paintCardCounts77 === "function") paintCardCounts77();
         if (!GAME_BADGES[game.id]) earnBadge(game.id, "first-play");
         if (playsNow >= 3 && !GAME_BADGES[game.id]) earnBadge(game.id, "regular");
         if (game.id === "hangout-plaza"){ earnBadge(game.id, "first-visit"); if (playsNow >= 3) earnBadge(game.id, "regular"); }
@@ -29898,6 +30452,8 @@ function renderDevMarketPage69(){
       $("gardenHud").hidden = game.mode !== "garden"; /* .52 */
       var pzHud81 = $("pizzaHud"); if (pzHud81) pzHud81.hidden = game.mode !== "pizza"; /* .81 W1: guarded — the div is added to the page HTML by the coordinator (see PATCH-pzb.md); a missing div must never throw here. */
       var pzPan81 = $("pizzaPanel"); if (pzPan81) pzPan81.hidden = true; /* .81 W1: the pizza panel starts closed every game */
+      var rgHud82 = $("ragdollHud"); if (rgHud82) rgHud82.hidden = game.mode !== "ragdoll"; /* .82 W1: guarded — the div is added to the page HTML by the coordinator; a missing div must never throw here. */
+      var rgPan82 = $("ragdollPanel"); if (rgPan82) rgPan82.hidden = true; /* .82 W1: the ragdoll panel starts closed every game */
       var hh71 = $("hushHud"); if (hh71) hh71.hidden = game.mode !== "hush"; /* .71 W2: raid HUD shell (W5 fills it); guarded — a missing div must never throw here. */
       $("hushHud").hidden = game.mode !== "hush"; /* .71 W5: HUSH raid HUD (health/ammo/timer/noise/credits/minimap/dwell) */
       $("gardenPanel").hidden = true; /* .52: the garden shop panel starts closed every game */
@@ -29982,6 +30538,11 @@ function renderDevMarketPage69(){
         initPizzaPlace(scene, avatar, bots);
         chatSys("🍕 Work at a Pizza Place! Your restaurant is the big red-roofed building up north — spawn is at its front door. The bots are your coworkers and your customers.");
         chatSys("💼 Open Jobs and pick work — Cashier, Cook, Pizza Boxer, Delivery, Supplier or Manager. Earn 💵 Tips, then spend them in 🏠 House, 🛒 Shop and 👔 Manager. Deliver to houses 1–12 and buy the Pizza Palace to win +10 Coins!");
+      }
+      if (game.mode === "ragdoll"){ /* .82 W1: Ragdoll dispatch — music auto-fires at 26661 for non-hush modes, nothing extra needed */
+        initRagdoll(scene, avatar, bots);
+        chatSys("🫠 Ragdoll! Go limp, tumble, and cause chaos — three modes in one game: Sandbox, Powers and Hangout. R (or the Go Limp button) flops you limp; press it again to get back up.");
+        chatSys("💥 Digits 1–5 pick a power, Q fires it — buy powers at the shrine in the Powers arena with Points. Launch pads bounce you sky-high, hammers knock you flying, and the Hangout obby's 10 stages win +10 Coins!");
       }
       if (game.mode === "hush"){
         initHush71(scene, avatar, bots);
@@ -30098,6 +30659,7 @@ function renderDevMarketPage69(){
       if (typeof car.speed !== "number") car.speed = 0;
       car.speed = 0; car.blocked = false; /* .81 W0-A B1: entry resets the car's driver state — a blocked latch left over from before the exit must never make a freshly entered car refuse to drive */
       P.studioDriving = car;
+      try { studioCarUnwedge82(car); } catch(e){} /* .82 W0-B B2: a car parked overlapping a lip/wall must not trap the driver the moment they get in — un-wedge (step up from rest, or push out) before the first tick, so P.px/P.py/P.pz and the mesh pin below already use the freed position */
       P.px = car.x; P.pz = car.z; P.py = car.y; P.vy = 0; P.faceYaw = car.a;
       if (car.mesh){ car.mesh.position.set(car.x, car.y + (car.part.sy || 1.6) / 2, car.z); car.mesh.rotation.y = car.a; } /* .80: mesh Group origin is the part CENTER (partMesh tail), car.y is GROUND — position at center height or the wheels sink */
       toast("🚗 Driving! WASD to drive");
@@ -30178,6 +30740,65 @@ function renderDevMarketPage69(){
       }
       return top81;
     }
+    function studioCarStepTops82(x, z, a, y){
+      /* .82 W0-B B2: every solid top the car's rect would hit at (x, z), ASCENDING (deduped) — the per-part step-up list. Same skips and SAT test as studioCarStepTop / HUSH71.carHitsWall71; the caller tries each candidate low-to-high and re-tests at its own top, so the lowest climbable lip wins instead of the tallest part in the footprint vetoing the climb. Returns [] when nothing blocks. */
+      if (!P || !P.colliders) return [];
+      var fx = Math.sin(a), fz = Math.cos(a);
+      var rx = Math.cos(a), rz = -Math.sin(a);
+      var axes = [[fx, fz], [rx, rz], [1, 0], [0, 1]];
+      var tops82 = [];
+      for (var i = 0; i < P.colliders.length; i++){
+        var p = P.colliders[i];
+        if (p.behavior === "coin" || p.behavior === "checkpoint" || p.behavior === "finish") continue;
+        if (p.canCollide === false) continue;
+        var pTop = p.y + p.sy / 2, pBot = p.y - p.sy / 2;
+        if (pTop <= y + 0.05 || pBot >= y + 1.5) continue;
+        var ex = partExtents(p);
+        var dx = x - p.x, dz = z - p.z, hit = true;
+        for (var k = 0; k < 4; k++){
+          var ax = axes[k][0], az = axes[k][1];
+          var cProj = Math.abs(dx * ax + dz * az);
+          var cRad = 1.15 * Math.abs(rx * ax + rz * az) + 2.35 * Math.abs(fx * ax + fz * az);
+          var bRad = ex.hx * Math.abs(ax) + ex.hz * Math.abs(az);
+          if (cProj > cRad + bRad){ hit = false; break; }
+        }
+        if (hit && tops82.indexOf(pTop) < 0) tops82.push(pTop);
+      }
+      tops82.sort(function(a, b){ return a - b; });
+      return tops82;
+    }
+    function studioCarUnwedge82(car){
+      /* .82 W0-B B2: un-wedge a car whose rect ALREADY overlaps a wall-band collider at rest (the .81 live B2 state — every candidate move still overlaps, so tickStudioCars zeroes speed and re-sets blocked every frame while steering still rotates). Tried in order: (a) step up from rest to the lowest climbable overlapped top (the .81 step-up only ran after a failed MOVE, never from rest); (b) push the car out to the nearest free spot, searching outward in 0.25-stud steps, back first — a spot counts when the car rect is free there (carHitsWall71) and, where the free-spot test agrees, the player-sized AABB is free too (HUSH71.carFreeSpot71); a car-rect-free spot that the player test vetoes (e.g. a low lintel over it) is kept as a fallback so the rescue is never vetoed by a part the car itself clears. Returns true when the car was moved. No-op when the car is free at rest (the normal case — one SAT test per tick). */
+      if (!P || !P.colliders || !car) return false;
+      if (typeof HUSH71 === "undefined" || typeof HUSH71.carHitsWall71 !== "function") return false;
+      if (typeof car.a !== "number" || typeof car.y !== "number") return false;
+      if (!HUSH71.carHitsWall71(car.x, car.z, car.a, car.y)) return false;
+      var tops82 = studioCarStepTops82(car.x, car.z, car.a, car.y);
+      for (var i = 0; i < tops82.length; i++){
+        var t82 = tops82[i];
+        if (t82 > car.y && t82 - car.y <= 0.6 && !HUSH71.carHitsWall71(car.x, car.z, car.a, t82)){ car.y = t82; car.blocked = false; studioCarPinMesh82(car); return true; }
+      }
+      var fx = Math.sin(car.a), fz = Math.cos(car.a);
+      var rx = Math.cos(car.a), rz = -Math.sin(car.a);
+      var dirs82 = [[-fx, -fz], [fx, fz], [-rx, -rz], [rx, rz], [-fx - rx, -fz - rz], [-fx + rx, -fz + rz], [fx - rx, fz - rz], [fx + rx, fz + rz]];
+      var freeFn82 = (typeof HUSH71.carFreeSpot71 === "function") ? HUSH71.carFreeSpot71 : null;
+      var fallback82 = null;
+      for (var d82 = 0.25; d82 <= 6.0; d82 += 0.25){
+        for (var k82 = 0; k82 < dirs82.length; k82++){
+          var nx82 = car.x + dirs82[k82][0] * d82, nz82 = car.z + dirs82[k82][1] * d82;
+          if (HUSH71.carHitsWall71(nx82, nz82, car.a, car.y)) continue;
+          if (freeFn82 && !freeFn82(nx82, nz82, car.y)){ if (!fallback82) fallback82 = { x: nx82, z: nz82 }; continue; }
+          car.x = nx82; car.z = nz82; car.blocked = false; studioCarPinMesh82(car); return true;
+        }
+      }
+      if (fallback82){ car.x = fallback82.x; car.z = fallback82.z; car.blocked = false; studioCarPinMesh82(car); return true; }
+      return false;
+    }
+    function studioCarPinMesh82(car){
+      /* .82 W0-B B2: re-pin the car mesh to the car record after an un-wedge move (same math as the tick / enter pin: mesh origin is the part CENTER, car.y is GROUND). Guarded — probe/sim cars without a mesh, and cars without a part record, skip silently. */
+      if (!car || !car.mesh || !car.part) return;
+      try { car.mesh.position.set(car.x, car.y + (car.part.sy || 1.6) / 2, car.z); car.mesh.rotation.y = car.a; } catch(e){}
+    }
     function studioCarGroundY(x, z, a, y){
       /* .81 W0-A B2: the highest solid top under the car's footprint that the car could stand on (top at or just below the car's current ground). Same SAT overlap as studioCarStepTop; null when nothing supports the car (off the baseplate edge — car.y is left alone, so .80 off-edge behaviour is unchanged). */
       if (!P || !P.colliders) return null;
@@ -30245,6 +30866,7 @@ function renderDevMarketPage69(){
       if (car.blocked){
         if (fwd < -0.05){ car.blocked = false; car.speed += fwd * ACC * dt; }
         else if (Math.abs(fwd) < 0.05) car.speed *= Math.pow(0.4, dt);
+        else { car.speed += fwd * ACC * dt; } /* .82 W0-B B2: COMPANION to the real-displacement fix — the old code only ever cleared blocked via a zero-displacement "successful" move test, so with that gone a car that legitimately stops (speed 0, blocked true) could never rebuild speed on W again. Forward speed now rebuilds while blocked; the failed move still zeroes it each frame, so a car held against a wall still never creeps — but blocked now stays honestly true until the car REALLY moves, and a freed car drives off on the first W tick. */
       } else {
         car.speed += fwd * ACC * dt;
         if (Math.abs(fwd) < 0.05) car.speed *= Math.pow(0.4, dt); /* coast-down */
@@ -30260,24 +30882,36 @@ function renderDevMarketPage69(){
       /* Move axis-separated against the SAT wall test, so the car SLIDES
          along a wall instead of wedging (tickCars71 pattern, incl. the 1e-9
          no-op guard). carHitsWall71 reads P.colliders — car parts are NOT in it (Spec 1a). */
+      /* .82 W0-B B2: un-wedge before the move — a car that ground-follow dropped into an overlap, or that a script/turn pushed onto a lip edge, is freed (step up from rest, or push out) instead of sitting wedged with speed zeroed every frame. No-op when the car is free at rest. */
+      try { studioCarUnwedge82(car); } catch(e){}
       var fx = Math.sin(car.a), fz = Math.cos(car.a);
       var dx = fx * car.speed * dt, dz = fz * car.speed * dt;
       var nx = car.x + dx, nz = car.z + dz, moved = false;
+      var ox82 = car.x, oz82 = car.z; /* .82 W0-B B2: the pre-move position — moved only counts if the car REALLY displaced (see below) */
       if (!HUSH71.carHitsWall71(nx, nz, car.a, car.y)){ car.x = nx; car.z = nz; moved = true; }
       else {
-        /* .81 W0-A B2: step-up — if everything blocking the move is a low lip (its top within 0.6 studs above the car's ground), lift the car onto it and retry the move at the new height. A real wall on (or behind) the lip still blocks at the new height, so walls stay unclimbable. */
-        var stepTop81 = studioCarStepTop(nx, nz, car.a, car.y);
-        if (stepTop81 != null && stepTop81 > car.y && stepTop81 - car.y <= 0.6 && !HUSH71.carHitsWall71(nx, nz, car.a, stepTop81)){ car.y = stepTop81; car.x = nx; car.z = nz; moved = true; }
-        else {
+        /* .82 W0-B B2: step-up PER PART, lowest climbable top first — studioCarStepTops82 returns every overlapping top ascending, so a 0.5 lip still climbs even when a taller part (house wall, second slab) shares the footprint; the old max-top code let that one tall part veto the climb. Each candidate is re-tested at its own top, cap 0.6 per candidate, so walls stay unclimbable. */
+        var tops82 = studioCarStepTops82(nx, nz, car.a, car.y);
+        for (var ti82 = 0; ti82 < tops82.length; ti82++){
+          var stepTop82 = tops82[ti82];
+          if (stepTop82 > car.y && stepTop82 - car.y <= 0.6 && !HUSH71.carHitsWall71(nx, nz, car.a, stepTop82)){ car.y = stepTop82; car.x = nx; car.z = nz; moved = true; break; }
+        }
+        if (!moved){
           if (Math.abs(dx) > 1e-9 && !HUSH71.carHitsWall71(car.x + dx, car.z, car.a, car.y)){ car.x = car.x + dx; moved = true; }
           if (Math.abs(dz) > 1e-9 && !HUSH71.carHitsWall71(car.x, car.z + dz, car.a, car.y)){ car.z = car.z + dz; moved = true; }
         }
       }
+      /* .82 W0-B B2: a candidate that returns the car to its current position is NOT a move — the old code set moved=true on a zero-displacement full-move test (speed ~0, resting a hair short of contact), which cleared blocked every other frame and flapped the latch so held W never rebuilt speed past 0.22. Real displacement (x/z, or a step-up y change) is required; the blocked-latch companion above keeps a stopped car able to rebuild speed on W. */
+      if (moved && car.x === ox82 && car.z === oz82) moved = false;
       if (moved) car.blocked = false;
       else { car.speed = 0; car.blocked = true; } /* fully blocked — stop dead, never wedge */
       /* .81 W0-A B2: ground-following — after the move, settle the car onto the highest solid top under its footprint (the slab it just climbed, or the baseplate it rolled back down to). Only settles within 1 stud of the current height, and never when nothing supports the car (off the baseplate edge) — so .80 off-edge behaviour is unchanged. */
       var gy81 = studioCarGroundY(car.x, car.z, car.a, car.y);
-      if (gy81 != null && gy81 !== car.y && gy81 >= car.y - 1.0) car.y = gy81;
+      if (gy81 != null && gy81 !== car.y && gy81 >= car.y - 1.0){
+        var oldY82 = car.y; car.y = gy81;
+        /* .82 W0-B B2: re-validate after the ground-follow settle — a drop (or rise) can re-arm as walls parts that were skipped at the old height (e.g. a floating part whose bottom clears the old band but not the new one). If the new height wedges the car, keep the old height; the per-tick un-wedge will sort the car out from there. */
+        if (HUSH71.carHitsWall71(car.x, car.z, car.a, car.y)) car.y = oldY82;
+      }
       /* NO HUSH map clamp here (Studio places have no fixed bounds — driving
          off the baseplate edge falls + respawns like walking off). NO engine
          noise, NO run-over, NO HUSH69.gear read: base stats always. */
@@ -31195,7 +31829,8 @@ function renderDevMarketPage69(){
       "grow-a-garden": ["Just planted carrots — they'll be ripe before you know it!", "Watering my pumpkins — big ones sell for so many Sheckles!", "The weather changed! Watch the crops — a mutation is worth a fortune!", "Harvest day! My basket is full of strawberries and sunshine.", "Saved up for a new plot — the garden keeps growing!", "My Bunny helps the crops grow faster — best garden buddy!", "Sunflowers are tall today. The garden is thriving!", "Sold my whole harvest — Sheckles in the bank, seeds in the ground!"], /* .55 (d): Grow a Garden's own A6-timer lines — in .54 this game had no table and botLinesFor fell back to the plaza lines above, so garden bots talked about the fountain. */
       "arena": ["My blaster is warmed up — this arena round is mine!", "Nice shooting — that's another elim for me!", "Win this round and I'm top of the arena board!", "Keep moving and keep shooting — the arena rewards the bold!"],
       "blox-rivals": ["A duel against my rival — first to ten wins this round!", "My rival is quick — but my aim is quicker!", "Shoot straight, duel fair — that's how rivals settle it!", "One more round and I'll win this duel!"],
-      "murder-mystery": ["The murderer is out there — stay close and watch for the knife!", "I found a clue — the detective in me says check the sheriff!", "Innocent for now — but I'm watching everyone in this round!", "If the sheriff drops the gun, grab it fast!"]
+      "murder-mystery": ["The murderer is out there — stay close and watch for the knife!", "I found a clue — the detective in me says check the sheriff!", "Innocent for now — but I'm watching everyone in this round!", "If the sheriff drops the gun, grab it fast!"],
+      "ragdoll": ["Going limp on purpose is the best trick in this whole place!", "Hit the launch pad and just flop — tumbling is half the fun!", "I bounced off a hammer and landed right on my feet. Almost.", "Meet me by the benches — the plaza is perfect for hanging out!", "The obby tower is calling — race you to the top, no flopping allowed!", "I got launched so high I could see the whole yard from up there!"] /* .82 W5: Ragdoll Hangout lines — original, friendly plaza/obby/limp chat so botLinesFor never falls back to hangout-plaza fountain lines through ragdoll bots. */
     };
     function botLinesFor(gameId){
       var k = String(gameId || "").toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -31208,7 +31843,248 @@ function renderDevMarketPage69(){
       if (k === "bloxrivals" || k === "rivals") return BOT_LINES_BY_GAME["blox-rivals"];
       if (k === "murdermystery" || k === "mm") return BOT_LINES_BY_GAME["murder-mystery"];
       if (k === "growagarden" || k === "garden") return BOT_LINES_BY_GAME["grow-a-garden"]; /* .55 (d): was falling through to the plaza default — garden bots spoke fountain lines. */
+      if (k === "ragdoll") return BOT_LINES_BY_GAME["ragdoll"]; /* .82 W5: ragdoll bots speak their own Hangout lines, never the plaza fallback. */
       return BOT_LINES_BY_GAME["hangout-plaza"];
+    }
+    /* .82 W5: Ragdoll bots — dummies + NPCs + socializers, all clearly
+       labelled. The 4 generic bots (maya/leo/zara/tom, BOT tags) are
+       assigned per mode by ragdollInitBots82; up to 4 extra plain bot
+       meshes (DUMMY tags, NOT real player accounts) are spawned as Powers
+       rampage targets. Bots never trade, hold items, or buy anything.
+       Limp lives ONLY on the bot object (b.ragdollLimp / b.ragdollLimpT,
+       mirrored into getAnim(b.mesh).limpT for W3's anim branch) — never
+       on P.dying37, never through deathSound37/deathFade37, and the
+       BOT/DUMMY label is never hidden while limp. Coordinate contract
+       for W2's map (140x140 centred on 0,0): Sandbox yard WEST (x -70..
+       -15), Powers arena EAST (x 15..70, pens around x 38..54), Hangout
+       plaza SOUTH (z 15..70, benches around z 42..55), spawn plaza centre.
+       If W2 moves a zone, move the matching spot list below with it. */
+    var RAGDOLL_DUMMY_DEFS82 = [
+      { name:"dummy1", colors:{ head:"#e8e8e8", torso:"#8f9bb0", arms:"#e8e8e8", legs:"#5b6470" }, face:"smile" },
+      { name:"dummy2", colors:{ head:"#f2c894", torso:"#c9cfda", arms:"#f2c894", legs:"#5b6470" }, face:"happy" },
+      { name:"dummy3", colors:{ head:"#c68642", torso:"#a3aebb", arms:"#c68642", legs:"#23252b" }, face:"grin" },
+      { name:"dummy4", colors:{ head:"#8d5524", torso:"#9aa3ad", arms:"#8d5524", legs:"#274e13" }, face:"cool" }
+    ];
+    var RAGDOLL_DUMMY_NAMES82 = ["dummy1", "dummy2", "dummy3", "dummy4"];
+    var RAGDOLL_SANDBOX_HOMES82 = [[-48, -12], [-40, 4], [-52, 10], [-42, 18]]; /* dummy home spots in the Sandbox yard (west) */
+    var RAGDOLL_PEN_HOMES82 = [[38, -20], [52, -8], [40, 12], [54, 20]]; /* NPC pen homes in the Powers arena (east) */
+    var RAGDOLL_PLAZA_HOMES82 = [[-12, 42], [0, 48], [12, 42], [6, 55]]; /* bench spots in the Hangout plaza (south) */
+    var RAGDOLL_PITS82 = [{ x:-54, z:-2, r:4 }, { x:48, z:-12, r:4 }, { x:48, z:12, r:4 }]; /* .82 FIX82 F6: real W2 pit centres (Sandbox -58..-50 x -6..2; arena 44..52 x -16..-8 and 8..16). W5's old centres were solid ground/wall — dummies went limp on dry land and never respawned from a real pit via W5. */
+    var RAGDOLL_EMOTES82 = ["wave", "cheer", "clap", "sit", "dance"]; /* Hangout socializer emotes — existing EMOTES only, no new emote system */
+    function ragdollBotHome82(b){
+      /* .82 W5: where this bot belongs right now. Generic bots move with
+         the mode (Sandbox yard -> arena pens -> plaza benches); the DUMMY
+         extras always stay in their arena pen. */
+      var mode = (P && P.ragdoll && typeof P.ragdoll.mode === "string") ? P.ragdoll.mode : "sandbox";
+      if (b.isDummy82) return RAGDOLL_PEN_HOMES82[b.ragdollIdx82 || 0];
+      var i = (typeof b.ragdollIdx82 === "number") ? b.ragdollIdx82 : 0;
+      if (mode === "powers") return RAGDOLL_PEN_HOMES82[i];
+      if (mode === "hangout") return RAGDOLL_PLAZA_HOMES82[i];
+      return RAGDOLL_SANDBOX_HOMES82[i];
+    }
+    function ragdollPickChatBot82(){
+      /* .82 W5: the ambient chat timer's speaker. In Ragdoll, only the 4
+         generic socializers may speak (ragdoll lines); DUMMY extras are
+         silent targets. Everywhere else, the plain random bot. */
+      if (!P || !P.bots || !P.bots.length) return null;
+      if (!P.ragdoll){ return P.bots[Math.floor(Math.random() * P.bots.length)]; }
+      var talkers = [];
+      for (var i = 0; i < P.bots.length; i++){ if (!P.bots[i].isDummy82) talkers.push(P.bots[i]); }
+      if (!talkers.length) return null;
+      return talkers[Math.floor(Math.random() * talkers.length)];
+    }
+    function ragdollInitBots82(bots){
+      /* .82 W5: called from initRagdoll (W1) with the 4 generic bots
+         startPlay spawned. Assigns them as Sandbox dummies at their yard
+         home spots and spawns up to 4 extra DUMMY meshes in the arena
+         pens. Idempotent: a second call first clears any extras left by
+         a previous init. Returns the number of extra dummies spawned. */
+      if (!P || !P.ragdoll || !P.scene || !bots || !bots.length) return 0;
+      if (P.ragdoll.extras82 && P.ragdoll.extras82.length) ragdollClearBots82();
+      if (!P.ragdoll) return 0; /* clear ran while leaving — do not re-add */
+      var i, b;
+      for (i = 0; i < bots.length; i++){
+        b = bots[i];
+        b.isRagdoll82 = true; b.isDummy82 = false; b.ragdollIdx82 = i % 4;
+        b.ragdollRole82 = "dummy"; b.ragdollMode82 = "";
+        b.ragdollLimp = false; b.ragdollLimpT = 0; b.ragdollRespawnT = 0;
+        b.ragdollVX = 0; b.ragdollVZ = 0; b.ragdollEmoteT = 6 + Math.random() * 8;
+        var home = RAGDOLL_SANDBOX_HOMES82[b.ragdollIdx82];
+        b.ragdollHome82 = home;
+        b.x = home[0]; b.z = home[1]; b.tx = home[0]; b.tz = home[1]; b.wait = Math.random() * 2;
+        if (b.mesh){ b.mesh.position.x = b.x; b.mesh.position.z = b.z; if (b.label60) b.label60.visible = true; }
+      }
+      var extras = [];
+      for (i = 0; i < RAGDOLL_DUMMY_DEFS82.length; i++){
+        var def = RAGDOLL_DUMMY_DEFS82[i];
+        var m82 = buildAvatarMesh(def); P.scene.add(m82);
+        var label82 = labelSprite(def.name, "DUMMY"); label82.position.y = 2.85; m82.add(label82);
+        var pen = RAGDOLL_PEN_HOMES82[i];
+        var d = { def:def, mesh:m82, x:pen[0], z:pen[1], y:(bots[0] && bots[0].y) || 1,
+                  tx:pen[0], tz:pen[1], wait: Math.random() * 2, bubble:null, bubbleT:0, phase: Math.random() * 7 };
+        d.label60 = label82; /* same slot the generic bots use, so the stacked-label fade finds it */
+        d.isRagdoll82 = true; d.isDummy82 = true; d.ragdollIdx82 = i;
+        d.ragdollRole82 = "npc"; d.ragdollMode82 = "";
+        d.ragdollLimp = false; d.ragdollLimpT = 0; d.ragdollRespawnT = 0;
+        d.ragdollVX = 0; d.ragdollVZ = 0; d.ragdollEmoteT = 0; /* extras never emote */
+        d.ragdollHome82 = pen;
+        m82.position.x = d.x; m82.position.z = d.z;
+        P.bots.push(d); extras.push(d);
+      }
+      P.ragdoll.extras82 = extras;
+      return extras.length;
+    }
+    function ragdollHitBot82(b, dur, kx, kz){
+      /* .82 W5: the hit entry W3/W4 call when a toy weapon, power, hammer
+         or trap hits a dummy/NPC: flinch + limp + tumble. dur is the limp
+         seconds (default ~4 s, the Sandbox get-up time); kx/kz is the
+         knockback velocity in studs/s (decays in the tick). Sets the bot-
+         object flags W3's limp anim branch reads — never anything
+         death-related, never a Coin payout, never damageBot. */
+      if (!b || !b.mesh) return false;
+      if (!P || !P.ragdoll) return false; /* limp only exists inside a ragdoll session */
+      b.ragdollLimp = true;
+      b.ragdollLimpT = (typeof dur === "number" && dur > 0) ? dur : 4;
+      b.ragdollVX = (typeof kx === "number") ? kx : 0;
+      b.ragdollVZ = (typeof kz === "number") ? kz : 0;
+      try { flinchAvatar(b.mesh); } catch(e){}
+      try { var a82 = getAnim(b.mesh); a82.limpT = b.ragdollLimpT; } catch(e){}
+      return true;
+    }
+    function ragdollTickBots82(dt){
+      /* .82 W5: called from updateRagdoll (W3) every frame. Drives all 8
+         ragdoll bots (4 generic + 4 DUMMY extras): bounded wandering
+         around their mode home (same shape as the generic playLoop bot
+         loop — walk 3.4 studs/s, wait, retarget — so no per-frame cost
+         other games do not already pay), limp timers, knockback slide,
+         pit respawns and pen respawns, Hangout emotes. Frame-guarded on
+         P.time like pzUpdateBots so a second caller in the same frame
+         can never double-advance a timer. */
+      if (!P || !P.ragdoll || P.paused || !P.bots || !P.bots.length) return;
+      if (typeof dt !== "number" || dt <= 0) dt = 0.016;
+      if (dt > 0.1) dt = 0.1;
+      var RG82 = P.ragdoll;
+      var f = P.time; if (RG82._botFrame82 === f) return; RG82._botFrame82 = f;
+      var mode = (typeof RG82.mode === "string") ? RG82.mode : "sandbox";
+      var i, b, home;
+      for (i = 0; i < P.bots.length; i++){
+        b = P.bots[i];
+        if (!b.isRagdoll82 || !b.mesh) continue;
+        /* mode change: re-home the generic bots (dummies -> pens -> benches) */
+        if (b.ragdollMode82 !== mode && !b.isDummy82){
+          b.ragdollMode82 = mode;
+          home = ragdollBotHome82(b); b.ragdollHome82 = home;
+          b.tx = home[0]; b.tz = home[1]; b.wait = 0;
+        }
+        /* limp timer: count down; at 0 the bot gets back up. Mirrored
+           into getAnim so W3's limp anim branch sees it too. */
+        if (b.ragdollLimpT > 0){
+          b.ragdollLimpT -= dt;
+          try { getAnim(b.mesh).limpT = Math.max(0, b.ragdollLimpT); } catch(e){}
+          if (b.ragdollLimpT <= 0){ b.ragdollLimpT = 0; b.ragdollLimp = false; try { getAnim(b.mesh).limpT = 0; } catch(e){} }
+        }
+        /* knockback slide (the tumble): decays fast, clamped to the map */
+        if (b.ragdollVX || b.ragdollVZ){
+          b.x += b.ragdollVX * dt; b.z += b.ragdollVZ * dt;
+          var dec82 = Math.max(0, 1 - 3 * dt); b.ragdollVX *= dec82; b.ragdollVZ *= dec82;
+          if (Math.abs(b.ragdollVX) < 0.1) b.ragdollVX = 0;
+          if (Math.abs(b.ragdollVZ) < 0.1) b.ragdollVZ = 0;
+          b.x = Math.max(-69.61, Math.min(69.61, b.x));
+          b.z = Math.max(-69.61, Math.min(69.61, b.z));
+        }
+        /* pit check: a bot tossed into a pit respawns at its home spot.
+           Generic dummies come back after ~2 s; pen NPCs after ~5 s. */
+        if (!b.ragdollRespawnT){
+          for (var pi = 0; pi < RAGDOLL_PITS82.length; pi++){
+            var pit82 = RAGDOLL_PITS82[pi];
+            var pdx = b.x - pit82.x, pdz = b.z - pit82.z;
+            if (pdx * pdx + pdz * pdz < pit82.r * pit82.r){ b.ragdollRespawnT = b.isDummy82 ? 5 : 2; b.ragdollLimp = true; b.ragdollLimpT = Math.max(b.ragdollLimpT, b.ragdollRespawnT); break; }
+          }
+          if (!b.ragdollRespawnT && typeof b.y === "number" && b.y < -25) b.ragdollRespawnT = b.isDummy82 ? 5 : 2; /* fell through the floor */
+        }
+        if (b.ragdollRespawnT){
+          b.ragdollRespawnT -= dt;
+          if (b.ragdollRespawnT <= 0){
+            b.ragdollRespawnT = 0; b.ragdollLimp = false; b.ragdollLimpT = 0;
+            b.ragdollVX = 0; b.ragdollVZ = 0;
+            try { getAnim(b.mesh).limpT = 0; } catch(e){}
+            home = ragdollBotHome82(b); b.ragdollHome82 = home;
+            b.x = home[0]; b.z = home[1]; b.tx = home[0]; b.tz = home[1]; b.wait = 1;
+            if (b.mesh){ b.mesh.position.x = b.x; b.mesh.position.z = b.z; }
+          }
+        }
+        /* wandering (skipped while limp or waiting on a respawn) */
+        var spd82 = 0;
+        if (!b.ragdollLimp && !b.ragdollRespawnT){
+          b.wait -= dt;
+          var dx82 = b.tx - b.x, dz82 = b.tz - b.z, dist82 = Math.hypot(dx82, dz82);
+          if (dist82 > 1.2 && b.wait <= 0){
+            spd82 = 3.4 * (P.diffMult78 || 1);
+            b.x += dx82 / dist82 * spd82 * dt; b.z += dz82 / dist82 * spd82 * dt;
+            b.faceYaw = Math.atan2(dx82, dz82);
+          } else if (b.wait <= 0){
+            b.wait = 1 + Math.random() * 2.5;
+            home = ragdollBotHome82(b);
+            b.tx = home[0] + (Math.random() * 24 - 12); b.tz = home[1] + (Math.random() * 24 - 12);
+            b.tx = Math.max(-69.61, Math.min(69.61, b.tx)); b.tz = Math.max(-69.61, Math.min(69.61, b.tz));
+          }
+        }
+        if (b.faceYaw == null) b.faceYaw = b.mesh.rotation.y || 0;
+        b.mesh.position.x = b.x; b.mesh.position.z = b.z;
+        /* Hangout socializers emote on a timer (existing emote system,
+           idle only — updateAvatarAnim cancels an emote on move, so a
+           wandering bot never emotes mid-stride). DUMMY extras never emote. */
+        if (mode === "hangout" && !b.isDummy82 && !b.ragdollLimp && !b.ragdollRespawnT && spd82 === 0){
+          b.ragdollEmoteT -= dt;
+          if (b.ragdollEmoteT <= 0){
+            b.ragdollEmoteT = 10 + Math.random() * 10;
+            try { startEmote(b.mesh, RAGDOLL_EMOTES82[Math.floor(Math.random() * RAGDOLL_EMOTES82.length)]); } catch(e){}
+          }
+        }
+        /* pose — limp reaches W3's anim branch through ctx.limp AND the
+           mirrored getAnim limpT; the label is never hidden while limp. */
+        try {
+          updateAvatarAnim(b.mesh, dt, { moving: spd82 > 0, sprint:false, grounded:true, vy:0,
+            baseYaw: b.faceYaw, baseY: b.y, inGame:false, limp: !!b.ragdollLimp });
+        } catch(e){}
+        if (b.label60) b.label60.visible = true; /* .82 W5: a limp dummy/NPC must not look like a dead player — the BOT/DUMMY tag stays visible while limp, always */
+        if (b.bubbleT > 0){ b.bubbleT -= dt; if (b.bubbleT <= 0 && b.bubble){ b.mesh.remove(b.bubble); b.bubble = null; } }
+      }
+    }
+    function ragdollClearBots82(){
+      /* .82 W5: called from cleanupRagdoll (W1). Second line of defence
+         against the brief's leak risk (a limp flag surviving into
+         another game would make players flop in Arena): clears EVERY
+         per-bot limp flag and timer on every ragdoll bot, removes the
+         extra DUMMY meshes + their labels from the scene, and resets the
+         generic bots' ragdoll state. Safe to call twice and safe to call
+         when the session is already gone (leavePlay may call it after
+         P.ragdoll is nulled). Returns the number of extra meshes removed. */
+      var removed82 = 0;
+      try {
+        if (P && P.bots){
+          var i, b;
+          for (i = P.bots.length - 1; i >= 0; i--){
+            b = P.bots[i];
+            if (!b) continue;
+            if (b.isDummy82){
+              try { if (P.scene && b.mesh) P.scene.remove(b.mesh); } catch(e){}
+              P.bots.splice(i, 1); removed82++;
+              continue;
+            }
+            if (b.isRagdoll82){
+              b.ragdollLimp = false; b.ragdollLimpT = 0; b.ragdollRespawnT = 0;
+              b.ragdollVX = 0; b.ragdollVZ = 0; b.ragdollEmoteT = 0; b.ragdollMode82 = "";
+              try { var a82 = getAnim(b.mesh); a82.limpT = 0; a82.emote = null; a82.emoteT = 0; } catch(e){}
+              if (b.label60) b.label60.visible = true;
+              b.isRagdoll82 = false; b.ragdollRole82 = "";
+            }
+          }
+        }
+        if (P && P.ragdoll){ P.ragdoll.extras82 = []; P.ragdoll._botFrame82 = null; }
+        if (typeof RG !== "undefined" && RG){ RG.extras82 = []; RG._botFrame82 = null; }
+      } catch(e){}
+      return removed82;
     }
     /* .54 W1: game-aware chat dispatcher (exact specified text). The chat
        workstreams register handlers in BOT_CHAT54["nights"/"dad"/"tower"/
@@ -32576,6 +33452,7 @@ function renderDevMarketPage69(){
       /* .77 P9: clamp the player inside the HUSH map (130x95) — the boundary walls have colliders, but exitCar71 can drop the player past them and moveAxis's push-out then shoves them further out; without this the player walks off the map edge into the void. Gated on P.hush71 (moveAxis is shared — other games have larger maps). Runs every moveAxis call, incl. the per-frame gravity moveAxis("y"), so it self-heals. */
       if (P.hush71){ P.px = Math.max(0.39, Math.min(129.61, P.px)); P.pz = Math.max(0.39, Math.min(94.61, P.pz)); }
       if (P.pizza){ P.px = Math.max(-74.61, Math.min(74.61, P.px)); P.pz = Math.max(-84.61, Math.min(84.61, P.pz)); } /* .81 W2: clamp the player inside the pizza map (150x170, centred on 0,0) — same .77 P9 pattern as HUSH, gated on P.pizza (moveAxis is shared). Runs every moveAxis call, incl. the per-frame gravity moveAxis("y"), so it self-heals. */
+      if (P.ragdoll){ P.px = Math.max(-69.61, Math.min(69.61, P.px)); P.pz = Math.max(-69.61, Math.min(69.61, P.pz)); } /* .82 W2: clamp the player inside the Ragdoll map (140x140, centred on 0,0) — same .77 P9 pattern as HUSH/pizza, gated on P.ragdoll (moveAxis is shared). Runs every moveAxis call, incl. the per-frame gravity moveAxis("y"), so it self-heals. */
     }
     function doRespawn(force){
       if (!P) return;
@@ -32620,7 +33497,7 @@ function renderDevMarketPage69(){
       if (P.dying37){ deathRestore37(); P.dying37 = false; P.deathT37 = 0; }
       var rt = (!force && P.game && P.game.respawnTime) || 0;
       if (rt > 0){ P.respawnWait = rt; chatSys("⏳ Respawning in " + Math.ceil(rt) + "…"); return; }
-      P.px = P.respawn.x; P.py = P.respawn.y; P.pz = P.respawn.z; P.vy = 0; P.won = false;
+      P.px = P.respawn.x; P.py = P.respawn.y; P.pz = P.respawn.z; P.vy = 0; P.won = false; if (P.ragdoll){ P.ragdoll.limp = false; P.ragdoll.getUpT = 0; P.ragdoll.forceLimpT = 0; P.ragdoll.kvx = 0; P.ragdoll.kvz = 0; } /* .82 W3: respawn stands you back up — a pit fall while limp respawns normally, never limp-locked */
       if (typeof PZ !== "undefined" && PZ && PZ.driving  ) { PZ.driving = false; } /* .81 PZ-C (B1): respawn clears the pizza driver state so the car is re-enterable; do NOT call pzParkVehicle here - it would move P back beside the car after the respawn teleport */
     }
     function onWin(){
@@ -32782,7 +33659,7 @@ function renderDevMarketPage69(){
         if (!P.test && P.time - (P.badgeT || 0) > 2){ P.badgeT = P.time; checkPlayBadges(); }
         /* bots */
         P.bots.forEach(function(b){
-          if (P.egg || P.mm || P.disaster || P.tycoon || P.tower || P.bloxburg || P.brainrot || P.horror || P.dad || P.nights || P.blade || P.pizza) return; /* Steal an Egg, Murder Mystery, Natural Disaster, Super Hero Tycoon, Tower of Hell, Bloxburg, Steal a Brainrot, Haunted Escape, Impress Your Dad, 99 Nights and Pizza Place (.81 PZ-D) drive their own bots — Rivals bots wander here like Arena bots, and updateRivals handles their shooting */
+          if (P.egg || P.mm || P.disaster || P.tycoon || P.tower || P.bloxburg || P.brainrot || P.horror || P.dad || P.nights || P.blade || P.pizza || P.ragdoll) return; /* Steal an Egg, Murder Mystery, Natural Disaster, Super Hero Tycoon, Tower of Hell, Bloxburg, Steal a Brainrot, Haunted Escape, Impress Your Dad, 99 Nights and Pizza Place (.81 PZ-D) drive their own bots — Rivals bots wander here like Arena bots, and updateRivals handles their shooting. .82 W5: Ragdoll drives its own bots in ragdollTickBots82 (limp timers + pit/pen respawns + mode homes) — the generic loop would fight the limp state and walk a limp dummy. */
           b.wait -= dt;
           var dx = b.tx - b.x, dz = b.tz - b.z, dist = Math.hypot(dx, dz);
           var spd = 0;
@@ -32793,11 +33670,11 @@ function renderDevMarketPage69(){
           if (b.faceYaw == null) b.faceYaw = b.mesh.rotation.y || 0;
           b.mesh.position.x = b.x; b.mesh.position.z = b.z;
           updateAvatarAnim(b.mesh, dt, { moving: spd > 0, sprint:false, grounded:true, vy:0,
-            baseYaw: b.faceYaw, baseY: b.y, inGame:false });
+            baseYaw: b.faceYaw, baseY: b.y, inGame:false, limp: !!b.ragdollLimp }); /* .82 W3: a limp dummy keeps its DUMMY/BOT tag visible and never triggers the death path */
           if (b.bubbleT > 0){ b.bubbleT -= dt; if (b.bubbleT <= 0 && b.bubble){ b.mesh.remove(b.bubble); b.bubble = null; } }
         });
         P.chatTimer -= dt;
-        if (P.chatTimer <= 0){ P.chatTimer = 6 + Math.random()*8; if (P.bots.length && !(P.blade && P.blade.practice)) botSayGated54(P.bots[Math.floor(Math.random() * P.bots.length)]); } /* .54 W1: restored .51 A6 timer (6-14s); the ambient line is picked from botLinesFor(P.game.id) inside botSay and spoken through botSayGated54 — never raw sayAsBot. W3's P2 (botAmbient54 ticker) anchors on the .52 comment above; re-anchor it after this timer or drop it — this timer is the ambient driver. (.55 W1: never in Solo Practice — this timer was the chat leak: it bypassed the practice-gated botEvent54 path entirely, so bots chatted in practice every 6-14s. P1 empties P.bots in practice; this guard is the second line of defence.) */
+        if (P.chatTimer <= 0){ P.chatTimer = 6 + Math.random()*8; if (P.bots.length && !(P.blade && P.blade.practice)){ var cb82 = ragdollPickChatBot82(); if (cb82) botSayGated54(cb82); } } /* .82 W5: ragdollPickChatBot82 picks a random NON-dummy bot in Ragdoll (the 4 generic socializers chat; the DUMMY extras are rampage targets and stay silent) and the plain random bot elsewhere. */ /* .54 W1: restored .51 A6 timer (6-14s); the ambient line is picked from botLinesFor(P.game.id) inside botSay and spoken through botSayGated54 — never raw sayAsBot. W3's P2 (botAmbient54 ticker) anchors on the .52 comment above; re-anchor it after this timer or drop it — this timer is the ambient driver. (.55 W1: never in Solo Practice — this timer was the chat leak: it bypassed the practice-gated botEvent54 path entirely, so bots chatted in practice every 6-14s. P1 empties P.bots in practice; this guard is the second line of defence.) */
         botGreetTick54(dt); /* .55 (a): local-join greeting tick — retries the queued welcome through the normal 10s/3s gate until it speaks (or 20s pass). */
       }
       if (P.arena && !P.paused) updateArena(dt);
@@ -32832,6 +33709,8 @@ function renderDevMarketPage69(){
       if (P.garden && !P.paused) updateGarden(dt); /* .52 */
       if (P.pizza && !P.paused) pzPizzaTick81(dt); /* .81 PZ-D: bots + events tick (updatePizzaPlace itself is PZ-B's, already wired) */
       if (P.pizza && !P.paused) updatePizzaPlace(dt); /* .81 W1 */
+      if (P.ragdoll && !P.paused && typeof ragdollTickEvents82 === "function") ragdollTickEvents82(dt); /* .82 W6: events tick — clock, wind, meteors, sky. Frame-guarded inside, so W3's updateRagdoll may also call it without double-running. */
+      if (P.ragdoll && !P.paused) updateRagdoll(dt); /* .82 W1: Ragdoll master tick (W3) — bots are driven from inside updateRagdoll, so the generic bot-wander guard is left UNCHANGED per the W1 brief decision */
       if (P.hush71 && !P.paused) HUSH71.tick(dt); /* .71 W2: master raid tick — calls tickPlayer/tickSquad/tickZombies/tickCombat/tickLoot/tickCars/tickNoise/tickHud in order (each typeof-guarded inside tick). */
       if (P.obby26 && !P.paused) obby26Tick(dt);
       if (MP) mpTick(dt);
@@ -32844,6 +33723,7 @@ function renderDevMarketPage69(){
         updateAvatarAnim(player, dt, { moving: !!P.movingNow, sprint: !!P.sprintNow,
           grounded: P.grounded, vy: P.vy, baseYaw: P.faceYaw, baseY: P.py, inGame:true, dead: !!P.dying37, /* .37 */
           carry: !!(P.brainrot && P.brainrot.carrying),
+          limp: !!(P.ragdoll && P.ragdoll.limp), /* .82 W1: player limp state for the limp branch in updateAvatarAnim (W3 owns the branch; this only passes the flag) */
           walkStyle: walkStyle49(), animPack: animPack52(), swim: inWater48() > 0 });
         var curEmote = getAnim(player).emote;
         document.querySelectorAll("[data-emote]").forEach(function(b){
@@ -39020,6 +39900,7 @@ function renderDevMarketPage69(){
       if (P.blade) cleanupBladeBall(); /* .48 */
       if (P.garden) cleanupGarden(); /* .52 */
       if (P.pizza) cleanupPizzaPlace(); /* .81 W1 */
+      if (P.ragdoll) cleanupRagdoll(); /* .82 W1 */
       if (P.hush71) cleanupHush71(); /* .71 W2: HUSH raid teardown (E1) — deactivates HUSH69, hides hushHud, clears P.hush71. */
       P.renderer.dispose();
       $("arenaHud").hidden = true;
@@ -39027,6 +39908,8 @@ function renderDevMarketPage69(){
       $("gardenHud").hidden = true; /* .52 */
       var pzHud81l = $("pizzaHud"); if (pzHud81l) pzHud81l.hidden = true; /* .81 W1: pizza HUD must not leak into the next game */
       var pzPan81l = $("pizzaPanel"); if (pzPan81l) pzPan81l.hidden = true; /* .81 W1 */
+      var rgHud82l = $("ragdollHud"); if (rgHud82l) rgHud82l.hidden = true; /* .82 W1: ragdoll HUD must not leak into the next game */
+      var rgPan82l = $("ragdollPanel"); if (rgPan82l) rgPan82l.hidden = true; /* .82 W1 */
       var hh71l = $("hushHud"); if (hh71l) hh71l.hidden = true; /* .71 W2: raid HUD must not leak into the next game. */
       $("hushHud").hidden = true; /* .71 W5: HUSH raid HUD must not leak into the next game */
       setStudioPrompt(""); /* .80: Studio car prompt must not leak into the next game */
@@ -39624,7 +40507,7 @@ function renderDevMarketPage69(){
       PZ.tab = tab || PZ.tab || "jobs";
       PZ.panelOpen = true;
       try { $("pizzaPanel").hidden = false; } catch(e){}
-      try { document.querySelectorAll("#pizzaTabs [data-pztab]").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-pztab") === PZ.tab); }); } catch(e){}
+      try { document.querySelectorAll("#pizzaHud [data-ptab]").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-ptab") === PZ.tab); }); } catch(e){} /* .82 W0-A P1: the tab buttons live in #pizzaHud and carry data-ptab — #pizzaTabs / data-pztab matched nothing, so the active tab never highlighted */
       renderPizzaPanel();
     }
     function closePizzaPanel(){ try { $("pizzaPanel").hidden = true; } catch(e){} if (PZ) PZ.panelOpen = false; }
@@ -39809,6 +40692,34 @@ function renderDevMarketPage69(){
       ensureShopFields(S.user);
       return S.user.pizza;
     }
+    function defaultRagdoll(){
+      /* .82 W7: Ragdoll save blob — EXACT contract shape. points is the
+         spendable Points total, lifetime the all-time earned total; powers
+         is the unlocked-powers list ("launch" is the starter power, always
+         unlocked); obbyBest is the best Hangout-obby time in seconds (0 =
+         never finished); obbyDone is the first-obby win flag; tosses /
+         smashes / launches are lifetime counters; limpTime is lifetime
+         seconds spent limp; mode is the last-played mode. */
+      return { points:0, lifetime:0, powers:["launch"], obbyBest:0, obbyDone:false,
+        tosses:0, smashes:0, launches:0, limpTime:0, mode:"sandbox" };
+    }
+    function ragdollState(){
+      /* .82 W7: mirror of pizzaState() — the live u.ragdoll blob, repaired. */
+      if (!S.user) return defaultRagdoll();
+      ensureShopFields(S.user);
+      return S.user.ragdoll;
+    }
+    function ragdollSave(immediate){
+      /* .82 W7: the Ragdoll save points, in one place. Call with no argument
+         (debounced saveProfile()) for routine progress — power purchases,
+         obby checkpoints, mode switches, session end (cleanupRagdoll). Call
+         with true (immediate saveProfileNow(), the Bloxburg pattern) for
+         once-per-event claims — buying a power, and the first Hangout-obby
+         win — so a reload inside the debounce can never lose them. The game
+         code (initRagdoll / updateRagdoll / cleanupRagdoll) calls this; it
+         only saves, it never touches the blob. */
+      if (immediate) saveProfileNow(); else saveProfile();
+    }
     function pizzaMerge(uPizza, gPizza){
       /* .81 W7: guest -> account merge. Max/union ONLY — never adds a full
          starter grant on top of what either side already has (the .72 B12
@@ -39842,6 +40753,386 @@ function renderDevMarketPage69(){
       if (!uPizza.job && gPizza.job) uPizza.job = gPizza.job;
       return uPizza;
     }
+    function ragdollMerge(uRg, gRg){
+      /* .82 W7: guest -> account merge. Max/union ONLY — never adds the two
+         sides' Points together and never re-grants the starter power (the .72
+         B12 no-minting lesson). Mirrors pizzaMerge's max/union shape. */
+      if (!gRg || typeof gRg !== "object") return uRg;
+      if (!uRg || typeof uRg !== "object") uRg = defaultRagdoll();
+      uRg.points = Math.max(uRg.points || 0, gRg.points || 0);
+      uRg.lifetime = Math.max(uRg.lifetime || 0, gRg.lifetime || 0);
+      uRg.tosses = Math.max(uRg.tosses || 0, gRg.tosses || 0);
+      uRg.smashes = Math.max(uRg.smashes || 0, gRg.smashes || 0);
+      uRg.launches = Math.max(uRg.launches || 0, gRg.launches || 0);
+      uRg.limpTime = Math.max(uRg.limpTime || 0, gRg.limpTime || 0);
+      /* obbyBest is a best TIME in seconds (0 = never finished): keep the
+         faster of the two finished runs; a 0 never overwrites a real time. */
+      var bu = uRg.obbyBest || 0, bg = gRg.obbyBest || 0;
+      uRg.obbyBest = (bu > 0 && bg > 0) ? Math.min(bu, bg) : Math.max(bu, bg);
+      uRg.obbyDone = !!(uRg.obbyDone || gRg.obbyDone);
+      /* powers: union of unlocked powers (strings, de-duplicated). */
+      if (!Array.isArray(uRg.powers)) uRg.powers = ["launch"];
+      (gRg.powers || []).forEach(function(pw){
+        if (typeof pw === "string" && uRg.powers.indexOf(pw) < 0) uRg.powers.push(pw);
+      });
+      if (uRg.powers.indexOf("launch") < 0) uRg.powers.unshift("launch");
+      /* last mode: keep the account's unless it is invalid and the guest's is valid. */
+      if (uRg.mode !== "sandbox" && uRg.mode !== "powers" && uRg.mode !== "hangout"){
+        uRg.mode = (gRg.mode === "sandbox" || gRg.mode === "powers" || gRg.mode === "hangout") ? gRg.mode : "sandbox";
+      }
+      return uRg;
+    }
+    /* .82 W4: Ragdoll Powers, Points and the win — whole block. Points (star) live
+       in u.ragdoll.points (lifetime in u.ragdoll.lifetime) and NEVER convert to
+       Blox Coins; Coins come only from map coins (+5) and the one-time win (+10).
+       Powers are bought once with Points at the shrine and fired with Q (W3 wires
+       the keys; RG.sel is the selected power index 0-4, RG.cds the cooldowns).
+       Contracts with W3: updateRagdoll calls ragdollTickPowers82(dt) every frame;
+       RG.limp is the player limp flag; RG.mode is sandbox/powers/hangout;
+       RG.destructibles is [{part, mesh, kind:crate|tower, x, y, z, broken}]
+       (W3 populates it); trap/pit detection calls ragdollScoreToss82; obby
+       completion calls ragdollClaimObbyWin82 once per completion; cleanup calls
+       ragdollEndSession82. Contracts with W5: dummy/NPC hits go through
+       ragdollHitBot82(b, seconds, kx, kz) (flinch + limp + slide). */
+    var POWERS82 = [ /* .82 W4: the five original powers — Launch is the starter (0 Points, everyone has it). */
+      { id:"launch", name:"Launch", cost:0, cd:1 },
+      { id:"slice", name:"Slice", cost:150, cd:3 },
+      { id:"smash", name:"Smash", cost:300, cd:5 },
+      { id:"superjump", name:"Super Jump", cost:200, cd:2 },
+      { id:"gravflip", name:"Gravity Flip", cost:500, cd:10 }
+    ];
+    var _ragdollPowersBound82 = false; /* .82 W4: the shrine-list click listener is attached once */
+    function ragdollPowerById82(id){ /* .82 W4: POWERS82 lookup, null when unknown */
+      for (var i = 0; i < POWERS82.length; i++) if (POWERS82[i].id === id) return POWERS82[i];
+      return null;
+    }
+    function ragdollBlob82(){ /* .82 W4: the u.ragdoll blob, self-healed. W7 owns defaultRagdoll() + the six persistence sites — this only fills fields that are missing, never overwrites a stored value (Launch is the starter, so a powers list without it gains it, matching the W7 shape powers:[launch]). */
+      if (typeof S === "undefined" || !S.user) return null;
+      if (typeof ensureShopFields === "function") try { ensureShopFields(S.user); } catch(e){}
+      if (!S.user.ragdoll || typeof S.user.ragdoll !== "object") S.user.ragdoll = {};
+      var b = S.user.ragdoll;
+      if (typeof b.points !== "number" || b.points < 0) b.points = 0;
+      if (typeof b.lifetime !== "number" || b.lifetime < 0) b.lifetime = 0;
+      if (!Array.isArray(b.powers)) b.powers = ["launch"];
+      if (b.powers.indexOf("launch") < 0) b.powers.unshift("launch");
+      if (typeof b.tosses !== "number" || b.tosses < 0) b.tosses = 0;
+      if (typeof b.smashes !== "number" || b.smashes < 0) b.smashes = 0;
+      if (typeof b.launches !== "number" || b.launches < 0) b.launches = 0;
+      if (typeof b.limpTime !== "number" || b.limpTime < 0) b.limpTime = 0;
+      if (typeof b.obbyBest !== "number" || b.obbyBest < 0) b.obbyBest = 0;
+      if (typeof b.obbyDone !== "boolean") b.obbyDone = !!b.obbyDone;
+      return b;
+    }
+    function ragdollCds82(){ /* .82 W4: RG.cds — 5 cooldowns, seconds remaining. Lazily created so a power can fire even if W3 has not initialised the array yet. */
+      if (typeof RG === "undefined" || !RG) return [0, 0, 0, 0, 0];
+      if (!Array.isArray(RG.cds) || RG.cds.length !== POWERS82.length){
+        var old = Array.isArray(RG.cds) ? RG.cds : [];
+        RG.cds = [0, 0, 0, 0, 0];
+        for (var i = 0; i < old.length && i < 5; i++) RG.cds[i] = old[i] || 0;
+      }
+      return RG.cds;
+    }
+    function ragdollRecordBest82(){ /* .82 W4: best Powers session score — direct set on gameStats (a best is not an additive counter, so gameStat() cannot record it). Called live whenever the session score grows, so no session-end hook can lose it. */
+      if (typeof S === "undefined" || !S.user) return;
+      if (typeof RG === "undefined" || !RG) return;
+      var score = RG.score || 0;
+      if (typeof ensureShopFields === "function") try { ensureShopFields(S.user); } catch(e){}
+      if (!S.user.gameStats) S.user.gameStats = {};
+      if (!S.user.gameStats["ragdoll"]) S.user.gameStats["ragdoll"] = {};
+      var st = S.user.gameStats["ragdoll"];
+      if (score > (st.bestRampage || 0)){ st.bestRampage = score; if (typeof saveProfile === "function") saveProfile(); }
+    }
+    function ragdollEndSession82(){ /* .82 W4: session-end flush — W3 calls this from cleanupRagdoll. Flushes any unflushed limp seconds, records the best Powers score, saves once. */
+      if (typeof RG !== "undefined" && RG && (RG._limpAcc82 || 0) > 0){
+        var b = ragdollBlob82();
+        if (b){ var before = b.limpTime || 0; b.limpTime = before + RG._limpAcc82; if (before < 60 && b.limpTime >= 60 && typeof earnBadge === "function") earnBadge("ragdoll", "limp-legend"); }
+        RG._limpAcc82 = 0;
+      }
+      ragdollRecordBest82();
+      if (typeof saveProfile === "function") saveProfile();
+    }
+    function ragdollAddPoints82(n, why){ /* .82 W4: the ONLY way Points move. Adds to the spendable balance AND the lifetime total, records lifetimePoints in gameStats, feeds the Powers session score (Powers mode only) and the best, refreshes the HUD, debounced save. Points NEVER convert to Blox Coins — no conversion path exists anywhere in this block. */
+      if (!n) return 0;
+      var b = ragdollBlob82();
+      if (!b) return 0;
+      b.points = (b.points || 0) + n;
+      b.lifetime = (b.lifetime || 0) + n;
+      if (typeof gameStat === "function") gameStat("ragdoll", "lifetimePoints", n);
+      if (typeof RG !== "undefined" && RG && String(RG.mode || "").toLowerCase() === "powers"){
+        RG.score = (RG.score || 0) + n;
+        ragdollRecordBest82();
+      }
+      if (typeof refreshRagdollHud === "function") try { refreshRagdollHud(); } catch(e){}
+      if (typeof saveProfile === "function") saveProfile();
+      return b.points;
+    }
+    function ragdollScoreLaunch82(bot){ /* .82 W4: launch a dummy +5 Points (the Launch power). */
+      var b = ragdollBlob82();
+      if (b) b.launches = (b.launches || 0) + 1;
+      if (typeof gameStat === "function") gameStat("ragdoll", "launches", 1);
+      ragdollAddPoints82(5, "launch");
+    }
+    function ragdollScoreSlice82(bot){ /* .82 W4: slice a dummy +10 Points. */
+      if (typeof gameStat === "function") gameStat("ragdoll", "slices", 1);
+      ragdollAddPoints82(10, "slice");
+    }
+    function ragdollScoreCrate82(d, isMeteor){ /* .82 W4: smash a crate +10 Points; a meteor crate (W6 night event) pays double, +20. */
+      var b = ragdollBlob82();
+      if (b) b.smashes = (b.smashes || 0) + 1;
+      if (typeof gameStat === "function") gameStat("ragdoll", "smashes", 1);
+      ragdollAddPoints82(isMeteor ? 20 : 10, isMeteor ? "meteor-crate" : "crate");
+    }
+    function ragdollScoreTowerBlock82(d){ /* .82 W4: break a tower block +5 Points. Counts toward Tower Toppler (24 in ONE Powers session — RG.towerBlocks is session-only and W3 resets it when a Powers session starts). */
+      if (typeof RG !== "undefined" && RG){
+        RG.towerBlocks = (RG.towerBlocks || 0) + 1;
+        if (RG.towerBlocks >= 24 && typeof earnBadge === "function") earnBadge("ragdoll", "tower-toppler");
+      }
+      if (typeof gameStat === "function") gameStat("ragdoll", "towerBlocks", 1);
+      ragdollAddPoints82(5, "tower-block");
+    }
+    function ragdollScoreToss82(bot){ /* .82 W4: toss a dummy/NPC into a trap or pit +25 Points. W3 calls this from trap/pit detection (any toss scores, not only launched ones). */
+      var b = ragdollBlob82();
+      if (b){
+        b.tosses = (b.tosses || 0) + 1;
+        if (b.tosses === 1 && typeof earnBadge === "function") earnBadge("ragdoll", "first-toss");
+        if (b.tosses >= 50 && typeof earnBadge === "function") earnBadge("ragdoll", "tosses-50");
+      }
+      if (typeof gameStat === "function") gameStat("ragdoll", "tosses", 1);
+      ragdollAddPoints82(25, "toss");
+      if (typeof toast === "function") toast("🎯 +25 Points — tossed into the trap!");
+    }
+    function ragdollScoreObbyCheckpoint82(stage){ /* .82 W4: obby stage checkpoint +2 Points. W3 calls this once per stage reached (its checkpoint state machine dedups); no guard here so a second obby run in the same session still pays per stage. */
+      if (typeof gameStat === "function") gameStat("ragdoll", "obbyCheckpoints", 1);
+      ragdollAddPoints82(2, "obby-checkpoint");
+      return true;
+    }
+    function ragdollBreakDestructible82(d){ /* .82 W4: break one destructible (crate +10, tower block +5) and remove its mesh. W3 populates RG.destructibles and may call this from hammer/melee hits too — Smash calls it for everything in range. */
+      if (!d || d.broken) return false;
+      d.broken = true;
+      if (d.kind === "tower") ragdollScoreTowerBlock82(d);
+      else ragdollScoreCrate82(d, !!d.meteor);
+      if (!d.mesh && typeof P !== "undefined" && P && P.partMeshes && d.part) d.mesh = P.partMeshes[d.part.id]; /* .82 FIX82 F12: lazy mesh resolve (see smash). */
+      try { if (d.mesh && typeof P !== "undefined" && P && P.scene) P.scene.remove(d.mesh); } catch(e){}
+      if (typeof spawnHitFx === "function") try { spawnHitFx(d.x || 0, (d.y || 1) + 0.5, d.z || 0, "#f5b301", true); } catch(e){}
+      return true;
+    }
+    function ragdollClaimObbyWin82(timeSec){ /* .82 W4: the win — first Hangout-obby completion. +50 Points EVERY completion; +10 Coins ONCE (Garden/pizza pattern, guarded on S.user.beaten[ragdoll] so a second completion never pays again); Obby Finisher badge; obbyDone + best time. W3 calls this once per completion. */
+      if (typeof S === "undefined" || !S.user) return false;
+      ragdollAddPoints82(50, "obby");
+      var b = ragdollBlob82();
+      if (b){
+        b.obbyDone = true;
+        if (typeof timeSec === "number" && timeSec > 0 && (!b.obbyBest || timeSec < b.obbyBest)) b.obbyBest = timeSec;
+      }
+      var first = !S.user.beaten["ragdoll"];
+      if (first){
+        S.user.beaten["ragdoll"] = true;
+        if (typeof P !== "undefined" && P) P.earned = (P.earned || 0) + 10;
+        if (typeof earnCoins === "function") earnCoins(10);
+      }
+      if (typeof earnBadge === "function") earnBadge("ragdoll", "obby-finisher");
+      if (typeof gameStat === "function") gameStat("ragdoll", "obbyWins", 1);
+      ragdollRecordBest82();
+      if (typeof saveProfileNow === "function") saveProfileNow(); else if (typeof saveProfile === "function") saveProfile();
+      if (typeof toast === "function") toast(first ? "🏁 Obby complete! You beat Ragdoll — +50 Points and +10 Coins!" : "🏁 Obby complete again! +50 Points.");
+      if (typeof chatSys === "function") chatSys("🏁 " + (S.user ? S.user.name : "Someone") + " completed the Hangout obby and beat Ragdoll!");
+      return true;
+    }
+    function ragdollBuyPower82(id){ /* .82 W4: buy a power once with Points at the shrine. Checks the balance, deducts, adds to u.ragdoll.powers, saveProfileNow (Bloxburg once-per-purchase pattern). Buying twice is never charged twice — an owned power returns false before any deduction. Launch is the starter (cost 0, everyone has it via ragdollBlob82), so buying it is a no-op that reports already-owned. */
+      var def = ragdollPowerById82(id);
+      if (!def) return false;
+      var b = ragdollBlob82();
+      if (!b) return false;
+      if ((b.powers || []).indexOf(id) >= 0){ if (typeof toast === "function") toast("You already own " + def.name + "."); return false; }
+      if ((b.points || 0) < def.cost){ if (typeof toast === "function") toast("Not enough Points — " + def.name + " costs ⭐ " + def.cost + " and you have ⭐ " + Math.floor(b.points || 0) + "."); return false; }
+      b.points -= def.cost;
+      b.powers.push(id);
+      if (typeof saveProfileNow === "function") saveProfileNow(); else if (typeof saveProfile === "function") saveProfile();
+      if (typeof toast === "function") toast("⚡ " + def.name + " unlocked! Press Q to fire it (digits 1–5 select).");
+      if ((b.powers || []).length >= POWERS82.length && typeof earnBadge === "function") earnBadge("ragdoll", "power-collector");
+      if (typeof refreshRagdollHud === "function") try { refreshRagdollHud(); } catch(e){}
+      try { renderRagdollPowers82(); } catch(e){}
+      return true;
+    }
+    function ragdollSelectPower82(n){ /* .82 FIX82 F10: delegates to W3's ragdollSelectPower (1-based + button highlight) — W4's copy set RG.sel but never highlighted, and this later declaration shadowed W3's alias. The old body below is dead (return above) and kept only so the diff stays local. */ if (typeof ragdollSelectPower === "function"){ ragdollSelectPower(n); return true; }
+      if (typeof RG === "undefined" || !RG) return false;
+      var idx = (typeof n === "number" ? n : 1) - 1;
+      if (idx < 0) idx = 0;
+      if (idx > POWERS82.length - 1) idx = POWERS82.length - 1;
+      RG.sel = idx;
+      if (typeof refreshRagdollHud === "function") try { refreshRagdollHud(); } catch(e){}
+      return true;
+    }
+    function ragdollApplyBotHit82(b, vx, vy, vz, limpSecs){ /* .82 W4: one power hit on a dummy/NPC — flinch + limp + horizontal slide go through W5's ragdollHitBot82(b, seconds, kx, kz); the VERTICAL impulse (vy) is W4's own, set directly, because the W5 signature carries only the horizontal slide. Falls back to the same field names (b.ragdollLimp / b.ragdollLimpT) if W5 has not landed yet, so W3's tick reads one shape either way. */
+      if (!b) return;
+      if (typeof ragdollHitBot82 === "function"){ try { ragdollHitBot82(b, limpSecs || 2, vx || 0, vz || 0); } catch(e){} }
+      else {
+        b.vx = vx || 0; b.vz = vz || 0;
+        b.ragdollLimp = true; b.ragdollLimpT = limpSecs || 2;
+        try { if (b.mesh && typeof getAnim === "function"){ var a = getAnim(b.mesh); a.limpT = Math.max(a.limpT || 0, limpSecs || 2); } } catch(e){}
+        try { if (b.mesh && typeof flinchAvatar === "function") flinchAvatar(b.mesh); } catch(e){}
+      }
+      b.vy = vy || 0; /* vertical impulse is always W4's — Launch hurls straight up, Slice/Smash pop targets off the ground */
+    }
+    function ragdollNearestTarget82(range){ /* .82 W4: nearest dummy/NPC (any P.bots entry) within range studs of the player, for Launch. */
+      if (typeof P === "undefined" || !P || !P.bots) return null;
+      var r = range || 8, best = null, bestD = r * r;
+      P.bots.forEach(function(b){
+        if (!b || b.gone) return;
+        var dx = (b.x || 0) - P.px, dz = (b.z || 0) - P.pz, d = dx * dx + dz * dz;
+        if (d < bestD){ bestD = d; best = b; }
+      });
+      return best;
+    }
+    function ragdollFireLaunch82(){ /* .82 W4: Launch — hurl the nearest dummy/NPC straight up (vy 24, ~1.4x a bounce pad) + limp 2.5 s; they tumble down and score +25 if they land in a trap (W3's trap detection calls ragdollScoreToss82 — the launched82 flag marks this one as launched). No target in range: no cooldown, no charge. */
+      var t = ragdollNearestTarget82(8);
+      if (!t){ if (typeof toast === "function") toast("No dummy close enough to launch — get within 8 studs."); return false; }
+      ragdollApplyBotHit82(t, 0, 24, 0, 2.5);
+      t.launched82 = true;
+      ragdollScoreLaunch82(t);
+      if (typeof spawnHitFx === "function") try { spawnHitFx(t.x || 0, (t.y || 1) + 1, t.z || 0, "#ffd34d", true); } catch(e){}
+      if (typeof sfx === "function") try { sfx(520, 0.25, "square", 0.2, 300); } catch(e){}
+      return true;
+    }
+    function ragdollFireSlice82(){ /* .82 W4: Slice — wide melee arc in front of you: every dummy/NPC in a 4-stud cone (dot >= 0.5 against the facing vector) is sliced sideways (horizontal knockback 14 + vy 4 + forced limp 2 s), +10 each. */
+      if (typeof P === "undefined" || !P) return false;
+      var fx = Math.sin(P.faceYaw || 0), fz = Math.cos(P.faceYaw || 0), hit = 0;
+      (P.bots || []).forEach(function(b){
+        if (!b || b.gone) return;
+        var dx = (b.x || 0) - P.px, dz = (b.z || 0) - P.pz;
+        var d = Math.sqrt(dx * dx + dz * dz);
+        if (d > 4 || d < 0.01) return;
+        if ((dx * fx + dz * fz) / d < 0.5) return; /* outside the forward cone */
+        ragdollApplyBotHit82(b, (dx / d) * 14, 4, (dz / d) * 14, 2);
+        ragdollScoreSlice82(b);
+        hit++;
+      });
+      if (typeof spawnHitFx === "function") try { spawnHitFx(P.px + fx * 2, (P.py || 1) + 1, P.pz + fz * 2, "#7dd3fc", false); } catch(e){}
+      if (typeof sfx === "function") try { sfx(700, 0.15, "sawtooth", 0.15, -200); } catch(e){}
+      if (hit === 0 && typeof toast === "function") toast("Slice! Nothing in the arc.");
+      return true;
+    }
+    function ragdollFireSmash82(){ /* .82 W4: Smash — ground pound: shockwave ring knocks every dummy/NPC within 6 studs outward (16 + vy 6 + limp 2 s) and breaks every crate/block within 4 studs (via RG.destructibles, W3's registry). */
+      if (typeof P === "undefined" || !P) return false;
+      (P.bots || []).forEach(function(b){
+        if (!b || b.gone) return;
+        var dx = (b.x || 0) - P.px, dz = (b.z || 0) - P.pz;
+        var d = Math.sqrt(dx * dx + dz * dz);
+        if (d > 6 || d < 0.01) return;
+        ragdollApplyBotHit82(b, (dx / d) * 16, 6, (dz / d) * 16, 2);
+        if (typeof spawnHitFx === "function") try { spawnHitFx(b.x || 0, (b.y || 1) + 0.5, b.z || 0, "#f5b301", false); } catch(e){}
+      });
+      if (typeof RG !== "undefined" && RG && Array.isArray(RG.destructibles)){
+        RG.destructibles.forEach(function(d){
+          if (!d || d.broken) return;
+          var dx = (d.x || 0) - P.px, dz = (d.z || 0) - P.pz;
+          if (Math.sqrt(dx * dx + dz * dz) <= 4) ragdollBreakDestructible82(d);
+        });
+      }
+      if (typeof spawnHitFx === "function") try { spawnHitFx(P.px, (P.py || 1) + 0.5, P.pz, "#f5b301", true); } catch(e){}
+      if (typeof sfx === "function") try { sfx(120, 0.4, "square", 0.25, -60); } catch(e){}
+      return true;
+    }
+    function ragdollFireSuperJump82(){ /* .82 W4: Super Jump — one huge jump (vy 26, ~1.5x a bounce pad at 17). RG.superJumped flags the jump for W3's tick, which clears it on landing. */
+      if (typeof P === "undefined" || !P) return false;
+      P.vy = 26; P.grounded = false;
+      if (typeof RG !== "undefined" && RG) RG.superJumped = true;
+      if (typeof sfx === "function") try { sfx(300, 0.3, "square", 0.2, 500); } catch(e){}
+      return true;
+    }
+    function ragdollFireGravFlip82(){ /* .82 W4: Gravity Flip — 8 s of low gravity for YOU only (W3's updateRagdoll reads RG.gravFlipT and eases the player's gravity/jump while it runs). The 10 s cooldown starts only when the effect ends (see the tick). */
+      if (typeof RG === "undefined" || !RG) return false;
+      RG.gravFlipT = 8;
+      if (typeof toast === "function") toast("🌙 Gravity Flip! Low gravity for 8 seconds.");
+      return true;
+    }
+    function ragdollFirePower82(){ /* .82 W4: fire the selected power (Q — W3 wires the key). Reads RG.sel; refuses unowned powers and cooling-down powers without consuming anything; a failed Launch (no target) does not start its cooldown. Gravity Flip cannot re-fire while active. */
+      if (typeof RG === "undefined" || !RG) return false;
+      if (typeof P !== "undefined" && P && P.paused) return false;
+      var b = ragdollBlob82();
+      if (!b) return false;
+      var idx = (typeof RG.sel === "number") ? RG.sel : 0;
+      if (idx < 0 || idx >= POWERS82.length) idx = 0;
+      var def = POWERS82[idx];
+      if ((b.powers || []).indexOf(def.id) < 0){ if (typeof toast === "function") toast("You have not unlocked " + def.name + " yet — buy it at the shrine."); return false; }
+      var cds = ragdollCds82();
+      if (def.id === "gravflip" && (RG.gravFlipT || 0) > 0){ if (typeof toast === "function") toast("Gravity Flip is already active!"); return false; }
+      if ((cds[idx] || 0) > 0){ if (typeof toast === "function") toast(def.name + " is recharging (" + Math.ceil(cds[idx]) + "s)."); return false; }
+      var ok = false;
+      if (def.id === "launch") ok = ragdollFireLaunch82();
+      else if (def.id === "slice") ok = ragdollFireSlice82();
+      else if (def.id === "smash") ok = ragdollFireSmash82();
+      else if (def.id === "superjump") ok = ragdollFireSuperJump82();
+      else if (def.id === "gravflip") ok = ragdollFireGravFlip82();
+      if (ok && def.id !== "gravflip") cds[idx] = def.cd; /* Gravity Flip's 10 s cooldown starts when its 8 s effect ends, in the tick */
+      if (ok && typeof refreshRagdollHud === "function") try { refreshRagdollHud(); } catch(e){}
+      return ok;
+    }
+    function ragdollTickPowers82(dt){ /* .82 W4: per-frame power tick — W3 calls this from updateRagdoll every frame. Ticks all 5 cooldowns down; runs the 8 s Gravity Flip timer (its 10 s cooldown starts the moment the effect ends); clears the Super Jump flag on landing; accumulates the player's limp seconds toward Limp Legend (60 s total, flushed to the blob every 5 s so the per-frame path never touches the profile). */
+      if (typeof RG === "undefined" || !RG) return;
+      if (!(dt > 0)) dt = 0;
+      var cds = ragdollCds82();
+      for (var i = 0; i < cds.length; i++) if (cds[i] > 0) cds[i] = Math.max(0, cds[i] - dt);
+      if ((RG.gravFlipT || 0) > 0){
+        RG.gravFlipT = Math.max(0, RG.gravFlipT - dt);
+        if (RG.gravFlipT === 0){ cds[4] = 10; if (typeof toast === "function") toast("🌙 Gravity is back to normal."); }
+      }
+      if (RG.superJumped && typeof P !== "undefined" && P && P.grounded) RG.superJumped = false;
+      if (RG.limp || RG.playerLimp){
+        RG._limpAcc82 = (RG._limpAcc82 || 0) + dt;
+        if (RG._limpAcc82 >= 5){
+          var b = ragdollBlob82();
+          if (b){ var before = b.limpTime || 0; b.limpTime = before + RG._limpAcc82; if (before < 60 && b.limpTime >= 60 && typeof earnBadge === "function") earnBadge("ragdoll", "limp-legend"); }
+          if (typeof saveProfile === "function") saveProfile();
+          RG._limpAcc82 = 0;
+        }
+      }
+    }
+    function renderRagdollPowers82(){ /* .82 W4: the shrine unlock board — renders the five powers into #ragdollPanel (W1's HUD div): name, cost or OWNED, selected marker, Buy / Select buttons. Re-rendered after every purchase so owned state is never stale. */
+      var pan = null;
+      try { pan = $("ragdollPanel"); } catch(e){}
+      if (!pan) return false;
+      var b = ragdollBlob82();
+      var sel = (typeof RG !== "undefined" && RG && typeof RG.sel === "number") ? RG.sel : 0;
+      var html = "<div style='font-weight:700;margin-bottom:6px'>⚡ Powers Shrine — ⭐ " + Math.floor(b ? (b.points || 0) : 0) + " Points</div>";
+      POWERS82.forEach(function(def, i){
+        var owned = b && (b.powers || []).indexOf(def.id) >= 0;
+        html += "<div style='display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid rgba(128,128,128,.25)'>";
+        html += "<span><b>" + (i + 1) + ". " + def.name + "</b>" + (sel === i ? " ◀" : "") + "<br><span style='opacity:.75'>" + (owned ? "Owned" : "⭐ " + def.cost + " Points") + " · cooldown " + def.cd + "s</span></span>";
+        if (owned) html += "<button type='button' class='btn sm' data-sel82='" + i + "'>" + (sel === i ? "Selected ✓" : "Select") + "</button>";
+        else html += "<button type='button' class='btn btn-green sm' data-power82='" + def.id + "'>Buy ⭐ " + def.cost + "</button>";
+        html += "</div>";
+      });
+      html += "<div style='opacity:.75;margin-top:6px'>Powers are bought once and kept forever. Fire the selected power with Q.</div>";
+      pan.innerHTML = html;
+      return true;
+    }
+    function bindRagdollPowers82(){ /* .82 W4: one delegated click listener on #ragdollPanel — Buy buttons call ragdollBuyPower82, Select buttons call ragdollSelectPower82. Attached once; safe to call again (no-op). */
+      if (_ragdollPowersBound82) return true;
+      var pan = null;
+      try { pan = $("ragdollPanel"); } catch(e){}
+      if (!pan || typeof pan.addEventListener !== "function") return false;
+      pan.addEventListener("click", function(ev){
+        var t = ev && ev.target ? ev.target : null;
+        if (!t || typeof t.getAttribute !== "function") return;
+        var buy = t.getAttribute("data-power82"), sel = t.getAttribute("data-sel82");
+        if (buy) ragdollBuyPower82(buy);
+        else if (sel !== null && sel !== undefined && sel !== ""){ ragdollSelectPower82(parseInt(sel, 10) + 1); try { renderRagdollPowers82(); } catch(e){} }
+      });
+      _ragdollPowersBound82 = true;
+      return true;
+    }
+    function ragdollOpenShrine82(){ /* .82 W4: E at the shrine (RG.shrine, W2's map) opens the powers list in the ragdoll panel — W3 calls this when the player presses E in shrine range. Returns false when the panel div is missing (coordinator-owned HTML). */
+      var pan = null;
+      try { pan = $("ragdollPanel"); } catch(e){}
+      if (!pan) return false;
+      bindRagdollPowers82();
+      renderRagdollPowers82();
+      pan.hidden = false;
+      if (typeof RG !== "undefined" && RG) RG.panelOpen = true;
+      return true;
+    }
+    /* .82 W4: end of the W4 block */
     function bloxState(){
       if (!S.user) return defaultBloxburg();
       ensureShopFields(S.user);
@@ -40315,6 +41606,202 @@ function renderDevMarketPage69(){
       });
       return parts;
     }
+    var RAGDOLL_MAP82 = null; /* .82 W2: Ragdoll map handoff — buildRagdoll() fills this with the live part refs + rects every time it builds (a fresh object per build, so re-entry never carries stale refs). initRagdoll (W1) copies it into RG: RG.crates / RG.tower / RG.hammers / RG.pits / RG.shrine / RG.board / RG.obbyPads are the SAME arrays/objects (same part identity as P.parts, since startPlay uses build() output directly). The marker flags on the parts themselves (ragdollCrate / ragdollTower / ragdollHammerArm / ragdollHammerHead / ragdollPad / ragdollShrine / ragdollBoard / ragdollWeapon / ragdollDummyHome / ragdollNpcHome / ragdollObby, plus cp.stage on obby pads) are the durable fallback: if any later step clones the parts, initRagdoll can re-derive every list by scanning P.parts for the flags instead of trusting object identity. Extra handoff fields beyond the RG contract: dummyHomes (Sandbox home spots), npcs (arena pen home spots, {x, z, pad}), pads (all 6 bounce parts), weapons (toy-weapon rack markers). */
+    function buildRagdoll(){
+      /* .82 W2: Ragdoll map — 140x140 studs, three zones around a central spawn plaza. Layout (x east, z south; all coords in studs, floor top y=1.0):
+         - Central plaza x -16..16, z -16..16: spawn (0,0) + mode-select board at z=-10 (Sandbox green x=-8, Powers red x=0, Hangout pink x=+8, gold header bar above).
+         - Sandbox yard WEST x -70..-16, z -35..35: 6 dummy home pads, 12 crates, 4 launch pads, 2 spinning-hammer traps, 1 pit (x -58..-50, z -6..2), toy-weapon rack at (-66,-32).
+         - Powers arena EAST x 16..70, z -35..35: walled arena x 24..66, z -28..28 (gate gap z -6..6 in the west wall), smashable tower at (45,0), 2 trap pits (x 44..52, z -16..-8 and 8..16), 2 launch pads, 4 NPC pens, power shrine at (62,0).
+         - Hangout plaza SOUTH x -35..35, z 16..70: fountain (0,40), benches, trees, pink buildings, 10-stage obby tower centred (22,54), emote stage (-18,58).
+         - The floor is built from 9 slabs that tile the 140x140 square with 3 rectangular holes (the pits) — no ground beneath a pit, so falling in one triggers the existing P.py < -25 -> doRespawn() rule. Gold rim strips (canCollide false, walk-over) mark every pit edge.
+         - Flat walk-over pads (dummy/NPC home pads, pit rims, weapon markers) set canCollide = false so they never block walking — the engine makes every other part a collider, and a 0.06-stud lip would otherwise act as a wall. Bounce launch pads stay colliders (jump-on, like every existing bounce pad). Checkpoint pads never block: moveAxis handles them with `continue`. */
+      var parts = [];
+      var map82 = { crates: [], tower: [], hammers: [], pits: [], shrine: null, board: {}, obbyPads: [], dummyHomes: [], npcs: [], pads: [], weapons: [] };
+      /* ---- floor: 9 slabs tiling 140x140 with the 3 pit holes left open ---- */
+      function FR82(x0, z0, x1, z1){ parts.push(mkPart("block", (x0 + x1) / 2, 0.5, (z0 + z1) / 2, { sx: x1 - x0, sy: 1, sz: z1 - z0, color: "#7ec850" })); }
+      FR82(-70, -70, 70, -16);
+      FR82(-70, -16, 44, -8); FR82(52, -16, 70, -8);
+      FR82(-70, -8, 70, -6);
+      FR82(-70, -6, -58, 2); FR82(-50, -6, 70, 2);
+      FR82(-70, 2, 70, 8);
+      FR82(-70, 8, 44, 16); FR82(52, 8, 70, 16);
+      FR82(-70, 16, 70, 70);
+      /* ---- pits: rects (no floor beneath) + gold rim strips around each hole ---- */
+      map82.pits = [ { x0: -58, z0: -6, x1: -50, z1: 2 }, { x0: 44, z0: -16, x1: 52, z1: -8 }, { x0: 44, z0: 8, x1: 52, z1: 16 } ];
+      map82.pits.forEach(function(pit){
+        var mx = (pit.x0 + pit.x1) / 2, mz = (pit.z0 + pit.z1) / 2;
+        var w = pit.x1 - pit.x0 + 1.6, d = pit.z1 - pit.z0 + 1.6;
+        [[mx, pit.z0, w, 0.8], [mx, pit.z1, w, 0.8], [pit.x0, mz, 0.8, d], [pit.x1, mz, 0.8, d]].forEach(function(r){
+          var rim = mkPart("block", r[0], 1.04, r[1], { sx: r[2], sy: 0.06, sz: r[3], color: "#f5b301" });
+          rim.canCollide = false; /* .82 W2: rim strips are visual only — a lip here would block walking at the pit edge */
+          parts.push(rim);
+        });
+      });
+      /* ---- perimeter hedges (visual containment; the moveAxis clamp is the real bound) ---- */
+      parts.push(mkPart("block", 0, 2.1, -69.5, { sx: 140, sy: 2.2, sz: 1.6, color: "#2c5d24" }));
+      parts.push(mkPart("block", 0, 2.1, 69.5, { sx: 140, sy: 2.2, sz: 1.6, color: "#2c5d24" }));
+      parts.push(mkPart("block", -69.5, 2.1, 0, { sx: 1.6, sy: 2.2, sz: 140, color: "#2c5d24" }));
+      parts.push(mkPart("block", 69.5, 2.1, 0, { sx: 1.6, sy: 2.2, sz: 140, color: "#2c5d24" }));
+      /* ---- spawn + mode-select board (visual only; switching happens from the ragdoll panel, W3) ---- */
+      parts.push(mkPart("spawn", 0, 1.25, 0));
+      var boardCols82 = { sandbox: "#3f9e4d", powers: "#e5484d", hangout: "#e56bb1" };
+      [["sandbox", -8], ["powers", 0], ["hangout", 8]].forEach(function(b){
+        var bp = mkPart("block", b[1], 3, -10, { sx: 6, sy: 4, sz: 1, color: boardCols82[b[0]] });
+        bp.ragdollBoard = b[0]; parts.push(bp);
+        map82.board[b[0]] = bp;
+      });
+      var boardHead82 = mkPart("block", 0, 5.5, -10, { sx: 20, sy: 1, sz: 1, color: "#f5b301" });
+      boardHead82.ragdollBoard = "header"; parts.push(boardHead82);
+      map82.board.header = boardHead82;
+      /* ---- shared helpers ---- */
+      function homePad82(x, z, color, flag){
+        var pd = mkPart("block", x, 1.13, z, { sx: 3, sy: 0.25, sz: 3, color: color });
+        pd.canCollide = false; /* .82 W2: home pads are floor markings — walk-over, never a trip lip */
+        pd[flag] = true; parts.push(pd);
+        return pd;
+      }
+      function launchPad82(x, z, color){
+        var lp = mkPart("bounce", x, 1.25, z, { sx: 6, sy: 0.5, sz: 6, color: color });
+        lp.ragdollPad = true; parts.push(lp);
+        map82.pads.push(lp);
+        return lp;
+      }
+      /* ================= Sandbox yard (west) ================= */
+      /* 6 dummy home pads — marked pads only, NOT bot meshes (bots are W5's job; W5 spawns the 4 generic bots + extras at these spots) */
+      [[-28, -18], [-28, 0], [-28, 18], [-46, -20], [-46, 20], [-62, -22]].forEach(function(h){
+        homePad82(h[0], h[1], "#bfe6f5", "ragdollDummyHome");
+        map82.dummyHomes.push({ x: h[0], z: h[1] });
+      });
+      /* 12 destructible crates — ordinary blocks; the session hit-counter lives in P.ragdoll.crates (W4) */
+      [[-22, -10], [-22, 10], [-34, -14], [-34, 14], [-40, -12], [-48, -26], [-48, 26], [-58, -18], [-58, 18], [-63, -28], [-64, 30], [-28, -28]].forEach(function(cr, i){
+        var c = mkPart("block", cr[0], 2.2, cr[1], { sx: 2.4, sy: 2.4, sz: 2.4, color: i % 2 ? "#7a4a21" : "#8f5c2a" });
+        c.ragdollCrate = true; parts.push(c);
+        map82.crates.push({ part: c, broken: false });
+      });
+      /* 4 launch pads — bounce parts, bigger + brighter than the default (6x6, gold/orange) */
+      launchPad82(-18, -30, "#ffd34d"); launchPad82(-18, 30, "#f2780c");
+      launchPad82(-56, -30, "#ffd34d"); launchPad82(-56, 30, "#f2780c");
+      /* 2 spinning-hammer traps — pivot pillar + arm + head block. The spin is driven by updateRagdoll (W3), NOT by Studio scripts: built-in part uids are random per build so game.scripts cannot address them. The arm is centred on its pivot, so the pivot is (armPart.x, armPart.z) and the head starts 3 studs out on +x; updateRagdoll rotates the arm (part.rot) and repositions the head on a 3-stud radius around the pivot. */
+      function hammer82(px, pz){
+        parts.push(mkPart("pillar", px, 3.5, pz, { sx: 1.6, sy: 5, sz: 1.6, color: "#c9cfda" }));
+        var arm = mkPart("block", px, 2.2, pz, { sx: 7, sy: 0.8, sz: 1.2, color: "#e5484d" });
+        arm.ragdollHammerArm = true; parts.push(arm);
+        var head = mkPart("block", px + 3, 2.2, pz, { sx: 2, sy: 2, sz: 2, color: "#23252b" });
+        head.ragdollHammerHead = true; parts.push(head);
+        map82.hammers.push({ armPart: arm, headPart: head, angle: 0 });
+      }
+      hammer82(-36, -4); hammer82(-52, 10);
+      /* toy-weapon rack at the west wall — foam sword + toy blaster pickup markers. Session-only gear: leaving restores the player's own gear (the .23 gear-use rule). Markers are walk-through (canCollide false); the rack shelf + back board are solid. */
+      parts.push(mkPart("block", -67.5, 2.5, -32, { sx: 0.6, sy: 4, sz: 6, color: "#7a4a21" }));
+      parts.push(mkPart("block", -66.5, 1.3, -32, { sx: 2, sy: 0.5, sz: 6, color: "#8f5c2a" }));
+      var sword82 = mkPart("block", -66.5, 2.5, -34, { sx: 0.5, sy: 2.6, sz: 0.5, color: "#39c2e8" });
+      sword82.canCollide = false; sword82.ragdollWeapon = "sword"; parts.push(sword82);
+      map82.weapons.push({ kind: "sword", part: sword82 });
+      var blaster82 = mkPart("block", -66.5, 2.2, -30, { sx: 1.6, sy: 0.7, sz: 0.7, color: "#f2780c" });
+      blaster82.canCollide = false; blaster82.ragdollWeapon = "blaster"; parts.push(blaster82);
+      map82.weapons.push({ kind: "blaster", part: blaster82 });
+      /* ================= Powers arena (east) ================= */
+      /* walled arena x 24..66, z -28..28, with a gate gap z -6..6 in the west wall (entry from the plaza); gold caps mirror buildArena */
+      parts.push(mkPart("block", 45, 3.5, -28, { sx: 44, sy: 5, sz: 2, color: "#232a3a" }));
+      parts.push(mkPart("block", 45, 3.5, 28, { sx: 44, sy: 5, sz: 2, color: "#232a3a" }));
+      parts.push(mkPart("block", 66, 3.5, 0, { sx: 2, sy: 5, sz: 58, color: "#232a3a" }));
+      parts.push(mkPart("block", 24, 3.5, -17, { sx: 2, sy: 5, sz: 22, color: "#232a3a" }));
+      parts.push(mkPart("block", 24, 3.5, 17, { sx: 2, sy: 5, sz: 22, color: "#232a3a" }));
+      parts.push(mkPart("block", 45, 6.4, -28, { sx: 44, sy: 0.8, sz: 3, color: "#f5b301" }));
+      parts.push(mkPart("block", 45, 6.4, 28, { sx: 44, sy: 0.8, sz: 3, color: "#f5b301" }));
+      parts.push(mkPart("block", 66, 6.4, 0, { sx: 3, sy: 0.8, sz: 58, color: "#f5b301" }));
+      parts.push(mkPart("block", 24, 6.4, -17, { sx: 3, sy: 0.8, sz: 22, color: "#f5b301" }));
+      parts.push(mkPart("block", 24, 6.4, 17, { sx: 3, sy: 0.8, sz: 22, color: "#f5b301" }));
+      /* smashable tower — 6 layers x 4 blocks (2x2 of 2.6-stud blocks) = 24 blocks, bottom to top */
+      var towerCols82 = ["#e5484d", "#f5b301", "#0b7fd4", "#3f9e4d", "#8b4fa8", "#f2780c"];
+      for (var L82 = 0; L82 < 6; L82++){
+        [[-1.35, -1.35], [1.35, -1.35], [-1.35, 1.35], [1.35, 1.35]].forEach(function(off){
+          var t = mkPart("block", 45 + off[0], 1.5 + L82, 0 + off[1], { sx: 2.6, sy: 1, sz: 2.6, color: towerCols82[L82] });
+          t.ragdollTower = true; parts.push(t);
+          map82.tower.push({ part: t, broken: false });
+        });
+      }
+      /* 2 launch pads in the arena */
+      launchPad82(38, -24, "#ffd34d"); launchPad82(38, 24, "#f2780c");
+      /* 4 NPC pens — fenced 8x8 squares with a dummy home pad each; the gap faces the arena centre (east pens gap west, west pens gap east) */
+      function pen82(cx, cz, gapSide){
+        var fcol = "#8f9bb0";
+        parts.push(mkPart("block", cx, 1.6, cz - 4, { sx: 8, sy: 1.2, sz: 0.8, color: fcol }));
+        parts.push(mkPart("block", cx, 1.6, cz + 4, { sx: 8, sy: 1.2, sz: 0.8, color: fcol }));
+        var gx = gapSide === "e" ? cx + 4 : cx - 4;
+        var sx2 = gapSide === "e" ? cx - 4 : cx + 4;
+        parts.push(mkPart("block", sx2, 1.6, cz, { sx: 0.8, sy: 1.2, sz: 8, color: fcol }));
+        parts.push(mkPart("block", gx, 1.6, cz - 2.7, { sx: 0.8, sy: 1.2, sz: 2.6, color: fcol }));
+        parts.push(mkPart("block", gx, 1.6, cz + 2.7, { sx: 0.8, sy: 1.2, sz: 2.6, color: fcol }));
+        var pd = homePad82(cx, cz, "#f2d5a7", "ragdollNpcHome");
+        map82.npcs.push({ x: cx, z: cz, pad: pd });
+      }
+      pen82(30, -21, "e"); pen82(30, 21, "e"); pen82(60, -21, "w"); pen82(60, 21, "w");
+      /* power shrine — the unlock board. The front board (RG.shrine) is the E-prompt target; the pillar + gold cap behind it are scenery. */
+      parts.push(mkPart("pillar", 62, 3, 0, { sx: 2, sy: 5, sz: 2, color: "#8b4fa8" }));
+      parts.push(mkPart("block", 62, 6, 0, { sx: 4, sy: 1, sz: 4, color: "#f5b301" }));
+      var shrine82 = mkPart("block", 62, 1.5, 1.6, { sx: 3, sy: 2, sz: 1, color: "#e56bb1" });
+      shrine82.ragdollShrine = true; parts.push(shrine82);
+      map82.shrine = shrine82;
+      /* ================= Hangout plaza (south) ================= */
+      /* fountain (buildHangout pattern, centred (0,40)) */
+      parts.push(mkPart("pillar", 0, 2, 40, { sx: 7, sy: 2, sz: 7, color: "#c9cfda" }));
+      parts.push(mkPart("block", 0, 3.1, 40, { sx: 6.2, sy: 0.35, sz: 6.2, color: "#39c2e8" }));
+      parts.push(mkPart("pillar", 0, 4.4, 40, { sx: 1.1, sy: 3, sz: 1.1, color: "#c9cfda" }));
+      parts.push(mkPart("ball", 0, 6.4, 40, { sx: 1.6, sy: 1.6, sz: 1.6, color: "#39c2e8" }));
+      /* benches around the fountain */
+      [[-8, 34], [8, 34], [-8, 46], [8, 46]].forEach(function(b){
+        parts.push(mkPart("block", b[0], 1.35, b[1], { sx: 4.4, sy: 0.35, sz: 1.3, color: "#7a4a21" }));
+        parts.push(mkPart("block", b[0], 1.85, b[1] + 0.55, { sx: 4.4, sy: 0.9, sz: 0.3, color: "#7a4a21" }));
+      });
+      /* round trees */
+      [[-26, 54], [-10, 26], [12, 64], [-28, 44]].forEach(function(t){
+        parts.push(mkPart("pillar", t[0], 2.6, t[1], { sx: 0.9, sy: 3.4, sz: 0.9, color: "#7a4a21" }));
+        parts.push(mkPart("ball", t[0], 5.6, t[1], { sx: 4.6, sy: 4.6, sz: 4.6, color: "#3f9e4d" }));
+      });
+      /* pink buildings around the south edge */
+      [[-30, 63, 11, 8, "#f2a7c3"], [0, 63, 11, 11, "#e56bb1"], [36, 64, 8, 8, "#f2a7c3"]].forEach(function(b){
+        parts.push(mkPart("block", b[0], 1 + b[3] / 2, b[1], { sx: b[2], sy: b[3], sz: b[2] - 2, color: b[4] }));
+        parts.push(mkPart("block", b[0], 1 + b[3] + 0.4, b[1], { sx: b[2] + 1, sy: 0.8, sz: b[2] - 1, color: "#c24e86" }));
+      });
+      /* 10-stage obby tower — small 20-Stage-Obby pattern: a square spiral around a central tower, same 5-stud step and same 1.35 rise every stage, a numbered checkpoint pad per stage (cp.stage = 1..10, same as the 20-stage pads). Centre (22,54), 3 stages per side. */
+      var obbyCx82 = 22, obbyCz82 = 54, obbyStep82 = 5, obbyRise82 = 1.35, obbySize82 = 3.6, obbyPerSide82 = 3;
+      var obbyRainbow82 = ["#e5484d", "#f2780c", "#f5b301", "#3f9e4d", "#0b7fd4", "#8b4fa8", "#e56bb1", "#f5c301", "#12b5a5", "#ef5d2a"];
+      function obbyPos82(i){
+        var sideLen = obbyPerSide82 * obbyStep82, half = sideLen / 2, d = i * obbyStep82;
+        var side = Math.floor(d / sideLen) % 4, t = d % sideLen;
+        if (side === 0) return [obbyCx82 - half + t, obbyCz82 - half];
+        if (side === 1) return [obbyCx82 + half, obbyCz82 - half + t];
+        if (side === 2) return [obbyCx82 + half - t, obbyCz82 + half];
+        return [obbyCx82 - half, obbyCz82 + half - t];
+      }
+      parts.push(mkPart("block", 22, 7.25, 54, { sx: 8, sy: 14.5, sz: 8, color: "#39415a" }));
+      parts.push(mkPart("block", 22, 14.8, 54, { sx: 9, sy: 0.6, sz: 9, color: "#2c3548" }));
+      var obbyStart82 = obbyPos82(0);
+      parts.push(mkPart("block", obbyStart82[0], 1.5, obbyStart82[1], { sx: 6, sy: 1, sz: 6, color: "#3a4356" }));
+      for (var s82 = 1; s82 <= 10; s82++){
+        var sp82 = obbyPos82(s82), topY82 = 1 + s82 * obbyRise82;
+        parts.push(mkPart("block", sp82[0], topY82 - 0.5, sp82[1], { sx: obbySize82, sy: 1, sz: obbySize82, color: obbyRainbow82[(s82 - 1) % obbyRainbow82.length] }));
+        var cp82 = mkPart("checkpoint", sp82[0], topY82 + 0.25, sp82[1]);
+        cp82.stage = s82; cp82.ragdollObby = true; parts.push(cp82);
+        map82.obbyPads.push(cp82);
+        if (s82 === 4 || s82 === 8) parts.push(mkPart("coin", sp82[0], topY82 + 1.6, sp82[1]));
+      }
+      /* gold winner platform one even step past stage 10 — a plain block, deliberately NOT a finish part: the win is first Hangout-obby completion, wired by W4 on the stage-10 checkpoint (pizza/garden guarded beaten pattern), never by the generic onWin() path. */
+      var obbyWin82 = obbyPos82(11);
+      parts.push(mkPart("block", obbyWin82[0], 1 + 11 * obbyRise82 - 0.5, obbyWin82[1], { sx: 6, sy: 1, sz: 6, color: "#f5b301" }));
+      /* emote stage */
+      parts.push(mkPart("block", -18, 1.5, 58, { sx: 10, sy: 1, sz: 6, color: "#8b4fa8" }));
+      parts.push(mkPart("block", -18, 3.5, 61, { sx: 10, sy: 3, sz: 0.8, color: "#5b3a8c" }));
+      parts.push(mkPart("pillar", -22.5, 3, 55.5, { sx: 1, sy: 3, sz: 1, color: "#f5b301" }));
+      parts.push(mkPart("pillar", -13.5, 3, 55.5, { sx: 1, sy: 3, sz: 1, color: "#f5b301" }));
+      /* ---- coins scattered around the map (+5 Coins each, standard) ---- */
+      [[8, 8], [-8, -8], [-24, 14], [-44, -30], [-64, 20], [36, 0], [56, -8], [56, 12], [-12, 52], [10, 44]].forEach(function(cp){
+        parts.push(mkPart("coin", cp[0], 1.9, cp[1]));
+      });
+      RAGDOLL_MAP82 = map82;
+      return parts;
+    }
     function initPizzaPlace(scene, avatar, bots){
       /* Profile blob: W7/persistence owns defaultPizza() + userFromProfile +
          save wiring. If it has landed, S.user.pizza is the live blob; if not,
@@ -40377,6 +41864,7 @@ function renderDevMarketPage69(){
       }
       /* cross-worker hooks, all guarded: the HUD/panel worker owns these. */
       try { if (typeof refreshPizzaHud === "function") refreshPizzaHud(); } catch(e){}
+      try { if (typeof pzWirePanel === "function") pzWirePanel(); } catch(e){} /* .82 W0-A P1: wire the #pizzaHud click listener once at init — it was only ever installed from inside renderPizzaPanel, which nothing at init/start ever reached, so the panel buttons had zero listeners */
       try { if (typeof openPizzaPanel === "function" && PZ.panelOpen) openPizzaPanel(PZ.tab || "jobs"); } catch(e){}
     }
     function updatePizzaPlace(dt){
@@ -40403,6 +41891,85 @@ function renderDevMarketPage69(){
       try { if (PZ && PZ.labels) PZ.labels.forEach(function(l){ if (P && P.scene) P.scene.remove(l); }); } catch(e){}
       if (P) P.pizza = null;
       PZ = null;
+      try { if (typeof saveProfile === "function") saveProfile(); } catch(e){}
+    }
+    /* .82 W1: Ragdoll game shell — session object + cross-worker hooks.
+       W2 owns buildRagdoll (map), W3 owns updateRagdoll / limp / powers,
+       W5 owns ragdollInitBots82 / ragdollClearBots82, W6 owns
+       ragdollInitEvents82. This function only creates the session, calls
+       the hooks by exact name (all typeof-guarded — they land with their
+       workers), and wires the HUD buttons. Field names below are the W1
+       contract — other workers use exactly these names, do not rename. */
+    function initRagdoll(scene, avatar, bots){
+      P.ragdoll = RG = { mode:"sandbox", score:0, best:0, limp:false, limpT:0, getUpT:0, kvx:0, kvz:0, sel:0, cds:[0,0,0,0,0], gravT:0, dummies:[], npcs:[], crates:[], tower:[], obbyStage:0, obbyDone:false, clockT:0, day:1, clock:8, wind:false, windT:0, meteor:false, meteorT:0, meteors:[], timers:[], labels:[], pads:[], hammers:[], pits:[], shrine:null, board:null };
+      /* .82 FIX82 F1: copy the W2 map handoff into the session — W1 created RG with empty lists and never read RAGDOLL_MAP82, so crates/tower/hammers/pits/shrine/board/obbyPads were all empty at runtime. Runs at init, after buildRagdoll set RAGDOLL_MAP82; mesh refs resolve lazily (P.partMeshes is filled after the dispatch). */
+      try {
+        var M82 = (typeof RAGDOLL_MAP82 !== "undefined" && RAGDOLL_MAP82) ? RAGDOLL_MAP82 : null;
+        if (M82){
+          RG.crates = M82.crates || [];
+          RG.tower = M82.tower || [];
+          RG.hammers = M82.hammers || [];
+          RG.pits = (M82.pits || []).map(function(r){ return { x: (r.x0 + r.x1) / 2, z: (r.z0 + r.z1) / 2, r: Math.max(r.x1 - r.x0, r.z1 - r.z0) / 2 }; });
+          RG.shrine = M82.shrine || null;
+          RG.board = M82.board || null;
+          RG.obbyPads = M82.obbyPads || [];
+          RG.npcs = M82.npcs || [];
+          RG.pads = M82.pads || [];
+          RG.crates.forEach(function(c){ if (c.part){ c.x = c.part.x; c.y = c.part.y; c.z = c.part.z; c.kind = "crate"; } });
+          RG.tower.forEach(function(c){ if (c.part){ c.x = c.part.x; c.y = c.part.y; c.z = c.part.z; c.kind = "tower"; } });
+          RG.hammers.forEach(function(h){ if (h.armPart){ h.x = h.armPart.x; h.z = h.armPart.z; h.headY = h.headPart ? h.headPart.y : 2.2; } if (!h.r) h.r = 2.4; });
+          RG.destructibles = [];
+          RG.crates.forEach(function(c){ RG.destructibles.push(c); });
+          RG.tower.forEach(function(c){ RG.destructibles.push(c); });
+          RG.stations = [];
+          if (RG.board && typeof ragdollMakePrompt82 === "function"){
+            [["sandbox", "🫠 Sandbox"], ["powers", "💥 Powers"], ["hangout", "🎉 Hangout"]].forEach(function(bd){
+              var bp = RG.board[bd[0]];
+              if (bp){ var st82 = ragdollMakePrompt82(bp.x, bp.z, bd[1], "🖐️ Hold E to switch mode!"); if (st82){ st82.kind = "mode"; st82.mode = bd[0]; RG.stations.push(st82); } }
+            });
+          }
+        }
+      } catch(e){}
+      try { if (typeof ragdollInitBots82 === "function") ragdollInitBots82(bots); } catch(e){} /* .82 W1: W5 — dummies / NPCs / socializers */
+      try { if (typeof ragdollInitEvents82 === "function") ragdollInitEvents82(); } catch(e){} /* .82 W1: W6 — Wind Gusts / Meteor Shower clock wiring */
+      /* .82 W1: HUD buttons — mode switch (W3 owns ragdollSetMode82), power
+         bar (W3 owns ragdollSelectPower, survey §8 keydown name), limp
+         button (W3 owns ragdollToggle). Each handler also updates the
+         session field directly so the button does the right thing even
+         before the W3 functions land. */
+      try {
+        document.querySelectorAll("[data-rgmode]").forEach(function(b){
+          b.addEventListener("click", function(){
+            var m = b.getAttribute("data-rgmode");
+            if (RG) RG.mode = m;
+            if (typeof ragdollSetMode82 === "function") ragdollSetMode82(m);
+            document.querySelectorAll("[data-rgmode]").forEach(function(x){ x.classList.toggle("btn-green", x.getAttribute("data-rgmode") === m); });
+          });
+        });
+        document.querySelectorAll("[data-rgpower]").forEach(function(b){
+          b.addEventListener("click", function(){
+            var i = parseInt(b.getAttribute("data-rgpower"), 10) || 0;
+            if (RG) RG.sel = i;
+            if (typeof ragdollSelectPower === "function") ragdollSelectPower(i + 1);
+            document.querySelectorAll("[data-rgpower]").forEach(function(x){ x.classList.toggle("btn-green", x.getAttribute("data-rgpower") === String(i)); });
+          });
+        });
+        var limpBtn82 = $("ragdollLimpBtn");
+        if (limpBtn82) limpBtn82.addEventListener("click", function(){ if (typeof ragdollToggle === "function") ragdollToggle(); });
+      } catch(e){}
+    }
+    /* .82 W1: Ragdoll teardown — mirrors cleanupPizzaPlace. Cancels every
+       timer in P.ragdoll.timers, removes every scene label, calls the W5
+       bot teardown by exact name, clears P.ragdoll + RG, saves. */
+    function cleanupRagdoll(){
+      try { if (P && P.ragdoll && P.ragdoll.timers) P.ragdoll.timers.forEach(function(t){ clearTimeout(t); clearInterval(t); }); } catch(e){}
+      try { var pan82 = $("ragdollPanel"); if (pan82) pan82.hidden = true; var hud82 = $("ragdollHud"); if (hud82) hud82.hidden = true; } catch(e){}
+      try { if (P && P.ragdoll && P.ragdoll.labels) P.ragdoll.labels.forEach(function(l){ if (P && P.scene) P.scene.remove(l); }); } catch(e){}
+      try { if (typeof ragdollClearBots82 === "function") ragdollClearBots82(); } catch(e){} /* .82 W1: W5 — clears every bot limp flag so no limp leaks into the next game */
+      try { if (typeof ragdollEndSession82 === "function") ragdollEndSession82(); } catch(e){} /* .82 FIX82 F2: W4 session-end flush (best Powers score + save) must run before RG is cleared — W1's cleanup never called it. */
+      try { if (typeof ragdollCancelEventTimers82 === "function") ragdollCancelEventTimers82(); } catch(e){} /* .82 FIX82 F2: W6 event timers must stop on leave — W1's cleanup never called it. */
+      if (P) P.ragdoll = null;
+      RG = null;
       try { if (typeof saveProfile === "function") saveProfile(); } catch(e){}
     }
 
@@ -42582,7 +44149,7 @@ function renderDevMarketPage69(){
       else if (!dbl && PZ._doubleWas81){ PZ._doubleWas81 = false; toast("Double Time is over — back to normal Tips."); }
       if (neon && !PZ._neonWas81){ PZ._neonWas81 = true; toast("\uD83C\uDF03 Neon Time! 1.5x Tips and the restaurant glows neon until 22:00."); if (typeof chatSys === "function") chatSys("\uD83C\uDF03 Neon Time at the Pizza Place — 1.5x Tips!"); pzApplyNeon81(true); }
       else if (!neon && PZ._neonWas81){ PZ._neonWas81 = false; toast("Neon Time is over — the lights are back to normal."); pzApplyNeon81(false); }
-      if ((PZ.day || 1) !== PZ._lastDay81){ PZ._lastDay81 = PZ.day || 1; PZ.bonusesGiven = 0; PZ.eotdGiven = false; /* .81 FIX81-SHIFT: new day = new shift */ pzEndShift81(false); toast("\uD83C\uDF05 Day " + PZ._lastDay81 + " at the Pizza Place!"); }
+      if ((PZ.day || 1) !== PZ._lastDay81){ PZ._lastDay81 = PZ.day || 1; PZ.bonusesGiven = 0; PZ.eotdGiven = false; /* .81 FIX81-SHIFT: new day = new shift */ pzEndShift81(false); /* .82 W0-A P3: midnight restock — no restock existed anywhere, so stock drained to 0 and the bot pipeline stalled forever. Top BOTH copies back to 10/10/10/10 (the starting level): the session PZ.stock and the profile blob — a single-sided write is overwritten by the next pzEndShift81 copy-back. No supplier bot added. */ var _st82 = pzPizzaState(); if (_st82.stock){ _st82.stock.dough = 10; _st82.stock.cheese = 10; _st82.stock.pepperoni = 10; _st82.stock.drinks = 10; } if (PZ.stock){ PZ.stock.dough = 10; PZ.stock.cheese = 10; PZ.stock.pepperoni = 10; PZ.stock.drinks = 10; } toast("\uD83C\uDF05 Day " + PZ._lastDay81 + " at the Pizza Place!"); }
       PZ._hudT81 = (PZ._hudT81 || 0) - dt;
       var minNow = Math.floor(PZ.clock * 60);
       if ((PZ._hudT81 <= 0 || minNow !== PZ._hudMin81) && typeof refreshPizzaHud === "function"){ PZ._hudT81 = 1; PZ._hudMin81 = minNow; try { refreshPizzaHud(); } catch(e){} }
@@ -42600,6 +44167,294 @@ function renderDevMarketPage69(){
       pzUpdateEvents(dt);
       pzUpdateBots(dt);
     }
+    /* ============ Ragdoll events — W6 (.82) ============
+       Deterministic from the clock — no server, nothing stored
+       server-side, nothing labelled real-time.
+       - In-game clock (Bloxburg pattern: RG.day / RG.clock / RG.clockT,
+         1 game-hour per 30 real seconds): ragdollInitEvents82() derives
+         the starting clock from the wall clock (Date.now()), so every
+         client agrees; ragdollTickEvents82() advances it with real time
+         while in Ragdoll. RG.day starts on Ragdoll's creation day
+         (Dec 4 2026) and increments on each midnight wrap.
+       - Wind Gusts: real minutes 0-9 of every hour (pizza Double Time
+         pattern — new Date().getMinutes() < 10), 10 minutes, direction
+         rotates with the real hour so every client feels the same push.
+       - Meteor Shower: in-game night window RG.clock 20:00-22:00 (pizza
+         Neon Time pattern). Falling crates land as smashable crates in
+         RG.crates with meteor:true; W4's smash scoring pays +20 for them.
+       - HUD: the clock + current event + countdown live in #ragdollEvent
+         (created here if W1's HUD lacks it); start/end banners go to
+         #ragdollMsg (bloxMsg pattern); #ragdollClock is also written when
+         present. Points / session score are W3/W4's refreshRagdollHud —
+         this tick never writes them.
+       - OWNERSHIP: W6 owns RG.clock / RG.clockT / RG.day — W3 must NOT
+         advance the clock as well, or the day runs double-speed.
+       - KNOCKBACK CONTRACT: the wind only ADDS to RG.kvx / RG.kvz
+         (player) and b.kvx / b.kvz (dummies / limp bots). W3's
+         updateRagdoll must apply + decay those velocities, or the wind
+         has nothing to push with. The per-frame add is capped along the
+         wind, so a body never exceeds the cap speed even if W3's decay
+         is slow. Standing players feel a light push (cap 1.5 studs/s).
+       - cleanupRagdoll (W1) must call ragdollCancelEventTimers82()
+         (guarded typeof) to clear the #ragdollMsg timer and remove any
+         still-falling meteor meshes.
+       ================================================================ */
+    var RG_SKY82 = null; /* .82 W6: lazy THREE.Color set for ragdollUpdateSky82 */
+    var RG_DAY_EPOCH82 = Date.UTC(2026, 11, 4); /* .82 W6: Ragdoll's creation day — RG.day 1 */
+    function ragdollClockFromReal82(nowMs){
+      /* .82 W6: 1 game-hour per 30 real seconds, anchored to the epoch — every client derives the same in-game time from the same wall clock. */
+      if (typeof RG === "undefined" || !RG) return;
+      var hours = nowMs / 30000;
+      RG.clock = Math.floor(hours % 24);
+      RG.clockT = (hours % 1) * 30;
+      RG.day = 1 + Math.max(0, Math.floor((nowMs - RG_DAY_EPOCH82) / 86400000));
+    }
+    function ragdollClockText82(){
+      /* .82 W6: Bloxburg bloxClockText shape, minutes from the fractional clock or RG.clockT (30 s = 60 in-game minutes). */
+      var c = (typeof RG !== "undefined" && RG && typeof RG.clock === "number") ? RG.clock : 8;
+      var h = Math.floor(c) % 24; if (h < 0) h += 24;
+      var m = Math.floor(((c % 1) * 60) + ((typeof RG !== "undefined" && RG && RG.clockT) || 0) * 2) % 60;
+      var ap = h >= 12 ? "PM" : "AM", h12 = h % 12; if (h12 === 0) h12 = 12;
+      var icon = (h >= 6 && h < 18) ? "\u2600\uFE0F" : "\uD83C\uDF19";
+      return icon + " Day " + ((typeof RG !== "undefined" && RG && RG.day) || 1) + ", " + h12 + ":" + String(m).padStart(2, "0") + " " + ap;
+    }
+    function ragdollFmtMMSS82(s){
+      s = Math.max(0, Math.round(s));
+      return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+    }
+    function ragdollWindActive82(now){ return now.getMinutes() < 10; } /* .82 W6: real minutes 0-9 of every hour — same derivation as pizza Double Time, so every client agrees */
+    function ragdollWindDir82(now){
+      /* .82 W6: the gust direction rotates with the real hour (N/E/S/W) — deterministic, so every client feels the same push. */
+      var a = (now.getHours() % 4) * (Math.PI / 2);
+      return { x: Math.sin(a), z: Math.cos(a) };
+    }
+    function ragdollWindSecsLeft82(now){ return Math.max(0, (10 - now.getMinutes()) * 60 - now.getSeconds()); }
+    function ragdollMeteorActive82(){
+      /* .82 W6: in-game night window 20:00-22:00 — same derivation as pizza Neon Time, read off RG.clock. */
+      var c = (typeof RG !== "undefined" && RG && typeof RG.clock === "number") ? RG.clock : 8;
+      return c >= 20 && c < 22;
+    }
+    function ragdollMeteorSecsLeft82(){
+      /* .82 W6: real seconds until in-game 22:00 — 30 real seconds per game-hour. */
+      var c = (typeof RG !== "undefined" && RG && typeof RG.clock === "number") ? RG.clock : 8;
+      return Math.max(0, Math.round((22 - c) * 30 - ((typeof RG !== "undefined" && RG && RG.clockT) || 0)));
+    }
+    function ragdollEnsureEventLine82(){
+      /* .82 W6: the #ragdollEvent span W1's HUD is meant to carry. If it is missing, create it on the HUD's first stats row so the clock + event + countdown always have somewhere to live. */
+      var el = null;
+      try { el = $("ragdollEvent"); } catch(e){}
+      if (el) return el;
+      try {
+        var hud = $("ragdollHud");
+        if (!hud) return null;
+        el = document.createElement("span");
+        el.id = "ragdollEvent";
+        var row = null;
+        try { row = hud.querySelector(".egg-stats"); } catch(e2){}
+        if (row) row.appendChild(el);
+        else hud.appendChild(el);
+        return el;
+      } catch(e){ return null; }
+    }
+    function ragdollEventMsg82(text, secs){
+      /* .82 W6: bloxMsg pattern on #ragdollMsg — banner text, auto-hides, timer id kept on RG so cleanup can cancel it. */
+      var m = null;
+      try { m = $("ragdollMsg"); } catch(e){}
+      if (!m) return;
+      m.textContent = text; m.hidden = false;
+      var id = setTimeout(function(){ try { if (m) m.hidden = true; } catch(e){} }, (secs || 4) * 1000);
+      if (typeof RG !== "undefined" && RG){ if (!Array.isArray(RG.evTimers82)) RG.evTimers82 = []; RG.evTimers82.push(id); }
+    }
+    function ragdollUpdateSky82(){
+      /* .82 W6: Bloxburg bloxUpdateSky math (same angles, same colours) driven by RG.clock. Sun/moon meshes + lights only exist if W2 built them — every one is guarded, so the sky still shifts (background + fog) without them. */
+      if (typeof RG === "undefined" || !RG || !P || !P.scene) return;
+      if (typeof THREE === "undefined") return;
+      var clock = (typeof RG.clock === "number") ? RG.clock : 8;
+      var ang = (clock / 24 - 0.25) * Math.PI * 2; /* sunrise 6 AM, sunset 6 PM */
+      var sx = Math.cos(ang) * 130, sy = Math.sin(ang) * 110;
+      var day = Math.max(0, Math.min(1, (Math.sin(ang) + 0.25) / 0.9));
+      var dusk = Math.max(0, 1 - Math.abs(Math.sin(ang)) * 2.4) * (Math.cos(ang) > -0.4 ? 1 : 0.35);
+      if (!RG_SKY82) RG_SKY82 = { day: new THREE.Color(0x87b5e0), dusk: new THREE.Color(0xd98a5e), night: new THREE.Color(0x141c33), tmp: new THREE.Color() };
+      RG_SKY82.tmp.copy(RG_SKY82.night).lerp(RG_SKY82.day, day).lerp(RG_SKY82.dusk, dusk * 0.55);
+      try { if (P.scene.background && P.scene.background.isColor) P.scene.background.copy(RG_SKY82.tmp); } catch(e){}
+      try { if (P.scene.fog) P.scene.fog.color.copy(RG_SKY82.tmp); } catch(e){}
+      try { if (RG.sunMesh){ RG.sunMesh.position.set(sx, sy + 10, -60); RG.sunMesh.visible = sy > -14; } } catch(e){}
+      try { if (RG.moonMesh){ RG.moonMesh.position.set(-sx, -sy + 10, -60); RG.moonMesh.visible = sy < 14; } } catch(e){}
+      try { if (RG.amb) RG.amb.intensity = 0.34 + day * 0.41; } catch(e){}
+      try { if (RG.hemi) RG.hemi.intensity = 0.05 + 0.3 * day; } catch(e){}
+      try { if (RG.fill) RG.fill.intensity = 0.03 + 0.22 * day; } catch(e){}
+      try {
+        if (RG.sunL){
+          RG.sunL.intensity = 0.12 + day * 0.55;
+          if (sy > -8) RG.sunL.position.set(sx * 0.4, Math.max(14, sy * 0.5), 20);
+          else RG.sunL.position.set(-sx * 0.4, Math.max(12, -sy * 0.5), 20);
+        }
+      } catch(e){}
+    }
+    function ragdollApplyWind82(dt, dirX, dirZ){
+      /* .82 W6: the gust pushes every limp body strongly and every dummy at least at medium strength; a standing player feels a light push. Only the knockback velocities are touched — W3's updateRagdoll applies + decays them (see the contract in the W6 header). */
+      if (typeof RG === "undefined" || !RG || !P) return;
+      var limp = !!RG.limp;
+      try {
+        if (P.playerMesh && typeof getAnim === "function" && getAnim(P.playerMesh).limpT > 0) limp = true;
+      } catch(e){}
+      var cap = limp ? 6 : 1.5, acc = limp ? 8 : 2.5;
+      RG.kvx = RG.kvx || 0; RG.kvz = RG.kvz || 0;
+      var along = RG.kvx * dirX + RG.kvz * dirZ;
+      if (along < cap){
+        RG.kvx += dirX * acc * dt; RG.kvz += dirZ * acc * dt;
+        var na82 = RG.kvx * dirX + RG.kvz * dirZ; /* .82 W6: clamp the wind-aligned speed to the cap — the check-then-add above can overshoot by one step, so the excess is pulled straight back out. */
+        if (na82 > cap){ RG.kvx -= dirX * (na82 - cap); RG.kvz -= dirZ * (na82 - cap); }
+      }
+      (P.bots || []).forEach(function(b){
+        if (!b || b.dead) return;
+        var isDummy = !!b.isDummy, bLimp = !!b.limp;
+        try { if (!bLimp && b.mesh && typeof getAnim === "function" && getAnim(b.mesh).limpT > 0) bLimp = true; } catch(e){}
+        if (!isDummy && !bLimp) return; /* standing socializer bots are untouched by the wind */
+        var bCap = bLimp ? 6 : 4, bAcc = bLimp ? 8 : 5;
+        b.kvx = b.kvx || 0; b.kvz = b.kvz || 0;
+        var bAlong = b.kvx * dirX + b.kvz * dirZ;
+        if (bAlong < bCap){
+          b.kvx += dirX * bAcc * dt; b.kvz += dirZ * bAcc * dt;
+          var nb82 = b.kvx * dirX + b.kvz * dirZ; /* .82 W6: same one-step clamp as the player above */
+          if (nb82 > bCap){ b.kvx -= dirX * (nb82 - bCap); b.kvz -= dirZ * (nb82 - bCap); }
+        }
+      });
+    }
+    function ragdollSpawnMeteor82(){
+      /* .82 W6: one meteor crate drops from the sky. At most 3 falling at once, at most 6 live meteor crates — a smashed one frees its slot. The exact spot is local (Math.random); only the night window is shared across clients, and Points are awarded locally at the hit. */
+      if (typeof RG === "undefined" || !RG || !P || !P.scene) return;
+      if (!Array.isArray(RG.evFalling82) || RG.evFalling82.length >= 3) return;
+      var landed = 0;
+      (RG.crates || []).forEach(function(c){ if (c && c.meteor && !c.broken) landed++; });
+      if (landed + RG.evFalling82.length >= 6) return;
+      var x = (Math.random() * 2 - 1) * 55, z = (Math.random() * 2 - 1) * 55;
+      if (P && Math.hypot(x - P.px, z - P.pz) < 6){ x = -x; z = -z; } /* never drop one on the player's head */
+      var part = null, mesh = null;
+      try { part = mkPart("block", x, 40, z, { sx: 2.2, sy: 2.2, sz: 2.2, color: "#b45309" }); } catch(e){ return; }
+      try { mesh = partMesh(part); } catch(e){ return; }
+      if (!mesh) return;
+      try { P.scene.add(mesh); } catch(e){ return; }
+      RG.evFalling82.push({ part: part, mesh: mesh, x: x, z: z, y: 40, restY: 2.1, fall: 26 });
+      try { spawnHitFx(x, 38, z, 0xff8c1a, true); } catch(e){}
+      try { sfx(880, 0.12, "sine", 0.15, 220); } catch(e){}
+    }
+    function ragdollLandMeteor82(f){
+      /* .82 W6: a fallen crate becomes a smashable crate in RG.crates — meteor:true is the W4 contract (smash pays +20, double the normal +10). It joins P.colliders / P.parts / P.partMeshes like any built-in crate, so it is solid and findable the same way. No chat/toast on landing — the shower banner already announced it, and a crate lands every ~9 s. */
+      if (!f || !f.part) return;
+      var part = f.part;
+      part.y = f.restY;
+      if (f.mesh){ try { f.mesh.position.set(part.x, part.y, part.z); f.mesh.rotation.y = 0; } catch(e){} }
+      try { if (P && Array.isArray(P.colliders) && P.colliders.indexOf(part) < 0) P.colliders.push(part); } catch(e){}
+      try { if (P && Array.isArray(P.parts) && P.parts.indexOf(part) < 0) P.parts.push(part); } catch(e){}
+      try { if (P && P.partMeshes) P.partMeshes[part.id] = f.mesh; } catch(e){}
+      if (typeof RG === "undefined" || !RG) return;
+      if (!Array.isArray(RG.crates)) RG.crates = [];
+      var mc82 = { part: part, broken: false, meteor: true, mesh: f.mesh, kind: "crate", x: part.x, y: part.y, z: part.z }; RG.crates.push(mc82); if (Array.isArray(RG.destructibles)) RG.destructibles.push(mc82); /* .82 FIX82 F13: meteor crates need x/y/z (toy swing + Smash range checks got NaN) and a destructibles entry (Smash power could not reach them). */
+      try { spawnHitFx(part.x, part.y + 1, part.z, 0xff8c1a, true); } catch(e){}
+      try { sfx(180, 0.18, "sine", 0.2); } catch(e){}
+    }
+    function ragdollRefreshEventHud82(){
+      /* .82 W6: clock + current event + countdown in #ragdollEvent (created on demand); #ragdollClock gets the clock alone when present. The text is only rewritten when it changes. */
+      if (typeof RG === "undefined" || !RG) return;
+      var txt = ragdollClockText82();
+      var now = new Date();
+      if (ragdollWindActive82(now)) txt += " \u00B7 \uD83D\uDCA8 Wind Gusts " + ragdollFmtMMSS82(ragdollWindSecsLeft82(now)) + " left";
+      else if (ragdollMeteorActive82()) txt += " \u00B7 \u2604\uFE0F Meteor Shower \u2014 ends 22:00 (" + ragdollFmtMMSS82(ragdollMeteorSecsLeft82()) + ")";
+      else txt += " \u00B7 No event";
+      if (txt !== RG.evHudText82){
+        RG.evHudText82 = txt;
+        var el = ragdollEnsureEventLine82();
+        if (el){ try { el.textContent = txt; } catch(e){} }
+      }
+      try { var ck = $("ragdollClock"); if (ck) ck.textContent = ragdollClockText82(); } catch(e){}
+    }
+    function ragdollInitEvents82(){
+      /* .82 W6: called from initRagdoll (W1); the tick lazy-inits if W1 never calls it. Derives the clock from the wall clock, seeds the event state, announces nothing yet. Idempotent. */
+      if (typeof RG === "undefined" || !RG) return;
+      if (RG.evInit82) return;
+      RG.evInit82 = true;
+      ragdollClockFromReal82(Date.now());
+      if (!Array.isArray(RG.crates)) RG.crates = [];
+      RG.evFalling82 = [];
+      RG.evMeteorT82 = 4; /* first meteor a few seconds into the night window */
+      RG.evTimers82 = [];
+      RG.evFrame82 = null;
+      RG.evHudText82 = "";
+      var now = new Date();
+      RG.evWindWas82 = ragdollWindActive82(now);
+      RG.evMeteorWas82 = ragdollMeteorActive82();
+      ragdollEnsureEventLine82();
+      ragdollUpdateSky82();
+      ragdollRefreshEventHud82();
+    }
+    function ragdollTickEvents82(dt){
+      /* .82 W6: per-frame event tick — called from updateRagdoll (W3) and from the playLoop fallback line below. Frame-guarded on P.time (pizza pzUpdateEvents pattern) so calling it twice in one frame never double-advances the clock or double-applies the wind. */
+      if (typeof RG === "undefined" || !RG || !P || P.paused) return;
+      if (typeof P.time === "number"){ if (RG.evFrame82 === P.time) return; RG.evFrame82 = P.time; }
+      if (!RG.evInit82) ragdollInitEvents82();
+      if (!RG.evInit82) return;
+      /* --- in-game clock: 1 game-hour per 30 real seconds (Bloxburg / pizza pattern). W6 owns the clock — W3 must not advance it too. --- */
+      RG.clockT = (RG.clockT || 0) + dt;
+      if (RG.clockT >= 30){
+        RG.clockT -= 30;
+        var prevClock82 = RG.clock;
+        RG.clock = (((RG.clock || 8) + 1) % 24 + 24) % 24;
+        if (RG.clock < prevClock82) RG.day = (RG.day || 1) + 1;
+      }
+      ragdollUpdateSky82();
+      var now = new Date();
+      /* --- Wind Gusts: real minutes 0-9 of every hour --- */
+      var wind = ragdollWindActive82(now);
+      if (wind && !RG.evWindWas82){
+        RG.evWindWas82 = true;
+        try { toast("\uD83D\uDCA8 Wind Gusts! A strong wind is blowing \u2014 limp bodies drift sideways for the next " + Math.ceil(ragdollWindSecsLeft82(now) / 60) + " minutes!"); } catch(e){}
+        try { if (typeof chatSys === "function") chatSys("\uD83D\uDCA8 Wind Gusts at the yard \u2014 going limp now is a wild ride!"); } catch(e){}
+        ragdollEventMsg82("\uD83D\uDCA8 Wind Gusts! Limp bodies drift sideways \u2014 hold on!", 4);
+      } else if (!wind && RG.evWindWas82){
+        RG.evWindWas82 = false;
+        try { toast("\uD83D\uDCA8 The wind dies down."); } catch(e){}
+      }
+      if (wind){ var dir82 = ragdollWindDir82(now); ragdollApplyWind82(dt, dir82.x, dir82.z); }
+      /* --- Meteor Shower: in-game 20:00-22:00 --- */
+      var meteor = ragdollMeteorActive82();
+      if (meteor && !RG.evMeteorWas82){
+        RG.evMeteorWas82 = true;
+        try { toast("\u2604\uFE0F Meteor Shower! Crates are falling from the sky \u2014 smash one for double Points!"); } catch(e){}
+        try { if (typeof chatSys === "function") chatSys("\u2604\uFE0F Meteor Shower over the yard \u2014 meteor crates are worth double Points!"); } catch(e){}
+        ragdollEventMsg82("\u2604\uFE0F Meteor Shower! Falling crates are worth double Points!", 4);
+        RG.evMeteorT82 = 2; /* first crate drops almost at once */
+      } else if (!meteor && RG.evMeteorWas82){
+        RG.evMeteorWas82 = false;
+        try { toast("\u2604\uFE0F The meteor shower is over."); } catch(e){}
+      }
+      if (meteor){
+        RG.evMeteorT82 = (RG.evMeteorT82 || 0) - dt;
+        if (RG.evMeteorT82 <= 0){ RG.evMeteorT82 = 9; ragdollSpawnMeteor82(); }
+      }
+      /* --- falling meteors: visible meshes, land with a thud + fx --- */
+      if (RG.evFalling82 && RG.evFalling82.length){
+        for (var i = RG.evFalling82.length - 1; i >= 0; i--){
+          var f82 = RG.evFalling82[i];
+          f82.y -= (f82.fall || 26) * dt;
+          if (f82.mesh){ try { f82.mesh.position.y = f82.y; f82.mesh.rotation.y += dt * 2; } catch(e){} }
+          if (f82.y <= f82.restY){ RG.evFalling82.splice(i, 1); ragdollLandMeteor82(f82); }
+        }
+      }
+      ragdollRefreshEventHud82();
+    }
+    function ragdollCancelEventTimers82(){
+      /* .82 W6: called (guarded typeof) from cleanupRagdoll — hides the banner, clears its timer, pulls any still-falling meteor meshes out of the scene so they never land in the next game, and resets evInit82 so the next Ragdoll entry re-derives the clock. */
+      if (typeof RG !== "undefined" && RG){
+        (RG.evTimers82 || []).forEach(function(id){ try { clearTimeout(id); } catch(e){} });
+        RG.evTimers82 = [];
+        (RG.evFalling82 || []).forEach(function(f){ try { if (f && f.mesh && P && P.scene) P.scene.remove(f.mesh); } catch(e){} });
+        RG.evFalling82 = [];
+        RG.evInit82 = false;
+      }
+      try { var m = $("ragdollMsg"); if (m) m.hidden = true; } catch(e){}
+    }
+    /* .82 W6: END Ragdoll events */
     /* ----- HUD + panel ----- */
     function refreshBloxHud(){
       if (!BB || !P) return;
