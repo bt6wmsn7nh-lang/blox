@@ -16,8 +16,13 @@
 //   patch added are deleted, and { ok: false, reason } is returned
 //   — never a half-applied update;
 // - only safe entries are allowed: relative paths, no "..", no
-//   absolute paths, no symlinks, only .js/.html/.json/.css under the
-//   app root (never node_modules/ or dist/).
+//   absolute paths, no symlinks, only .js/.html/.json/.css plus
+//   bundled images (.jpg/.jpeg/.png/.ico) under the app root
+//   (never node_modules/ or dist/). Images were added in 2.5.1:
+//   the 2.5.0 updater rejected .jpg entries, so the 2.5.1 patch
+//   could not deliver login-hero.jpg as a file (the hero is
+//   embedded as a data URI in launcher.html instead). From
+//   2.5.1 on, patches may carry image files directly.
 // The updater NEVER writes outside appDir (+ temp + backup under
 // userData): the downloaded Blox copy and blox-token.json in
 // userData are never touched by this module at all.
@@ -26,7 +31,7 @@ const path = require('path');
 const crypto = require('crypto');
 const zlib = require('zlib');
 
-const ALLOWED_EXTS = ['.js', '.html', '.json', '.css'];
+const ALLOWED_EXTS = ['.js', '.html', '.json', '.css', '.jpg', '.jpeg', '.png', '.ico'];
 const VERSION_RE = /^\d+(\.\d+){0,2}$/;
 
 // Compare dotted numeric versions ("2.4" == "2.4.0", "2.4.1" >
@@ -239,7 +244,7 @@ function validatePatchEntry(entry) {
   if (segs.some((s) => s === '')) return 'empty path segment in: ' + name;
   if (segs[0] === 'node_modules' || segs[0] === 'dist') return 'patch must not touch ' + segs[0] + '/: ' + name;
   const ext = path.extname(name).toLowerCase();
-  if (ALLOWED_EXTS.indexOf(ext) === -1) return 'only .js/.html/.json/.css files are allowed in a patch: ' + name;
+  if (ALLOWED_EXTS.indexOf(ext) === -1) return 'only .js/.html/.json/.css/.jpg/.jpeg/.png/.ico files are allowed in a patch: ' + name;
   // Unix symlink: file-type bits 0120000 in the high half of the
   // external attributes. A symlink in a patch could point anywhere.
   if (((entry.externalAttrs >>> 16) & 0o170000) === 0o120000) return 'symlinks are not allowed in a patch: ' + name;
