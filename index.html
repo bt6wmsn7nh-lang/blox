@@ -1363,7 +1363,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.86</p> <!-- .83 W1: version bump -->
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.87</p> <!-- .83 W1: version bump -->
         </div>
       </div>
     </section>
@@ -1402,6 +1402,7 @@
         <button class="side-link" type="button" data-nav62="friends"><span aria-hidden="true">👥</span><span class="side-label">Friends</span></button>
         <button class="side-link" type="button" data-nav62="messages"><span aria-hidden="true">💬</span><span class="side-label">Messages</span></button>
         <button class="side-link" type="button" data-nav62="communities"><span aria-hidden="true">🏘️</span><span class="side-label">Groups</span></button>
+        <button class="side-link" type="button" data-nav62="forums"><span aria-hidden="true">💬</span><span class="side-label">Forums</span></button>
         <button class="side-link" type="button" data-nav62="events"><span aria-hidden="true">📅</span><span class="side-label">Events</span></button>
         <button class="side-link" type="button" data-nav62="trading"><span aria-hidden="true">🔄</span><span class="side-label">Trading</span></button>
         <button class="side-link" type="button" data-nav62="leaderboards"><span aria-hidden="true">🏆</span><span class="side-label">Leaderboards</span></button>
@@ -1564,6 +1565,7 @@
 
           <div class="section-head"><h2>Upcoming Events</h2><p>What is coming up on Blox</p></div>
           <div id="homeEvents66"></div>
+          <div id="jamHome87"></div>
           <p><button class="btn btn-blue sm" id="btnEventsDiscover62" type="button">Browse games in Discover →</button></p>
 
           <div class="section-head"><h2>Published games</h2><p>Least played first</p></div>
@@ -2146,6 +2148,7 @@
         <!-- ======================= COMMUNITIES ======================= -->
         <section id="view-communities" class="view">
           <div class="section-head" style="margin-top:.2rem"><h2>Communities</h2><p>Groups of players — join your favorites, or start your own</p></div>
+          <p style="margin:.2rem 0 1rem"><button class="btn sm" type="button" data-nav62="forums">💬 Forums →</button> <span style="color:var(--muted)">Platform-wide discussion — General, Game Ideas, Help, Show &amp; Tell and Bugs.</span></p>
           <div id="commListWrap">
             <div class="panel" style="margin-bottom:1.2rem">
               <h3 class="sub-head" style="margin-top:0">Create a community — 100 Coins</h3>
@@ -2290,6 +2293,11 @@
       <div class="panel" id="eventsBody62"><p class="empty-note">Loading events…</p></div>
     </section>
 
+    <section id="view-forums" class="view">
+      <div class="section-head"><h2>Forums</h2><p>Talk Blox — ideas, help, show-and-tell and bug reports</p></div>
+      <div id="forumsBody87"><p class="empty-note">Loading forums…</p></div>
+    </section>
+
     <!-- ======================= TRADING (.62 W2) ======================= -->
     <section id="view-trading" class="view">
       <div class="section-head"><h2>Trading</h2><p>Swap items with other players</p></div>
@@ -2328,6 +2336,7 @@
       <div id="creatorGuest68" hidden></div>
       <div id="creatorMain68" hidden>
         <div id="creatorStats68"></div>
+        <div id="verifCard87"></div>
         <div class="section-head"><h2>Per-game stats</h2><p>Plays, likes and Coins earned for each game you own</p></div>
         <div id="creatorTable68"></div>
         <div class="section-head"><h2>Your published games</h2><p>Edit any of your games in Studio</p></div>
@@ -2364,7 +2373,7 @@
       <div id="notifyHost70"></div>
     </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.86</span></footer> <!-- .83 W1: version bump -->
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.87</span></footer> <!-- .83 W1: version bump -->
     </div>
 
     <!-- .85 W1: maintenance lock overlay — full-viewport, OUTSIDE #appShell (the shell is hidden for editor/play views, so an in-shell overlay would vanish in a game). Big centered panel taking most of the screen. Covers the top bar, side nav and every view; pointer-events on, so it blocks ALL clicks underneath. Shown/hidden by renderStatusBanners(); never shown to the owner or on the auth view. No `hidden` attribute here on purpose: the CSS defaults it to display:none and JS toggles style.display (see E1). -->
@@ -3275,6 +3284,26 @@
         <p class="prof-note" id="admUserNote70" style="margin:0 0 .5rem;text-align:left"></p>
         <div id="admUserList70"><p class="prof-note" style="margin:0;text-align:left">Loading…</p></div>
         <div style="margin-top:.5rem"><button class="btn sm" id="admUserMore70" type="button" hidden>Load more players</button></div>
+        <div class="cr-label">🎮 Game Jams — create a jam (owner only)</div>
+        <p class="prof-note" style="margin:0 0 .5rem;text-align:left">Community game jams — build a game on a theme, submit it while the jam is open, and players vote for the winner. No entry fee; the prize is paid in Coins by Blox. Only the owner creates jams in v1. Jams are one-off and dated — the status (upcoming / open / voting / closed) is derived from the dates, never stored.</p>
+        <div class="field"><label for="admJamTitle87">Jam title</label><input id="admJamTitle87" type="text" maxlength="60" placeholder="e.g. Spooky Builds" /></div>
+        <div class="field"><label for="admJamTheme87">Theme</label><input id="admJamTheme87" type="text" maxlength="120" placeholder="e.g. Build a haunted house game" /></div>
+        <div class="field"><label for="admJamDesc87">Description</label><input id="admJamDesc87" type="text" maxlength="500" placeholder="What should players build?" /></div>
+        <div class="field"><label for="admJamStart87">Submissions open</label><input id="admJamStart87" type="datetime-local" /></div>
+        <div class="field"><label for="admJamEnd87">Submissions close (voting starts)</label><input id="admJamEnd87" type="datetime-local" /></div>
+        <div class="field"><label for="admJamVoteEnd87">Voting ends</label><input id="admJamVoteEnd87" type="datetime-local" /></div>
+        <div class="field"><label for="admJamPrize87">Prize (Coins, 0–1000)</label><input id="admJamPrize87" type="number" min="0" max="1000" step="1" value="100" /></div>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn btn-green sm" id="admJamCreate87" type="button">Create jam</button></div>
+        <div class="cr-label">🎮 Existing jams</div>
+        <div id="admJamList87"><p class="prof-note" style="margin:0;text-align:left">Loading…</p></div>
+        <div class="cr-label">💬 Forums — recent threads</div>
+        <p class="prof-note" style="margin:0 0 .5rem;text-align:left">Recent forum threads, newest first. Delete removes the thread and all its replies (up to 500 per delete — a bigger thread needs a repeat delete). Lock hides the reply box. Deleting someone else's thread also sends them the removal notice and a 1-hour ban, exactly like removing a game or item.</p>
+        <div id="admForumList87"><p class="prof-note" style="margin:0;text-align:left">Loading…</p></div>
+        <div class="cr-label">✓ Creator verification — applications</div>
+        <p class="prof-note" style="margin:0 0 .5rem;text-align:left">Creators who meet all five criteria (1 published game, 100 plays, 10 followers, 4.0★ average, good standing) can apply. The checklist is a guide — you still make the final call (quality judgment, e.g. stolen content, is yours, never the checklist's). Approving sets the blue ✓ on their profile.</p>
+        <div id="admVerifList87"><p class="prof-note" style="margin:0;text-align:left">Loading…</p></div>
+        <div class="cr-label">✓ Verified creators</div>
+        <div id="admVerifDone87"><p class="prof-note" style="margin:0;text-align:left">Loading…</p></div>
       </div>
     </div>
 
@@ -3593,7 +3622,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.86"; /* .83 W1: version bump */ /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
+    window.BLOX_VERSION = "2026-11-30.87"; /* .83 W1: version bump */ /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
        .49 Dad fixes (from the .47 live play-test): the staircase is unmissable now (red-carpet steps, handrail, runner rug, glowing newel, floating STAIRS sign), the laundry doorway is widened to 2.8 with the washer + dryer facing it, and the camera raises over furniture / fades occluders / only hides the avatar inside-the-head close instead of filling the screen with wall.
        .49 99 Nights fixes: bot rescues are paced (player finds a site first, or one bot rescue per day from day 2), rescued children's tags say HOME SAFE, holding E by a pine chops it down (with the chop prompt + progress), chop power respects axe/class again, owls are repelled by firelight, and the 99 Nights byline reads BLOX on the card and the detail page alike.
        .49 Blade Ball fixes (from the .48 live play-test): the block window is widened and a block pressed while the ball closes in stays live until it arrives (deflect verified end-to-end), the Block READY pill is a real clickable button on desktop, a player elimination no longer ends the round — in Solo Practice the round ends there and the eliminated player returns to the lobby instead of auto-starting the next round; the winner is named in chat + banner with +10 Coins to the winning player/team.
@@ -3826,9 +3855,21 @@
       if (isOwnerUid(uid_)) return ownerNameNow || name || "";
       return name || "";
     }
+    function verifiedBadge87(uid_){
+      /* .87 W3: synchronous lookup only — badgesHTML is called inside string
+         building, so it can never await a fetch. Own doc via S.user, anyone
+         else via the FRIEND_PROFILES cache (fetchProfile52 data — same "once
+         that friend's profile loads" pattern as the .86 "Lv N" pills). A name
+         renders unverified until that profile loads — never a fake badge. */
+      if (!uid_) return false;
+      if (S.user && S.user.uid === uid_) return S.user.verified87 === true;
+      var d = (typeof FRIEND_PROFILES !== "undefined") ? FRIEND_PROFILES[uid_] : null;
+      return !!(d && d.verified87 === true);
+    }
     function badgesHTML(name, uid_){
-      if (!isOwner(name, uid_)) return "";
-      return ' <span class="badge-verify" title="Verified">✓</span><span class="badge-owner" title="Owner of Blox">OWNER</span>';
+      if (isOwner(name, uid_)) return ' <span class="badge-verify" title="Verified">✓</span><span class="badge-owner" title="Owner of Blox">OWNER</span>';
+      if (verifiedBadge87(uid_)) return ' <span class="badge-verify" title="Verified creator">✓</span>';
+      return "";
     }
     function nameHTML(name, uid_){ return esc(displayName(name, uid_)) + badgesHTML(name, uid_); }
     /* A game's byline: built-in games belong to the owner, so they show
@@ -11431,6 +11472,12 @@
       if (!u.feedSeen86.levels || typeof u.feedSeen86.levels !== "object") u.feedSeen86.levels = {};
       if (!u.feedSeen86.miles || typeof u.feedSeen86.miles !== "object") u.feedSeen86.miles = {};
       if (!u.achievementsClaimedAt86 || typeof u.achievementsClaimedAt86 !== "object") u.achievementsClaimedAt86 = {}; /* .86 W1 */
+      if (!u.jamPrizes87 || typeof u.jamPrizes87 !== "object") u.jamPrizes87 = {}; /* .87 W1: claimed jam prizes {jamId:true} — the exactly-once prize guard */
+      if (!Array.isArray(u.jamEntries87)) u.jamEntries87 = []; /* .87 W1: jam ids I have an entry in — the derive loop's entry list */
+      if (!u.jamSeen87 || typeof u.jamSeen87 !== "object") u.jamSeen87 = {}; /* .87 W1: last jam notification stage {jamId:"voting"|"closed"} */
+      if (!u.forumSeen87 || typeof u.forumSeen87 !== "object") u.forumSeen87 = {}; /* .87 W2: last-seen reply timestamps {threadId:lastReplyAtMs} */
+      if (u.verifNotified87 !== true) u.verifNotified87 = false; /* .87 W3: verified-notification guard — local default only */
+      if (u.verified87 !== true) u.verified87 = false; /* .87 W3: local default ONLY — never persisted by profileDocData (admin-managed field, see firestore-87.rules) */
       if (!u.shirt) u.shirt = "none";
       if (!u.pants) u.pants = "none";
       if (!u.ownedShirts) u.ownedShirts = [];
@@ -11753,7 +11800,7 @@
         gameSaves78: (u.gameSaves78 && typeof u.gameSaves78 === "object") ? u.gameSaves78 : {}, gameSettings78: (u.gameSettings78 && typeof u.gameSettings78 === "object") ? u.gameSettings78 : {}, gamepadOn78: u.gamepadOn78 !== false, quality78: (u.quality78 === "low" || u.quality78 === "med") ? u.quality78 : "high", /* .78 §7B */
         profileBg78: typeof u.profileBg78 === "string" ? u.profileBg78 : "", favCreators78: Array.isArray(u.favCreators78) ? u.favCreators78.slice(0, 200) : [], followedGames86: Array.isArray(u.followedGames86) ? u.followedGames86.filter(function(x){ return typeof x === "string" && !!x; }).slice(0, 200) : [], /* .86 W4 */ profileLayout86: (u.profileLayout86 === "showcase" || u.profileLayout86 === "compact") ? u.profileLayout86 : "classic", featuredGame86: typeof u.featuredGame86 === "string" ? u.featuredGame86 : "", /* .86 W3 */ /* .78 §4 */
         seenGameVers78: (u.seenGameVers78 && typeof u.seenGameVers78 === "object") ? u.seenGameVers78 : {}, /* .78 §10: last-seen versions78 lengths per game (game-update notifications) */
-        feedSeen86: (u.feedSeen86 && typeof u.feedSeen86 === "object") ? { beaten: u.feedSeen86.beaten || {}, following: u.feedSeen86.following || {}, levels: u.feedSeen86.levels || {}, miles: u.feedSeen86.miles || {} } : {beaten:{}, following:{}, levels:{}, miles:{}}, /* .86 W1 */
+        feedSeen86: (u.feedSeen86 && typeof u.feedSeen86 === "object") ? { beaten: u.feedSeen86.beaten || {}, following: u.feedSeen86.following || {}, levels: u.feedSeen86.levels || {}, miles: u.feedSeen86.miles || {} } : {beaten:{}, following:{}, levels:{}, miles:{}}, /* .86 W1 */ jamPrizes87: (u.jamPrizes87 && typeof u.jamPrizes87 === "object") ? u.jamPrizes87 : {}, jamEntries87: Array.isArray(u.jamEntries87) ? u.jamEntries87.filter(function(id){ return typeof id === "string" && !!id; }).slice(0, 50) : [], jamSeen87: (u.jamSeen87 && typeof u.jamSeen87 === "object") ? u.jamSeen87 : {}, forumSeen87: (u.forumSeen87 && typeof u.forumSeen87 === "object") ? u.forumSeen87 : {}, verifNotified87: !!u.verifNotified87, /* .87: claimed jam prizes {jamId:true} (the exactly-once prize guard), my jam entries [jamId], last jam notification stage {jamId:"voting"|"closed"}, forum reply snapshots {threadId:lastReplyAtMs}, verified-notification guard. verified87 is DELIBERATELY ABSENT here — only the Admin approve/revoke direct update may write it (see firestore-87.rules adminFieldsUnchanged). */
         quests78: (u.quests78 && typeof u.quests78 === "object") ? u.quests78 : null, season78: (u.season78 && typeof u.season78 === "object") ? u.season78 : null, favItems78: Array.isArray(u.favItems78) ? u.favItems78.slice(0, 200) : [], tradesCompleted78: typeof u.tradesCompleted78 === "number" ? u.tradesCompleted78 : 0, xp86: (typeof u.xp86 === "number" && u.xp86 > 0) ? Math.floor(u.xp86) : 0, level86: (typeof u.level86 === "number" && u.level86 >= 1) ? Math.floor(u.level86) : 1, /* .78 §6 — .86 W5: xp86/level86 ride the profile doc (public-read, like tradesCompleted78) */
         competitionWins78: Array.isArray(u.competitionWins78) ? u.competitionWins78.slice(0, 52) : [], eventAtt78: (u.eventAtt78 && typeof u.eventAtt78 === "object") ? u.eventAtt78 : {}, eventClaims78: (u.eventClaims78 && typeof u.eventClaims78 === "object") ? u.eventClaims78 : {}, /* .78 §8 */
         lastDailyDay: u.lastDailyDay || "", dailyStreak: u.dailyStreak || 0, lastClaim66: u.lastClaim66 || "", /* .62 W3; .66 W1 */
@@ -11840,6 +11887,12 @@
       if (typeof data.featuredGame86 === "string") u.featuredGame86 = data.featuredGame86; /* .86 W3 */
       if (data.seenGameVers78 && typeof data.seenGameVers78 === "object") u.seenGameVers78 = data.seenGameVers78; /* .78 §10: last-seen versions78 lengths */
       if (data.feedSeen86 && typeof data.feedSeen86 === "object") u.feedSeen86 = data.feedSeen86; /* .86 W1 */
+      if (data.jamPrizes87 && typeof data.jamPrizes87 === "object") u.jamPrizes87 = data.jamPrizes87; /* .87 W1 */
+      if (Array.isArray(data.jamEntries87)) u.jamEntries87 = data.jamEntries87.filter(function(id){ return typeof id === "string"; }).slice(0, 50); /* .87 W1 */
+      if (data.jamSeen87 && typeof data.jamSeen87 === "object") u.jamSeen87 = data.jamSeen87; /* .87 W1 */
+      if (data.forumSeen87 && typeof data.forumSeen87 === "object") u.forumSeen87 = data.forumSeen87; /* .87 W2 */
+      if (data.verifNotified87 === true) u.verifNotified87 = true; /* .87 W3 */
+      if (data.verified87 === true) u.verified87 = true; /* .87 W3: loaded from the doc, never written by a self-save */
       if (Array.isArray(data.favCreators78)) u.favCreators78 = data.favCreators78.filter(function(x){ return typeof x === "string"; }).slice(0, 200); /* .78 §4 */
       if (Array.isArray(data.followedGames86)) u.followedGames86 = data.followedGames86.filter(function(x){ return typeof x === "string"; }).slice(0, 200); /* .86 W4 */
       if (data.quests78 && typeof data.quests78 === "object") u.quests78 = data.quests78; /* .78 §6 */
@@ -12833,7 +12886,7 @@
     }
 
     /* ================= View switching ================= */
-    var VIEWS = ["auth","home","game","avatar","shop","profile","friends","communities","messages","studio","editor","play","modnotice","discover","games","events","trading","leaderboards","badges","creator","daily69","devmarket69","notify70","storefront84"];
+    var VIEWS = ["auth","home","game","avatar","shop","profile","friends","communities","forums","messages","studio","editor","play","modnotice","discover","games","events","trading","leaderboards","badges","creator","daily69","devmarket69","notify70","storefront84"];
     function show(view, keepToast70){
       /* .70 D7: a toast belongs to the moment that raised it — navigating
          clears it (and cancels its timer) so a stale toast never greets the
@@ -12880,6 +12933,7 @@
       if (view==="profile"){ INV_OPENED86 = false; /* .86 W3: a fresh profile open starts with the Compact inventory gate closed; in-profile re-renders keep the flag */ if (typeof S_VIEWING32 !== "undefined" && S_VIEWING32) renderPublicProfile32(); else renderProfile(); }
       if (view==="friends") renderFriends();
       if (view==="communities") renderCommunities();
+      if (view==="forums") renderForums87();
       if (view==="messages") renderMessages();
       if (view==="studio") renderStudioList();
       if (view==="discover") renderDiscover62();
@@ -13262,6 +13316,7 @@
       var html = '<p class="prof-note">Weekly events, every week — dates are computed from your calendar in your local time, so the next one is always the real next one. RSVPs save on your profile.</p>';
       html += liveNowHtml78(); /* .78 §8: LIVE NOW section, only inside an event window */
       html += '<div id="challengesHost78"></div><div id="compHost78"></div>'; /* .78 §8: Challenges (the §6 quests78 engine, re-rendered) + Play Champion */
+      html += '<div id="jamsHost87"></div>'; /* .87 W1: Game Jams section — after the challenges/competition hosts, before the weekly EVENTS66 cards */
       html += EVENTS66.map(function(ev){ return eventCardHtml66(ev); }).join("");
       html += '<h3 style="margin:1.2rem 0 .6rem">❄️ Frost Season events</h3>';
       html += SEASONAL78.map(function(ev){ return seasonalCardHtml78(ev); }).join("");
@@ -13270,6 +13325,7 @@
       bindEventCards66(h);
       renderChallenges78($("challengesHost78"));
       renderCompetition78($("compHost78"));
+      renderJams87(); /* .87 W1 */
       loadRsvpCounts66(false);
       loadComp78(false);
       cdTick78();
@@ -13283,6 +13339,1137 @@
     function renderEvents62(){
       renderEvents66();
     }
+    /* ================= .87 W1 — GAME JAMS =================
+       Owner-created, derived lifecycle (upcoming → open → voting →
+       closed, from dates only — never stored). Entries live in
+       gameJams87/{jamId}/entries/{placeId}; one vote per player in
+       jamVotes87/{jamId}_{uid} (rateGame78 one-transaction pattern:
+       vote doc + entry vote counts updated in the same transaction,
+       so a vote can never double-count). Winner = most votes, ties
+       break to the earliest submission (jamWinner87). Prize minted
+       via earnCoins; jamPrizes87[jamId] is the exactly-once guard
+       (set BEFORE earnCoins — a failed saveProfile inside earnCoins
+       leaves the flag set locally, so the prize can never re-grant).
+       The lifecycle + winner + vote-change + prize-claim rules were
+       probed first (jams87-probe.js, 34/34) — the same logic. */
+    var JAMS87 = [];
+    var JAMS87_AT = 0, JAMS87_LOADING = false;
+    var JAM_ENTRIES87 = {};
+    var JAM_VOTES87 = {};
+    var JAM_TTL87 = 60 * 1000;
+    var JAM_CONFIRM87 = null; /* admin two-step delete state {jamId} */
+
+    function jamState87(jam, nowMs){
+      if (!jam) return "closed";
+      var now = (typeof nowMs === "number") ? nowMs : Date.now();
+      if (now < jam.startsAtMs) return "upcoming";
+      if (now < jam.endsAtMs) return "open";
+      if (now < jam.voteEndsAtMs) return "voting";
+      return "closed";
+    }
+    function jamWinner87(entries){
+      if (!entries || !entries.length) return null;
+      var best = null;
+      for (var i = 0; i < entries.length; i++){
+        var e = entries[i];
+        var v = (e.votes || 0);
+        var t = (e.submittedAtMs || 0);
+        if (!best) { best = e; continue; }
+        var bv = (best.votes || 0);
+        var bt = (best.submittedAtMs || 0);
+        if (v > bv || (v === bv && t < bt)) best = e;
+      }
+      return best;
+    }
+    function jamById87(jamId){
+      if (!jamId) return null;
+      for (var i = 0; i < JAMS87.length; i++) if (JAMS87[i]._id === jamId) return JAMS87[i];
+      return null;
+    }
+    function jamBoundary87(jam, nowMs){
+      var st = jamState87(jam, nowMs);
+      if (st === "upcoming") return { at: jam.startsAtMs, label: "Submissions open in" };
+      if (st === "open") return { at: jam.endsAtMs, label: "Submissions close in" };
+      if (st === "voting") return { at: jam.voteEndsAtMs, label: "Voting ends in" };
+      return null;
+    }
+    function jamStatusPill87(st){
+      if (st === "upcoming") return "📅 Upcoming";
+      if (st === "open") return "🟢 Open — submissions live";
+      if (st === "voting") return "🗳️ Voting open";
+      return "🏁 Closed";
+    }
+    function jamRulesRefusal87(e){
+      return (typeof partyRulesRefusal78 === "function") ? partyRulesRefusal78(e) : !!(e && e.code === "permission-denied");
+    }
+    function loadJams87(force){
+      if (!FB.ok) return;
+      if (JAMS87_LOADING) return;
+      if (!force && JAMS87_AT && Date.now() - JAMS87_AT < JAM_TTL87) return;
+      JAMS87_LOADING = true;
+      FB.db.collection("gameJams87").orderBy("startsAtMs", "desc").limit(20).get().then(function(snap){
+        JAMS87_LOADING = false; JAMS87_AT = Date.now();
+        JAMS87 = snap.docs.map(function(d){ var x = d.data() || {}; x._id = d.id; return x; });
+        if ($("view-events") && $("view-events").classList.contains("active")) renderJams87();
+        else if ($("view-home") && $("view-home").classList.contains("active")) renderHomeEvents66();
+        if (typeof deriveJamNotifs87 === "function") deriveJamNotifs87();
+      }).catch(function(){ JAMS87_LOADING = false; });
+    }
+    function loadJamEntries87(jamId, force, cb){
+      if (!FB.ok){ if (cb) cb([]); return; }
+      if (!force && JAM_ENTRIES87[jamId]){ if (cb) cb(JAM_ENTRIES87[jamId]); return; }
+      FB.db.collection("gameJams87").doc(jamId).collection("entries").orderBy("submittedAtMs").get().then(function(snap){
+        var list = snap.docs.map(function(d){ var x = d.data() || {}; x._id = d.id; return x; });
+        JAM_ENTRIES87[jamId] = list;
+        if ($("view-events") && $("view-events").classList.contains("active")) renderJams87();
+        if (cb) cb(list);
+      }).catch(function(){ if (cb) cb(JAM_ENTRIES87[jamId] || []); });
+    }
+    function myJamVote87(jamId){
+      if (JAM_VOTES87[jamId] !== undefined) return JAM_VOTES87[jamId];
+      JAM_VOTES87[jamId] = "";
+      if (S.user && !S.user.guest && FB.ok){
+        FB.db.collection("jamVotes87").doc(jamId + "_" + S.user.uid).get().then(function(doc){
+          if (doc.exists && doc.data()) JAM_VOTES87[jamId] = doc.data().entryId || "";
+          if ($("view-events") && $("view-events").classList.contains("active")) renderJams87();
+        }).catch(function(){});
+      }
+      return "";
+    }
+    function renderJams87(){
+      var host = $("jamsHost87"); if (!host) return;
+      loadJams87(false);
+      var html = '<h3 style="margin:1.2rem 0 .6rem">🎮 Game Jams</h3>';
+      html += '<p class="prof-note">Community game jams — build a game on a theme, submit it while the jam is open, and players vote for the winner. No entry fee; the prize is paid in Coins by Blox.</p>';
+      if (!FB.ok){ html += '<p class="empty-note">Game jams need a connection — check yours and come back.</p>'; host.innerHTML = html; return; }
+      if (!JAMS87_AT && JAMS87_LOADING){ html += '<p class="empty-note">Loading game jams…</p>'; host.innerHTML = html; return; }
+      if (!JAMS87.length){ html += '<p class="empty-note">No game jams yet — the owner creates them here. Check back soon!</p>'; host.innerHTML = html; return; }
+      JAMS87.forEach(function(jam){ html += jamCardHtml87(jam); });
+      host.innerHTML = html;
+      bindJamCards87(host);
+    }
+    function jamCardHtml87(jam){
+      var st = jamState87(jam);
+      var b = jamBoundary87(jam);
+      var entries = JAM_ENTRIES87[jam._id];
+      var myEntry = null;
+      if (S.user && !S.user.guest && entries) entries.forEach(function(en){ if (en.authorUid === S.user.uid) myEntry = en; });
+      var winner = (st === "closed" && entries) ? jamWinner87(entries) : null;
+      var h = '<div class="panel" style="margin-bottom:1rem" data-jam87="' + esc(jam._id) + '">';
+      h += '<h3 style="margin-top:0">' + esc(jam.title || "Game Jam") + ' <span class="made-tag">' + jamStatusPill87(st) + '</span></h3>';
+      h += '<p style="color:var(--muted);margin:.2rem 0"><b>Theme:</b> ' + esc(jam.theme || "") + '</p>';
+      if (jam.desc) h += '<p style="margin:.2rem 0">' + esc(jam.desc) + '</p>';
+      h += '<p class="ev66-meta">🎁 Prize: ' + (jam.prizeCoins > 0 ? fmtCoins(jam.prizeCoins) + ' Coins' : 'Just for fun — no Coins prize') + ' · ' + (b ? esc(b.label) + ' <b><span data-cd78="at" data-at="' + b.at + '">--:--:--</span></b>' : 'Voting has ended.') + '</p>';
+      h += '<p class="ev66-meta">Submissions: ' + new Date(jam.startsAtMs).toLocaleString() + ' → ' + new Date(jam.endsAtMs).toLocaleString() + ' · Voting ends ' + new Date(jam.voteEndsAtMs).toLocaleString() + '</p>';
+      if (st === "closed" && winner){
+        h += '<p style="font-weight:700">🏆 Winner: ' + esc(winner.title || "Untitled") + ' by ' + esc(winner.authorName || "a player") + ' — ' + fmtCoins(winner.votes || 0) + ' vote' + ((winner.votes || 0) === 1 ? "" : "s") + '</p>';
+        h += '<p class="prof-note" style="margin:.2rem 0">Ties break to the earliest submission.</p>';
+        if (S.user && !S.user.guest && winner.authorUid === S.user.uid && jam.prizeCoins > 0){
+          var claimed = !!((S.user.jamPrizes87 || {})[jam._id]);
+          if (claimed) h += '<p style="font-weight:700">✓ Prize claimed — ' + fmtCoins(jam.prizeCoins) + ' Coins are yours.</p>';
+          else h += '<p><button class="btn btn-green" type="button" data-jamclaim87="' + esc(jam._id) + '">Claim ' + fmtCoins(jam.prizeCoins) + ' Coins</button> <span style="color:var(--muted)">Your prize is waiting — claim it here.</span></p>';
+        }
+      }
+      if (!entries){ h += '<p class="empty-note">Loading entries…</p>'; loadJamEntries87(jam._id, false); }
+      else if (!entries.length){ h += '<p class="empty-note">No entries yet' + (st === "open" ? ' — be the first to submit!' : '.') + '</p>'; }
+      else {
+        var rows = entries.slice().sort(function(a, b){ var d = (b.votes || 0) - (a.votes || 0); if (d) return d; return (a.submittedAtMs || 0) - (b.submittedAtMs || 0); });
+        h += '<div style="margin-top:.5rem">';
+        rows.forEach(function(en){
+          var mine = S.user && !S.user.guest && en.authorUid === S.user.uid;
+          var myVote = myJamVote87(jam._id);
+          h += '<div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;padding:.4rem 0;border-bottom:1px solid var(--line)">';
+          h += '<div style="flex:1;min-width:160px"><b>' + esc(en.title || "Untitled") + '</b> by ' + esc(en.authorName || "a player") + (winner && winner.placeId === en.placeId ? ' 🏆' : '') + ' <span style="color:var(--muted)">· ' + fmtCoins(en.votes || 0) + ' vote' + ((en.votes || 0) === 1 ? "" : "s") + ' · ' + fmtAgo86(en.submittedAtMs) + '</span></div>';
+          if (st === "voting" && S.user && !S.user.guest){
+            if (mine) h += '<span class="made-tag">YOUR ENTRY</span>';
+            else h += '<button class="btn sm ' + (myVote === en.placeId ? 'btn-green' : 'btn-blue') + '" type="button" data-jamvote87="' + esc(jam._id) + '" data-entry87="' + esc(en.placeId) + '">' + (myVote === en.placeId ? '✓ Your vote' : 'Vote') + '</button>';
+          }
+          h += '</div>';
+        });
+        h += '</div>';
+        if (st === "voting" && S.user && !S.user.guest && myJamVote87(jam._id)) h += '<p class="prof-note" style="margin:.3rem 0">Your vote is in — tap another entry to change it.</p>';
+      }
+      if (st === "open"){
+        if (!S.user || S.user.guest){ h += '<p class="empty-note">Sign in to submit your game to this jam.</p>'; }
+        else if (myEntry){ h += '<p style="font-weight:700">Your entry: ' + esc(myEntry.title || "Untitled") + '</p><p><button class="btn sm btn-red" type="button" data-jamwithdraw87="' + esc(jam._id) + '">Withdraw my entry</button> <span style="color:var(--muted)">Withdrawing is only possible while submissions are open.</span></p>'; }
+        else {
+          var mine2 = (S.user.places || []).filter(function(p){ return p && p.published && p.id && typeof p.build !== "function"; });
+          if (!mine2.length) h += '<p class="empty-note">You have no published game to submit — publish one in Studio first.</p>';
+          else {
+            h += '<div style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:center"><select data-jampick87="' + esc(jam._id) + '" aria-label="Pick a game to submit" style="flex:1;min-width:180px;padding:.5rem .7rem;border-radius:10px;border:1px solid var(--line);background:var(--bg2)">' + mine2.map(function(p){ return '<option value="' + esc(p.id) + '">' + esc(p.name || "Untitled") + '</option>'; }).join("") + '</select><button class="btn btn-green" type="button" data-jamsubmit87="' + esc(jam._id) + '">Submit your game</button></div>';
+            h += '<p class="prof-note" style="margin:.3rem 0">One entry per player per jam. Built-in games can\'t be submitted — submit a game you published. You can withdraw and resubmit while submissions are open.</p>';
+          }
+        }
+      } else if (st === "voting" && (!S.user || S.user.guest)){ h += '<p class="empty-note">Sign in to vote — one vote per player.</p>'; }
+      h += '</div>';
+      return h;
+    }
+    function bindJamCards87(host){
+      host.querySelectorAll("[data-jamsubmit87]").forEach(function(b){
+        b.addEventListener("click", function(){
+          var jamId = b.getAttribute("data-jamsubmit87");
+          var sel = host.querySelector('[data-jampick87="' + jamId + '"]');
+          if (sel) submitJamEntry87(jamId, sel.value);
+        });
+      });
+      host.querySelectorAll("[data-jamwithdraw87]").forEach(function(b){
+        b.addEventListener("click", function(){ withdrawJamEntry87(b.getAttribute("data-jamwithdraw87")); });
+      });
+      host.querySelectorAll("[data-jamvote87]").forEach(function(b){
+        b.addEventListener("click", function(){ voteJam87(b.getAttribute("data-jamvote87"), b.getAttribute("data-entry87")); });
+      });
+      host.querySelectorAll("[data-jamclaim87]").forEach(function(b){
+        b.addEventListener("click", function(){ claimJamPrize87(b.getAttribute("data-jamclaim87")); });
+      });
+    }
+    function submitJamEntry87(jamId, placeId){
+      if (!S.user || S.user.guest){ toast("Sign in to submit to a game jam."); return; }
+      if (maintLock85()){ toast("Blox is under maintenance — game jam submissions are paused until it's off."); return; }
+      if (!FB.ok){ toast("Game jams need a connection — check yours and try again."); return; }
+      var jam = jamById87(jamId);
+      if (!jam){ toast("That jam couldn't be found — refresh the Events page."); return; }
+      if (jamState87(jam) !== "open"){ toast("Submissions for this jam are closed now."); return; }
+      var mine2 = (S.user.places || []).some(function(p){ return p && p.id === placeId && p.published && typeof p.build !== "function"; });
+      if (!mine2){ toast("Pick one of your own published games."); return; }
+      var entries = JAM_ENTRIES87[jamId] || [];
+      var mine = null;
+      entries.forEach(function(en){ if (en.authorUid === S.user.uid) mine = en; });
+      if (mine){ toast("You already have an entry in this jam — withdraw it first to submit a different game."); return; }
+      var place = findPlace(placeId);
+      FB.db.collection("gameJams87").doc(jamId).collection("entries").doc(placeId).set({
+        placeId: placeId, authorUid: S.user.uid, authorName: S.user.name, title: (place && place.name) || "Untitled",
+        submittedAtMs: Date.now(), votes: 0
+      }).then(function(){
+        ensureShopFields(S.user);
+        if (!Array.isArray(S.user.jamEntries87)) S.user.jamEntries87 = [];
+        if (S.user.jamEntries87.indexOf(jamId) < 0) S.user.jamEntries87.push(jamId);
+        saveProfile();
+        delete JAM_ENTRIES87[jamId];
+        loadJamEntries87(jamId, true);
+        toast("✓ \"" + ((place && place.name) || "Your game") + "\" is in the jam — good luck!");
+      }).catch(function(e){
+        if (jamRulesRefusal87(e)) toast("Game jams aren't online yet (the rules for them aren't published). Nothing was submitted.");
+        else toast("Couldn't submit your game — check your connection and try again.");
+      });
+    }
+    function withdrawJamEntry87(jamId){
+      if (!S.user || S.user.guest) return;
+      if (maintLock85()){ toast("Blox is under maintenance — try again when it's off."); return; }
+      var jam = jamById87(jamId);
+      if (!jam || jamState87(jam) !== "open"){ toast("Entries can only be withdrawn while submissions are open."); return; }
+      var entries = JAM_ENTRIES87[jamId] || [];
+      var mine = null;
+      entries.forEach(function(en){ if (en.authorUid === S.user.uid) mine = en; });
+      if (!mine){ toast("You have no entry in this jam."); return; }
+      FB.db.collection("gameJams87").doc(jamId).collection("entries").doc(mine.placeId).delete().then(function(){
+        ensureShopFields(S.user);
+        S.user.jamEntries87 = (S.user.jamEntries87 || []).filter(function(id){ return id !== jamId; });
+        saveProfile();
+        delete JAM_ENTRIES87[jamId];
+        loadJamEntries87(jamId, true);
+        toast("Your entry was withdrawn — you can submit a different game while submissions are open.");
+      }).catch(function(e){
+        if (jamRulesRefusal87(e)) toast("Game jams aren't online yet (the rules for them aren't published). Nothing was withdrawn.");
+        else toast("Couldn't withdraw your entry — check your connection and try again.");
+      });
+    }
+    function voteJam87(jamId, entryId){
+      if (!S.user || S.user.guest){ toast("Sign in to vote in a game jam."); return; }
+      if (maintLock85()){ toast("Blox is under maintenance — voting is paused until it's off."); return; }
+      if (!FB.ok){ toast("Voting needs a connection — check yours and try again."); return; }
+      var jam = jamById87(jamId);
+      if (!jam || jamState87(jam) !== "voting"){ toast("Voting for this jam isn't open right now."); return; }
+      var entries = JAM_ENTRIES87[jamId] || [];
+      var target = null;
+      entries.forEach(function(en){ if (en.placeId === entryId) target = en; });
+      if (!target){ toast("That entry couldn't be found — refresh the Events page."); return; }
+      if (target.authorUid === S.user.uid){ toast("You can't vote for your own entry."); return; }
+      var myUid = S.user.uid;
+      var voteRef = FB.db.collection("jamVotes87").doc(jamId + "_" + myUid);
+      var newRef = FB.db.collection("gameJams87").doc(jamId).collection("entries").doc(entryId);
+      FB.db.runTransaction(function(tx){
+        return tx.get(voteRef).then(function(vdoc){
+          return tx.get(newRef).then(function(ndoc){
+            if (!ndoc.exists) return "gone";
+            if (!vdoc.exists){
+              tx.set(voteRef, { jamId: jamId, uid: myUid, entryId: entryId, votedAtMs: fbTs() });
+              tx.update(newRef, { votes: fbInc(1) });
+              return "new";
+            }
+            var oldEntryId = (vdoc.data() && vdoc.data().entryId) || "";
+            if (oldEntryId === entryId) return "same";
+            var oldRef = FB.db.collection("gameJams87").doc(jamId).collection("entries").doc(oldEntryId);
+            return tx.get(oldRef).then(function(odoc){
+              tx.set(voteRef, { jamId: jamId, uid: myUid, entryId: entryId, votedAtMs: fbTs() });
+              tx.update(newRef, { votes: fbInc(1) });
+              if (odoc.exists) tx.update(oldRef, { votes: fbInc(-1) });
+              return "changed";
+            });
+          });
+        });
+      }).then(function(res){
+        if (res === "same") return;
+        if (res === "gone"){ toast("That entry was withdrawn — pick another one."); return; }
+        JAM_VOTES87[jamId] = entryId;
+        delete JAM_ENTRIES87[jamId];
+        loadJamEntries87(jamId, true);
+        toast(res === "changed" ? "Vote changed — thanks for voting!" : "Vote counted — thanks for voting!");
+      }).catch(function(e){
+        if (jamRulesRefusal87(e)) toast("Game jams aren't online yet (the rules for them aren't published). Nothing was changed.");
+        else toast("Couldn't save your vote — nothing was changed. Try again.");
+      });
+    }
+    function claimJamPrize87(jamId){
+      if (!S.user || S.user.guest) return;
+      if (maintLock85()){ toast("Blox is under maintenance — claiming is paused until it's off."); return; }
+      var jam = jamById87(jamId);
+      if (!jam || jamState87(jam) !== "closed"){ toast("This jam hasn't closed yet — the prize opens when voting ends."); return; }
+      var entries = JAM_ENTRIES87[jamId] || [];
+      var winner = jamWinner87(entries);
+      if (!winner || winner.authorUid !== S.user.uid){ toast("Only the jam winner can claim this prize."); return; }
+      if (!(jam.prizeCoins > 0)){ toast("This jam has no Coins prize."); return; }
+      ensureShopFields(S.user);
+      if ((S.user.jamPrizes87 || {})[jamId]){ toast("This prize was already claimed."); return; }
+      S.user.jamPrizes87[jamId] = true;
+      earnCoins(jam.prizeCoins); /* earnCoins saves the profile — the jamPrizes87 flag rides profileDocData, so the claim can never re-grant */
+      renderJams87();
+      toast("🏆 +" + fmtCoins(jam.prizeCoins) + " Coins — congratulations, jam winner!");
+    }
+    function renderJamHome87(){
+      var host = $("jamHome87"); if (!host) return;
+      loadJams87(false);
+      if (!JAMS87_AT){ host.innerHTML = ""; return; }
+      var live = JAMS87.filter(function(j){ var st = jamState87(j); return st === "open" || st === "voting"; });
+      if (!live.length){ host.innerHTML = ""; return; }
+      live.sort(function(a, b){ var ba = jamBoundary87(a), bb = jamBoundary87(b); return ((ba && ba.at) || 0) - ((bb && bb.at) || 0); });
+      var jam = live[0];
+      var st = jamState87(jam);
+      var b = jamBoundary87(jam);
+      host.innerHTML = '<div class="panel" style="margin-bottom:1rem"><h3 style="margin-top:0">🎮 Game Jam: ' + esc(jam.title || "Game Jam") + ' <span class="made-tag">' + jamStatusPill87(st) + '</span></h3>' +
+        '<p style="color:var(--muted);margin:.2rem 0"><b>Theme:</b> ' + esc(jam.theme || "") + ' · 🎁 Prize: ' + (jam.prizeCoins > 0 ? fmtCoins(jam.prizeCoins) + ' Coins' : 'Just for fun') + (b ? ' · ' + esc(b.label) + ' <b><span data-cd78="at" data-at="' + b.at + '">--:--:--</span></b>' : '') + '</p>' +
+        '<p style="margin:.4rem 0 0"><button class="btn btn-blue sm" type="button" data-jamhome87="1">See all jams →</button></p></div>';
+      var btn = host.querySelector("[data-jamhome87]");
+      if (btn) btn.addEventListener("click", function(){ show("events"); });
+    }
+    function deriveJamNotifs87(){
+      if (!S.user || S.user.guest) return;
+      if (!FB.ok) return;
+      loadJams87(false);
+      if (!JAMS87_AT) return;
+      if (!notifAllowed70("jam_reminder")) return;
+      if (!S.user.jamSeen87 || typeof S.user.jamSeen87 !== "object") S.user.jamSeen87 = {};
+      var now = Date.now();
+      var changed87 = false;
+      JAMS87.forEach(function(jam){
+        var st = jamState87(jam, now);
+        var seen = S.user.jamSeen87[jam._id];
+        var myEntry = (S.user.jamEntries87 || []).indexOf(jam._id) >= 0;
+        var prizeSeen = !!((S.user.jamPrizes87 || {})[jam._id]);
+        if (st === "voting" && seen !== "voting" && seen !== "closed"){
+          notifyUid70("jam_reminder", "🗳️ Voting is open: " + (jam.title || "Game Jam"), "Vote for the best entry — the winner takes the prize.", "events");
+          S.user.jamSeen87[jam._id] = "voting";
+          changed87 = true;
+        }
+        if (st === "closed" && seen !== "closed"){
+          var entries = JAM_ENTRIES87[jam._id];
+          if (!entries){ loadJamEntries87(jam._id, false); return; }
+          var winner = jamWinner87(entries);
+          var text = winner ? "🏆 " + (winner.title || "Game Jam") + " by " + (winner.authorName || "a player") + " won \"" + (jam.title || "Game Jam") + "\"." : "🏆 \"" + (jam.title || "Game Jam") + "\" has closed — no entries.";
+          if (winner && winner.authorUid === S.user.uid && jam.prizeCoins > 0 && !prizeSeen) text += " Your prize is waiting — claim it on the Events page.";
+          notifyUid70("jam_result", text, "See the full result on the Events page.", "events");
+          S.user.jamSeen87[jam._id] = "closed";
+          changed87 = true;
+        }
+      });
+      if (changed87) saveProfile();
+    }
+    function admLoadJams87(){
+      var host = $("admJamList87"); if (!host) return;
+      if (!FB.ok){ host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">Offline — jams couldn\'t load.</p>'; return; }
+      host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">Loading…</p>';
+      FB.db.collection("gameJams87").orderBy("startsAtMs", "desc").limit(20).get().then(function(snap){
+        var list = snap.docs.map(function(d){ var x = d.data() || {}; x._id = d.id; return x; });
+        if (!list.length){ host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">No jams yet — create the first one above.</p>'; return; }
+        host.innerHTML = "";
+        list.forEach(function(jam){
+          var row = document.createElement("div");
+          row.style.cssText = "padding:.45rem 0;border-bottom:1px solid var(--line);text-align:left;line-height:1.5";
+          var st = jamState87(jam);
+          row.innerHTML = "<b>" + esc(jam.title || "Game Jam") + "</b> <span class=\"made-tag\">" + esc(st.toUpperCase()) + "</span>" +
+            " <span style=\"color:var(--muted)\">· " + esc(jam.theme || "") + " · prize " + fmtCoins(jam.prizeCoins || 0) + " Coins · " + new Date(jam.startsAtMs).toLocaleString() + "</span>";
+          var confirming = JAM_CONFIRM87 && JAM_CONFIRM87.jamId === jam._id;
+          if (!confirming){
+            var db = document.createElement("button");
+            db.type = "button"; db.className = "btn btn-red sm"; db.textContent = "Delete";
+            db.style.cssText = "margin-top:.3rem";
+            db.addEventListener("click", function(){ JAM_CONFIRM87 = { jamId: jam._id }; admLoadJams87(); });
+            row.appendChild(db);
+          } else {
+            var warn = document.createElement("div");
+            warn.style.cssText = "color:#ffd7d8;font-size:.9rem;margin-top:.25rem";
+            warn.textContent = "Delete “" + (jam.title || "this jam") + "\"? Its entries and votes are deleted too. Winners who already claimed keep their Coins; unclaimed prizes are gone.";
+            row.appendChild(warn);
+            var cb = document.createElement("button");
+            cb.type = "button"; cb.className = "btn btn-red sm"; cb.textContent = "Confirm delete";
+            cb.style.cssText = "margin-top:.3rem;margin-right:.4rem";
+            cb.addEventListener("click", function(){ admDeleteJam87(jam._id); });
+            row.appendChild(cb);
+            var xb = document.createElement("button");
+            xb.type = "button"; xb.className = "btn sm"; xb.textContent = "Cancel";
+            xb.style.cssText = "margin-top:.3rem";
+            xb.addEventListener("click", function(){ JAM_CONFIRM87 = null; admLoadJams87(); });
+            row.appendChild(xb);
+          }
+          host.appendChild(row);
+        });
+      }).catch(function(){ host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">Couldn\'t load jams.</p>'; });
+    }
+    function admDeleteJam87(jamId){
+      JAM_CONFIRM87 = null;
+      if (!FB.ok){ admSay("Online data couldn't load — check your connection.", true); return; }
+      admSay("Working…");
+      FB.db.collection("gameJams87").doc(jamId).collection("entries").get().then(function(snap){
+        var batch = FB.db.batch();
+        snap.docs.forEach(function(d){ batch.delete(d.ref); });
+        return batch.commit().then(function(){
+          return FB.db.collection("gameJams87").doc(jamId).delete();
+        });
+      }).then(function(){
+        admSay("✓ Jam deleted.");
+        admLog78("jam.delete", "", "", "jam", "Deleted jam " + jamId, jamId);
+        JAMS87 = JAMS87.filter(function(j){ return j._id !== jamId; });
+        delete JAM_ENTRIES87[jamId];
+        admLoadJams87();
+      }).catch(function(e){
+        admSay("⚠️ Couldn't delete that jam — the database refused (" + ((e && e.code) || "error") + "). Nothing was deleted.", true);
+        admLoadJams87();
+      });
+    }
+    function createJam87(){
+      if (!S.user || !isOwnerUid(S.user.uid)) return;
+      if (!FB.ok){ admSay("Online data couldn't load — check your connection.", true); return; }
+      var title = ($("admJamTitle87").value || "").trim();
+      var theme = ($("admJamTheme87").value || "").trim();
+      var desc = ($("admJamDesc87").value || "").trim();
+      var startMs = Date.parse($("admJamStart87").value || "");
+      var endMs = Date.parse($("admJamEnd87").value || "");
+      var voteMs = Date.parse($("admJamVoteEnd87").value || "");
+      var prize = parseInt(($("admJamPrize87").value || "100"), 10);
+      if (title.length < 1 || title.length > 60){ admSay("Give the jam a title (1–60 characters).", true); return; }
+      if (theme.length > 120){ admSay("Keep the theme to 120 characters or fewer.", true); return; }
+      if (desc.length > 500){ admSay("Keep the description to 500 characters or fewer.", true); return; }
+      if (!isFinite(startMs) || !isFinite(endMs) || !isFinite(voteMs)){ admSay("Pick all three dates — submissions open, submissions close, and voting ends.", true); return; }
+      var now = Date.now();
+      if (startMs <= now || endMs <= startMs || voteMs <= endMs){ admSay("Dates must be in the future and in order: submissions open, then close, then voting ends.", true); return; }
+      if (!isFinite(prize) || prize < 0 || prize > 1000){ admSay("Prize must be 0–1000 Coins.", true); return; }
+      admSay("Working…");
+      FB.db.collection("gameJams87").add({
+        title: title, theme: theme, desc: desc,
+        startsAtMs: startMs, endsAtMs: endMs, voteEndsAtMs: voteMs, prizeCoins: prize,
+        createdBy: S.user.uid, createdByName: S.user.name, createdAtMs: Date.now()
+      }).then(function(){
+        admSay("✓ Jam \"" + title + "\" created — it shows on the Events page now.");
+        admLog78("jam.create", "", title, "jam", "Created jam \"" + title + "\" (prize " + prize + " Coins)", "");
+        ["admJamTitle87","admJamTheme87","admJamDesc87","admJamStart87","admJamEnd87","admJamVoteEnd87"].forEach(function(id){ var el = $(id); if (el) el.value = ""; });
+        var pz = $("admJamPrize87"); if (pz) pz.value = "100";
+        JAMS87_AT = 0; loadJams87(true); admLoadJams87();
+      }).catch(function(e){
+        if (jamRulesRefusal87(e)) admSay("Game jams aren't online yet (the rules for them aren't published). Nothing was created.", true);
+        else admSay("Couldn't create the jam — " + ((e && e.message) || "try again."), true);
+      });
+    }
+    var _admJamCreateBtn87 = $("admJamCreate87"); if (_admJamCreateBtn87) _admJamCreateBtn87.addEventListener("click", createJam87); /* .87 W1: admin jam create — null-guarded in case the admin form is absent */
+    /* ================= .87 W2 — FORUMS =================
+       Five fixed categories (FORUM_CATS87) — no user-created
+       categories in v1. Threads in forumThreads87, replies in the
+       replies subcollection. Sort: pinned first, then lastReplyAtMs
+       desc. The reply write is ONE batch (reply doc + replyCount +1
+       + lastReplyAtMs) so a failed write writes nothing
+       (forums87-probe.js, 36/36). Guests read only. A locked thread
+       hides the reply box — the lock is enforced client-side (the
+       rules have no get()-based lock check, stated honestly in
+       firestore-87.rules). Moderation reuses openReport78 (kind
+       labels forum-thread / forum-reply) and admPunish36 (removal
+       notice + 1-hour timed ban, exactly like a removed game/item).
+       Reply notifications are recipient-side derivation inside
+       deriveNotifications70 (deriveForumNotifs87, called from there
+       in part 3) — notifyUid70/writeNotify70 only ever write the
+       writer's own doc, unchanged. */
+    var FORUM_CATS87 = [
+      { id: "announcements", label: "📢 Announcements", desc: "Official Blox news from the owner." },
+      { id: "general", label: "💬 General", desc: "Talk about anything Blox." },
+      { id: "showcase", label: "🎨 Showcase", desc: "Show off games, builds and art you made." },
+      { id: "help", label: "❓ Help & Questions", desc: "Stuck? Ask here — other players help." },
+      { id: "suggestions", label: "💡 Suggestions", desc: "Ideas to make Blox better." }
+    ];
+    var FORUM_THREADS87 = {};
+    var FORUM_THREAD_AT87 = {};
+    var FORUM_REPLIES87 = {};
+    var FORUM_REPLIES_AT87 = {};
+    var FORUM_LOADING87 = {};
+    var FORUM_WAIT87 = {};
+    var FORUM_VIEW87 = { cat: null, threadId: null, thread: null };
+    var FORUM_TTL87 = 60 * 1000;
+    var ADM87_FORUM_DEL = null; /* admin two-step delete state: threadId being confirmed */
+
+    function forumCat87(catId){
+      for (var i = 0; i < FORUM_CATS87.length; i++) if (FORUM_CATS87[i].id === catId) return FORUM_CATS87[i];
+      return null;
+    }
+    function forumSort87(threads){
+      return (threads || []).slice().sort(function(a, b){
+        if (!!b.pinned !== !!a.pinned) return b.pinned ? 1 : -1;
+        return (b.lastReplyAtMs || b.createdAtMs || 0) - (a.lastReplyAtMs || a.createdAtMs || 0);
+      });
+    }
+    function forumRulesRefusal87(e){
+      return (typeof partyRulesRefusal78 === "function") ? partyRulesRefusal78(e) : !!(e && e.code === "permission-denied");
+    }
+    function loadForumThreads87(catId, force, cb){
+      if (!FB.ok){ if (cb) cb([]); return; }
+      if (!force && FORUM_THREADS87[catId] && FORUM_THREAD_AT87[catId] && Date.now() - FORUM_THREAD_AT87[catId] < FORUM_TTL87){ if (cb) cb(FORUM_THREADS87[catId]); return; }
+      if (cb){ (FORUM_WAIT87[catId] = FORUM_WAIT87[catId] || []).push(cb); }
+      if (FORUM_LOADING87[catId]) return;
+      FORUM_LOADING87[catId] = true;
+      FB.db.collection("forumThreads87").where("category", "==", catId).orderBy("lastReplyAtMs", "desc").limit(30).get().then(function(snap){
+        FORUM_LOADING87[catId] = false;
+        var list = snap.docs.map(function(d){ var x = d.data() || {}; x._id = d.id; return x; });
+        FORUM_THREADS87[catId] = list;
+        FORUM_THREAD_AT87[catId] = Date.now();
+        var wait = FORUM_WAIT87[catId] || []; FORUM_WAIT87[catId] = [];
+        wait.forEach(function(f){ f(list); });
+        if ($("view-forums") && $("view-forums").classList.contains("active") && FORUM_VIEW87.cat === catId && !FORUM_VIEW87.threadId) renderForums87();
+      }).catch(function(){
+        FORUM_LOADING87[catId] = false;
+        var wait = FORUM_WAIT87[catId] || []; FORUM_WAIT87[catId] = [];
+        wait.forEach(function(f){ f(FORUM_THREADS87[catId] || []); });
+      });
+    }
+    function loadForumReplies87(threadId, force, cb){
+      if (!FB.ok){ if (cb) cb([]); return; }
+      if (!force && FORUM_REPLIES87[threadId] && FORUM_REPLIES_AT87[threadId] && Date.now() - FORUM_REPLIES_AT87[threadId] < FORUM_TTL87){ if (cb) cb(FORUM_REPLIES87[threadId]); return; }
+      var key = "r:" + threadId;
+      if (cb){ (FORUM_WAIT87[key] = FORUM_WAIT87[key] || []).push(cb); }
+      if (FORUM_LOADING87[key]) return;
+      FORUM_LOADING87[key] = true;
+      FB.db.collection("forumThreads87").doc(threadId).collection("replies").orderBy("createdAtMs").limit(100).get().then(function(snap){
+        FORUM_LOADING87[key] = false;
+        var list = snap.docs.map(function(d){ var x = d.data() || {}; x._id = d.id; return x; });
+        FORUM_REPLIES87[threadId] = list;
+        FORUM_REPLIES_AT87[threadId] = Date.now();
+        var wait = FORUM_WAIT87[key] || []; FORUM_WAIT87[key] = [];
+        wait.forEach(function(f){ f(list); });
+        if ($("view-forums") && $("view-forums").classList.contains("active") && FORUM_VIEW87.threadId === threadId) renderForums87();
+      }).catch(function(){
+        FORUM_LOADING87[key] = false;
+        var wait = FORUM_WAIT87[key] || []; FORUM_WAIT87[key] = [];
+        wait.forEach(function(f){ f(FORUM_REPLIES87[threadId] || []); });
+      });
+    }
+    function renderForums87(){
+      var host = $("forumsBody87"); if (!host) return;
+      if (!FORUM_VIEW87.cat){
+        host.innerHTML = forumCatListHtml87();
+        bindForumCats87(host);
+        return;
+      }
+      if (!FORUM_VIEW87.threadId || !FORUM_VIEW87.thread){
+        host.innerHTML = forumThreadListHtml87(FORUM_VIEW87.cat);
+        bindForumThreadList87(host);
+        return;
+      }
+      host.innerHTML = forumThreadHtml87(FORUM_VIEW87.thread);
+      bindForumThread87(host);
+      /* reading my own thread marks it read — the reply notification
+         only fires for replies newer than the last one I saw */
+      if (S.user && !S.user.guest && FORUM_VIEW87.thread.authorUid === S.user.uid){
+        var last87 = FORUM_VIEW87.thread.lastReplyAtMs || FORUM_VIEW87.thread.createdAtMs || 0;
+        ensureShopFields(S.user);
+        if ((S.user.forumSeen87[FORUM_VIEW87.thread._id] || 0) < last87){ S.user.forumSeen87[FORUM_VIEW87.thread._id] = last87; saveProfile(); }
+      }
+    }
+    function forumCatListHtml87(){
+      var h = '<p class="prof-note">Talk about Blox with other players — show off builds, ask for help, or suggest ideas. Be kind: threads and replies follow the same rules as everywhere else on Blox, and the owner can remove anything.</p>';
+      h += '<div style="display:grid;gap:.7rem">';
+      FORUM_CATS87.forEach(function(c){
+        h += '<div class="panel" style="margin:0"><h3 style="margin-top:0">' + esc(c.label) + '</h3><p style="color:var(--muted);margin:.2rem 0">' + esc(c.desc) + '</p><p style="margin:.4rem 0 0"><button class="btn btn-blue sm" type="button" data-forumcat87="' + esc(c.id) + '">Open →</button></p></div>';
+      });
+      h += '</div>';
+      return h;
+    }
+    function forumThreadListHtml87(catId){
+      var cat = forumCat87(catId);
+      var threads = FORUM_THREADS87[catId];
+      var h = '<p><button class="btn sm" type="button" data-forumback87="cats">← All forums</button></p>';
+      h += '<h3 style="margin-top:0">' + esc(cat ? cat.label : "Forums") + '</h3>';
+      if (cat && cat.desc) h += '<p style="color:var(--muted);margin:.2rem 0">' + esc(cat.desc) + '</p>';
+      if (S.user && !S.user.guest && FB.ok){
+        h += '<div class="panel" style="margin-bottom:1rem"><div class="field"><label for="forumTitle87">New thread title</label><input id="forumTitle87" type="text" maxlength="80" placeholder="What\'s your thread about?" /></div>';
+        h += '<div class="field"><label for="forumText87">First post</label><textarea id="forumText87" rows="3" maxlength="2000" placeholder="Say it in 10–2000 characters…"></textarea></div>';
+        h += '<p style="margin:.4rem 0 0"><button class="btn btn-green" type="button" data-forumcreate87="' + esc(catId) + '">Post thread</button></p></div>';
+      } else if (!S.user || S.user.guest){
+        h += '<p class="empty-note">Sign in to start a thread.</p>';
+      }
+      if (!threads){ h += '<p class="empty-note">Loading threads…</p>'; loadForumThreads87(catId, false); }
+      else if (!threads.length){ h += '<p class="empty-note">No threads yet — start the first one!</p>'; }
+      else {
+        h += '<div>';
+        forumSort87(threads).forEach(function(t){
+          var last = t.lastReplyAtMs || t.createdAtMs || 0;
+          h += '<div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;padding:.5rem 0;border-bottom:1px solid var(--line)">';
+          h += '<div style="flex:1;min-width:180px"><b>' + (t.pinned ? '📌 ' : '') + esc(t.title || "Untitled") + '</b>' + (t.locked ? ' <span class="made-tag">🔒 Locked</span>' : '') + '<br><span style="color:var(--muted)">by ' + esc(t.authorName || "a player") + ' · ' + fmtAgo86(last) + ' · ' + (t.replyCount || 0) + ' repl' + ((t.replyCount || 0) === 1 ? 'y' : 'ies') + '</span></div>';
+          h += '<button class="btn sm btn-blue" type="button" data-forumopen87="' + esc(t._id) + '" data-forumcat87b="' + esc(catId) + '">Open →</button>';
+          h += '</div>';
+        });
+        h += '</div>';
+      }
+      return h;
+    }
+    function forumThreadHtml87(thread){
+      var replies = FORUM_REPLIES87[thread._id];
+      var h = '<p><button class="btn sm" type="button" data-forumback87="list">← ' + esc((forumCat87(thread.category) || {}).label || "Forums") + '</button></p>';
+      h += '<div class="panel" style="margin-bottom:1rem"><h3 style="margin-top:0">' + (thread.pinned ? '📌 ' : '') + esc(thread.title || "Untitled") + '</h3>';
+      h += '<p style="color:var(--muted);margin:.2rem 0">by ' + esc(thread.authorName || "a player") + ' · ' + fmtAgo86(thread.createdAtMs || 0) + '</p>';
+      h += '<p style="white-space:pre-wrap;margin:.4rem 0 0">' + esc(thread.text || "") + '</p></div>';
+      h += '<h3 style="margin:1rem 0 .5rem">Replies (' + (thread.replyCount || 0) + ')</h3>';
+      if (!replies){ h += '<p class="empty-note">Loading replies…</p>'; loadForumReplies87(thread._id, false); }
+      else if (!replies.length){ h += '<p class="empty-note">No replies yet — be the first!</p>'; }
+      else {
+        replies.forEach(function(r){
+          h += '<div style="padding:.5rem 0;border-bottom:1px solid var(--line)"><b>' + esc(r.authorName || "a player") + '</b> <span style="color:var(--muted)">· ' + fmtAgo86(r.createdAtMs || 0) + '</span>';
+          if (S.user && !S.user.guest && S.user.uid !== r.authorUid) h += ' <button class="btn sm btn-red" type="button" data-forumreplyreport87="' + esc(r._id) + '" data-thread87="' + esc(thread._id) + '" data-replyauthor87="' + esc(r.authorUid || "") + '">🚩</button>';
+          h += '<p style="white-space:pre-wrap;margin:.2rem 0 0">' + esc(r.text || "") + '</p></div>';
+        });
+      }
+      if (thread.locked){ h += '<p class="empty-note">🔒 This thread is locked — no new replies.</p>'; }
+      else if (S.user && !S.user.guest && FB.ok){
+        h += '<div class="panel" style="margin-top:1rem"><div class="field"><label for="forumReply87">Your reply</label><textarea id="forumReply87" rows="3" maxlength="2000" placeholder="Reply in 10–2000 characters…"></textarea></div>';
+        h += '<p style="margin:.4rem 0 0"><button class="btn btn-green" type="button" data-forumreply87="' + esc(thread._id) + '">Post reply</button></p></div>';
+      } else if (!S.user || S.user.guest){ h += '<p class="empty-note">Sign in to reply.</p>'; }
+      if (S.user && !S.user.guest && S.user.uid !== thread.authorUid){
+        h += '<p style="margin-top:.8rem"><button class="btn sm btn-red" type="button" data-forumreport87="' + esc(thread._id) + '">🚩 Report thread</button></p>';
+      }
+      return h;
+    }
+    function bindForumCats87(host){
+      host.querySelectorAll("[data-forumcat87]").forEach(function(b){
+        b.addEventListener("click", function(){
+          FORUM_VIEW87 = { cat: b.getAttribute("data-forumcat87"), threadId: null, thread: null };
+          renderForums87();
+        });
+      });
+    }
+    function bindForumThreadList87(host){
+      host.querySelectorAll('[data-forumback87="cats"]').forEach(function(b){
+        b.addEventListener("click", function(){ FORUM_VIEW87 = { cat: null, threadId: null, thread: null }; renderForums87(); });
+      });
+      host.querySelectorAll("[data-forumcreate87]").forEach(function(b){
+        b.addEventListener("click", function(){ createForumThread87(b.getAttribute("data-forumcreate87")); });
+      });
+      host.querySelectorAll("[data-forumopen87]").forEach(function(b){
+        b.addEventListener("click", function(){
+          var tid = b.getAttribute("data-forumopen87");
+          var catId = b.getAttribute("data-forumcat87b");
+          var list = FORUM_THREADS87[catId] || [];
+          var t = null;
+          list.forEach(function(x){ if (x._id === tid) t = x; });
+          if (!t) return;
+          FORUM_VIEW87 = { cat: catId, threadId: tid, thread: t };
+          renderForums87();
+        });
+      });
+    }
+    function bindForumThread87(host){
+      host.querySelectorAll('[data-forumback87="list"]').forEach(function(b){
+        b.addEventListener("click", function(){ FORUM_VIEW87.threadId = null; FORUM_VIEW87.thread = null; renderForums87(); });
+      });
+      host.querySelectorAll("[data-forumreply87]").forEach(function(b){
+        b.addEventListener("click", function(){ createForumReply87(b.getAttribute("data-forumreply87")); });
+      });
+      host.querySelectorAll("[data-forumreport87]").forEach(function(b){
+        b.addEventListener("click", function(){
+          var t = FORUM_VIEW87.thread; if (!t) return;
+          openReport78("forum-thread", t._id, t.authorUid || "", t.title || "Untitled");
+        });
+      });
+      host.querySelectorAll("[data-forumreplyreport87]").forEach(function(b){
+        b.addEventListener("click", function(){
+          var t = FORUM_VIEW87.thread; if (!t) return;
+          openReport78("forum-reply", t._id + "/" + b.getAttribute("data-forumreplyreport87"), b.getAttribute("data-replyauthor87") || "", "a reply in “" + (t.title || "Untitled") + "”");
+        });
+      });
+    }
+    function createForumThread87(catId){
+      if (!S.user || S.user.guest){ toast("Sign in to start a forum thread."); return; }
+      if (maintLock85()){ toast("Blox is under maintenance — forums are paused until it's off."); return; }
+      if (!FB.ok){ toast("Forums need a connection — check yours and try again."); return; }
+      var cat = forumCat87(catId);
+      if (!cat){ toast("That forum category doesn't exist."); return; }
+      var title = ($("forumTitle87").value || "").trim();
+      var text = ($("forumText87").value || "").trim();
+      if (title.length < 5 || title.length > 80){ toast("Give your thread a title (5–80 characters)."); return; }
+      if (text.length < 10 || text.length > 2000){ toast("Write a first post of 10–2000 characters."); return; }
+      var now = Date.now();
+      FB.db.collection("forumThreads87").add({
+        category: catId, title: title, text: text,
+        authorUid: S.user.uid, authorName: S.user.name,
+        createdAtMs: now, lastReplyAtMs: now, replyCount: 0, locked: false, pinned: false
+      }).then(function(){
+        delete FORUM_THREADS87[catId];
+        loadForumThreads87(catId, true);
+        toast("✓ Your thread is live!");
+      }).catch(function(e){
+        if (forumRulesRefusal87(e)) toast("Forums aren't online yet (the rules for them aren't published). Nothing was posted.");
+        else toast("Couldn't post your thread — check your connection and try again.");
+      });
+    }
+    function createForumReply87(threadId){
+      if (!S.user || S.user.guest){ toast("Sign in to reply."); return; }
+      if (maintLock85()){ toast("Blox is under maintenance — forums are paused until it's off."); return; }
+      if (!FB.ok){ toast("Forums need a connection — check yours and try again."); return; }
+      var thread = (FORUM_VIEW87.thread && FORUM_VIEW87.thread._id === threadId) ? FORUM_VIEW87.thread : null;
+      if (!thread){ toast("That thread couldn't be found — go back and reopen it."); return; }
+      if (thread.locked){ toast("This thread is locked — no new replies."); return; }
+      var text = ($("forumReply87").value || "").trim();
+      if (text.length < 10 || text.length > 2000){ toast("Write a reply of 10–2000 characters."); return; }
+      var now = Date.now();
+      var threadRef = FB.db.collection("forumThreads87").doc(threadId);
+      var replyRef = threadRef.collection("replies").doc();
+      var batch = FB.db.batch();
+      batch.set(replyRef, { threadId: threadId, authorUid: S.user.uid, authorName: S.user.name, text: text, createdAtMs: now });
+      batch.update(threadRef, { replyCount: fbInc(1), lastReplyAtMs: fbTs() });
+      batch.commit().then(function(){
+        ensureShopFields(S.user);
+        S.user.forumSeen87[threadId] = now;
+        saveProfile();
+        thread.replyCount = (thread.replyCount || 0) + 1;
+        thread.lastReplyAtMs = now;
+        delete FORUM_REPLIES87[threadId];
+        loadForumReplies87(threadId, true);
+        toast("✓ Reply posted!");
+      }).catch(function(e){
+        if (forumRulesRefusal87(e)) toast("Forums aren't online yet (the rules for them aren't published). Nothing was posted.");
+        else toast("Couldn't post your reply — check your connection and try again.");
+      });
+    }
+    function deriveForumNotifs87(){
+      if (!S.user || S.user.guest) return;
+      if (!FB.ok) return;
+      if (!notifAllowed70("forum_reply")) return;
+      if (!S.user.forumSeen87 || typeof S.user.forumSeen87 !== "object") S.user.forumSeen87 = {};
+      var changed87 = false;
+      var pending87 = FORUM_CATS87.length;
+      FORUM_CATS87.forEach(function(c){
+        loadForumThreads87(c.id, false, function(list){
+          list.forEach(function(t){
+            if (t.authorUid !== S.user.uid) return;
+            var last = t.lastReplyAtMs || t.createdAtMs || 0;
+            var seen = S.user.forumSeen87[t._id] || 0;
+            if (last > seen && (t.replyCount || 0) > 0){
+              notifyUid70("forum_reply", "💬 New reply on your thread: " + (t.title || "Untitled"), "Someone replied to your forum thread — tap to read it.", "forums");
+              S.user.forumSeen87[t._id] = last;
+              changed87 = true;
+            }
+          });
+          pending87--;
+          if (pending87 === 0 && changed87) saveProfile();
+        });
+      });
+    }
+    function admLoadForums87(){
+      var host = $("admForumList87"); if (!host) return;
+      if (!FB.ok){ host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">Offline — threads couldn\'t load.</p>'; return; }
+      host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">Loading…</p>';
+      FB.db.collection("forumThreads87").orderBy("lastReplyAtMs", "desc").limit(20).get().then(function(snap){
+        var list = snap.docs.map(function(d){ var x = d.data() || {}; x._id = d.id; return x; });
+        if (!list.length){ host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">No forum threads yet.</p>'; return; }
+        host.innerHTML = "";
+        list.forEach(function(t){
+          var row = document.createElement("div");
+          row.style.cssText = "padding:.45rem 0;border-bottom:1px solid var(--line);text-align:left;line-height:1.5";
+          row.innerHTML = "<b>" + (t.pinned ? "📌 " : "") + esc(t.title || "Untitled") + "</b> <span style=\"color:var(--muted)\">· " + esc((forumCat87(t.category) || {}).label || t.category || "") + " · by " + esc(t.authorName || "a player") + " · " + (t.replyCount || 0) + " replies" + (t.locked ? " · 🔒 locked" : "") + "</span>";
+          var confirming = ADM87_FORUM_DEL && ADM87_FORUM_DEL === t._id;
+          if (!confirming){
+            var db = document.createElement("button");
+            db.type = "button"; db.className = "btn btn-red sm"; db.textContent = "Delete";
+            db.style.cssText = "margin-top:.3rem;margin-right:.4rem";
+            db.addEventListener("click", function(){ ADM87_FORUM_DEL = t._id; admLoadForums87(); });
+            row.appendChild(db);
+            var lb = document.createElement("button");
+            lb.type = "button"; lb.className = "btn sm"; lb.textContent = t.locked ? "Unlock" : "Lock";
+            lb.style.cssText = "margin-top:.3rem";
+            lb.addEventListener("click", function(){ admToggleLock87(t._id, !t.locked); });
+            row.appendChild(lb);
+          } else {
+            var warn = document.createElement("div");
+            warn.style.cssText = "color:#ffd7d8;font-size:.9rem;margin-top:.25rem";
+            warn.textContent = "Delete “" + (t.title || "this thread") + "\"? Its replies are deleted too (up to 500 — a bigger thread needs a repeat delete). The author gets the removal notice and a 1-hour ban, exactly like a removed game or item.";
+            row.appendChild(warn);
+            var cb = document.createElement("button");
+            cb.type = "button"; cb.className = "btn btn-red sm"; cb.textContent = "Confirm delete";
+            cb.style.cssText = "margin-top:.3rem;margin-right:.4rem";
+            cb.addEventListener("click", function(){ ADM87_FORUM_DEL = null; admDeleteThread87(t._id); });
+            row.appendChild(cb);
+            var xb = document.createElement("button");
+            xb.type = "button"; xb.className = "btn sm"; xb.textContent = "Cancel";
+            xb.style.cssText = "margin-top:.3rem";
+            xb.addEventListener("click", function(){ ADM87_FORUM_DEL = null; admLoadForums87(); });
+            row.appendChild(xb);
+          }
+          host.appendChild(row);
+        });
+      }).catch(function(){ host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">Couldn\'t load threads.</p>'; });
+    }
+    function admToggleLock87(threadId, locked){
+      if (!FB.ok){ admSay("Online data couldn't load — check your connection.", true); return; }
+      FB.db.collection("forumThreads87").doc(threadId).update({ locked: !!locked }).then(function(){
+        admSay(locked ? "✓ Thread locked — no new replies." : "✓ Thread unlocked.");
+        admLog78(locked ? "forum.lock" : "forum.unlock", "", "", "forum-thread", locked ? "Locked thread " + threadId : "Unlocked thread " + threadId, threadId);
+        Object.keys(FORUM_THREADS87).forEach(function(c){ delete FORUM_THREADS87[c]; });
+        if (FORUM_VIEW87.thread && FORUM_VIEW87.thread._id === threadId) FORUM_VIEW87.thread.locked = !!locked;
+        admLoadForums87();
+      }).catch(function(e){
+        if (forumRulesRefusal87(e)) admSay("Forums aren't online yet (the rules for them aren't published). Nothing was changed.", true);
+        else admSay("Couldn't change that thread — " + ((e && e.message) || "try again."), true);
+      });
+    }
+    function admDeleteThread87(threadId){
+      admSay("Working…");
+      admDeleteThreadById87(threadId, function(ok){
+        if (ok) admSay("✓ Thread deleted.");
+        admLoadForums87();
+      });
+    }
+    function admDeleteThreadById87(threadId, done){
+      /* deletes the thread + up to 500 replies, then the removal notice +
+         1-hour timed ban for someone else's thread (admPunish36 — the
+         same punish as a removed game or item). Shared by the Admin
+         forums list and the report row's Remove action. */
+      if (!FB.ok){ if (done) done(false); return; }
+      var threadRef = FB.db.collection("forumThreads87").doc(threadId);
+      threadRef.get().then(function(doc){
+        if (!doc.exists){ if (done) done(false); return null; }
+        var t = doc.data() || {};
+        return threadRef.collection("replies").limit(500).get().then(function(snap){
+          var batch = FB.db.batch();
+          snap.docs.forEach(function(d){ batch.delete(d.ref); });
+          return batch.commit().then(function(){ return t; });
+        });
+      }).then(function(t){
+        if (!t) return;
+        return threadRef.delete().then(function(){ return t; });
+      }).then(function(t){
+        if (!t) return;
+        delete FORUM_THREADS87[t.category];
+        if (FORUM_VIEW87.thread && FORUM_VIEW87.thread._id === threadId) FORUM_VIEW87.thread = null;
+        var punish = (t.authorUid && !isOwnerUid(t.authorUid)) ? admPunish36(t.authorUid, "forum-thread", t.title || "") : Promise.resolve(false);
+        return punish.then(function(){ return t; }, function(){ return t; });
+      }).then(function(t){
+        if (!t) return;
+        admLog78("content.remove_forum_thread", t.authorUid || "", t.title || "", "forum-thread", (t.authorUid && !isOwnerUid(t.authorUid)) ? "Author timed-banned 1h" : "Own thread — no ban", threadId);
+        if (done) done(true);
+      }).catch(function(e){
+        admSay("⚠️ Couldn't delete that thread — the database refused (" + ((e && e.code) || "error") + "). Nothing was deleted and nobody was banned.", true);
+        if (done) done(false);
+      });
+    }
+    function admDeleteReplyById87(compositeId, d, done){
+      /* targetId for a forum-reply report is "threadId/replyId" — the
+         reply's parent thread id is needed to build the doc path. */
+      var parts = String(compositeId || "").split("/");
+      if (parts.length !== 2){ if (done) done(false); return; }
+      var threadId = parts[0], replyId = parts[1];
+      if (!FB.ok){ if (done) done(false); return; }
+      var replyRef = FB.db.collection("forumThreads87").doc(threadId).collection("replies").doc(replyId);
+      replyRef.get().then(function(doc){
+        if (!doc.exists){ if (done) done(false); return null; }
+        var r = doc.data() || {};
+        return replyRef.delete().then(function(){
+          return FB.db.collection("forumThreads87").doc(threadId).update({ replyCount: fbInc(-1) }).then(function(){ return r; }, function(){ return r; });
+        });
+      }).then(function(r){
+        if (!r) return;
+        delete FORUM_REPLIES87[threadId];
+        var punish = (r.authorUid && !isOwnerUid(r.authorUid)) ? admPunish36(r.authorUid, "forum-reply", "a forum reply") : Promise.resolve(false);
+        return punish.then(function(){ return r; }, function(){ return r; });
+      }).then(function(r){
+        if (!r) return;
+        admLog78("content.remove_forum_reply", r.authorUid || "", "a forum reply", "forum-reply", (r.authorUid && !isOwnerUid(r.authorUid)) ? "Author timed-banned 1h" : "Own reply — no ban", compositeId);
+        if (done) done(true);
+      }).catch(function(e){
+        admSay("⚠️ Couldn't delete that reply — the database refused (" + ((e && e.code) || "error") + "). Nothing was deleted and nobody was banned.", true);
+        if (done) done(false);
+      });
+    }
+/* ================= .87 W3 — CREATOR VERIFICATION =================
+   Five criteria, all live numbers: 1 published game, 100 total
+   plays, 10 followers, 4.0★ average rating, good standing (not
+   banned/timed-banned, no removal in the last 30 days). Rating is
+   WAIVED when none of the applicant's games has any rating yet
+   (verif87-probe.js, 40/40). The checklist is a guide — the owner
+   still makes the final call (quality judgment, e.g. stolen
+   content, is theirs, never the checklist's).
+   HARD GUARD: verified87 is written ONLY by the Admin approve /
+   revoke direct updates below (payload exactly { verified87: true }
+   / { verified87: false, verifNotified87: false }). profileDocData
+   NEVER includes verified87 (part 2), so a self-save can never
+   self-verify — firestore-87.rules adminFieldsUnchanged() enforces
+   it server-side. The approve/reject/revoke writes are owner-only
+   in the rules; a non-owner write is refused, never silent.
+   Re-apply: 7 days after a rejection (enforced by the rules too).
+   The verified notification is recipient-side derivation inside
+   deriveNotifications70 (deriveVerifNotif87, called from there in
+   part 3) — it fires once, when the flag flips true and
+   verifNotified87 is still false. */
+var VERIF87_RETRY = {};
+function verifRulesRefusal87(e){
+  return (typeof partyRulesRefusal78 === "function") ? partyRulesRefusal78(e) : !!(e && e.code === "permission-denied");
+}
+function verifCheck87(uid, cb){
+  if (!uid || !FB.ok){ cb(null); return; }
+  /* rating totals are a cache — if they never loaded, force a load and
+     re-run this check once when they land, so the rating line never
+     shows "no ratings yet" for a creator who really has ratings. */
+  var totalsCold = (typeof RATING_TOTALS78 === "undefined" || !RATING_TOTALS78 || !RATING_TOTALS78.at);
+  if (!totalsCold) delete VERIF87_RETRY[uid];
+  if (totalsCold && typeof loadRatingTotals78 === "function"){
+    loadRatingTotals78(true);
+    /* ONE re-run only, when the totals land: the flag stays set until a
+       check sees warm totals, so a still-cold re-run never re-schedules
+       (no 2-second loop when the totals read keeps failing). */
+    if (!VERIF87_RETRY[uid]){
+      VERIF87_RETRY[uid] = true;
+      setTimeout(function(){ verifCheck87(uid, cb); }, 2000);
+    }
+  }
+  FB.db.collection("profiles").doc(uid).get().then(function(doc){
+    if (!doc.exists){ cb(null); return; }
+    var d = doc.data() || {};
+    var name = d.username || "player";
+    /* games + plays: my published places — the place docs' public
+       plays field is the same count the game page shows. The places
+       query (not creatorGamesAll68, which is S.user-only) keeps the
+       card and the Admin list on identical numbers. */
+    return FB.db.collection("places").where("ownerUid", "==", uid).get().then(function(snap){
+      var games = [];
+      (snap.docs || []).forEach(function(x){
+        var g = x.data() || {};
+        if (g.published) games.push({ id: x.id, plays: Math.max(Number(g.plays) || 0, 0), name: g.name || "Untitled" });
+      });
+      var plays = 0;
+      games.forEach(function(g){ plays += g.plays; });
+      var sum = 0, cnt = 0;
+      games.forEach(function(g){
+        var rt = (typeof avgRating78 === "function") ? avgRating78(g.id) : null;
+        if (rt && rt.count){ sum += rt.avg * rt.count; cnt += rt.count; }
+      });
+      var rating = cnt ? sum / cnt : null;
+      fetchFollowers52(uid, function(fol){
+        var followers = (fol || []).length;
+        var banned = !!d.banned || (d.bannedUntil || 0) > Date.now();
+        var mod = (d.modRemoval && typeof d.modRemoval === "object") ? d.modRemoval : null;
+        var recentMod = !!(mod && mod.at && Date.now() - mod.at < 30 * 24 * 60 * 60 * 1000);
+        var standing = !banned && !recentMod;
+        var checks = [
+          { label: "1 published game", pass: games.length >= 1, detail: games.length + " published" },
+          { label: "100 total plays", pass: plays >= 100, detail: plays + " plays" },
+          { label: "10 followers", pass: followers >= 10, detail: followers + " followers" },
+          { label: "4.0★ average rating", pass: rating === null ? true : rating >= 4.0, detail: rating === null ? "no ratings yet — waived" : rating.toFixed(1) + "★ from " + cnt + " ratings" },
+          { label: "Good standing", pass: standing, detail: banned ? "currently banned" : recentMod ? "a removal in the last 30 days" : "no bans or recent removals" }
+        ];
+        var ok = true;
+        checks.forEach(function(c){ if (!c.pass) ok = false; });
+        cb({ uid: uid, name: name, games: games.length, plays: plays, followers: followers, rating: rating, rated: cnt, standing: standing, ok: ok, checks: checks });
+      });
+    });
+  }).catch(function(){ cb(null); });
+}
+function renderVerifCard87(){
+  var host = $("verifCard87"); if (!host) return;
+  if (!S.user || S.user.guest){ host.innerHTML = ""; return; }
+  if (S.user.verified87 === true){
+    host.innerHTML = '<div class="panel" style="margin-top:1rem"><h3 style="margin-top:0">✓ Verified creator</h3><p class="prof-note" style="margin:0">You\'re a verified creator — the blue ✓ shows on your profile everywhere on Blox.</p></div>';
+    return;
+  }
+  if (!FB.ok){ host.innerHTML = '<div class="panel" style="margin-top:1rem"><h3 style="margin-top:0">✓ Creator verification</h3><p class="empty-note">Verification needs a connection — check yours and come back.</p></div>'; return; }
+  host.innerHTML = '<div class="panel" style="margin-top:1rem"><h3 style="margin-top:0">✓ Creator verification</h3><p class="empty-note">Checking your creator stats…</p></div>';
+  FB.db.collection("verifApps87").doc(S.user.uid).get().then(function(doc){
+    var app = doc.exists ? (doc.data() || {}) : null;
+    if (app && app.status === "pending"){
+      host.innerHTML = '<div class="panel" style="margin-top:1rem"><h3 style="margin-top:0">✓ Creator verification</h3><p class="prof-note" style="margin:0">Your application is pending — the owner is reviewing it. You\'ll get a notification when there\'s a decision.</p></div>';
+      return;
+    }
+    var rejected = app && app.status === "rejected";
+    var reapplyAt = rejected ? (app.decidedAtMs || 0) + 7 * 24 * 60 * 60 * 1000 : 0;
+    var canReapply = !rejected || Date.now() >= reapplyAt;
+    verifCheck87(S.user.uid, function(res){
+      if (!host.isConnected) return;
+      if (!res){ host.innerHTML = '<div class="panel" style="margin-top:1rem"><h3 style="margin-top:0">✓ Creator verification</h3><p class="empty-note">Couldn\'t load your creator stats — try again in a moment.</p></div>'; return; }
+      var h = '<div class="panel" style="margin-top:1rem"><h3 style="margin-top:0">✓ Creator verification</h3>';
+      h += '<p class="prof-note" style="margin:0 0 .5rem">Verified creators get a blue ✓ on their profile. Meet all five, apply, and the owner reviews your application.</p>';
+      if (rejected){
+        h += '<p style="font-weight:700;margin:.2rem 0">Your last application was not approved' + (canReapply ? '.' : ' — you can apply again on ' + new Date(reapplyAt).toLocaleDateString() + '.') + '</p>';
+      }
+      h += '<ul style="margin:.2rem 0 .6rem;padding-left:1.2rem;line-height:1.7">';
+      res.checks.forEach(function(c){
+        h += '<li>' + (c.pass ? '✅' : '⬜') + ' ' + esc(c.label) + ' — <span style="color:var(--muted)">' + esc(c.detail) + '</span></li>';
+      });
+      h += '</ul>';
+      if (res.ok && canReapply){
+        h += '<p><button class="btn btn-green" type="button" data-verifapply87="1">Apply for verification</button></p>';
+        h += '<p class="prof-note" style="margin:0">The checklist is a guide — the owner still makes the final call (quality judgment, e.g. stolen content, is theirs, never the checklist\'s).</p>';
+      } else if (!res.ok){
+        h += '<p class="prof-note" style="margin:0">You\'re not there yet — the checklist above shows what\'s missing. Keep building!</p>';
+      } else {
+        h += '<p class="prof-note" style="margin:0">You meet the criteria — come back on ' + new Date(reapplyAt).toLocaleDateString() + ' to apply again.</p>';
+      }
+      h += '</div>';
+      host.innerHTML = h;
+      var btn = host.querySelector("[data-verifapply87]");
+      if (btn) btn.addEventListener("click", applyVerif87);
+    });
+  }).catch(function(){
+    host.innerHTML = '<div class="panel" style="margin-top:1rem"><h3 style="margin-top:0">✓ Creator verification</h3><p class="empty-note">Couldn\'t load your application — try again in a moment.</p></div>';
+  });
+}
+function applyVerif87(){
+  if (!S.user || S.user.guest){ toast("Sign in to apply for verification."); return; }
+  if (maintLock85()){ toast("Blox is under maintenance — verification applications are paused until it's off."); return; }
+  if (!FB.ok){ toast("Verification needs a connection — check yours and try again."); return; }
+  if (S.user.verified87 === true){ toast("You're already verified!"); return; }
+  verifCheck87(S.user.uid, function(res){
+    if (!res){ toast("Couldn't check your creator stats — try again in a moment."); return; }
+    if (!res.ok){ toast("You don't meet all five criteria yet — the Creator Dashboard shows what's missing."); renderVerifCard87(); return; }
+    FB.db.collection("verifApps87").doc(S.user.uid).set({
+      uid: S.user.uid, name: S.user.name, status: "pending",
+      appliedAtMs: Date.now(), games: res.games, plays: res.plays, followers: res.followers,
+      rating: res.rating, rated: res.rated
+    }).then(function(){
+      toast("✓ Application sent — the owner will review it. You'll get a notification when there's a decision.");
+      renderVerifCard87();
+    }).catch(function(e){
+      if (verifRulesRefusal87(e)) toast("Verification isn't online yet (the rules for it aren't published). Nothing was sent.");
+      else toast("Couldn't send your application — check your connection and try again.");
+    });
+  });
+}
+function deriveVerifNotif87(){
+  if (!S.user || S.user.guest) return;
+  if (!FB.ok) return;
+  if (!notifAllowed70("verified")) return;
+  if (S.user.verified87 === true && S.user.verifNotified87 !== true){
+    notifyUid70("verified", "✓ You're a verified creator!", "The owner approved your verification — the blue ✓ now shows on your profile.", "creator");
+    ensureShopFields(S.user);
+    S.user.verifNotified87 = true;
+    saveProfile();
+  }
+}
+function admLoadVerif87(){
+  var host = $("admVerifList87"); if (!host) return;
+  if (!FB.ok){ host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">Offline — applications couldn\'t load.</p>'; return; }
+  host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">Loading…</p>';
+  FB.db.collection("verifApps87").where("status", "==", "pending").limit(10).get().then(function(snap){
+    var list = snap.docs.map(function(d){ var x = d.data() || {}; x._id = d.id; return x; });
+    if (!list.length){ host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">No pending applications.</p>'; admLoadVerifDone87(); return; }
+    host.innerHTML = "";
+    var pending = list.length;
+    list.forEach(function(app){
+      verifCheck87(app.uid, function(res){
+        pending--;
+        var row = document.createElement("div");
+        row.style.cssText = "padding:.45rem 0;border-bottom:1px solid var(--line);text-align:left;line-height:1.6";
+        if (!res){
+          row.innerHTML = "<b>" + esc(app.name || "a player") + "</b> <span style=\"color:var(--muted)\">· couldn't load their stats — try reopening the Admin panel.</span>";
+        } else {
+          var h = "<b>" + esc(res.name) + "</b> <span style=\"color:var(--muted)\">· applied " + fmtAgo86(app.appliedAtMs || 0) + "</span><br>";
+          res.checks.forEach(function(c){ h += (c.pass ? "✅ " : "⬜ ") + esc(c.label) + " — <span style=\"color:var(--muted)\">" + esc(c.detail) + "</span><br>"; });
+          row.innerHTML = h;
+          var ab = document.createElement("button");
+          ab.type = "button"; ab.className = "btn btn-green sm"; ab.textContent = "Approve";
+          ab.style.cssText = "margin-top:.3rem;margin-right:.4rem";
+          ab.addEventListener("click", function(){ admVerifDecide87(app.uid, true); });
+          row.appendChild(ab);
+          var rb = document.createElement("button");
+          rb.type = "button"; rb.className = "btn btn-red sm"; rb.textContent = "Reject";
+          rb.style.cssText = "margin-top:.3rem";
+          rb.addEventListener("click", function(){ admVerifDecide87(app.uid, false); });
+          row.appendChild(rb);
+          if (!res.ok){
+            var warn = document.createElement("div");
+            warn.style.cssText = "color:#ffd7d8;font-size:.9rem;margin-top:.25rem";
+            warn.textContent = "This creator doesn't meet all five criteria right now — the checklist above is a guide, and the final call is yours.";
+            row.appendChild(warn);
+          }
+        }
+        host.appendChild(row);
+        if (pending === 0) admLoadVerifDone87();
+      });
+    });
+  }).catch(function(){ host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">Couldn\'t load applications.</p>'; });
+}
+function admLoadVerifDone87(){
+  var host = $("admVerifDone87"); if (!host) return;
+  if (!FB.ok){ host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">Offline.</p>'; return; }
+  FB.db.collection("profiles").where("verified87", "==", true).limit(20).get().then(function(snap){
+    if (snap.empty){ host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">No verified creators yet.</p>'; return; }
+    host.innerHTML = "";
+    snap.docs.forEach(function(d){
+      var data = d.data() || {};
+      var row = document.createElement("div");
+      row.style.cssText = "padding:.3rem 0;border-bottom:1px solid var(--line);text-align:left;line-height:1.5";
+      row.innerHTML = "<b>" + esc(data.username || "player") + "</b> <span class=\"badge-verify\" title=\"Verified creator\">✓</span>";
+      var rb = document.createElement("button");
+      rb.type = "button"; rb.className = "btn btn-red sm"; rb.textContent = "Revoke";
+      rb.style.cssText = "margin-left:.5rem";
+      rb.addEventListener("click", function(){ admVerifRevoke87(d.id, data.username || ""); });
+      row.appendChild(rb);
+      host.appendChild(row);
+    });
+  }).catch(function(){ host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">Couldn\'t load verified creators.</p>'; });
+}
+function admVerifDecide87(uid, approve){
+  if (!FB.ok){ admSay("Online data couldn't load — check your connection.", true); return; }
+  admSay("Working…");
+  var now = Date.now();
+  var appRef = FB.db.collection("verifApps87").doc(uid);
+  var profRef = FB.db.collection("profiles").doc(uid);
+  if (approve){
+    /* the ONLY write that sets verified87 — a direct Admin update, never
+       profileDocData (see the .87 HARD GUARD). The payload is exactly
+       { verified87: true } — nothing else rides along. */
+    profRef.update({ verified87: true }).then(function(){
+      return appRef.update({ status: "approved", decidedAtMs: now, decidedBy: S.user ? S.user.name : "" });
+    }).then(function(){
+      admSay("✓ Approved — that creator is now verified (blue ✓ on their profile).");
+      admLog78("verif.approve", uid, "", "user", "Approved creator verification", uid);
+      admLoadVerif87();
+    }).catch(function(e){
+      if (verifRulesRefusal87(e)) admSay("Verification isn't online yet (the rules for it aren't published). Nothing was changed.", true);
+      else admSay("Couldn't approve that application — " + ((e && e.message) || "try again."), true);
+    });
+  } else {
+    appRef.update({ status: "rejected", decidedAtMs: now, decidedBy: S.user ? S.user.name : "" }).then(function(){
+      admSay("✓ Rejected — they can apply again in 7 days.");
+      admLog78("verif.reject", uid, "", "user", "Rejected creator verification (re-apply in 7 days)", uid);
+      admLoadVerif87();
+    }).catch(function(e){
+      if (verifRulesRefusal87(e)) admSay("Verification isn't online yet (the rules for it aren't published). Nothing was changed.", true);
+      else admSay("Couldn't reject that application — " + ((e && e.message) || "try again."), true);
+    });
+  }
+}
+function admVerifRevoke87(uid, name){
+  if (!FB.ok){ admSay("Online data couldn't load — check your connection.", true); return; }
+  admSay("Working…");
+  FB.db.collection("profiles").doc(uid).update({ verified87: false, verifNotified87: false }).then(function(){
+    admSay("✓ Verification revoked for " + (name || "that creator") + " — the blue ✓ is gone.");
+    admLog78("verif.revoke", uid, name || "", "user", "Revoked creator verification", uid);
+    admLoadVerif87();
+  }).catch(function(e){
+    if (verifRulesRefusal87(e)) admSay("Verification isn't online yet (the rules for it aren't published). Nothing was changed.", true);
+    else admSay("Couldn't revoke that verification — " + ((e && e.message) || "try again."), true);
+  });
+}
     /* ================= .78 §8 EVENTS & ACHIEVEMENTS =================
        Challenges below render the ONE §6 quests engine (quests78) — same
        daily 3 + weekly 3, same progress, same claim path (claimQuest78);
@@ -15332,6 +16519,7 @@ function reassignGuestTrades67(u){
       }
       loadRatingTotals78(false); /* .78 §9: the analytics table's rating spans paint from the W1 totals cache */
       loadDash78(); /* .78 §9: analytics / revenue / sales log (async, cached) */
+      renderVerifCard87(); /* .87 W3: the verification card lives in #verifCard87, after #creatorStats68 */
     }
 
     /* ================= .78 §9 — Creator Dashboard analytics =================
@@ -17894,6 +19082,18 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
            self-import. Level is a watermark — MAX on both paths, never ADD. */
         u.xp86 = self86 ? Math.max(u.xp86 || 0, g.xp86 || 0) : (u.xp86 || 0) + (g.xp86 || 0);
         u.level86 = Math.max(u.level86 || 1, g.level86 || 1);
+        /* .87: jam + forum + verification fields — merge rules. Guest values
+           survive sign-in; account values are never wiped by a guest default.
+           verified87 is DELIBERATELY NOT merged here (admin-managed field —
+           a guest has none and an account's can only be set by Admin). */
+        if (!u.jamPrizes87 || typeof u.jamPrizes87 !== "object") u.jamPrizes87 = {};
+        Object.keys(g.jamPrizes87 || {}).forEach(function(jid87){ if (g.jamPrizes87[jid87]) u.jamPrizes87[jid87] = true; }); /* a claimed prize stays claimed on either side */
+        u.jamEntries87 = unionInto(u.jamEntries87 || [], g.jamEntries87 || []).slice(0, 50); /* my jam entries union */
+        if (!u.jamSeen87 || typeof u.jamSeen87 !== "object") u.jamSeen87 = {};
+        Object.keys(g.jamSeen87 || {}).forEach(function(jid87){ var order87 = { voting: 1, closed: 2 }; var gv87 = order87[g.jamSeen87[jid87]] || 0, uv87 = order87[u.jamSeen87[jid87]] || 0; if (gv87 > uv87) u.jamSeen87[jid87] = g.jamSeen87[jid87]; }); /* "closed" is the later stage — it wins */
+        if (!u.forumSeen87 || typeof u.forumSeen87 !== "object") u.forumSeen87 = {};
+        Object.keys(g.forumSeen87 || {}).forEach(function(tid87){ u.forumSeen87[tid87] = Math.max(u.forumSeen87[tid87] || 0, g.forumSeen87[tid87] || 0); }); /* later snapshot wins per thread */
+        if (g.verifNotified87 === true) u.verifNotified87 = true; /* a sent verified notification is never un-sent by a merge */
       })();
       Object.keys(g.gameStats || {}).forEach(function(gid){
         u.gameStats = u.gameStats || {};
@@ -23346,6 +24546,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       renderDaily62();
       renderAchievementsHome66(); /* .66 W3: homepage achievements summary (X of 13 claimed + next milestone) */
       renderHomeEvents66();
+      renderJamHome87(); /* .87 W1 */
       /* .50: no "Your games" on the homepage any more — it lives only on
          the profile page. Published is deduped by name+author (most-played
          copy kept) and a "(copy)" of a built-in never gets a home card
@@ -52293,7 +53494,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
        "tradeOffers" — no new Settings toggles. */
     var NOTIF_PREF71 = { daily_ready: "dailyReward", event_reminder: "events", achievement: "achievements", friend_request: "friendRequests", friend_accepted: "friendRequests", trade_offer: "tradeOffers", trade_completed: "tradeOffers", trade_declined: "tradeOffers", trade_cancelled: "tradeOffers",
       /* .78 §10: the five missing types (+ quest_completed, which the §6 design maps onto the achievements pref — no new Settings row for it) */
-      new_message: "messages", group_invite: "groupInvites", party_invite: "partyInvites", game_update: "gameUpdates", item_purchased: "purchases", item_sold: "itemSales", creator_favorite: "creatorMilestones", creator_rating: "creatorMilestones", creator_plays: "creatorMilestones", quest_completed: "achievements", creator_followers: "creatorMilestones", level_up: "achievements" };
+      new_message: "messages", group_invite: "groupInvites", party_invite: "partyInvites", game_update: "gameUpdates", item_purchased: "purchases", item_sold: "itemSales", creator_favorite: "creatorMilestones", creator_rating: "creatorMilestones", creator_plays: "creatorMilestones", quest_completed: "achievements", creator_followers: "creatorMilestones", level_up: "achievements", jam_reminder: "events", jam_result: "events", forum_reply: "messages", verified: "achievements" /* .87: jam types map to the existing events pref; forum_reply to messages; verified to achievements (same home as level_up) — no new Settings row */ };
     function writeNotify70(kind, key, type, title, body, link, target){
       if (!FB.ok) return;
       var uid = notifyUid70(); if (!uid) return;
@@ -52343,6 +53544,10 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       if (type === "level_up") return "🎉";
       if (type === "daily_ready") return "🎁";
       if (type === "event_reminder") return "📅";
+      if (type === "jam_reminder") return "🎮";
+      if (type === "jam_result") return "🏆";
+      if (type === "forum_reply") return "💬";
+      if (type === "verified") return "✓";
       if (type === "achievement") return "🏆";
       return "🔔";
     }
@@ -52393,6 +53598,9 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       /* .86 W1: friend activity feed — same call sites as this function (attach +
          60 s timer + game-progress change + friends-list change), so one call here
          covers all four triggers. */
+      if (typeof deriveJamNotifs87 === "function") deriveJamNotifs87(); /* .87 W1: jam voting-open + win notifications (recipient-side) */
+      if (typeof deriveForumNotifs87 === "function") deriveForumNotifs87(); /* .87 W2: new replies on my threads (recipient-side) */
+      if (typeof deriveVerifNotif87 === "function") deriveVerifNotif87(); /* .87 W3: verified notification (recipient-side) */
       if (typeof deriveFeed86 === "function") deriveFeed86("friends");
     }
     /* ================= .78 §10 — game updates + creator milestones =================
@@ -53220,7 +54428,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
             if (ch70 && ch70.otherUid){ openChatWith(ch70.otherUid, chatOtherName(ch70.otherUid)); return; }
             show("messages"); return;
           }
-          if (["friends","trading","daily69","events","badges","communities","messages","shop","creator"].indexOf(v70) >= 0) show(v70);
+          if (["friends","trading","daily69","events","badges","communities","messages","shop","creator","forums"].indexOf(v70) >= 0) show(v70);
         });
       });
       /* .78 §5: group invite Accept / Decline, wired like the other inbox actions */
@@ -53509,7 +54717,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       if (!S.user){ S.browsing = false; toast("Log in or sign up to report — reports need an account so the owner knows they're real."); show("auth", true); return; }
       if (S.user.guest){ toast("Sign in to send a report — guest accounts can't report yet."); return; }
       REPORT78 = { targetKind: kind, targetId: String(targetId || ""), targetUid: targetUid || "", targetName: targetName || "" };
-      $("reportTarget78").textContent = "Report " + (kind === "user" ? "player " : kind === "game" ? "game " : "item ") + "“" + (targetName || "") + "” — the owner reviews every report.";
+      $("reportTarget78").textContent = "Report " + (kind === "user" ? "player " : kind === "game" ? "game " : kind === "forum-thread" ? "forum thread " : kind === "forum-reply" ? "forum reply " : "item ") + "“" + (targetName || "") + "” — the owner reviews every report.";
       $("reportReason78").value = "harassment";
       $("reportDetails78").value = "";
       $("reportMsg78").textContent = "";
@@ -56090,6 +57298,9 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
          to a fresh A–Z browse (the search box is cleared with it) */
       admLoadStats70();
       admLoadReports70();
+      admLoadJams87(); /* .87 W1: the Admin jams list refreshes on every open too */
+      admLoadForums87(); /* .87 W2: the Admin forums section refreshes on every open too */
+      admLoadVerif87(); /* .87 W3: the Admin verification section refreshes on every open too */
       admLoadLogs78(); /* .78 §11: the admin action log refreshes on every open too */
       var us70 = $("admUserSearch70"); if (us70) us70.value = "";
       admResetUsers70("browse", "");
@@ -56666,6 +57877,24 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       if (obj){
         var p78 = kind === "game" ? admRemoveGame36(obj) : admRemoveItem36(obj);
         Promise.resolve(p78).then(function(ok){
+          if (ok) admMarkReport78(id, d, "actioned", noteFor());
+          else renderAdmReports70();
+        });
+        return;
+      }
+      /* .87 W2: forum targets — removal lives in the Forums Admin helpers
+         (admDeleteThreadById87 / admDeleteReplyById87), not the game/item
+         path. Both do the same removal notice + 1-hour timed ban as a
+         removed game or item (admPunish36). */
+      if (kind === "forum-thread"){
+        admDeleteThreadById87(tid, function(ok){
+          if (ok) admMarkReport78(id, d, "actioned", noteFor());
+          else renderAdmReports70();
+        });
+        return;
+      }
+      if (kind === "forum-reply"){
+        admDeleteReplyById87(tid, d, function(ok){
           if (ok) admMarkReport78(id, d, "actioned", noteFor());
           else renderAdmReports70();
         });
