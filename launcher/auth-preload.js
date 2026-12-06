@@ -7,10 +7,17 @@
 // that key appears with a uid, the user has signed in on the site, and
 // the uid + Firebase ID token go to the main process — which reads the
 // Blox username from profiles/{uid} and signs the LAUNCHER in.
-// The preload never touches the page, never types anything, never
-// reads any password — it only reads that one localStorage key, and it
-// sends exactly once. If the user closes the window without signing
-// in, nothing is sent and the launcher stays on its login screen.
+// v2.3: it ALSO sends the refresh token (stsTokenManager.refreshToken
+// in the same stored JSON) plus the profile facts single sign-on
+// needs (providerData, createdAt, lastLoginAt, photoURL,
+// emailVerified). The refresh token is what lets a later Play open
+// Blox already signed in — it goes to the main process ONLY, is
+// stored in userData next to the session, and is never sent to the
+// launcher renderer. The preload never touches the page, never types
+// anything, never reads any password — it only reads that one
+// localStorage key, and it sends exactly once. If the user closes
+// the window without signing in, nothing is sent and the launcher
+// stays on its login screen.
 // (Self-contained by design: a sandboxed preload cannot require()
 // relative files, so the key + the parsing live here; auth.js holds
 // the canonical copies for the main process.)
@@ -35,7 +42,18 @@ function check() {
       uid: u.uid,
       email: typeof u.email === 'string' ? u.email : null,
       displayName: typeof u.displayName === 'string' ? u.displayName : null,
-      idToken: idToken
+      idToken: idToken,
+      // v2.3 single sign-on: the refresh token + the profile facts
+      // needed to rebuild this session at Play. (Absent values are
+      // sent as null — the main process treats a missing refresh
+      // token as "no SSO for this sign-in", never as an error.)
+      refreshToken: (u.stsTokenManager && typeof u.stsTokenManager.refreshToken === 'string')
+        ? u.stsTokenManager.refreshToken : null,
+      photoURL: typeof u.photoURL === 'string' ? u.photoURL : null,
+      emailVerified: u.emailVerified === true,
+      providerData: Array.isArray(u.providerData) ? u.providerData : null,
+      createdAt: typeof u.createdAt === 'string' ? u.createdAt : null,
+      lastLoginAt: typeof u.lastLoginAt === 'string' ? u.lastLoginAt : null
     });
   } catch (e) {
     // Not signed in yet, or a half-written value — keep polling.

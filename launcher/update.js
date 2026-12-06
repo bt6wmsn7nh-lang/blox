@@ -2,6 +2,49 @@
 // can be tested in plain Node. Versions look like "2026-11-30.84":
 // a date, then a build number.
 const fs = require('fs');
+const crypto = require('crypto');
+
+// ---- Bloxnite version file (v2.5) ----
+// Bloxnite has NO embedded version marker in its page (the v2 page
+// carries no BLOXNITE_VERSION string — checked Dec 5 — and the
+// hosted file must stay byte-identical to the verified build, so no
+// marker may be added to it). Its version therefore lives in a
+// separate tiny file in the repo, `bloxnite-version.json`:
+//   {"version":"2026-12-05.2","size":742362,
+//    "sha256":"<sha256 of bloxnite.html>","file":"bloxnite.html"}
+// The launcher fetches that JSON for the version check (a few hundred
+// bytes, not the 742 KB page). The installed copy's version is the
+// sidecar JSON the launcher writes next to it at download time; when
+// there is no sidecar (an older install), the launcher falls back to
+// comparing the installed file's sha256 against the version file's.
+// parseBloxniteVersion strictly validates the JSON — a malformed
+// file is "couldn't check", never a guessed version.
+function parseBloxniteVersion(text) {
+  let obj;
+  try {
+    obj = JSON.parse(text);
+  } catch (e) {
+    return null;
+  }
+  if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return null;
+  if (typeof obj.version !== 'string' || !/^\d{4}-\d{2}-\d{2}\.\d+$/.test(obj.version)) return null;
+  if (typeof obj.file !== 'string' || !obj.file) return null;
+  if (obj.size !== undefined && (typeof obj.size !== 'number' || obj.size <= 0)) return null;
+  if (obj.sha256 !== undefined && (typeof obj.sha256 !== 'string' || !/^[0-9a-fA-F]{64}$/.test(obj.sha256))) return null;
+  return {
+    version: obj.version,
+    file: obj.file,
+    size: (typeof obj.size === 'number') ? obj.size : null,
+    sha256: (typeof obj.sha256 === 'string') ? obj.sha256.toLowerCase() : null
+  };
+}
+
+// sha256 of a file's bytes, for the Bloxnite hash-compare fallback
+// (installed copy vs the version file's sha256). Throws on an
+// unreadable file — the caller treats that as "couldn't check".
+function sha256File(filePath) {
+  return crypto.createHash('sha256').update(fs.readFileSync(filePath)).digest('hex');
+}
 
 function parseVersion(html) {
   if (!html || typeof html !== 'string') return null;
@@ -34,6 +77,21 @@ async function fetchDownloadSize(url) {
     return len > 0 ? len : null;
   } catch (e) {
     return null;
+  }
+}
+
+// Delete one extra file, best-effort (a sidecar, a stale temp). Used
+// by the per-game uninstall flows for files that belong to the
+// downloaded copy but are not the page itself — e.g. Bloxnite's
+// version sidecar. Returns true when the file is gone (or was never
+// there), false when the delete itself failed.
+function deleteExtraFile(filePath) {
+  if (!filePath || typeof filePath !== 'string') return true;
+  try {
+    fs.unlinkSync(filePath);
+    return true;
+  } catch (e) {
+    try { return !fs.existsSync(filePath); } catch (ignored) { return false; }
   }
 }
 
@@ -113,4 +171,4 @@ async function downloadPage(url, destPath, onProgress) {
   return { received: received, total: total };
 }
 
-module.exports = { parseVersion, compareVersions, fetchLiveVersion, downloadPage, fetchDownloadSize, formatBytes, fileSizeBytes, uninstallDownloadedPage };
+module.exports = { parseVersion, compareVersions, fetchLiveVersion, downloadPage, fetchDownloadSize, formatBytes, fileSizeBytes, uninstallDownloadedPage, deleteExtraFile, parseBloxniteVersion, sha256File };
