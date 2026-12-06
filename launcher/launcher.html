@@ -83,7 +83,11 @@
   #loginView.on { display: block; }
   /* v2.5.1 — hero banner above the login card (local file, renders
      offline). Fixed short height + cover crop so the card still
-     starts well inside the fold at 1280x720. */
+     starts well inside the fold at 1280x720.
+     2.5.2 — height raised 150px → 206px (target was 230px, but at
+     230px the Google button bottom hit 741.6 at 1280x720, past the
+     718px limit; 206px is the largest height keeping Google bottom
+     ≤ 718 with the original 8px/14px margins intact). */
   /* The hero art is embedded as a data URI (login-hero.jpg, 160,071 B,
      also shipped as a real file in the full zip). The 2.5.0 updater
      rejects .jpg patch entries, so the patch cannot deliver the file;
@@ -91,7 +95,7 @@
      2.5.1's updater allows image entries, so a later patch may
      switch this back to src="login-hero.jpg". */
   .login-hero {
-    display: block; width: 100%; max-width: 720px; height: 150px;
+    display: block; width: 100%; max-width: 720px; height: 206px;
     object-fit: cover; object-position: center;
     border-radius: 16px; margin: 8px auto 14px;
     box-shadow: 0 10px 28px rgba(0, 0, 0, .35);
@@ -327,7 +331,7 @@
       <button id="launcherRestartBtn" class="go" type="button" style="display:none">Restart to update</button>
       <a id="launcherFullLink" style="display:none">Get the full download</a>
     </div>
-    <div class="foot">Blox + Bloxnite live here.<br>No store, no other games.<br>Launcher v2.5.1</div>
+    <div class="foot">Blox + Bloxnite live here.<br>No store, no other games.<br>Launcher v2.5.2</div>
   </div>
 
   <div class="main">
