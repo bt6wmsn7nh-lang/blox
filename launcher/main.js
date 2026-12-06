@@ -340,8 +340,97 @@ let launcherUpdateState = {
   state: 'unknown',
   patchSize: null,
   percent: null,
+  autoRestart: false,
   message: ''
 };
+
+// v2.5.4 — automatic updates ("Don't ask me to update just do it"):
+// the launch check downloads + applies a newer patch by itself, and
+// the renderer restarts after a 5-second countdown the user can
+// cancel with any click or keypress. The countdown only ever starts
+// from the AUTOMATIC path (a manual Download tap still ends at
+// 'ready' + the Restart button, no countdown). Guards, all
+// main-process side:
+//  - a game window open (Blox or Bloxnite) or a game download in
+//    progress DEFERS the restart: pendingAutoRestart is set and the
+//    countdown starts when the window closes / the download finishes;
+//  - a sign-in / create-account / username-or-email change in
+//    progress, or the Google popup (authWindow) open, leaves the
+//    restart to the button entirely — no deferred restart. (The game
+//    guards say "start the countdown when it clears"; the auth guard
+//    says "leave the restart to the button" — different wording,
+//    different behavior, on purpose.)
+//  - a runtime mismatch never auto-downloads at all (as before).
+// autoRestart rides on the update state ('ready' + autoRestart:
+// true) and the renderer owns the visible countdown; the main
+// process only ever flips the flag, and the renderer cancels it with
+// 'launcher:cancel-auto-restart'.
+let pendingAutoRestart = false;
+let authFlowInProgress = false;
+
+// v2.5.4 — is anything running that an automatic restart must not
+// interrupt? A game window open (Blox or Bloxnite) or a game
+// download in progress. (Sign-in flows are NOT here: they are
+// checked once, at ready-time, in decideAutoRestart — they leave
+// the restart to the button instead of deferring it.)
+function isGameBusy() {
+  return (gameWindow && !gameWindow.isDestroyed())
+    || (bloxniteWindow && !bloxniteWindow.isDestroyed())
+    || downloading || bloxniteDownloading;
+}
+
+// v2.5.4 — the update is applied; decide whether the automatic
+// restart countdown may start. Only the automatic path ever starts
+// one (a manual Download tap ends at 'ready' + the Restart button,
+// exactly as before). An auth flow in progress (or the Google popup
+// open) leaves the restart to the button entirely; a game window
+// open or a game download running defers it until the game window
+// closes / the download finishes.
+function decideAutoRestart(fromAutoPath, newVersion) {
+  pendingAutoRestart = false;
+  let autoRestart = false;
+  if (fromAutoPath && !authFlowInProgress && !(authWindow && !authWindow.isDestroyed())) {
+    if (isGameBusy()) {
+      pendingAutoRestart = true;
+    } else {
+      autoRestart = true;
+    }
+  }
+  sendLauncherUpdate({
+    state: 'ready',
+    percent: 100,
+    autoRestart: autoRestart,
+    message: 'Launcher v' + newVersion + ' is ready — restart to finish updating.'
+  });
+}
+
+// v2.5.4 — a guard just cleared: if a deferred automatic restart is
+// waiting and nothing is busy any more (and no auth flow started
+// since), start the countdown now by flipping autoRestart on the
+// ready state. Called from the game-window 'closed' handlers and
+// from the game-download finally blocks.
+function maybeStartAutoRestart() {
+  if (!pendingAutoRestart) return;
+  if (launcherUpdateState.state !== 'ready') { pendingAutoRestart = false; return; }
+  if (isGameBusy()) return;
+  if (authFlowInProgress || (authWindow && !authWindow.isDestroyed())) {
+    // An auth flow started while the restart was deferred: the
+    // restart is left to the button now, not deferred again.
+    pendingAutoRestart = false;
+    return;
+  }
+  pendingAutoRestart = false;
+  sendLauncherUpdate({ autoRestart: true });
+}
+
+// v2.5.4 — run an auth handler with the auth-flow flag held: while
+// it is set, an automatic restart never starts (see
+// decideAutoRestart). The flag clears when the handler resolves,
+// whatever it returns.
+async function withAuthFlow(fn) {
+  authFlowInProgress = true;
+  try { return await fn(); } finally { authFlowInProgress = false; }
+}
 
 function sendLauncherUpdate(patch) {
   launcherUpdateState = Object.assign({}, launcherUpdateState, patch);
@@ -397,9 +486,14 @@ function resolvePatchSource(patchUrl) {
 // sign-in (no Blox account is needed to check the launcher) and on
 // demand. Offline / missing VERSION / bad VERSION file → quiet
 // honest 'unchecked', NOT an error dialog, NOT "up to date".
-async function checkLauncherUpdate() {
+// autoDownload (v2.5.4): only the LAUNCH check passes true — when it
+// finds a newer version it downloads the patch by itself, no button
+// press. A manual check only ever reports 'available' and leaves the
+// Download button to the user.
+async function checkLauncherUpdate(autoDownload) {
   if (launcherUpdating) return; // a patch download is running — don't re-check under it
-  sendLauncherUpdate({ state: 'checking', percent: null, message: 'Checking for launcher updates…' });
+  pendingAutoRestart = false; // a fresh check supersedes any deferred restart
+  sendLauncherUpdate({ state: 'checking', percent: null, autoRestart: false, message: 'Checking for launcher updates…' });
   let remote;
   try {
     remote = await fetchLauncherVersionFile();
@@ -449,9 +543,14 @@ async function checkLauncherUpdate() {
     state: 'available',
     remoteVersion: remote.version,
     patchSize: patchSize,
+    autoRestart: false,
     message: 'Launcher v' + remote.version + ' is available — a small patch' +
       (patchSize ? ' (' + update.formatBytes(patchSize) + ')' : '') + ', not the full download.'
   });
+  // v2.5.4: the LAUNCH check downloads by itself — no button press.
+  // (A manual check never reaches this branch: autoDownload is
+  // false, so the Download button stays the way to get it.)
+  if (autoDownload) downloadLauncherUpdate(true);
 }
 
 // Download + verify + apply the launcher patch. The patch goes to a
@@ -460,7 +559,12 @@ async function checkLauncherUpdate() {
 // it. The update takes effect on restart only — the running
 // process keeps the old code in memory. On ANY failure the old
 // version stays in place and the status says so honestly.
-async function downloadLauncherUpdate() {
+// isAuto (v2.5.4): true only when the launch check started this
+// download by itself — only then may the ready state start the
+// automatic-restart countdown (see decideAutoRestart). A manual
+// Download tap passes nothing and ends at 'ready' + the Restart
+// button, exactly as before.
+async function downloadLauncherUpdate(isAuto) {
   if (launcherUpdating) return;
   if (!launcherRemote) {
     await checkLauncherUpdate();
@@ -535,11 +639,11 @@ async function downloadLauncherUpdate() {
       });
       return;
     }
-    sendLauncherUpdate({
-      state: 'ready',
-      percent: 100,
-      message: 'Launcher v' + applied.version + ' is ready — restart to finish updating.'
-    });
+    // v2.5.4: the ready state is sent exactly once, by
+    // decideAutoRestart — only the automatic path may start the
+    // restart countdown; a manual Download tap stays at 'ready' +
+    // the Restart button, exactly as before.
+    decideAutoRestart(isAuto === true, applied.version);
   } catch (e) {
     sendLauncherUpdate({
       state: 'failed',
@@ -682,12 +786,16 @@ function openGoogleSignIn() {
     }
   });
   authWindow = win;
+  // v2.5.4: the Google popup is an auth flow in progress — an
+  // automatic restart never starts while it is open (see
+  // decideAutoRestart). The flag clears when the window closes.
+  authFlowInProgress = true;
   // The site's Google sign-in opens a popup (the Firebase auth
   // handler) — allow it, same as the game window. The popup is the
   // Google/OAuth flow itself, not a new Blox window.
   win.webContents.setWindowOpenHandler(() => ({ action: 'allow' }));
   win.loadURL(SITE_URL);
-  win.on('closed', () => { authWindow = null; });
+  win.on('closed', () => { authWindow = null; authFlowInProgress = false; });
 }
 
 // The site's session appeared in the auth window: finish the launcher
@@ -874,6 +982,7 @@ async function startDownload() {
     return false;
   } finally {
     downloading = false;
+    maybeStartAutoRestart(); // v2.5.4: a deferred automatic restart may start now
   }
 }
 
@@ -1134,6 +1243,7 @@ async function startBloxniteDownload() {
     return false;
   } finally {
     bloxniteDownloading = false;
+    maybeStartAutoRestart(); // v2.5.4: a deferred automatic restart may start now
   }
 }
 
@@ -1372,7 +1482,7 @@ function openBloxniteWindow() {
   });
   bloxniteWindow = win;
   win.webContents.setWindowOpenHandler(() => ({ action: 'allow' }));
-  win.on('closed', () => { bloxniteWindow = null; });
+  win.on('closed', () => { bloxniteWindow = null; maybeStartAutoRestart(); });
   let onFallback = false;
   win.webContents.on('did-fail-load', (event, errorCode, errorDescription, validatedURL, isMainFrame) => {
     const copy = installedBloxnitePath();
@@ -1415,7 +1525,7 @@ function createGameWindow() {
   });
   gameWindow = win;
   win.webContents.setWindowOpenHandler(() => ({ action: 'allow' }));
-  win.on('closed', () => { gameWindow = null; clearSsoPayload(); });
+  win.on('closed', () => { gameWindow = null; clearSsoPayload(); maybeStartAutoRestart(); });
   return win;
 }
 
@@ -1642,7 +1752,9 @@ function createLauncherWindow() {
     // The launcher's OWN update check runs on launch INDEPENDENT
     // of sign-in — it needs no Blox account — and never interferes
     // with the Blox page check below (separate channel, own flag).
-    checkLauncherUpdate();
+    // v2.5.4: the launch check is the AUTOMATIC one — a newer
+    // version downloads + applies by itself, no button press.
+    checkLauncherUpdate(true);
     // Bloxnite needs no login, so its update check runs on launch
     // either way — signed in or not — on its own channel.
     checkBloxniteUpdates();
@@ -1662,6 +1774,17 @@ function createLauncherWindow() {
 ipcMain.on('launcher:check-update', () => { checkLauncherUpdate(); });
 ipcMain.on('launcher:download-update', () => { downloadLauncherUpdate(); });
 ipcMain.on('launcher:restart', () => { restartLauncher(); });
+// v2.5.4 — the renderer cancels the automatic-restart countdown on
+// any click or keypress: clear the deferred flag and the autoRestart
+// marker so a later status update never restarts the countdown, and
+// leave state 'ready' + the Restart button exactly as a manual
+// download would.
+ipcMain.on('launcher:cancel-auto-restart', () => {
+  pendingAutoRestart = false;
+  if (launcherUpdateState.state === 'ready' && launcherUpdateState.autoRestart) {
+    sendLauncherUpdate({ autoRestart: false });
+  }
+});
 ipcMain.handle('launcher:update-state', () => launcherUpdateState);
 ipcMain.on('launcher:full-download', () => {
   try { shell.openExternal(FULL_DOWNLOAD_URL); } catch (e) { /* no browser available */ }
@@ -1683,11 +1806,11 @@ ipcMain.on('launcher:check-bloxnite', () => { checkBloxniteUpdates(); });
 ipcMain.on('launcher:uninstall-bloxnite', () => { uninstallBloxnite(); });
 // Account Settings (v2.5): the linked account + real backend edits.
 ipcMain.handle('launcher:account-profile', () => handleGetAccountProfile());
-ipcMain.handle('launcher:update-username', (event, name) => handleUpdateUsername(event, name));
-ipcMain.handle('launcher:update-email', (event, email) => handleUpdateEmail(event, email));
-ipcMain.handle('launcher:sign-in', (event, creds) => handleSignIn(event, creds));
+ipcMain.handle('launcher:update-username', (event, name) => withAuthFlow(() => handleUpdateUsername(event, name)));
+ipcMain.handle('launcher:update-email', (event, email) => withAuthFlow(() => handleUpdateEmail(event, email)));
+ipcMain.handle('launcher:sign-in', (event, creds) => withAuthFlow(() => handleSignIn(event, creds)));
 ipcMain.on('launcher:sign-in-google', () => { openGoogleSignIn(); });
-ipcMain.handle('launcher:create-account', (event, fields) => handleCreateAccount(event, fields));
+ipcMain.handle('launcher:create-account', (event, fields) => withAuthFlow(() => handleCreateAccount(event, fields)));
 ipcMain.handle('launcher:sign-out', () => {
   authState = null;
   auth.clearSession(app.getPath('userData'));
@@ -1701,7 +1824,7 @@ ipcMain.handle('launcher:sign-out', () => {
 ipcMain.handle('launcher:auth-state', () => authState
   ? { signedIn: true, username: authState.username, email: authState.email }
   : { signedIn: false, username: null, email: null });
-ipcMain.on('auth:google-done', (event, payload) => { handleGoogleDone(payload); });
+ipcMain.on('auth:google-done', (event, payload) => { withAuthFlow(() => handleGoogleDone(payload)); });
 // v2.3 single sign-on: the game window's preload reads the one-time
 // payload synchronously at document start (before any page script).
 // event.returnValue is the ONLY way to answer a sendSync — the

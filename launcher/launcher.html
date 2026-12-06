@@ -350,7 +350,7 @@
       <button id="launcherRestartBtn" class="go" type="button" style="display:none">Restart to update</button>
       <a id="launcherFullLink" style="display:none">Get the full download</a>
     </div>
-    <div class="foot">Blox + Bloxnite live here.<br>No store, no other games.<br>Launcher v2.5.3</div>
+    <div class="foot">Blox + Bloxnite live here.<br>No store, no other games.<br>Launcher v2.5.4</div>
   </div>
 
   <div class="main">
@@ -869,9 +869,45 @@
   // is untouched; this box only ever talks about the launcher
   // itself. "Available" shows the patch size in KBs, so it is
   // obvious the update is a small patch, not the full download.
+  // v2.5.4 — automatic-restart countdown. The main process flips
+  // s.autoRestart on the 'ready' state only for the AUTOMATIC path;
+  // the countdown counts 5 → 0 live in the status line and restarts
+  // when it hits zero. ANY click or keypress anywhere in the window
+  // cancels it (capture phase, so it fires whatever the click does)
+  // and tells the main process, which clears the flag so a later
+  // status update never restarts it — the Restart button stays, as
+  // after a manual download. One timer only, guarded against
+  // double-start (renderLauncherUpdate runs on every status update).
+  var autoRestartTimer = null;
+  var autoRestartSecondsLeft = 0;
+  var autoRestartCancelledVersion = null;
+  function autoRestartMessage(version, seconds) {
+    return 'Launcher updated to v' + version + ' — restarting in ' + seconds + ' second' + (seconds === 1 ? '' : 's') + '…';
+  }
+  function stopAutoRestartCountdown() {
+    if (autoRestartTimer !== null) { clearInterval(autoRestartTimer); autoRestartTimer = null; }
+  }
+  function cancelAutoRestartCountdown() {
+    if (autoRestartTimer === null) return;
+    stopAutoRestartCountdown();
+    if (lastLauncherUpdate) autoRestartCancelledVersion = lastLauncherUpdate.remoteVersion;
+    window.launcher.cancelAutoRestart();
+    if (lastLauncherUpdate && lastLauncherUpdate.state === 'ready') {
+      launcherUpdateStatus.textContent = 'Launcher v' + lastLauncherUpdate.remoteVersion + ' is ready — restart to finish updating.';
+    }
+  }
+  window.addEventListener('click', cancelAutoRestartCountdown, true);
+  window.addEventListener('keydown', cancelAutoRestartCountdown, true);
   function renderLauncherUpdate(s) {
     if (!s) return;
     lastLauncherUpdate = s;
+    // A countdown already running for this version survives
+    // re-renders: a status push mid-countdown must neither reset the
+    // timer nor overwrite the live countdown text.
+    if (autoRestartTimer !== null) {
+      if (s.state === 'ready' && s.autoRestart === true) return;
+      stopAutoRestartCountdown();
+    }
     launcherUpdateStatus.textContent = s.message || '';
     launcherCheckBtn.style.display = '';
     launcherDownloadBtn.style.display = 'none';
@@ -896,6 +932,23 @@
     } else {
       launcherUpdateBarWrap.style.visibility = 'hidden';
       launcherUpdateBarFill.style.width = '0%';
+    }
+    // v2.5.4 — the automatic path starts the 5-second countdown
+    // here. Only 'ready' + autoRestart starts one, only once per
+    // version (a cancelled countdown never restarts for that
+    // version), and the timer is the single one guarded above.
+    if (s.state === 'ready' && s.autoRestart === true && autoRestartCancelledVersion !== s.remoteVersion) {
+      autoRestartSecondsLeft = 5;
+      launcherUpdateStatus.textContent = autoRestartMessage(s.remoteVersion, autoRestartSecondsLeft);
+      autoRestartTimer = setInterval(function () {
+        autoRestartSecondsLeft -= 1;
+        if (autoRestartSecondsLeft <= 0) {
+          stopAutoRestartCountdown();
+          window.launcher.restartLauncher();
+          return;
+        }
+        launcherUpdateStatus.textContent = autoRestartMessage(s.remoteVersion, autoRestartSecondsLeft);
+      }, 1000);
     }
   }
 

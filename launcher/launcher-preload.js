@@ -33,6 +33,10 @@ contextBridge.exposeInMainWorld('launcher', {
   checkLauncherUpdate: () => ipcRenderer.send('launcher:check-update'),
   downloadLauncherUpdate: () => ipcRenderer.send('launcher:download-update'),
   restartLauncher: () => ipcRenderer.send('launcher:restart'),
+  // v2.5.4 — cancel the automatic-restart countdown (any click or
+  // keypress in the launcher window while it runs). The main process
+  // clears the flag so a later status update never restarts it.
+  cancelAutoRestart: () => ipcRenderer.send('launcher:cancel-auto-restart'),
   getLauncherUpdateState: () => ipcRenderer.invoke('launcher:update-state'),
   openFullDownload: () => ipcRenderer.send('launcher:full-download'),
   onLauncherUpdate: (callback) => ipcRenderer.on('launcher:update-status', (_event, state) => callback(state)),
