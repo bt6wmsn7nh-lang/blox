@@ -1357,13 +1357,14 @@
             <p class="auth-err" id="resetMsg"></p>
             <button class="btn btn-blue" id="btnSendReset" type="button">Send password reset email</button>
             <p class="auth-note">We'll email you a link — open it, set a new password, then come back here and log in with it.</p>
+            <p class="auth-note">No access to that email any more? Message the owner (BLOX) in the Blox Discord — only he can help, and he'll need to prove it's really you first.</p>
           </div>
           <div class="auth-or">or</div>
           <button class="btn btn-google" id="btnGoogle" type="button"><span class="g-mark">G</span> Continue with Google</button>
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.87</p> <!-- .83 W1: version bump -->
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.88</p> <!-- .83 W1: version bump -->
         </div>
       </div>
     </section>
@@ -1441,7 +1442,7 @@
             <h1>Hey, <span id="greetName">friend</span> 👋 — Jump into a game</h1>
             <p>21 games to play, and a studio to build your own.</p>
           </div>
-          <div id="installWrap74" style="margin:.2rem 0 1rem;display:flex;gap:1.2rem;align-items:flex-start;flex-wrap:wrap"><div style="display:flex;flex-direction:column;gap:.5rem;align-items:flex-start"><h2 style="margin:0;font-size:1.1rem">💻 Get Blox on PC — Blox Launcher</h2><p class="prof-note" style="margin:0">Download the Blox Launcher to install Blox on your computer. Blox downloads inside the launcher, and you open it from there.</p><!-- .85 W4: this button is NOT a download link yet — the launcher zip is not hosted anywhere, so there is no URL to point at. When it IS hosted, swap this <button> for a real download link (an <a> with the hosted zip URL) — a one-line change — and delete the honest-toast handler next to registerSW74(). Until then the button shows the "isn't hosted yet" toast and navigates nowhere. --><button class="btn btn-blue sm" id="btnLauncher85" type="button">⬇️ Download Blox Launcher</button></div></div>
+          <div id="installWrap74" style="margin:.2rem 0 1rem;display:flex;gap:1.2rem;align-items:flex-start;flex-wrap:wrap"><div style="display:flex;flex-direction:column;gap:.5rem;align-items:flex-start"><h2 style="margin:0;font-size:1.1rem">💻 Get Blox on PC — Blox Launcher</h2><p class="prof-note" style="margin:0">Download the Blox Launcher to install Blox on your computer. Blox downloads inside the launcher, and you open it from there.</p><!-- .88 W0: the launcher zip IS hosted on Google Drive (v2.5.0, same public link since Dec 5), so #btnLauncher85 is a real download link. target="_blank" is required: the 136 MB zip makes Drive answer the first click with its virus-scan warning page, and a new tab keeps Blox open while the user clicks "Download anyway". --><a class="btn btn-blue sm" id="btnLauncher85" href="https://drive.google.com/uc?id=1zJBCe5Fk0W-UaKSzE06ipGrGUQJcoqTN&export=download" target="_blank" rel="noopener">⬇️ Download Blox Launcher</a></div></div>
 
           
           <div class="play-online" id="playOnlineWrap" hidden>
@@ -2373,7 +2374,7 @@
       <div id="notifyHost70"></div>
     </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.87</span></footer> <!-- .83 W1: version bump -->
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.88</span></footer> <!-- .83 W1: version bump -->
     </div>
 
     <!-- .85 W1: maintenance lock overlay — full-viewport, OUTSIDE #appShell (the shell is hidden for editor/play views, so an in-shell overlay would vanish in a game). Big centered panel taking most of the screen. Covers the top bar, side nav and every view; pointer-events on, so it blocks ALL clicks underneath. Shown/hidden by renderStatusBanners(); never shown to the owner or on the auth view. No `hidden` attribute here on purpose: the CSS defaults it to display:none and JS toggles style.display (see E1). -->
@@ -3268,6 +3269,9 @@
         <div id="admBanList"><p class="prof-note" style="margin:0;text-align:left">Loading…</p></div>
         <div class="cr-label">📊 Site stats — counted live from the database</div>
         <div id="admStats70"><p class="prof-note" style="margin:0;text-align:left">Loading…</p></div>
+        <div class="cr-label">🛡️ Moderation — reports, action history &amp; player lookup</div>
+        <p class="prof-note" id="admModCounts88" style="margin:0 0 .5rem;text-align:left">Open reports: — · Actioned: — · Dismissed: —</p>
+        <p class="prof-note" style="margin:0 0 .5rem;text-align:left">Per-user lookup: use the Player username fields above (Coins, or Ban / unban) or the <a href="#admUserSearch70">User management search</a> below — both look the profile up by username (<a href="#admCoinUser">Coins field</a>).</p>
         <div class="cr-label">🚩 Moderation queue — player reports</div>
         <p class="prof-note" style="margin:0 0 .5rem;text-align:left">Reports land here when a player sends one. Each open report can be acted on right from its row — remove the reported content, timed-ban the reported player for 1 hour, or dismiss it. Dismissing keeps the report on record as dismissed; nothing is deleted. Saving a report's new status needs the drafted rules update — until it is published, the panel says plainly when the database refuses the status write.</p>
         <div id="admReports70"><p class="prof-note" style="margin:0;text-align:left">Loading…</p></div>
@@ -3329,6 +3333,11 @@
         <div style="display:flex;gap:.5rem;flex-wrap:wrap">
           <button class="btn btn-blue sm" id="btnChangePass" type="button">Email me a password reset link</button>
         </div>
+        <!-- .88 W3: backup contact email — one profile field (recoveryEmail88). Blox has NO server that can send mail, so Blox never emails this address itself; it is only the address the owner (BLOX) uses to reach a locked-out player. There are deliberately NO recovery codes anywhere in Blox — a code stored on the profile could never prove ownership, so no code is ever issued, stored or accepted. -->
+        <div class="field" style="margin-bottom:.6rem;margin-top:.6rem"><label for="setRecoveryEmail88">Backup contact email</label><input id="setRecoveryEmail88" type="email" maxlength="254" placeholder="another email you can actually open" style="width:100%;box-sizing:border-box;border-radius:10px;border:1.5px solid var(--line);background:var(--panel-2);color:var(--ink);padding:.6rem" /></div>
+        <p style="text-align:left">Blox can't email this address for you — there's no server to send from. It's the address the owner (BLOX) uses to reach you if you're locked out.</p>
+        <p class="auth-err" id="setRecoveryMsg88" style="text-align:left"></p>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn btn-blue sm" id="btnSaveRecovery88" type="button">Save backup contact email</button></div>
         <p style="text-align:left">🔐 <b>Account recovery works only through that reset email.</b> The link comes from Firebase and goes to the email above — Blox has no recovery codes, security questions, or any other way back into an account, and nobody can set a new password for you from inside Blox. If your account's email has no inbox you can actually open (for example a game-only address like lucy@blox.game), the reset link can never reach you: ask the owner for help — an admin can send a reset to an account that has a real inbox, or help you start a new account. Accounts signed in with Google recover through Google instead.</p>
         <div class="cr-label">📲 Install Blox</div>
         <p style="text-align:left">Two ways to get Blox on your device — pick either. Installing as an app needs no file to download; the Windows PC app is a file download, because the file IS the installer. Installing as an app gives Blox its own window and launcher icon, and it opens even when you're offline. It does not get around the school filter: you still have to reach Blox once to install it.</p>
@@ -3383,6 +3392,25 @@
           </select>
         </div>
         <p class="auth-err" id="setPrivMsg" style="text-align:left"></p>
+        <div class="cr-label">⚑ My reports</div>
+        <p style="text-align:left">Reports you've sent, and what the owner did about them. Only you can see this list.</p>
+        <div id="myReports88" style="display:grid;gap:.45rem;text-align:left"><p class="prof-note" style="margin:0">Loading…</p></div>
+        <div id="parentalBox88">
+        <div class="cr-label">👨‍👩‍👧 Parental controls</div>
+        <p style="text-align:left">A household lock for a parent or guardian. Restricted mode does three things: only friends can message this account, nobody can send it friend requests, and trading is off. It does not hide games, does not filter chat beyond the existing filter, does not block group/party joins, and does not lock the Shop (Coins are earn-only — there is nothing to spend real money on).</p>
+        <p style="text-align:left">This PIN is a household lock — it stops casual changes on this device. Blox has no server that can enforce it, so it isn't a password and a determined bypass is possible.</p>
+        <div class="field" style="margin-bottom:.6rem"><label for="setParentEmail88">Parent / guardian email</label><input id="setParentEmail88" type="email" maxlength="254" placeholder="a parent or guardian's email" style="width:100%;box-sizing:border-box;border-radius:10px;border:1.5px solid var(--line);background:var(--panel-2);color:var(--ink);padding:.6rem" /></div>
+        <p style="text-align:left">The email of a parent or guardian. Blox never emails this address by itself — it's here so the owner can reach a parent if something needs a grown-up.</p>
+        <p class="auth-err" id="setParentMsg88" style="text-align:left"></p>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn btn-blue sm" id="btnSaveParent88" type="button">Save parent email</button></div>
+        <p style="text-align:left" id="restrictedStatus88">Restricted mode is off.</p>
+        <div id="pinSet88"><div class="field" style="margin-bottom:.6rem"><label for="setPinNew88">Set a 4-digit parent PIN</label><input id="setPinNew88" type="password" inputmode="numeric" maxlength="4" placeholder="4 digits" style="width:100%;box-sizing:border-box;border-radius:10px;border:1.5px solid var(--line);background:var(--panel-2);color:var(--ink);padding:.6rem" /></div><div class="field" style="margin-bottom:.6rem"><label for="setPinConfirm88">Type the PIN again</label><input id="setPinConfirm88" type="password" inputmode="numeric" maxlength="4" placeholder="4 digits" style="width:100%;box-sizing:border-box;border-radius:10px;border:1.5px solid var(--line);background:var(--panel-2);color:var(--ink);padding:.6rem" /></div></div>
+        <div id="pinOn88" hidden><div class="field" style="margin-bottom:.6rem"><label for="pinOnInput88">Parent PIN — to turn restricted mode on</label><input id="pinOnInput88" type="password" inputmode="numeric" maxlength="4" placeholder="4 digits" style="width:100%;box-sizing:border-box;border-radius:10px;border:1.5px solid var(--line);background:var(--panel-2);color:var(--ink);padding:.6rem" /></div></div>
+        <div id="restrictedOnBtn88" style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn btn-blue sm" id="btnRestrictedOn88" type="button">Turn restricted mode on</button></div>
+        <div id="pinOff88" hidden><div class="field" style="margin-bottom:.6rem;margin-top:.6rem"><label for="pinOffInput88">Parent PIN — to turn restricted mode off</label><input id="pinOffInput88" type="password" inputmode="numeric" maxlength="4" placeholder="4 digits" style="width:100%;box-sizing:border-box;border-radius:10px;border:1.5px solid var(--line);background:var(--panel-2);color:var(--ink);padding:.6rem" /></div><div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn sm" id="btnRestrictedOff88" type="button">Turn restricted mode off</button></div></div>
+        <div id="pinChange88" hidden><div class="field" style="margin-bottom:.6rem;margin-top:.6rem"><label for="pinCur88">Current PIN</label><input id="pinCur88" type="password" inputmode="numeric" maxlength="4" placeholder="4 digits" style="width:100%;box-sizing:border-box;border-radius:10px;border:1.5px solid var(--line);background:var(--panel-2);color:var(--ink);padding:.6rem" /></div><div class="field" style="margin-bottom:.6rem"><label for="pinNew88">New PIN</label><input id="pinNew88" type="password" inputmode="numeric" maxlength="4" placeholder="4 digits" style="width:100%;box-sizing:border-box;border-radius:10px;border:1.5px solid var(--line);background:var(--panel-2);color:var(--ink);padding:.6rem" /></div><div class="field" style="margin-bottom:.6rem"><label for="pinNewConfirm88">Type the new PIN again</label><input id="pinNewConfirm88" type="password" inputmode="numeric" maxlength="4" placeholder="4 digits" style="width:100%;box-sizing:border-box;border-radius:10px;border:1.5px solid var(--line);background:var(--panel-2);color:var(--ink);padding:.6rem" /></div><div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn sm" id="btnPinChange88" type="button">Change PIN</button></div></div>
+        <p class="auth-err" id="setRestrictedMsg88" style="text-align:left"></p>
+        </div>
         <div class="cr-label">🚫 Blocked players</div>
         <p style="text-align:left">Players you've blocked can't message you, send you friend requests or trades, and their chat and profiles stay hidden from you. This is the same list as on your Profile page.</p>
         <div id="setBlockedList78" style="display:grid;gap:.45rem;text-align:left"><p class="prof-note" style="margin:0;text-align:left">You haven't blocked anyone.</p></div>
@@ -3442,10 +3470,15 @@
           <button class="btn btn-red sm" id="btnClearLocal" type="button">🗑️ Clear local progress</button>
         </div>
         <div class="cr-label">📱 Connected devices</div>
-        <p style="text-align:left">Blox can't list every device you're signed in on — that takes a server Blox doesn't have. The closest real list is your <b>passkey devices on this account</b>: the devices where you set up a passkey (Face ID / Touch ID) for Blox, managed in the Passkey section above.</p>
+        <p style="text-align:left">Blox can't list every device you're signed in on — that takes a server Blox doesn't have. The closest real list is your <b>passkey devices on this account</b>: the devices where you set up a passkey (Face ID / Touch ID) for Blox, managed in the Passkey section above. Each passkey below has a Remove button — removing one ends that device's Face ID / Touch ID gate for Blox.</p>
         <div id="setDevices78" style="display:grid;gap:.45rem;text-align:left"><p class="prof-note" style="margin:0;text-align:left">Loading…</p></div>
         <div class="cr-label">🖥️ This session</div>
         <div id="setSession78" style="text-align:left"></div>
+        <div class="cr-label">📱 Your sessions</div>
+        <div id="setSessions88" style="display:grid;gap:.45rem;text-align:left"><p class="prof-note" style="margin:0;text-align:left">Loading…</p></div>
+        <div class="cr-label">🕘 Login history</div>
+        <p style="text-align:left">Every sign-in on this account, grouped by device and day. Blox records the device and the day, never your IP address or location.</p>
+        <div id="setLoginHistory88" style="display:grid;gap:.45rem;text-align:left"><p class="prof-note" style="margin:0;text-align:left">Loading…</p></div>
         <div class="cr-label">👤 Account</div>
         <p style="text-align:left"><b>Deactivate</b> hides your account — you disappear from search, friends lists and leaderboards, and you can't play or chat — but nothing is deleted, and signing back in lets you reactivate and pick up right where you left off. <b>Delete</b> is permanent: your profile, Coins, wardrobe, friends, chats, published games and created items are all removed for good.</p>
         <p class="auth-err" id="acctMsg" style="text-align:left"></p>
@@ -3524,7 +3557,8 @@
         <button class="btn sm bot-close" id="delAcctClose" type="button" aria-label="Close delete account">✕</button>
         <h3 style="margin-top:0;text-align:left">🗑️ Delete your account</h3>
         <div id="delStep1">
-          <p style="text-align:left">This is <b>permanent</b> and cannot be undone. Your profile, Coins, wardrobe, friends, friend requests, chats, published games and created items will all be deleted, and your sign-in will be removed.</p>
+          <p style="text-align:left">This is <b>permanent</b> and cannot be undone. Your profile, Coins, wardrobe, friends, friend requests, chats, published games and created items will all be deleted, and your sign-in will be removed. So will your game jam entries and votes, forum threads and replies, game reviews, item ratings and comments, dev listings, notifications, reports you filed, parties, communities, sessions and login history.</p>
+          <p style="text-align:left">Two things stay: reports <b>about</b> you stay (they are moderation records, not your data), and the admin log stays (it is the owner's audit trail).</p>
           <p style="text-align:left">To continue, type your exact username <b id="delUserEcho"></b>:</p>
           <div class="field"><input id="delTypeInput" type="text" maxlength="16" placeholder="Your username, exactly" autocomplete="off" /></div>
           <p class="auth-err" id="delMsg" style="text-align:left"></p>
@@ -3546,6 +3580,13 @@
           <div style="display:flex;gap:.5rem;flex-wrap:wrap">
             <button class="btn btn-red" id="btnDelFinal" type="button">Delete my account for good</button>
             <button class="btn" id="delBack" type="button">Go back</button>
+          </div>
+        </div>
+        <div id="delStep3" hidden>
+          <p style="text-align:left"><b>Your sign-in was removed, but not everything could be deleted.</b></p>
+          <p class="auth-err" id="delFailList" style="text-align:left"></p>
+          <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+            <button class="btn" id="delFailClose" type="button">Close</button>
           </div>
         </div>
       </div>
@@ -3622,7 +3663,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.87"; /* .83 W1: version bump */ /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
+    window.BLOX_VERSION = "2026-11-30.88"; /* .83 W1: version bump */ /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
        .49 Dad fixes (from the .47 live play-test): the staircase is unmissable now (red-carpet steps, handrail, runner rug, glowing newel, floating STAIRS sign), the laundry doorway is widened to 2.8 with the washer + dryer facing it, and the camera raises over furniture / fades occluders / only hides the avatar inside-the-head close instead of filling the screen with wall.
        .49 99 Nights fixes: bot rescues are paced (player finds a site first, or one bot rescue per day from day 2), rescued children's tags say HOME SAFE, holding E by a pine chops it down (with the chop prompt + progress), chop power respects axe/class again, owls are repelled by firelight, and the 99 Nights byline reads BLOX on the card and the detail page alike.
        .49 Blade Ball fixes (from the .48 live play-test): the block window is widened and a block pressed while the ball closes in stays live until it arrives (deflect verified end-to-end), the Block READY pill is a real clickable button on desktop, a player elimination no longer ends the round — in Solo Practice the round ends there and the eliminated player returns to the lobby instead of auto-starting the next round; the winner is named in chat + banner with +10 Coins to the winning player/team.
@@ -11388,7 +11429,7 @@
     var MY_PLACES_LOADED = false;
     function defaultLook(name){
       return {
-        name:name, coins: startingCoins(),
+        name:name, coins: startingCoins(), usernameChangedAt88: 0, /* .88 W4: last username-change stamp (ms since epoch), 0 = never renamed — first rename is always free */
         /* classic noob colors: yellow head + arms, blue torso, green legs, bacon hair */
         colors:{ head:"#f5cd30", torso:"#0b7fd4", arms:"#f5cd30", legs:"#a4bd47" },
         face:"smile", faceParts:{ eyes:"round", mouth:"smile", brows:"none" }, hat:"none", gear:"none", hair:"bacon", hairColor:"", walkStyle:"default", animPack:"default", bodyType:"boy",
@@ -11413,7 +11454,9 @@
         inventory48:["inv-knife","inv-axe"], hotbar48:["combat_knife","battle_axe"],
         stealEgg: defaultStealEgg(), bloxburg: defaultBloxburg(), garden: defaultGarden(), pizza: defaultPizza(), ragdoll: defaultRagdoll(), /* .82 W7 */ playing:null, sfxOn:true, musicOn:true, toolbox:[],
         bio:"", msgFrom:"everyone", friendReqFrom:"everyone", theme70:"light",
+        recoveryEmail88:"", parentEmail88:"", restricted88:false, parentPinHash88:"", restrictedPrev88:{}, /* .88 W3/W6: backup contact + parent email, restricted mode + PIN hash (never the PIN itself) + restore snapshot */
         lang78:"en", textSize78:"normal", reduceMotion78:false, highContrast78:false, /* .78 §14: UI language + accessibility prefs */
+        sessions88:{}, /* .88 W2: signed-in sessions map { deviceId: { label, firstSeenAtMs, lastSeenAtMs, revoked, revokedAtMs } } — default empty, rides profileDocData + merge */
         notifPrefs70:{ friendRequests:true, tradeOffers:true, dailyReward:true, events:true, achievements:true }
       };
     }
@@ -11448,6 +11491,7 @@
       if (typeof u.bio !== "string") u.bio = "";
       if (u.msgFrom !== "everyone" && u.msgFrom !== "friends" && u.msgFrom !== "nobody") u.msgFrom = "everyone";
       if (u.friendReqFrom !== "everyone" && u.friendReqFrom !== "nobody") u.friendReqFrom = "everyone";
+      /* .88 W3/W6: backup contact + parent email, restricted mode + PIN hash + restore snapshot. Old profiles get empty/off defaults, so nothing silently changes. */ if (typeof u.recoveryEmail88 !== "string") u.recoveryEmail88 = ""; if (typeof u.parentEmail88 !== "string") u.parentEmail88 = ""; if (u.restricted88 !== true) u.restricted88 = false; if (typeof u.parentPinHash88 !== "string") u.parentPinHash88 = ""; if (!u.restrictedPrev88 || typeof u.restrictedPrev88 !== "object") u.restrictedPrev88 = {}; if (u.restrictedPrev88.msgFrom !== "friends" && u.restrictedPrev88.msgFrom !== "nobody") u.restrictedPrev88.msgFrom = "everyone"; if (u.restrictedPrev88.friendReqFrom !== "nobody") u.restrictedPrev88.friendReqFrom = "everyone";
       if (typeof u.profileBg78 !== "string") u.profileBg78 = ""; /* .78 §4 */
       if (!Array.isArray(u.favCreators78)) u.favCreators78 = []; /* .78 §4 */
       if (!Array.isArray(u.followedGames86)) u.followedGames86 = []; /* .86 W4: game ids I follow for update notifications — own doc only */
@@ -11477,6 +11521,8 @@
       if (!u.jamSeen87 || typeof u.jamSeen87 !== "object") u.jamSeen87 = {}; /* .87 W1: last jam notification stage {jamId:"voting"|"closed"} */
       if (!u.forumSeen87 || typeof u.forumSeen87 !== "object") u.forumSeen87 = {}; /* .87 W2: last-seen reply timestamps {threadId:lastReplyAtMs} */
       if (u.verifNotified87 !== true) u.verifNotified87 = false; /* .87 W3: verified-notification guard — local default only */
+      if (!u.sessions88 || typeof u.sessions88 !== "object") u.sessions88 = {}; /* .88 W2: signed-in sessions { deviceId: { label, firstSeenAtMs, lastSeenAtMs, revoked, revokedAtMs } } — capped at 10 live devices by pruneSessions88, revoked entries never pruned */
+      if (typeof u.usernameChangedAt88 !== "number" || u.usernameChangedAt88 < 0) u.usernameChangedAt88 = 0; /* .88 W4: last username-change stamp (ms), 0 = never renamed */
       if (u.verified87 !== true) u.verified87 = false; /* .87 W3: local default ONLY — never persisted by profileDocData (admin-managed field, see firestore-87.rules) */
       if (!u.shirt) u.shirt = "none";
       if (!u.pants) u.pants = "none";
@@ -11800,7 +11846,7 @@
         gameSaves78: (u.gameSaves78 && typeof u.gameSaves78 === "object") ? u.gameSaves78 : {}, gameSettings78: (u.gameSettings78 && typeof u.gameSettings78 === "object") ? u.gameSettings78 : {}, gamepadOn78: u.gamepadOn78 !== false, quality78: (u.quality78 === "low" || u.quality78 === "med") ? u.quality78 : "high", /* .78 §7B */
         profileBg78: typeof u.profileBg78 === "string" ? u.profileBg78 : "", favCreators78: Array.isArray(u.favCreators78) ? u.favCreators78.slice(0, 200) : [], followedGames86: Array.isArray(u.followedGames86) ? u.followedGames86.filter(function(x){ return typeof x === "string" && !!x; }).slice(0, 200) : [], /* .86 W4 */ profileLayout86: (u.profileLayout86 === "showcase" || u.profileLayout86 === "compact") ? u.profileLayout86 : "classic", featuredGame86: typeof u.featuredGame86 === "string" ? u.featuredGame86 : "", /* .86 W3 */ /* .78 §4 */
         seenGameVers78: (u.seenGameVers78 && typeof u.seenGameVers78 === "object") ? u.seenGameVers78 : {}, /* .78 §10: last-seen versions78 lengths per game (game-update notifications) */
-        feedSeen86: (u.feedSeen86 && typeof u.feedSeen86 === "object") ? { beaten: u.feedSeen86.beaten || {}, following: u.feedSeen86.following || {}, levels: u.feedSeen86.levels || {}, miles: u.feedSeen86.miles || {} } : {beaten:{}, following:{}, levels:{}, miles:{}}, /* .86 W1 */ jamPrizes87: (u.jamPrizes87 && typeof u.jamPrizes87 === "object") ? u.jamPrizes87 : {}, jamEntries87: Array.isArray(u.jamEntries87) ? u.jamEntries87.filter(function(id){ return typeof id === "string" && !!id; }).slice(0, 50) : [], jamSeen87: (u.jamSeen87 && typeof u.jamSeen87 === "object") ? u.jamSeen87 : {}, forumSeen87: (u.forumSeen87 && typeof u.forumSeen87 === "object") ? u.forumSeen87 : {}, verifNotified87: !!u.verifNotified87, /* .87: claimed jam prizes {jamId:true} (the exactly-once prize guard), my jam entries [jamId], last jam notification stage {jamId:"voting"|"closed"}, forum reply snapshots {threadId:lastReplyAtMs}, verified-notification guard. verified87 is DELIBERATELY ABSENT here — only the Admin approve/revoke direct update may write it (see firestore-87.rules adminFieldsUnchanged). */
+        feedSeen86: (u.feedSeen86 && typeof u.feedSeen86 === "object") ? { beaten: u.feedSeen86.beaten || {}, following: u.feedSeen86.following || {}, levels: u.feedSeen86.levels || {}, miles: u.feedSeen86.miles || {} } : {beaten:{}, following:{}, levels:{}, miles:{}}, /* .86 W1 */ jamPrizes87: (u.jamPrizes87 && typeof u.jamPrizes87 === "object") ? u.jamPrizes87 : {}, jamEntries87: Array.isArray(u.jamEntries87) ? u.jamEntries87.filter(function(id){ return typeof id === "string" && !!id; }).slice(0, 50) : [], jamSeen87: (u.jamSeen87 && typeof u.jamSeen87 === "object") ? u.jamSeen87 : {}, forumSeen87: (u.forumSeen87 && typeof u.forumSeen87 === "object") ? u.forumSeen87 : {}, sessions88: (u.sessions88 && typeof u.sessions88 === "object") ? pruneSessions88(u.sessions88) : {}, verifNotified87: !!u.verifNotified87, recoveryEmail88: typeof u.recoveryEmail88 === "string" ? u.recoveryEmail88.slice(0, 254) : "", parentEmail88: typeof u.parentEmail88 === "string" ? u.parentEmail88.slice(0, 254) : "", restricted88: !!u.restricted88, restrictedPrev88: (u.restrictedPrev88 && typeof u.restrictedPrev88 === "object") ? { msgFrom: (u.restrictedPrev88.msgFrom === "friends" || u.restrictedPrev88.msgFrom === "nobody") ? u.restrictedPrev88.msgFrom : "everyone", friendReqFrom: u.restrictedPrev88.friendReqFrom === "nobody" ? "nobody" : "everyone" } : {}, /* .88 W3/W6: backup contact + parent email + restricted mode + restore snapshot. The PIN and its hash are DELIBERATELY ABSENT here: a 4-digit PIN has only 10,000 possibilities, so a hash in this shared doc could be brute-forced by anyone who can read it — the hash lives ONLY in this device's local storage (loadPinHash88/storePinHash88), which matches the PIN's design as a household lock checked on this device only. verified87 stays DELIBERATELY ABSENT here. */ usernameChangedAt88: (typeof u.usernameChangedAt88 === "number" && u.usernameChangedAt88 > 0) ? u.usernameChangedAt88 : 0, /* .88 W4: last rename stamp, 0 = never renamed */ /* .87: claimed jam prizes {jamId:true} (the exactly-once prize guard), my jam entries [jamId], last jam notification stage {jamId:"voting"|"closed"}, forum reply snapshots {threadId:lastReplyAtMs}, verified-notification guard. verified87 is DELIBERATELY ABSENT here — only the Admin approve/revoke direct update may write it (see firestore-87.rules adminFieldsUnchanged). */
         quests78: (u.quests78 && typeof u.quests78 === "object") ? u.quests78 : null, season78: (u.season78 && typeof u.season78 === "object") ? u.season78 : null, favItems78: Array.isArray(u.favItems78) ? u.favItems78.slice(0, 200) : [], tradesCompleted78: typeof u.tradesCompleted78 === "number" ? u.tradesCompleted78 : 0, xp86: (typeof u.xp86 === "number" && u.xp86 > 0) ? Math.floor(u.xp86) : 0, level86: (typeof u.level86 === "number" && u.level86 >= 1) ? Math.floor(u.level86) : 1, /* .78 §6 — .86 W5: xp86/level86 ride the profile doc (public-read, like tradesCompleted78) */
         competitionWins78: Array.isArray(u.competitionWins78) ? u.competitionWins78.slice(0, 52) : [], eventAtt78: (u.eventAtt78 && typeof u.eventAtt78 === "object") ? u.eventAtt78 : {}, eventClaims78: (u.eventClaims78 && typeof u.eventClaims78 === "object") ? u.eventClaims78 : {}, /* .78 §8 */
         lastDailyDay: u.lastDailyDay || "", dailyStreak: u.dailyStreak || 0, lastClaim66: u.lastClaim66 || "", /* .62 W3; .66 W1 */
@@ -11892,6 +11938,9 @@
       if (data.jamSeen87 && typeof data.jamSeen87 === "object") u.jamSeen87 = data.jamSeen87; /* .87 W1 */
       if (data.forumSeen87 && typeof data.forumSeen87 === "object") u.forumSeen87 = data.forumSeen87; /* .87 W2 */
       if (data.verifNotified87 === true) u.verifNotified87 = true; /* .87 W3 */
+      if (data.sessions88 && typeof data.sessions88 === "object") u.sessions88 = pruneSessions88(data.sessions88); /* .88 W2: signed-in sessions map — validated + pruned on load (revoked entries never pruned) */
+      if (typeof data.recoveryEmail88 === "string") u.recoveryEmail88 = data.recoveryEmail88.slice(0, 254); /* .88 W3 */ if (typeof data.parentEmail88 === "string") u.parentEmail88 = data.parentEmail88.slice(0, 254); /* .88 W6 */ if (data.restricted88 === true) u.restricted88 = true; /* .88 W6 */ u.parentPinHash88 = (typeof loadPinHash88 === "function") ? loadPinHash88(uid_) : ""; /* .88 W6: the PIN hash loads from THIS DEVICE's local storage only — never from the shared profile doc, where a 4-digit PIN hash could be brute-forced by any reader. The PIN itself is never stored anywhere. */ if (data.restrictedPrev88 && typeof data.restrictedPrev88 === "object") u.restrictedPrev88 = { msgFrom: (data.restrictedPrev88.msgFrom === "friends" || data.restrictedPrev88.msgFrom === "nobody") ? data.restrictedPrev88.msgFrom : "everyone", friendReqFrom: data.restrictedPrev88.friendReqFrom === "nobody" ? "nobody" : "everyone" }; /* .88 W6 */
+      if (typeof data.usernameChangedAt88 === "number" && data.usernameChangedAt88 > 0) u.usernameChangedAt88 = data.usernameChangedAt88; /* .88 W4 */
       if (data.verified87 === true) u.verified87 = true; /* .87 W3: loaded from the doc, never written by a self-save */
       if (Array.isArray(data.favCreators78)) u.favCreators78 = data.favCreators78.filter(function(x){ return typeof x === "string"; }).slice(0, 200); /* .78 §4 */
       if (Array.isArray(data.followedGames86)) u.followedGames86 = data.followedGames86.filter(function(x){ return typeof x === "string"; }).slice(0, 200); /* .86 W4 */
@@ -12607,9 +12656,9 @@
       if (!p.ownerUid && S.user && S.user.uid) p.ownerUid = S.user.uid;
       return {
         ownerUid: p.ownerUid || "", ownerUsername: (p.ownerUid && S.user && p.ownerUid !== S.user.uid) ? (p.author || "") : (S.user ? S.user.name : (p.author || "")),
-        name: p.name, parts: p.parts, published: !!p.published,
+        name: filterChat78(p.name), parts: p.parts, published: !!p.published,
         playCount: p.plays || 0, likes: p.likes || 0, createdAt: p.createdAt, updatedAt: fbTs(),
-        description: p.desc || "", thumb: p.thumb || "", thumbKind: p.thumbKind || "user",
+        description: filterChat78(p.desc || ""), thumb: p.thumb || "", thumbKind: p.thumbKind || "user",
         maxPlayers: p.maxPlayers || 20, visibility: p.visibility || "public",
         showOnHome: p.showOnHome !== false, respawnTime: p.respawnTime || 0,
         musicTheme: p.musicTheme || "classic", musicClip: p.musicClip || "", /* .37 */
@@ -12905,6 +12954,8 @@
          covers the notice page anyway), and never for the owner
          (maintLock85 is false for isOwnerUid). */
       if (view !== "auth" && view !== "modnotice" && typeof maintLock85 === "function" && maintLock85()) view = "home";
+      /* .88 W6: restricted mode — trading entry is refused, everywhere. show() is the one choke point for the nav button, the profile Trade button (openTradeComposer67, also gated there so the partner load never starts) and notification links, so one gate covers every entry. */
+      if (view === "trading" && S.user && S.user.restricted88 === true){ toast("Restricted mode is on — trading is off. Ask a parent to turn it off in Settings."); return; }
       if (!S.user && !S.browsing && view !== "auth"){ view = "auth"; }
       if (!S.user && S.browsing && ["avatar","shop","profile","friends","communities","messages","studio","editor","play","trading","devmarket69","notify70"].indexOf(view) >= 0 && !(view === "profile" && typeof S_VIEWING32 !== "undefined" && S_VIEWING32)){ /* .52: a signed-out browser may still VIEW a public profile — only the profile view, and only while one is being viewed; .68: guests may also VIEW the Creator Dashboard — it shows only a sign-in message, no creator data */
         S.browsing = false;
@@ -13456,13 +13507,13 @@
       if (S.user && !S.user.guest && entries) entries.forEach(function(en){ if (en.authorUid === S.user.uid) myEntry = en; });
       var winner = (st === "closed" && entries) ? jamWinner87(entries) : null;
       var h = '<div class="panel" style="margin-bottom:1rem" data-jam87="' + esc(jam._id) + '">';
-      h += '<h3 style="margin-top:0">' + esc(jam.title || "Game Jam") + ' <span class="made-tag">' + jamStatusPill87(st) + '</span></h3>';
-      h += '<p style="color:var(--muted);margin:.2rem 0"><b>Theme:</b> ' + esc(jam.theme || "") + '</p>';
-      if (jam.desc) h += '<p style="margin:.2rem 0">' + esc(jam.desc) + '</p>';
+      h += '<h3 style="margin-top:0">' + esc(filterChat78(jam.title || "Game Jam")) + ' <span class="made-tag">' + jamStatusPill87(st) + '</span></h3>'; /* .88 W8: mask pre-.88 raw jam titles at render */
+      h += '<p style="color:var(--muted);margin:.2rem 0"><b>Theme:</b> ' + esc(filterChat78(jam.theme || "")) + '</p>'; /* .88 W8: mask pre-.88 raw jam themes at render */
+      if (jam.desc) h += '<p style="margin:.2rem 0">' + esc(filterChat78(jam.desc)) + '</p>'; /* .88 W8: mask pre-.88 raw jam descriptions at render */
       h += '<p class="ev66-meta">🎁 Prize: ' + (jam.prizeCoins > 0 ? fmtCoins(jam.prizeCoins) + ' Coins' : 'Just for fun — no Coins prize') + ' · ' + (b ? esc(b.label) + ' <b><span data-cd78="at" data-at="' + b.at + '">--:--:--</span></b>' : 'Voting has ended.') + '</p>';
       h += '<p class="ev66-meta">Submissions: ' + new Date(jam.startsAtMs).toLocaleString() + ' → ' + new Date(jam.endsAtMs).toLocaleString() + ' · Voting ends ' + new Date(jam.voteEndsAtMs).toLocaleString() + '</p>';
       if (st === "closed" && winner){
-        h += '<p style="font-weight:700">🏆 Winner: ' + esc(winner.title || "Untitled") + ' by ' + esc(winner.authorName || "a player") + ' — ' + fmtCoins(winner.votes || 0) + ' vote' + ((winner.votes || 0) === 1 ? "" : "s") + '</p>';
+        h += '<p style="font-weight:700">🏆 Winner: ' + esc(filterChat78(winner.title || "Untitled")) + ' by ' + esc(winner.authorName || "a player") + ' — ' + fmtCoins(winner.votes || 0) + ' vote' + ((winner.votes || 0) === 1 ? "" : "s") + '</p>'; /* .88 W8: mask pre-.88 raw winning-entry titles at render */
         h += '<p class="prof-note" style="margin:.2rem 0">Ties break to the earliest submission.</p>';
         if (S.user && !S.user.guest && winner.authorUid === S.user.uid && jam.prizeCoins > 0){
           var claimed = !!((S.user.jamPrizes87 || {})[jam._id]);
@@ -13645,8 +13696,8 @@
       var jam = live[0];
       var st = jamState87(jam);
       var b = jamBoundary87(jam);
-      host.innerHTML = '<div class="panel" style="margin-bottom:1rem"><h3 style="margin-top:0">🎮 Game Jam: ' + esc(jam.title || "Game Jam") + ' <span class="made-tag">' + jamStatusPill87(st) + '</span></h3>' +
-        '<p style="color:var(--muted);margin:.2rem 0"><b>Theme:</b> ' + esc(jam.theme || "") + ' · 🎁 Prize: ' + (jam.prizeCoins > 0 ? fmtCoins(jam.prizeCoins) + ' Coins' : 'Just for fun') + (b ? ' · ' + esc(b.label) + ' <b><span data-cd78="at" data-at="' + b.at + '">--:--:--</span></b>' : '') + '</p>' +
+      host.innerHTML = '<div class="panel" style="margin-bottom:1rem"><h3 style="margin-top:0">🎮 Game Jam: ' + esc(filterChat78(jam.title || "Game Jam")) + ' <span class="made-tag">' + jamStatusPill87(st) + '</span></h3>' +
+        '<p style="color:var(--muted);margin:.2rem 0"><b>Theme:</b> ' + esc(filterChat78(jam.theme || "")) + ' · 🎁 Prize: ' + (jam.prizeCoins > 0 ? fmtCoins(jam.prizeCoins) + ' Coins' : 'Just for fun') + (b ? ' · ' + esc(b.label) + ' <b><span data-cd78="at" data-at="' + b.at + '">--:--:--</span></b>' : '') + '</p>' + /* .88 W8: mask pre-.88 raw jam titles/themes at render */
         '<p style="margin:.4rem 0 0"><button class="btn btn-blue sm" type="button" data-jamhome87="1">See all jams →</button></p></div>';
       var btn = host.querySelector("[data-jamhome87]");
       if (btn) btn.addEventListener("click", function(){ show("events"); });
@@ -13666,7 +13717,7 @@
         var myEntry = (S.user.jamEntries87 || []).indexOf(jam._id) >= 0;
         var prizeSeen = !!((S.user.jamPrizes87 || {})[jam._id]);
         if (st === "voting" && seen !== "voting" && seen !== "closed"){
-          notifyUid70("jam_reminder", "🗳️ Voting is open: " + (jam.title || "Game Jam"), "Vote for the best entry — the winner takes the prize.", "events");
+          notifyUid70("jam_reminder", "🗳️ Voting is open: " + filterChat78(jam.title || "Game Jam"), "Vote for the best entry — the winner takes the prize.", "events");
           S.user.jamSeen87[jam._id] = "voting";
           changed87 = true;
         }
@@ -13674,7 +13725,7 @@
           var entries = JAM_ENTRIES87[jam._id];
           if (!entries){ loadJamEntries87(jam._id, false); return; }
           var winner = jamWinner87(entries);
-          var text = winner ? "🏆 " + (winner.title || "Game Jam") + " by " + (winner.authorName || "a player") + " won \"" + (jam.title || "Game Jam") + "\"." : "🏆 \"" + (jam.title || "Game Jam") + "\" has closed — no entries.";
+          var text = winner ? "🏆 " + filterChat78(winner.title || "Game Jam") + " by " + (winner.authorName || "a player") + " won \"" + filterChat78(jam.title || "Game Jam") + "\"." : "🏆 \"" + filterChat78(jam.title || "Game Jam") + "\" has closed — no entries.";
           if (winner && winner.authorUid === S.user.uid && jam.prizeCoins > 0 && !prizeSeen) text += " Your prize is waiting — claim it on the Events page.";
           notifyUid70("jam_result", text, "See the full result on the Events page.", "events");
           S.user.jamSeen87[jam._id] = "closed";
@@ -13695,8 +13746,8 @@
           var row = document.createElement("div");
           row.style.cssText = "padding:.45rem 0;border-bottom:1px solid var(--line);text-align:left;line-height:1.5";
           var st = jamState87(jam);
-          row.innerHTML = "<b>" + esc(jam.title || "Game Jam") + "</b> <span class=\"made-tag\">" + esc(st.toUpperCase()) + "</span>" +
-            " <span style=\"color:var(--muted)\">· " + esc(jam.theme || "") + " · prize " + fmtCoins(jam.prizeCoins || 0) + " Coins · " + new Date(jam.startsAtMs).toLocaleString() + "</span>";
+          row.innerHTML = "<b>" + esc(filterChat78(jam.title || "Game Jam")) + "</b> <span class=\"made-tag\">" + esc(st.toUpperCase()) + "</span>" +
+            " <span style=\"color:var(--muted)\">· " + esc(filterChat78(jam.theme || "")) + " · prize " + fmtCoins(jam.prizeCoins || 0) + " Coins · " + new Date(jam.startsAtMs).toLocaleString() + "</span>"; /* .88 W8: mask pre-.88 raw jam titles/themes at render (Admin list) */
           var confirming = JAM_CONFIRM87 && JAM_CONFIRM87.jamId === jam._id;
           if (!confirming){
             var db = document.createElement("button");
@@ -13762,6 +13813,7 @@
       var now = Date.now();
       if (startMs <= now || endMs <= startMs || voteMs <= endMs){ admSay("Dates must be in the future and in order: submissions open, then close, then voting ends.", true); return; }
       if (!isFinite(prize) || prize < 0 || prize > 1000){ admSay("Prize must be 0–1000 Coins.", true); return; }
+      title = filterChat78(title); theme = filterChat78(theme); desc = filterChat78(desc); /* .88 W8: jam title + theme + desc — mask before store, same filter as chat (§11) */
       admSay("Working…");
       FB.db.collection("gameJams87").add({
         title: title, theme: theme, desc: desc,
@@ -13917,7 +13969,7 @@
         forumSort87(threads).forEach(function(t){
           var last = t.lastReplyAtMs || t.createdAtMs || 0;
           h += '<div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;padding:.5rem 0;border-bottom:1px solid var(--line)">';
-          h += '<div style="flex:1;min-width:180px"><b>' + (t.pinned ? '📌 ' : '') + esc(t.title || "Untitled") + '</b>' + (t.locked ? ' <span class="made-tag">🔒 Locked</span>' : '') + '<br><span style="color:var(--muted)">by ' + esc(t.authorName || "a player") + ' · ' + fmtAgo86(last) + ' · ' + (t.replyCount || 0) + ' repl' + ((t.replyCount || 0) === 1 ? 'y' : 'ies') + '</span></div>';
+          h += '<div style="flex:1;min-width:180px"><b>' + (t.pinned ? '📌 ' : '') + esc(filterChat78(t.title || "Untitled")) + '</b>' + (t.locked ? ' <span class="made-tag">🔒 Locked</span>' : '') + '<br><span style="color:var(--muted)">by ' + esc(t.authorName || "a player") + ' · ' + fmtAgo86(last) + ' · ' + (t.replyCount || 0) + ' repl' + ((t.replyCount || 0) === 1 ? 'y' : 'ies') + '</span></div>'; /* .88 W8: mask pre-.88 raw thread titles at render */
           h += '<button class="btn sm btn-blue" type="button" data-forumopen87="' + esc(t._id) + '" data-forumcat87b="' + esc(catId) + '">Open →</button>';
           h += '</div>';
         });
@@ -13928,9 +13980,9 @@
     function forumThreadHtml87(thread){
       var replies = FORUM_REPLIES87[thread._id];
       var h = '<p><button class="btn sm" type="button" data-forumback87="list">← ' + esc((forumCat87(thread.category) || {}).label || "Forums") + '</button></p>';
-      h += '<div class="panel" style="margin-bottom:1rem"><h3 style="margin-top:0">' + (thread.pinned ? '📌 ' : '') + esc(thread.title || "Untitled") + '</h3>';
+      h += '<div class="panel" style="margin-bottom:1rem"><h3 style="margin-top:0">' + (thread.pinned ? '📌 ' : '') + esc(filterChat78(thread.title || "Untitled")) + '</h3>'; /* .88 W8: mask pre-.88 raw thread title at render */
       h += '<p style="color:var(--muted);margin:.2rem 0">by ' + esc(thread.authorName || "a player") + ' · ' + fmtAgo86(thread.createdAtMs || 0) + '</p>';
-      h += '<p style="white-space:pre-wrap;margin:.4rem 0 0">' + esc(thread.text || "") + '</p></div>';
+      h += '<p style="white-space:pre-wrap;margin:.4rem 0 0">' + esc(filterChat78(thread.text || "")) + '</p></div>'; /* .88 W8: mask pre-.88 raw thread text at render */
       h += '<h3 style="margin:1rem 0 .5rem">Replies (' + (thread.replyCount || 0) + ')</h3>';
       if (!replies){ h += '<p class="empty-note">Loading replies…</p>'; loadForumReplies87(thread._id, false); }
       else if (!replies.length){ h += '<p class="empty-note">No replies yet — be the first!</p>'; }
@@ -13938,7 +13990,7 @@
         replies.forEach(function(r){
           h += '<div style="padding:.5rem 0;border-bottom:1px solid var(--line)"><b>' + esc(r.authorName || "a player") + '</b> <span style="color:var(--muted)">· ' + fmtAgo86(r.createdAtMs || 0) + '</span>';
           if (S.user && !S.user.guest && S.user.uid !== r.authorUid) h += ' <button class="btn sm btn-red" type="button" data-forumreplyreport87="' + esc(r._id) + '" data-thread87="' + esc(thread._id) + '" data-replyauthor87="' + esc(r.authorUid || "") + '">🚩</button>';
-          h += '<p style="white-space:pre-wrap;margin:.2rem 0 0">' + esc(r.text || "") + '</p></div>';
+          h += '<p style="white-space:pre-wrap;margin:.2rem 0 0">' + esc(filterChat78(r.text || "")) + '</p></div>'; /* .88 W8: mask pre-.88 raw replies at render */
         });
       }
       if (thread.locked){ h += '<p class="empty-note">🔒 This thread is locked — no new replies.</p>'; }
@@ -14009,6 +14061,7 @@
       var text = ($("forumText87").value || "").trim();
       if (title.length < 5 || title.length > 80){ toast("Give your thread a title (5–80 characters)."); return; }
       if (text.length < 10 || text.length > 2000){ toast("Write a first post of 10–2000 characters."); return; }
+      title = filterChat78(title); text = filterChat78(text); /* .88 W8: thread title + text — mask before store, same filter as chat (§11) */
       var now = Date.now();
       FB.db.collection("forumThreads87").add({
         category: catId, title: title, text: text,
@@ -14032,6 +14085,7 @@
       if (thread.locked){ toast("This thread is locked — no new replies."); return; }
       var text = ($("forumReply87").value || "").trim();
       if (text.length < 10 || text.length > 2000){ toast("Write a reply of 10–2000 characters."); return; }
+      text = filterChat78(text); /* .88 W8: forum reply — mask before store, same filter as chat (§11) */
       var now = Date.now();
       var threadRef = FB.db.collection("forumThreads87").doc(threadId);
       var replyRef = threadRef.collection("replies").doc();
@@ -14087,7 +14141,7 @@
         list.forEach(function(t){
           var row = document.createElement("div");
           row.style.cssText = "padding:.45rem 0;border-bottom:1px solid var(--line);text-align:left;line-height:1.5";
-          row.innerHTML = "<b>" + (t.pinned ? "📌 " : "") + esc(t.title || "Untitled") + "</b> <span style=\"color:var(--muted)\">· " + esc((forumCat87(t.category) || {}).label || t.category || "") + " · by " + esc(t.authorName || "a player") + " · " + (t.replyCount || 0) + " replies" + (t.locked ? " · 🔒 locked" : "") + "</span>";
+          row.innerHTML = "<b>" + (t.pinned ? "📌 " : "") + esc(filterChat78(t.title || "Untitled")) + "</b> <span style=\"color:var(--muted)\">· " + esc((forumCat87(t.category) || {}).label || t.category || "") + " · by " + esc(t.authorName || "a player") + " · " + (t.replyCount || 0) + " replies" + (t.locked ? " · 🔒 locked" : "") + "</span>"; /* .88 W8: mask pre-.88 raw thread titles at render (Admin list) */
           var confirming = ADM87_FORUM_DEL && ADM87_FORUM_DEL === t._id;
           if (!confirming){
             var db = document.createElement("button");
@@ -16865,7 +16919,7 @@ function reassignGuestTrades67(u){
       if (c === "auth/too-many-requests") return "Too many tries — wait a minute and try again.";
       return (e && e.message) || "Something went wrong — try again.";
     }
-    function usernameTaken(name){
+    var USERNAME_COOLDOWN_MS88 = 7 * 24 * 3600 * 1000; /* .88 W4: 7-day username-change cooldown */ function usernameCooldownUntil88(u){ var t = (u && typeof u.usernameChangedAt88 === "number") ? u.usernameChangedAt88 : 0; return t > 0 ? t + USERNAME_COOLDOWN_MS88 : 0; } /* 0 = never renamed — first rename is always free (keeps the Google starter-rename path working) */ function usernameTaken(name){
       return FB.db.collection("profiles").where("username", "==", name).limit(1).get()
         .then(function(snap){ return !snap.empty; });
     }
@@ -16964,6 +17018,7 @@ function reassignGuestTrades67(u){
           var name = $("authUser").value.trim();
           if (name.length < 3) { setAuthBusy70(false); err.textContent = "Username needs at least 3 characters."; return; }
           if (!/^[a-zA-Z0-9_ ]+$/.test(name)) { setAuthBusy70(false); err.textContent = "Letters, numbers, spaces and _ only."; return; }
+          if (filterChat78(name) !== name) { setAuthBusy70(false); err.textContent = "That username isn't allowed — pick another."; return; } /* .88 W8 surface 6: a masked typed name is refused — never stored as asterisks, no profile is created */
           usernameTaken(name).then(function(taken){
             if (taken){ setAuthBusy70(false); err.textContent = "That username is taken — try another."; return null; }
             PENDING_USERNAME = name;
@@ -17503,17 +17558,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       var sb = $("btnInstall74");
       if (sb) sb.addEventListener("click", promptInstall74);
     })();
-    /* .85 W4: the launcher zip is NOT hosted anywhere yet, so #btnLauncher85
-       is deliberately a <button>, not a download link — it shows the honest
-       note and navigates nowhere. When the zip is hosted, swap the button
-       for a real download link (see the comment next to #btnLauncher85 in
-       the HTML) and delete this handler. */
-    (function(){
-      var lb = $("btnLauncher85");
-      if (lb) lb.addEventListener("click", function(){
-        toast("The Blox Launcher download isn't hosted yet — Blox in your browser works fine meanwhile. Once it's hosted, this button will download it.");
-      });
-    })();
+    /* .88 W0: the launcher zip IS hosted on Google Drive (v2.5.0, same public link since Dec 5), so #btnLauncher85 is a real download link (see the comment next to #btnLauncher85 in the HTML). The honest-toast handler that used to sit here is deleted — the link needs no JS. */
     registerSW74();
     syncInstall74();
     /* .75 cross-browser install/download. The .74 PWA block above is
@@ -17851,7 +17896,239 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       var bio = $("setBio"); if (bio && document.activeElement !== bio) bio.value = S.user.bio || "";
       var bm = $("setBioMsg"); if (bm) bm.textContent = "";
       syncPrivacy70(); renderNotifPrefs70(); applyTheme70();
+      syncRecovery88(); syncMyReports88(); syncParental88();
     }
+    /* ================= .88 W3/W5/W6 — backup contact, my reports, parental controls =================
+       W3: recoveryEmail88 — one profile field, saved via saveProfile(). Blox has no server that can
+       send mail, so this address is NEVER emailed by Blox itself; it is only the address the owner
+       (BLOX) uses to reach a locked-out player. There are deliberately NO recovery codes anywhere in
+       Blox: a code stored on the profile or in localStorage would be readable by anyone on the device
+       and could never prove ownership, so a fake "recovery code" would be worse than none — password
+       reset stays the one self-service path (btnForgot / btnChangePass / Admin send) and a lost inbox
+       means messaging the owner in the Blox Discord.
+       W5: syncMyReports88 — read-only history of the signed-in user's own reports (submitReport78, the
+       write side, is untouched, rate limit included). No editing or deleting reports from this box.
+       W6: parentEmail88 + restricted88 + parentPinHash88 + restrictedPrev88. The PIN is a household
+       lock, not a password: SHA-256(pin + ":" + uid), checked on this device only, reusing the page's
+       existing crypto.subtle availability (passkeys). Blox has no server that can enforce it. The hash
+       is kept ONLY in this device's local storage (loadPinHash88/storePinHash88) — never in the shared
+       profiles doc, where any reader could brute-force a 4-digit PIN offline. */
+    function validEmail88(v){
+      return typeof v === "string" && v.length >= 1 && v.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    }
+    function pinHash88(pin, uid){
+      if (!(window.crypto && window.crypto.subtle && typeof window.crypto.subtle.digest === "function")) return Promise.resolve(null);
+      return window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(pin) + ":" + String(uid))).then(function(buf){
+        var bytes = new Uint8Array(buf), hex = "";
+        for (var i = 0; i < bytes.length; i++){ var h = bytes[i].toString(16); if (h.length < 2) h = "0" + h; hex += h; }
+        return hex;
+      }).catch(function(){ return null; });
+    }
+    /* .88 W6: the PIN hash lives ONLY in this device's local storage, keyed by
+       uid — never in the shared profiles doc. A 4-digit PIN has only 10,000
+       possibilities and the uid is the doc id, so a hash in the shared doc
+       could be brute-forced offline by any other player in milliseconds,
+       defeating the lock. Device-local storage matches the PIN's design: a
+       household lock, checked on this device only. The PIN itself is never
+       stored anywhere — only this hash, and only on this device. */
+    function pinHashKey88(uid){ return "bloxPinHash88:" + String(uid || ""); }
+    function loadPinHash88(uid){
+      try { return localStorage.getItem(pinHashKey88(uid)) || ""; } catch (e) { return ""; }
+    }
+    function storePinHash88(uid, h){
+      try { if (h) localStorage.setItem(pinHashKey88(uid), h); else localStorage.removeItem(pinHashKey88(uid)); } catch (e) {}
+    }
+    function syncRecovery88(){
+      if (!S.user) return;
+      var inp = $("setRecoveryEmail88");
+      if (inp && document.activeElement !== inp) inp.value = S.user.recoveryEmail88 || "";
+    }
+    $("btnSaveRecovery88").addEventListener("click", function(){
+      var msg = $("setRecoveryMsg88");
+      if (!S.user) return;
+      if (maintLock85()){ if (msg) msg.textContent = "Blox is under maintenance right now — try again in a bit."; return; }
+      var v = ($("setRecoveryEmail88").value || "").trim();
+      if (!validEmail88(v)){ if (msg) msg.textContent = "That email doesn't look right — check it and try again."; return; }
+      S.user.recoveryEmail88 = v;
+      saveProfile();
+      if (msg) msg.textContent = "✅ Saved — the owner (BLOX) can use this address to reach you if you're locked out.";
+    });
+    function reportTsMs88(v){
+      if (typeof v === "number" && isFinite(v)) return v;
+      if (v && typeof v.toMillis === "function"){ try { return v.toMillis(); } catch (e) { return 0; } }
+      if (v && typeof v.seconds === "number") return v.seconds * 1000 + Math.floor((v.nanoseconds || 0) / 1000000);
+      if (v instanceof Date) return v.getTime();
+      return 0;
+    }
+    function reportStatusLabel88(st){
+      if (st === "actioned") return "Actioned";
+      if (st === "dismissed") return "Dismissed";
+      return "Open";
+    }
+    function syncMyReports88(){
+      var host = $("myReports88");
+      if (!host) return;
+      if (!S.user){ host.innerHTML = '<p class="prof-note" style="margin:0">Sign in to see your reports.</p>'; return; }
+      if (S.user.guest){ host.innerHTML = '<p class="prof-note" style="margin:0">Reports are for signed-in accounts — guests can\'t send reports, so there\'s nothing to show here.</p>'; return; }
+      if (!FB.ok){ host.innerHTML = '<p class="prof-note" style="margin:0">Offline — your reports couldn\'t load.</p>'; return; }
+      var myUid = S.user.uid;
+      host.innerHTML = '<p class="prof-note" style="margin:0">Loading…</p>';
+      FB.db.collection("reports").where("reporterUid", "==", myUid).limit(50).get().then(function(snap){
+        if (!S.user || S.user.uid !== myUid) return; /* account changed while loading — never show another account's reports */
+        var rows = snap.docs.map(function(d){ var x = d.data() || {}; x._id = d.id; return x; });
+        rows.sort(function(a, b){ return reportTsMs88(b.createdAt) - reportTsMs88(a.createdAt); }); /* client-side, newest first — no orderBy, so no composite index is needed */
+        if (!rows.length){ host.innerHTML = '<p class="prof-note" style="margin:0">You haven\'t reported anything yet — if you report something, it shows up here with what the owner did about it.</p>'; return; }
+        host.innerHTML = "";
+        rows.forEach(function(r){
+          var st = (r.status === "actioned" || r.status === "dismissed") ? r.status : "open";
+          var kind = String(r.targetKind || "thing");
+          var kindLabel = kind === "user" ? "Player" : kind === "game" ? "Game" : kind === "item" ? "Item" : kind === "forum-thread" ? "Forum thread" : kind === "forum-reply" ? "Forum reply" : "Report";
+          var ms = reportTsMs88(r.createdAt);
+          var row = document.createElement("div");
+          row.style.cssText = "border:1.5px solid var(--line);border-radius:10px;padding:.55rem .7rem";
+          var h = '<b>' + esc(kindLabel) + ': ' + esc(r.targetName || "something") + '</b> <span class="made-tag">' + reportStatusLabel88(st).toUpperCase() + '</span>';
+          if (ms) h += '<br><span style="color:var(--muted)">' + fmtAgo86(ms) + '</span>';
+          if (r.reason) h += '<br><span style="color:var(--muted)">Reason:</span> ' + esc(r.reason);
+          if (r.details) h += '<br>' + esc(r.details);
+          if (r.actionNote) h += '<br><span style="color:var(--muted)">Owner:</span> ' + esc(r.actionNote);
+          row.innerHTML = h;
+          host.appendChild(row);
+        });
+      }).catch(function(e){
+        if (!S.user || S.user.uid !== myUid) return;
+        if (typeof forumRulesRefusal87 === "function" && forumRulesRefusal87(e)) host.innerHTML = '<p class="prof-note" style="margin:0">Report history isn\'t online yet — the rules for it aren\'t published.</p>';
+        else host.innerHTML = '<p class="prof-note" style="margin:0">Couldn\'t load your reports (' + esc((e && e.code) || "error") + ') — check your connection and try again.</p>';
+      });
+    }
+    function syncParental88(){
+      var box = $("parentalBox88");
+      if (!box) return;
+      if (!S.user || S.user.guest){ box.hidden = true; return; }
+      box.hidden = false;
+      ensureShopFields(S.user);
+      var pe = $("setParentEmail88");
+      if (pe && document.activeElement !== pe) pe.value = S.user.parentEmail88 || "";
+      var on = S.user.restricted88 === true;
+      var hasPin = typeof S.user.parentPinHash88 === "string" && S.user.parentPinHash88 !== "";
+      var status = $("restrictedStatus88");
+      if (status) status.textContent = on ? "Restricted mode is ON — only friends can message this account, nobody can send it friend requests, and trading is off." : "Restricted mode is off.";
+      var pinSet = $("pinSet88"); if (pinSet) pinSet.hidden = hasPin; /* shown whenever this device has no PIN yet — including when restricted mode is already on (turned on on another device), so a parent can set a PIN here and manage it */
+      var pinOn = $("pinOn88"); if (pinOn) pinOn.hidden = !hasPin || on;
+      var onBtn = $("restrictedOnBtn88"); if (onBtn) onBtn.style.display = (on && hasPin) ? "none" : "flex";
+      var pinOff = $("pinOff88"); if (pinOff) pinOff.hidden = !on;
+      var pinChange = $("pinChange88"); if (pinChange) pinChange.hidden = !hasPin;
+      var m = $("setMsgFrom"); if (m) m.disabled = on;
+      var f = $("setFriendReqFrom"); if (f) f.disabled = on;
+    }
+    $("btnSaveParent88").addEventListener("click", function(){
+      var msg = $("setParentMsg88");
+      if (!S.user) return;
+      if (maintLock85()){ if (msg) msg.textContent = "Blox is under maintenance right now — try again in a bit."; return; }
+      var v = ($("setParentEmail88").value || "").trim();
+      if (!validEmail88(v)){ if (msg) msg.textContent = "That email doesn't look right — check it and try again."; return; }
+      S.user.parentEmail88 = v;
+      saveProfile();
+      if (msg) msg.textContent = "✅ Saved — the owner can use this address to reach a parent if something needs a grown-up.";
+    });
+    function applyRestrictedOn88(){
+      var msg = $("setRestrictedMsg88");
+      S.user.restrictedPrev88 = { msgFrom: S.user.msgFrom || "everyone", friendReqFrom: S.user.friendReqFrom || "everyone" };
+      S.user.msgFrom = "friends";
+      S.user.friendReqFrom = "nobody";
+      S.user.restricted88 = true;
+      saveProfile();
+      syncPrivacy70();
+      syncParental88();
+      if (document.getElementById("view-trading") && document.getElementById("view-trading").classList.contains("active")) show("home");
+      if (msg) msg.textContent = "✅ Restricted mode is on — only friends can message you, nobody can send you friend requests, and trading is off.";
+      toast("Restricted mode is on.");
+    }
+    $("btnRestrictedOn88").addEventListener("click", function(){
+      var msg = $("setRestrictedMsg88");
+      if (!S.user) return;
+      if (maintLock85()){ if (msg) msg.textContent = "Blox is under maintenance right now — try again in a bit."; return; }
+      ensureShopFields(S.user);
+      var wasOn88 = S.user.restricted88 === true;
+      var hasPin88 = typeof S.user.parentPinHash88 === "string" && S.user.parentPinHash88 !== "";
+      if (wasOn88 && hasPin88){ if (msg) msg.textContent = "Restricted mode is already on."; return; }
+      if (!wasOn88 && hasPin88){
+        var pin = ($("pinOnInput88").value || "").trim();
+        if (!/^\d{4}$/.test(pin)){ if (msg) msg.textContent = "Type the 4-digit parent PIN first."; return; }
+        pinHash88(pin, S.user.uid).then(function(h){
+          if (!h){ if (msg) msg.textContent = "This browser can't check the PIN right now — try again on this device."; return; }
+          if (h !== S.user.parentPinHash88){ if (msg) msg.textContent = "That PIN doesn't match — restricted mode stays off."; return; }
+          $("pinOnInput88").value = "";
+          applyRestrictedOn88();
+        });
+        return;
+      }
+      var p1 = ($("setPinNew88").value || "").trim();
+      var p2 = ($("setPinConfirm88").value || "").trim();
+      if (!/^\d{4}$/.test(p1)){ if (msg) msg.textContent = "The PIN has to be exactly 4 digits."; return; }
+      if (p1 !== p2){ if (msg) msg.textContent = "The two PINs don't match — type the same PIN twice."; return; }
+      pinHash88(p1, S.user.uid).then(function(h){
+        if (!h){ if (msg) msg.textContent = "This browser can't set a PIN right now — try again on this device."; return; }
+        S.user.parentPinHash88 = h;
+        storePinHash88(S.user.uid, h); /* device-local only — never the shared profile doc */
+        $("setPinNew88").value = ""; $("setPinConfirm88").value = "";
+        if (wasOn88){ /* restricted mode was turned on on another device and this device had no PIN yet: setting the PIN here must NOT re-snapshot the privacy settings (the current values are the restricted ones) or touch restricted88 — it only gives this device a PIN to manage the lock with */
+          syncParental88();
+          if (msg) msg.textContent = "✅ PIN set on this device — restricted mode is on.";
+          return;
+        }
+        applyRestrictedOn88();
+      });
+    });
+    $("btnRestrictedOff88").addEventListener("click", function(){
+      var msg = $("setRestrictedMsg88");
+      if (!S.user) return;
+      if (maintLock85()){ if (msg) msg.textContent = "Blox is under maintenance right now — try again in a bit."; return; }
+      ensureShopFields(S.user);
+      if (S.user.restricted88 !== true){ if (msg) msg.textContent = "Restricted mode is already off."; return; }
+      if (typeof S.user.parentPinHash88 !== "string" || S.user.parentPinHash88 === ""){ if (msg) msg.textContent = "There's no PIN on this device yet — set one above first, then you can turn restricted mode off here."; return; }
+      var pin = ($("pinOffInput88").value || "").trim();
+      if (!/^\d{4}$/.test(pin)){ if (msg) msg.textContent = "Type the 4-digit parent PIN first."; return; }
+      pinHash88(pin, S.user.uid).then(function(h){
+        if (!h){ if (msg) msg.textContent = "This browser can't check the PIN right now — try again on this device."; return; }
+        if (h !== S.user.parentPinHash88){ if (msg) msg.textContent = "That PIN doesn't match — restricted mode stays on, and nothing changed."; return; }
+        $("pinOffInput88").value = "";
+        var prev = (S.user.restrictedPrev88 && typeof S.user.restrictedPrev88 === "object") ? S.user.restrictedPrev88 : {};
+        S.user.msgFrom = (prev.msgFrom === "friends" || prev.msgFrom === "nobody") ? prev.msgFrom : "everyone";
+        S.user.friendReqFrom = prev.friendReqFrom === "nobody" ? "nobody" : "everyone";
+        S.user.restricted88 = false;
+        saveProfile();
+        syncPrivacy70();
+        syncParental88();
+        if (msg) msg.textContent = "✅ Restricted mode is off — your previous message and friend-request settings are back.";
+        toast("Restricted mode is off.");
+      });
+    });
+    $("btnPinChange88").addEventListener("click", function(){
+      var msg = $("setRestrictedMsg88");
+      if (!S.user) return;
+      if (maintLock85()){ if (msg) msg.textContent = "Blox is under maintenance right now — try again in a bit."; return; }
+      ensureShopFields(S.user);
+      if (typeof S.user.parentPinHash88 !== "string" || S.user.parentPinHash88 === ""){ if (msg) msg.textContent = "There's no PIN to change yet — set one by turning restricted mode on first."; return; }
+      var cur = ($("pinCur88").value || "").trim();
+      var p1 = ($("pinNew88").value || "").trim();
+      var p2 = ($("pinNewConfirm88").value || "").trim();
+      if (!/^\d{4}$/.test(cur)){ if (msg) msg.textContent = "Type the current 4-digit PIN first."; return; }
+      if (!/^\d{4}$/.test(p1)){ if (msg) msg.textContent = "The new PIN has to be exactly 4 digits."; return; }
+      if (p1 !== p2){ if (msg) msg.textContent = "The two new PINs don't match — type the same PIN twice."; return; }
+      pinHash88(cur, S.user.uid).then(function(h){
+        if (!h){ if (msg) msg.textContent = "This browser can't check the PIN right now — try again on this device."; return; }
+        if (h !== S.user.parentPinHash88){ if (msg) msg.textContent = "That current PIN doesn't match — the PIN wasn't changed."; return; }
+        pinHash88(p1, S.user.uid).then(function(nh){
+          if (!nh){ if (msg) msg.textContent = "This browser can't set a PIN right now — try again on this device."; return; }
+          S.user.parentPinHash88 = nh;
+          storePinHash88(S.user.uid, nh); /* device-local only — never the shared profile doc */
+          $("pinCur88").value = ""; $("pinNew88").value = ""; $("pinNewConfirm88").value = "";
+          saveProfile();
+          syncParental88();
+          if (msg) msg.textContent = "✅ PIN changed.";
+        });
+      });
+    });
     /* .73 W7 — Settings passkey section. Built in JS (no Settings-HTML edit):
        the section is inserted before the Change-password button the first
        time Settings opens, and rebuilt on every open. Lists this device's
@@ -17947,16 +18224,19 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
     }
     function removePasskey73(credId){
       if (!S.user || !Array.isArray(S.user.passkeys)) return;
+      if (typeof maintLock85 === "function" && maintLock85()){ toast("Blox is under maintenance right now — check back soon."); return; } /* .88 W2: passkey removal is a write — same maintenance gate as trade/buy */
       S.user.passkeys = S.user.passkeys.filter(function(p){ return !p || p.id !== credId; });
       var lock = passkeyLockGet73();
       if (lock && lock.credId === credId) passkeyLockClear73();
       saveProfileNow();
       syncPasskeySettings73();
+      if (typeof syncDevices78 === "function") syncDevices78(); /* .88 W2: the passkey-device list re-renders with the removal */
       toast("Passkey removed.");
     }
     $("btnSaveBio").addEventListener("click", function(){
       if (!S.user) return;
       var v = ($("setBio").value || "").trim().slice(0, 140);
+      v = filterChat78(v); /* .88 W8: bio — mask before store, same filter as chat (§11) */
       S.user.bio = v;
       saveProfile();
       $("setBioMsg").textContent = "✅ Bio saved — it shows on your profile.";
@@ -18141,6 +18421,194 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       var rm = $("btnReduceMotion78"); if (rm) rm.textContent = es78 ? ("🎞️ Reducir movimiento: " + ((u && u.reduceMotion78) ? "Sí" : "No")) : ("🎞️ Reduce motion: " + ((u && u.reduceMotion78) ? "On" : "Off"));
       var hc = $("btnHighContrast78"); if (hc) hc.textContent = es78 ? ("◐ Texto de alto contraste: " + ((u && u.highContrast78) ? "Sí" : "No")) : ("◐ High-contrast text: " + ((u && u.highContrast78) ? "On" : "Off"));
     }
+    /* ================= .88 W1+W2: LOGIN HISTORY + ACTIVE SESSIONS =================
+       W1: one loginHistory88 doc per device per day, written from loginAs
+       (throttled to one write per device per hour). W2: the sessions88 map
+       on the profile doc — the real session list, with soft revoke.
+       No new notification type, no new relative-time helper (fmtAgo86),
+       no second device id (passkeyDeviceId73). */
+    function deviceLabel88(){
+      var ua = "";
+      try { ua = navigator.userAgent || ""; } catch(e){}
+      var os = "Other";
+      if (/iPhone/i.test(ua)) os = "iPhone";
+      else if (/iPad/i.test(ua)) os = "iPad";
+      else if (/Android/i.test(ua)) os = "Android";
+      else if (/Windows/i.test(ua)) os = "Windows";
+      else if (/CrOS/i.test(ua)) os = "ChromeOS";
+      else if (/Macintosh/i.test(ua) && typeof navigator.maxTouchPoints === "number" && navigator.maxTouchPoints > 1) os = "iPad";
+      else if (/Macintosh|Mac OS X/i.test(ua)) os = "Mac";
+      else if (/Linux/i.test(ua)) os = "Linux";
+      var br = "Other";
+      if (/Edg\//i.test(ua)) br = "Edge";
+      else if (/Firefox\//i.test(ua)) br = "Firefox";
+      else if (/Chrome\//i.test(ua)) br = "Chrome";
+      else if (/Safari\//i.test(ua)) br = "Safari";
+      return (os + " · " + br).slice(0, 80);
+    }
+    function loginProvider88(){
+      try {
+        var cu = (typeof FB !== "undefined" && FB.ok && FB.auth) ? FB.auth.currentUser : null;
+        var provs = cu ? cu.providerData.map(function(p){ return p.providerId; }) : [];
+        if (provs.indexOf("google.com") >= 0) return "google";
+      } catch(e){}
+      return "password";
+    }
+    function pruneSessions88(map){
+      var out = {};
+      if (!map || typeof map !== "object") return out;
+      var live = [], revoked = [];
+      Object.keys(map).forEach(function(k){
+        var s = map[k];
+        if (!s || typeof s !== "object") return;
+        out[k] = { label: typeof s.label === "string" && s.label ? s.label.slice(0, 80) : "Unknown device",
+          firstSeenAtMs: typeof s.firstSeenAtMs === "number" ? s.firstSeenAtMs : 0,
+          lastSeenAtMs: typeof s.lastSeenAtMs === "number" ? s.lastSeenAtMs : 0,
+          revoked: !!s.revoked, revokedAtMs: typeof s.revokedAtMs === "number" ? s.revokedAtMs : 0 };
+        if (out[k].revoked) revoked.push(k); else live.push(k);
+      });
+      live.sort(function(a, b){ return (out[b].lastSeenAtMs || 0) - (out[a].lastSeenAtMs || 0); });
+      var kept = {};
+      revoked.forEach(function(k){ kept[k] = out[k]; });
+      live.slice(0, 10).forEach(function(k){ kept[k] = out[k]; });
+      return kept;
+    }
+    function recordLogin88(u){
+      if (!u || u.guest) return;
+      if (typeof PROFILE_FROM_CACHE !== "undefined" && PROFILE_FROM_CACHE) return;
+      if (typeof FB === "undefined" || !FB.ok) return;
+      if (typeof maintLock85 === "function" && maintLock85()) return;
+      var deviceId = passkeyDeviceId73();
+      var now = Date.now();
+      var last = null;
+      try { last = JSON.parse(localStorage.getItem("blox88-last-login-rec") || "null"); } catch(e){}
+      if (last && last.deviceId === deviceId && (now - (last.atMs || 0)) < 3600000) return;
+      try { localStorage.setItem("blox88-last-login-rec", JSON.stringify({ deviceId: deviceId, atMs: now })); } catch(e){}
+      if (!u.sessions88 || typeof u.sessions88 !== "object") u.sessions88 = {};
+      var prev = u.sessions88[deviceId] || {};
+      u.sessions88[deviceId] = { label: deviceLabel88(), firstSeenAtMs: (typeof prev.firstSeenAtMs === "number" && prev.firstSeenAtMs > 0) ? prev.firstSeenAtMs : now, lastSeenAtMs: now, revoked: !!prev.revoked, revokedAtMs: prev.revokedAtMs || 0 };
+      u.sessions88 = pruneSessions88(u.sessions88);
+      try { saveProfileNow(); } catch(e){}
+      var day = new Date(now).toISOString().slice(0, 10);
+      try {
+        FB.db.collection("loginHistory88").doc(u.uid + "_" + deviceId + "_" + day).set({ uid: u.uid, deviceId: deviceId, day: day, label: deviceLabel88(), provider: loginProvider88(), signIns: fbInc(1), firstSeenAtMs: now, lastSeenAtMs: now }, { merge: true }).catch(function(){});
+      } catch(e){}
+    }
+    function checkRevokedSession88(u){
+      if (!u || u.guest) return false;
+      var s = null;
+      try { s = (u.sessions88 || {})[passkeyDeviceId73()]; } catch(e){}
+      if (!s || !s.revoked) return false;
+      try { if (FB.ok) FB.auth.signOut().catch(function(){}); } catch(e){}
+      try { toast("This device's session was revoked — sign in again to continue."); } catch(e){}
+      try { show("auth"); } catch(e){}
+      return true;
+    }
+    function syncLoginHistory88(){
+      var host = $("setLoginHistory88"); if (!host) return;
+      if (!S.user){ host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">Sign in to see your login history.</p>'; return; }
+      if (S.user.guest){ host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">Login history is for signed-in accounts — guests save on this device only, so there is nothing to list.</p>'; return; }
+      if (!FB.ok){ host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">Login history isn\'t available offline — check your connection and try again.</p>'; return; }
+      host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">Loading…</p>';
+      FB.db.collection("loginHistory88").where("uid", "==", S.user.uid).limit(100).get().then(function(snap){
+        var rows = [];
+        if (snap.forEach) snap.forEach(function(d){ var x = d.data() || {}; x._id = d.id; rows.push(x); });
+        else (snap.docs || []).forEach(function(d){ var x = d.data() || {}; x._id = d.id; rows.push(x); });
+        rows.sort(function(a, b){ return (b.lastSeenAtMs || 0) - (a.lastSeenAtMs || 0); });
+        if (!rows.length){ host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">No sign-ins recorded yet — the next sign-in shows up here.</p>'; return; }
+        var html = '<p class="prof-note" style="margin:0;text-align:left">Blox records the device and the day, never your IP address or location.</p>';
+        rows.forEach(function(r){
+          var prov = r.provider === "google" ? "Google" : "Email & password";
+          var n = (typeof r.signIns === "number" && r.signIns > 0) ? r.signIns : 1;
+          html += '<div class="friend-row"><span style="font-size:1.2rem" aria-hidden="true">🕘</span><span class="fname">' + esc(r.label || "Unknown device") + '</span>' +
+            '<span class="online-txt">' + esc(prov) + ' · ' + esc(r.day || "") + ' · ' + n + (n === 1 ? ' sign-in' : ' sign-ins') + '<br>first seen ' + esc(fmtAgo86(r.firstSeenAtMs)) + ' · last seen ' + esc(fmtAgo86(r.lastSeenAtMs)) + '</span></div>';
+        });
+        host.innerHTML = html;
+      }).catch(function(){
+        host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">Login history isn\'t online yet — the rules for it aren\'t published.</p>';
+      });
+    }
+    function syncSessions88(){
+      var host = $("setSessions88"); if (!host) return;
+      host.innerHTML = "";
+      if (!S.user){ host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">Sign in to see your sessions.</p>'; return; }
+      if (S.user.guest){ host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">Sessions are for signed-in accounts — guests save on this device only, so there are no sessions to list.</p>'; return; }
+      var map = (S.user.sessions88 && typeof S.user.sessions88 === "object") ? S.user.sessions88 : {};
+      var ids = Object.keys(map).filter(function(k){ return map[k] && typeof map[k] === "object"; });
+      var note = document.createElement("p");
+      note.className = "prof-note";
+      note.style.textAlign = "left";
+      note.textContent = "Revoking ends the session the next time that device opens Blox. It can't force-sign-out a device that is already open, and a modified Blox client could ignore it — only Firebase's own server revoke (which Blox doesn't have) can do that. " + (loginProvider88() === "google" ? "This account signs in with Google only, so there is no Blox password to change — revoking below, or signing out on that device, is how its session ends." : "Changing your password also ends email-password sessions.");
+      host.appendChild(note);
+      if (!ids.length){
+        var empty = document.createElement("p");
+        empty.className = "prof-note";
+        empty.style.textAlign = "left";
+        empty.textContent = "No sessions recorded yet — the next sign-in on a device adds it here.";
+        host.appendChild(empty);
+        return;
+      }
+      var myId = passkeyDeviceId73();
+      ids.sort(function(a, b){ return ((map[b] || {}).lastSeenAtMs || 0) - ((map[a] || {}).lastSeenAtMs || 0); });
+      ids.forEach(function(id){
+        var s = map[id];
+        var row = document.createElement("div");
+        row.className = "friend-row";
+        var tag = (id === myId) ? " · this device — use Sign out above for this device." : "";
+        var rev = s.revoked ? " · revoked " + fmtAgo86(s.revokedAtMs) + " — only an Admin can clear this (Admin user row)." : "";
+        row.innerHTML = '<span style="font-size:1.2rem" aria-hidden="true">📱</span><span class="fname">' + esc(s.label || "Unknown device") + '</span>' +
+          '<span class="online-txt">first seen ' + esc(fmtAgo86(s.firstSeenAtMs)) + ' · last seen ' + esc(fmtAgo86(s.lastSeenAtMs)) + esc(tag) + esc(rev) + '</span>';
+        if (id !== myId && !s.revoked){
+          var rb = document.createElement("button");
+          rb.type = "button";
+          rb.className = "btn sm";
+          rb.textContent = "Revoke";
+          rb.addEventListener("click", function(){
+            confirmAction("Revoke this session?",
+              "That device will be signed out the next time it opens Blox. It can't force-sign-out a device that is already open.",
+              "Revoke", function(){ revokeSession88(id); });
+          });
+          row.appendChild(rb);
+        }
+        host.appendChild(row);
+      });
+      var allBtn = document.createElement("button");
+      allBtn.type = "button";
+      allBtn.className = "btn sm";
+      allBtn.textContent = "Sign out of all other sessions";
+      allBtn.addEventListener("click", function(){
+        confirmAction("Sign out of all other sessions?",
+          "Every other device on this account will be signed out the next time it opens Blox. This device stays signed in.",
+          "Sign out others", function(){ revokeAllOtherSessions88(); });
+      });
+      host.appendChild(allBtn);
+    }
+    function revokeSession88(deviceId){
+      if (!S.user || S.user.guest) return;
+      if (typeof maintLock85 === "function" && maintLock85()){ toast("Blox is under maintenance right now — check back soon."); return; }
+      if (!S.user.sessions88 || !S.user.sessions88[deviceId]) return;
+      S.user.sessions88[deviceId].revoked = true;
+      S.user.sessions88[deviceId].revokedAtMs = Date.now();
+      saveProfile();
+      syncSessions88();
+      toast("Session revoked — that device will be signed out the next time it opens Blox.");
+    }
+    function revokeAllOtherSessions88(){
+      if (!S.user || S.user.guest) return;
+      if (typeof maintLock85 === "function" && maintLock85()){ toast("Blox is under maintenance right now — check back soon."); return; }
+      var myId = passkeyDeviceId73();
+      var now = Date.now(), n = 0;
+      Object.keys(S.user.sessions88 || {}).forEach(function(id){
+        if (id !== myId && S.user.sessions88[id] && !S.user.sessions88[id].revoked){
+          S.user.sessions88[id].revoked = true;
+          S.user.sessions88[id].revokedAtMs = now;
+          n++;
+        }
+      });
+      saveProfile();
+      syncSessions88();
+      toast(n ? ("Signed out of " + n + " other session" + (n === 1 ? "" : "s") + " — each ends the next time that device opens Blox.") : "No other sessions to sign out of.");
+    }
     /* .78 §14: connected devices = the account's passkey devices — the
        closest thing to a device list that exists on free Spark, labelled
        exactly that way in the Settings HTML above. */
@@ -18158,14 +18626,33 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
         var when = p.created ? new Date(p.created).toLocaleDateString() : "an unknown date";
         row.innerHTML = '<span style="font-size:1.2rem" aria-hidden="true">🔑</span><span class="fname">' + esc(p.label || "Passkey") + '</span>' +
           '<span class="online-txt">added ' + esc(when) + ((p.deviceId && p.deviceId === myId) ? " · this device" : "") + '</span>';
+        var rmBtn = document.createElement("button"); /* .88 W2: per-passkey Remove — the one REAL revoke in this round */
+        rmBtn.type = "button";
+        rmBtn.className = "btn sm";
+        rmBtn.textContent = "Remove";
+        rmBtn.addEventListener("click", function(){
+          confirmAction("Remove this passkey?",
+            "That device will stop being able to unlock Blox with Face ID / Touch ID — removing a passkey ends that device's biometric gate for Blox. Your password and Google sign-in still work.",
+            "Remove", function(){ removePasskey73(p.id); });
+        });
+        row.appendChild(rmBtn);
         host.appendChild(row);
       });
+      var gateNote = document.createElement("p"); /* .88 W2: removal genuinely ends the biometric gate — passkeyLockBlocks73 reads profile.passkeys */
+      gateNote.className = "prof-note";
+      gateNote.style.textAlign = "left";
+      gateNote.textContent = "Removing a passkey ends that device's Face ID / Touch ID gate — the passkey gate reads your passkeys, so a removed passkey can never unlock Blox again. Your password and Google sign-in still work.";
+      host.appendChild(gateNote);
     }
-    /* .78 §14: session management — the CURRENT session only, honestly.
-       Listing or revoking other sessions needs the Admin SDK (a server);
-       Blox has none, so there is deliberately no list of other sessions
-       here — just this session's facts, Sign out, and the note in the HTML
-       flow below this box explaining how other sessions actually end. */
+    /* .88 W2: session management — this session's facts + the session list
+       below (syncSessions88, built from the devices that have signed in
+       on this account — the W1 login records + the sessions88 map on the
+       profile doc). Revoking is SOFT: it ends the session the next time
+       that device opens Blox; it cannot force-sign-out a device that is
+       already open, and a modified client could ignore it — only
+       Firebase's own server revoke (which Blox doesn't have on free Spark)
+       can do that. There is still no "sign out everywhere" — that needs
+       the Admin SDK. */
     function syncSession78(){
       var host = $("setSession78"); if (!host) return;
       if (!S.user){ host.innerHTML = ""; return; }
@@ -18184,7 +18671,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
         (S.user.guest ? ' (guest)' : (S.user.email ? ' · ' + esc(S.user.email) : '')) +
         '<br>Sign-in method: <b>' + esc(method) + '</b></p>' +
         '<div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn sm" id="setSignOut78" type="button">🚪 Sign out</button></div>' +
-        '<p style="text-align:left">Blox can\'t show or end your other sessions — that needs an admin server, and Blox doesn\'t have one, so there\'s no made-up session list here. A session on another device can only be ended on that device (sign out there), or by changing your password above.</p>';
+        '<p style="text-align:left">Your other devices are listed below, under “Your sessions” — the devices that have signed in on this account. Revoking one ends its session the next time that device opens Blox; it can\'t force-sign-out a device that is already open. A session on another device can also be ended on that device (sign out there)' + (method === "Google" ? ". This account signs in with Google only, so there is no Blox password to change — revoking below, or signing out on that device, is how its session ends." : ", or by changing your password above.") + '</p>';
       var so = $("setSignOut78");
       if (so) so.addEventListener("click", function(){ closeSettings(); $("btnLogout").click(); });
     }
@@ -18203,6 +18690,8 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       syncA11yBtns78();
       syncDevices78();
       syncSession78();
+      syncLoginHistory88(); /* .88 W1: login history box */
+      syncSessions88(); /* .88 W2: sessions list */
     }
     (function(){
       var seg = $("langSeg78"); if (!seg) return;
@@ -18325,6 +18814,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       $("delUserEcho").textContent = "“" + S.user.name + "”";
       $("delStep1").hidden = false;
       $("delStep2").hidden = true;
+      $("delStep3").hidden = true; /* .88 W9: the failure screen resets with the rest */
       $("delReauth").hidden = true;
       $("btnDelFinal").disabled = false;
       var cu = FB.auth.currentUser;
@@ -18350,65 +18840,299 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       $("delStep2").hidden = true;
       $("delStep1").hidden = false;
     });
+    /* .88 W9: the failure screen's Close button only hides the modal — the
+       sign-out + auth view already happened in finishAccountDeletion. */
+    $("delFailClose").addEventListener("click", closeDeleteModal);
+    /* ================= .88 W9 HONEST ACCOUNT DELETION =================
+       Every category is its own job and reports {category, ok,
+       failedCount} — a denied or failed sub-delete is REPORTED to the
+       finish screen, never swallowed (the old push() caught everything
+       and Promise.all resolved regardless, so the success toast fired
+       even when nothing was deleted). Category keys are internal;
+       DEL_CAT88 holds the names the finish screen shows. A failed query
+       reports the whole category as failed with failedCount 0 (the count
+       is unknown). The profile doc is deleted LAST, after every other
+       category has settled. No new Firestore collection, no new
+       relative-time helper, no bare alert()/confirm(). */
+    var DEL_CAT88 = {
+      places: "games", createdItems: "created items", friends: "friends",
+      friendRequests: "friend requests", chats: "chats", profile: "profile",
+      jamEntries: "game jam entries", jamVotes: "jam votes",
+      forumThreads: "forum threads", forumReplies: "forum replies",
+      verifApp: "verification application", gameReviews: "game reviews",
+      itemRatings: "item ratings", itemComments: "item comments",
+      devListings: "dev listings", notifications: "notifications",
+      reportsFiled: "reports you filed", parties: "parties",
+      communities: "communities", loginHistory: "login history"
+    };
+    function delOk88(p){ return Promise.resolve(p).then(function(){ return true; }, function(){ return false; }); }
+    function delReport88(category, flags){
+      var failed = 0;
+      (flags || []).forEach(function(f){ if (!f) failed++; });
+      return { category: category, ok: failed === 0, failedCount: failed };
+    }
+    function delFailed88(category){ return { category: category, ok: false, failedCount: 0 }; }
+    /* Delete every doc a where() query returns; a denied doc counts as a
+       failure, it never throws the job away. */
+    function delWhere88(collection, field, op, val, category){
+      return FB.db.collection(collection).where(field, op, val).get().then(function(snap){
+        var dels = [];
+        snap.docs.forEach(function(d){ dels.push(delOk88(d.ref.delete())); });
+        return Promise.all(dels).then(function(flags){ return delReport88(category, flags); });
+      }, function(){ return delFailed88(category); });
+    }
+    /* Same as delWhere88 over a collectionGroup (jam entries, own forum
+       replies anywhere). No composite index needed for a single-field
+       equality filter. */
+    function delGroup88(coll, field, op, val, category){
+      return FB.db.collectionGroup(coll).where(field, op, val).get().then(function(snap){
+        var dels = [];
+        snap.docs.forEach(function(d){ dels.push(delOk88(d.ref.delete())); });
+        return Promise.all(dels).then(function(flags){ return delReport88(category, flags); });
+      }, function(){ return delFailed88(category); });
+    }
+    /* One forum thread: its replies first, in 500-doc batches (the same
+       cap language as the .87 Admin thread delete, admDeleteThreadById87),
+       repeat until empty — then the thread doc. A pass that deletes
+       nothing stops the loop: the docs left behind are ones the rules
+       won't let this account delete (replies other people left in my
+       thread — reply delete is author-only — so they orphan under the
+       deleted thread and vanish from the UI with it; they are NOT my
+       data, so they don't fail the category). A failed replies READ
+       stops here instead: the thread stays and the category fails. */
+    function delForumThread88(threadRef){
+      function pass(){
+        return threadRef.collection("replies").limit(500).get().then(function(snap){
+          if (!snap.docs.length) return { empty: true };
+          var batch = FB.db.batch();
+          snap.docs.forEach(function(d){ batch.delete(d.ref); });
+          return batch.commit().then(function(){ return { deleted: snap.docs.length }; }, function(){ return { blocked: true }; });
+        }, function(){ return { readFailed: true }; });
+      }
+      function drain(){
+        return pass().then(function(r){
+          if (r.readFailed) return false;
+          if (r.empty || r.blocked) return delOk88(threadRef.delete());
+          return drain();
+        });
+      }
+      return drain();
+    }
     function deleteAccountData(uid){
       var db = FB.db;
       var jobs = [];
-      function push(p){ jobs.push(Promise.resolve(p).catch(function(){})); }
-      /* my places (published and unpublished) */
-      (S.user.places || []).forEach(function(p){ if (p && p.id) push(db.collection("places").doc(p.id).delete()); });
+      /* my places (published and unpublished) + the defensive ownerUid
+         query, which catches stragglers not in S.user.places (another
+         device, a stale local copy). One category, deduped by id. */
+      jobs.push((function(){
+        var ids = {};
+        (S.user.places || []).forEach(function(p){ if (p && p.id) ids[p.id] = true; });
+        return db.collection("places").where("ownerUid", "==", uid).get().then(function(snap){
+          snap.docs.forEach(function(d){ ids[d.id] = true; });
+          var dels = Object.keys(ids).map(function(id){ return delOk88(db.collection("places").doc(id).delete()); });
+          return Promise.all(dels).then(function(flags){ return delReport88("places", flags); });
+        }, function(){ return delFailed88("places"); });
+      })());
       /* items I created for the Shop */
-      push(db.collection("createdItems").where("creatorUid", "==", uid).get().then(function(snap){
-        var inner = [];
-        snap.docs.forEach(function(d){ inner.push(d.ref.delete().catch(function(){})); });
-        return Promise.all(inner);
-      }));
+      jobs.push(delWhere88("createdItems", "creatorUid", "==", uid, "createdItems"));
       /* my friends list, plus the reverse record on each friend's side */
-      push(db.collection("friends").doc(uid).collection("list").get().then(function(snap){
+      jobs.push(db.collection("friends").doc(uid).collection("list").get().then(function(snap){
         var inner = [];
         snap.docs.forEach(function(d){
           var fid = (d.data() && d.data().friendUid) || d.id;
-          inner.push(d.ref.delete().catch(function(){}));
-          if (!isBotUid(fid)) inner.push(db.collection("friends").doc(fid).collection("list").doc(uid).delete().catch(function(){}));
+          inner.push(delOk88(d.ref.delete()));
+          if (!isBotUid(fid)) inner.push(delOk88(db.collection("friends").doc(fid).collection("list").doc(uid).delete()));
         });
-        return Promise.all(inner);
+        return Promise.all(inner).then(function(flags){ return delReport88("friends", flags); });
+      }, function(){ return delFailed88("friends"); }));
+      /* friend requests I sent and requests sent to me. NOTE: the .87
+         rules only let the SENDER delete a PENDING request, so received
+         and non-pending requests are denied until the .88 draft carves
+         that out — they land in the failure report, they are not skipped. */
+      jobs.push(Promise.all([
+        delWhere88("friendRequests", "fromUid", "==", uid, "friendRequests"),
+        delWhere88("friendRequests", "toUid", "==", uid, "friendRequests")
+      ]).then(function(rs){
+        return { category: "friendRequests", ok: rs[0].ok && rs[1].ok, failedCount: rs[0].failedCount + rs[1].failedCount };
       }));
-      /* friend requests I sent and requests sent to me */
-      ["fromUid","toUid"].forEach(function(field){
-        push(db.collection("friendRequests").where(field, "==", uid).get().then(function(snap){
-          var inner = [];
-          snap.docs.forEach(function(d){ inner.push(d.ref.delete().catch(function(){})); });
-          return Promise.all(inner);
-        }));
-      });
-      /* chats I take part in: their messages, then the chat doc itself */
-      push(db.collection("chats").where("participants", "array-contains", uid).get().then(function(snap){
+      /* chats I take part in: their messages, then the chat doc itself.
+         NOTE: chats + chat messages are delete: false under
+         firestore-87.rules, so this job reports failed until the rules
+         allow a participant delete — the old code swallowed that. */
+      jobs.push(db.collection("chats").where("participants", "array-contains", uid).get().then(function(snap){
         var inner = [];
         snap.docs.forEach(function(d){
           inner.push(d.ref.collection("messages").get().then(function(ms){
             var mi = [];
-            ms.docs.forEach(function(m){ mi.push(m.ref.delete().catch(function(){})); });
+            ms.docs.forEach(function(m){ mi.push(delOk88(m.ref.delete())); });
             return Promise.all(mi);
-          }).catch(function(){}).then(function(){ return d.ref.delete().catch(function(){}); }));
+          }, function(){ return [false]; }).then(function(mflags){
+            return delOk88(d.ref.delete()).then(function(chatOk){ return mflags.concat([chatOk]); });
+          }));
         });
-        return Promise.all(inner);
+        return Promise.all(inner).then(function(groups){
+          var flags = [];
+          groups.forEach(function(g){ flags = flags.concat(g); });
+          return delReport88("chats", flags);
+        });
+      }, function(){ return delFailed88("chats"); }));
+      /* my game jam entries (collectionGroup across all jams) */
+      jobs.push(delGroup88("entries", "authorUid", "==", uid, "jamEntries"));
+      /* my jam ballots */
+      jobs.push(delWhere88("jamVotes87", "uid", "==", uid, "jamVotes"));
+      /* my forum threads + their replies, then my own replies in other
+         people's threads. NOTE: the .87 rules check resource.data.uid
+         while the page stores authorUid/authorName, so thread + reply
+         deletes are denied until the .88 draft reconciles the field —
+         that lands in the failure report. The parent thread's replyCount
+         is NOT decremented for my replies elsewhere: the thread update
+         rule only allows replyCount +1 for non-owners, so the count on
+         those threads stays stale by the replies removed — the same
+         documented-aggregate class as the rating totals below. */
+      jobs.push(db.collection("forumThreads87").where("authorUid", "==", uid).get().then(function(snap){
+        var perThread = [];
+        snap.docs.forEach(function(d){ perThread.push(delForumThread88(d.ref)); });
+        return Promise.all(perThread).then(function(flags){ return delReport88("forumThreads", flags); });
+      }, function(){ return delFailed88("forumThreads"); }));
+      jobs.push(delGroup88("replies", "authorUid", "==", uid, "forumReplies"));
+      /* my verification application (one doc, id IS the uid). Delete is
+         false under firestore-87.rules — needs the .88 draft carve-out
+         (R4); denied until then, and the failure report says so. */
+      jobs.push(delOk88(db.collection("verifApps87").doc(uid).delete()).then(function(ok){
+        return { category: "verifApp", ok: ok, failedCount: ok ? 0 : 1 };
       }));
-      /* my profile, last */
-      push(db.collection("profiles").doc(uid).delete());
-      return Promise.all(jobs);
+      /* my game reviews. ratingTotals/{gid} are NOT adjusted — aggregates
+         keep deleted ratings' stars; documented, same as .78. */
+      jobs.push(delWhere88("gameReviews86", "uid", "==", uid, "gameReviews"));
+      /* my item ratings (itemRatingTotals likewise untouched) */
+      jobs.push(delWhere88("itemRatings", "uid", "==", uid, "itemRatings"));
+      /* my item comments */
+      jobs.push(delWhere88("itemComments", "uid", "==", uid, "itemComments"));
+      /* my dev marketplace listings */
+      jobs.push(delWhere88("devListings", "sellerUid", "==", uid, "devListings"));
+      /* my notifications. Delete is false under firestore-87.rules —
+         needs the .88 draft carve-out (R5); denied until then. */
+      jobs.push(delWhere88("notifications", "uid", "==", uid, "notifications"));
+      /* reports I filed. Delete is owner-only under firestore-87.rules —
+         needs the .88 draft carve-out (R1); denied until then. Reports
+         ABOUT me (targetUid == uid) STAY — they are moderation records
+         about content, owned by the process, not my data. */
+      jobs.push(delWhere88("reports", "reporterUid", "==", uid, "reportsFiled"));
+      /* parties I'm in: leave through the same member-branch the Leave
+         button uses (drop only myself from memberUids + readyUids; the
+         host hands over first, exactly like leaveParty78). Sole member:
+         delete the party doc instead — allowed only for the host, so a
+         sole member who somehow isn't the host falls back to the leave
+         update and the empty party is left for the last-member-out
+         cleanup. Lobby chat (parties/{id}/messages) can't be deleted —
+         its rules are delete: false — so a deleted party's lobby
+         messages orphan underneath it. */
+      jobs.push(db.collection("parties").where("memberUids", "array-contains", uid).get().then(function(snap){
+        var perParty = [];
+        snap.docs.forEach(function(d){
+          var p = d.data() || {};
+          var members = (p.memberUids || []).filter(function(u){ return u !== uid; });
+          var ref = d.ref;
+          var leave = function(){
+            var upd = { memberUids: members, readyUids: (p.readyUids || []).filter(function(u){ return u !== uid; }) };
+            if (p.hostUid === uid && members.length){
+              upd.hostUid = members[0];
+              upd.hostName = profileName78(members[0], null);
+              upd.status = "open"; upd.serverId = null; upd.gameId = null; upd.gameName = null;
+            }
+            return delOk88(ref.update(upd));
+          };
+          if (!members.length) perParty.push(delOk88(ref.delete()).then(function(ok){ return ok ? true : leave(); }));
+          else perParty.push(leave());
+        });
+        return Promise.all(perParty).then(function(flags){ return delReport88("parties", flags); });
+      }, function(){ return delFailed88("parties"); }));
+      /* communities I'm in: leave through the same saveCommunity write
+         the Leave button uses (members + admins minus me, memberUids
+         re-derived) — the rules' Leave branch allows exactly that for a
+         plain member, so this succeeds where the rules allow it and the
+         failure report names the group otherwise. A community I OWN is
+         left the same way (the owner branch allows the write) — it stays
+         up, ownerless, for its other members; deleting a group I'm
+         leaving is NOT part of account deletion. This returns the write
+         promise (unlike leaveCommunity, which swallows a failure in a
+         toast) so the job can report it. Pre-fix docs without memberUids
+         never match the query, so the loaded cache is swept too. */
+      jobs.push(db.collection("communities").where("memberUids", "array-contains", uid).get().then(function(snap){
+        var leaves = [];
+        var handled = {};
+        function leaveOne(id, c){
+          if (handled[id]) return;
+          handled[id] = true;
+          var next = Object.assign({}, c, {
+            members: (c.members || []).filter(function(m){ return m.uid !== uid; }),
+            admins: (c.admins || []).filter(function(u){ return u !== uid; })
+          });
+          leaves.push(delOk88(db.collection("communities").doc(id).set(commDocData(next), { merge: true })));
+        }
+        snap.docs.forEach(function(d){ var c = d.data() || {}; c.id = d.id; leaveOne(d.id, c); });
+        try {
+          Object.keys(COMM_FIRE || {}).forEach(function(id){ var c = COMM_FIRE[id]; if (c && commIAmIn(c)) leaveOne(id, c); });
+          (COMM_LOCAL || []).forEach(function(c){ if (c && c.id && commIAmIn(c)) leaveOne(c.id, c); });
+        } catch (e) {}
+        return Promise.all(leaves).then(function(flags){ return delReport88("communities", flags); });
+      }, function(){ return delFailed88("communities"); }));
+      /* my login history (W1's collection dies with the account). No
+         rule exists for it under firestore-87.rules, so the query is
+         denied until the .88 draft adds one — that lands in the failure
+         report until then. */
+      jobs.push(delWhere88("loginHistory88", "uid", "==", uid, "loginHistory"));
+      /* my profile, LAST, after every other category has settled — so
+         nothing can rewrite it mid-delete (detachListeners already ran
+         in the button handler, and sessions88 + profile fields die with
+         this doc). NOTE: profile delete is false under
+         firestore-87.rules, so this reports failed until the .88 draft
+         allows a self-delete. adminLogs are NOT deleted — the owner's
+         audit trail stays; deleting my own log entries would erase the
+         moderation record. */
+      return Promise.all(jobs).then(function(results){
+        return delOk88(db.collection("profiles").doc(uid).delete()).then(function(ok){
+          results.push({ category: "profile", ok: ok, failedCount: ok ? 0 : 1 });
+          return results;
+        });
+      });
     }
-    function finishAccountDeletion(){
+    function finishAccountDeletion(results){
       try { if (FB.ok) FB.auth.signOut().catch(function(){}); } catch(e){}
       detachListeners();
       S.user = null; S.browsing = false;
-      closeDeleteModal();
+      var failed = (results || []).filter(function(r){ return r && !r.ok; });
+      if (!failed.length){
+        closeDeleteModal();
+        syncTopBar();
+        show("auth");
+        toast("Your account was deleted.");
+        return;
+      }
+      /* Some categories couldn't be deleted (usually the rules — see the
+         notes in deleteAccountData). The sign-in is still removed, but
+         the unconditional toast does NOT fire: the modal stays open on
+         the failure step so the user sees exactly what still needs the
+         owner (BLOX) to finish. Auth deletion already happened before
+         this runs. */
+      var seen = {};
+      var names = [];
+      failed.forEach(function(r){
+        if (seen[r.category]) return;
+        seen[r.category] = true;
+        names.push(DEL_CAT88[r.category] || r.category);
+      });
+      $("delStep1").hidden = true;
+      $("delStep2").hidden = true;
+      $("delFailList").textContent = "Some of your data couldn't be deleted: " + names.join(", ") + ". Your sign-in was still removed — ask the owner (BLOX) to finish the cleanup.";
+      $("delStep3").hidden = false;
       syncTopBar();
       show("auth");
-      toast("Your account was deleted.");
     }
-    function deleteAuthAccount(){
+    function deleteAuthAccount(results){
       var cu = FB.ok ? FB.auth.currentUser : null;
-      if (!cu){ finishAccountDeletion(); return; }
-      cu.delete().then(function(){ finishAccountDeletion(); }).catch(function(e){
+      if (!cu){ finishAccountDeletion(results); return; }
+      cu.delete().then(function(){ finishAccountDeletion(results); }).catch(function(e){
         if (e && e.code === "auth/requires-recent-login"){
           $("delMsg2").textContent = "For safety, Firebase needs you to sign in again first — verify below, then tap “Delete my account for good” again.";
           $("delReauth").hidden = false;
@@ -18445,7 +19169,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       if (P) leavePlay();
       closeMessages();
       detachListeners(); /* stop autosave/heartbeat so nothing rewrites the profile mid-delete */
-      deleteAccountData(uid).then(function(){ deleteAuthAccount(); });
+      deleteAccountData(uid).then(function(results){ deleteAuthAccount(results); });
     });
     function loginAs(u){
       ensureShopFields(u);
@@ -18455,6 +19179,13 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       seedCustomItems();
       /* .52: deleted — starting the fake bot buyer at sign-in (startBotBuyer is a stub now, O16). */
       S.user = u;
+      /* .88 W2: a revoked session ends at sign-in — the device is signed
+         out before anything else runs. */
+      if (checkRevokedSession88(u)) return;
+      /* .88 W1+W2: throttled login record (loginHistory88 doc + sessions88
+         map) — fire-and-forget, skipped for guests / offline-cache loads /
+         maintenance, and never allowed to break sign-in. */
+      try { recordLogin88(u); } catch(e){}
       resetTradeState67(); /* .70 D10: never show the previous account's "Trading with …" form */
       clearSearchState72(); /* .72 F9: a fresh sign-in starts with empty searches + default filters */
       clearNotifyState77(); /* .77 P11: a fresh sign-in starts with zero notifications */
@@ -19094,6 +19825,25 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
         if (!u.forumSeen87 || typeof u.forumSeen87 !== "object") u.forumSeen87 = {};
         Object.keys(g.forumSeen87 || {}).forEach(function(tid87){ u.forumSeen87[tid87] = Math.max(u.forumSeen87[tid87] || 0, g.forumSeen87[tid87] || 0); }); /* later snapshot wins per thread */
         if (g.verifNotified87 === true) u.verifNotified87 = true; /* a sent verified notification is never un-sent by a merge */
+        /* .88 W2: sessions88 merge — per device: earliest firstSeen wins,
+           latest lastSeen wins, revoked is OR (a revoked session is never
+           un-revoked by a guest merge), revokedAtMs keeps the revoked
+           side's stamp. Guest-only devices append; then prune (10 live +
+           all revoked), so a stale guest copy can never lose a cooldown
+           timestamp or a revoked session. */
+        if (!u.sessions88 || typeof u.sessions88 !== "object") u.sessions88 = {};
+        Object.keys(g.sessions88 || {}).forEach(function(dev88){
+          var gs88 = g.sessions88[dev88]; if (!gs88 || typeof gs88 !== "object") return;
+          var us88 = u.sessions88[dev88];
+          if (!us88 || typeof us88 !== "object"){ u.sessions88[dev88] = { label: typeof gs88.label === "string" && gs88.label ? gs88.label.slice(0, 80) : "Unknown device", firstSeenAtMs: gs88.firstSeenAtMs || 0, lastSeenAtMs: gs88.lastSeenAtMs || 0, revoked: !!gs88.revoked, revokedAtMs: gs88.revokedAtMs || 0 }; return; }
+          if ((gs88.firstSeenAtMs || 0) > 0 && ((us88.firstSeenAtMs || 0) <= 0 || gs88.firstSeenAtMs < us88.firstSeenAtMs)) us88.firstSeenAtMs = gs88.firstSeenAtMs;
+          if ((gs88.lastSeenAtMs || 0) > (us88.lastSeenAtMs || 0)) us88.lastSeenAtMs = gs88.lastSeenAtMs;
+          if (gs88.revoked){ us88.revoked = true; if ((gs88.revokedAtMs || 0) > 0 && ((us88.revokedAtMs || 0) <= 0 || gs88.revokedAtMs < us88.revokedAtMs)) us88.revokedAtMs = gs88.revokedAtMs; }
+          if (typeof gs88.label === "string" && gs88.label && !us88.label) us88.label = gs88.label.slice(0, 80);
+        });
+        u.sessions88 = pruneSessions88(u.sessions88);
+        /* .88 W3/W6: backup contact + parent email + restricted mode — merge rules. Guest values survive sign-in; account values are never wiped by a guest default. Emails + PIN hash fill only when the account has none; restrictedPrev88 fills only when empty. If the guest was restricted and the account was not, the restriction carries over: the account's current privacy values become the restore snapshot, then the restricted values apply — so the merged account is never left restricted with permissive values. */ if ((u.recoveryEmail88 || "") === "" && typeof g.recoveryEmail88 === "string" && g.recoveryEmail88 !== "") u.recoveryEmail88 = g.recoveryEmail88; if ((u.parentEmail88 || "") === "" && typeof g.parentEmail88 === "string" && g.parentEmail88 !== "") u.parentEmail88 = g.parentEmail88; if ((u.parentPinHash88 || "") === "" && typeof g.parentPinHash88 === "string" && g.parentPinHash88 !== ""){ u.parentPinHash88 = g.parentPinHash88; if (typeof storePinHash88 === "function") storePinHash88(u.uid, u.parentPinHash88); } /* .88 W6: a merged PIN hash is re-homed into this device's local storage — it never rides the shared profile doc */ if ((!u.restrictedPrev88 || typeof u.restrictedPrev88 !== "object" || Object.keys(u.restrictedPrev88).length === 0) && g.restrictedPrev88 && typeof g.restrictedPrev88 === "object" && Object.keys(g.restrictedPrev88).length) u.restrictedPrev88 = { msgFrom: g.restrictedPrev88.msgFrom || "everyone", friendReqFrom: g.restrictedPrev88.friendReqFrom || "everyone" }; if (g.restricted88 === true && u.restricted88 !== true){ u.restrictedPrev88 = { msgFrom: u.msgFrom || "everyone", friendReqFrom: u.friendReqFrom || "everyone" }; u.msgFrom = "friends"; u.friendReqFrom = "nobody"; u.restricted88 = true; }
+        u.usernameChangedAt88 = Math.max(u.usernameChangedAt88 || 0, g.usernameChangedAt88 || 0); /* .88 W4: the LATER rename stamp wins on both paths — a guest rename can never reset the account's cooldown, and a guest stamp survives sign-in */
       })();
       Object.keys(g.gameStats || {}).forEach(function(gid){
         u.gameStats = u.gameStats || {};
@@ -21044,13 +21794,13 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       var gid = gameIdOf(game);
       $("detailThumb").innerHTML = thumbHTML(game, kind);
       renderShots85(game, kind); renderStats85(game); /* .85 W2: Preview strip + stats row, from the same game record */
-      $("detailTitle").textContent = game.name;
+      $("detailTitle").textContent = filterChat78(game.name); /* .88 W8: mask pre-.88 raw game names at render */
       $("detailByline").innerHTML = "by " + (game.author ? gameAuthorHTML(game) : nameHTML("Blox Team"));
       /* .42: the author byline opens the author's public profile */
       (function(){ var db = $("detailByline"); db.style.cursor = game.author ? "pointer" : ""; db.onclick = game.author ? function(){ openAuthorProfile42(game); } : null; })();
       var gd = gameDates(game);
       $("detailDates").textContent = (gd.created ? "📅 Created " + fmtGameDate(gd.created) : "") + (gd.updated ? (gd.created ? " · " : "") + "↻ Updated " + fmtGameDate(gd.updated) : "");
-      $("detailDesc").textContent = descFor(game);
+      $("detailDesc").textContent = filterChat78(descFor(game)); /* .88 W8: mask pre-.88 raw game descriptions at render */
       renderHowto78(game); /* .78 §7A: How to play */
       renderTrailer78(game); /* .78 §7A: trailer slot (embed or "No trailer yet") */
       var liked = S.user && S.user.likedGames && S.user.likedGames.indexOf(gid) >= 0;
@@ -21067,7 +21817,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       var price50 = gamePrice(game);
       var locked50 = price50 > 0 && !canPlayGame(game);
       $("detailPlayBtn").textContent = locked50 ? "▶ Play — " + fmtCoins(price50) + " Coins" : "▶ Play";
-      if (locked50) $("detailCoins").textContent += " · “" + (game.name || "This game") + "” costs " + fmtCoins(price50) + " Coins — pay once to unlock it forever.";
+      if (locked50) $("detailCoins").textContent += " · “" + filterChat78(game.name || "This game") + "” costs " + fmtCoins(price50) + " Coins — pay once to unlock it forever."; /* .88 W8: mask pre-.88 raw game names at render */
       /* owner-only settings + delete, for your own places (never built-ins) */
       var ownIt = isOwnPlace(game);
       $("detailOwner").hidden = !ownIt;
@@ -21790,10 +22540,10 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       var locked50 = price50 > 0 && !canPlayGame(game);
       var meta = '<span data-plays77="' + gameIdOf(game) + '">▶ ' + fmtPlays66(publicPlaysTotal77(game)) + '</span><span data-now77="' + gameIdOf(game) + '"></span><span>♥ ' + fmtLikes66(likeCount66(game)) + '</span><span data-rating78="' + gameIdOf(game) + '">' + ratingText78(game) + '</span>' + (gd2.updated ? '<span>↻ Updated ' + fmtGameDate(gd2.updated) + '</span>' : '') + (price50 > 0 ? '<span>🪙 ' + fmtCoins(price50) + ' Coins to play' + (locked50 ? '' : ' · ✓ Unlocked') + '</span>' : '');
       el.innerHTML = '<span class="thumb">' + thumbHTML(game, kind) + '</span>' +
-        '<div class="card-body"><h3>' + esc(game.name) + '</h3>' +
+        '<div class="card-body"><h3>' + esc(filterChat78(game.name)) + '</h3>' + /* .88 W8: mask pre-.88 raw game names at render */
         '<div class="byline">by ' + gameAuthorHTML(game) + '</div>' +
         '<div class="card-meta">' + meta + '</div>' +
-        '<div class="card-btns" style="position:relative"><button class="btn btn-green" type="button" data-act="play" aria-label="Play ' + esc(game.name) + '">' + (locked50 ? '▶ Play — ' + fmtCoins(price50) + ' 🪙' : '▶ Play') + '</button>' +
+        '<div class="card-btns" style="position:relative"><button class="btn btn-green" type="button" data-act="play" aria-label="Play ' + esc(filterChat78(game.name)) + '">' + (locked50 ? '▶ Play — ' + fmtCoins(price50) + ' 🪙' : '▶ Play') + '</button>' + /* .88 W8: mask pre-.88 raw game names at render */
         (opts.fav ? '<button class="btn' + (isFav62(gameIdOf(game)) ? ' w3-fav-on' : '') + '" type="button" data-act="fav">' + (isFav62(gameIdOf(game)) ? '★ Favorited' : '☆ Favorite') + '</button>' +
         (opts.fav ? '<button class="btn" type="button" data-act="cols">＋ Collections</button>' : '') +
         '<button class="btn' + (isFollowing86(gameIdOf(game)) ? ' btn-blue' : '') + '" type="button" data-act="follow" ' + ((!S.user || S.user.guest) ? 'disabled title="Sign in to follow game updates"' : '') + '>' + (isFollowing86(gameIdOf(game)) ? '🔔 Following' : '🔔 Follow') + '</button>' : '') +
@@ -22627,6 +23377,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       rateNote78("review86"); rateNote78("reviewHour86");
       var msgEl = $("reviewMsg86");
       if (text.length > 500) text = text.slice(0, 500);
+      text = filterChat78(text); /* .88 W8: review text — mask before store, same filter as chat (§11) */
       var ratingOnly = text.length < 10;
       var hadReview = !!(REVIEWS86.gid === gid && REVIEWS86.myReview);
       var myUid = S.user.uid;
@@ -22728,7 +23479,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
         html += '<button type="button" data-review-user86="' + esc(r.uid) + '" data-review-name86="' + esc(r.username) + '" style="background:none;border:none;cursor:pointer;font-weight:700;color:var(--ink);font-size:1rem;padding:0;text-align:left">' + esc(r.username) + '</button>';
         html += '<span style="color:#ffb020" aria-label="' + r.stars + ' out of 5 stars">' + reviewStars86(r.stars) + '</span>';
         html += '<span style="color:var(--muted);font-size:.82rem">' + esc(r.updatedAt ? fmtAgo86(tsToMillis(r.updatedAt)) : "") + '</span></div>';
-        html += '<div style="white-space:pre-wrap;word-break:break-word;margin:.35rem 0 0 2.35rem">' + esc(r.text) + '</div>';
+        html += '<div style="white-space:pre-wrap;word-break:break-word;margin:.35rem 0 0 2.35rem">' + esc(filterChat78(r.text)) + '</div>'; /* .88 W8: mask pre-.88 raw reviews at render */
         html += '<div style="display:flex;gap:.5rem;margin:.35rem 0 0 2.35rem;flex-wrap:wrap">';
         if (isMine){
           html += '<button type="button" class="btn sm" data-review-edit86="' + esc(r.id) + '">Edit</button>';
@@ -23026,7 +23777,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
             var mine = S.user && !S.user.guest && c.uid === S.user.uid;
             html += '<div data-comment84="' + esc(c.id) + '" style="border-top:1px solid var(--line);padding:.5rem 0">';
             html += '<div style="font-weight:600">' + esc(c.authorName) + ' <span style="color:var(--muted);font-weight:400;font-size:.82rem">' + esc(fmtItemCommentTime84(c.createdAt)) + '</span></div>';
-            html += '<div class="comment-text84" style="white-space:pre-wrap;word-break:break-word">' + esc(c.text) + '</div>';
+            html += '<div class="comment-text84" style="white-space:pre-wrap;word-break:break-word">' + esc(filterChat78(c.text)) + '</div>'; /* .88 W8: mask pre-.88 raw comments at render */
             html += '<div style="display:flex;gap:.4rem;margin-top:.3rem;flex-wrap:wrap">';
             if (mine){
               html += '<button type="button" class="btn sm" data-comment-edit84="' + esc(c.id) + '">Edit</button>';
@@ -23070,6 +23821,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       var text = ta ? String(ta.value || "").trim() : "";
       if (!text){ toast("Write your comment first."); return; }
       if (text.length > 500) text = text.slice(0, 500);
+      text = filterChat78(text); /* .88 W8: item comment — mask before store, same filter as chat (§11) */
       if (!FB.ok || !FB.db){ toast("Comments need an online connection"); return; }
       if (!rateOk78("itemComment84", 1, 10000) || !rateOk78("itemCommentHour84", 20, 3600000)){ toast("You're commenting too fast — try again in a bit."); return; }
       rateNote78("itemComment84"); rateNote78("itemCommentHour84");
@@ -23118,6 +23870,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       text = String(text == null ? "" : text).trim();
       if (!text){ toast("Write something first — or Delete to remove your comment."); return; }
       if (text.length > 500) text = text.slice(0, 500);
+      text = filterChat78(text); /* .88 W8: edited item comment — mask before store, same filter as chat (§11) */
       if (!FB.ok || !FB.db){ toast("Comments need an online connection"); return; }
       if (!rateOk78("itemCommentEdit84", 1, 10000)){ toast("You're editing too fast — try again in a bit."); return; }
       rateNote78("itemCommentEdit84");
@@ -24672,7 +25425,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       if (window.THREE) makeAvatarStage(disc, u, false);
       $("profileName").innerHTML = nameHTML(u.name, u.uid);
       $("profileWearing").textContent = wearingText(u);
-      var bioEl70 = $("profileBio"); if (bioEl70) bioEl70.textContent = u.bio ? "“" + u.bio + "”" : ""; /* .70 W3: bio from Settings */
+      var bioEl70 = $("profileBio"); if (bioEl70) bioEl70.textContent = u.bio ? "“" + filterChat78(u.bio) + "”" : ""; /* .70 W3: bio from Settings */ /* .88 W8: mask pre-.88 raw bios at render */
       $("profCoins").textContent = fmtProfileCoins70(u.coins);
       var pcb = $("profCoinsBtn"); if (pcb) pcb.disabled = false;
       $("profEarned").textContent = fmtCoins(u.earnedTotal || 0);
@@ -24937,6 +25690,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       var myDev73 = (typeof DEV_LISTINGS68 !== "undefined" ? DEV_LISTINGS68 : []).filter(function(l){ return l && l.sellerUid === u.uid; });
       var em = $("profEmail"); if (em) em.textContent = u.email || "Google account";
       var nn = $("profNewName"); if (nn && document.activeElement !== nn) nn.value = "";
+      /* .88 W4: next-change date under the name input while a cooldown is active (one line, future date via toLocaleDateString — never fmtAgo86). */ (function(){ var nn88 = $("profNewName"); if (!nn88) return; var note88 = $("profNameNext88"); if (!note88){ note88 = document.createElement("div"); note88.id = "profNameNext88"; note88.className = "prof-note"; if (nn88.parentNode) nn88.parentNode.insertBefore(note88, nn88.nextSibling); } var until88 = usernameCooldownUntil88(S.user); if (until88 > 0 && Date.now() < until88){ note88.hidden = false; note88.textContent = "You can change your username again on " + new Date(until88).toLocaleDateString() + "."; } else { note88.hidden = true; note88.textContent = ""; } })();
       var totalSold = mine.reduce(function(sum, it){ return sum + (it.sales || 0); }, 0);
       $("profMade").textContent = mine.length + myDev73.length;
       $("profSold").textContent = totalSold;
@@ -24996,12 +25750,16 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       var name = $("profNewName").value.trim();
       err.textContent = "";
       if (!S.user) return;
+      if (typeof maintLock85 === "function" && maintLock85()){ err.textContent = "Blox is under maintenance right now — check back soon."; return; }
       if (name.length < 3){ err.textContent = "Username needs at least 3 characters."; return; }
       if (!/^[a-zA-Z0-9_ ]+$/.test(name)){ err.textContent = "Letters, numbers, spaces and _ only."; return; }
       if (name === S.user.name){ err.textContent = "That's already your username."; return; }
+      /* .88 W8 surface 6: filter the NAME — a masked result is refused, never saved as asterisks (a "****" username would break the directory, mentions and the ^[a-zA-Z0-9_ ]+$ contract). Filter runs before the cooldown so a profane name gets the filter copy, not the wait copy. */ if (filterChat78(name) !== name){ err.textContent = "That username isn't allowed — pick another."; return; }
+      /* .88 W4: 7-day cooldown — 0 (never renamed) is always free, which is what keeps the Google starter-rename path working. Refusal happens before the availability check, so no write and no taken/leak. */ var until88 = usernameCooldownUntil88(S.user); if (until88 > 0 && Date.now() < until88){ err.textContent = "You can change your username again on " + new Date(until88).toLocaleDateString() + "."; return; }
       usernameTaken(name).then(function(taken){
         if (taken){ err.textContent = "That username is taken — try another."; return; }
         S.user.name = name;
+        S.user.usernameChangedAt88 = Date.now(); /* .88 W4: stamp BEFORE saveProfileNow() so the timestamp and the new name persist in the same write */
         noteOwnerName(S.user); /* the owner's badges/Admin/top-up key off his account ID, so they follow the new name on their own */
         S.user.places.forEach(function(p){ if (p.author) p.author = name; });
         return saveProfileNow().then(function(){
@@ -25673,6 +26431,7 @@ function toggleBlock67(){
 }
 function openTradeComposer67(puid, pname){
   if (!S.user){ toast("Sign in to trade."); return; }
+  if (S.user.restricted88 === true){ toast("Restricted mode is on — trading is off. Ask a parent to turn it off in Settings."); return; } /* .88 W6: restricted mode refuses trading before the partner load starts (show() gates it again) */
   if (isBotUid(puid)){ toast("Bots never trade — pick a real player."); return; }
   if (puid === S.user.uid){ toast("You can't trade with yourself."); return; }
   TRADE67.partner = null; TRADE67.mySel = []; TRADE67.wantSel = []; TRADE67.myCoins = ""; TRADE67.wantCoins = ""; TRADE67.msg = "";
@@ -25697,7 +26456,7 @@ function openTradeComposer67(puid, pname){
       if (window.THREE) makeAvatarStage(disc, look, false);
       $("profileName").innerHTML = nameHTML(look.name, v.uid);
       $("profileWearing").textContent = wearingText(look);
-      var bioEl70b = $("profileBio"); if (bioEl70b) bioEl70b.textContent = look.bio ? "“" + look.bio + "”" : ""; /* .70 W3: bio from Settings */
+      var bioEl70b = $("profileBio"); if (bioEl70b) bioEl70b.textContent = look.bio ? "“" + filterChat78(look.bio) + "”" : ""; /* .70 W3: bio from Settings */ /* .88 W8: mask pre-.88 raw bios at render */
       $("profCoins").textContent = fmtProfileCoins70(look.coins);
       $("profEarned").textContent = fmtCoins(look.earnedTotal || 0);
       $("profBeaten").textContent = Object.keys(look.beaten || {}).length;
@@ -57610,9 +58369,8 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
     var ADM70 = { users: [], lastDoc: null, mode: "browse", q: "", loading: false, loaded: false, wired: false, hasMore: true, capped: false, failed: false, confirmUid: null, confirmReport: null, resetUid: null, resetMsg: "", resetErr: false,
       /* .78 §11: report queue state — the loaded docs are cached so the
          status filter + two-tap confirms re-render without a refetch;
-         reportFilter is "open" (default) | "actioned" | "dismissed" |
-         "all"; confirmReportAct is { id, act } for the remove/ban taps */
-      reportFilter: "open", reports: [], confirmReportAct: null };
+         reportFilter is "open" (default) | "actioned" | "dismissed" | "all"; confirmReportAct is { id, act } for the remove/ban taps; reportKindFilter is "all" (default) | "user" | "game" | "item" | "forum-thread" | "forum-reply" — client-side on the same cached queue, same pattern as reportFilter; kinds are the openReport78 targetKind values (report docs carry targetKind, older docs kind) */
+      reportFilter: "open", reportKindFilter: "all", reports: [], confirmReportAct: null };
     var ADM70_PAGE = 50;
     var ADM70_MAXROWS = 200;
     function admLoadStats70(){
@@ -57657,9 +58415,12 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       for (var i = 0; i < ADM70.reports.length; i++) if (ADM70.reports[i].id === id) return ADM70.reports[i].data;
       return null;
     }
+    /* .88 W7: moderation dashboard counts — one line from the already-cached ADM70.reports queue (no new query). admModCounts88 is the pure count; renderAdmModCounts88 writes it into #admModCounts88 (added by the Patch 1 HTML) and is called from renderAdmReports70 on every queue render, so the counts always match the queue the Admin panel already loaded. Missing status counts as open, the same default admReportRow70 / renderAdmReports70 already use. */
+    function admModCounts88(reports){ var c = { open: 0, actioned: 0, dismissed: 0 }; (reports || []).forEach(function(r){ var st = (r.data && r.data.status) || "open"; if (st === "actioned") c.actioned++; else if (st === "dismissed") c.dismissed++; else c.open++; }); return c; }
+    function renderAdmModCounts88(){ var el = $("admModCounts88"); if (!el) return; var counts = admModCounts88(ADM70.reports || []); el.textContent = "Open reports: " + counts.open + " · Actioned: " + counts.actioned + " · Dismissed: " + counts.dismissed; }
     function renderAdmReports70(){
       var host = $("admReports70"); if (!host) return;
-      host.innerHTML = "";
+      host.innerHTML = ""; renderAdmModCounts88(); /* .88 W7: counts refresh on every queue render */
       /* status filter — 4 small buttons over the cached queue */
       var bar = document.createElement("div");
       bar.style.cssText = "display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.4rem";
@@ -57671,6 +58432,8 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         bar.appendChild(b);
       });
       host.appendChild(bar);
+      /* .88 W7: kind filter — same client-side pattern as the status filter above, over the same cached queue; no new query, no composite index. Kinds are the openReport78 targetKind values. Kind is read as targetKind || kind (older docs carry kind only), the same field admReportRow70 already displays. */
+      var kindBar88 = document.createElement("div"); kindBar88.style.cssText = "display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.4rem"; [["all", "All"], ["user", "User"], ["game", "Game"], ["item", "Item"], ["forum-thread", "Forum thread"], ["forum-reply", "Forum reply"]].forEach(function(f){ var b = document.createElement("button"); b.type = "button"; b.className = "btn sm" + (ADM70.reportKindFilter === f[0] ? " btn-blue" : ""); b.textContent = f[1]; b.addEventListener("click", function(){ ADM70.reportKindFilter = f[0]; ADM70.confirmReport = null; ADM70.confirmReportAct = null; renderAdmReports70(); }); kindBar88.appendChild(b); }); host.appendChild(kindBar88);
       /* .79 W6: Dismiss all — one button for every open report, count in
          the label, disabled when none are open. Rendered here, inside
          renderAdmReports70, which only ever runs from the owner-gated
@@ -57692,14 +58455,16 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       host.appendChild(disBar79);
       var shown = ADM70.reports.filter(function(r){
         var st = r.data.status || "open";
-        return ADM70.reportFilter === "all" || st === ADM70.reportFilter;
+        if (ADM70.reportFilter !== "all" && st !== ADM70.reportFilter) return false;
+        var k = r.data.targetKind || r.data.kind || "";
+        return ADM70.reportKindFilter === "all" || k === ADM70.reportKindFilter;
       });
       if (!ADM70.reports.length){
         host.insertAdjacentHTML("beforeend", '<p class="prof-note" style="margin:0;text-align:left">No reports yet — nobody has reported any content.</p>');
         return;
       }
       if (!shown.length){
-        host.insertAdjacentHTML("beforeend", '<p class="prof-note" style="margin:0;text-align:left">No ' + esc(ADM70.reportFilter) + ' reports.</p>');
+        host.insertAdjacentHTML("beforeend", '<p class="prof-note" style="margin:0;text-align:left">No ' + esc(ADM70.reportFilter) + (ADM70.reportKindFilter !== "all" ? " " + esc(ADM70.reportKindFilter) : "") + ' reports.</p>');
         return;
       }
       shown.forEach(function(r){ host.appendChild(admReportRow70(r.id, r.data)); });
@@ -57929,7 +58694,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       docs.forEach(function(d){
         var dd = d.data() || {};
         if (ADM70.users.some(function(x){ return x.uid === d.id; })) return;
-        ADM70.users.push({ uid: d.id, name: dd.username || "player", email: dd.email || "", coins: dd.coins || 0, banned: !!dd.banned, bannedUntil: dd.bannedUntil || 0, modRemoval: (dd.modRemoval && typeof dd.modRemoval === "object") ? dd.modRemoval : null });
+        ADM70.users.push({ uid: d.id, name: dd.username || "player", email: dd.email || "", coins: dd.coins || 0, banned: !!dd.banned, bannedUntil: dd.bannedUntil || 0, modRemoval: (dd.modRemoval && typeof dd.modRemoval === "object") ? dd.modRemoval : null, recoveryEmail88: (typeof dd.recoveryEmail88 === "string" ? dd.recoveryEmail88 : ""), parentEmail88: (typeof dd.parentEmail88 === "string" ? dd.parentEmail88 : "") }); /* .88 W3/W6: backup contact + parent email ride the row so the owner can reach the player or a parent when helping with a recovery */
       });
       if (docs.length) ADM70.lastDoc = docs[docs.length - 1];
       ADM70.hasMore = docs.length === ADM70_PAGE;
@@ -58044,6 +58809,13 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
             ne.textContent = "No email on file — can't send a reset email.";
             row.appendChild(ne);
           }
+        }
+        /* .88 W3/W6: backup contact + parent email on the row, next to the reset button, so the owner can reach the player or a parent when helping with a recovery. Display-only — never editable here. This row only ever renders inside the owner-gated Admin panel. */
+        if (e.recoveryEmail88 || e.parentEmail88){
+          var ce = document.createElement("span");
+          ce.style.cssText = "font-size:.85rem;color:var(--muted)";
+          ce.textContent = (e.recoveryEmail88 ? "Backup: " + e.recoveryEmail88 : "") + ((e.recoveryEmail88 && e.parentEmail88) ? " · " : "") + (e.parentEmail88 ? "Parent: " + e.parentEmail88 : "");
+          row.appendChild(ce);
         }
         var vb = document.createElement("button");
         vb.type = "button"; vb.className = "btn sm"; vb.textContent = "View";
@@ -58199,6 +58971,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
             bootDone = true;
           });
           var base = (fbUser.email || "player").split("@")[0];
+          if (filterChat78(base) !== base) base = "player"; /* .88 W8 surface 6: a masked email-prefix starter falls back to "player" + uniqueUsername — never store asterisks as a username */
           return uniqueUsername(base).then(function(uname){
             return createProfileFor(fbUser, uname);
           }).then(function(u){
