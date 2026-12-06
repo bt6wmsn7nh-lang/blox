@@ -214,6 +214,13 @@
       /* ---------- Friends ---------- */
       .friend-row{ display:flex; align-items:center; gap:.8rem; background:var(--bg2); border:1px solid var(--line); border-radius:12px; padding:.6rem .8rem; margin-bottom:.5rem; flex-wrap:wrap; }
       .friend-row .fname{ font-weight:var(--fw-heading); font-size:var(--fs-body); }
+      .feed86-row{display:flex;align-items:center;gap:.5rem;padding:.45rem .1rem;border-bottom:1px solid var(--line);flex-wrap:wrap}
+      .feed86-row .fname{font-weight:700}
+      .feed86-verb{color:var(--muted)}
+      .feed86-note{color:var(--muted)}
+      .feed86-game{background:none;border:0;padding:0;color:inherit;cursor:pointer;font:inherit;text-align:left;text-decoration:underline}
+      .feed86-time{margin-left:auto;color:var(--muted);font-size:.82rem;white-space:nowrap}
+      .feed86-new{display:inline-block;width:.5rem;height:.5rem;border-radius:50%;background:#e5484d;flex:none}
       .online-dot{ width:10px; height:10px; border-radius:50%; background:#5b6b8c; flex:none; display:inline-block; }
       .online-dot.on{ background:var(--green); box-shadow:0 0 6px rgba(34,197,94,.8); }
       .online-txt{ color:var(--muted); font-size:.85rem; }
@@ -549,6 +556,11 @@
       .file-menu button{ background:none; border:none; color:var(--ink); text-align:left; font:inherit; font-weight:600; padding:.5rem .65rem; border-radius:8px; cursor:pointer; min-height:2.4rem; }
       .file-menu button:hover{ background:var(--bg2); }
       .file-menu button.danger{ color:#d92d20; }
+.cols-menu86{ position:absolute; right:0; top:calc(100% + 6px); z-index:70; min-width:220px; max-width:min(280px, 80vw); background:var(--card); border:1px solid var(--line); border-radius:12px; padding:.35rem; box-shadow:0 14px 34px rgba(16,24,40,.20); display:flex; flex-direction:column; gap:2px; }
+.cols-menu86 button{ background:none; border:none; color:var(--ink); text-align:left; font:inherit; font-weight:600; padding:.5rem .65rem; border-radius:8px; cursor:pointer; min-height:2.4rem; }
+.cols-menu86 button:hover{ background:var(--bg2); }
+.cols-menu86 .cols-new86{ display:flex; gap:.35rem; padding:.35rem .2rem 0; }
+.cols-menu86 .cols-new86 input{ flex:1; min-width:0; font:inherit; padding:.45rem .55rem; border:1px solid var(--line); border-radius:8px; background:var(--bg); color:var(--ink); }
       .ed-top input{ background:var(--bg2); border:1.5px solid var(--line); border-radius:9px; padding:.45rem .7rem; font-weight:700; min-height:2.4rem; width:min(240px,48vw); }
       .parts-count{ color:var(--muted); font-weight:700; font-size:.9rem; }
       .ed-main{ flex:1; display:grid; grid-template-columns:172px 1fr 218px; min-height:0; }
@@ -1288,6 +1300,16 @@
       .ready-tag78{ background:#16a34a; color:#fff; font-size:.62rem; font-weight:800; letter-spacing:.05em; padding:.08rem .34rem; border-radius:4px; vertical-align:1px; }
       .fav-chip78{ display:inline-flex; align-items:center; gap:.4rem; background:var(--bg2); border:1px solid var(--line); border-radius:999px; padding:.3rem .7rem; font-weight:700; cursor:pointer; color:var(--ink); }
       .fav-chip78:hover{ border-color:var(--ink); }
+      /* .86 W3: profile layouts — picker buttons, featured chip, Compact density */
+      .layout-btn86{ padding:.45rem .8rem; border-radius:999px; border:1px solid var(--line); background:var(--surface); color:var(--text); font-weight:700; cursor:pointer; }
+      .layout-btn86.sel{ border-color:var(--ink); box-shadow:0 0 0 2px var(--surface), 0 0 0 4px var(--ink); }
+      .feat-chip86{ display:inline-block; margin:.6rem .8rem 0; padding:.15rem .5rem; border-radius:6px; background:#7c3aed; color:#fff; font-size:.78rem; font-weight:800; }
+      #view-profile.layout-compact86 .game-grid{ gap:.5rem; }
+      #view-profile.layout-compact86 .card-body{ padding:.55rem .7rem .7rem; }
+      #view-profile.layout-compact86 .card-body h3{ font-size:.95rem; }
+      #view-profile.layout-compact86 .prof-stats{ margin-bottom:.6rem; }
+      #view-profile.layout-compact86 .friend-row{ padding:.3rem .45rem; }
+      #view-profile.layout-compact86 .panel{ margin-bottom:.7rem; }
       .status78{ font-weight:700; }
       .status78 .online-dot{ margin-right:.3rem; }
     </style>
@@ -1341,7 +1363,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.85</p> <!-- .83 W1: version bump -->
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.86</p> <!-- .83 W1: version bump -->
         </div>
       </div>
     </section>
@@ -1438,6 +1460,12 @@
             <div class="empty-note" id="homeFriendsEmpty" hidden>No friends yet — add some on the Friends page<br><button class="btn btn-blue" id="btnHomeFriends" type="button" style="margin-top:.7rem">Go to Friends page</button></div>
           </div>
 
+          <div id="feedWrap86" hidden>
+            <div class="section-head"><h2>Friend activity</h2><p id="feedUpdated86">Updated just now</p><button class="btn btn-blue sm" id="btnFeedAll86" type="button">See all →</button></div>
+            <div id="feedRow86"></div>
+            <p class="empty-note" id="feedEmpty86" hidden></p>
+          </div>
+
           <div class="w3-search-bar"><input id="homeSearch62" type="search" placeholder="Search games by name or description…" aria-label="Search games"><select id="homeCat62" aria-label="Filter by category"><option>All</option><option>Simulator</option><option>Tycoon</option><option>Roleplay</option><option>Horror</option><option>Adventure</option><option>Fighting</option><option>Obby</option><option>Racing</option><option>Building</option><option>Survival</option><option>RPG</option><option>Sandbox</option><option>Story Games</option><option>Mystery</option></select></div>
           <div id="homeSearchWrap62" hidden>
             <div class="section-head"><h2>Search results</h2><p id="homeSearchCount62"></p></div>
@@ -1453,6 +1481,26 @@
           <div class="section-head"><h2>Your Favorites</h2><p>Games you starred with ☆ Favorite</p></div>
           <div class="game-row" id="favRow62"></div>
           <p class="empty-note" id="favEmpty62" hidden>No favorites yet — tap ☆ Favorite on any game card.</p>
+<div class="section-head"><h2>My collections</h2><p>Your named game lists — private to you, no sharing yet</p></div>
+<div class="game-row" id="colsRow86"></div>
+<p class="empty-note" id="colsEmpty86" hidden>No collections yet — tap ＋ Collections on any game to start one.</p>
+<div id="colsList86" hidden class="panel" style="margin-bottom:1rem">
+  <h3 class="sub-head" id="colsListTitle86" style="margin-top:0">Collection</h3>
+  <div id="colsListBody86"></div>
+  <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem">
+    <button class="btn sm" id="colsRename86" type="button">✏️ Rename</button>
+    <button class="btn btn-red sm" id="colsDelete86" type="button">🗑️ Delete collection</button>
+    <button class="btn sm" id="colsListClose86" type="button">Close</button>
+  </div>
+  <div class="cols-new86" id="colsNewWrap86" style="margin-top:.6rem">
+    <input id="colsNewName86" type="text" maxlength="30" placeholder="New collection name…" aria-label="New collection name" />
+    <button class="btn btn-blue sm" id="colsNewBtn86" type="button">＋ New collection</button>
+  </div>
+  <div class="cols-new86" id="colsRenameWrap86" hidden style="margin-top:.6rem">
+    <input id="colsRenameInput86" type="text" maxlength="30" aria-label="Collection name" />
+    <button class="btn btn-blue sm" id="colsRenameSave86" type="button">Save name</button>
+  </div>
+</div>
 
           <div class="section-head"><h2>Recommended For You</h2><p id="recoSub62">Based on games you liked, favorited and played</p></div>
           <div class="game-row" id="recoRow62"></div>
@@ -1542,12 +1590,16 @@
               <button class="btn btn-green detail-play" id="detailPlayBtn" type="button">▶ Play</button>
               <button class="btn btn-blue" id="detailEditBtn" type="button" hidden>✏️ Edit</button>
               <div id="detailServerNote" style="color:var(--muted);font-size:.88rem;text-align:center"></div>
-              <div style="display:flex;gap:.5rem">
+              <div style="display:flex;gap:.5rem;position:relative">
                 <button class="btn" id="detailLikeBtn" type="button" style="flex:1">♥ Like</button>
                 <button class="btn" id="detailFavBtn" type="button" style="flex:1">★ Favorite</button>
+                <button class="btn" id="detailColsBtn86" type="button" style="flex:1">＋ Collections</button>
               </div>
+              <button class="btn" id="detailFollowBtn86" type="button" style="width:100%">🔔 Follow updates</button>
+              <div id="detailFollowNote86" style="color:var(--muted);font-size:.85rem;text-align:center" hidden></div>
               <button class="btn sm" id="detailReportBtn78" type="button" style="align-self:center">⚑ Report this game</button>
               <div id="detailRate78"></div>
+              <div id="detailReviewWrite86"></div>
               <div id="detailCoins" style="color:var(--muted);font-size:.88rem;text-align:center"></div>
             </div>
           </div>
@@ -1567,6 +1619,9 @@
           <div class="detail-shots85" id="detailShots85"></div>
           <h2 class="detail-sec">At a glance</h2>
           <div class="detail-stats85" id="detailStats85"></div>
+          <h2 class="detail-sec">Reviews</h2>
+          <p class="detail-sub">What players think of this game — stars and words from real players, newest first.</p>
+          <div id="detailReviews86"></div>
           <h2 class="detail-sec" id="detailBadgesHead">Badges</h2>
           <p class="detail-sub">Earn badges by actually playing this game. Earned badges show the date you got them.</p>
           <div class="badge-grid" id="detailBadges"></div>
@@ -1954,9 +2009,16 @@
               <div id="profBgPick78" hidden>
                 <div style="margin-top:.8rem;font-size:.82rem;font-weight:700;color:var(--muted)">Profile background</div>
                 <div class="bg-swatches78" id="profBgSwatches78"></div>
+                <div id="profLayoutPick86" hidden>
+                  <div style="margin-top:.8rem;font-size:.82rem;font-weight:700;color:var(--muted)">Profile layout</div>
+                  <div id="profLayoutBtns86" style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.4rem"></div>
+                  <div style="margin-top:.8rem;font-size:.82rem;font-weight:700;color:var(--muted)">Featured game</div>
+                  <select id="profFeatured86" aria-label="Featured game" style="width:100%;padding:.5rem .7rem;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);margin-top:.4rem"></select>
+                  <p class="prof-note" id="profLayoutNote86" style="margin:.4rem 0 0">Your layout is how other players see your profile. Saved to your account.</p>
+                </div>
               </div>
             </div>
-            <div>
+            <div id="profCol86">
               <div class="panel" style="margin-bottom:1.2rem">
                 <div class="pm-stats prof-stats" style="grid-template-columns:repeat(4,1fr);margin-bottom:1.2rem">
                   <button type="button" class="st" id="profCoinsBtn" title="See what you've spent your Coins on"><b id="profCoins">0</b><span>Coins</span></button>
@@ -1964,6 +2026,7 @@
                   <div class="st"><b id="profBeaten">0</b><span>Games beaten</span></div>
                   <div class="st"><b id="profPublished">0</b><span>Published</span></div>
                 </div>
+                <div id="profLevel86" style="margin-bottom:1.2rem" hidden></div>
                 <h3 class="sub-head" id="profInvHead">Inventory — everything you own</h3>
                 <div class="tabs" id="profTabs" role="tablist" style="margin-bottom:1rem">
                   <button type="button" data-ptab="all">All</button>
@@ -2006,10 +2069,13 @@
               <div class="panel" id="profSocial78" style="margin-bottom:1.2rem">
                 <h3 class="sub-head" style="margin-top:0">⭐ Favorite creators</h3>
                 <div id="favCreators78"><p class="prof-note" style="margin:0">No favorite creators yet — tap ☆ Favorite on any player's profile to keep them here.</p></div>
+                <h3 class="sub-head">🔔 Games I follow</h3>
+                <p class="prof-note" style="margin:0 0 .5rem">Games you follow send you an update notification when they publish a new version. Built-in games only get update notes when Blox itself updates them.</p>
+                <div id="followedGames86"><p class="prof-note" style="margin:0">No games followed yet — tap 🔔 Follow updates on any game to get notified when it updates.</p></div>
                 <h3 class="sub-head">🚫 Blocked players</h3>
                 <div id="profBlockedList78"><p class="prof-note" style="margin:0">You haven't blocked anyone.</p></div>
               </div>
-              <div class="section-head" style="margin-top:0"><h2>Published games</h2></div>
+              <div class="section-head" style="margin-top:0" id="profPublishedHead86"><h2>Published games</h2></div>
               <div class="game-grid" id="profileGames"></div>
               <p class="empty-note" id="profileNoGames" hidden>No published games yet — open Create, build a place, and hit Publish, and it will show up here. A saved place you haven't published yet shows up here as a draft.</p>
             </div>
@@ -2046,7 +2112,20 @@
               </form>
             </div>
           </div>
-          <div class="panel">
+          <div class="tabs" id="feedTabs86" role="tablist">
+            <button class="tab active" data-feedtab86="friends" type="button">Friends</button>
+            <button class="tab" data-feedtab86="following" type="button">Following</button>
+          </div>
+          <div id="feedPanel86" hidden>
+            <div class="panel">
+              <h3 class="sub-head" style="margin-top:0">Activity</h3>
+              <p class="w3-note" style="margin:0 0 .8rem">Friend activity from the last 7 days — a snapshot refreshed every minute, not live.</p>
+              <p class="w3-note" id="feedFollowNote86" hidden>Following drives this feed — ★ Favorite creators are just bookmarks, and don't show up here.</p>
+              <div id="feedList86"></div>
+              <p class="empty-note" id="feedListEmpty86" hidden></p>
+            </div>
+          </div>
+          <div class="panel" id="friendListPanel86">
             <h3 class="sub-head" style="margin-top:0">Your friends</h3>
             <div id="friendList"></div>
           </div>
@@ -2285,7 +2364,7 @@
       <div id="notifyHost70"></div>
     </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.85</span></footer> <!-- .83 W1: version bump -->
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.86</span></footer> <!-- .83 W1: version bump -->
     </div>
 
     <!-- .85 W1: maintenance lock overlay — full-viewport, OUTSIDE #appShell (the shell is hidden for editor/play views, so an in-shell overlay would vanish in a game). Big centered panel taking most of the screen. Covers the top bar, side nav and every view; pointer-events on, so it blocks ALL clicks underneath. Shown/hidden by renderStatusBanners(); never shown to the owner or on the auth view. No `hidden` attribute here on purpose: the CSS defaults it to display:none and JS toggles style.display (see E1). -->
@@ -3514,7 +3593,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.85"; /* .83 W1: version bump */ /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
+    window.BLOX_VERSION = "2026-11-30.86"; /* .83 W1: version bump */ /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
        .49 Dad fixes (from the .47 live play-test): the staircase is unmissable now (red-carpet steps, handrail, runner rug, glowing newel, floating STAIRS sign), the laundry doorway is widened to 2.8 with the washer + dryer facing it, and the camera raises over furniture / fades occluders / only hides the avatar inside-the-head close instead of filling the screen with wall.
        .49 99 Nights fixes: bot rescues are paced (player finds a site first, or one bot rescue per day from day 2), rescued children's tags say HOME SAFE, holding E by a pine chops it down (with the chop prompt + progress), chop power respects axe/class again, owls are repelled by firelight, and the 99 Nights byline reads BLOX on the card and the detail page alike.
        .49 Blade Ball fixes (from the .48 live play-test): the block window is widened and a block pressed while the ball closes in stays live until it arrives (deflect verified end-to-end), the Block READY pill is a real clickable button on desktop, a player elimination no longer ends the round — in Solo Practice the round ends there and the eliminated player returns to the lobby instead of auto-starting the next round; the winner is named in chat + banner with +10 Coins to the winning player/team.
@@ -11284,8 +11363,8 @@
       ownedBodies:["classic"], ownedHairs:["bacon"], outfits:[null, null, null, null, null], avatarHeight:1,
         outfitPresets78:[], recentOutfits78:[], recentlyViewed84:[], /* .78 §2: named outfit presets [{ name, outfit }] + last 5 distinct worn outfits */
         places:[], beaten:{}, earnedTotal:0, creatorEarned:0, salesLog:[], spendLog:[], tradeLog:[], blockedUids:[], appliedTrades67:[], pendingTrades67:[], devSalesCredited68:[],
-        gamePasses:{}, unlockedGames:{}, gameBadges:{}, achievementsClaimed:{}, likedGames:[], likedAt77:{}, gameRatings78:{}, itemRatings84:{}, favGames:[], eventsRsvp:[], gameStats:{}, profileBg78:"", favCreators78:[], seenGameVers78:{},
-        quests78:null, season78:null, favItems78:[], tradesCompleted78:0, /* .78 §6: platform quests + Frost Season track + item favorites + lifetime completed trades (quests78/season78 are built by ensureShopFields via defaultQuests78/defaultSeason78) */
+        gamePasses:{}, unlockedGames:{}, gameBadges:{}, achievementsClaimed:{}, achievementsClaimedAt86:{}, likedGames:[], likedAt77:{}, gameRatings78:{}, itemRatings84:{}, favGames:[], gameCols86:[], followedGames86:[], eventsRsvp:[], gameStats:{}, profileBg78:"", favCreators78:[], seenGameVers78:{}, feedSeen86:{beaten:{}, following:{}, levels:{}, miles:{}}, profileLayout86:"classic", featuredGame86:"", /* .86 W3 */
+        quests78:null, season78:null, favItems78:[], tradesCompleted78:0, xp86:0, level86:1, /* .78 §6: platform quests + Frost Season track + item favorites + lifetime completed trades (quests78/season78 are built by ensureShopFields via defaultQuests78/defaultSeason78) — .86 W5: xp86 is lifetime season XP (season resets never touch it), level86 is the stored level-up guard (level itself is DERIVED by levelOf86) */
         competitionWins78:[], eventAtt78:{}, eventClaims78:{}, /* .78 §8: Play Champion wins + event attendance / reward claims (built by ensureShopFields via ensureEventFields78) */
         gameSaves78:{}, gameSettings78:{}, gamepadOn78:true, quality78:"high", /* .78 §7B: per-game save slots { gid: { slot1, slot2, slot3 } } + per-game player settings { gid: { musicOn, quality, invertY } } + controller toggle + graphics quality (low/med/high) */
         lastDailyDay:"", dailyStreak:0, lastClaim66:"", /* .62 W3: daily visit streak; .66 W1: lastClaim66 is the last UTC claim date ("YYYY-MM-DD", "" = never claimed) */
@@ -11330,6 +11409,13 @@
       if (u.friendReqFrom !== "everyone" && u.friendReqFrom !== "nobody") u.friendReqFrom = "everyone";
       if (typeof u.profileBg78 !== "string") u.profileBg78 = ""; /* .78 §4 */
       if (!Array.isArray(u.favCreators78)) u.favCreators78 = []; /* .78 §4 */
+      if (!Array.isArray(u.followedGames86)) u.followedGames86 = []; /* .86 W4: game ids I follow for update notifications — own doc only */
+      if (!Array.isArray(u.following)) u.following = []; /* .86 W2: old docs predate following[] — deriveFeed86("following") reads (S.user.following || []) either way, but the default keeps the field present like favCreators78 */
+      /* .86 W3: profile layout + featured game — validated to known values.
+         An unknown layout string (e.g. from an old/corrupt doc) falls back
+         to "classic" so renderProfile can never branch on a bad value. */
+      if (u.profileLayout86 !== "showcase" && u.profileLayout86 !== "compact") u.profileLayout86 = "classic";
+      if (typeof u.featuredGame86 !== "string") u.featuredGame86 = "";
       if (u.theme70 !== "light" && u.theme70 !== "dark") u.theme70 = "light";
       /* .78 §14: language + accessibility prefs — validated to known values */
       if (u.lang78 !== "es") u.lang78 = "en";
@@ -11339,6 +11425,12 @@
       if (!u.notifPrefs70 || typeof u.notifPrefs70 !== "object") u.notifPrefs70 = {};
       ["friendRequests","tradeOffers","dailyReward","events","achievements","messages","groupInvites","partyInvites","gameUpdates","purchases","itemSales","creatorMilestones"].forEach(function(k){ if (u.notifPrefs70[k] !== false) u.notifPrefs70[k] = true; });
       if (!u.seenGameVers78 || typeof u.seenGameVers78 !== "object") u.seenGameVers78 = {}; /* .78 §10: { gameId: versions78.length last seen } — game-update notifications key off growth past this */
+      if (!u.feedSeen86 || typeof u.feedSeen86 !== "object") u.feedSeen86 = {beaten:{}, following:{}, levels:{}, miles:{}}; /* .86 W1 */
+      if (!u.feedSeen86.beaten || typeof u.feedSeen86.beaten !== "object") u.feedSeen86.beaten = {};
+      if (!u.feedSeen86.following || typeof u.feedSeen86.following !== "object") u.feedSeen86.following = {};
+      if (!u.feedSeen86.levels || typeof u.feedSeen86.levels !== "object") u.feedSeen86.levels = {};
+      if (!u.feedSeen86.miles || typeof u.feedSeen86.miles !== "object") u.feedSeen86.miles = {};
+      if (!u.achievementsClaimedAt86 || typeof u.achievementsClaimedAt86 !== "object") u.achievementsClaimedAt86 = {}; /* .86 W1 */
       if (!u.shirt) u.shirt = "none";
       if (!u.pants) u.pants = "none";
       if (!u.ownedShirts) u.ownedShirts = [];
@@ -11429,6 +11521,7 @@
       if (!u.achievementsClaimed || typeof u.achievementsClaimed !== "object") u.achievementsClaimed = {}; /* .66 W3: claimed achievements, { id: true } — one-time Coin rewards */
       if (!Array.isArray(u.likedGames)) u.likedGames = [];
       if (!Array.isArray(u.favGames)) u.favGames = [];
+      if (!Array.isArray(u.gameCols86)) u.gameCols86 = []; /* .86 W7: named game collections [{ id, name, games:[gid] }] — private to the owner, no sharing in v1 */
       if (!Array.isArray(u.following)) u.following = []; /* .52 */
       if (!Array.isArray(u.tradeLog)) u.tradeLog = []; /* .67 W1 */
       if (!Array.isArray(u.blockedUids)) u.blockedUids = []; /* .67 W1 */
@@ -11448,6 +11541,8 @@
       if (u.quality78 !== "low" && u.quality78 !== "med" && u.quality78 !== "high") u.quality78 = "high";
       /* .78 §6: quests / season / item favorites / lifetime trades */
       if (typeof u.tradesCompleted78 !== "number" || !(u.tradesCompleted78 >= 0)) u.tradesCompleted78 = 0;
+      if (typeof u.xp86 !== "number" || !(u.xp86 >= 0)) u.xp86 = 0; /* .86 W5: lifetime season XP — old accounts start at 0, no migration */
+      if (typeof u.level86 !== "number" || !(u.level86 >= 1)) u.level86 = 1; /* .86 W5: stored level guard — everyone starts at L1 */
       if (!Array.isArray(u.favItems78)) u.favItems78 = [];
       u.favItems78 = u.favItems78.filter(function(k){ return typeof k === "string" && k.indexOf(":") > 0; }).slice(0, 200);
       if (!u.quests78 || typeof u.quests78 !== "object" || !Array.isArray(u.quests78.daily) || !Array.isArray(u.quests78.weekly)){
@@ -11651,14 +11746,15 @@
         tradeLog: (u.tradeLog || []).slice(0, 20), blockedUids: (u.blockedUids || []).slice(0, 500), appliedTrades67: (u.appliedTrades67 || []).slice(-100), pendingTrades67: (u.pendingTrades67 || []).slice(0, 20), tradedAway67: Array.isArray(u.tradedAway67) ? u.tradedAway67.slice(0, 100) : [],
         spendLog: (u.spendLog || []).slice(0, 500), /* .32: Coin-spend history */
         creditedSales: (u.creditedSales || []).slice(-100),
-        gamePasses: u.gamePasses || {}, unlockedGames: u.unlockedGames || {}, gameBadges: u.gameBadges || {}, achievementsClaimed: u.achievementsClaimed || {},
+        gamePasses: u.gamePasses || {}, unlockedGames: u.unlockedGames || {}, gameBadges: u.gameBadges || {}, achievementsClaimed: u.achievementsClaimed || {}, achievementsClaimedAt86: u.achievementsClaimedAt86 || {}, /* .86 W1 */
         ownedLimiteds67: Array.isArray(u.ownedLimiteds67) ? u.ownedLimiteds67.slice(0, 100) : [], /* .67 W2 */
         inventory48: u.inventory48 || [], hotbar48: u.hotbar48 || [], /* .48 */
-        likedGames: u.likedGames || [], likedAt77: u.likedAt77 || {}, gameRatings78: u.gameRatings78 || {}, itemRatings84: u.itemRatings84 || {}, firstPlayedAt78: (u.firstPlayedAt78 && typeof u.firstPlayedAt78 === "object") ? u.firstPlayedAt78 : {}, /* .78 §9 */ favGames: u.favGames || [], eventsRsvp: Array.isArray(u.eventsRsvp) ? u.eventsRsvp.slice() : [], gameStats: u.gameStats || {},
+        likedGames: u.likedGames || [], likedAt77: u.likedAt77 || {}, gameRatings78: u.gameRatings78 || {}, itemRatings84: u.itemRatings84 || {}, firstPlayedAt78: (u.firstPlayedAt78 && typeof u.firstPlayedAt78 === "object") ? u.firstPlayedAt78 : {}, /* .78 §9 */ favGames: u.favGames || [], gameCols86: Array.isArray(u.gameCols86) ? u.gameCols86.filter(function(c){ return c && typeof c.id === "string" && !!c.id && typeof c.name === "string" && Array.isArray(c.games); }).slice(0, 10).map(function(c){ return { id: c.id, name: c.name.slice(0, 30), games: c.games.filter(function(g, i, a){ return typeof g === "string" && !!g && a.indexOf(g) === i; }).slice(0, 100) }; }) : [], /* .86 W7 */ eventsRsvp: Array.isArray(u.eventsRsvp) ? u.eventsRsvp.slice() : [], gameStats: u.gameStats || {},
         gameSaves78: (u.gameSaves78 && typeof u.gameSaves78 === "object") ? u.gameSaves78 : {}, gameSettings78: (u.gameSettings78 && typeof u.gameSettings78 === "object") ? u.gameSettings78 : {}, gamepadOn78: u.gamepadOn78 !== false, quality78: (u.quality78 === "low" || u.quality78 === "med") ? u.quality78 : "high", /* .78 §7B */
-        profileBg78: typeof u.profileBg78 === "string" ? u.profileBg78 : "", favCreators78: Array.isArray(u.favCreators78) ? u.favCreators78.slice(0, 200) : [], /* .78 §4 */
+        profileBg78: typeof u.profileBg78 === "string" ? u.profileBg78 : "", favCreators78: Array.isArray(u.favCreators78) ? u.favCreators78.slice(0, 200) : [], followedGames86: Array.isArray(u.followedGames86) ? u.followedGames86.filter(function(x){ return typeof x === "string" && !!x; }).slice(0, 200) : [], /* .86 W4 */ profileLayout86: (u.profileLayout86 === "showcase" || u.profileLayout86 === "compact") ? u.profileLayout86 : "classic", featuredGame86: typeof u.featuredGame86 === "string" ? u.featuredGame86 : "", /* .86 W3 */ /* .78 §4 */
         seenGameVers78: (u.seenGameVers78 && typeof u.seenGameVers78 === "object") ? u.seenGameVers78 : {}, /* .78 §10: last-seen versions78 lengths per game (game-update notifications) */
-        quests78: (u.quests78 && typeof u.quests78 === "object") ? u.quests78 : null, season78: (u.season78 && typeof u.season78 === "object") ? u.season78 : null, favItems78: Array.isArray(u.favItems78) ? u.favItems78.slice(0, 200) : [], tradesCompleted78: typeof u.tradesCompleted78 === "number" ? u.tradesCompleted78 : 0, /* .78 §6 */
+        feedSeen86: (u.feedSeen86 && typeof u.feedSeen86 === "object") ? { beaten: u.feedSeen86.beaten || {}, following: u.feedSeen86.following || {}, levels: u.feedSeen86.levels || {}, miles: u.feedSeen86.miles || {} } : {beaten:{}, following:{}, levels:{}, miles:{}}, /* .86 W1 */
+        quests78: (u.quests78 && typeof u.quests78 === "object") ? u.quests78 : null, season78: (u.season78 && typeof u.season78 === "object") ? u.season78 : null, favItems78: Array.isArray(u.favItems78) ? u.favItems78.slice(0, 200) : [], tradesCompleted78: typeof u.tradesCompleted78 === "number" ? u.tradesCompleted78 : 0, xp86: (typeof u.xp86 === "number" && u.xp86 > 0) ? Math.floor(u.xp86) : 0, level86: (typeof u.level86 === "number" && u.level86 >= 1) ? Math.floor(u.level86) : 1, /* .78 §6 — .86 W5: xp86/level86 ride the profile doc (public-read, like tradesCompleted78) */
         competitionWins78: Array.isArray(u.competitionWins78) ? u.competitionWins78.slice(0, 52) : [], eventAtt78: (u.eventAtt78 && typeof u.eventAtt78 === "object") ? u.eventAtt78 : {}, eventClaims78: (u.eventClaims78 && typeof u.eventClaims78 === "object") ? u.eventClaims78 : {}, /* .78 §8 */
         lastDailyDay: u.lastDailyDay || "", dailyStreak: u.dailyStreak || 0, lastClaim66: u.lastClaim66 || "", /* .62 W3; .66 W1 */
         limitedSalesCredited67: Array.isArray(u.limitedSalesCredited67) ? u.limitedSalesCredited67.slice(-100) : [], /* .67 W3: credited resale-sale ids (mirrors creditedSales slice(-100)) */
@@ -11713,11 +11809,13 @@
       if (data.unlockedGames && typeof data.unlockedGames === "object") u.unlockedGames = data.unlockedGames; /* .50 */
       if (data.gameBadges && typeof data.gameBadges === "object") u.gameBadges = data.gameBadges;
       if (data.achievementsClaimed && typeof data.achievementsClaimed === "object") u.achievementsClaimed = data.achievementsClaimed; /* .66 W3 */
+      if (data.achievementsClaimedAt86 && typeof data.achievementsClaimedAt86 === "object") u.achievementsClaimedAt86 = data.achievementsClaimedAt86; /* .86 W1 */
       if (Array.isArray(data.likedGames)) u.likedGames = data.likedGames;
       if (Array.isArray(data.following)) u.following = data.following; /* .52 */
       /* .52 A2: a stale followers[] on an old doc is ignored — followers
          are derived from everyone's following[] (fetchFollowers52). */
       if (Array.isArray(data.favGames)) u.favGames = data.favGames;
+      if (Array.isArray(data.gameCols86)) u.gameCols86 = data.gameCols86; /* .86 W7: named collections restore on sign-in, same as favGames — a guest who signs in never loses a collection to a stale merge */
       if (Array.isArray(data.eventsRsvp)) u.eventsRsvp = data.eventsRsvp; /* .66 W2: event RSVPs */
       if (typeof data.lastDailyDay === "string") u.lastDailyDay = data.lastDailyDay; /* .62 W3 */
       if (typeof data.dailyStreak === "number") u.dailyStreak = data.dailyStreak; /* .62 W3 */
@@ -11738,12 +11836,18 @@
       if (typeof data.gamepadOn78 === "boolean") u.gamepadOn78 = data.gamepadOn78; /* .78 §7B: controller toggle */
       if (data.quality78 === "low" || data.quality78 === "med" || data.quality78 === "high") u.quality78 = data.quality78; /* .78 §7B: graphics quality */
       if (typeof data.profileBg78 === "string") u.profileBg78 = data.profileBg78; /* .78 §4 */
+      if (data.profileLayout86 === "showcase" || data.profileLayout86 === "compact") u.profileLayout86 = data.profileLayout86; /* .86 W3: layout is the OWNER's choice — renderPublicProfile32 reads the VIEWED profile's value */
+      if (typeof data.featuredGame86 === "string") u.featuredGame86 = data.featuredGame86; /* .86 W3 */
       if (data.seenGameVers78 && typeof data.seenGameVers78 === "object") u.seenGameVers78 = data.seenGameVers78; /* .78 §10: last-seen versions78 lengths */
+      if (data.feedSeen86 && typeof data.feedSeen86 === "object") u.feedSeen86 = data.feedSeen86; /* .86 W1 */
       if (Array.isArray(data.favCreators78)) u.favCreators78 = data.favCreators78.filter(function(x){ return typeof x === "string"; }).slice(0, 200); /* .78 §4 */
+      if (Array.isArray(data.followedGames86)) u.followedGames86 = data.followedGames86.filter(function(x){ return typeof x === "string"; }).slice(0, 200); /* .86 W4 */
       if (data.quests78 && typeof data.quests78 === "object") u.quests78 = data.quests78; /* .78 §6 */
       if (data.season78 && typeof data.season78 === "object") u.season78 = data.season78; /* .78 §6 */
       if (Array.isArray(data.favItems78)) u.favItems78 = data.favItems78.filter(function(x){ return typeof x === "string"; }).slice(0, 200); /* .78 §6 */
       if (typeof data.tradesCompleted78 === "number") u.tradesCompleted78 = data.tradesCompleted78; /* .78 §6 */
+      if (typeof data.xp86 === "number") u.xp86 = data.xp86; /* .86 W5 */
+      if (typeof data.level86 === "number") u.level86 = data.level86; /* .86 W5 */
       if (Array.isArray(data.competitionWins78)) u.competitionWins78 = data.competitionWins78.filter(function(w){ return w && typeof w.competitionId === "string"; }).slice(0, 52); /* .78 §8 */
       if (data.eventAtt78 && typeof data.eventAtt78 === "object") u.eventAtt78 = data.eventAtt78; /* .78 §8 */
       if (data.eventClaims78 && typeof data.eventClaims78 === "object") u.eventClaims78 = data.eventClaims78; /* .78 §8 */
@@ -12156,6 +12260,7 @@
        invCategoryNode32 is untouched and fullInventoryNode32 only filters /
        equips when canEquip70 is passed (renderProfile passes true). */
     var INV_Q70 = "";
+    var INV_OPENED86 = false; /* .86 W3: Compact hides the inventory grid until a tab is tapped (session-only, never persisted) */
     var INV_SORT70 = "name"; /* "name" | "newest" | "value" */
     function invMatch70(q, name){
       var needle = String(q || "").trim().toLowerCase();
@@ -12772,7 +12877,7 @@
       if (view==="game") renderGameDetail();
       if (view==="avatar") renderAvatar();
       if (view==="shop") renderShop();
-      if (view==="profile"){ if (typeof S_VIEWING32 !== "undefined" && S_VIEWING32) renderPublicProfile32(); else renderProfile(); }
+      if (view==="profile"){ INV_OPENED86 = false; /* .86 W3: a fresh profile open starts with the Compact inventory gate closed; in-profile re-renders keep the flag */ if (typeof S_VIEWING32 !== "undefined" && S_VIEWING32) renderPublicProfile32(); else renderProfile(); }
       if (view==="friends") renderFriends();
       if (view==="communities") renderCommunities();
       if (view==="messages") renderMessages();
@@ -12839,7 +12944,7 @@
       b.addEventListener("click", function(){
         document.body.classList.remove("side62-drawer-open");
         var v = b.getAttribute("data-nav62");
-        if (v === "inventory"){ S.ptab = "backpack"; show("profile"); return; }
+        if (v === "inventory"){ S.ptab = "backpack"; show("profile"); INV_OPENED86 = true; /* .86 W3: opening the profile AT a tab is an explicit inventory open — set after show() (which resets the flag) and re-render so the Compact gate lifts */ if ($("view-profile").classList.contains("active")){ if (typeof S_VIEWING32 !== "undefined" && S_VIEWING32) renderPublicProfile32(); else renderProfile(); } return; }
         if (v === "settings"){ openSettings(); return; }
         if (v === "profile"){ S_VIEWING32 = null; show("profile"); return; }
         show(v);
@@ -12885,6 +12990,7 @@
     var discQuery62 = "";
     var discSort62 = "popular";
     var discFavsOnly62 = false;
+    var discCol86 = ""; /* .86 W7: collection id filtering Discover, "" = All collections */
     /* .62 W3 — the Discover engine (replaces the W2 shell stub above, same
        name, same #discoverHost62 target). W2 owns the view shell + the
        show() hook that calls this; W3 owns everything inside the host.
@@ -12899,7 +13005,8 @@
           '<p class="w3-note">Every number here comes from real Blox data — likes, dates, ratings and your own play history. Sort by Highest rated to see the best-loved games first.</p>' +
           '<div class="w3-search-bar"><input id="discSearch62" type="search" placeholder="Search games by name or description…" aria-label="Search games">' +
           '<select id="discSort62" aria-label="Sort games"><option value="popular">Sort: Most liked</option><option value="players">Sort: Most players now</option><option value="newest">Sort: Newest</option><option value="updated">Sort: Recently updated</option><option value="rated">Sort: Highest rated</option></select>' +
-          '<button class="btn" id="discFavToggle62" type="button" aria-pressed="false">☆ Favorites only</button></div>' +
+          '<button class="btn" id="discFavToggle62" type="button" aria-pressed="false">☆ Favorites only</button>' +
+          '<select id="discColSel86" aria-label="Filter by collection"><option value="">All collections ▾</option></select></div>' +
           '<div class="tabs" id="discCats62" role="tablist"></div>' +
           '<div class="section-head"><h2>Recommended for you</h2><p id="discRecoSub62"></p></div><div class="game-row" id="discRecoRow62"></div><p class="empty-note" id="discRecoEmpty62" hidden></p>' +
           '<div class="section-head"><h2>BLOX Originals</h2><p>Made for Blox — not a remake of another game</p></div><div class="game-row" id="discOriginalsRow78"></div><p class="empty-note" id="discOriginalsEmpty78" hidden>No Originals yet.</p>' +
@@ -12917,6 +13024,11 @@
           ft.setAttribute("aria-pressed", discFavsOnly62 ? "true" : "false");
           renderDiscResults62();
         });
+        var cs = $("discColSel86");
+        if (cs) cs.addEventListener("change", function(){
+          discCol86 = cs.value || "";
+          renderDiscResults62();
+        });
       }
       var cats = $("discCats62");
       if (cats){
@@ -12931,6 +13043,22 @@
           cats.appendChild(b);
         });
       }
+      /* .86 W7: collections dropdown options — rebuilt every render (the shell
+         is built once, collections are not). Keeps the selection if it still exists. */
+      (function(){
+        var cs = $("discColSel86");
+        if (!cs) return;
+        var keep = discCol86;
+        cs.innerHTML = '<option value="">All collections ▾</option>';
+        myCollections86().forEach(function(c){
+          var o = document.createElement("option");
+          o.value = c.id;
+          o.textContent = c.name + " (" + c.games.length + ")";
+          cs.appendChild(o);
+        });
+        cs.value = (keep && colById86(keep)) ? keep : "";
+        if (cs.value !== discCol86) discCol86 = cs.value;
+      })();
       var inp2 = $("discSearch62");
       if (inp2 && inp2.value !== discQuery62) inp2.value = discQuery62;
       var sel2 = $("discSort62");
@@ -12954,6 +13082,7 @@
       var recoList = (discCat62 === "Recommended") ? recommended62(500).list : null;
       var list = allGames62().filter(function(g){
         if (discFavsOnly62 && !isFav62(gameIdOf(g))) return false;
+        if (discCol86 && colGames86(discCol86).indexOf(gameIdOf(g)) < 0) return false; /* .86 W7: collections filter — ANDs with Favorites-only when both are set */
         if (discCat62 === "Popular" || discCat62 === "Trending"){ /* meta categories: no genre filter */ }
         else if (discCat62 === "Recommended"){ if (recoList.indexOf(g) < 0) return false; }
         else if (catsForGame62(g).indexOf(discCat62) < 0) return false;
@@ -12973,12 +13102,13 @@
       });
       row.hidden = list.length === 0;
       var count = $("discCount62");
-      if (count) count.textContent = "Showing " + list.length + " game" + (list.length === 1 ? "" : "s") + " · " + discCat62 + (discFavsOnly62 ? " · favorites only" : "") + (q ? (" · matching “" + discQuery62.trim() + "”") : "");
+      if (count) count.textContent = "Showing " + list.length + " game" + (list.length === 1 ? "" : "s") + " · " + discCat62 + (discFavsOnly62 ? " · favorites only" : "") + (discCol86 && colById86(discCol86) ? " · in “" + colById86(discCol86).name + "”" : "") + (q ? (" · matching “" + discQuery62.trim() + "”") : "");
       var empty = $("discEmpty62");
       if (empty){
         empty.hidden = list.length > 0;
         if (!list.length){
           if (discCat62 === "Racing") empty.textContent = "No Racing games on Blox yet — Blox has no racing game. Try another category.";
+          else if (discCol86) empty.textContent = "Nothing in this collection matches — try another word, category or collection.";
           else if (discFavsOnly62) empty.textContent = "No favorites match — tap ☆ Favorite on any game card to add one.";
           else if (discCat62 === "Recommended") empty.textContent = "No recommendations yet — like or favorite a game to get personal picks.";
           else empty.textContent = "No games match — try another word, category or sort.";
@@ -13535,6 +13665,7 @@ function resetTradeState67(){
       if (typeof DIR69 !== "undefined" && DIR69){ DIR69.mode = "browse"; DIR69.q = ""; DIR69.entries = []; DIR69.lastDoc = null; DIR69.hasMore = true; DIR69.capped = false; DIR69.failed = false; DIR69.loaded = false; }
       INV_Q70 = ""; INV_SORT70 = "name";
       if (typeof S !== "undefined" && S) S.ptab = "passes";
+      INV_OPENED86 = true; /* .86 W3: an account switch lands on the Passes tab — counts as an explicit inventory open for the Compact gate */
       if (typeof cardInvTab36 !== "undefined") cardInvTab36 = "all";
       if (typeof botInvTab36 !== "undefined") botInvTab36 = "all";
       var is70 = $("invSearch70"); if (is70) is70.value = "";
@@ -14960,6 +15091,8 @@ function reassignGuestTrades67(u){
       var p = achievementProgress66(a);
       if (!p.done){ toast("Not complete yet — " + a.name + " is at " + p.cur + " / " + p.target + "."); return; }
       S.user.achievementsClaimed[id] = true;
+      if (!S.user.achievementsClaimedAt86 || typeof S.user.achievementsClaimedAt86 !== "object") S.user.achievementsClaimedAt86 = {};
+      S.user.achievementsClaimedAt86[id] = Date.now(); /* .86 W1: forward-only stamp — the feed shows achievement events ONLY for claims stamped after .86; pre-.86 claims have no date and are never backfilled */
       earnCoins(a.reward); /* adds Coins + lifetimeEarned, updateCoins + saveProfile (guest: localStorage, signed-in: Firestore — profileDocData now carries achievementsClaimed, so the claim persists in the same write) */
       toast("🏆 Achievement complete: " + a.name + " — +" + a.reward + " Coins!");
       renderAchievements66();
@@ -16473,7 +16606,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       { key:"messages", label:"New messages", desc:"Someone sends you a direct message" },
       { key:"groupInvites", label:"Group invitations", desc:"Someone invites you to join a group" },
       { key:"partyInvites", label:"Party invites", desc:"Someone invites you to their party" },
-      { key:"gameUpdates", label:"Game updates", desc:"A game you favorited publishes a new version" },
+      { key:"gameUpdates", label:"Game updates", desc:"A game you favorited or follow publishes a new version" },
       { key:"purchases", label:"Your purchases", desc:"You buy an item, a game pass or game access" },
       { key:"itemSales", label:"Item sales", desc:"Someone buys your item, limited copy or dev asset" },
       { key:"creatorMilestones", label:"Creator milestones", desc:"Your game hits a plays, favorites or rating milestone" }
@@ -17675,6 +17808,93 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
         u.achievementsClaimed = u.achievementsClaimed || {};
         if (!u.achievementsClaimed[aid]) u.achievementsClaimed[aid] = true;
       });
+      /* .86: the eight new profile fields — merge rules. Guest values survive
+         sign-in; account values are never wiped by a guest default.
+         Self-import (opts71.selfImport71, Save Code of your own code)
+         takes MAX for the counters, same as the quests combine78 rule —
+         your own code can never double your progress. */
+      (function(){
+        var self86 = !!(opts71 && opts71.selfImport71);
+        /* W1: feed seen — union per friend uid; beaten gid keys union,
+           following uid arrays union. First sight seeds (empty account
+           unions to exactly the guest value); history never floods. */
+        if (!u.feedSeen86 || typeof u.feedSeen86 !== "object") u.feedSeen86 = {};
+        if (g.feedSeen86 && typeof g.feedSeen86 === "object"){
+          ["beaten", "following"].forEach(function(k86){
+            if (!g.feedSeen86[k86] || typeof g.feedSeen86[k86] !== "object") return;
+            if (!u.feedSeen86[k86] || typeof u.feedSeen86[k86] !== "object") u.feedSeen86[k86] = {};
+            Object.keys(g.feedSeen86[k86]).forEach(function(uid86){
+              if (k86 === "beaten"){
+                if (!u.feedSeen86[k86][uid86] || typeof u.feedSeen86[k86][uid86] !== "object") u.feedSeen86[k86][uid86] = {};
+                Object.keys(g.feedSeen86[k86][uid86] || {}).forEach(function(gid86){ u.feedSeen86[k86][uid86][gid86] = true; });
+              } else {
+                u.feedSeen86[k86][uid86] = unionInto(u.feedSeen86[k86][uid86] || [], g.feedSeen86[k86][uid86] || []);
+              }
+            });
+          });
+          /* W2: milestone seen — union per creator uid; fired flags union
+             (exactly-once-ever survives merge); games snapshots take MAX
+             plays/favs, rated45 OR; followers take MAX known (null =
+             unknown, never overwrites a known count). */
+          if (g.feedSeen86.miles && typeof g.feedSeen86.miles === "object"){
+            if (!u.feedSeen86.miles || typeof u.feedSeen86.miles !== "object") u.feedSeen86.miles = {};
+            Object.keys(g.feedSeen86.miles).forEach(function(cuid86){
+              var gm86 = g.feedSeen86.miles[cuid86], um86 = u.feedSeen86.miles[cuid86];
+              if (!um86 || typeof um86 !== "object"){ u.feedSeen86.miles[cuid86] = gm86; return; }
+              if (gm86.games && typeof gm86.games === "object"){
+                if (!um86.games || typeof um86.games !== "object") um86.games = {};
+                Object.keys(gm86.games).forEach(function(gid86){
+                  var gg86 = gm86.games[gid86] || {}, ug86 = um86.games[gid86] || {};
+                  um86.games[gid86] = { plays: Math.max(ug86.plays || 0, gg86.plays || 0), favs: Math.max(ug86.favs || 0, gg86.favs || 0), rated45: !!(ug86.rated45 || gg86.rated45) };
+                });
+              }
+              if (typeof gm86.followers === "number" && (typeof um86.followers !== "number" || gm86.followers > um86.followers)) um86.followers = gm86.followers;
+              if (gm86.fired && typeof gm86.fired === "object"){
+                if (!um86.fired || typeof um86.fired !== "object") um86.fired = {};
+                Object.keys(gm86.fired).forEach(function(k86){ um86.fired[k86] = true; });
+              }
+            });
+          }
+        }
+        /* W1: leveled-up seen — MAX per friend uid (a level once seen is never un-seen). */
+        if (g.feedSeen86 && g.feedSeen86.levels && typeof g.feedSeen86.levels === "object"){
+          if (!u.feedSeen86.levels || typeof u.feedSeen86.levels !== "object") u.feedSeen86.levels = {};
+          Object.keys(g.feedSeen86.levels).forEach(function(uid86){
+            u.feedSeen86.levels[uid86] = Math.max(u.feedSeen86.levels[uid86] || 0, g.feedSeen86.levels[uid86] || 0);
+          });
+        }
+        /* W1: achievement claim stamps — fill-missing-only, like
+           achievementsClaimed above; an account stamp is never overwritten. */
+        if (!u.achievementsClaimedAt86 || typeof u.achievementsClaimedAt86 !== "object") u.achievementsClaimedAt86 = {};
+        Object.keys(g.achievementsClaimedAt86 || {}).forEach(function(aid86){
+          if (!u.achievementsClaimedAt86[aid86]) u.achievementsClaimedAt86[aid86] = g.achievementsClaimedAt86[aid86];
+        });
+        /* W3: layout + featured game — adopt the guest's pick ONLY while the
+           account is still at its default (same rule as the .25 body merge:
+           a guest default must never reset a choice the player made). */
+        if ((u.profileLayout86 || "classic") === "classic" && (g.profileLayout86 === "showcase" || g.profileLayout86 === "compact")) u.profileLayout86 = g.profileLayout86;
+        if ((u.featuredGame86 || "") === "" && typeof g.featuredGame86 === "string" && g.featuredGame86 !== "") u.featuredGame86 = g.featuredGame86;
+        /* W4: followed games — union, dedupe, cap 200. */
+        u.followedGames86 = unionInto(u.followedGames86 || [], g.followedGames86 || []).slice(0, 200);
+        /* W7: collections — merge by id; the account's collection wins on
+           an id clash; guest-only collections append; cap 10 / 100 games. */
+        if (Array.isArray(g.gameCols86)){
+          if (!Array.isArray(u.gameCols86)) u.gameCols86 = [];
+          var colIds86 = {};
+          u.gameCols86.forEach(function(c){ if (c && c.id) colIds86[c.id] = true; });
+          g.gameCols86.forEach(function(c){
+            if (!c || typeof c.id !== "string" || !c.id || colIds86[c.id]) return;
+            if (u.gameCols86.length >= 10) return;
+            u.gameCols86.push({ id: c.id, name: (typeof c.name === "string" ? c.name.slice(0, 30) : "Collection"), games: (Array.isArray(c.games) ? c.games.filter(function(x){ return typeof x === "string"; }).slice(0, 100) : []) });
+            colIds86[c.id] = true;
+          });
+        }
+        /* W5: lifetime XP — ADD on a guest merge (same as tradesCompleted78:
+           guest and account awards are distinct sessions), MAX on a
+           self-import. Level is a watermark — MAX on both paths, never ADD. */
+        u.xp86 = self86 ? Math.max(u.xp86 || 0, g.xp86 || 0) : (u.xp86 || 0) + (g.xp86 || 0);
+        u.level86 = Math.max(u.level86 || 1, g.level86 || 1);
+      })();
       Object.keys(g.gameStats || {}).forEach(function(gid){
         u.gameStats = u.gameStats || {};
         u.gameStats[gid] = u.gameStats[gid] || {};
@@ -18075,7 +18295,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       /* everyone's published places for the homepage */
       listeners.push(db.collection("places").where("published", "==", true).onSnapshot(function(snap){
         PLACES_ALL = snap.docs.map(placeFromDoc);
-        deriveGameUpdates78(); /* .78 §10: a favorited game whose versions78 grew past my last-seen length notifies me (recipient-side) */
+        deriveGameUpdates78(); /* .86 W4: a favorited OR followed game whose versions78 grew past my last-seen length notifies me (recipient-side) */
         if ($("view-home").classList.contains("active")) renderHome();
       }, function(){}));
       /* .78 §9: places shared with me as an editor — they join my Studio
@@ -19635,6 +19855,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       renderTrailer78(game); /* .78 §7A: trailer slot (embed or "No trailer yet") */
       var liked = S.user && S.user.likedGames && S.user.likedGames.indexOf(gid) >= 0;
       var favd = S.user && S.user.favGames && S.user.favGames.indexOf(gid) >= 0;
+      var followed86 = isFollowing86(gid); /* .86 W4 */
       var likeCount = likeCount66(game);
       $("detailMeta").innerHTML = "<span data-plays77=\"" + gid + "\">▶ " + fmtPlays66(publicPlaysTotal77(game)) + "</span><span>♥ " + fmtLikes66(likeCount) + "</span><span data-rating78=\"" + gid + "\">" + ratingText78(game) + "</span>" + (game.goal ? "<span>🎯 " + esc(game.goal) + "</span>" : "") + (game.difficulty78 && game.difficulty78 !== "normal" ? "<span>🎚️ Difficulty: " + esc(game.difficulty78) + "</span>" : "") + (game.chat78 === "off" ? "<span>💬 Chat off</span>" : ""); /* .78 §7B: owner difficulty / chat shown honestly. .79 W0 B7: plays is the platform total now (same source as the Top players board + the game cards), repainted by paintCardCounts77 when the scan lands — not my own plays. */
       var servers = serversFor(game);
@@ -19666,7 +19887,32 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       var fb2 = $("detailFavBtn");
       fb2.textContent = favd ? "★ Favorited" : "★ Favorite";
       fb2.classList.toggle("btn-blue", !!favd);
+      /* .86 W4: Follow-updates toggle — same paint pattern as ★ Favorite.
+         Guests see it DISABLED with the sign-in note (renderRateWidget78
+         pattern, §20997): guests have no profile doc, so follows can't save.
+         NOTE: do NOT gate on requireLoginForDetail() — guests pass it. */
+      var flb86 = $("detailFollowBtn86");
+      if (flb86){
+        flb86.textContent = followed86 ? "🔔 Following updates" : "🔔 Follow updates";
+        flb86.classList.toggle("btn-blue", !!followed86);
+        flb86.disabled = !S.user || !!S.user.guest;
+        flb86.title = (!S.user || S.user.guest) ? "Sign in to follow game updates" : (followed86 ? "Tap to stop following updates for this game" : "Tap to get notified when this game updates");
+      }
+      var fln86 = $("detailFollowNote86");
+      if (fln86){
+        if (!S.user || S.user.guest){
+          fln86.hidden = false;
+          fln86.textContent = "Sign in to follow game updates";
+        } else if (typeof game.build === "function"){
+          fln86.hidden = false;
+          fln86.textContent = "Built-in games only get update notes when Blox itself updates them.";
+        } else {
+          fln86.hidden = true;
+          fln86.textContent = "";
+        }
+      }
       renderRateWidget78(); /* .78 W1 UI: star widget under the Like/Favorite buttons */
+      loadReviews86(gid); renderReviewWrite86(); renderReviews86(); /* .86 W6: reviews — write box under the star widget, list after At a glance */
       /* servers */
       var sw = $("detailServers"); sw.innerHTML = "";
       var inGame = friendsInGame(gid);
@@ -20324,6 +20570,15 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       if (i >= 0){ S.user.favGames.splice(i, 1); toast("Removed from your favorites."); } else { S.user.favGames.push(gid); toast("Added to your favorites ★"); }
       saveProfile(); renderGameDetail();
     });
+    $("detailFollowBtn86").addEventListener("click", function(){
+      if (!S.detailGame) return;
+      if (!S.user || S.user.guest){ toast("Sign in to follow game updates — guest accounts can't save follows yet."); return; }
+      toggleFollow86(S.detailGame);
+    });
+    $("detailColsBtn86").addEventListener("click", function(){
+      if (!S.detailGame || requireLoginForDetail()) return;
+      openColsMenu86(S.detailGame, $("detailColsBtn86"));
+    });
 
     /* ================= Home ================= */
     function gameCard(game, kind, opts){
@@ -20338,8 +20593,10 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
         '<div class="card-body"><h3>' + esc(game.name) + '</h3>' +
         '<div class="byline">by ' + gameAuthorHTML(game) + '</div>' +
         '<div class="card-meta">' + meta + '</div>' +
-        '<div class="card-btns"><button class="btn btn-green" type="button" data-act="play" aria-label="Play ' + esc(game.name) + '">' + (locked50 ? '▶ Play — ' + fmtCoins(price50) + ' 🪙' : '▶ Play') + '</button>' +
-        (opts.fav ? '<button class="btn' + (isFav62(gameIdOf(game)) ? ' w3-fav-on' : '') + '" type="button" data-act="fav">' + (isFav62(gameIdOf(game)) ? '★ Favorited' : '☆ Favorite') + '</button>' : '') +
+        '<div class="card-btns" style="position:relative"><button class="btn btn-green" type="button" data-act="play" aria-label="Play ' + esc(game.name) + '">' + (locked50 ? '▶ Play — ' + fmtCoins(price50) + ' 🪙' : '▶ Play') + '</button>' +
+        (opts.fav ? '<button class="btn' + (isFav62(gameIdOf(game)) ? ' w3-fav-on' : '') + '" type="button" data-act="fav">' + (isFav62(gameIdOf(game)) ? '★ Favorited' : '☆ Favorite') + '</button>' +
+        (opts.fav ? '<button class="btn" type="button" data-act="cols">＋ Collections</button>' : '') +
+        '<button class="btn' + (isFollowing86(gameIdOf(game)) ? ' btn-blue' : '') + '" type="button" data-act="follow" ' + ((!S.user || S.user.guest) ? 'disabled title="Sign in to follow game updates"' : '') + '>' + (isFollowing86(gameIdOf(game)) ? '🔔 Following' : '🔔 Follow') + '</button>' : '') +
         (opts.edit ? '<button class="btn btn-blue" type="button" data-act="edit">✏️ Edit</button>' : '') +
         (opts.del ? '<button class="btn btn-red" type="button" data-act="del">🗑️ Delete</button>' : '') + '</div></div>';
       el.querySelector('[data-act="play"]').addEventListener("click", function(e){
@@ -20352,6 +20609,19 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       if (opts.fav){
         var favBtn62 = el.querySelector('[data-act="fav"]');
         if (favBtn62) favBtn62.addEventListener("click", function(e){ e.stopPropagation(); toggleFav62(game); });
+      }
+      /* .86 W7: the ＋ Collections menu — same action area as the ☆ button.
+         One open menu at a time (COLS_MENU86); closes on outside click /
+         Escape / after a toggle. Name entry is an inline input — NEVER
+         prompt() (the page has exactly one .prompt() site, promptInstall74). */
+      if (opts.fav){
+        var colsBtn86 = el.querySelector('[data-act="cols"]');
+        if (colsBtn86) colsBtn86.addEventListener("click", function(e){ e.stopPropagation(); openColsMenu86(game, colsBtn86); });
+      }
+      /* .86 W4: the 🔔 Follow toggle — same action area and wiring as ☆. */
+      if (opts.fav){
+        var followBtn86 = el.querySelector('[data-act="follow"]');
+        if (followBtn86) followBtn86.addEventListener("click", function(e){ e.stopPropagation(); toggleFollow86(game); });
       }
       /* .42: the author byline opens the author's public profile (not the game) */
       var by42 = el.querySelector(".byline");
@@ -20529,6 +20799,11 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
     if (homeFriendsBtn) homeFriendsBtn.addEventListener("click", function(){ show("friends"); });
     var friendsTopBtn = $("btnFriendsTop");
     if (friendsTopBtn) friendsTopBtn.addEventListener("click", function(){ show("friends"); });
+    var feedAllBtn = $("btnFeedAll86");
+    if (feedAllBtn) feedAllBtn.addEventListener("click", function(){ show("friends"); setFeedTab86("friends"); });
+    document.querySelectorAll("[data-feedtab86]").forEach(function(b){
+      b.addEventListener("click", function(){ setFeedTab86(b.getAttribute("data-feedtab86")); });
+    }); /* .86 W1 */
     var homeFriendsPrevBtn = $("homeFriendsPrev");
     if (homeFriendsPrevBtn) homeFriendsPrevBtn.addEventListener("click", function(){ if (homeFriendsPage > 0){ homeFriendsPage--; renderHomeFriendsPage(); } });
     var homeFriendsNextBtn = $("homeFriendsNext");
@@ -20968,6 +21243,16 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
         RATING_TOTALS78.map[gid] = t;
         ensureShopFields(S.user);
         S.user.gameRatings78[gid] = stars;
+        /* .86 W6: a widget star tap also moves my review's stars so the review never
+           disagrees with my vote. Separate best-effort write — the review transaction
+           (§5) is the authoritative path. If it fails, the review keeps its old stars
+           until my next resubmit (which re-syncs them). */
+        if (REVIEWS86.myReview && REVIEWS86.myReview.uid === S.user.uid && Number(REVIEWS86.myReview.stars) !== stars){
+          FB.db.collection("gameReviews86").doc(gid + "_" + S.user.uid).update({ stars: stars, updatedAt: fbTs() }).then(function(){
+            REVIEWS86.myReview.stars = stars;
+            if (S.detailGame && gameIdOf(S.detailGame) === gid) renderReviews86();
+          }).catch(function(){});
+        }
         saveProfile();
         paintRatingCounts78();
         if (S.detailGame && gameIdOf(S.detailGame) === gid && $("view-game") && $("view-game").classList.contains("active")) renderGameDetail();
@@ -21027,6 +21312,288 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
           btn.addEventListener("click", function(){ rateGame78(gid, Number(btn.getAttribute("data-rate78"))); });
         })(btns[i]);
       }
+    }
+    /* .86 W6: game reviews — ONE review per person per game, stored as a flat doc
+       gameReviews86/{gameId}_{uid} so the rules can enforce own-doc only, exactly
+       like the ratings vote docs (.78) and item comments (.84 W1-2).
+       Fields: { gameId, uid, username, stars, text, updatedAt }. username is copied
+       from the signed-in profile at write time, never typed free. Lists are fetched
+       per game when its detail opens and cached for the session; newest first.
+       The ★ average is NEVER computed here — it stays single-sourced from
+       ratingTotals via avgRating78 (the widget + the At-a-glance Rating cell).
+       Abusive reviews reuse the existing report path (openReport78, kind "game") —
+       no second moderation system. Until the .86 rules draft is published, review
+       writes are refused online, so a failed submit toasts honestly and keeps the
+       text in the box — never a fake posted review. */
+    var REVIEWS86 = { gid: "", list: [], loading: false, at: 0, offline: false, shown: 10, myReview: null };
+    var REVIEW_WRITE86 = { gid: "", stars: 0, editing: false };
+    function loadReviews86(gid, force){
+      if (!gid) return;
+      if (REVIEWS86.loading) return;
+      if (!force && REVIEWS86.gid === gid && REVIEWS86.at){ renderReviews86(); return; }
+      if (typeof FB === "undefined" || !FB.db || !FB.ok){ REVIEWS86 = { gid: gid, list: [], loading: false, at: 0, offline: true, shown: 10, myReview: null }; renderReviews86(); return; }
+      REVIEWS86.loading = true;
+      REVIEWS86.gid = gid;
+      REVIEWS86.offline = false;
+      try {
+        FB.db.collection("gameReviews86").where("gameId", "==", gid).get().then(function(snap){
+          if (!S.detailGame || gameIdOf(S.detailGame) !== gid) return; /* race guard: the player already opened another game */
+          var list = [];
+          (snap.docs || []).forEach(function(d){
+            var dd = d.data() || {};
+            list.push({ id: d.id, gameId: dd.gameId || gid, uid: dd.uid || "", username: dd.username || "Someone", stars: Number(dd.stars) || 0, text: dd.text || "", updatedAt: dd.updatedAt || null });
+          });
+          list.sort(function(a, b){ return (tsToMillis(b.updatedAt) || 0) - (tsToMillis(a.updatedAt) || 0); });
+          var mine = null;
+          if (S.user && !S.user.guest){ list.forEach(function(r){ if (r.uid === S.user.uid) mine = r; }); }
+          REVIEWS86 = { gid: gid, list: list, loading: false, at: Date.now(), offline: false, shown: 10, myReview: mine };
+          renderReviews86(); renderReviewWrite86();
+        }).catch(function(){
+          REVIEWS86.loading = false;
+          REVIEWS86.offline = true;
+          renderReviews86();
+        });
+      } catch(e){ REVIEWS86.loading = false; REVIEWS86.offline = true; renderReviews86(); }
+    }
+    /* .86 W6: the review write box, under the star widget. 5 stars pre-filled from my
+       existing rating (my review's stars first, else my vote via getMyRating78) +
+       a text box (10–500 chars). Tapping a star here only sets the DRAFT — nothing
+       is submitted until Post review. Guests see the list + a sign-in note, no box. */
+    function renderReviewWrite86(){
+      var host = $("detailReviewWrite86");
+      if (!host) return;
+      var game = S.detailGame;
+      if (!game){ host.innerHTML = ""; return; }
+      var gid = gameIdOf(game);
+      if (!S.user || S.user.guest){
+        host.innerHTML = '<p style="color:var(--muted);font-size:.9rem;text-align:center;margin-top:.35rem">Sign in to write a review — you can still read what players think below.</p>';
+        return;
+      }
+      var mine = (REVIEWS86.gid === gid) ? REVIEWS86.myReview : null;
+      if (REVIEW_WRITE86.gid !== gid){ REVIEW_WRITE86 = { gid: gid, stars: 0, editing: false }; }
+      if (!REVIEW_WRITE86.editing){
+        REVIEW_WRITE86.stars = (mine && mine.stars) || getMyRating78(gid) || 0;
+      }
+      var stars = REVIEW_WRITE86.stars;
+      var draft = "";
+      var oldTa = $("reviewText86");
+      if (oldTa) draft = oldTa.value; /* keep the typed text across re-renders (itemComments pattern) */
+      var html = '<div style="text-align:center;margin-top:.5rem;border-top:1px solid var(--line);padding-top:.5rem">';
+      html += '<div style="font-weight:700">Write a review</div>';
+      html += '<div style="margin-top:.15rem">';
+      for (var n = 1; n <= 5; n++){
+        html += '<button type="button" data-writestar86="' + n + '" aria-label="Review ' + n + " star" + (n === 1 ? "" : "s") + '" style="background:none;border:none;cursor:pointer;font-size:1.45rem;line-height:1;padding:.1rem .18rem;color:' + (n <= stars ? "#ffb020" : "var(--muted)") + '">' + (n <= stars ? "★" : "☆") + "</button>";
+      }
+      html += '</div>';
+      html += '<textarea id="reviewText86" rows="3" maxlength="500" placeholder="What did you think of this game? (10–500 characters)" style="width:100%;box-sizing:border-box;border-radius:10px;border:1.5px solid var(--line);background:var(--panel-2);color:var(--ink);padding:.6rem;margin-top:.4rem;text-align:left"></textarea>';
+      html += '<div style="display:flex;gap:.5rem;margin-top:.4rem;flex-wrap:wrap;justify-content:center"><button class="btn btn-blue sm" id="reviewSubmit86" type="button">' + (mine ? "Update review" : "Post review") + '</button>';
+      if (REVIEW_WRITE86.editing) html += '<button class="btn sm" id="reviewCancel86" type="button">Cancel</button>';
+      html += '<span style="color:var(--muted);font-size:.82rem;align-self:center">One review per person — posting again replaces yours. Under 10 characters saves as just a rating.</span></div>';
+      html += '<div id="reviewMsg86" style="color:var(--muted);font-size:.85rem;margin-top:.3rem"></div></div>';
+      host.innerHTML = html;
+      var ta = $("reviewText86");
+      if (ta && draft) ta.value = draft;
+      host.querySelectorAll("[data-writestar86]").forEach(function(b){
+        b.addEventListener("click", function(){
+          REVIEW_WRITE86.stars = Number(b.getAttribute("data-writestar86"));
+          renderReviewWrite86();
+          var ta2 = $("reviewText86"); /* re-render wipes focus — put it back */
+          if (ta2 && draft) ta2.value = draft;
+        });
+      });
+      var sb = $("reviewSubmit86");
+      if (sb) sb.addEventListener("click", function(){ submitReview86(gid); });
+      var cb = $("reviewCancel86");
+      if (cb) cb.addEventListener("click", function(){ REVIEW_WRITE86.editing = false; renderReviewWrite86(); });
+    }
+    /* .86 W6: submit my review. ONE transaction writes THREE docs: the ratings vote
+       (ratings/{gid}_{uid}) + the totals (ratingTotals/{gid}) — the EXACT rateGame78
+       shape below, lines 20946–20963 — AND the review doc (gameReviews86/{gid}_{uid}).
+       One review per user per game; submitting again overwrites the same doc id
+       (changeable, like ratings). Text under 10 chars is NOT an error: it saves as
+       just a rating (vote + totals only, no review doc) — see ratingOnly below.
+       A transaction fails if ANY write is denied, so until the .86 rules draft
+       publishes this whole submit is refused and the catch shows the honest refusal —
+       never a fake posted review. */
+    function submitReview86(gid){
+      if (!S.user){ toast("Sign in to review games."); return; }
+      if (S.user.guest){ toast("Guests can't review games — sign in to write a review."); return; }
+      var ta = $("reviewText86");
+      var text = ta ? String(ta.value || "").trim() : "";
+      var stars = Number(REVIEW_WRITE86.stars) || 0;
+      if (!Number.isInteger(stars) || stars < 1 || stars > 5){ toast("Pick 1 to 5 stars first — tap a star above."); return; }
+      if (!FB.ok || !FB.db){ toast("Reviews need an online connection — check your connection and try again."); return; }
+      if (!rateOk78("review86", 1, 10000) || !rateOk78("reviewHour86", 20, 3600000)){ toast("You're reviewing too fast — try again in a bit."); return; }
+      rateNote78("review86"); rateNote78("reviewHour86");
+      var msgEl = $("reviewMsg86");
+      if (text.length > 500) text = text.slice(0, 500);
+      var ratingOnly = text.length < 10;
+      var hadReview = !!(REVIEWS86.gid === gid && REVIEWS86.myReview);
+      var myUid = S.user.uid;
+      var voteRef = FB.db.collection("ratings").doc(gid + "_" + myUid);
+      var totalsRef = FB.db.collection("ratingTotals").doc(gid);
+      var reviewRef = FB.db.collection("gameReviews86").doc(gid + "_" + myUid);
+      var oldStars = 0, changed = false, reviewChanged = false;
+      FB.db.runTransaction(function(tx){
+        return tx.get(voteRef).then(function(vdoc){
+          return tx.get(totalsRef).then(function(tdoc){
+            return tx.get(reviewRef).then(function(rdoc){
+              /* --- vote + totals: the EXACT rateGame78 shape (lines 20949–20960) --- */
+              if (!vdoc.exists){
+                changed = true;
+                tx.set(voteRef, { gameId: gid, uid: myUid, stars: stars, updatedAt: fbTs() });
+                if (!tdoc.exists) tx.set(totalsRef, { ratingSum: stars, ratingCount: 1 });
+                else tx.update(totalsRef, { ratingSum: fbInc(stars), ratingCount: fbInc(1) });
+              } else {
+                oldStars = (vdoc.data() && Number(vdoc.data().stars)) || 0;
+                if (oldStars === stars){ /* same vote: no vote/totals writes — the review may still change below */ }
+                else {
+                  changed = true;
+                  tx.set(voteRef, { stars: stars, updatedAt: fbTs() }, { merge: true });
+                  tx.update(totalsRef, { ratingSum: fbInc(stars - oldStars) });
+                }
+              }
+              /* --- review doc: only when the text is a real review (10–500 chars) --- */
+              if (ratingOnly){
+                if (rdoc.exists && Number((rdoc.data() || {}).stars) !== stars){
+                  reviewChanged = true; /* rating-only resubmit: keep the old text, sync its stars */
+                  tx.update(reviewRef, { stars: stars, updatedAt: fbTs() });
+                }
+                return;
+              }
+              if (!rdoc.exists){
+                reviewChanged = true;
+                tx.set(reviewRef, { gameId: gid, uid: myUid, username: S.user.name || "Someone", stars: stars, text: text, updatedAt: fbTs() });
+              } else {
+                var old = rdoc.data() || {};
+                if (Number(old.stars) !== stars || old.text !== text){
+                  reviewChanged = true;
+                  tx.update(reviewRef, { stars: stars, text: text, username: S.user.name || "Someone", updatedAt: fbTs() });
+                }
+              }
+            });
+          });
+        });
+      }).then(function(){
+        if (!changed && !reviewChanged){
+          if (msgEl) msgEl.textContent = "Nothing changed — that's already your review.";
+          return;
+        }
+        if (changed){
+          var t = RATING_TOTALS78.map[gid] || { sum: 0, count: 0 };
+          if (oldStars){ t.sum += stars - oldStars; }
+          else { t.sum += stars; t.count += 1; }
+          RATING_TOTALS78.map[gid] = t;
+          ensureShopFields(S.user);
+          S.user.gameRatings78[gid] = stars;
+          saveProfile();
+          paintRatingCounts78();
+        }
+        REVIEW_WRITE86.editing = false;
+        if (ta) ta.value = "";
+        loadReviews86(gid, true);
+        if (S.detailGame && gameIdOf(S.detailGame) === gid && $("view-game") && $("view-game").classList.contains("active")) renderGameDetail();
+        toast(ratingOnly
+          ? ("Saved as just a rating (" + stars + "★) — write 10 or more characters to post it as a review.")
+          : (hadReview ? "Review updated." : "Review posted — thanks!"));
+      }).catch(function(){
+        toast("Couldn't save your review — game reviews aren't online yet (the rules for them aren't published). Nothing was changed.");
+      });
+    }
+    function reviewStars86(n){ var s = ""; for (var i = 1; i <= 5; i++) s += (i <= n ? "★" : "☆"); return s; }
+    /* .86 W6: review-row dates reuse fmtAgo86 — W1's single relative-time helper,
+       defined exactly once. It takes MILLISECONDS, so the Firestore timestamp goes
+       through tsToMillis first, and a missing timestamp shows no date at all
+       (fmtAgo86(0) would read as a huge "Nw ago"). fmtAgo86 has no absolute-date
+       fallback, so rows older than a week read "Nw ago" — accepted per the W6
+       override rather than defining a second relative-time helper. */
+    function renderReviews86(){
+      var host = $("detailReviews86");
+      if (!host) return;
+      var gid = (S.detailGame && gameIdOf(S.detailGame)) || "";
+      if (!gid || REVIEWS86.gid !== gid){ host.innerHTML = ""; return; }
+      if (REVIEWS86.loading){ host.innerHTML = '<p style="color:var(--muted)">Loading reviews…</p>'; return; }
+      if (REVIEWS86.offline){ host.innerHTML = '<p style="color:var(--muted)">Reviews need an online connection — check your connection and try again.</p>'; return; }
+      var rows = REVIEWS86.list.slice();
+      var mine = REVIEWS86.myReview;
+      if (mine){ rows = rows.filter(function(r){ return r.id !== mine.id; }); rows.unshift(mine); }
+      if (!rows.length){ host.innerHTML = '<p style="color:var(--muted)">No reviews yet — be the first to write one.</p>'; return; }
+      var shown = rows.slice(0, REVIEWS86.shown);
+      var html = "";
+      shown.forEach(function(r){
+        var isMine = S.user && !S.user.guest && r.uid === S.user.uid;
+        var initial = (r.username || "?").charAt(0).toUpperCase();
+        html += '<div data-review86="' + esc(r.id) + '" style="border-top:1px solid var(--line);padding:.6rem 0">';
+        html += '<div style="display:flex;gap:.5rem;align-items:center"><span class="avatar-dot" style="background:#5b6b8c">' + esc(initial) + '</span>';
+        html += '<button type="button" data-review-user86="' + esc(r.uid) + '" data-review-name86="' + esc(r.username) + '" style="background:none;border:none;cursor:pointer;font-weight:700;color:var(--ink);font-size:1rem;padding:0;text-align:left">' + esc(r.username) + '</button>';
+        html += '<span style="color:#ffb020" aria-label="' + r.stars + ' out of 5 stars">' + reviewStars86(r.stars) + '</span>';
+        html += '<span style="color:var(--muted);font-size:.82rem">' + esc(r.updatedAt ? fmtAgo86(tsToMillis(r.updatedAt)) : "") + '</span></div>';
+        html += '<div style="white-space:pre-wrap;word-break:break-word;margin:.35rem 0 0 2.35rem">' + esc(r.text) + '</div>';
+        html += '<div style="display:flex;gap:.5rem;margin:.35rem 0 0 2.35rem;flex-wrap:wrap">';
+        if (isMine){
+          html += '<button type="button" class="btn sm" data-review-edit86="' + esc(r.id) + '">Edit</button>';
+          html += '<button type="button" class="btn sm" data-review-del86="' + esc(r.id) + '">Delete</button>';
+        } else {
+          html += '<button type="button" class="btn sm" data-review-report86="' + esc(r.id) + '">⚑ Report</button>';
+        }
+        html += '</div></div>';
+      });
+      if (rows.length > REVIEWS86.shown){
+        html += '<button type="button" class="btn sm" id="reviewMore86" style="margin-top:.5rem">Show more (' + (rows.length - REVIEWS86.shown) + ' more)</button>';
+      }
+      host.innerHTML = html;
+      host.querySelectorAll("[data-review-user86]").forEach(function(b){
+        b.addEventListener("click", function(){ openPublicProfile32(b.getAttribute("data-review-user86"), b.getAttribute("data-review-name86") || "Someone", null); });
+      });
+      host.querySelectorAll("[data-review-edit86]").forEach(function(b){
+        b.addEventListener("click", function(){ startReviewEdit86(b.getAttribute("data-review-edit86")); });
+      });
+      host.querySelectorAll("[data-review-del86]").forEach(function(b){
+        b.addEventListener("click", function(){ deleteReview86(b.getAttribute("data-review-del86"), b); });
+      });
+      host.querySelectorAll("[data-review-report86]").forEach(function(b){
+        b.addEventListener("click", function(){
+          var r = null;
+          REVIEWS86.list.forEach(function(x){ if (x.id === b.getAttribute("data-review-report86")) r = x; });
+          openReport78("game", b.getAttribute("data-review-report86"), r ? r.uid : "", ((S.detailGame && S.detailGame.name) || "game") + (r ? " — review by " + r.username : ""));
+          if (r && $("reportDetails78")) $("reportDetails78").value = (r.text || "").slice(0, 400);
+        });
+      });
+      var more = $("reviewMore86");
+      if (more) more.addEventListener("click", function(){ REVIEWS86.shown += 10; renderReviews86(); });
+    }
+    function startReviewEdit86(docId){
+      var r = null;
+      REVIEWS86.list.forEach(function(x){ if (x.id === docId) r = x; });
+      if (!r) return;
+      REVIEW_WRITE86 = { gid: REVIEWS86.gid, stars: r.stars, editing: true };
+      renderReviewWrite86();
+      var ta = $("reviewText86");
+      if (ta){ ta.value = r.text; ta.focus(); }
+      var host = $("detailReviewWrite86");
+      if (host && host.scrollIntoView) host.scrollIntoView({ block: "nearest" });
+    }
+    /* .86 W6: delete my own review (tap-again-to-confirm, same as deleteItemComment84).
+       The rules allow author-or-platform-owner delete; the owner side is exercised
+       through the reports Admin queue, not from this button. */
+    function deleteReview86(docId, btn){
+      if (!S.user || S.user.guest){ toast("Sign in to delete reviews."); return; }
+      if (btn && btn.getAttribute("data-confirm86") !== "1"){
+        btn.setAttribute("data-confirm86", "1");
+        btn.textContent = "Tap again to delete";
+        setTimeout(function(){ if (btn.isConnected){ btn.removeAttribute("data-confirm86"); btn.textContent = "Delete"; } }, 4000);
+        return;
+      }
+      if (!FB.ok || !FB.db){ toast("Reviews need an online connection"); return; }
+      FB.db.collection("gameReviews86").doc(docId).delete().then(function(){
+        REVIEWS86.list = REVIEWS86.list.filter(function(x){ return x.id !== docId; });
+        REVIEWS86.myReview = null;
+        REVIEW_WRITE86.editing = false;
+        renderReviews86(); renderReviewWrite86();
+        toast("Review deleted.");
+      }).catch(function(){
+        toast("Couldn't delete your review — game reviews aren't online yet (the rules for them aren't published). Nothing was deleted.");
+      });
     }
     /* .84 W1-1: item ratings engine — mirror of the .78 game ratings
        (rateGame78): one vote per signed-in player per item, stored as
@@ -21590,6 +22157,257 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       if ($("view-discover") && $("view-discover").classList.contains("active")) renderDiscover62();
       else if ($("view-home") && $("view-home").classList.contains("active")) renderHome();
     }
+    /* .86 W7 — Game collections. Storage: gameCols86 [{ id, name, games:[gid] }]
+       on MY profile doc only (profileDocData, §1). Caps: 10 collections,
+       100 games each, names trimmed + sliced to 30 chars. A game may sit in
+       several lists; removing from a list NEVER touches favGames[]; deleting a
+       list NEVER touches favGames[]. No sharing in v1 — collections are never
+       read from another player's doc. */
+    var COLS_MAX86 = 10, COLS_GAMES_MAX86 = 100, COLS_NAME_MAX86 = 30;
+    function ensureCols86(){
+      if (!S.user) return [];
+      if (!Array.isArray(S.user.gameCols86)) S.user.gameCols86 = [];
+      /* Sanitize on read (same filter-don't-drop pattern as favItems78):
+         bad game ids are dropped, the list itself is kept; caps enforced. */
+      S.user.gameCols86 = S.user.gameCols86.filter(function(c){
+        return c && typeof c.id === "string" && !!c.id &&
+          typeof c.name === "string" && Array.isArray(c.games);
+      }).slice(0, COLS_MAX86).map(function(c){
+        return { id: c.id, name: c.name.slice(0, COLS_NAME_MAX86),
+          games: c.games.filter(function(g, i, a){ return typeof g === "string" && !!g && a.indexOf(g) === i; }).slice(0, COLS_GAMES_MAX86) };
+      });
+      return S.user.gameCols86;
+    }
+    function myCollections86(){ return ensureCols86(); }
+    function colById86(id){
+      var cols = ensureCols86();
+      for (var i = 0; i < cols.length; i++) if (cols[i].id === id) return cols[i];
+      return null;
+    }
+    function colHas86(id, gid){
+      var c = colById86(id);
+      return !!c && c.games.indexOf(gid) >= 0;
+    }
+    function colGames86(id){
+      var c = colById86(id);
+      return c ? c.games.slice() : [];
+    }
+    function createCollection86(name){
+      if (!S.user){ toast("Log in or sign up to make collections."); return null; }
+      ensureShopFields(S.user);
+      var cols = ensureCols86();
+      var clean = String(name == null ? "" : name).trim().slice(0, COLS_NAME_MAX86);
+      if (!clean){ toast("Give the collection a name first."); return null; }
+      if (cols.length >= COLS_MAX86){ toast("You can have up to 10 collections — delete one to make a new one."); return null; }
+      var c = { id: "c86_" + Date.now().toString(36) + "_" + Math.floor(Math.random() * 1e6).toString(36), name: clean, games: [] };
+      cols.push(c);
+      saveProfile();
+      return c;
+    }
+    function toggleGameInCol86(id, gid){
+      if (!S.user || !gid) return false;
+      ensureShopFields(S.user);
+      var c = colById86(id);
+      if (!c) return false;
+      var i = c.games.indexOf(gid);
+      if (i >= 0){ c.games.splice(i, 1); toast("Removed from “" + c.name + "”."); }
+      else {
+        if (c.games.length >= COLS_GAMES_MAX86){ toast("“" + c.name + "” already has 100 games — the most a collection holds."); return false; }
+        c.games.push(gid); /* dedupe by construction: indexOf was -1 */
+        toast("Added to “" + c.name + "”.");
+      }
+      saveProfile();
+      return true;
+    }
+    function renameCollection86(id, name){
+      if (!S.user) return false;
+      var c = colById86(id);
+      if (!c) return false;
+      var clean = String(name == null ? "" : name).trim().slice(0, COLS_NAME_MAX86);
+      if (!clean){ toast("Give the collection a name first."); return false; }
+      c.name = clean;
+      saveProfile();
+      return true;
+    }
+    function deleteCollection86(id){
+      if (!S.user) return false;
+      var cols = ensureCols86();
+      for (var i = 0; i < cols.length; i++) if (cols[i].id === id){ cols.splice(i, 1); saveProfile(); return true; }
+      return false;
+    }
+    /* Re-render the active view after any collections change — the same
+       tail toggleFav62 already has (21590-21592), extended to the game page. */
+    function refreshAfterCols86(){
+      if ($("view-discover") && $("view-discover").classList.contains("active")) renderDiscover62();
+      else if ($("view-home") && $("view-home").classList.contains("active")) renderHome();
+      else if ($("view-game") && $("view-game").classList.contains("active")) renderGameDetail();
+    }
+    var COLS_MENU86 = null; /* { game, gid, el } while a card/detail menu is open */
+    function closeColsMenu86(){
+      if (COLS_MENU86 && COLS_MENU86.el && COLS_MENU86.el.parentNode) COLS_MENU86.el.parentNode.removeChild(COLS_MENU86.el);
+      COLS_MENU86 = null;
+    }
+    function openColsMenu86(game, anchorBtn){
+      if (!S.user){ toast("Log in or sign up to make collections."); return; }
+      var gid = gameIdOf(game);
+      if (!gid) return;
+      /* Tapping the same button again closes the menu. */
+      if (COLS_MENU86 && COLS_MENU86.gid === gid && COLS_MENU86.anchor === anchorBtn){ closeColsMenu86(); return; }
+      closeColsMenu86();
+      ensureShopFields(S.user);
+      var cols = myCollections86();
+      var menu = document.createElement("div");
+      menu.className = "cols-menu86";
+      menu.setAttribute("role", "menu");
+      if (!cols.length){
+        var none = document.createElement("button"); none.type = "button";
+        none.textContent = "No collections yet";
+        none.disabled = true; none.style.opacity = ".6";
+        menu.appendChild(none);
+      }
+      cols.forEach(function(c){
+        var b = document.createElement("button"); b.type = "button";
+        b.textContent = (colHas86(c.id, gid) ? "✓ " : "") + c.name + " (" + c.games.length + ")";
+        b.addEventListener("click", function(e){
+          e.stopPropagation();
+          toggleGameInCol86(c.id, gid);
+          closeColsMenu86();
+          refreshAfterCols86();
+        });
+        menu.appendChild(b);
+      });
+      /* ＋ New collection… — inline input, never prompt(). Creates the list
+         and (if a game is in hand) adds this game to it in the same tap. */
+      var nr = document.createElement("div"); nr.className = "cols-new86";
+      var ni = document.createElement("input"); ni.type = "text"; ni.maxLength = 30;
+      ni.placeholder = "New collection name…"; ni.setAttribute("aria-label", "New collection name");
+      var nb = document.createElement("button"); nb.type = "button"; nb.className = "btn btn-blue sm";
+      nb.textContent = "Create";
+      nb.addEventListener("click", function(e){
+        e.stopPropagation();
+        var c = createCollection86(ni.value);
+        if (!c) return;
+        toggleGameInCol86(c.id, gid);
+        closeColsMenu86();
+        refreshAfterCols86();
+      });
+      ni.addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); nb.click(); } e.stopPropagation(); });
+      nr.appendChild(ni); nr.appendChild(nb); menu.appendChild(nr);
+      /* Anchor: the button's positioned parent (.card-btns, §3b) or the
+         detail-actions column (position:relative, §4). */
+      var host = (anchorBtn && anchorBtn.parentNode) || document.body;
+      host.appendChild(menu);
+      COLS_MENU86 = { game: game, gid: gid, el: menu, anchor: anchorBtn };
+      ni.focus();
+    }
+    document.addEventListener("click", function(e){
+      if (COLS_MENU86 && COLS_MENU86.el && !COLS_MENU86.el.contains(e.target) &&
+          !(COLS_MENU86.anchor && COLS_MENU86.anchor.contains(e.target))) closeColsMenu86();
+    });
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeColsMenu86(); });
+    var COLS_OPEN86 = null; /* id of the collection whose modal list is open */
+    function colFirstGame86(c){
+      for (var i = 0; i < (c.games || []).length; i++){
+        var g = builtinById(c.games[i]) || findPlace(c.games[i]);
+        if (g) return g;
+      }
+      return null;
+    }
+    function colKind86(g){ return (typeof g.build === "function") ? g.id : "user"; }
+    function renderColsRow86(){
+      var row = $("colsRow86");
+      if (!row) return;
+      row.innerHTML = "";
+      var cols = myCollections86();
+      var empty = $("colsEmpty86");
+      if (empty) empty.hidden = cols.length > 0;
+      row.hidden = cols.length === 0;
+      cols.forEach(function(c){
+        var card = document.createElement("article");
+        card.className = "card";
+        var first = colFirstGame86(c);
+        var thumb = first ? thumbHTML(first, colKind86(first))
+          : '<div style="width:100%;height:100%;display:grid;place-items:center;font-size:2rem;background:var(--bg2)">📁</div>';
+        card.innerHTML = '<span class="thumb">' + thumb + '</span>' +
+          '<div class="card-body"><h3>' + esc(c.name) + '</h3>' +
+          '<div class="byline">' + c.games.length + (c.games.length === 1 ? " game" : " games") + ' · private</div></div>';
+        card.style.cursor = "pointer";
+        card.addEventListener("click", function(){ openColsList86(c.id); });
+        row.appendChild(card);
+      });
+    }
+    function openColsList86(id){
+      var c = colById86(id);
+      if (!c) return;
+      COLS_OPEN86 = id;
+      var panel = $("colsList86"), title = $("colsListTitle86"), body = $("colsListBody86");
+      if (!panel || !title || !body) return;
+      title.textContent = c.name + " (" + c.games.length + ")";
+      body.innerHTML = "";
+      var rw = $("colsRenameWrap86"); if (rw) rw.hidden = true;
+      if (!c.games.length){
+        var p = document.createElement("p"); p.className = "prof-note"; p.style.margin = "0";
+        p.textContent = "Nothing in this collection yet — tap ＋ Collections on any game to add one.";
+        body.appendChild(p);
+      }
+      c.games.slice().forEach(function(gid){
+        var g = builtinById(gid) || findPlace(gid);
+        var row = document.createElement("div"); row.className = "friend-row";
+        if (g){
+          row.innerHTML = '<span class="thumb" style="width:52px;height:52px;flex:0 0 52px;border-radius:8px;overflow:hidden;display:block">' + thumbHTML(g, colKind86(g)) + '</span><span class="fname">' + esc(g.name || gid) + '</span>';
+          var play = document.createElement("button"); play.type = "button"; play.className = "btn btn-green sm";
+          play.textContent = "▶ Play";
+          play.addEventListener("click", function(e){
+            e.stopPropagation();
+            $("colsList86").hidden = true; COLS_OPEN86 = null;
+            openGameDetail(g, colKind86(g)); /* same as a card Play tap */
+          });
+          row.appendChild(play);
+        } else {
+          /* Stale id (a place its owner deleted): no Play, still removable. */
+          row.innerHTML = '<span class="avatar-dot" style="background:#5b6b8c">?</span><span class="fname">Deleted game</span>';
+        }
+        var rm = document.createElement("button"); rm.type = "button"; rm.className = "btn sm";
+        rm.textContent = "Remove";
+        rm.addEventListener("click", function(e){
+          e.stopPropagation();
+          toggleGameInCol86(id, gid); /* never touches favGames — see §2 */
+          if (colById86(id)) openColsList86(id); else { $("colsList86").hidden = true; COLS_OPEN86 = null; }
+          renderColsRow86();
+        });
+        row.appendChild(rm);
+        body.appendChild(row);
+      });
+      panel.hidden = false;
+    }
+    function closeColsList86(){
+      var panel = $("colsList86");
+      if (panel) panel.hidden = true;
+      COLS_OPEN86 = null;
+    }
+    /* .86 W4: follow a game's updates. Separate from ☆ Favorite — favoriting
+       still arms updates on its own (back-compat, §4); following is the
+       explicit signal. Guests can't follow (no profile doc to save to) — the
+       button is disabled for them (§3); this guard is defense in depth. */
+    function isFollowing86(gid){ return !!(S.user && Array.isArray(S.user.followedGames86) && S.user.followedGames86.indexOf(gid) >= 0); }
+    function toggleFollow86(game){
+      if (!S.user){ toast("Log in or sign up to follow game updates."); return; }
+      if (S.user.guest){ toast("Sign in to follow game updates — guest accounts can't save follows yet."); return; }
+      ensureShopFields(S.user);
+      var gid = gameIdOf(game);
+      if (!gid) return;
+      var i = S.user.followedGames86.indexOf(gid);
+      if (i >= 0){ S.user.followedGames86.splice(i, 1); toast("Stopped following updates for “" + (game.name || "this game") + "”."); }
+      else {
+        if (S.user.followedGames86.length >= 200){ toast("You follow 200 games already — unfollow one to follow another."); return; }
+        S.user.followedGames86.push(gid); toast("🔔 Following updates for “" + (game.name || "this game") + "” — you'll be notified when it updates.");
+      }
+      saveProfile();
+      if (S.detailGame && gameIdOf(S.detailGame) === gid) renderGameDetail();
+      if ($("view-discover") && $("view-discover").classList.contains("active")) renderDiscover62();
+      else if ($("view-home") && $("view-home").classList.contains("active")) renderHome();
+      else if ($("view-profile") && $("view-profile").classList.contains("active")) renderProfile();
+    }
     /* .62 W3: Discover is W2's view — this guard keeps homepage buttons
        safe before the W2 merge (no view-discover element yet -> toast
        instead of blanking the page through show()). */
@@ -22115,10 +22933,67 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
     }
     function addSeasonXp78(n){
       /* the ONLY way season XP moves: quest claims call this (daily +10,
-         weekly +25). HUSH jobs, Garden quests and achievements never feed it. */
+         weekly +25). HUSH jobs, Garden quests and achievements never feed it.
+         .86 W5: every season-XP award banks the same n into lifetime xp86
+         (below) — the season track still resets on a new season id, xp86 never does. */
       var s = seasonState78();
       if (!s || !n) return;
       s.xp = (s.xp || 0) + n;
+      S.user.xp86 = (S.user.xp86 || 0) + n; /* .86 W5: lifetime season XP — seasonState78() already ran ensureShopFields, so xp86 is defaulted */
+      checkLevelUp86(); /* .86 W5: a quest/event award can level me up right now — grant + toast + notify here, not on the next 60 s tick */
+    }
+    function levelPill86(doc){
+      /* "Lv N" pill for a name row (Friends list / directory / search).
+         Returns "" when there is no doc yet (profile still loading — never
+         a placeholder level), when the account is deactivated, or for bots
+         (no profile doc). Reads the RAW doc shape from FRIEND_PROFILES. */
+      if (!doc || doc.deactivated) return "";
+      var res = levelOf86(doc);
+      return '<span style="font-size:.72rem;font-weight:800;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:.05rem .45rem">Lv ' + res.level + '</span>';
+    }
+    function checkLevelUp86(){
+      /* Grant path. Called from addSeasonXp78 (immediate, §2a) and from the
+         tail of deriveNotifications70 (covers passive gains: plays,
+         achievements, trades — §4). Guests return immediately: a guest has
+         no level — xp86 still accrues locally and merges on sign-in (§3d),
+         and the grant fires on the first derive run after sign-in. */
+      if (!S.user || S.user.guest || !S.user.uid) return;
+      var res = levelOf86(S.user);
+      var stored = (typeof S.user.level86 === "number" && S.user.level86 >= 1) ? Math.floor(S.user.level86) : 1;
+      if (res.level <= stored) return; /* same level, or somehow already passed: never re-grant, never lower the stored level */
+      S.user.level86 = res.level; /* stored FIRST — the guard; a re-run or a crash mid-grant can never pay twice */
+      earnCoins(25 * res.level); /* ONE grant at the NEW level, even on a multi-level jump (L1 -> L3 pays +75 once, not +50 then +75) */
+      saveProfileNow();
+      toast("🎉 You reached Level " + res.level + "! +" + fmtCoins(25 * res.level) + " Coins!");
+      writeNotify70("levelup", "level_" + res.level, "level_up",
+        "🎉 You reached Level " + res.level + "!",
+        "You earned +" + fmtCoins(25 * res.level) + " Coins for reaching Level " + res.level + ".",
+        "", "");
+    }
+    function renderLevelStrip86(p, opts){
+      /* Own profile (p = S.user) and public profiles (p = look) share this
+         strip. opts: { guest, masked, hidden }. Guests: NO badge — the
+         strip is hidden and emptied, never faked (see §5e). Bots / blocked
+         players on a public view: hidden. Loading / error: masked to "…" like
+         profCoins, never a placeholder level. */
+      var host = $("profLevel86");
+      if (!host) return;
+      opts = opts || {};
+      if (opts.hidden || !p || p.guest){ host.hidden = true; host.innerHTML = ""; return; }
+      if (opts.masked){
+        host.hidden = false;
+        host.innerHTML = '<div style="display:flex;align-items:center;gap:.6rem"><span style="font-weight:800">⭐ Lv …</span><span class="prof-note" style="margin:0">Loading…</span></div>';
+        return;
+      }
+      var res = levelOf86(p);
+      var next = levelThreshold86(res.level + 1);
+      var pct = Math.max(0, Math.min(100, Math.round(100 * (res.score - res.xpForLevel) / Math.max(1, (next - res.xpForLevel)))));
+      host.hidden = false;
+      host.innerHTML = '<div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap">' +
+        '<span style="font-weight:800;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:.15rem .6rem">⭐ Lv ' + res.level + '</span>' +
+        '<div style="flex:1 1 140px;height:.6rem;border-radius:999px;background:var(--panel2);border:1px solid var(--line);overflow:hidden"><div style="height:100%;width:' + pct + '%;background:#7c3aed"></div></div>' +
+        '<span class="prof-note" style="margin:0">' + res.score + ' / ' + next + ' XP — ' + res.xpToNext + ' to Lv ' + (res.level + 1) + '</span></div>' +
+        '<p class="prof-note" style="margin:.4rem 0 0">How levels work: score = lifetime season XP + 2 per play + 50 per achievement + 10 per completed trade. Levels: L2 100 · L3 250 · L4 450 · L5 700 · L6 1000 · L7 1400 · L8 1900 · L9 2500 · L10 3200, then +800 per level. Reaching a level pays +25 × level Coins, once. Beating a game does not grant level XP by itself — playing it does (2 XP per play). Levels recompute when your profile loads — never live.</p>';
     }
     function claimQuest78(scope, id){
       if (!S.user){ toast("Log in or play as a guest to claim quests."); return; }
@@ -22445,6 +23320,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
          players; the old all-time likes sort lives on Discover's Popular tab. */
       fillRow62("continueRow62", recentlyPlayed62(), { limit: 8, emptyId: "continueEmpty62" });
       fillRow62("favRow62", all62.filter(function(g){ return isFav62(gameIdOf(g)); }), { limit: 8, emptyId: "favEmpty62" });
+      renderColsRow86(); /* .86 W7: "My collections" row, directly after Your Favorites */
       var reco62 = recommended62(8);
       fillRow62("recoRow62", reco62.list, { limit: 8, emptyId: "recoEmpty62" });
       var recoSub62 = $("recoSub62");
@@ -22481,6 +23357,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       prow.hidden = pub.length === 0;
       $("publishedEmpty").hidden = pub.length > 0;
       renderHomeFriends();
+      if (typeof renderFeed86 === "function") renderFeed86("friends"); /* .86 W1 */
       renderHomeSearch62();
     }
 
@@ -22502,10 +23379,86 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       }
       return fmtCoins(v);
     }
+    /* .86 W3: layout resolution. Guests always get Classic (no profile doc);
+       an unknown string falls back to Classic. The layout is the PROFILE
+       OWNER's choice — callers pass the profile being rendered (S.user for
+       my profile, look for a public profile). */
+    function layoutOf86(u){
+      if (!u || u.guest) return "classic";
+      var l = u.profileLayout86;
+      return (l === "showcase" || l === "compact") ? l : "classic";
+    }
+    /* .86 W3: the layout applier — runs at the END of every profile render
+       for ALL THREE layouts (renderProfile + renderPublicProfile32, the
+       latter also inside done32 once the games list exists). Classic is
+       the regression anchor: its branch only ever moves nodes BACK to
+       their .85 positions and removes the featured card, and every move
+       is guarded by the node's current position, so a Classic render is
+       a no-op on a Classic DOM and restores the .85 DOM exactly after a
+       Showcase render. Compact shares the Classic DOM — its density
+       comes from the root class + the inventory gate, never from moves.
+       Showcase lifts the published block + follow row to the top of the
+       view and inserts the big featured card under the back button.
+       Blocked public profiles never reach here — renderPublicProfile32
+       skips both calls when blocked78 is true. `who` is "own" or
+       { look, games } for a public profile; games is null on the
+       synchronous public call (featured-card work waits for done32). */
+    function applyLayout86(layout, who){
+      var vp = $("view-profile"); if (!vp) return;
+      var col = $("profCol86"), head = $("profPublishedHead86"), grid = $("profileGames"), noGames = $("profileNoGames");
+      var followRow = $("followRow52"), followList = $("followList52"), backBtn = $("btnBackToMyProfile"), social = $("profSocial78");
+      if (!col || !head || !grid || !noGames || !followRow || !followList || !backBtn || !social) return;
+      var isOwn86 = (who === "own");
+      var prof86 = isOwn86 ? S.user : (who && who.look);
+      var games86 = isOwn86 ? myGames86(S.user) : (who && who.games);
+      var oldFeat86 = $("featuredCard86");
+      if (layout !== "showcase"){
+        /* Classic / Compact: restore the .85 DOM, drop the featured card */
+        if (oldFeat86 && oldFeat86.parentNode) oldFeat86.parentNode.removeChild(oldFeat86);
+        if (head.parentNode !== col || head.previousElementSibling !== social) col.insertBefore(head, social.nextSibling);
+        if (grid.parentNode !== col || grid.previousElementSibling !== head) col.insertBefore(grid, head.nextSibling);
+        if (noGames.parentNode !== col || noGames.previousElementSibling !== grid) col.insertBefore(noGames, grid.nextSibling);
+        if (followRow.parentNode !== vp || followRow.previousElementSibling !== backBtn) vp.insertBefore(followRow, backBtn.nextSibling);
+        if (followList.parentNode !== vp || followList.previousElementSibling !== followRow) vp.insertBefore(followList, followRow.nextSibling);
+        return;
+      }
+      /* Showcase order (top → bottom): back button → featured card (only
+         when a featured game resolves) → published head + grid + no-games
+         note → follow row + list → blocked panel (unmoved) → the stage
+         layout (right column minus the published block). The featured
+         card is rebuilt on every call that carries a games list. */
+      var featCard86 = null;
+      if (games86 && prof86){
+        var fid86 = (typeof prof86.featuredGame86 === "string") ? prof86.featuredGame86 : "";
+        var fg86 = null;
+        if (fid86) games86.forEach(function(g){ if (!fg86 && gameIdOf(g) === fid86) fg86 = g; });
+        if (fg86){
+          featCard86 = document.createElement("div");
+          featCard86.id = "featuredCard86";
+          featCard86.style.marginBottom = "1rem";
+          if (isOwn86){
+            var isB86 = typeof fg86.build === "function";
+            featCard86.appendChild(gameCard(fg86, isB86 ? fg86.id : "user", { del: !isB86, edit: true }));
+          } else {
+            featCard86.appendChild(gameCard(fg86, (fg86.id && builtinById(fg86.id)) ? fg86.id : "user"));
+          }
+        }
+      }
+      if (games86 && oldFeat86 && oldFeat86.parentNode) oldFeat86.parentNode.removeChild(oldFeat86);
+      var ref86 = backBtn.nextSibling;
+      if (featCard86){ vp.insertBefore(featCard86, ref86); ref86 = featCard86.nextSibling; }
+      vp.insertBefore(head, ref86); ref86 = head.nextSibling;
+      vp.insertBefore(grid, ref86); ref86 = grid.nextSibling;
+      vp.insertBefore(noGames, ref86); ref86 = noGames.nextSibling;
+      vp.insertBefore(followRow, ref86); ref86 = followRow.nextSibling;
+      vp.insertBefore(followList, ref86);
+    }
     function renderProfile(){
       if (!S.user) return;
       if (typeof S_VIEWING32 !== "undefined" && S_VIEWING32){ renderPublicProfile32(); return; }
       ensureShopFields(S.user);
+      var layout86 = layoutOf86(S.user); /* .86 W3: root class drives the Compact density CSS */
+      var vp86 = $("view-profile"); if (vp86){ vp86.classList.remove("layout-classic86", "layout-showcase86", "layout-compact86"); vp86.classList.add("layout-" + layout86 + "86"); }
       var hs0 = $("profHeadSub"); if (hs0) hs0.textContent = "Your Blox identity — saved online";
       var ih0 = $("profInvHead"); if (ih0) ih0.textContent = "Inventory — everything you own · 🎒 Backpack: " + invCount48(S.user) + " items";
       var bb0 = $("btnBackToMyProfile"); if (bb0) bb0.hidden = true;
@@ -22523,6 +23476,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       var pcb = $("profCoinsBtn"); if (pcb) pcb.disabled = false;
       $("profEarned").textContent = fmtCoins(u.earnedTotal || 0);
       $("profBeaten").textContent = Object.keys(u.beaten || {}).length;
+      renderLevelStrip86(u, { guest: !!u.guest }); /* .86 W5: "Lv N" + XP bar next to Coins; guests get no badge (§5e) */
       var published = u.places.filter(function(p){ return p.published; });
       var ownerGames = ownerBuiltinGames();
       /* .50: one combined, deduped list — a game appears once on the
@@ -22532,13 +23486,18 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
          beside the published game of the same name here. */
       var profileGames50 = dedupeGames(published.concat(ownerGames));
       $("profPublished").textContent = profileGames50.length;
+      /* .86 W3: the resolved featured id — validated against the games
+         list actually on this profile (empty/stale → "", no chip, no card) */
+      var featured86 = (typeof u.featuredGame86 === "string" && u.featuredGame86 !== "" && profileGames50.some(function(g){ return gameIdOf(g) === u.featuredGame86; })) ? u.featuredGame86 : "";
       renderFollowRow52(); /* .52: follower/following counts on my own profile too (no Follow button there) */
       /* .78 §4: my background + picker, my explicit status, favorite
          creators + blocked players panels (own profile only) */
       applyProfileBg78(u.profileBg78);
       paintProfileStatus78({ playing: u.playing, lastSeen: Date.now() }, false);
       renderProfBgPicker78();
+      renderLayoutPicker86(); /* .86 W3: layout picker + featured-game dropdown (own profile only) */
       renderFavCreators78();
+      renderFollowedGames86(); /* .86 W4: Games I follow, beside Favorite creators */
       renderBlockedList78();
       var ps78 = $("profSocial78"); if (ps78) ps78.hidden = false;
       var pb78 = $("profBlocked78"); if (pb78) pb78.hidden = true;
@@ -22590,7 +23549,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
         cat.setAttribute("aria-label", "Inventory category");
         cat.innerHTML = '<option value="all">All categories</option><option value="passes">Passes</option><option value="clothing">Clothing</option><option value="hats">Hats</option><option value="faces">Faces</option><option value="gear">Gear</option><option value="backpack">🎒 Backpack</option><option value="armory">Armory</option><option value="accessories">Accessories</option><option value="badges">Badges</option><option value="bodies">Bodies</option><option value="hairs">Hairs</option>';
         cat.value = ["all", "passes", "clothing", "hats", "faces", "gear", "backpack", "armory", "accessories", "badges", "bodies", "hairs"].indexOf(S.ptab) >= 0 ? S.ptab : "all";
-        cat.addEventListener("change", function(){ S.ptab = cat.value; renderProfile(); });
+        cat.addEventListener("change", function(){ S.ptab = cat.value; INV_OPENED86 = true; /* .86 W3: picking a category is an explicit inventory open (Compact gate) */ renderProfile(); });
         bar.appendChild(cat);
         own.appendChild(bar);
       })();
@@ -22626,6 +23585,10 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
         });
         own.appendChild(grid);
       }
+      /* .86 W3: Compact gate — until a tab is tapped, the inventory grid
+         stays closed behind one note line (the toolbar + counts line
+         above still render). Classic/Showcase always render the items. */
+      if (!(layout86 === "compact" && !INV_OPENED86)){
       if (S.ptab === "all"){
         /* .36: the All tab is the one unfiltered, grouped inventory —
            every other tab shows ONLY its own category */
@@ -22719,6 +23682,12 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
         };
         invItemGrid(catMap[S.ptab] || []);
       }
+      } else {
+        var gateNote86 = document.createElement("p");
+        gateNote86.className = "prof-note"; gateNote86.style.margin = "0";
+        gateNote86.textContent = "Tap a tab above to see your items.";
+        own.appendChild(gateNote86);
+      }
       /* published games */
       var grid2 = $("profileGames"); grid2.innerHTML = "";
       /* .50: EVERY game on your profile gets an Edit button — your own
@@ -22727,7 +23696,15 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
          game detail pages). Delete stays on your own places only. */
       profileGames50.forEach(function(g){
         var isBuiltin50 = typeof g.build === "function";
-        grid2.appendChild(gameCard(g, isBuiltin50 ? g.id : "user", { del: !isBuiltin50, edit: true }));
+        var card = gameCard(g, isBuiltin50 ? g.id : "user", { del: !isBuiltin50, edit: true });
+        grid2.appendChild(card);
+        /* .86 W3: chip on the featured game — Classic/Compact only (in
+           Showcase the big card is the marker). */
+        if (layout86 !== "showcase" && gameIdOf(g) === featured86){
+          var chip86 = document.createElement("span");
+          chip86.className = "feat-chip86"; chip86.textContent = "⭐ Featured";
+          card.insertBefore(chip86, card.firstChild);
+        }
       });
       /* .73 P-3: saved-but-unpublished places (drafts) show here too, AFTER
          the published cards, with a Draft badge + dashed border. Drafts are
@@ -22806,10 +23783,11 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
           ps.appendChild(row);
         });
       }
+      applyLayout86(layout86, "own"); /* .86 W3: layout applier — runs on EVERY render (Classic restores the .85 DOM) */
     }
     /* profile inventory tabs — one category at a time */
     document.querySelectorAll("[data-ptab]").forEach(function(b){
-      b.addEventListener("click", function(){ S.ptab = b.getAttribute("data-ptab"); if (typeof S_VIEWING32 !== "undefined" && S_VIEWING32) renderPublicProfile32(); else renderProfile(); });
+      b.addEventListener("click", function(){ S.ptab = b.getAttribute("data-ptab"); INV_OPENED86 = true; /* .86 W3: a tab tap is an explicit inventory open (Compact gate) */ if (typeof S_VIEWING32 !== "undefined" && S_VIEWING32) renderPublicProfile32(); else renderProfile(); });
     });
     /* change username (also how Google sign-ups rename their starter username) */
     $("btnChangeName").addEventListener("click", function(){
@@ -23285,6 +24263,19 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
           });
         }
       }
+      /* .86 W2: one line under the counts, on OTHER people's profiles only —
+         it explains what following does (their new games + milestones show
+         up in YOUR Following feed). Never on my own profile ("their" would
+         be me) and never for bots (no counts, no feed). The node is removed
+         by id at the top of the next render, like the stray buttons above. */
+      var oldNote86 = $("followFeedNote86");
+      if (oldNote86 && oldNote86.parentNode) oldNote86.parentNode.removeChild(oldNote86);
+      if (!own && !isBot){
+        var note86 = document.createElement("p");
+        note86.id = "followFeedNote86"; note86.className = "prof-note"; note86.style.margin = ".35rem 0 0";
+        note86.textContent = "Their new games and milestones show up in your Following feed.";
+        row.appendChild(note86);
+      }
       renderStorefrontRow84(); /* .84 W1-6: storefront button lives on the same row — re-added on every follow-row repaint (follow toggles, follow-list closes) */
     }
     function toggleFollow52(){
@@ -23336,6 +24327,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       }
       toast(isF ? ("Unfollowed " + (t.name || "player") + ".") : ("Following " + (t.name || "player") + "!" + (t.isBot ? " (Practice bots don't keep a followers list.)" : "")));
       renderFollowRow52();
+      if (typeof renderFeed86 === "function" && $("view-friends") && $("view-friends").classList.contains("active") && FEED86_TAB86 === "following") renderFeed86("following"); /* .86 W2 §6d: a follow/unfollow updates the Following tab on the tap, not on the 60 s timer */
     }
     /* A followers / following list for the profile on screen: one row per
        UID, each row opening that player's full profile. Names come from
@@ -23497,6 +24489,8 @@ function openTradeComposer67(puid, pname){
       var oldRetry43 = document.getElementById("btnProfileRetry43"); if (oldRetry43 && oldRetry43.parentNode) oldRetry43.parentNode.removeChild(oldRetry43); /* .43: never duplicate the Retry button */
       var look = v.look;
       ensureShopFields(look);
+      var layout86 = layoutOf86(look); /* .86 W3: the VIEWED profile owner's layout, not mine */
+      var vp86 = $("view-profile"); if (vp86){ vp86.classList.remove("layout-classic86", "layout-showcase86", "layout-compact86"); vp86.classList.add("layout-" + layout86 + "86"); }
       var disc = $("profileDisc");
       disc.innerHTML = "";
       if (window.THREE) makeAvatarStage(disc, look, false);
@@ -23537,9 +24531,11 @@ function openTradeComposer67(puid, pname){
       applyProfileBg78(look.profileBg78);
       paintProfileStatus78(v.raw, v.isBot);
       renderProfBgPicker78(); /* hides the picker — it's own-profile only */
+      renderLayoutPicker86(); /* .86 W3: hides the layout picker too — own-profile only */
       var ps78b = $("profSocial78"); if (ps78b) ps78b.hidden = true;
       var blocked78 = !v.isBot && isBlocked78(v.uid);
       var pbn78 = $("profBlocked78"); if (pbn78) pbn78.hidden = !blocked78;
+      renderLevelStrip86(look, { masked: !!(v.loading || (v.error && !v.hasReal)), hidden: !!(v.isBot || blocked78) }); /* .86 W5: their level, computed from THEIR public fields (look is the normalized viewed profile); bots have no level, blocked players show none, loading masks to "…" like the Coins */
       var pl78b = $("profLayout78"); if (pl78b) pl78b.hidden = blocked78;
       var ap = $("profAccountPanel"); if (ap) ap.hidden = true;
       document.querySelectorAll("[data-ptab]").forEach(function(b){
@@ -23548,17 +24544,41 @@ function openTradeComposer67(puid, pname){
       var own = $("profOwned"); own.innerHTML = "";
       /* .36: the full grouped inventory is only the starting view — once a
          category tab is clicked, ONLY that category shows */
-      if (v.isBot) own.appendChild(botInventoryNode32(v.def, (!S.ptab || S.ptab === "all") ? null : S.ptab));
-      else if (!S.ptab || S.ptab === "all") own.appendChild(fullInventoryNode32(look));
-      else own.appendChild(invCategoryNode32(look, S.ptab));
+      /* .86 W3: Compact gate — same rule as the own profile: the viewed
+         owner's Compact layout keeps the inventory closed until a tab tap */
+      if (!(layout86 === "compact" && !INV_OPENED86)){
+        if (v.isBot) own.appendChild(botInventoryNode32(v.def, (!S.ptab || S.ptab === "all") ? null : S.ptab));
+        else if (!S.ptab || S.ptab === "all") own.appendChild(fullInventoryNode32(look));
+        else own.appendChild(invCategoryNode32(look, S.ptab));
+      } else {
+        var gateNote86b = document.createElement("p");
+        gateNote86b.className = "prof-note"; gateNote86b.style.margin = "0";
+        gateNote86b.textContent = "Tap a tab above to see your items.";
+        own.appendChild(gateNote86b);
+      }
       $("profileNoGames").textContent = look.name + " hasn't published any games yet.";
       var grid2 = $("profileGames"); grid2.innerHTML = "";
       var done32 = function(games){
         /* .50: one card per game on someone else's profile too. */
         var games50 = dedupeGames(games);
-        games50.forEach(function(g){ grid2.appendChild(gameCard(g, (g.id && builtinById(g.id)) ? g.id : "user")); });
+        /* .86 W3: the resolved featured id for the VIEWED profile
+           (empty/stale → "", no chip anywhere, no featured card) */
+        var featured86 = (typeof look.featuredGame86 === "string" && look.featuredGame86 !== "" && games50.some(function(g){ return gameIdOf(g) === look.featuredGame86; })) ? look.featuredGame86 : "";
+        games50.forEach(function(g){
+          var card = gameCard(g, (g.id && builtinById(g.id)) ? g.id : "user");
+          grid2.appendChild(card);
+          /* .86 W3: chip on the featured game — Classic/Compact only (in
+             Showcase the big card is the marker). layout86 is the public
+             layout resolved at the top of renderPublicProfile32. */
+          if (layout86 !== "showcase" && gameIdOf(g) === featured86){
+            var chip86 = document.createElement("span");
+            chip86.className = "feat-chip86"; chip86.textContent = "⭐ Featured";
+            card.insertBefore(chip86, card.firstChild);
+          }
+        });
         $("profileNoGames").hidden = games50.length > 0;
         $("profPublished").textContent = games50.length;
+        if (!blocked78) applyLayout86(layout86, { look: look, games: games50 }); /* .86 W3: featured card + Showcase moves need the games list — rebuilt on every done32 call */
       };
       if (v.isBot){ done32([]); return; }
       /* .43: single-field query + client-side published filter — the old
@@ -23573,11 +24593,54 @@ function openTradeComposer67(puid, pname){
           done32(games);
         }).catch(function(){ done32(baseGames43); });
       else done32(baseGames43);
+      if (!blocked78) applyLayout86(layout86, { look: look, games: null }); /* .86 W3: sync-end applier — the moves that don't need the games list; done32 re-runs it with the games. Blocked profiles skip it entirely (stage stays hidden). */
     }
     $("btnBackToMyProfile").addEventListener("click", function(){ S_VIEWING32 = null; show("profile"); });
     /* .52: Follow button + follow-list Close — wired once, here with the other profile buttons */
     $("btnFollow52").addEventListener("click", toggleFollow52);
     $("followListClose52").addEventListener("click", function(){ $("followList52").hidden = true; FOLLOW_LIST_OPEN52 = null; });
+    $("colsListClose86").addEventListener("click", function(){ closeColsList86(); });
+    $("colsNewBtn86").addEventListener("click", function(){
+      var inp = $("colsNewName86");
+      var c = createCollection86(inp ? inp.value : "");
+      if (!c) return;
+      if (inp) inp.value = "";
+      renderColsRow86();
+      openColsList86(c.id); /* a fresh collection opens empty, ready to fill */
+    });
+    $("colsRename86").addEventListener("click", function(){
+      if (!COLS_OPEN86) return;
+      var c = colById86(COLS_OPEN86);
+      if (!c) return;
+      var wrap = $("colsRenameWrap86"), inp = $("colsRenameInput86");
+      if (!wrap || !inp) return;
+      inp.value = c.name;
+      wrap.hidden = false;
+      inp.focus();
+    });
+    $("colsRenameSave86").addEventListener("click", function(){
+      if (!COLS_OPEN86) return;
+      var inp = $("colsRenameInput86");
+      if (!renameCollection86(COLS_OPEN86, inp ? inp.value : "")) return;
+      renderColsRow86();
+      openColsList86(COLS_OPEN86);
+    });
+    $("colsDelete86").addEventListener("click", function(){
+      if (!COLS_OPEN86) return;
+      var c = colById86(COLS_OPEN86);
+      if (!c) return;
+      /* One ask, via the page's own modal — the Admin "Dismiss all" pattern
+         (admDismissAllReports79, 54806-54823): confirmAction, never a bare
+         confirm(). Deleting a collection NEVER touches Favorites. */
+      confirmAction("Delete collection “" + c.name + "”?",
+        "Delete “" + c.name + "” (" + c.games.length + (c.games.length === 1 ? " game" : " games") + ")? The games stay in your Favorites and on Blox — only this list goes away.",
+        "Delete collection",
+        function(){
+          deleteCollection86(c.id);
+          closeColsList86();
+          renderColsRow86();
+        });
+    });
     $("playerViewProfile").addEventListener("click", function(){
       if (!currentPlayerUid) return;
       var uid32 = currentPlayerUid;
@@ -51230,7 +52293,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
        "tradeOffers" — no new Settings toggles. */
     var NOTIF_PREF71 = { daily_ready: "dailyReward", event_reminder: "events", achievement: "achievements", friend_request: "friendRequests", friend_accepted: "friendRequests", trade_offer: "tradeOffers", trade_completed: "tradeOffers", trade_declined: "tradeOffers", trade_cancelled: "tradeOffers",
       /* .78 §10: the five missing types (+ quest_completed, which the §6 design maps onto the achievements pref — no new Settings row for it) */
-      new_message: "messages", group_invite: "groupInvites", party_invite: "partyInvites", game_update: "gameUpdates", item_purchased: "purchases", item_sold: "itemSales", creator_favorite: "creatorMilestones", creator_rating: "creatorMilestones", creator_plays: "creatorMilestones", quest_completed: "achievements" };
+      new_message: "messages", group_invite: "groupInvites", party_invite: "partyInvites", game_update: "gameUpdates", item_purchased: "purchases", item_sold: "itemSales", creator_favorite: "creatorMilestones", creator_rating: "creatorMilestones", creator_plays: "creatorMilestones", quest_completed: "achievements", creator_followers: "creatorMilestones", level_up: "achievements" };
     function writeNotify70(kind, key, type, title, body, link, target){
       if (!FB.ok) return;
       var uid = notifyUid70(); if (!uid) return;
@@ -51275,7 +52338,9 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       if (type === "creator_favorite") return "⭐";
       if (type === "creator_rating") return "🌟";
       if (type === "creator_plays") return "▶️";
+      if (type === "creator_followers") return "👤";
       if (type === "quest_completed") return "🎯";
+      if (type === "level_up") return "🎉";
       if (type === "daily_ready") return "🎁";
       if (type === "event_reminder") return "📅";
       if (type === "achievement") return "🏆";
@@ -51323,36 +52388,68 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       }
       /* .78 §10: creator milestones for my own games (self-throttled) */
       checkCreatorMilestones78();
+      checkLevelUp86(); /* .86 W5: passive gains level me up too (plays, achievements, trades) — derive runs on attach + the 60 s timer + game-progress change + friends-list change, so a level-up lands within a minute at the latest */
+      deriveGameUpdates78(); /* .86 W4: re-check on the attach + 60 s timer too — built-in seed growth has no places snapshot to trigger it (a round edits BUILTIN_VERSIONS78 in code, not in Firestore) */
+      /* .86 W1: friend activity feed — same call sites as this function (attach +
+         60 s timer + game-progress change + friends-list change), so one call here
+         covers all four triggers. */
+      if (typeof deriveFeed86 === "function") deriveFeed86("friends");
     }
     /* ================= .78 §10 — game updates + creator milestones =================
        Both are recipient-side derivations: my own client writes MY OWN inbox
        via writeNotify70, from data my client can already see. Nobody ever
        writes into another player's inbox. */
     function deriveGameUpdates78(){
-      /* A game I favorited published a new version: its versions78 array
-         (§7A — appended ONLY at publish/update, never by the autosave) grew
-         past the length I last saw. Last-seen lengths live on MY profile
-         (seenGameVers78) so the check survives reloads; the first sight of
-         a game only seeds its length — history never notifies. Covers
-         user-published places only: built-ins have no update flow. */
+      /* .86 W4: a game I FAVORITED *or FOLLOW* published a new version: its
+         versions78 array (§7A — appended ONLY at publish/update, never by
+         the autosave) grew past the length I last saw. Last-seen lengths
+         live on MY profile (seenGameVers78) so the check survives reloads;
+         the first sight of a game only seeds its length — history never
+         notifies. Favoriting keeps arming updates (back-compat); following
+         is the explicit signal. Built-ins are covered too: their version
+         length is versionsFor78(g).length = 1 first + extra count, keyed
+         in the SAME seenGameVers78 field — a built-in update fires ONLY
+         when a round adds a BUILTIN_VERSIONS78 seed entry (there is no
+         per-built-in publish flow). One notification per version: followed
+         and favorited share the deterministic id "gupd_<gid>_<len>", so a
+         game that is both can never notify twice. */
       if (!S.user || S.user.guest || !S.user.uid) return;
-      if (!Array.isArray(PLACES_ALL) || !PLACES_ALL.length) return;
       if (!S.user.seenGameVers78 || typeof S.user.seenGameVers78 !== "object") S.user.seenGameVers78 = {};
       var seen = S.user.seenGameVers78, changed = false;
       var favs = S.user.favGames || [];
-      PLACES_ALL.forEach(function(p){
-        if (!p || !p.id || p.ownerUid === S.user.uid) return;
-        var len = Array.isArray(p.versions78) ? p.versions78.length : 0;
-        if (typeof seen[p.id] !== "number"){ seen[p.id] = len; changed = true; return; }
-        if (len <= seen[p.id]) return;
-        if (favs.indexOf(p.id) < 0){ seen[p.id] = len; changed = true; return; }
+      var foll = S.user.followedGames86 || [];
+      function armed86(gid){ return favs.indexOf(gid) >= 0 || foll.indexOf(gid) >= 0; }
+      function checkOne86(gid, name, len, latestNote, latestV){
+        if (typeof seen[gid] !== "number"){ seen[gid] = len; changed = true; return; } /* first sight seeds */
+        if (len <= seen[gid]) return;
+        if (!armed86(gid)){ seen[gid] = len; changed = true; return; } /* not armed: advance seen, never notify */
         if (!notifAllowed70("gameUpdates")) return; /* pref off: leave the seen length behind — switching it back on still notifies for this update */
-        var latest = p.versions78[len - 1] || {};
-        writeNotify70("gupd", p.id + "_" + len, "game_update", "Game updated: " + (p.name || "A game"),
-          (p.name || "A game you favorited") + " published version " + (latest.v || len) + (latest.note ? " — " + latest.note : "") + ".",
-          "game", p.id);
-        seen[p.id] = len; changed = true;
-      });
+        writeNotify70("gupd", gid + "_" + len, "game_update", "Game updated: " + (name || "A game"),
+          (name || "A game you follow") + " published version " + (latestV || len) + (latestNote ? " — " + latestNote : "") + ".",
+          "game", gid);
+        seen[gid] = len; changed = true;
+      }
+      /* user-published places (unchanged .78 behaviour, plus followed) */
+      if (Array.isArray(PLACES_ALL) && PLACES_ALL.length){
+        PLACES_ALL.forEach(function(p){
+          if (!p || !p.id || p.ownerUid === S.user.uid) return;
+          var len = Array.isArray(p.versions78) ? p.versions78.length : 0;
+          var latest = len ? (p.versions78[len - 1] || {}) : {};
+          checkOne86(p.id, p.name, len, latest.note, latest.v);
+        });
+      }
+      /* built-ins: length from versionsFor78 (1 first + extra count). The
+         PLACES_ALL guard above does NOT gate this loop — built-ins exist
+         even when no places have loaded yet. */
+      if (typeof BUILTIN_GAMES !== "undefined" && Array.isArray(BUILTIN_GAMES)){
+        BUILTIN_GAMES.forEach(function(g){
+          if (!g || !g.id) return;
+          var list = (typeof versionsFor78 === "function") ? versionsFor78(g) : [];
+          var len = list.length;
+          var latest = len ? (list[len - 1] || {}) : {};
+          checkOne86(g.id, g.name, len, latest.note, latest.v);
+        });
+      }
       if (changed) saveProfile();
     }
     var CREATOR_MILE78_AT = 0;
@@ -51367,12 +52464,19 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
          cap at 100 (no favCount counter exists; see the §10 design audit).
          Runs from deriveNotifications70 (attach + 60 s timer), throttled
          to 5 minutes; an early run before the places snapshot lands is
-         covered by the next pass. */
+         covered by the next pass.
+         .86 W2: follower-count milestones (10/50/100/500 followers) — derived
+         from the fetchFollowers52 array-contains query for MY OWN uid, no
+         counter doc. The follower check runs BEFORE the `!mine.length`
+         guard below: followers exist without published games, and a creator
+         with followers but no games still gets their milestone. Same
+         deterministic-id + exactly-once-ever rules as the game milestones. */
       if (!FB.ok || !S.user || S.user.guest || !S.user.uid) return;
-      var mine = (S.user.places || []).filter(function(p){ return p && p.published && p.id; });
-      if (!mine.length) return;
       if (Date.now() - CREATOR_MILE78_AT < 5 * 60 * 1000) return;
       CREATOR_MILE78_AT = Date.now();
+      checkFollowerMilestones86(); /* .86 W2: before the mine.length guard — see above */
+      var mine = (S.user.places || []).filter(function(p){ return p && p.published && p.id; });
+      if (!mine.length) return;
       if (typeof loadRatingTotals78 === "function") loadRatingTotals78(false);
       mine.forEach(function(g){
         var gid = g.id, gname = g.name || "Your game";
@@ -51398,11 +52502,584 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         }).catch(function(){});
       });
     }
+    var FOLLOW_MILESTONES86 = [10, 50, 100, 500]; /* .86 W2: follower-count thresholds */
+    function checkFollowerMilestones86(){
+      /* .86 W2: my own follower count, from the existing fetchFollowers52
+         query (profiles where("following","array-contains",myUid)) — the
+         query already exists, reuse it, do NOT add a counter doc.
+         force=true: the FOLLOWERS52 cache may be stale (populated when my
+         own profile was last viewed); the 5-min CREATOR_MILE78_AT throttle
+         bounds this to one extra query per 5 min at most. Offline/error:
+         fetchFollowers52 calls back with the cached list or [] — a [] can
+         never cross a threshold, so no false fire is possible.
+         Deterministic ids via writeNotify70 kind "folmile", key uid+"_"+N:
+         full doc id = {uid}_folmile_{uid}_{N} (notifyDocId70, line 51218).
+         NOTIFY_SEEN70 (seeded from the inbox snapshot, line 51430) + the
+         idempotent .set() make each milestone fire EXACTLY ONCE EVER — a
+         count that dips below and re-crosses never re-notifies. */
+      if (!FB.ok || !S.user || S.user.guest || !S.user.uid) return;
+      fetchFollowers52(S.user.uid, function(list){
+        if (!S.user || S.user.guest || !S.user.uid) return;
+        var n = Array.isArray(list) ? list.length : 0;
+        FOLLOW_MILESTONES86.forEach(function(m){
+          if (n < m) return;
+          writeNotify70("folmile", S.user.uid + "_" + m, "creator_followers",
+            "You hit " + m + " followers!",
+            "You now have " + n + " followers on Blox. Nice work, creator!",
+            "profile", "");
+        });
+      }, true);
+    }
+    /* .86 W1: relative time — W2 confirmed no "ago" helper exists in .85
+       (fmtGameDate is absolute dates only). Future timestamps (clock skew)
+       read as "just now", never a negative. */
+    function fmtAgo86(at){
+      var s = Math.max(0, Math.floor((Date.now() - (Number(at) || 0)) / 1000));
+      if (s < 60) return "just now";
+      var m = Math.floor(s / 60); if (m < 60) return m + "m ago";
+      var h = Math.floor(m / 60); if (h < 24) return h + "h ago";
+      var d = Math.floor(h / 24); if (d < 7) return d + "d ago";
+      return Math.floor(d / 7) + "w ago";
+    }
+    /* .86 W1/W5 (contract — W5 owns the formula, this is the single copy):
+       score86 = xp86 + 2×totalPlays + 50×achievementsClaimed + 10×tradesCompleted78.
+       Thresholds L1 0 … L10 3200, then +800/level. Never duplicated elsewhere. */
+    var LEVEL_THRESH86 = [0, 100, 250, 450, 700, 1000, 1400, 1900, 2500, 3200];
+    function levelThreshold86(level){
+      /* .86 W5: threshold accessor over W1's LEVEL_THRESH86 (L1..L10);
+         after L10, +800 per level, no cap. */
+      if (level <= 1) return 0;
+      if (level <= 10) return LEVEL_THRESH86[level - 1];
+      return 3200 + (level - 10) * 800;
+    }
+    function levelOf86(p){
+      var totalPlays = 0, gs = (p && p.gameStats) || {};
+      Object.keys(gs).forEach(function(g){ totalPlays += ((gs[g] || {}).plays || 0); });
+      var achN = Object.keys((p && p.achievementsClaimed) || {}).length;
+      var xp86v = (p && typeof p.xp86 === "number" && p.xp86 > 0) ? Math.floor(p.xp86) : 0;
+      var trades86v = (p && typeof p.tradesCompleted78 === "number" && p.tradesCompleted78 > 0) ? Math.floor(p.tradesCompleted78) : 0;
+      var score = xp86v + 2 * totalPlays + 50 * achN + 10 * trades86v;
+      function thresh(l){ return levelThreshold86(l); }
+      var level = 1;
+      while (score >= thresh(level + 1)) level++;
+      return { level: level, score: score, xpToNext: thresh(level + 1) - score, xpForLevel: thresh(level) };
+    }
+    var FEED86_CACHE86 = { friends: null, following: null }; /* last derived lists, per sign-in */
+    var FEED86_DERIVED_AT86 = 0; /* ms of the last derive — the "Updated …" header reads this */
+    var FEED_WINDOW86 = 7 * 24 * 60 * 60 * 1000;
+    var FEED_CAP86 = 30;
+    var FEED86_TAB86 = "friends"; /* Activity tab state: "friends" | "following" */
+    /* .86 W1 (override 2): feedMilesDiff86 + FOLLOW_MILESTONES86 are pasted
+       VERBATIM from ~/workspace/blox-86-work/probes/follow-mile86-probe.js
+       (the W2 probe's "proposed page code", Suite B 11/11). The function
+       returns { events, snapshot } — the caller stores snapshot back into
+       feedSeen86.miles[uid]; first sight seeds and emits nothing. */
+    var FOLLOW_MILESTONES86 = [10, 50, 100, 500]; /* follower-count thresholds, W2 */
+    function feedMilesDiff86(seen, cur, now){
+      var events = [];
+      var s = seen || { games: {}, followers: null, fired: {} };
+      if (!s.games) s.games = {};
+      if (!s.fired) s.fired = {};
+      var firstSight = !seen;
+      Object.keys(cur.games || {}).forEach(function(gid){
+        var g = cur.games[gid] || {};
+        var prev = s.games[gid] || { plays: 0, favs: 0, rated45: false };
+        var plays = (typeof g.plays === "number") ? g.plays : 0;
+        var favs = (typeof g.favs === "number") ? g.favs : 0;
+        var rated45 = !!g.rated45;
+        if (!firstSight){
+          if (prev.plays < 100 && plays >= 100 && !s.fired[gid + "_plays100"]){
+            s.fired[gid + "_plays100"] = true;
+            events.push({ kind: "creator_milestone", sub: "plays100", gid: gid, at: now, count: plays });
+          }
+          if (prev.favs < 100 && favs >= 100 && !s.fired[gid + "_favs100"]){
+            s.fired[gid + "_favs100"] = true;
+            events.push({ kind: "creator_milestone", sub: "favs100", gid: gid, at: now, count: favs });
+          }
+          if (!prev.rated45 && rated45 && !s.fired[gid + "_rated45"]){
+            s.fired[gid + "_rated45"] = true;
+            events.push({ kind: "creator_milestone", sub: "rated45", gid: gid, at: now });
+          }
+        }
+        s.games[gid] = { plays: plays, favs: favs, rated45: rated45 };
+      });
+      if (typeof cur.followers === "number"){
+        if (!firstSight){
+          FOLLOW_MILESTONES86.forEach(function(m){
+            var prevN = (typeof s.followers === "number") ? s.followers : 0;
+            if (prevN < m && cur.followers >= m && !s.fired["followers" + m]){
+              s.fired["followers" + m] = true;
+              events.push({ kind: "creator_milestone", sub: "followers" + m, gid: "", at: now, count: cur.followers });
+            }
+          });
+        }
+        s.followers = cur.followers;
+      }
+      return { events: events, snapshot: s };
+    }
+    /* .86 W1 (override 2): async milestone cache for feedMilesDiff86 — fav
+       counts (profiles where("favGames","array-contains",gid), the
+       checkCreatorMilestones78 query) and follower counts (fetchFollowers52),
+       refreshed at most once per 5 minutes. A derive pass reads the cache
+       synchronously and never blocks on it: unknown favs/followers simply
+       omit those sub-events that pass. When a refresh lands, the feed
+       re-derives and re-renders the active tab (the repaint-on-land pattern
+       renderFollowRow52 uses for its followers fetch). */
+    var FEED_MILE86 = { at: 0, favs: {}, followers: {} };
+    var FEED_MILE86_BUSY86 = false;
+    function refreshFeedMile86(){
+      if (FEED_MILE86_BUSY86) return;
+      if (Date.now() - FEED_MILE86.at < 5 * 60 * 1000) return;
+      if (typeof FB === "undefined" || !FB.ok || !FB.db || !S.user || S.user.guest) return;
+      var uids = [];
+      if (typeof FRIENDS !== "undefined" && Array.isArray(FRIENDS)) FRIENDS.forEach(function(f){ if (f && f.friendUid && !isBotUid(f.friendUid) && uids.indexOf(f.friendUid) < 0) uids.push(f.friendUid); });
+      (S.user.following || []).forEach(function(u2){ if (u2 && !isBotUid(u2) && uids.indexOf(u2) < 0) uids.push(u2); });
+      var gids = [];
+      if (typeof PLACES_ALL !== "undefined" && Array.isArray(PLACES_ALL)) PLACES_ALL.forEach(function(pl){ if (pl && pl.published && pl.id && uids.indexOf(pl.ownerUid) >= 0 && gids.indexOf(pl.id) < 0) gids.push(pl.id); });
+      FEED_MILE86.at = Date.now();
+      if (!uids.length) return;
+      FEED_MILE86_BUSY86 = true;
+      var total86 = uids.length + gids.length, landed86 = 0;
+      function done86(){
+        landed86++;
+        if (landed86 < total86) return;
+        FEED_MILE86_BUSY86 = false;
+        if (typeof deriveFeed86 === "function") deriveFeed86("friends");
+        if (FEED86_TAB86 === "following" && typeof deriveFeed86 === "function") deriveFeed86("following");
+        if (typeof renderFeed86 === "function") renderFeed86(FEED86_TAB86);
+      }
+      uids.forEach(function(u2){
+        if (typeof fetchFollowers52 === "function") fetchFollowers52(u2, function(list){ FEED_MILE86.followers[u2] = (list || []).length; done86(); });
+        else done86();
+      });
+      gids.forEach(function(gid){
+        FB.db.collection("profiles").where("favGames", "array-contains", gid).get().then(function(snap){ FEED_MILE86.favs[gid] = snap.size || 0; done86(); }).catch(function(){ done86(); });
+      });
+    }
+    function feedGame86(gid){
+      if (!gid) return null;
+      return (typeof builtinById === "function" ? builtinById(gid) : null) ||
+             (typeof findPlace === "function" ? findPlace(gid) : null);
+    }
+    function feedBadgeName86(gid, bid){
+      var list = (typeof GAME_BADGES !== "undefined" && GAME_BADGES[gid]) || [];
+      for (var i = 0; i < list.length; i++) if (list[i].id === bid) return list[i].name;
+      return null; /* unknown badge id: no event — never invent a name */
+    }
+    function feedAchName86(id){
+      if (typeof ACHIEVEMENTS66 === "undefined") return null;
+      for (var i = 0; i < ACHIEVEMENTS66.length; i++) if (ACHIEVEMENTS66[i].id === id) return ACHIEVEMENTS66[i].name;
+      return null;
+    }
+    function feedName86(uid, fallback){
+      var p = (typeof FRIEND_PROFILES !== "undefined") ? FRIEND_PROFILES[uid] : null;
+      if (p && p.username) return p.username;
+      if (uid && !isBotUid(uid) && typeof fetchProfile52 === "function") fetchProfile52(uid); /* warm for the next pass */
+      return fallback || "player";
+    }
+    /* .86 W1: friend activity feed — derives events for the last 7 days from data the
+       client can already see (public friend profiles + PLACES_ALL). No new collection,
+       no writes into anyone else's data; the ONLY write is my own feedSeen86 snapshot
+       (own doc, via saveProfile — the seenGameVers78 pattern). Event object:
+       {uid, username, kind, gid, gameName, at, sub, extra}. */
+    function deriveFeed86(source){
+      var now = Date.now(), cutoff = now - FEED_WINDOW86, out = [], seenKeys = {}, changed = false;
+      if (!S.user || S.user.guest) { FEED86_CACHE86[source] = []; return []; } /* guests: no feed */
+      if (typeof ensureShopFields === "function") ensureShopFields(S.user);
+      var seen = S.user.feedSeen86;
+      if (!seen || typeof seen !== "object"){ seen = { beaten: {}, following: {}, levels: {}, miles: {} }; S.user.feedSeen86 = seen; changed = true; }
+      ["beaten", "following", "levels", "miles"].forEach(function(k){ if (!seen[k] || typeof seen[k] !== "object"){ seen[k] = {}; changed = true; } });
+      var uids = [];
+      if (source === "following"){ uids = (S.user.following || []).slice(); }
+      else if (typeof FRIENDS !== "undefined" && Array.isArray(FRIENDS)){
+        FRIENDS.forEach(function(f){ if (f && f.friendUid) uids.push(f.friendUid); });
+      }
+      function push(ev){
+        if (!ev || !ev.at || ev.at < cutoff || ev.at > now + 60000) return; /* 7-day window; 1-min future skew guard */
+        var k = ev.uid + "|" + ev.kind + "|" + (ev.gid || "") + "|" + ev.at + "|" + (ev.sub || "");
+        if (seenKeys[k]) return; /* dedupe by event, not by person */
+        seenKeys[k] = true; out.push(ev);
+      }
+      uids.forEach(function(uid){
+        if (!uid || isBotUid(uid)) return; /* bots have no profiles — never invent activity */
+        if (typeof isBlocked78 === "function" && isBlocked78(uid)) return; /* blocked players: never shown */
+        if (source === "following" && S.user && uid === S.user.uid) return; /* .86 W2: never show myself in my own Following feed */
+        var p = (typeof FRIEND_PROFILES !== "undefined") ? FRIEND_PROFILES[uid] : null;
+        if (!p || p.deactivated) return; /* profile not loaded yet / deleted / deactivated: no rows this pass */
+        if (source === "following" && typeof blockedMe78 === "function" && blockedMe78(p)) return; /* .86 W2: a creator who blocked me is never shown in the Following tab */
+        var uname = p.username || feedName86(uid, "player");
+        var gs = p.gameStats || {};
+        /* played / first played (recordLastPlayed62 stamps both; equal stamps = first play only) */
+        Object.keys(gs).forEach(function(gid2){
+          var lp = Number(((gs[gid2] || {}).lastPlayedAt) || 0);
+          var fp = Number(((p.firstPlayedAt78 || {})[gid2]) || 0);
+          var g2 = feedGame86(gid2); if (!g2) return;
+          if (fp > 0 && fp === lp){ push({ uid: uid, username: uname, kind: "first", gid: gid2, gameName: g2.name || gid2, at: fp }); return; }
+          if (fp > 0) push({ uid: uid, username: uname, kind: "first", gid: gid2, gameName: g2.name || gid2, at: fp });
+          if (lp > 0) push({ uid: uid, username: uname, kind: "played", gid: gid2, gameName: g2.name || gid2, at: lp });
+        });
+        /* liked (likedAt77) */
+        Object.keys(p.likedAt77 || {}).forEach(function(gid2){
+          var g2 = feedGame86(gid2); if (!g2) return;
+          push({ uid: uid, username: uname, kind: "liked", gid: gid2, gameName: g2.name || gid2, at: Number(p.likedAt77[gid2]) || 0 });
+        });
+        /* badges: gameBadges[gid][bid] = "YYYY-MM-DD" date strings */
+        Object.keys(p.gameBadges || {}).forEach(function(gid2){
+          var g2 = feedGame86(gid2); if (!g2) return;
+          Object.keys(p.gameBadges[gid2] || {}).forEach(function(bid){
+            var bn = feedBadgeName86(gid2, bid); if (!bn) return;
+            var ms = Date.parse(p.gameBadges[gid2][bid]); if (!ms) return;
+            push({ uid: uid, username: uname, kind: "badge", gid: gid2, gameName: g2.name || gid2, at: ms, sub: bid, extra: bn });
+          });
+        });
+        /* achievements: FORWARD-ONLY — achievementsClaimedAt86 stamp only, never backfilled */
+        Object.keys(p.achievementsClaimedAt86 || {}).forEach(function(id){
+          var an = feedAchName86(id); if (!an) return;
+          push({ uid: uid, username: uname, kind: "achievement", gid: "", gameName: "", at: Number(p.achievementsClaimedAt86[id]) || 0, sub: id, extra: an });
+        });
+        /* published / updated: PLACES_ALL versions78 entries (kind decides) */
+        if (typeof PLACES_ALL !== "undefined" && Array.isArray(PLACES_ALL)){
+          PLACES_ALL.forEach(function(pl){
+            if (!pl || pl.ownerUid !== uid || !pl.published) return;
+            (pl.versions78 || []).forEach(function(v){
+              if (!v || !v.at) return;
+              if (v.kind === "publish") push({ uid: uid, username: uname, kind: "published", gid: pl.id, gameName: pl.name || pl.id, at: Number(v.at) || 0 });
+              else if (v.kind === "update") push({ uid: uid, username: uname, kind: "updated", gid: pl.id, gameName: pl.name || pl.id, at: Number(v.at) || 0, extra: String(v.note || "").slice(0, 140) });
+            });
+          });
+        }
+        /* built-ins by this friend: gameAuthorKey(g) === "uid:" + uid. v1 at created =
+           published; extras share ONE gd.updated, so they collapse to ONE updated event
+           carrying the LATEST extra note (see §3-G1). */
+        if (typeof BUILTIN_GAMES !== "undefined" && typeof gameAuthorKey === "function" && typeof versionsFor78 === "function"){
+          BUILTIN_GAMES.forEach(function(g){
+            if (!g || gameAuthorKey(g) !== "uid:" + uid) return;
+            var vers = versionsFor78(g), lastUpd = null;
+            vers.forEach(function(v){
+              if (!v || !v.at) return;
+              if (v.kind === "release") push({ uid: uid, username: uname, kind: "published", gid: gameIdOf(g), gameName: g.name, at: Number(v.at) || 0 });
+              else if (v.kind === "update") lastUpd = v;
+            });
+            if (lastUpd) push({ uid: uid, username: uname, kind: "updated", gid: gameIdOf(g), gameName: g.name, at: Number(lastUpd.at) || 0, extra: String(lastUpd.note || "").slice(0, 140) });
+          });
+        }
+        /* beaten / followed / levelup: NO timestamps in the data — diff-snapshot
+           against feedSeen86, event time = first observation. First sight SEEDS only. */
+        if (!seen.beaten[uid]){ seen.beaten[uid] = Object.assign({}, p.beaten || {}); changed = true; }
+        else {
+          Object.keys(p.beaten || {}).forEach(function(gid2){
+            if (!seen.beaten[uid][gid2]){
+              seen.beaten[uid][gid2] = true; changed = true;
+              var g2 = feedGame86(gid2); if (g2) push({ uid: uid, username: uname, kind: "beat", gid: gid2, gameName: g2.name || gid2, at: now });
+            }
+          });
+        }
+        var fol = p.following || [];
+        if (!seen.following[uid]){ seen.following[uid] = fol.slice(); changed = true; }
+        else {
+          fol.forEach(function(fu){
+            if (seen.following[uid].indexOf(fu) < 0){
+              seen.following[uid].push(fu); changed = true;
+              push({ uid: uid, username: uname, kind: "followed", gid: "", gameName: "", at: now, sub: fu, extra: feedName86(fu, "a player") });
+            }
+          });
+        }
+        var lv = levelOf86(p).level;
+        if (seen.levels[uid] === undefined){ seen.levels[uid] = lv; changed = true; }
+        else if (lv > seen.levels[uid]){
+          seen.levels[uid] = lv; changed = true;
+          push({ uid: uid, username: uname, kind: "levelup", gid: "", gameName: "", at: now, sub: "L" + lv, extra: "Level " + lv });
+        }
+        /* miles: RICH shape via feedMilesDiff86 (preamble override 2 — NOT the
+           flat per-creator keys). Build cur from PLACES_ALL: plays via
+           publicPlays67, rated45 via avgRating78 (count>=10, avg>=4.5),
+           favs/followers from the FEED_MILE86 async cache when known. */
+        if (typeof feedMilesDiff86 === "function"){
+          var cur86 = { games: {}, followers: (FEED_MILE86.followers || {})[uid] };
+          if (typeof PLACES_ALL !== "undefined" && Array.isArray(PLACES_ALL)){
+            PLACES_ALL.forEach(function(pl){
+              if (!pl || pl.ownerUid !== uid || !pl.published) return;
+              var rt86 = (typeof avgRating78 === "function") ? avgRating78(pl.id) : null;
+              cur86.games[pl.id] = { plays: (typeof publicPlays67 === "function") ? publicPlays67(pl) : (pl.plays || 0), favs: (FEED_MILE86.favs || {})[pl.id], rated45: !!(rt86 && rt86.count >= 10 && rt86.avg >= 4.5) };
+            });
+          }
+          var hadMile86 = !!seen.miles[uid];
+          var mileRes86 = feedMilesDiff86(seen.miles[uid], cur86, now);
+          seen.miles[uid] = mileRes86.snapshot; /* first sight stores the seed snapshot */
+          if (!hadMile86) changed = true;
+          (mileRes86.events || []).forEach(function(me){
+            var sub86 = me.sub, extra86 = "";
+            if (sub86 === "plays100"){ sub86 = "plays:100"; extra86 = "100 plays"; }
+            else if (sub86 === "rated45"){ sub86 = "rating:4.5"; extra86 = "4.5★ average"; }
+            else if (sub86 === "favs100"){ sub86 = "favorites:100"; extra86 = "100 favorites"; }
+            else if (String(sub86).indexOf("followers") === 0){ sub86 = "followers:" + String(sub86).replace("followers", ""); extra86 = me.count + " followers"; }
+            var gg86 = me.gid ? feedGame86(me.gid) : null;
+            push({ uid: uid, username: uname, kind: "milestone", gid: me.gid || "", gameName: gg86 ? (gg86.name || me.gid) : "", at: now, sub: sub86, extra: extra86 });
+          });
+          if (mileRes86.events && mileRes86.events.length) changed = true;
+        }
+      });
+      /* .86 W4 §7 (addendum): self-armed Updates — update events armed by MY
+         OWN favorites/follows, from the SAME sources as deriveGameUpdates78
+         (places' versions78 arrays + built-ins via versionsFor78). One event
+         per game per version (gid + "_" + v); the kind stays the canonical
+         "updated" — no new kind string. Dedupe vs the author-keyed events
+         above is per game-version (see updInOut86): an author "updated"
+         row already in `out` for the same gid + version IS the same
+         update, so that version never gets a second row — while distinct
+         versions always do, even when built-in extras share one stamp.
+         Guests never reach here (derive returns [] above). */
+      (function(){
+        var favs86 = S.user.favGames || [];
+        var foll86 = S.user.followedGames86 || [];
+        function armed86(gid){ return favs86.indexOf(gid) >= 0 || foll86.indexOf(gid) >= 0; }
+        function updInOut86(gid, at, v, latestOnly){
+          /* Dedupe is per game-VERSION (gid + "_" + v), never per stamp:
+             built-in extras all share the one gd.updated stamp, so two
+             distinct versions of one built-in must each get a row. A
+             SELF row already in `out` blocks only its own version. An
+             AUTHOR row blocks the version it represents: for places that
+             is the entry with this exact `at` (the author loop emits every
+             entry, and a place's stamps are 1:1 with its versions); for
+             built-ins the author loop emits only the LATEST extra, so an
+             author row blocks only when v is that latest version
+             (latestOnly) at the same stamp. */
+          for (var i = 0; i < out.length; i++){
+            var e = out[i];
+            if (!e || e.kind !== "updated" || e.gid !== gid) continue;
+            if (e.self86){ if (e.v === v) return true; }
+            else if (e.at === at && (!latestOnly || v === latestOnly)) return true;
+          }
+          return false;
+        }
+        function notifyAt86(gid, v){
+          /* my own game_update notification row for this exact version:
+             doc id = myUid + "_gupd_" + gid + "_" + v (writeNotify70 via
+             deriveGameUpdates78), target = gid, stamp = createdAtMs. */
+          if (typeof NOTIFY_CACHE70 === "undefined" || !Array.isArray(NOTIFY_CACHE70)) return 0;
+          var suffix = "_gupd_" + gid + "_" + v;
+          for (var i = 0; i < NOTIFY_CACHE70.length; i++){
+            var n = NOTIFY_CACHE70[i];
+            if (!n || n.type !== "game_update" || n.target !== gid || !n.id) continue;
+            if (String(n.id).slice(-suffix.length) === suffix) return Number(n.createdAtMs) || 0;
+          }
+          return 0;
+        }
+        if (typeof PLACES_ALL !== "undefined" && Array.isArray(PLACES_ALL)){
+          PLACES_ALL.forEach(function(pl){
+            if (!pl || !pl.id || !pl.published || !armed86(pl.id)) return;
+            (pl.versions78 || []).forEach(function(v){
+              if (!v || v.kind !== "update") return;
+              var at = Number(v.at) || 0; if (!at) return;
+              if (updInOut86(pl.id, at, v.v, 0)) return; /* author row for this same version already landed */
+              push({ uid: "", username: "", kind: "updated", gid: pl.id, gameName: pl.name || pl.id, at: at, sub: "v" + (v.v || ""), extra: String(v.note || "").slice(0, 140), v: v.v, self86: true });
+            });
+          });
+        }
+        if (typeof BUILTIN_GAMES !== "undefined" && Array.isArray(BUILTIN_GAMES) && typeof versionsFor78 === "function"){
+          BUILTIN_GAMES.forEach(function(g){
+            if (!g) return;
+            var gid = (typeof gameIdOf === "function") ? gameIdOf(g) : (g.id || "");
+            if (!gid || !armed86(gid)) return;
+            var vers86 = versionsFor78(g), lastUpdV86 = 0;
+            vers86.forEach(function(v0){ if (v0 && v0.kind === "update") lastUpdV86 = v0.v; });
+            vers86.forEach(function(v){
+              if (!v || v.kind !== "update") return;
+              /* versionsFor78 synthesizes at: gd.updated for EVERY extra —
+                 one static stamp for all of a built-in's notes. Use it only
+                 when fresh; otherwise fall back to my notification row for
+                 this version; if neither exists the event is OMITTED —
+                 never invented, never a faked date. */
+              var at = Number(v.at) || 0, useAt = 0;
+              if (at >= cutoff && at <= now + 60000) useAt = at;
+              else { var nAt = notifyAt86(gid, v.v); if (nAt >= cutoff && nAt <= now + 60000) useAt = nAt; }
+              if (!useAt) return;
+              if (updInOut86(gid, useAt, v.v, lastUpdV86)) return;
+              push({ uid: "", username: "", kind: "updated", gid: gid, gameName: g.name || gid, at: useAt, sub: "v" + (v.v || ""), extra: String(v.note || "").slice(0, 140), v: v.v, self86: true });
+            });
+          });
+        }
+      })();
+      out.sort(function(a, b){ return b.at - a.at; });
+      out = out.slice(0, FEED_CAP86);
+      FEED86_CACHE86[source] = out;
+      FEED86_DERIVED_AT86 = now;
+      if (changed) saveProfile(); /* seenGameVers78 pattern: persist the snapshot only when it moved */
+      refreshFeedMile86(); /* throttled async fav/follower counts for the NEXT pass; never blocks this one */
+      return out;
+    }
+    /* .86 W1: render the feed — home row (top 8, "friends" only) + Friends-view Activity tab.
+       Derives on demand when the cache is empty, so any render call site is safe even
+       before the first 60 s derive. Idempotent: re-rendering never re-derives. */
+    function feedRow86(ev){
+      var row = document.createElement("div");
+      row.className = "feed86-row";
+      var look = (typeof friendLook === "function") ? friendLook(ev.uid) : null;
+      var color = (look && look.colors && look.colors.torso) ? look.colors.torso : "#5b6b8c";
+      var isNew = false;
+      try { var lv86 = Number(localStorage.getItem("FEED86_LAST_VISIT") || "0"); isNew = !!(ev.at && lv86 && ev.at > lv86); } catch(e){}
+      var verb = "", linkHtml = "";
+      var game = ev.gid ? feedGame86(ev.gid) : null;
+      function gameLink86(){
+        if (!ev.gid || !ev.gameName) return "";
+        if (!game) return esc(ev.gameName); /* game vanished since derive: plain text, never a dead link */
+        return '<button type="button" class="feed86-game" data-feedgid86="' + esc(ev.gid) + '">' + esc(ev.gameName) + '</button>';
+      }
+      /* .86 W4 §7 (addendum): a self-armed "updated" event has no author —
+         render it game-centrically inside this same row builder: avatar dot
+         (game initial) + game name link + "published v" + v + note (if any)
+         + relative time. The game name is the game link (opens the game
+         page) via the same data-feedgid86 wiring as every other row. */
+      if (ev.kind === "updated" && ev.self86){
+        var noteS86 = ev.extra ? ' — “' + esc(ev.extra) + '”' : "";
+        row.innerHTML = '<span class="avatar-dot" style="background:#5b6b8c">' + esc((ev.gameName || "?").charAt(0).toUpperCase()) + '</span>' +
+          gameLink86() +
+          '<span class="feed86-verb">published v' + esc(String(ev.v || String(ev.sub || "").replace(/^v/, ""))) + '</span>' +
+          '<span class="feed86-note">' + noteS86 + '</span>' +
+          (isNew ? '<span class="feed86-new" title="New since your last visit"></span>' : "") +
+          '<span class="feed86-time">' + fmtAgo86(ev.at) + '</span>';
+        var gbS86 = row.querySelector("[data-feedgid86]");
+        if (gbS86) gbS86.addEventListener("click", function(){
+          var g = feedGame86(gbS86.getAttribute("data-feedgid86"));
+          if (!g){ toast("That game isn't available anymore."); return; }
+          openGameDetail(g, (typeof g.build === "function") ? g.id : "user");
+        });
+        return row;
+      }
+      if (ev.kind === "played") verb = "played";
+      else if (ev.kind === "first") verb = "played for the first time";
+      else if (ev.kind === "beat") verb = "beat";
+      else if (ev.kind === "liked") verb = "liked";
+      else if (ev.kind === "badge") verb = "earned the " + esc(ev.extra || "a badge") + " badge in";
+      else if (ev.kind === "published") verb = "published";
+      else if (ev.kind === "updated") verb = "updated";
+      else if (ev.kind === "achievement") verb = "earned the " + esc(ev.extra || "an achievement") + " achievement";
+      else if (ev.kind === "levelup") verb = "reached " + esc(ev.extra || "");
+      else if (ev.kind === "milestone"){
+        if (String(ev.sub || "").indexOf("followers:") === 0) verb = "reached " + esc(ev.extra || "");
+        else verb = "hit " + esc(ev.extra || "a milestone") + " with";
+      }
+      else if (ev.kind === "followed") verb = "started following";
+      var mid = "";
+      if (ev.kind === "followed"){
+        mid = ' <button type="button" class="feed86-game" data-feeduid86="' + esc(ev.sub || "") + '">' + esc(ev.extra || "a player") + '</button>';
+      } else if (ev.kind === "achievement" || ev.kind === "levelup"){
+        mid = "";
+      } else if (ev.kind === "milestone" && String(ev.sub || "").indexOf("followers:") === 0){
+        mid = "";
+      } else {
+        mid = " " + gameLink86();
+      }
+      var note = (ev.kind === "updated" && ev.extra) ? ' — “' + esc(ev.extra) + '”' : "";
+      row.innerHTML = '<span class="avatar-dot" style="background:' + color + '">' + esc((ev.username || "?").charAt(0).toUpperCase()) + '</span>' +
+        '<span class="fname">' + nameHTML(ev.username, ev.uid) + '</span>' +
+        '<span class="feed86-verb">' + verb + '</span>' + mid + '<span class="feed86-note">' + note + '</span>' +
+        (isNew ? '<span class="feed86-new" title="New since your last visit"></span>' : "") +
+        '<span class="feed86-time">' + fmtAgo86(ev.at) + '</span>';
+      var gb = row.querySelector("[data-feedgid86]");
+      if (gb) gb.addEventListener("click", function(){
+        var g = feedGame86(gb.getAttribute("data-feedgid86"));
+        if (!g){ toast("That game isn't available anymore."); return; }
+        openGameDetail(g, (typeof g.build === "function") ? g.id : "user");
+      });
+      var ub = row.querySelector("[data-feeduid86]");
+      if (ub) ub.addEventListener("click", function(){
+        var u2 = ub.getAttribute("data-feeduid86");
+        if (!u2) return;
+        if (typeof openPlayerCard === "function") openPlayerCard(u2, ev.extra || "player");
+      });
+      var nm = row.querySelector(".fname");
+      if (nm){ nm.style.cursor = "pointer"; nm.addEventListener("click", function(){
+        if (typeof openPlayerCard === "function") openPlayerCard(ev.uid, ev.username);
+      }); }
+      return row;
+    }
+    function feedEmptyCopy86(tab){
+      var friends = (typeof FRIENDS !== "undefined" && Array.isArray(FRIENDS)) ? FRIENDS : [];
+      var botsOnly = friends.length > 0 && friends.every(function(f){ return isBotUid(f.friendUid); });
+      if (tab === "following"){
+        if (!S.user || !S.user.following || !S.user.following.length)
+          return "You're not following anyone yet — tap Follow on a creator's profile.";
+        if (S.user.following.every(function(u){ return isBotUid(u); }))
+          return "Creators you follow are practice bots — bots don't have profiles, so there's no activity to show.";
+        return "Nothing new from creators you follow in the last 7 days.";
+      }
+      if (botsOnly) return "Your friends are all practice bots — bots don't have profiles, so there's no activity to show yet. Add a real friend to see what they're up to.";
+      if (!friends.length) return "You have no friends yet — add some on the Friends page and their activity will show up here.";
+      return "Nothing from your friends in the last 7 days. Friend activity shows up here — games played, beaten and liked, badges earned, new games published and more. Achievements claimed before this update don't have dates, so they can't be shown.";
+    }
+    function renderFeed86(tab){
+      tab = (tab === "following") ? "following" : "friends";
+      FEED86_TAB86 = tab;
+      var list = FEED86_CACHE86[tab];
+      if (!list) list = deriveFeed86(tab); /* derive on demand if the cache is empty */
+      /* ---- home row (friends tab only, top 8) ---- */
+      var wrap = $("feedWrap86");
+      if (wrap){
+        var upd = $("feedUpdated86");
+        if (upd) upd.textContent = "Updated " + fmtAgo86(FEED86_DERIVED_AT86 || Date.now());
+        var rowHost = $("feedRow86"), emptyEl = $("feedEmpty86"), allBtn = $("btnFeedAll86");
+        if (!S.user){ wrap.hidden = true; }
+        else if (S.user.guest){
+          wrap.hidden = false;
+          if (rowHost) rowHost.innerHTML = "";
+          if (emptyEl){ emptyEl.hidden = false; emptyEl.textContent = "Sign in to see what your friends are up to"; }
+          if (allBtn) allBtn.hidden = true;
+        } else {
+          wrap.hidden = false;
+          if (allBtn) allBtn.hidden = false;
+          if (rowHost){
+            rowHost.innerHTML = "";
+            list.slice(0, 8).forEach(function(ev){ rowHost.appendChild(feedRow86(ev)); });
+          }
+          if (emptyEl){
+            if (!list.length){ emptyEl.hidden = false; emptyEl.textContent = feedEmptyCopy86("friends"); }
+            else emptyEl.hidden = true;
+          }
+        }
+      }
+      /* ---- Friends-view Activity tab ---- */
+      var panel = $("feedPanel86");
+      if (panel){
+        var followNote86 = $("feedFollowNote86"); /* .86 W2: favorites-vs-following note — visible only on the Following tab */
+        if (followNote86) followNote86.hidden = (tab !== "following");
+        var listHost = $("feedList86"), listEmpty = $("feedListEmpty86");
+        if (!S.user || S.user.guest){
+          if (listHost) listHost.innerHTML = "";
+          if (listEmpty){ listEmpty.hidden = false; listEmpty.textContent = (tab === "following") ? "Sign in to see what creators you follow are up to." : "Sign in to see what your friends are up to"; } /* .86 W2: guest note is tab-aware */
+        } else {
+          if (listHost){
+            listHost.innerHTML = "";
+            list.forEach(function(ev){ listHost.appendChild(feedRow86(ev)); });
+          }
+          if (listEmpty){
+            if (!list.length){ listEmpty.hidden = false; listEmpty.textContent = feedEmptyCopy86(tab); }
+            else listEmpty.hidden = true;
+          }
+        }
+      }
+      /* "new" dot bookkeeping: the visit timestamp is written AFTER rendering, so
+         rows newer than the PREVIOUS visit carry the dot this once. Local only. */
+      if (S.user && !S.user.guest){
+        try { localStorage.setItem("FEED86_LAST_VISIT", String(Date.now())); } catch(e){}
+      }
+    }
+    function setFeedTab86(t){
+      FEED86_TAB86 = (t === "following") ? "following" : "friends";
+      document.querySelectorAll("[data-feedtab86]").forEach(function(b){
+        b.classList.toggle("active", b.getAttribute("data-feedtab86") === FEED86_TAB86);
+      });
+      var fl = $("friendListPanel86"), fp = $("feedPanel86");
+      if (fl) fl.hidden = (FEED86_TAB86 !== "friends");
+      if (fp) fp.hidden = (FEED86_TAB86 === "friends");
+      renderFeed86(FEED86_TAB86); /* idempotent; the tab buttons only exist inside view-friends */
+    }
     function attachNotifyListeners70(myUid){
       if (!FB.ok || !S.user || S.user.guest || !myUid) return;
       /* .72 F5: the inbox session state is per-account — reset it on every attach so the previous account's rows (and a stale "loaded") can never leak into this account's inbox before the first snapshot lands. The snapshot's owner-reset below stays as the second guard. */
       NOTIFY_CACHE70 = [];
       NOTIFY_SEEN70 = {};
+      FEED86_CACHE86 = { friends: null, following: null }; FEED86_DERIVED_AT86 = 0; /* .86 W1: feed cache reset with the inbox session state (the derive runs from this attach too) */
       NOTIFY_LOADED70 = false;
       NOTIFY_OWNER71 = null;
       CREATOR_MILE78_AT = 0; /* .78 §10: the creator-milestone check is per-account — a fresh sign-in checks right away, not on the previous account's throttle */
@@ -51612,6 +53289,62 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         sw.appendChild(b);
       });
     }
+    /* .86 W3: profile layout picker + featured-game dropdown (own profile
+       only; guests never see it — layouts do not apply to guest profiles). */
+    function myGames86(u){
+      /* the same list renderProfile builds for the grid (published places +
+         owner built-ins, deduped — see the .50 comment at renderProfile) */
+      if (!u) return [];
+      var published = (u.places || []).filter(function(p){ return p.published; });
+      return dedupeGames(published.concat(ownerBuiltinGames()));
+    }
+    function renderLayoutPicker86(){
+      var wrap = $("profLayoutPick86"), btns = $("profLayoutBtns86"), sel = $("profFeatured86");
+      if (!wrap || !btns || !sel) return;
+      var own = !!(S.user && (typeof S_VIEWING32 === "undefined" || !S_VIEWING32));
+      /* hidden for guests: a guest has no profile doc, so a layout pick
+         could never save — the picker copy below is for signed-in users only */
+      wrap.hidden = !own || !!(S.user && S.user.guest);
+      if (wrap.hidden) return;
+      var cur = (S.user.profileLayout86 === "showcase" || S.user.profileLayout86 === "compact") ? S.user.profileLayout86 : "classic";
+      btns.innerHTML = "";
+      [["classic", "Classic"], ["showcase", "Showcase"], ["compact", "Compact"]].forEach(function(pair){
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "layout-btn86" + (cur === pair[0] ? " sel" : "");
+        b.textContent = pair[1];
+        b.setAttribute("aria-pressed", cur === pair[0] ? "true" : "false");
+        b.addEventListener("click", function(){
+          if (!S.user || S.user.guest) return;
+          S.user.profileLayout86 = pair[0];
+          saveProfileNow();
+          renderProfile();
+          toast("Profile layout set to " + pair[1] + ".");
+        });
+        btns.appendChild(b);
+      });
+      var games = myGames86(S.user);
+      var feat = (typeof S.user.featuredGame86 === "string") ? S.user.featuredGame86 : "";
+      sel.innerHTML = "";
+      var none = document.createElement("option");
+      none.value = ""; none.textContent = "No featured game";
+      sel.appendChild(none);
+      games.forEach(function(g){
+        var o = document.createElement("option");
+        o.value = gameIdOf(g); o.textContent = g.name || gameIdOf(g);
+        sel.appendChild(o);
+      });
+      sel.value = games.some(function(g){ return gameIdOf(g) === feat; }) ? feat : "";
+      sel.onchange = function(){
+        if (!S.user || S.user.guest) return;
+        var v = sel.value || "";
+        if (v !== "" && !games.some(function(g){ return gameIdOf(g) === v; })) return; /* stale option — ignore */
+        S.user.featuredGame86 = v;
+        saveProfileNow();
+        renderProfile();
+        toast(v ? "Featured game set." : "Featured game cleared.");
+      };
+    }
     /* ---- explicit status: Online / In game: X / Offline, from the existing
        presence fields only (profiles.playing + lastSeen, 5-minute window) ---- */
     function statusOf78(raw){
@@ -51730,6 +53463,45 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         wrap.appendChild(chip);
       });
       host.appendChild(wrap);
+    }
+    /* .86 W4: "Games I follow" — my followedGames86[] on my own profile
+       (own profile only; renderProfile routes public profiles to
+       renderPublicProfile32, so nobody else's follows ever render here).
+       Row pattern from showFollowList52: friend-row + name + one action
+       button per row. A game that no longer resolves (deleted place) still
+       shows, with Unfollow working — a follow must always be removable. */
+    function renderFollowedGames86(){
+      var host = $("followedGames86"); if (!host || !S.user) return;
+      host.innerHTML = "";
+      var list = (S.user.followedGames86 || []).filter(function(g){ return g && typeof g === "string"; });
+      if (!list.length){
+        host.innerHTML = '<p class="prof-note" style="margin:0">No games followed yet — tap 🔔 Follow updates on any game to get notified when it updates.</p>';
+        return;
+      }
+      list.forEach(function(gid){
+        var g = (typeof builtinById === "function" ? builtinById(gid) : null) || (typeof findPlace === "function" ? findPlace(gid) : null);
+        var row = document.createElement("div");
+        row.className = "friend-row";
+        var nm = document.createElement("span");
+        nm.className = "fname";
+        nm.style.cursor = "pointer";
+        nm.textContent = (g && g.name) || "A game that's no longer available";
+        nm.addEventListener("click", function(){
+          if (g) openGameDetail(g, (typeof g.build === "function") ? g.id : "user");
+        });
+        row.appendChild(nm);
+        var unb = document.createElement("button");
+        unb.type = "button"; unb.className = "btn sm";
+        unb.textContent = "🔔 Unfollow";
+        unb.addEventListener("click", function(e){
+          e.stopPropagation();
+          if (!S.user || !Array.isArray(S.user.followedGames86)) return;
+          var i = S.user.followedGames86.indexOf(gid);
+          if (i >= 0){ S.user.followedGames86.splice(i, 1); saveProfile(); toast("Stopped following updates for “" + ((g && g.name) || "this game") + "”."); renderProfile(); }
+        });
+        row.appendChild(unb);
+        host.appendChild(row);
+      });
     }
     /* ---- reporting: one doc in `reports`, exactly the §4 field set ---- */
     var REPORT78 = null;
@@ -52421,6 +54193,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       FRIEND_LISTENING = {}; /* previous session's profile listeners were detached with the rest */
       FRIENDS = []; FRIENDS_OWNER70 = null; /* .73 B1: drop the previous account's list at the boundary — the owner+loaded guard in friendsCount66 is the airtight check, this keeps the array itself from ever holding another account's friends */
       FRIEND_PROFILES = {}; /* .73 B11: the live-profile cache is per-account too — a stale entry for a uid this account also befriends must never render as that friend's name */
+      FEED86_CACHE86 = { friends: null, following: null }; FEED86_DERIVED_AT86 = 0; /* .86 W1: feed cache is per-account, like FRIEND_PROFILES above */
       FRIENDS_LOADED70 = false; /* .71 W0 (bug 5): a re-attach starts unloaded again — the widget must not show the previous account's friends (or "No friends yet") while the new list is in flight */
       listeners.push(db.collection("friends").doc(myUid).collection("list").onSnapshot(function(snap){
         FRIENDS = snap.docs.map(function(d){ var x = d.data(); return { friendUid: x.friendUid || d.id, friendUsername: x.friendUsername || d.id }; });
@@ -52432,6 +54205,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         if ($("view-friends").classList.contains("active")) renderFriends();
         if ($("view-friends").classList.contains("active") && typeof renderDir69 === "function") renderDir69(); /* .70 D14: directory rows read FRIENDS — re-render them when the list changes, or a row keeps saying "Add friend" after the friendship lands. */
         if ($("view-home").classList.contains("active")) renderHomeFriends();
+        if ($("view-home").classList.contains("active") && typeof renderFeed86 === "function") renderFeed86("friends"); /* .86 W1 (B2) */
       }, function(){}));
       listeners.push(db.collection("friendRequests").where("toUid", "==", myUid).where("status", "==", "pending").onSnapshot(function(snap){
         REQ_IN = snap.docs.map(function(d){ var x = d.data(); x.id = d.id; return x; });
@@ -52483,6 +54257,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
           if ($("view-friends").classList.contains("active")) renderFriends();
           if ($("view-home").classList.contains("active")) renderHomeFriends();
         }
+        if (typeof renderFeed86 === "function") renderFeed86(FEED86_TAB86); /* .86 W1: a late profile landing re-renders the feed with its rows */
         if (cb) cb(doc.exists ? doc.data() : null);
       }).catch(function(){});
     }
@@ -52511,11 +54286,13 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
           DELETED_UIDS52[fuid] = true;
           if ($("view-friends").classList.contains("active")) renderFriends();
           if ($("view-home").classList.contains("active")) renderHomeFriends();
+          if (typeof renderFeed86 === "function") renderFeed86(FEED86_TAB86); /* .86 W1 (B4): deleted friend — their rows vanish */
           return;
         }
         FRIEND_PROFILES[fuid] = doc.data();
         if ($("view-friends").classList.contains("active")) renderFriends();
         if ($("view-home").classList.contains("active")) renderHomeFriends();
+        if (typeof renderFeed86 === "function") renderFeed86(FEED86_TAB86); /* .86 W1 (B3): profile landed — feed rows appear */
         if ($("view-game").classList.contains("active")) renderGameDetail();
       }, function(){});
       listeners.push(off);
@@ -52527,6 +54304,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         FB.db.collection("profiles").doc(f.friendUid).get().then(function(doc){
           if (doc.exists){ FRIEND_PROFILES[f.friendUid] = doc.data(); if ($("view-friends").classList.contains("active")) renderFriends(); if ($("view-home").classList.contains("active")) renderHomeFriends(); }
           else { DELETED_UIDS52[f.friendUid] = true; if ($("view-friends").classList.contains("active")) renderFriends(); if ($("view-home").classList.contains("active")) renderHomeFriends(); } /* .52: doc gone since the last check — deleted, not just offline */
+          if (typeof renderFeed86 === "function") renderFeed86(FEED86_TAB86); /* .86 W1 (B5): presence refresh picked up new profile data */
         }).catch(function(){});
       });
     }
@@ -52674,6 +54452,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       row.innerHTML = '<span class="avatar-dot" style="background:' + color + '">' + esc((disp73 || "?").charAt(0).toUpperCase()) + '</span>' +
         '<span class="fname">' + nameHTML(disp73, f.friendUid) + '</span>' +
         (isBotUid(f.friendUid) ? '<span class="tag-bot">BOT</span>' : '') +
+        levelPill86((typeof FRIEND_PROFILES !== "undefined") ? FRIEND_PROFILES[f.friendUid] : null) +
         '<span style="display:inline-flex;align-items:center;gap:.35rem"><span class="online-dot' + (st78.on ? " on" : "") + '"></span><span class="online-txt">' + esc(st78.text) + '</span></span>' +
         '<span style="flex:1"></span>';
       if (info){
@@ -52764,6 +54543,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       }
       renderDir69();
       renderParty78(); /* .78 §4: party panel (create / join / invites / launch) */
+      if (typeof renderFeed86 === "function") renderFeed86(FEED86_TAB86); /* .86 W1 (B6): Activity tab re-renders with the friends view */
     }
     $("friendSearchForm").addEventListener("submit", function(e){
       e.preventDefault();
@@ -52794,7 +54574,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
             var already = FRIENDS.some(function(f){ return f.friendUid === r.uid; });
             var pending = REQ_OUT.some(function(x){ return x.toUid === r.uid; });
             row.innerHTML = '<span class="avatar-dot" style="background:' + (r.bot ? r.def.colors.torso : "#5b6b8c") + '">' + esc(r.name.charAt(0).toUpperCase()) + '</span>' +
-              '<span class="fname">' + nameHTML(r.name, r.uid) + '</span>' + (r.bot ? '<span class="tag-bot">BOT</span>' : '') + '<span style="flex:1"></span>';
+              '<span class="fname">' + nameHTML(r.name, r.uid) + '</span>' + (r.bot ? '<span class="tag-bot">BOT</span>' : '') + levelPill86((typeof FRIEND_PROFILES !== "undefined") ? FRIEND_PROFILES[r.uid] : null) + '<span style="flex:1"></span>';
             /* .42: tap the row (name/avatar) to open that player's public profile */
             row.style.cursor = "pointer";
             row.addEventListener("click", function(){
@@ -52847,7 +54627,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       row.className = "friend-row";
       var st = dirState69(e.uid);
       row.innerHTML = '<span class="avatar-dot" style="background:#5b6b8c">' + esc((e.name || "?").charAt(0).toUpperCase()) + '</span>' +
-        '<span class="fname">' + nameHTML(e.name, e.uid) + '</span><span style="flex:1"></span>';
+        '<span class="fname">' + nameHTML(e.name, e.uid) + '</span>' + levelPill86((typeof FRIEND_PROFILES !== "undefined") ? FRIEND_PROFILES[e.uid] : null) + '<span style="flex:1"></span>';
       row.style.cursor = "pointer";
       row.addEventListener("click", function(){ openPublicProfile32(e.uid, e.name, null); });
       var b = document.createElement("button");
