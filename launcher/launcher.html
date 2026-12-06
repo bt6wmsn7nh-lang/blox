@@ -36,6 +36,30 @@
   }
   .nav a.active { background: #232c3d; color: #fff; }
   .nav a .ico { margin-right: 9px; }
+  /* ---- launcher self-update (v2.4) — compact box in the sidebar,
+     always visible, login screen or library ---- */
+  .side .upd {
+    margin: 16px 12px 0; padding: 12px 12px 0;
+    border-top: 1px solid #232c3d;
+    font-size: 11px; color: #9aa7bd; line-height: 1.55;
+  }
+  .side .upd .upd-ver { font-size: 11px; font-weight: 800; letter-spacing: 1px; color: #c6d0de; margin-bottom: 4px; }
+  #launcherUpdateStatus { min-height: 34px; }
+  #launcherUpdateBarWrap {
+    height: 6px; border-radius: 3px; background: #1c2433;
+    overflow: hidden; visibility: hidden; margin: 6px 0 8px;
+  }
+  #launcherUpdateBarFill { height: 100%; width: 0%; background: linear-gradient(90deg, #4f8ff7, #8b4fa8); transition: width .2s; }
+  .side .upd button {
+    display: block; width: 100%; margin: 6px 0 0; padding: 7px 0;
+    background: none; border: 1px solid #2a3342; color: #c6d0de;
+    border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .side .upd button:hover { border-color: #4f8ff7; color: #eef1f6; }
+  .side .upd button.go { background: #0b7fd4; border-color: #0b7fd4; color: #fff; }
+  .side .upd button.go:hover { background: #1493e8; }
+  .side .upd button:disabled { opacity: .5; cursor: not-allowed; }
+  .side .upd a { display: block; margin-top: 8px; color: #4f8ff7; cursor: pointer; text-decoration: underline; }
   .side .foot {
     margin-top: auto; padding: 14px 18px 0; font-size: 11px; color: #5b6678; line-height: 1.6;
   }
@@ -57,6 +81,11 @@
   /* ---- login screen (shown first — the library stays hidden until sign-in) ---- */
   #loginView { display: none; }
   #loginView.on { display: block; }
+  /* v2.5 — Create Account is its OWN page: a full screen with email,
+     username, password, confirm password and a Create button, plus a
+     link back to Sign in. Not a modal, not a toggle on the login card. */
+  #createAccountView { display: none; }
+  #createAccountView.on { display: block; }
   .login-card {
     max-width: 400px; margin: 56px auto 0;
     background: #1a2230; border: 1px solid #2a3342; border-radius: 16px;
@@ -158,6 +187,65 @@
   }
   #uninstallBtn:hover { border-color: #e05252; color: #ff8a8a; background: rgba(224, 82, 82, .08); }
   .hint { font-size: 12px; color: #5b6678; }
+  /* ---- library: TWO game cards now (v2.5) ---- */
+  .game-card + .game-card { margin-top: 16px; }
+  .game-card.bloxnite .cover {
+    background: linear-gradient(120deg, #3b1d5e 0%, #8b4fa8 55%, #f59e0b 100%);
+  }
+  .game-card.bloxnite .cover .logo { background: rgba(255, 255, 255, .16); }
+  .game-card .tag {
+    display: inline-block; margin: 0 0 8px; padding: 3px 9px;
+    background: #232c3d; border-radius: 999px;
+    font-size: 11px; font-weight: 700; letter-spacing: 1px; color: #9aa7bd;
+  }
+  .game-card .desc { margin: 0 0 12px; font-size: 13px; color: #9aa7bd; line-height: 1.6; }
+  .game-card .desc b { color: #eef1f6; }
+  /* ---- account view (v2.5): the linked account + its settings ---- */
+  #accountView { display: none; }
+  #accountView.on { display: block; }
+  .acct-card {
+    max-width: 560px; background: #1a2230; border: 1px solid #2a3342;
+    border-radius: 16px; padding: 20px 22px; box-shadow: 0 10px 28px rgba(0, 0, 0, .35);
+  }
+  .acct-who { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; }
+  .acct-avatar {
+    width: 56px; height: 56px; flex: 0 0 56px; border-radius: 50%;
+    background: linear-gradient(135deg, #4f8ff7, #8b4fa8);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; font-weight: 900; color: #fff; overflow: hidden;
+  }
+  .acct-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .acct-who .nm { font-size: 19px; font-weight: 800; }
+  .acct-who .em { font-size: 13px; color: #9aa7bd; margin-top: 2px; }
+  .acct-who .vb {
+    display: inline-block; margin-left: 8px; padding: 2px 8px;
+    border-radius: 999px; font-size: 11px; font-weight: 700;
+    background: #17351f; color: #7ddba0;
+  }
+  .acct-who .vb.unverified { background: #3a2f10; color: #f0c96a; }
+  .acct-sec { margin-top: 18px; padding-top: 16px; border-top: 1px solid #232c3d; }
+  .acct-sec h4 { margin: 0 0 4px; font-size: 14px; }
+  .acct-sec p { margin: 0 0 10px; font-size: 12px; color: #7c8798; line-height: 1.6; }
+  .acct-sec input {
+    display: block; width: 100%; margin: 0 0 10px; padding: 11px 13px;
+    background: #0f141c; border: 1px solid #2a3342; border-radius: 9px;
+    color: #eef1f6; font-size: 14px; outline: none;
+  }
+  .acct-sec input:focus { border-color: #4f8ff7; }
+  .acct-sec .msg { min-height: 18px; margin: 0 0 4px; font-size: 13px; color: #c6d0de; }
+  .acct-sec .msg.err { color: #ff8a8a; }
+  .acct-sec .msg.ok { color: #7ddba0; }
+  .acct-btn {
+    padding: 10px 18px; background: #0b7fd4; color: #fff; border: none;
+    border-radius: 9px; font-size: 14px; font-weight: 800; cursor: pointer;
+  }
+  .acct-btn:hover:not(:disabled) { background: #1493e8; }
+  .acct-btn:disabled { background: #2a3342; color: #7c8798; cursor: not-allowed; }
+  .acct-btn.ghost { background: none; border: 1px solid #2a3342; color: #9aa7bd; }
+  .acct-btn.ghost:hover { border-color: #4f8ff7; color: #eef1f6; }
+  .acct-btn.danger { background: none; border: 1px solid #5b2b2b; color: #e07878; }
+  .acct-btn.danger:hover { border-color: #e05252; color: #ff8a8a; background: rgba(224, 82, 82, .08); }
+  .acct-row { display: flex; gap: 10px; margin-top: 18px; padding-top: 16px; border-top: 1px solid #232c3d; }
   /* ---- uninstall confirm modal (the launcher's own dialog) ---- */
   #modalWrap {
     position: fixed; inset: 0; background: rgba(5, 8, 14, .72);
@@ -194,13 +282,25 @@
     <div class="nav">
       <a href="#" class="active" onclick="return false"><span class="ico">▦</span>Library</a>
     </div>
-    <div class="foot">Only Blox lives here.<br>No store, no other games — just Blox.</div>
+    <div class="upd" id="launcherUpdateBox">
+      <div class="upd-ver">LAUNCHER UPDATES</div>
+      <div id="launcherUpdateStatus">Checking for launcher updates…</div>
+      <div id="launcherUpdateBarWrap"><div id="launcherUpdateBarFill"></div></div>
+      <button id="launcherCheckBtn" type="button">Check for updates</button>
+      <button id="launcherDownloadBtn" class="go" type="button" style="display:none">Download update</button>
+      <button id="launcherRestartBtn" class="go" type="button" style="display:none">Restart to update</button>
+      <a id="launcherFullLink" style="display:none">Get the full download</a>
+    </div>
+    <div class="foot">Blox + Bloxnite live here.<br>No store, no other games.<br>Launcher v2.5.0</div>
   </div>
 
   <div class="main">
     <div id="topBar">
       <span id="userLine">Signed in as <b id="userName"></b></span>
-      <button id="signOutBtn" type="button">Sign out</button>
+      <span>
+        <button id="accountBtn" type="button" style="background:none;border:1px solid #2a3342;color:#9aa7bd;border-radius:8px;padding:7px 14px;font-size:13px;cursor:pointer;margin-right:8px">Account</button>
+        <button id="signOutBtn" type="button">Sign out</button>
+      </span>
     </div>
 
     <!-- Login first: the library stays hidden until you sign in. -->
@@ -219,9 +319,30 @@
       </div>
     </div>
 
-    <!-- Library: one compact Blox card. -->
+    <!-- Create Account: its OWN page (v2.5) — email, username,
+         password, confirm password, a Create button, and a link back
+         to Sign in. The account is created against the real Blox
+         backend; Google stays on the sign-in page. -->
+    <div id="createAccountView">
+      <div class="login-card">
+        <div class="logo">B</div>
+        <h1>Create your Blox account</h1>
+        <p class="sub">Pick a username — it's the name other players see. Your account lives on Blox, so it works on the website too.</p>
+        <input id="createEmail" type="email" placeholder="Email" autocomplete="email">
+        <input id="createUsername" type="text" placeholder="Username (3–16 characters)" autocomplete="off" maxlength="16">
+        <input id="createPass" type="password" placeholder="Password (at least 6 characters)" autocomplete="new-password">
+        <input id="createPassConfirm" type="password" placeholder="Confirm password" autocomplete="new-password">
+        <div id="createErr"></div>
+        <button id="createAccountBtn" class="btn-primary" type="button">Create account</button>
+        <p class="fine">Already have a Blox account? <a id="backToSignInLink">Sign in</a>.<br>Prefer Google? Sign in with Google on the sign-in page instead — no password needed.</p>
+      </div>
+    </div>
+
+    <!-- Library: Blox (sign-in needed) + Bloxnite (no sign-in needed).
+         The Blox card hides while signed out; the Bloxnite card stays. -->
     <div id="libraryView">
       <div class="lib-head">LIBRARY</div>
+      <div id="bloxCardWrap">
       <div class="game-card">
         <div class="cover">
           <div class="logo">B</div>
@@ -239,9 +360,68 @@
           <div id="barWrap"><div id="barFill"></div></div>
           <div class="row">
             <button id="checkBtn" type="button">Check for updates</button>
-            <button id="uninstallBtn" type="button">Uninstall Blox</button>
+            <button id="uninstallBtn" type="button">Uninstall Blox apps</button>
             <span class="hint">Blox downloads through this launcher — you always get the latest version.</span>
           </div>
+        </div>
+      </div>
+      </div>
+      <div id="bloxniteCardWrap">
+      <div class="game-card bloxnite">
+        <div class="cover">
+          <div class="logo">N</div>
+          <h2>BLOXNITE</h2>
+          <span class="pill" id="bloxnitePill">BLOXNITE</span>
+        </div>
+        <div class="body">
+          <div class="title-row">
+            <h3>Bloxnite</h3>
+            <span class="ver" id="bloxniteVerLine"></span>
+          </div>
+          <div class="tag">NO SIGN-IN NEEDED</div>
+          <p class="desc">Fortnite-style battle royale against 99 bots — battle bus drop, loot, building, shrinking storm. <b>Everything free: +100 V-Bucks per elimination, +1000 per win.</b> Your progress saves on this computer.</p>
+          <div id="bloxniteSizeLine">Checking…</div>
+          <button id="bloxniteActionBtn" type="button" disabled>CHECKING…</button>
+          <div id="bloxniteStatus">Starting…</div>
+          <div id="bloxniteBarWrap" style="height:10px;border-radius:5px;background:#1c2433;overflow:hidden;visibility:hidden;margin:8px 0 12px"><div id="bloxniteBarFill" style="height:100%;width:0%;background:linear-gradient(90deg,#8b4fa8,#f59e0b);transition:width .2s"></div></div>
+          <div class="row">
+            <button id="bloxniteCheckBtn" type="button" style="background:none;border:1px solid #2a3342;color:#9aa7bd;border-radius:8px;padding:8px 16px;font-size:13px;cursor:pointer">Check for updates</button>
+            <button id="bloxniteUninstallBtn" type="button" style="background:none;border:1px solid #5b2b2b;color:#e07878;border-radius:8px;padding:8px 16px;font-size:13px;cursor:pointer">Uninstall Bloxnite</button>
+            <span class="hint">Bloxnite downloads through this launcher — same as Blox, no account needed.</span>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+
+    <!-- Account: the linked Blox account + its settings. -->
+    <div id="accountView">
+      <div class="lib-head">ACCOUNT</div>
+      <div class="acct-card">
+        <div class="acct-who">
+          <div class="acct-avatar" id="acctAvatar">B</div>
+          <div>
+            <div class="nm"><span id="acctName">…</span><span class="vb" id="acctVerified" style="display:none">VERIFIED</span></div>
+            <div class="em" id="acctEmail">…</div>
+          </div>
+        </div>
+        <div class="acct-sec">
+          <h4>Change username</h4>
+          <p>Your Blox username — the name other players see. It must be free: the launcher checks the same way Blox does, and if the name is taken it will suggest a free one. Letters, numbers, spaces and underscores, 3–16 characters.</p>
+          <input id="newUsername" type="text" placeholder="New username" maxlength="16" autocomplete="off">
+          <div class="msg" id="usernameMsg"></div>
+          <button class="acct-btn" id="saveUsernameBtn" type="button">Save username</button>
+        </div>
+        <div class="acct-sec">
+          <h4>Change email</h4>
+          <p>Your account email. Changing it sends a verification email to the new address — verify it there. For security, this needs a recent sign-in: if yours is too old, the launcher will ask you to sign in again first.</p>
+          <input id="newEmail" type="email" placeholder="New email" autocomplete="email">
+          <div class="msg" id="emailMsg"></div>
+          <button class="acct-btn" id="saveEmailBtn" type="button">Save email</button>
+        </div>
+        <div class="acct-row">
+          <button class="acct-btn ghost" id="backToLibraryBtn" type="button">← Back to library</button>
+          <button class="acct-btn danger" id="acctSignOutBtn" type="button">Sign out</button>
         </div>
       </div>
     </div>
@@ -249,9 +429,9 @@
 
   <div id="modalWrap">
     <div class="modal">
-      <h3>Uninstall Blox?</h3>
-      <p>This removes the downloaded Blox file from this computer and frees <b id="modalSize">…</b>.</p>
-      <p>Your Blox account is saved online, so uninstalling does <b>not</b> delete your account or your online progress.</p>
+      <h3 id="modalTitle">Uninstall all Blox apps?</h3>
+      <p id="modalLine1">This removes the downloaded game files from this computer.</p>
+      <p id="modalLine2">Your Blox account is saved online, so uninstalling does <b>not</b> delete your account — and you stay signed in. Your Bloxnite progress is saved on this computer, so uninstalling does <b>not</b> delete it either.</p>
       <div class="mrow">
         <button id="modalUninstall" type="button">Uninstall</button>
         <button id="modalCancel" type="button">Cancel</button>
@@ -262,15 +442,28 @@
 <script>
   var loginView = document.getElementById('loginView');
   var libraryView = document.getElementById('libraryView');
+  var accountView = document.getElementById('accountView');
+  var bloxCardWrap = document.getElementById('bloxCardWrap');
+  var bloxniteCardWrap = document.getElementById('bloxniteCardWrap');
   var topBar = document.getElementById('topBar');
   var userName = document.getElementById('userName');
   var signOutBtn = document.getElementById('signOutBtn');
+  var accountBtn = document.getElementById('accountBtn');
   var loginEmail = document.getElementById('loginEmail');
   var loginPass = document.getElementById('loginPass');
   var loginErr = document.getElementById('loginErr');
   var emailSignInBtn = document.getElementById('emailSignInBtn');
   var googleBtn = document.getElementById('googleBtn');
   var createAccountLink = document.getElementById('createAccountLink');
+  // v2.5 — Create Account page (its own screen).
+  var createAccountView = document.getElementById('createAccountView');
+  var createEmail = document.getElementById('createEmail');
+  var createUsername = document.getElementById('createUsername');
+  var createPass = document.getElementById('createPass');
+  var createPassConfirm = document.getElementById('createPassConfirm');
+  var createErr = document.getElementById('createErr');
+  var createAccountBtn = document.getElementById('createAccountBtn');
+  var backToSignInLink = document.getElementById('backToSignInLink');
   var actionBtn = document.getElementById('actionBtn');
   var statusEl = document.getElementById('status');
   var verLine = document.getElementById('verLine');
@@ -280,37 +473,138 @@
   var barFill = document.getElementById('barFill');
   var checkBtn = document.getElementById('checkBtn');
   var uninstallBtn = document.getElementById('uninstallBtn');
+  // v2.5 — Bloxnite card (its own status feed, its own buttons).
+  var bloxniteActionBtn = document.getElementById('bloxniteActionBtn');
+  var bloxniteStatusEl = document.getElementById('bloxniteStatus');
+  var bloxniteVerLine = document.getElementById('bloxniteVerLine');
+  var bloxniteSizeLine = document.getElementById('bloxniteSizeLine');
+  var bloxnitePill = document.getElementById('bloxnitePill');
+  var bloxniteBarWrap = document.getElementById('bloxniteBarWrap');
+  var bloxniteBarFill = document.getElementById('bloxniteBarFill');
+  var bloxniteCheckBtn = document.getElementById('bloxniteCheckBtn');
+  var bloxniteUninstallBtn = document.getElementById('bloxniteUninstallBtn');
+  // v2.5 — Account view.
+  var acctAvatar = document.getElementById('acctAvatar');
+  var acctName = document.getElementById('acctName');
+  var acctEmail = document.getElementById('acctEmail');
+  var acctVerified = document.getElementById('acctVerified');
+  var newUsername = document.getElementById('newUsername');
+  var newEmail = document.getElementById('newEmail');
+  var usernameMsg = document.getElementById('usernameMsg');
+  var emailMsg = document.getElementById('emailMsg');
+  var saveUsernameBtn = document.getElementById('saveUsernameBtn');
+  var saveEmailBtn = document.getElementById('saveEmailBtn');
+  var backToLibraryBtn = document.getElementById('backToLibraryBtn');
+  var acctSignOutBtn = document.getElementById('acctSignOutBtn');
   var modalWrap = document.getElementById('modalWrap');
+  var modalTitle = document.getElementById('modalTitle');
+  var modalLine1 = document.getElementById('modalLine1');
+  var modalLine2 = document.getElementById('modalLine2');
   var modalSize = document.getElementById('modalSize');
   var modalUninstall = document.getElementById('modalUninstall');
   var modalCancel = document.getElementById('modalCancel');
+  // v2.4 — launcher self-update box (sidebar, always visible).
+  var launcherUpdateStatus = document.getElementById('launcherUpdateStatus');
+  var launcherUpdateBarWrap = document.getElementById('launcherUpdateBarWrap');
+  var launcherUpdateBarFill = document.getElementById('launcherUpdateBarFill');
+  var launcherCheckBtn = document.getElementById('launcherCheckBtn');
+  var launcherDownloadBtn = document.getElementById('launcherDownloadBtn');
+  var launcherRestartBtn = document.getElementById('launcherRestartBtn');
+  var launcherFullLink = document.getElementById('launcherFullLink');
+  var lastLauncherUpdate = null;
   var last = null;
+  var lastBloxnite = null;
   var signedIn = false;
+  var modalGame = 'blox'; // which game's uninstall the modal is confirming
 
   // Which view is showing: the login screen until the launcher knows
-  // who you are, then the library. Nothing else switches views.
+  // who you are, then the library. Bloxnite needs no account, so its
+  // card stays visible even while signed out — only the Blox card
+  // hides. The Account view is a third view, opened from the top bar.
+  // The Create Account page (v2.5) is a fourth view, opened from the
+  // login screen's "Create one" link — its own screen, never a modal
+  // or a toggle on the login card.
   function applyAuth(a) {
     signedIn = !!(a && a.signedIn);
+    accountView.classList.remove('on');
+    createAccountView.classList.remove('on');
     if (signedIn) {
       userName.textContent = a.username || '';
       loginView.classList.remove('on');
       libraryView.classList.add('on');
+      bloxCardWrap.style.display = '';
       topBar.classList.add('on');
       loginErr.textContent = '';
     } else {
       loginView.classList.add('on');
-      libraryView.classList.remove('on');
+      libraryView.classList.add('on');
+      bloxCardWrap.style.display = 'none';
       topBar.classList.remove('on');
     }
   }
 
+  function showCreateAccount() {
+    if (signedIn) return;
+    loginView.classList.remove('on');
+    libraryView.classList.remove('on');
+    accountView.classList.remove('on');
+    createErr.textContent = '';
+    createAccountView.classList.add('on');
+  }
+  function showLogin() {
+    createAccountView.classList.remove('on');
+    accountView.classList.remove('on');
+    applyAuth({ signedIn: false });
+  }
+
+  function showAccount() {
+    if (!signedIn) return;
+    libraryView.classList.remove('on');
+    loginView.classList.remove('on');
+    createAccountView.classList.remove('on');
+    accountView.classList.add('on');
+    loadAccountProfile();
+  }
+  function showLibrary() {
+    accountView.classList.remove('on');
+    createAccountView.classList.remove('on');
+    applyAuth(signedIn ? { signedIn: true, username: userName.textContent } : { signedIn: false });
+  }
+
   // Uninstall confirm: the launcher's own modal. Cancel only closes
   // the modal — it never touches the installed copy. Only the modal's
-  // Uninstall button sends the uninstall request.
-  function openUninstallModal() {
-    if (!last || !last.installed) return;
-    modalSize.textContent = fmtBytes(last.installedSize) || 'the downloaded file';
-    modalWrap.classList.add('open');
+  // confirm button sends the uninstall request. The modal is shared
+  // by both games: the title + the "what survives" line change, since
+  // Blox progress lives online and Bloxnite progress lives on this
+  // computer. Since v2.5 the BLOX button deletes EVERY Blox-family
+  // app — the dialog lists exactly what will be deleted (asked from
+  // the main process first, never guessed) and requires the explicit
+  // "Uninstall all" confirm. Bloxnite's own Uninstall stays per-game.
+  function openUninstallModal(game) {
+    modalGame = game;
+    if (game === 'bloxnite') {
+      if (!lastBloxnite || !lastBloxnite.installed) return;
+      modalTitle.textContent = 'Uninstall Bloxnite?';
+      modalLine1.innerHTML = 'This removes the downloaded Bloxnite file from this computer and frees <b id="modalSize">…</b>.';
+      modalLine2.innerHTML = 'Your Bloxnite progress is saved on this computer, so uninstalling does <b>not</b> delete it — it will still be there when you download Bloxnite again.';
+      modalSize = document.getElementById('modalSize');
+      modalSize.textContent = fmtBytes(lastBloxnite.installedSize) || 'the downloaded file';
+      modalUninstall.textContent = 'Uninstall';
+      modalWrap.classList.add('open');
+    } else {
+      if (!last || !last.installed) return;
+      window.launcher.getUninstallAllList().then(function (list) {
+        if (!list || !list.ok || !list.games || list.games.length === 0) return;
+        var lines = list.games.map(function (g) {
+          return g.name + ' — ' + (fmtBytes(g.size) || 'the downloaded file');
+        });
+        modalTitle.textContent = 'Uninstall all Blox apps?';
+        modalLine1.innerHTML = 'This removes the downloaded game files from this computer:<br>' + lines.join('<br>') + '<br>Total freed: <b>' + (fmtBytes(list.totalSize) || '…') + '</b>.';
+        modalLine2.innerHTML = 'Your Blox account is saved online, so uninstalling does <b>not</b> delete your account — and you stay signed in. Your Bloxnite progress is saved on this computer, so uninstalling does <b>not</b> delete it either — it will still be there if you download Bloxnite again. Only the downloaded game files listed above are deleted.';
+        modalUninstall.textContent = 'Uninstall all';
+        modalWrap.classList.add('open');
+      }).catch(function () { /* couldn't list — say nothing, delete nothing */ });
+    }
   }
   function closeUninstallModal() { modalWrap.classList.remove('open'); }
 
@@ -371,8 +665,182 @@
     }
   }
 
+  // v2.5 — the Bloxnite card, same shape as the Blox card above, on
+  // its own status feed. Its action button: DOWNLOAD / PLAY.
+  // (Bloxnite updates download automatically when a newer version is
+  // found, with progress — there is no separate UPDATE button state.)
+  function renderBloxnite(s) {
+    lastBloxnite = s;
+    bloxniteStatusEl.textContent = s.message || '';
+    bloxniteVerLine.textContent = 'Installed: ' + fmt(s.installedVersion) + '  ·  Latest online: ' + fmt(s.liveVersion);
+    bloxnitePill.textContent = s.installed ? 'INSTALLED' : 'NOT INSTALLED';
+
+    bloxniteUninstallBtn.style.display = s.installed ? '' : 'none';
+    if (!s.installed) closeUninstallModal();
+
+    var parts = [];
+    if (s.installedSize !== null && s.installedSize !== undefined) {
+      parts.push('Installed: <b>' + fmtBytes(s.installedSize) + '</b> on this computer');
+    } else if (s.downloadSize !== null && s.downloadSize !== undefined) {
+      parts.push('Download size: <b>' + fmtBytes(s.downloadSize) + '</b>');
+    } else {
+      parts.push('Download size: <b>unknown</b> — will show when the download starts');
+    }
+    if (s.installed && s.downloadSize !== null && s.downloadSize !== undefined) {
+      parts.push('Latest download: ' + fmtBytes(s.downloadSize));
+    }
+    bloxniteSizeLine.innerHTML = parts.join(' &nbsp;·&nbsp; ');
+
+    bloxniteActionBtn.className = '';
+    if (s.action === 'download') {
+      bloxniteActionBtn.textContent = '⬇ DOWNLOAD BLOXNITE' + (s.downloadSize ? '  ·  ' + fmtBytes(s.downloadSize) : '');
+      bloxniteActionBtn.className = 'download';
+      bloxniteActionBtn.disabled = false;
+    } else if (s.action === 'play') {
+      bloxniteActionBtn.textContent = '▶ PLAY';
+      bloxniteActionBtn.disabled = !s.canPlay;
+    } else {
+      bloxniteActionBtn.textContent = s.type === 'downloading' ? 'DOWNLOADING…' : (s.type === 'checking' ? 'CHECKING…' : 'BLOXNITE');
+      bloxniteActionBtn.disabled = true;
+    }
+
+    if (s.type === 'downloading' && typeof s.percent === 'number') {
+      bloxniteBarWrap.style.visibility = 'visible';
+      bloxniteBarFill.style.width = s.percent + '%';
+    } else {
+      bloxniteBarWrap.style.visibility = 'hidden';
+      bloxniteBarFill.style.width = '0%';
+    }
+  }
+
+  // v2.5 — Account screen. Loads the linked account (live when it
+  // can be read, saved values when offline) and shows the avatar
+  // when the sign-in has a photo, otherwise the username initial.
+  function loadAccountProfile() {
+    acctName.textContent = 'Loading…';
+    acctEmail.textContent = '';
+    acctVerified.style.display = 'none';
+    window.launcher.getAccountProfile().then(function (p) {
+      if (!p || !p.signedIn) { showLibrary(); return; }
+      acctName.textContent = p.username || 'Blox player';
+      acctEmail.textContent = p.email || '';
+      if (p.emailVerified === true) {
+        acctVerified.textContent = 'VERIFIED';
+        acctVerified.className = 'vb';
+        acctVerified.style.display = '';
+      } else if (p.emailVerified === false) {
+        acctVerified.textContent = 'NOT VERIFIED';
+        acctVerified.className = 'vb unverified';
+        acctVerified.style.display = '';
+      } else {
+        acctVerified.style.display = 'none';
+      }
+      if (p.photoURL) {
+        acctAvatar.innerHTML = '';
+        var img = document.createElement('img');
+        img.src = p.photoURL;
+        img.alt = '';
+        img.onerror = function () { acctAvatar.textContent = (p.username || 'B').charAt(0).toUpperCase(); };
+        acctAvatar.appendChild(img);
+      } else {
+        acctAvatar.textContent = (p.username || 'B').charAt(0).toUpperCase();
+      }
+      newUsername.value = p.username || '';
+      newEmail.value = p.email || '';
+    }).catch(function () {
+      acctName.textContent = 'Could not load your account — check your connection and try again.';
+    });
+  }
+
+  function setMsg(el, text, kind) {
+    el.textContent = text || '';
+    el.className = 'msg' + (kind ? ' ' + kind : '');
+  }
+
+  saveUsernameBtn.addEventListener('click', function () {
+    var name = newUsername.value;
+    setMsg(usernameMsg, 'Saving…');
+    saveUsernameBtn.disabled = true;
+    window.launcher.updateUsername(name).then(function (r) {
+      saveUsernameBtn.disabled = false;
+      if (r && r.ok) {
+        setMsg(usernameMsg, 'Username changed to ' + r.username + '.', 'ok');
+        userName.textContent = r.username;
+        acctName.textContent = r.username;
+      } else {
+        // needsReauth means: sign out (button below) and sign in
+        // again, then this change will work — the session is too old.
+        setMsg(usernameMsg, (r && r.error) || "Couldn't change your username — try again.", 'err');
+      }
+    }).catch(function () {
+      saveUsernameBtn.disabled = false;
+      setMsg(usernameMsg, "Couldn't change your username — check your connection and try again.", 'err');
+    });
+  });
+  saveEmailBtn.addEventListener('click', function () {
+    var email = newEmail.value.trim();
+    setMsg(emailMsg, 'Saving…');
+    saveEmailBtn.disabled = true;
+    window.launcher.updateEmail(email).then(function (r) {
+      saveEmailBtn.disabled = false;
+      if (r && r.ok) {
+        setMsg(emailMsg, r.message || 'Email changed.', 'ok');
+        acctEmail.textContent = r.email;
+        acctVerified.style.display = 'none';
+      } else {
+        setMsg(emailMsg, (r && r.error) || "Couldn't change your email — try again.", 'err');
+      }
+    }).catch(function () {
+      saveEmailBtn.disabled = false;
+      setMsg(emailMsg, "Couldn't change your email — check your connection and try again.", 'err');
+    });
+  });
+  accountBtn.addEventListener('click', showAccount);
+  backToLibraryBtn.addEventListener('click', showLibrary);
+  acctSignOutBtn.addEventListener('click', function () { window.launcher.signOut(); });
+
+  // v2.4 — the launcher's own update states. The Blox card above
+  // is untouched; this box only ever talks about the launcher
+  // itself. "Available" shows the patch size in KBs, so it is
+  // obvious the update is a small patch, not the full download.
+  function renderLauncherUpdate(s) {
+    if (!s) return;
+    lastLauncherUpdate = s;
+    launcherUpdateStatus.textContent = s.message || '';
+    launcherCheckBtn.style.display = '';
+    launcherDownloadBtn.style.display = 'none';
+    launcherRestartBtn.style.display = 'none';
+    launcherFullLink.style.display = 'none';
+    launcherCheckBtn.disabled = false;
+    if (s.state === 'checking' || s.state === 'downloading') {
+      launcherCheckBtn.disabled = true;
+    } else if (s.state === 'available') {
+      launcherDownloadBtn.style.display = '';
+      launcherDownloadBtn.textContent = 'Download update' +
+        (typeof s.patchSize === 'number' ? ' · ' + fmtBytes(s.patchSize) : '');
+    } else if (s.state === 'ready') {
+      launcherRestartBtn.style.display = '';
+      launcherCheckBtn.style.display = 'none';
+    } else if (s.state === 'runtime-mismatch') {
+      launcherFullLink.style.display = '';
+    }
+    if (s.state === 'downloading' && typeof s.percent === 'number') {
+      launcherUpdateBarWrap.style.visibility = 'visible';
+      launcherUpdateBarFill.style.width = s.percent + '%';
+    } else {
+      launcherUpdateBarWrap.style.visibility = 'hidden';
+      launcherUpdateBarFill.style.width = '0%';
+    }
+  }
+
   window.launcher.onStatus(function (s) { render(s); });
+  window.launcher.onBloxniteStatus(function (s) { renderBloxnite(s); });
   window.launcher.onAuth(function (a) { applyAuth(a); });
+  window.launcher.onLauncherUpdate(function (s) { renderLauncherUpdate(s); });
+  launcherCheckBtn.addEventListener('click', function () { window.launcher.checkLauncherUpdate(); });
+  launcherDownloadBtn.addEventListener('click', function () { window.launcher.downloadLauncherUpdate(); });
+  launcherRestartBtn.addEventListener('click', function () { window.launcher.restartLauncher(); });
+  launcherFullLink.addEventListener('click', function (e) { e.preventDefault(); window.launcher.openFullDownload(); });
 
   // Email/password sign-in: the button stays disabled with
   // "Signing in…" until the answer comes back, so a slow reply never
@@ -407,7 +875,41 @@
     loginErr.textContent = '';
     window.launcher.signInWithGoogle();
   });
-  createAccountLink.addEventListener('click', function () { window.launcher.createAccount(); });
+  // Create Account is its OWN page (v2.5): the link opens the
+  // dedicated screen; the Create button validates like the sign-in
+  // form, stays busy with "Creating account…" until the answer comes
+  // back, and on success the main process sends launcher:auth, which
+  // flips the view to the library — nothing else to do here.
+  createAccountLink.addEventListener('click', function () { showCreateAccount(); });
+  backToSignInLink.addEventListener('click', function () { showLogin(); });
+  createAccountBtn.addEventListener('click', function () {
+    var email = createEmail.value.trim();
+    var username = createUsername.value;
+    var pass = createPass.value;
+    var confirm = createPassConfirm.value;
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { createErr.textContent = 'Enter a valid email address.'; return; }
+    if (!username || username.trim().length < 3) { createErr.textContent = 'Usernames need at least 3 characters.'; return; }
+    if (pass.length < 6) { createErr.textContent = 'Password needs at least 6 characters.'; return; }
+    if (pass !== confirm) { createErr.textContent = "Passwords don't match."; return; }
+    createErr.textContent = '';
+    createAccountBtn.disabled = true;
+    createAccountBtn.textContent = 'Creating account…';
+    window.launcher.createAccount({ email: email, username: username, password: pass, confirmPassword: confirm }).then(function (r) {
+      createAccountBtn.disabled = false;
+      createAccountBtn.textContent = 'Create account';
+      if (!r || !r.ok) {
+        var msg = (r && r.error) || "Couldn't create the account — check your connection and try again.";
+        if (r && r.suggestion) msg += ' Try "' + r.suggestion + '"?';
+        createErr.textContent = msg;
+        return;
+      }
+    }).catch(function () {
+      createAccountBtn.disabled = false;
+      createAccountBtn.textContent = 'Create account';
+      createErr.textContent = "Couldn't create the account — check your connection and try again.";
+    });
+  });
+  createPassConfirm.addEventListener('keydown', function (e) { if (e.key === 'Enter') createAccountBtn.click(); });
   signOutBtn.addEventListener('click', function () { window.launcher.signOut(); });
 
   actionBtn.addEventListener('click', function () {
@@ -416,17 +918,28 @@
     else if (last.action === 'play') window.launcher.play();
   });
   checkBtn.addEventListener('click', function () { window.launcher.checkAgain(); });
-  uninstallBtn.addEventListener('click', openUninstallModal);
+  uninstallBtn.addEventListener('click', function () { openUninstallModal('blox'); });
+  bloxniteActionBtn.addEventListener('click', function () {
+    if (!lastBloxnite) return;
+    if (lastBloxnite.action === 'download') window.launcher.downloadBloxnite();
+    else if (lastBloxnite.action === 'play') window.launcher.playBloxnite();
+  });
+  bloxniteCheckBtn.addEventListener('click', function () { window.launcher.checkBloxniteAgain(); });
+  bloxniteUninstallBtn.addEventListener('click', function () { openUninstallModal('bloxnite'); });
   modalCancel.addEventListener('click', closeUninstallModal);
   modalWrap.addEventListener('click', function (e) { if (e.target === modalWrap) closeUninstallModal(); });
   modalUninstall.addEventListener('click', function () {
     closeUninstallModal();
-    window.launcher.uninstall();
+    if (modalGame === 'bloxnite') window.launcher.uninstallBloxnite();
+    else window.launcher.uninstallAll();
   });
 
   // Ask the main process who is signed in (a saved session stays
   // signed in across restarts) — the answer flips the view.
   window.launcher.getAuthState().then(function (a) { applyAuth(a); });
+  // And the launcher's own update state (the check already ran on
+  // launch — this just renders whatever it found so far).
+  window.launcher.getLauncherUpdateState().then(function (s) { renderLauncherUpdate(s); });
 </script>
 </body>
 </html>
