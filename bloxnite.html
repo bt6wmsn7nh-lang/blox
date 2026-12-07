@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <link rel="icon" href="data:," />
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <title>Bloxnite 3D — Free Battle Royale</title>
 <style>
   :root{
@@ -308,6 +311,7 @@
 .presenceDot{ width:10px; height:10px; border-radius:50%; flex:none; }
 .bottomCenter{ position:absolute; left:50%; transform:translateX(-50%); bottom:12px; display:flex; flex-direction:column; align-items:center; gap:6px; max-width:46vw; }
 #skinName{ background:rgba(12,20,50,.65); color:#fff; font-weight:800; font-size:14px; border-radius:999px; padding:4px 14px; }
+#playerName{ font-weight:800; color:#fff; font-size:15px; text-shadow:0 2px 0 rgba(10,40,70,.4); }
 .emoteRowFloat{ margin-top:0; max-height:96px; overflow-y:auto; }
 .bottomRight{ position:absolute; right:16px; bottom:14px; width:248px; }
 .bottomRight .lvlBadge{ color:#fff; text-shadow:0 2px 4px rgba(0,0,0,.6); margin-top:0; }
@@ -347,7 +351,7 @@
 .seasonArt{ border-radius:18px; padding:26px 20px; color:#fff; background:linear-gradient(135deg,#4b1d7a,#8b2fa8 45%,#e84a9a 80%,#ff7ab8); border:3px solid var(--ink); box-shadow:var(--shadow); text-align:center; }
 .seasonArt .big{ font-family:"Baloo 2",sans-serif; font-size:40px; font-weight:800; line-height:1.05; text-shadow:0 3px 0 rgba(0,0,0,.3); }
 body.zeroBuild #buildBtn, body.zeroBuild #buildPanel{ display:none !important; }
-.fineprint{ position:absolute; left:16px; bottom:10px; max-width:290px; text-align:left; color:rgba(255,255,255,.85); text-shadow:0 1px 3px rgba(0,0,0,.6); margin-top:0; }
+.fineprint{ position:absolute; left:16px; bottom:10px; max-width:290px; text-align:left; color:rgba(255,255,255,.85); text-shadow:0 1px 3px rgba(0,0,0,.6); margin-top:0; pointer-events:none; }
 /* v2.3 W3 portrait: compact bottom bar — character stays center-stage above it */
 /* v2.4: the top stack (nav → friends → LVL/buttons) flows in a column instead
    of absolutely-positioned layers, so the friends rail can never overlap the
@@ -402,6 +406,8 @@ body.zeroBuild #buildBtn, body.zeroBuild #buildPanel{ display:none !important; }
       <button class="gliderRow" id="gliderRowBtn">🪂 Equip a Glider — <span id="gliderName">Standard Glider</span> <span class="modeArrow">›</span></button>
       <button class="playBtn chunky" id="playBtn">PLAY</button>
       <div class="earnCaption">+100 V-Bucks per elimination • +1,000 V-Bucks per Victory Royale — the only way V-Bucks are earned. No buying, no real money.</div>
+      <div id="partyStrip" class="hidden" style="font-weight:800;color:#fff;font-size:14px;margin-top:8px;text-shadow:0 2px 0 rgba(10,40,70,.4);"></div>
+      <button class="chunky btnGrey" id="practiceBtn" style="font-size:16px;padding:8px 14px;margin-top:8px;position:relative;z-index:6;">🎯 Practice — 20 fighters, no V-Bucks, no pass XP</button>
     </div>
 
     <div class="friendsFloat">
@@ -411,6 +417,7 @@ body.zeroBuild #buildBtn, body.zeroBuild #buildPanel{ display:none !important; }
 
     <div class="bottomCenter">
       <div id="skinName">Default Blox</div>
+      <div id="playerName">Guest</div>
       <div class="emoteRow emoteRowFloat" id="lobbyEmotes"></div>
     </div>
 
@@ -426,7 +433,7 @@ body.zeroBuild #buildBtn, body.zeroBuild #buildPanel{ display:none !important; }
 
     <div id="chatBubble" class="hidden"></div>
 
-    <div class="fineprint">Bloxnite is a free fan-made homage built for fun. It is not affiliated with, endorsed by, or connected to Epic Games or Fortnite. No real money, no purchases, no ads — ever. · <span id="verSpan" style="white-space:nowrap">v2026-12-05.2.6</span></div>
+    <div class="fineprint">Bloxnite is a free fan-made homage built for fun. It is not affiliated with, endorsed by, or connected to Epic Games or Fortnite. No real money, no purchases, no ads — ever. · <span id="verSpan" style="white-space:nowrap">v2026-12-05.2.8</span></div>
   </div>
 </div>
 
@@ -505,6 +512,7 @@ body.zeroBuild #buildBtn, body.zeroBuild #buildPanel{ display:none !important; }
         <div class="statCard"><div class="num" id="stBest">—</div><div class="lbl">Best Placement</div></div>
       </div>
       <div class="passBar" id="careerRows"></div>
+      <div class="passBar" id="bn28Lb" style="margin-top:12px;"></div>
     </div>
   </div>
 </div>
@@ -519,7 +527,22 @@ body.zeroBuild #buildBtn, body.zeroBuild #buildPanel{ display:none !important; }
     <div id="crewBody">
       <div class="passBar">
         <div class="big">Your Crew</div>
+        <div id="bn27AcctNote" style="font-weight:700;color:#33526d;margin:6px 0;"></div>
+        <div id="bn27ReqIn"></div>
+        <div id="bn27ReqOut"></div>
+        <div id="bn27AddRow" style="display:flex;gap:8px;margin:8px 0;">
+          <input id="bn27AddInput" maxlength="24" placeholder="Add by Blox username…" style="flex:1;padding:8px;border:2px solid var(--ink);border-radius:10px;font:inherit;min-width:0;" />
+          <button class="chunky btnBlue" id="bn27AddBtn" style="font-size:15px;padding:8px 14px;">Add friend</button>
+        </div>
         <div id="crewFriends"></div>
+      </div>
+      <div class="passBar" style="margin-top:12px;">
+        <div class="big">Your Squad</div>
+        <p style="font-weight:700;color:#33526d;margin:6px 0;">Your squad is your party — friends you group up with from the lobby. Share your squad code below and friends can join your squad from their Crew tab.</p>
+        <p style="font-weight:700;color:#33526d;margin:6px 0;">This is your private lobby — it groups your squad. Your party queues together — but every match is you + 99 bots. There is no live match with real players in Bloxnite.</p>
+        <div id="bn27Party"></div>
+        <button class="chunky btnGreen" id="bn27PartyBtn" style="font-size:15px;padding:8px 14px;">Create squad</button>
+        <button class="chunky btnBlue" id="bn28SquadPlayBtn" style="font-size:15px;padding:8px 14px;margin-left:8px;">▶ Play with your squad</button>
       </div>
       <div class="passBar" style="margin-top:12px;">
         <div class="big">The Lobby — 100 fighters</div>
@@ -570,6 +593,7 @@ body.zeroBuild #buildBtn, body.zeroBuild #buildPanel{ display:none !important; }
   </div>
   <div class="hud" id="slots"></div>
   <div class="hud hidden" id="prompt"></div>
+  <div class="hud" id="perkBar" style="display:none;position:fixed;left:12px;top:118px;z-index:5;background:rgba(23,50,79,.82);color:#fff;font-weight:800;font-size:14px;padding:7px 10px;border-radius:10px;pointer-events:none;max-width:46vw;line-height:1.5;"></div>
   <div class="hud hidden" id="buildPanel">
     <button data-bt="wall">Wall</button><button data-bt="floor">Floor</button><button data-bt="ramp">Ramp</button>
     <button id="matCycle">🪵 Wood</button>
@@ -655,6 +679,16 @@ body.zeroBuild #buildBtn, body.zeroBuild #buildPanel{ display:none !important; }
 <!-- ================= PROFILE POPOVER (v2.3 W3) ================= -->
 <div id="profilePop" class="hidden">
   <h3>👤 You</h3>
+  <div id="popAcct" style="margin:0 0 8px;font-size:14.5px;font-weight:700;"></div>
+  <div id="bn27Auth" class="hidden">
+    <input id="bn27Email" type="email" placeholder="Email" autocomplete="email" style="width:100%;margin-bottom:6px;padding:8px;border:2px solid var(--ink);border-radius:10px;font:inherit;" />
+    <input id="bn27Pass" type="password" placeholder="Password" autocomplete="current-password" style="width:100%;margin-bottom:6px;padding:8px;border:2px solid var(--ink);border-radius:10px;font:inherit;" />
+    <button class="chunky btnBlue" id="bn27GoogleBtn" style="width:100%;margin-bottom:6px;">Continue with Google</button>
+    <button class="chunky btnGreen" id="bn27EmailBtn" style="width:100%;margin-bottom:6px;">Sign in</button>
+    <button class="chunky btnGrey" id="bn27CreateBtn" style="width:100%;">Create account</button>
+    <p style="font-weight:600;color:#5a7186;margin:8px 0 0;line-height:1.45;">Uses your Blox account — the same sign-in as Blox. A brand-new account made here has no Blox username yet, so friends can't find you by name until you have a Blox profile.</p>
+  </div>
+  <button class="chunky btnGrey hidden" id="bn27SignOutBtn" style="width:100%;margin-bottom:8px;">Sign out</button>
   <div class="statRows">
     <div><span>Level</span><span id="popLevel">1</span></div>
     <div><span>V-Bucks</span><span id="popVb">0</span></div>
@@ -692,7 +726,7 @@ body.zeroBuild #buildBtn, body.zeroBuild #buildPanel{ display:none !important; }
    All opponents are bots. No real money anywhere.
    ================================================================ */
 
-var BLOXNITE_VERSION = "2026-12-05.2.6";
+var BLOXNITE_VERSION = "2026-12-05.2.8";
 
 /* ---------- Economy constants (the ONLY V-Bucks sources) ---------- */
 var VBUCKS_PER_ELIM = 100;
@@ -759,6 +793,8 @@ function sfx(name){
     case "heal":    beep(520, 0.12, "sine", 0.14, 760); break;
     case "storm":   beep(196, 0.35, "sawtooth", 0.13, 130); setTimeout(function(){ beep(196, 0.35, "sawtooth", 0.13, 130); }, 380); break;
     case "jump":    beep(300, 0.12, "sine", 0.1, 620); break;
+    case "grapple": beep(500, 0.09, "square", 0.12, 900); setTimeout(function(){ beep(760, 0.1, "square", 0.12, 900); }, 70); break;
+    case "perk":    beep(660, 0.1, "triangle", 0.16); setTimeout(function(){ beep(880, 0.1, "triangle", 0.16); }, 70); setTimeout(function(){ beep(1320, 0.14, "triangle", 0.16); }, 140); break;
     case "horn":    beep(370, 0.32, "sawtooth", 0.16); setTimeout(function(){ beep(466, 0.38, "sawtooth", 0.16); }, 190); break;
     case "buy":     beep(784, 0.08, "triangle", 0.16); setTimeout(function(){ beep(1175, 0.14, "triangle", 0.16); }, 70); break;
     case "win":     [523,659,784,1047,784,1047,1319].forEach(function(f,i){ setTimeout(function(){ beep(f, 0.22, "triangle", 0.18); }, i*130); }); break;
@@ -777,7 +813,17 @@ function defaultProfile(){
     pass: { xp: 0, claimed: [] },
     owned: ["skin_default","pick_default","glider_default","emote_wave","emote_dance","emote_floss","emote_laugh"],
     equipped: { skin:"skin_default", pickaxe:"pick_default", glider:"glider_default" },
-    settings: { sound: true, sens: 100 }
+    settings: { sound: true, sens: 100 },
+    /* v2.8 BN28 — Project Fortline (earned). upgrades: weapon type -> level 0..3.
+       glidersOwned mirrors owned[] for Gliders (kept in sync by buyItem, S14).
+       perkUnlocks: shop-bought perk ids — unlock only makes the perk eligible
+       as rare loot in a match, it never grants the perk outright.
+       spins / lbScore belong to Worker B (W4/W5) — shape only here. */
+    upgrades: {},
+    glidersOwned: ["glider_default"],
+    perkUnlocks: [],
+    spins: { count: 0, lastDaily: 0 },
+    lbScore: 0
   };
 }
 function loadProfile(){
@@ -792,6 +838,15 @@ function loadProfile(){
       /* v2.3 W3 additive migrations: favorites, quest state, lifetime totals */
       if (!Array.isArray(profile.favs)) profile.favs = [];
       if (!profile.quests || typeof profile.quests !== "object") profile.quests = {};
+      /* v2.8 BN28 additive migrations (old saves predate these fields) */
+      if (!profile.upgrades || typeof profile.upgrades !== "object") profile.upgrades = {};
+      if (!Array.isArray(profile.glidersOwned)) profile.glidersOwned = (profile.owned || []).filter(function(id){ var it = itemById(id); return it && it.cat === "Gliders"; });
+      if (!profile.glidersOwned.length) profile.glidersOwned = ["glider_default"];
+      if (!Array.isArray(profile.perkUnlocks)) profile.perkUnlocks = [];
+      if (!profile.spins || typeof profile.spins !== "object") profile.spins = { count: 0, lastDaily: 0 };
+      if (typeof profile.spins.count !== "number" || profile.spins.count < 0) profile.spins.count = 0;
+      if (typeof profile.spins.lastDaily !== "number" || profile.spins.lastDaily < 0) profile.spins.lastDaily = 0;
+      if (typeof profile.lbScore !== "number" || profile.lbScore < 0) profile.lbScore = 0;
       if (typeof profile.shotsTotal !== "number") profile.shotsTotal = 0;
       if (typeof profile.hitsTotal !== "number") profile.hitsTotal = 0;
       if (typeof profile.dmgTotal !== "number") profile.dmgTotal = 0;
@@ -802,8 +857,803 @@ function loadProfile(){
   } catch(e){}
   profile = defaultProfile();
 }
-function saveProfile(){ try { localStorage.setItem(LS_KEY, JSON.stringify(profile)); } catch(e){} }
+function saveProfile(){ try { localStorage.setItem(LS_KEY, JSON.stringify(profile)); } catch(e){} bn27CloudSaveSoon(); }
+/* v2.7 fix: the page's toast helper is navToast — BN27 calls toast(). Alias it so a toast can never throw and corrupt the cloud-load path. */
+function toast(m){ try { navToast(m); } catch(e){} }
 
+/* ================= v2.7 BN27 — Blox-account cloud saves, friends, parties ================
+   Firebase project blox-b273c — SAME project/auth as Blox and the launcher.
+   Compat SDK 10.12.2 (same three script tags Blox uses, added to <head> by S2).
+   Guests keep device-local bloxnite_profile exactly as before.
+   NEVER writes to Blox's own collections (profiles/friends/friendRequests/parties) —
+   it only READS profiles/{uid} for username + lastSeen + friendReqFrom.
+   All Bloxnite data lives in bloxnite_* collections (see firestore-27.rules).
+   Matches are always you + 99 bots; a party is a lobby/social grouping only. */
+var BN27_CONFIG = {
+  apiKey: "AIzaSyDW9ldFmSiKIUZBcLt_BX79cXw9KwrkpgM",
+  authDomain: "blox-b273c.firebaseapp.com",
+  projectId: "blox-b273c",
+  storageBucket: "blox-b273c.firebasestorage.app",
+  messagingSenderId: "451971797402",
+  appId: "1:451971797402:web:3ce49d462ca3e271696a23"
+};
+var BN27 = { ok:false, auth:null, db:null, uid:null, username:null,
+  cloudReady:false, cloudFailed:false, saveTimer:null, presenceTimer:0,
+  friends:[], reqIn:[], reqOut:[], party:null, partyInvites:[],
+  _unsubs:[], _presCache:{}, _procReq:{}, _lastReqAt:0, _reqHour:[], _wasGuest:true, _partyCode:null };
+var BN27_GUEST_BACKUP_KEY = "bloxnite_profile_guest";
+function bn27Ts(){ return window.firebase.firestore.FieldValue.serverTimestamp(); }
+function bn27Timeout(ms){ return new Promise(function(_, reject){ setTimeout(function(){ reject(new Error("timeout")); }, ms); }); }
+function bn27Unsubs(){ BN27._unsubs.forEach(function(u){ try { u(); } catch(e){} }); BN27._unsubs = []; }
+
+/* ---------- init: call ONCE, BEFORE loadProfile() at boot (see S10) ---------- */
+function bn27Init(){
+  if (!window.firebase || !window.firebase.initializeApp) { BN27.ok = false; return; }
+  try {
+    if (!window.firebase.apps || !window.firebase.apps.length) window.firebase.initializeApp(BN27_CONFIG);
+    BN27.auth = window.firebase.auth();
+    BN27.db = window.firebase.firestore();
+    BN27.auth.setPersistence(window.firebase.auth.Auth.Persistence.LOCAL).catch(function(){});
+    BN27.ok = true;
+  } catch(e){ BN27.ok = false; return; }
+  try { BN27.auth.getRedirectResult().catch(function(){}); } catch(e){}
+  BN27.auth.onAuthStateChanged(bn27OnAuth);
+  /* presence heartbeat: at most once per 5 min, never per-second */
+  setInterval(function(){ bn27PresenceBeat(); }, 5 * 60 * 1000);
+  window.addEventListener("pagehide", function(){ bn27PresenceOff(); });
+}
+function bn27Score(p){ return (p.vbucks || 0) + (p.wins || 0) * 1000; }
+function bn27CloudData(){
+  return { vbucks: profile.vbucks|0, wins: profile.wins|0, elims: profile.elims|0,
+    matches: profile.matches|0, best: profile.best|0,
+    shotsTotal: profile.shotsTotal|0, hitsTotal: profile.hitsTotal|0,
+    dmgTotal: profile.dmgTotal|0, lastPlace: profile.lastPlace|0,
+    quests: profile.quests || {}, favs: (profile.favs || []).slice(0, 200),
+    pass: { xp: (profile.pass && profile.pass.xp) || 0,
+      claimed: ((profile.pass && profile.pass.claimed) || []).slice(0, 25) },
+    owned: (profile.owned || []).slice(0, 200),
+    /* v2.8 BN28: upgrades map (values clamped 0..3), glider/perk lists capped
+       like owned, spins map, lbScore number. See §3 for the rules note. */
+    upgrades: bn28CleanUpgrades(),
+    glidersOwned: (profile.glidersOwned || []).slice(0, 200),
+    perkUnlocks: (profile.perkUnlocks || []).slice(0, 200),
+    spins: { count: Math.max(0, (profile.spins && profile.spins.count) || 0),
+      lastDaily: Math.max(0, (profile.spins && profile.spins.lastDaily) || 0) },
+    lbScore: Math.max(0, profile.lbScore || 0),
+    equipped: { skin: profile.equipped.skin, pickaxe: profile.equipped.pickaxe,
+      glider: profile.equipped.glider },
+    settings: { sound: !!profile.settings.sound, sens: profile.settings.sens|0 },
+    updatedAt: bn27Ts(), migratedFromLocal: !!BN27._migrated };
+}
+function bn27ApplyCloud(d){
+  profile = Object.assign(defaultProfile(), d);
+  profile.equipped = Object.assign(defaultProfile().equipped, (d.equipped || {}));
+  profile.settings = Object.assign(defaultProfile().settings, (d.settings || {}));
+  profile.pass = Object.assign({ xp:0, claimed:[] }, (d.pass || {}));
+  if (!Array.isArray(profile.pass.claimed)) profile.pass.claimed = [];
+  if (!Array.isArray(profile.favs)) profile.favs = [];
+  if (!profile.quests || typeof profile.quests !== "object") profile.quests = {};
+  saveProfile();
+}
+function bn27OnAuth(fbUser){
+  if (!fbUser){
+    /* signed out: back to the local guest profile */
+    BN27.uid = null; BN27.username = null; BN27.cloudReady = false;
+    BN27.friends = []; BN27.reqIn = []; BN27.reqOut = []; BN27.party = null;
+    BN27.partyInvites = []; BN27._partyCode = null; BN27._wasGuest = true;
+    bn27Unsubs();
+    try {
+      var gb = localStorage.getItem(BN27_GUEST_BACKUP_KEY);
+      if (gb) localStorage.setItem(LS_KEY, gb);
+    } catch(e){}
+    loadProfile(); refreshHomeStats(); renderFriends(); fillProfilePop(); bn27SyncAcctUI();
+    return;
+  }
+  BN27.uid = fbUser.uid;
+  /* username comes from the Blox profile — read-only. Never create one here. */
+  var pref = (fbUser.email || "player").split("@")[0].replace(/[^a-zA-Z0-9_ ]/g, "").slice(0, 16) || "player";
+  var ref = BN27.db.collection("profiles").doc(fbUser.uid);
+  Promise.race([ref.get({ source: "server" }), bn27Timeout(12000)]).then(function(doc){
+    BN27.username = (doc.exists && doc.data() && doc.data().username) ? doc.data().username : pref;
+    bn27LoadCloud();
+  }).catch(function(){
+    BN27.username = pref;
+    bn27LoadCloud();
+  });
+}
+function bn27LoadCloud(){
+  var ref = BN27.db.collection("bloxnite_profiles").doc(BN27.uid);
+  /* .26 lesson (Blox): server-source read first; a failed read NEVER creates. */
+  Promise.race([ref.get({ source: "server" }), bn27Timeout(12000)]).then(function(doc){
+    if (!doc.exists){
+      /* first sign-in: stash the guest profile, then write it up as the cloud save */
+      try { localStorage.setItem(BN27_GUEST_BACKUP_KEY, localStorage.getItem(LS_KEY) || ""); } catch(e){}
+      BN27._wasGuest = false; BN27._migrated = true;
+      BN27.cloudReady = true;
+      bn27CloudSave();
+      toast("Your progress is now saved to your Blox account.");
+    } else {
+      var cloud = doc.data() || {};
+      var localScore = bn27Score(profile), cloudScore = bn27Score(cloud);
+      if (localScore > cloudScore){
+        /* local had more progress: per-field max merge, then write it up */
+        try { localStorage.setItem(BN27_GUEST_BACKUP_KEY, localStorage.getItem(LS_KEY) || ""); } catch(e){}
+        var merged = Object.assign({}, cloud);
+        ["vbucks","wins","elims","matches","best","shotsTotal","hitsTotal","dmgTotal","lastPlace"].forEach(function(k){
+          merged[k] = Math.max(cloud[k] || 0, profile[k] || 0);
+        });
+        merged.owned = Array.from(new Set((cloud.owned || []).concat(profile.owned || [])));
+        merged.pass = { xp: Math.max((cloud.pass && cloud.pass.xp) || 0, (profile.pass && profile.pass.xp) || 0),
+          claimed: Array.from(new Set(((cloud.pass && cloud.pass.claimed) || []).concat((profile.pass && profile.pass.claimed) || []))) };
+        merged.equipped = profile.equipped; merged.settings = profile.settings;
+        merged.favs = Array.from(new Set((cloud.favs || []).concat(profile.favs || [])));
+        merged.quests = Object.assign({}, cloud.quests || {}, profile.quests || {});
+        BN27._migrated = true; BN27.cloudReady = true;
+        bn27ApplyCloud(merged);
+        bn27CloudSave();
+        toast("Your device had more progress — merged into your cloud save.");
+      } else {
+        /* cloud wins (or tie): adopt it; keep the guest backup for sign-out */
+        try { localStorage.setItem(BN27_GUEST_BACKUP_KEY, localStorage.getItem(LS_KEY) || ""); } catch(e){}
+        BN27._wasGuest = false; BN27.cloudReady = true;
+        bn27ApplyCloud(cloud);
+        if (localScore < cloudScore) toast("Loaded your cloud save — it had more progress than this device.");
+      }
+    }
+    refreshHomeStats(); fillProfilePop(); bn27SyncAcctUI();
+    bn27LoadFriends(); bn27WatchPartyInvites(); bn27PresenceBeat();
+  }).catch(function(){
+    /* offline / stalled: keep playing on the local copy, retry on next save */
+    BN27.cloudFailed = true; BN27.cloudReady = false;
+    toast("Couldn't reach your cloud save — playing on this device for now.");
+    refreshHomeStats(); fillProfilePop(); bn27SyncAcctUI();
+  });
+}
+function bn27CloudSaveSoon(){
+  if (!BN27.ok || !BN27.uid) return;
+  clearTimeout(BN27.saveTimer);
+  BN27.saveTimer = setTimeout(function(){ bn27CloudSave(); }, 2000);
+}
+function bn27CloudSave(){
+  if (!BN27.ok || !BN27.uid) return;
+  if (!BN27.cloudReady){
+    /* load still pending/failed: never write a fresh doc over a real one */
+    return;
+  }
+  BN27.db.collection("bloxnite_profiles").doc(BN27.uid).set(bn27CloudData(), { merge:true })
+    .then(function(){ BN27.cloudFailed = false; })
+    .catch(function(){ BN27.cloudFailed = true; /* local copy is safe; retry later */ });
+}
+
+/* ---------- presence (quota-cheap: session start + match boundaries + 5-min cap) ---------- */
+function bn27PresenceBeat(){
+  if (!BN27.ok || !BN27.uid) return;
+  if (Date.now() - BN27.presenceTimer < 5 * 60 * 1000 && BN27.presenceTimer) return;
+  BN27.presenceTimer = Date.now();
+  BN27.db.collection("bloxnite_presence").doc(BN27.uid)
+    .set({ username: BN27.username || "player", inBloxnite: true, lastSeen: bn27Ts() }, { merge:true })
+    .catch(function(){});
+}
+function bn27PresenceOff(){
+  if (!BN27.ok || !BN27.uid) return;
+  BN27.db.collection("bloxnite_presence").doc(BN27.uid)
+    .set({ inBloxnite: false, lastSeen: bn27Ts() }, { merge:true }).catch(function(){});
+}
+
+/* ---------- friends ---------- */
+function bn27LoadFriends(){
+  if (!BN27.ok || !BN27.uid) return;
+  var db = BN27.db, uid = BN27.uid;
+  BN27._unsubs.push(db.collection("bloxnite_friends").doc(uid).collection("list")
+    .onSnapshot(function(snap){
+      BN27.friends = snap.docs.map(function(d){ return d.data(); });
+      renderFriends(); bn27RenderCrewExtras();
+    }, function(){}));
+  BN27._unsubs.push(db.collection("bloxnite_friendRequests").where("toUid", "==", uid)
+    .where("status", "==", "pending")
+    .onSnapshot(function(snap){
+      BN27.reqIn = snap.docs.map(function(d){ var r = d.data(); r.id = d.id; return r; });
+      bn27RenderCrewExtras();
+    }, function(){}));
+  BN27._unsubs.push(db.collection("bloxnite_friendRequests").where("fromUid", "==", uid)
+    .onSnapshot(function(snap){
+      BN27.reqOut = [];
+      snap.docs.forEach(function(d){
+        var r = d.data(); r.id = d.id;
+        if (r.status === "pending") BN27.reqOut.push(r);
+        else if (r.status === "accepted") bn27MirrorAcceptedReq(r);
+      });
+      bn27RenderCrewExtras();
+    }, function(){}));
+}
+function bn27MirrorAcceptedReq(r){
+  if (!BN27.ok || !BN27.uid || !r || !r.toUid) return;
+  if (BN27._procReq[r.id]) return;
+  BN27._procReq[r.id] = true;
+  BN27.db.collection("bloxnite_friends").doc(BN27.uid).collection("list").doc(r.toUid)
+    .set({ friendUid: r.toUid, friendUsername: r.toUsername, addedAt: bn27Ts() })
+    .then(function(){ toast("You and " + r.toUsername + " are now friends!"); })
+    .catch(function(){ BN27._procReq[r.id] = false; });
+}
+function bn27RateOk(){
+  var now = Date.now();
+  if (now - BN27._lastReqAt < 10000) return false;
+  BN27._reqHour = BN27._reqHour.filter(function(t){ return now - t < 3600000; });
+  return BN27._reqHour.length < 10;
+}
+function bn27AddFriendByName(name){
+  if (!BN27.ok || !BN27.uid){ toast("Sign in with your Blox account to add friends."); return; }
+  name = (name || "").trim();
+  if (!name){ toast("Type a Blox username first."); return; }
+  if (name === BN27.username){ toast("That's you!"); return; }
+  if (BN27.friends.some(function(f){ return f.friendUsername === name; })){ toast(name + " is already your friend."); return; }
+  if (BN27.reqOut.some(function(r){ return r.toUsername === name; })){ toast("Request already sent to " + name + "."); return; }
+  if (!bn27RateOk()){ toast("You're sending requests too fast — try again in a bit."); return; }
+  BN27.db.collection("profiles").where("username", "==", name).limit(1).get().then(function(snap){
+    if (snap.empty){ toast("No Blox player named " + name + "."); return; }
+    var tuid = snap.docs[0].id, tdata = snap.docs[0].data() || {};
+    if (tuid === BN27.uid){ toast("That's you!"); return; }
+    if (tdata.friendReqFrom === "nobody"){ toast("🔒 " + name + " isn't accepting friend requests right now."); return; }
+    BN27._lastReqAt = Date.now(); BN27._reqHour.push(Date.now());
+    BN27.db.collection("bloxnite_friendRequests").doc(BN27.uid + "_" + tuid).set({
+      fromUid: BN27.uid, fromUsername: BN27.username || "player",
+      toUid: tuid, toUsername: name, status: "pending", createdAt: bn27Ts()
+    }).then(function(){ toast("Friend request sent to " + name + "!"); })
+      .catch(function(){ toast("Couldn't send that request — try again."); });
+  }).catch(function(){ toast("Couldn't look that player up — check your connection and try again."); });
+}
+function bn27AcceptReq(req){
+  if (!BN27.ok || !BN27.uid) return;
+  BN27.db.collection("bloxnite_friendRequests").doc(req.id).update({ status: "accepted" }).catch(function(){});
+  BN27.db.collection("bloxnite_friends").doc(BN27.uid).collection("list").doc(req.fromUid)
+    .set({ friendUid: req.fromUid, friendUsername: req.fromUsername, addedAt: bn27Ts() })
+    .then(function(){ toast("You and " + req.fromUsername + " are now friends!"); }).catch(function(){});
+}
+function bn27DeclineReq(req){
+  if (!BN27.ok) return;
+  BN27.db.collection("bloxnite_friendRequests").doc(req.id).update({ status: "declined" }).catch(function(){});
+}
+function bn27RemoveFriend(f){
+  if (!BN27.ok || !BN27.uid || !f) return;
+  if (!f._confirm){
+    f._confirm = true;
+    bn27RenderCrewExtras(); renderFriends();
+    setTimeout(function(){ f._confirm = false; bn27RenderCrewExtras(); renderFriends(); }, 4000);
+    return;
+  }
+  BN27.friends = BN27.friends.filter(function(x){ return x.friendUid !== f.friendUid; });
+  renderFriends(); bn27RenderCrewExtras();
+  BN27.db.collection("bloxnite_friends").doc(BN27.uid).collection("list").doc(f.friendUid).delete().catch(function(){});
+  BN27.db.collection("bloxnite_friends").doc(f.friendUid).collection("list").doc(BN27.uid).delete().catch(function(){});
+  toast("Removed " + f.friendUsername + " from your friends.");
+}
+function bn27FriendPresence(fid, cb){
+  var cached = BN27._presCache[fid];
+  if (cached && Date.now() - cached.at < 5 * 60 * 1000){ cb(cached.label); return; }
+  BN27.db.collection("bloxnite_presence").doc(fid).get().then(function(doc){
+    var d = doc.exists ? doc.data() : null;
+    if (d && d.inBloxnite === true && d.lastSeen && d.lastSeen.toMillis &&
+        Date.now() - d.lastSeen.toMillis() < 5 * 60 * 1000){
+      BN27._presCache[fid] = { at: Date.now(), label: "Playing Bloxnite" };
+      cb("Playing Bloxnite"); return;
+    }
+    return BN27.db.collection("profiles").doc(fid).get().then(function(pdoc){
+      var p = pdoc.exists ? pdoc.data() : null;
+      var label = (p && p.lastSeen && p.lastSeen.toMillis &&
+        Date.now() - p.lastSeen.toMillis() < 5 * 60 * 1000) ? "Online in Blox" : "Offline";
+      BN27._presCache[fid] = { at: Date.now(), label: label };
+      cb(label);
+    });
+  }).catch(function(){ cb("Offline"); });
+}
+
+/* ---------- parties (lobby/social grouping only — matches stay you + 99 bots) ---------- */
+function bn27PartyCode(){
+  var chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", out = "";
+  for (var i = 0; i < 6; i++) out += chars[Math.floor(Math.random() * chars.length)];
+  return out;
+}
+function bn27CreateParty(){
+  if (!BN27.ok || !BN27.uid){ toast("Sign in with your Blox account to make a party."); return; }
+  if (BN27.party){ toast("You're already in a party."); return; }
+  var code = bn27PartyCode();
+  var names = {}; names[BN27.uid] = BN27.username || "player";
+  BN27.db.collection("bloxnite_parties").doc(code).set({
+    code: code, hostUid: BN27.uid, hostUsername: BN27.username || "player",
+    memberUids: [BN27.uid], memberNames: names, invitedUids: [],
+    createdAt: bn27Ts(), status: "open"
+  }).then(function(){ BN27._partyCode = code; bn27WatchParty(code); toast("Squad " + code + " created — invite friends from your Crew."); })
+    .catch(function(){ toast("Couldn't create a party — try again."); });
+}
+function bn27WatchParty(code){
+  if (!BN27.ok || !BN27.uid) return;
+  BN27._unsubs.push(BN27.db.collection("bloxnite_parties").doc(code)
+    .onSnapshot(function(doc){
+      if (!doc.exists){ BN27.party = null; BN27._partyCode = null; }
+      else BN27.party = doc.data();
+      bn27RenderParty(); bn27RenderPartyStrip();
+    }, function(){}));
+}
+function bn27WatchPartyInvites(){
+  if (!BN27.ok || !BN27.uid) return;
+  BN27._unsubs.push(BN27.db.collection("bloxnite_parties")
+    .where("invitedUids", "array-contains", BN27.uid)
+    .onSnapshot(function(snap){
+      BN27.partyInvites = snap.docs.map(function(d){ return d.data(); });
+      bn27RenderParty();
+    }, function(){}));
+}
+function bn27InviteToParty(fid, fname){
+  if (!BN27.party){ toast("Create a party first."); return; }
+  if (BN27.party.memberUids.indexOf(fid) >= 0){ toast(fname + " is already in the party."); return; }
+  BN27.db.collection("bloxnite_parties").doc(BN27.party.code).update({
+    invitedUids: window.firebase.firestore.FieldValue.arrayUnion(fid)
+  }).then(function(){ toast("Invited — they'll join your squad lobby. Matches are still vs bots."); })
+    .catch(function(){ toast("Couldn't send that invite — try again."); });
+}
+function bn27AcceptPartyInvite(code){
+  if (!BN27.ok || !BN27.uid) return;
+  var upd = { memberUids: window.firebase.firestore.FieldValue.arrayUnion(BN27.uid),
+    invitedUids: window.firebase.firestore.FieldValue.arrayRemove(BN27.uid) };
+  upd["memberNames." + BN27.uid] = BN27.username || "player";
+  BN27.db.collection("bloxnite_parties").doc(code).update(upd).then(function(){
+    BN27._partyCode = code; bn27WatchParty(code);
+  }).catch(function(){ toast("Couldn't join that party — it may have closed."); });
+}
+function bn27DeclinePartyInvite(code){
+  if (!BN27.ok || !BN27.uid) return;
+  BN27.db.collection("bloxnite_parties").doc(code).update({
+    invitedUids: window.firebase.firestore.FieldValue.arrayRemove(BN27.uid)
+  }).catch(function(){});
+}
+function bn27LeaveParty(){
+  if (!BN27.party) return;
+  var code = BN27.party.code, uid = BN27.uid;
+  BN27.db.collection("bloxnite_parties").doc(code).get().then(function(doc){
+    if (!doc.exists) return;
+    var d = doc.data(), members = (d.memberUids || []).filter(function(m){ return m !== uid; });
+    if (!members.length){
+      BN27.db.collection("bloxnite_parties").doc(code).delete().catch(function(){});
+      return;
+    }
+    var upd = { memberUids: window.firebase.firestore.FieldValue.arrayRemove(uid) };
+    upd["memberNames." + uid] = window.firebase.firestore.FieldValue.delete();
+    if (d.hostUid === uid){ upd.hostUid = members[0]; upd.hostUsername = (d.memberNames && d.memberNames[members[0]]) || "player"; }
+    BN27.db.collection("bloxnite_parties").doc(code).update(upd).catch(function(){});
+  }).catch(function(){});
+  BN27.party = null; BN27._partyCode = null;
+  bn27RenderParty(); bn27RenderPartyStrip();
+}
+function bn27DisbandParty(){
+  if (!BN27.party) return;
+  if (BN27.party.hostUid !== BN27.uid){ toast("Only the party host can disband it."); return; }
+  BN27.db.collection("bloxnite_parties").doc(BN27.party.code).delete().catch(function(){});
+  BN27.party = null; BN27._partyCode = null;
+  bn27RenderParty(); bn27RenderPartyStrip();
+}
+
+/* ---------- account UI (W2) ---------- */
+function bn27SyncAcctUI(){
+  var signed = !!BN27.uid;
+  var note = $("popAcct");
+  if (note) note.textContent = signed
+    ? ("Signed in as " + (BN27.username || "player") + (BN27.cloudReady ? " — progress saves to your account." : (BN27.cloudFailed ? " — cloud save unreachable, playing on this device." : " — loading your cloud save…")))
+    : "Guest — progress saves on this device only.";
+  var auth = $("bn27Auth"); if (auth) auth.classList.toggle("hidden", signed);
+  var so = $("bn27SignOutBtn"); if (so) so.classList.toggle("hidden", !signed);
+  var pn = $("playerName"); if (pn) pn.textContent = signed ? (BN27.username || "player") : "Guest";
+  var note2 = $("bn27AcctNote");
+  if (note2) note2.textContent = signed
+    ? ("Signed in as " + (BN27.username || "player") + ". Friends and parties follow this account.")
+    : "Sign in with your Blox account (tap your profile picture, top right) to add real friends and parties. Guests keep playing on this device.";
+  bn27RenderPartyStrip();
+}
+function bn27SignInGoogle(){
+  if (!BN27.ok) { toast("Sign-in isn't available right now — check your connection."); return; }
+  var provider = new window.firebase.auth.GoogleAuthProvider();
+  BN27.auth.signInWithPopup(provider).catch(function(ex){
+    if (ex && ex.code === "auth/popup-blocked"){ BN27.auth.signInWithRedirect(provider); return; }
+    toast("Google sign-in didn't work — try again.");
+  });
+}
+function bn27SignInEmail(){
+  if (!BN27.ok) { toast("Sign-in isn't available right now — check your connection."); return; }
+  var em = ($("bn27Email") || {}).value || "", pw = ($("bn27Pass") || {}).value || "";
+  if (!em || !pw){ toast("Enter your email and password."); return; }
+  BN27.auth.signInWithEmailAndPassword(em, pw).catch(function(ex){
+    toast((ex && ex.code === "auth/user-not-found") ? "No account with that email — try Create account." : "Couldn't sign in — check your email and password.");
+  });
+}
+function bn27CreateEmail(){
+  if (!BN27.ok) { toast("Sign-in isn't available right now — check your connection."); return; }
+  var em = ($("bn27Email") || {}).value || "", pw = ($("bn27Pass") || {}).value || "";
+  if (!em || !pw){ toast("Enter an email and a password to create an account."); return; }
+  if (pw.length < 6){ toast("Pick a password at least 6 characters long."); return; }
+  BN27.auth.createUserWithEmailAndPassword(em, pw).catch(function(ex){
+    toast((ex && ex.code === "auth/email-already-in-use") ? "That email already has an account — try Sign in." : "Couldn't create that account — try again.");
+  });
+}
+function bn27SignOut(){
+  if (!BN27.ok) return;
+  BN27.auth.signOut().catch(function(){});
+}
+/* ================= v2.8 BN28 — Project Fortline (earned) =================
+   Weapon upgrades (W1), earned gliders (W2), earned perks as rare loot or
+   shop unlocks (W3). Everything is EARNED with V-Bucks from matches —
+   +100 per elimination, +1,000 per win, nothing else pays V-Bucks.
+   A shop unlock NEVER grants a perk outright: it only makes that perk
+   eligible to appear as rare loot in a match. Bots never get perks.
+   Mobility perks give no damage; damage perks have limited ammo. */
+var BN28_MAX_UPGRADE = 3;
+var BN28_UPGRADE_COST = { 1: 150, 2: 350, 3: 700 }; /* cost to REACH that level */
+var BN28_UPGRADE_BONUS = 0.08; /* +8% damage per level, player only */
+var BN28_PERKS = {
+  double_jump:   { name: "Double Jump",    icon: "🪽", price: 400, kind: "mobility", color: "#7ed6ff", desc: "Jump again in mid-air, once per airtime." },
+  double_health: { name: "Double Health",  icon: "❤️", price: 600, kind: "health",   color: "#ff5b7f", desc: "+100 max HP for this match only. Heals you to full." },
+  jetpack:       { name: "Jetpack",        icon: "🎒", price: 500, kind: "mobility", color: "#ff9d1c", desc: "Hold Space in the air for thrust. 100 fuel, no refill." },
+  grapple:       { name: "Grapple Hook",   icon: "🪝", price: 300, kind: "mobility", color: "#b9c6d2", desc: "Press G to pull toward your aim point. 3 charges per pickup." },
+  grenade:       { name: "Grenade Launcher", icon: "💣", price: 400, kind: "weapon", color: "#37c93c", desc: "Unlock: Grenade Launcher joins the weapon loot pool." },
+  railgun:       { name: "Railgun",        icon: "⚡", price: 600, kind: "weapon", color: "#5ec9ff", desc: "Unlock: Railgun joins the weapon loot pool." },
+  tazer:         { name: "Tazer Gun",      icon: "🔌", price: 250, kind: "weapon", color: "#ffd21f", desc: "Unlock: Tazer Gun joins the weapon loot pool." },
+  rocket:        { name: "Rocket Launcher", icon: "🚀", price: 500, kind: "weapon", color: "#ff8c42", desc: "Unlock: Rocket Launchers appear twice as often in loot." }
+};
+var BN28_PERK_IDS = Object.keys(BN28_PERKS);
+var BN28_LOOT_PERKS = ["double_jump", "double_health", "jetpack", "grapple"];
+var BN28_WEAPON_PERKS = ["grenade", "railgun", "tazer"]; /* rocket already drops freely */
+
+/* ---------- W1: weapon upgrades ---------- */
+function bn28UpgLevel(type){
+  var u = (profile && profile.upgrades) || {};
+  var lv = u[type] | 0;
+  return lv < 0 ? 0 : (lv > BN28_MAX_UPGRADE ? BN28_MAX_UPGRADE : lv);
+}
+function bn28CleanUpgrades(){
+  var out = {}, src = (profile && profile.upgrades) || {};
+  WEAPON_KEYS.forEach(function(t){
+    var lv = src[t] | 0;
+    if (lv > 0) out[t] = Math.min(BN28_MAX_UPGRADE, lv);
+  });
+  return out;
+}
+function bn28DmgMult(f, wSlot){
+  if (!f || !f.isPlayer || !wSlot) return 1;
+  return 1 + BN28_UPGRADE_BONUS * bn28UpgLevel(wSlot.type);
+}
+function bn28UpgTag(type){
+  var lv = bn28UpgLevel(type);
+  return lv > 0 ? " Lv" + lv : "";
+}
+function bn28BuyUpgrade(type){
+  if (!WEAPONS[type]) return;
+  var lv = bn28UpgLevel(type);
+  if (lv >= BN28_MAX_UPGRADE){ toast(WEAPONS[type].name + " is already max level."); return; }
+  var cost = BN28_UPGRADE_COST[lv + 1];
+  if (profile.vbucks < cost){ toast("Need " + fmt(cost) + " V-Bucks to upgrade " + WEAPONS[type].name + "."); return; }
+  profile.vbucks -= cost;
+  if (!profile.upgrades || typeof profile.upgrades !== "object") profile.upgrades = {};
+  profile.upgrades[type] = lv + 1;
+  saveProfile(); audioInit(); sfx("buy");
+  toast(WEAPONS[type].name + " upgraded to Lv" + (lv + 1) + " — +" + Math.round(100 * BN28_UPGRADE_BONUS * (lv + 1)) + "% damage.");
+  renderShop(); renderLocker(); refreshHomeStats();
+}
+function bn28RenderUpgradeSection(wrap, lockerOnly){
+  if (!wrap) return;
+  var h = document.createElement("div"); h.className = "catTitle";
+  h.textContent = "🔧 Weapon Upgrades — earned V-Bucks, +8% damage per level (max Lv3)";
+  wrap.appendChild(h);
+  var note = document.createElement("div"); note.className = "rotNote";
+  note.textContent = "Upgrades apply to that weapon whenever you hold it, in every match. Costs: Lv1 150 • Lv2 350 • Lv3 700 V-Bucks.";
+  wrap.appendChild(note);
+  var g = document.createElement("div"); g.className = "shopGrid";
+  WEAPON_KEYS.forEach(function(type){
+    var wd = WEAPONS[type], lv = bn28UpgLevel(type), maxed = lv >= BN28_MAX_UPGRADE;
+    var card = document.createElement("div"); card.className = "itemCard";
+    var nm = document.createElement("div"); nm.className = "nm"; nm.textContent = wd.icon + " " + wd.name;
+    var kd = document.createElement("div"); kd.className = "kind";
+    kd.textContent = "Level " + lv + " / " + BN28_MAX_UPGRADE + (lv > 0 ? "  •  +" + Math.round(100 * BN28_UPGRADE_BONUS * lv) + "% damage" : "  •  no bonus yet");
+    card.appendChild(nm); card.appendChild(kd);
+    var pips = document.createElement("div"); pips.className = "kind";
+    pips.textContent = "●".repeat(lv) + "○".repeat(BN28_MAX_UPGRADE - lv);
+    card.appendChild(pips);
+    var btn = document.createElement("button"); btn.className = "chunky";
+    if (lockerOnly){
+      btn.textContent = maxed ? "MAX ✓" : "Lv" + lv + " — upgrade in the Item Shop";
+      btn.className += " equipBtn"; btn.disabled = true;
+    } else if (maxed){
+      btn.textContent = "MAX ✓"; btn.className += " equippedBtn"; btn.disabled = true;
+    } else {
+      var cost = BN28_UPGRADE_COST[lv + 1];
+      btn.textContent = "Upgrade to Lv" + (lv + 1) + " — " + fmt(cost) + " V-Bucks";
+      btn.className += " buyBtn";
+      if (profile.vbucks < cost){ btn.textContent = "Need " + fmt(cost) + " V-Bucks"; btn.disabled = true; btn.style.opacity = .55; }
+      btn.addEventListener("click", function(){ bn28BuyUpgrade(type); });
+    }
+    card.appendChild(btn);
+    g.appendChild(card);
+  });
+  wrap.appendChild(g);
+}
+
+/* ---------- W3: perk loot pools ---------- */
+function bn28WeaponPool(){
+  /* lootable weapon types: base six always, perk weapons only if unlocked,
+     rocket doubled if its unlock was bought. Bots use bn28BotWeaponPool(). */
+  var pool = WEAPON_KEYS.filter(function(t){ return BN28_WEAPON_PERKS.indexOf(t) < 0; });
+  BN28_WEAPON_PERKS.forEach(function(t){
+    if ((profile.perkUnlocks || []).indexOf(t) >= 0) pool.push(t);
+  });
+  if ((profile.perkUnlocks || []).indexOf("rocket") >= 0) pool.push("rocket");
+  return pool;
+}
+function bn28BotWeaponPool(){
+  return WEAPON_KEYS.filter(function(t){ return BN28_WEAPON_PERKS.indexOf(t) < 0; });
+}
+function bn28PerkLootPool(){
+  return BN28_LOOT_PERKS.filter(function(id){
+    return (profile.perkUnlocks || []).indexOf(id) >= 0;
+  });
+}
+function makePerkLoot(x, y){
+  var pool = bn28PerkLootPool();
+  if (!pool.length) return null;
+  return { kind: "perk", perk: pick(pool), x: x, y: y, bob: Math.random() * 6 };
+}
+function bn28PerkDef(id){ return BN28_PERKS[id] || null; }
+
+/* ---------- W3: granting a perk pickup (player only, this match only) ---------- */
+function bn28GrantPerk(p, id){
+  var def = bn28PerkDef(id);
+  if (!def || !p || !p.isPlayer) return false;
+  if (!p.perks) p.perks = {};
+  if (id === "double_jump"){
+    p.perks.double_jump = true; p.jumpsUsed = 0;
+  } else if (id === "double_health"){
+    p.perks.double_health = true; p.maxHp = 200; p.hp = 200;
+  } else if (id === "jetpack"){
+    p.perks.jetpack = true; p.jetFuel = 100;
+  } else if (id === "grapple"){
+    p.perks.grapple = true; p.grappleN = (p.grappleN || 0) + 3;
+  } else return false;
+  audioInit(); sfx("perk");
+  toast(def.icon + " " + def.name + "! " + def.desc);
+  updateHUD(); bn28RenderPerks();
+  return true;
+}
+function bn28TryJump(p){
+  if (!p || !p.alive) return;
+  p.jumpT = 0.32;
+  if (!p.alt){
+    p.vz = 17; sfx("jump");
+  } else if (p.perks && p.perks.double_jump && (p.jumpsUsed || 0) < 1){
+    p.jumpsUsed = (p.jumpsUsed || 0) + 1; p.vz = 17; sfx("jump");
+    burst(p.x, p.y, "#7ed6ff", 6);
+  }
+}
+function bn28TryGrapple(p){
+  if (!p || !p.alive || !p.perks || !p.perks.grapple) return;
+  if ((p.grappleN || 0) <= 0){ floatText(p.x, p.y - 34, "No grapple charges!", "#ff8080"); return; }
+  if (p.grapple && p.grapple.t > 0) return;
+  p.grappleN -= 1;
+  p.grapple = { tx: p.x + Math.cos(p.aim) * 420, ty: p.y + Math.sin(p.aim) * 420, t: 0.4 };
+  audioInit(); sfx("grapple");
+  bn28RenderPerks();
+}
+
+/* ---------- W3: perk shop (unlock = loot eligibility, never a hand-out) ---------- */
+function bn28BuyPerk(id){
+  var def = bn28PerkDef(id);
+  if (!def) return;
+  if ((profile.perkUnlocks || []).indexOf(id) >= 0){ toast(def.name + " is already unlocked."); return; }
+  if (profile.vbucks < def.price){ toast("Need " + fmt(def.price) + " V-Bucks to unlock " + def.name + "."); return; }
+  profile.vbucks -= def.price;
+  if (!Array.isArray(profile.perkUnlocks)) profile.perkUnlocks = [];
+  profile.perkUnlocks.push(id);
+  saveProfile(); audioInit(); sfx("buy");
+  toast(def.icon + " " + def.name + " unlocked — it can now appear as rare loot in matches.");
+  renderShop(); refreshHomeStats();
+}
+function bn28RenderPerkSection(wrap){
+  if (!wrap) return;
+  var h = document.createElement("div"); h.className = "catTitle";
+  h.textContent = "🎒 Perks — unlock with V-Bucks, then find them as rare loot";
+  wrap.appendChild(h);
+  var note = document.createElement("div"); note.className = "rotNote";
+  note.textContent = "Unlocking a perk lets it appear as rare loot in matches — it is never handed to you, and bots never get perks. Mobility perks give no damage; weapon perks use normal ammo.";
+  wrap.appendChild(note);
+  var g = document.createElement("div"); g.className = "shopGrid";
+  BN28_PERK_IDS.forEach(function(id){
+    var def = BN28_PERKS[id], owned = (profile.perkUnlocks || []).indexOf(id) >= 0;
+    var card = document.createElement("div"); card.className = "itemCard";
+    var nm = document.createElement("div"); nm.className = "nm"; nm.textContent = def.icon + " " + def.name;
+    var kd = document.createElement("div"); kd.className = "kind"; kd.textContent = def.desc;
+    card.appendChild(nm); card.appendChild(kd);
+    var btn = document.createElement("button"); btn.className = "chunky";
+    if (owned){ btn.textContent = "Unlocked ✓ — watch for it in loot"; btn.className += " equippedBtn"; btn.disabled = true; }
+    else {
+      btn.textContent = "Unlock — " + fmt(def.price) + " V-Bucks"; btn.className += " buyBtn";
+      if (profile.vbucks < def.price){ btn.textContent = "Need " + fmt(def.price) + " V-Bucks"; btn.disabled = true; btn.style.opacity = .55; }
+      btn.addEventListener("click", function(){ bn28BuyPerk(id); });
+    }
+    card.appendChild(btn);
+    g.appendChild(card);
+  });
+  wrap.appendChild(g);
+}
+
+/* ---------- W3: HUD perk indicator ---------- */
+function bn28RenderPerks(){
+  var bar = $("perkBar");
+  if (!bar) return;
+  if (!G || !G.player){ bar.style.display = "none"; return; }
+  var p = G.player, chips = [];
+  if (p.perks && p.perks.double_jump) chips.push("🪽 Double Jump");
+  if (p.perks && p.perks.double_health) chips.push("❤️ Double Health " + Math.ceil(p.hp) + "/200");
+  if (p.perks && p.perks.jetpack) chips.push("🎒 Jetpack " + Math.max(0, Math.ceil(p.jetFuel || 0)) + " fuel");
+  if (p.perks && p.perks.grapple) chips.push("🪝 Grapple ×" + (p.grappleN || 0));
+  var cw = curWeapon(p);
+  if (cw && (cw.type === "grenade" || cw.type === "railgun" || cw.type === "tazer"))
+    chips.push(WEAPONS[cw.type].icon + " " + WEAPONS[cw.type].name);
+  if (!chips.length){ bar.style.display = "none"; return; }
+  bar.style.display = "block";
+  bar.textContent = chips.join("  •  ");
+}
+
+/* ---------- W2: glider trim (UFO dome / Jet wings on the drop glider) ---------- */
+function bn28GliderTrim(f, glider){
+  if (!f || !f.isPlayer || !glider) return;
+  var id = (profile.equipped && profile.equipped.glider) || "glider_default";
+  if (id === "glider_ufo"){
+    var dome = boxMesh(18, 7, 18, "#bfe9ff"); dome.position.y = 4; glider.add(dome);
+  } else if (id === "glider_jet"){
+    var wL = boxMesh(30, 1, 10, "#8a97a3"); wL.position.set(0, 0, 16); glider.add(wL);
+    var wR = boxMesh(30, 1, 10, "#8a97a3"); wR.position.set(0, 0, -16); glider.add(wR);
+  }
+  /* Flamingo + Rainbow Magic Carpet read through their colors + icons;
+     the glider mesh itself stays the standard box (no new geometry). */
+}
+
+/* ---------- v2.8 W4: spins — earned only, cosmetics only ---------- */
+var BN28 = { practice: false, spinning: false, lastPrize: null };
+function bn28EnsureSpins(){
+  if (!profile.spins || typeof profile.spins !== "object") profile.spins = { count: 0, lastDaily: 0 };
+  if (typeof profile.spins.count !== "number" || profile.spins.count < 0) profile.spins.count = 0;
+  if (typeof profile.spins.lastDaily !== "number" || profile.spins.lastDaily < 0) profile.spins.lastDaily = 0;
+  if (typeof profile.lbScore !== "number" || profile.lbScore < 0) profile.lbScore = 0;
+}
+function bn28DayKey(ms){
+  var d = new Date(ms || 0);
+  return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+}
+function bn28GrantDailySpin(){
+  bn28EnsureSpins();
+  /* date-keyed: lastDaily is ms (contract shape); the day string is what
+     is compared, so reloading can never re-grant. */
+  if (bn28DayKey(profile.spins.lastDaily) === bn28DayKey(Date.now())) return false;
+  profile.spins.lastDaily = Date.now();
+  profile.spins.count += 1;
+  saveProfile();
+  toast("Your free daily spin is ready — open Quests to spin!");
+  return true;
+}
+function bn28GrantSpins(n, why){
+  bn28EnsureSpins();
+  profile.spins.count += n;
+  saveProfile();
+  return profile.spins.count;
+}
+function bn28SpinCats(){ return ["Skins", "Emotes", "Gliders", "Pickaxes", "Wraps"]; }
+function bn28SpinPool(){
+  /* unowned, non-pass-only cosmetics. "Wraps" joins automatically if a
+     Wraps category is ever added to CATALOG (none exists in v2.8 — see
+     build notes F2). Pass rewards stay pass-only and never enter the pool. */
+  var cats = bn28SpinCats();
+  return CATALOG.filter(function(it){
+    return cats.indexOf(it.cat) >= 0 && !it.passOnly && profile.owned.indexOf(it.id) < 0;
+  });
+}
+function bn28RenderSpinPanel(body){
+  bn28EnsureSpins();
+  var card = document.createElement("div"); card.className = "passBar";
+  card.innerHTML = "<div class='big'>🎡 Prize Spin</div>" +
+    "<div style='font-weight:700;color:#33526d;margin:6px 0;'>Spins are earned, never bought: 1 free spin every day + 1 spin for each weekly quest you finish. Prizes are skins, emotes, gliders and pickaxes you don't own yet — cosmetics only, never V-Bucks, never stats.</div>" +
+    "<div style='font-weight:800;margin:6px 0;'>Spins: <span id='bn28SpinCount'>" + profile.spins.count + "</span></div>";
+  var btn = document.createElement("button"); btn.className = "chunky btnGreen"; btn.id = "bn28SpinBtn";
+  btn.textContent = "SPIN"; btn.style.cssText = "font-size:17px;padding:10px 22px;";
+  if (profile.spins.count <= 0) btn.disabled = true;
+  btn.addEventListener("click", function(){ bn28Spin(); });
+  card.appendChild(btn);
+  var res = document.createElement("div"); res.id = "bn28SpinResult";
+  res.style.cssText = "font-weight:800;margin-top:8px;min-height:20px;";
+  if (BN28.lastPrize){
+    res.textContent = BN28.lastPrize.dup
+      ? ("Last spin: duplicate — you already owned " + BN28.lastPrize.name + ". No extra prize.")
+      : ("Last spin: you won " + BN28.lastPrize.name + " (" + BN28.lastPrize.cat + ")! Find it in your Locker.");
+  }
+  card.appendChild(res);
+  body.appendChild(card);
+}
+function bn28Spin(){
+  bn28EnsureSpins();
+  if (BN28.spinning) return;
+  if (profile.spins.count <= 0){ toast("No spins left — finish a weekly quest or come back tomorrow for your free daily spin."); return; }
+  BN28.spinning = true;
+  profile.spins.count -= 1; /* spent when the spin starts, so it cannot be duplicated by closing the screen */
+  var pool = bn28SpinPool();
+  var tickPool = CATALOG.filter(function(it){ return bn28SpinCats().indexOf(it.cat) >= 0 && !it.passOnly; });
+  var result = $("bn28SpinResult");
+  var btn = $("bn28SpinBtn");
+  if (btn) btn.disabled = true;
+  var count = $("bn28SpinCount"); if (count) count.textContent = profile.spins.count;
+  var ticks = 0;
+  var iv = setInterval(function(){
+    ticks++;
+    var cand = tickPool.length ? tickPool[Math.floor(Math.random() * tickPool.length)] : null;
+    if (result) result.textContent = "Spinning… " + (cand ? cand.name : "");
+    if (ticks >= 12){
+      clearInterval(iv);
+      BN28.spinning = false;
+      if (pool.length){
+        var prize = pool[Math.floor(Math.random() * pool.length)];
+        profile.owned.push(prize.id);
+        BN28.lastPrize = { name: prize.name, cat: prize.cat, dup: false };
+        if (result) result.textContent = "🎉 You won: " + prize.name + " (" + prize.cat + ")! Find it in your Locker.";
+        toast("Spin prize: " + prize.name + "!");
+      } else {
+        /* owns every eligible prize: the spin names a duplicate and pays nothing — never V-Bucks */
+        var dup = tickPool.length ? tickPool[Math.floor(Math.random() * tickPool.length)] : null;
+        BN28.lastPrize = { name: dup ? dup.name : "nothing", cat: "", dup: true };
+        if (result) result.textContent = dup
+          ? ("Duplicate — you already own " + dup.name + ". No extra prize this time (spins never pay V-Bucks).")
+          : "You already own every spin prize — no prize this time.";
+      }
+      saveProfile(); refreshHomeStats();
+      if (!$("quests").classList.contains("hidden")) renderQuests();
+    }
+  }, 90);
+}
+
+/* ---------- v2.8 W5: leaderboard score — match end only, from match stats only ---------- */
+function bn28LbGain(won, kills, placement){
+  var g = (kills || 0) * 10 + (won ? 100 : 0);
+  if (placement <= 10) g += 25; else if (placement <= 25) g += 10;
+  return g;
+}
+function bn28LbUpdate(won, kills, placement){
+  if (G && G.practice) return 0;
+  bn28EnsureSpins();
+  var g = bn28LbGain(won, kills, placement);
+  profile.lbScore = (profile.lbScore || 0) + g;
+  return g;
+}
+function bn28BotLbScore(name){ return 200 + (hashStr("bn28lb:" + name) % 4800); }
+function bn28BotLbWins(name){ return hashStr("bn28lbw:" + name) % 35; }
+function bn28RenderLeaderboard(){
+  var box = $("bn28Lb"); if (!box) return;
+  bn28EnsureSpins();
+  var rows = BOT_NAMES.map(function(n){ return { name: n, wins: bn28BotLbWins(n), score: bn28BotLbScore(n), bot: true }; });
+  var youName = (typeof BN27 !== "undefined" && BN27.username) ? BN27.username : "You";
+  rows.push({ name: youName, wins: profile.wins || 0, score: profile.lbScore || 0, you: true });
+  rows.sort(function(a, b){ return b.score - a.score || b.wins - a.wins; });
+  var yourRank = 0;
+  for (var i = 0; i < rows.length; i++) if (rows[i].you) yourRank = i + 1;
+  var top = rows.slice(0, 10);
+  var html = "<div class='big'>🏆 Leaderboard — wins + score</div>" +
+    "<div style='font-weight:700;color:#5a7186;margin:4px 0 8px;'>Local ladder — you and the bots on this account only. No real players, no online leaderboard. Score: +10 per elimination, +100 per win, +25 top 10, +10 top 25.</div>" +
+    "<div class='statRows'>";
+  top.forEach(function(r, idx){
+    html += "<div" + (r.you ? " style='background:#fff3c4;'" : "") + "><span>#" + (idx + 1) + " " + r.name + (r.bot ? " <span class='botTag'>BOT</span>" : " (you)") + "</span><span>" + fmt(r.wins) + " wins • " + fmt(r.score) + " pts</span></div>";
+  });
+  html += "</div>";
+  if (yourRank > 10) html += "<div style='font-weight:800;margin-top:8px;'>Your rank: #" + yourRank + " — " + fmt(profile.lbScore || 0) + " pts, " + fmt(profile.wins || 0) + " wins</div>";
+  else html += "<div style='font-weight:800;margin-top:8px;'>Your rank: #" + yourRank + "</div>";
+  box.innerHTML = html;
+}
+
+/* ---------- v2.8 W6: solo practice — same match code, fewer bots, zero rewards ---------- */
+function bn28StartPractice(){
+  BN28.practice = true;
+  startMatch();
+}
 /* ================================================================
    ECONOMY — exactly two award paths exist in this whole file:
    awardElim() (+VBUCKS_PER_ELIM) and awardWin() (+VBUCKS_PER_WIN).
@@ -903,6 +1753,13 @@ var CATALOG = [
   { id:"glider_default", cat:"Gliders", name:"Standard Glider", price:0,   fall:1,   color:"#ff4757" },
   { id:"glider_umbrella",cat:"Gliders", name:"Beach Umbrella", price:200, fall:0.85,color:"#ffb800" },
   { id:"glider_bat",     cat:"Gliders", name:"Bat Wings", price:500, fall:0.7, color:"#5a3d99" },
+  /* v2.8 BN28 W2: earned Fortline gliders — cosmetics only, zero stat effect.
+     fall stays inside the existing 0.7–1 range (Carpet ties Bat Wings, never
+     beats it). Prices sit on the existing glider ladder (200 / 500). */
+  { id:"glider_jet",     cat:"Gliders", name:"Jet Glider", price:500, fall:0.8, color:"#8a97a3" },
+  { id:"glider_ufo",     cat:"Gliders", name:"UFO Glider", price:500, fall:0.75,color:"#37c93c" },
+  { id:"glider_flamingo",cat:"Gliders", name:"Flamingo Glider", price:300, fall:0.85,color:"#ff8fb2" },
+  { id:"glider_carpet",  cat:"Gliders", name:"Rainbow Magic Carpet", price:800, fall:0.7, color:"#a94fe0" },
   /* emotes — 20 total (v2.2 W5: 6 originals + 14 new). passOnly emotes
      unlock ONLY in the free Battle Pass (W3). All animations are
      original Bloxnite moves. */
@@ -967,6 +1824,7 @@ function refreshHomeStats(){
   var tc = $("tierChip"); if (tc) tc.textContent = "TIER " + passTier() + "/25";
   var pav = $("profileAvatar"); if (pav) pav.style.background = equippedSkin().head;
   var pai = $("profileAvInit"); if (pai) pai.textContent = equippedSkin().name.charAt(0);
+  var pn = $("playerName"); if (pn) pn.textContent = BN27.uid ? (BN27.username || "player") : "Guest";
   syncLobbyBack();
   refreshLobbyFighter(); /* v2.3 W1: equipped skin shows on the 3D lobby model right away */
 }
@@ -977,32 +1835,131 @@ function navToast(msg){
 }
 /* v2.3 W3: one shared builder fills BOTH the lobby's floating friends
    column (#friendRows) and the Crew screen (#crewFriends) from the same data */
+/* v2.7 W3: real account friends — the old version rendered 8 fake bot rows
+   with made-up statuses here. Bots stay in the roster only (renderRoster). */
 function fillFriends(wrap){
   if (!wrap) return;
   wrap.innerHTML = "";
-  var statuses = ["Online", "Playing Bloxnite", "In Lobby", "Online", "Playing Bloxnite", "In Lobby", "Online", "Playing Bloxnite"];
-  var dotColors = { "Online":"#37c93c", "Playing Bloxnite":"#2f9df4", "In Lobby":"#9aa3ab" };
-  var skinHeads = CATALOG.filter(function(it){ return it.cat === "Skins"; });
-  for (var i = 0; i < 8; i++){
+  if (!BN27.uid){
+    var g = document.createElement("div");
+    g.style.cssText = "font-weight:700;color:#33526d;margin:6px 0;";
+    g.textContent = "Sign in with your Blox account to add real friends.";
+    wrap.appendChild(g);
+    return;
+  }
+  if (!BN27.friends.length){
+    var e = document.createElement("div");
+    e.style.cssText = "font-weight:700;color:#33526d;margin:6px 0;";
+    e.textContent = "No friends yet — add some below.";
+    wrap.appendChild(e);
+    return;
+  }
+  var dotColors = { "Playing Bloxnite":"#2f9df4", "Online in Blox":"#37c93c", "Offline":"#9aa3ab" };
+  BN27.friends.forEach(function(f){
     var row = document.createElement("div"); row.className = "friendRow";
-    var av = document.createElement("span"); av.className = "av"; av.textContent = BOT_NAMES[i].charAt(0);
-    av.style.background = skinHeads[i % skinHeads.length].head; av.style.color = "#17324f";
-    var nm = document.createElement("span"); nm.className = "fn"; nm.textContent = BOT_NAMES[i];
-    var dot = document.createElement("span"); dot.className = "presenceDot"; dot.style.background = dotColors[statuses[i]] || "#9aa3ab";
-    var st = document.createElement("span"); st.className = "fs"; st.textContent = statuses[i];
-    row.appendChild(av); row.appendChild(nm); row.appendChild(dot); row.appendChild(st); wrap.appendChild(row);
-  }
-  for (var j = 0; j < 2; j++){
-    var inv = document.createElement("button"); inv.className = "friendInvite chunky"; inv.textContent = "+ Invite a friend";
-    inv.addEventListener("click", function(){ navToast("Invite a real friend to play Bloxnite with you!"); });
-    wrap.appendChild(inv);
-  }
+    var av = document.createElement("span"); av.className = "av";
+    av.textContent = (f.friendUsername || "?").charAt(0); av.style.color = "#17324f";
+    av.style.background = "#ffd9a0";
+    var nm = document.createElement("span"); nm.className = "fn"; nm.textContent = f.friendUsername;
+    var dot = document.createElement("span"); dot.className = "presenceDot"; dot.style.background = "#9aa3ab";
+    var st = document.createElement("span"); st.className = "fs"; st.textContent = "…";
+    row.appendChild(av); row.appendChild(nm); row.appendChild(dot); row.appendChild(st);
+    if (BN27.party){
+      var inv = document.createElement("button"); inv.className = "friendInvite chunky";
+      inv.textContent = "Invite to party";
+      inv.addEventListener("click", function(){ bn27InviteToParty(f.friendUid, f.friendUsername); });
+      row.appendChild(inv);
+    }
+    var rm = document.createElement("button"); rm.className = "friendInvite chunky";
+    rm.textContent = f._confirm ? "Tap again to remove" : "Remove";
+    rm.addEventListener("click", function(){ bn27RemoveFriend(f); });
+    row.appendChild(rm);
+    wrap.appendChild(row);
+    bn27FriendPresence(f.friendUid, function(label){
+      dot.style.background = dotColors[label] || "#9aa3ab";
+      st.textContent = label;
+    });
+  });
 }
 function renderFriends(){ fillFriends($("friendRows")); fillFriends($("crewFriends")); }
 function renderRoster(){
   var names = makeBotRoster(), html = "<b>You</b> + all 99 bots:<br />";
   html += names.map(function(n){ return n + ' <span class="botTag">BOT</span>'; }).join(", ");
   $("roster").innerHTML = html;
+}
+/* ---------- v2.7 W3/W4: Crew request panels + party UI ---------- */
+function bn27RenderCrewExtras(){
+  var ri = $("bn27ReqIn"); if (ri){
+    ri.innerHTML = "";
+    BN27.reqIn.forEach(function(r){
+      var row = document.createElement("div"); row.className = "friendRow";
+      var tx = document.createElement("span"); tx.className = "fn";
+      tx.textContent = r.fromUsername + " wants to be friends";
+      var ok = document.createElement("button"); ok.className = "friendInvite chunky"; ok.textContent = "Accept";
+      ok.addEventListener("click", function(){ bn27AcceptReq(r); });
+      var no = document.createElement("button"); no.className = "friendInvite chunky"; no.textContent = "Decline";
+      no.addEventListener("click", function(){ bn27DeclineReq(r); });
+      row.appendChild(tx); row.appendChild(ok); row.appendChild(no); ri.appendChild(row);
+    });
+  }
+  var ro = $("bn27ReqOut"); if (ro){
+    ro.innerHTML = "";
+    BN27.reqOut.forEach(function(r){
+      var row = document.createElement("div"); row.className = "friendRow";
+      var tx = document.createElement("span"); tx.className = "fn";
+      tx.textContent = "Request sent to " + r.toUsername + " — waiting";
+      row.appendChild(tx); ro.appendChild(row);
+    });
+  }
+  bn27SyncAcctUI();
+}
+function bn27RenderParty(){
+  var box = $("bn27Party"); if (!box) return;
+  box.innerHTML = "";
+  BN27.partyInvites.forEach(function(p){
+    var row = document.createElement("div"); row.className = "friendRow";
+    var tx = document.createElement("span"); tx.className = "fn";
+    tx.textContent = (p.hostUsername || "A friend") + " invited you to squad " + p.code;
+    var ok = document.createElement("button"); ok.className = "friendInvite chunky"; ok.textContent = "Join";
+    ok.addEventListener("click", function(){ bn27AcceptPartyInvite(p.code); });
+    var no = document.createElement("button"); no.className = "friendInvite chunky"; no.textContent = "Decline";
+    no.addEventListener("click", function(){ bn27DeclinePartyInvite(p.code); });
+    row.appendChild(tx); row.appendChild(ok); row.appendChild(no); box.appendChild(row);
+  });
+  if (BN27.party){
+    var p = BN27.party;
+    var head = document.createElement("div");
+    head.style.cssText = "font-weight:800;margin:6px 0;";
+    head.textContent = "Squad " + p.code + " — host: " + (p.hostUsername || "player");
+    box.appendChild(head);
+    (p.memberUids || []).forEach(function(uid){
+      var row = document.createElement("div"); row.className = "friendRow";
+      var tx = document.createElement("span"); tx.className = "fn";
+      tx.textContent = (p.memberNames && p.memberNames[uid]) || uid;
+      row.appendChild(tx); box.appendChild(row);
+    });
+    var lv = document.createElement("button"); lv.className = "friendInvite chunky"; lv.textContent = "Leave squad";
+    lv.addEventListener("click", function(){ bn27LeaveParty(); });
+    box.appendChild(lv);
+    if (p.hostUid === BN27.uid){
+      var dis = document.createElement("button"); dis.className = "friendInvite chunky"; dis.textContent = "Disband squad";
+      dis.addEventListener("click", function(){ bn27DisbandParty(); });
+      box.appendChild(dis);
+    }
+    var pb = $("bn27PartyBtn"); if (pb) pb.classList.add("hidden");
+  } else {
+    var pb2 = $("bn27PartyBtn"); if (pb2) pb2.classList.remove("hidden");
+  }
+}
+function bn27RenderPartyStrip(){
+  var s = $("partyStrip"); if (!s) return;
+  if (BN27.party && (BN27.party.memberUids || []).length){
+    var names = (BN27.party.memberUids || []).map(function(uid){
+      return (BN27.party.memberNames && BN27.party.memberNames[uid]) || uid;
+    }).join(", ");
+    s.textContent = "Squad " + BN27.party.code + ": " + names + " — your squad queues together, but every match is you + 99 bots.";
+    s.classList.remove("hidden");
+  } else s.classList.add("hidden");
 }
 /* little animated blocky fighter used on home + shop cards */
 function drawFighter(ctx, x, y, s, skin, t, anim, aimAng){
@@ -1210,7 +2167,18 @@ function drawItemIcon(ctx, it){
     ctx.strokeStyle = it.color; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(0,-22,20,Math.PI*1.05,Math.PI*1.95); ctx.stroke();
     ctx.restore();
   } else if (it.cat === "Gliders"){
-    ctx.fillStyle = it.color; ctx.beginPath(); ctx.moveTo(8,34); ctx.quadraticCurveTo(42,8,76,34); ctx.lineTo(66,42); ctx.quadraticCurveTo(42,24,18,42); ctx.closePath(); ctx.fill();
+    if (it.id === "glider_carpet"){
+      /* Rainbow Magic Carpet: three stripes in the same glider arc shape */
+      var cols = ["#ff4757", "#ffd21f", "#2f9df4"];
+      for (var ci = 0; ci < 3; ci++){
+        ctx.fillStyle = cols[ci]; ctx.beginPath();
+        ctx.moveTo(8 + ci * 22, 34); ctx.quadraticCurveTo(42, 8 + ci * 4, 30 + ci * 22, 34);
+        ctx.lineTo(26 + ci * 22, 42); ctx.quadraticCurveTo(42, 24 + ci * 4, 18 + ci * 22, 42);
+        ctx.closePath(); ctx.fill();
+      }
+    } else {
+      ctx.fillStyle = it.color; ctx.beginPath(); ctx.moveTo(8,34); ctx.quadraticCurveTo(42,8,76,34); ctx.lineTo(66,42); ctx.quadraticCurveTo(42,24,18,42); ctx.closePath(); ctx.fill();
+    }
     ctx.strokeStyle = "#17324f"; ctx.lineWidth = 2.5; ctx.stroke();
     ctx.fillStyle = "#17324f"; ctx.fillRect(39,40,6,20);
   } else {
@@ -1306,10 +2274,18 @@ function renderShop(){
       wrap.appendChild(ln);
     }
   });
+  bn28RenderUpgradeSection(wrap, false);
+  bn28RenderPerkSection(wrap);
 }
 function buyItem(it){
   if (profile.vbucks < it.price || profile.owned.indexOf(it.id) >= 0) return;
-  profile.vbucks -= it.price; profile.owned.push(it.id); saveProfile();
+  profile.vbucks -= it.price; profile.owned.push(it.id);
+  /* v2.8 BN28 W2: keep glidersOwned in sync with owned[] for Gliders */
+  if (it.cat === "Gliders"){
+    if (!Array.isArray(profile.glidersOwned)) profile.glidersOwned = ["glider_default"];
+    if (profile.glidersOwned.indexOf(it.id) < 0) profile.glidersOwned.push(it.id);
+  }
+  saveProfile();
   audioInit(); sfx("buy");
   if (it.cat !== "Emotes") equipItem(it); else { renderShop(); renderLobbyEmotes(); refreshHomeStats(); }
 }
@@ -1397,6 +2373,7 @@ function renderLocker(){
     owned.forEach(function(it){ g.appendChild(shopCard(it)); });
     wrap.appendChild(g);
   });
+  bn28RenderUpgradeSection(wrap, true);
 }
 
 /* ---------- Battle Pass screen (v2.2 W3) ---------- */
@@ -1456,7 +2433,13 @@ var WEAPONS = {
   smg:    { name:"SMG",           icon:"🔥", dmg:13, rof:0.075,mag:32, reload:1.4, range:430, spread:0.11,  auto:true,  pellets:1, ammo:"light",  kick:"shoot" },
   sniper: { name:"Sniper Rifle",  icon:"🎯", dmg:95, rof:1.6,  mag:1,  reload:2.4, range:1100,spread:0.002, auto:false, pellets:1, ammo:"heavy",  kick:"sniper" },
   pistol: { name:"Pistol",        icon:"🔹", dmg:19, rof:0.28, mag:16, reload:1.2, range:480, spread:0.05,  auto:false, pellets:1, ammo:"light",  kick:"shoot" },
-  rocket: { name:"Rocket Launcher",icon:"🚀", dmg:80, rof:1.4, mag:1,  reload:2.6, range:760, spread:0.01,  auto:false, pellets:1, ammo:"rockets",kick:"rocket", projectile:true }
+  rocket: { name:"Rocket Launcher",icon:"🚀", dmg:80, rof:1.4, mag:1,  reload:2.6, range:760, spread:0.01,  auto:false, pellets:1, ammo:"rockets",kick:"rocket", projectile:true, pspeed:560, blast:95 },
+  /* v2.8 BN28 W3: Fortline perk weapons — enter the loot pool ONLY after their
+     shop unlock (see bn28WeaponPool, S19). No Fortline stats are published;
+     these are Bloxnite's own, fitted to the table above. */
+  grenade: { name:"Grenade Launcher", icon:"💣", dmg:55, rof:1.1, mag:4, reload:2.2, range:520, spread:0.03, auto:false, pellets:1, ammo:"rockets", kick:"rocket", projectile:true, pspeed:380, blast:110 },
+  railgun: { name:"Railgun",       icon:"⚡", dmg:90, rof:1.8, mag:2,  reload:2.8, range:1100,spread:0,     auto:false, pellets:1, ammo:"heavy",  kick:"sniper" },
+  tazer:   { name:"Tazer Gun",     icon:"🔌", dmg:8,  rof:0.3, mag:12, reload:1.2, range:260, spread:0.06,  auto:true,  pellets:1, ammo:"light",  kick:"shoot" }
 };
 var WEAPON_KEYS = Object.keys(WEAPONS);
 var HEALS = {
@@ -1477,7 +2460,7 @@ function rollRarity(bias){
   return "common";
 }
 function makeWeaponLoot(x, y, bias){
-  var type = pick(WEAPON_KEYS), rar = rollRarity(bias);
+  var type = pick(bn28WeaponPool()), rar = rollRarity(bias);
   return { kind:"weapon", type:type, rarity:rar, x:x, y:y, bob:Math.random()*6 };
 }
 function makeHealLoot(x, y){
@@ -2067,6 +3050,27 @@ function makeWeaponMesh(type){
     var gripR = boxMesh(5, 6, 4, "#2b2f36"); gripR.position.set(0, -5, 0); g.add(gripR);
     return g;
   }
+  if (type === "grenade"){
+    var gt = boxMesh(24, 8, 8, "#3da52a"); g.add(gt);
+    var gn = boxMesh(10, 6, 6, "#2b2f36"); gn.position.set(15, 0, 0); g.add(gn);
+    var gg = boxMesh(5, 7, 4, "#2b2f36"); gg.position.set(0, -6, 0); g.add(gg);
+    var gmag = boxMesh(6, 6, 6, "#37c93c"); gmag.position.set(-6, -5, 0); g.add(gmag);
+    return g;
+  }
+  if (type === "railgun"){
+    var rb = boxMesh(30, 4, 4, "#5ec9ff"); g.add(rb);
+    var rc1 = boxMesh(6, 7, 7, "#2f9df4"); rc1.position.set(8, 0, 0); g.add(rc1);
+    var rc2 = boxMesh(6, 7, 7, "#2f9df4"); rc2.position.set(-4, 0, 0); g.add(rc2);
+    var rs = boxMesh(9, 4, 3.5, "#5a4632"); rs.position.set(-18, 0, 0); g.add(rs);
+    return g;
+  }
+  if (type === "tazer"){
+    var tb = boxMesh(12, 4, 4, "#ffd21f"); g.add(tb);
+    var pr1 = boxMesh(6, 1.5, 1.5, "#c9c9c9"); pr1.position.set(9, 1.5, 0); g.add(pr1);
+    var pr2 = boxMesh(6, 1.5, 1.5, "#c9c9c9"); pr2.position.set(9, -1.5, 0); g.add(pr2);
+    var tg = boxMesh(4, 7, 3, "#2b2f36"); tg.position.set(-4, -4, 0); g.add(tg);
+    return g;
+  }
   if (type === "pistol"){
     var pb = boxMesh(13, 4, 4, "#2b2f36"); g.add(pb);
     var pbar = boxMesh(7, 3, 3, "#454b54"); pbar.position.set(9, 0.5, 0); g.add(pbar);
@@ -2167,6 +3171,7 @@ function makeFighterMesh(f){
   var gun = makeWeaponMesh("ar"); gun.position.set(13, 24, -10); g.add(gun);
   var glider = boxMesh(48, 2, 22, f.isPlayer ? equippedGlider().color : "#ff4757");
   glider.position.y = 54; glider.visible = false; g.add(glider);
+  bn28GliderTrim(f, glider); /* v2.8 BN28 W2: UFO dome / Jet wings on the player glider */
   f._parts = { group: g, torso: torso, head: head, legL: legL, legR: legR, armL: armL, armR: armR, gun: gun, gunType: "ar", glider: glider,
     padL: padL, padR: padR, pack: pack, roll: roll, handL: handL, handR: handR, footL: footL, footR: footR };
   applySkinAccessory(f);
@@ -2670,6 +3675,13 @@ function lootMeshFor(l){
     ring2.rotation.x = -Math.PI/2; ring2.position.y = -6; g.add(ring2);
   } else if (l.kind === "ammo"){
     g.add(boxMesh(16, 10, 10, "#ffd21f"));
+  } else if (l.kind === "perk"){
+    /* v2.8 BN28 W3: perk pickup — gold box + ring in the perk's color */
+    var pd = bn28PerkDef(l.perk) || { color: "#ffd21f" };
+    var pb = boxMesh(14, 14, 14, "#ffd21f"); g.add(pb);
+    var ptop = boxMesh(16, 4, 16, pd.color); ptop.position.y = 8; g.add(ptop);
+    var pring = new THREE.Mesh(GEO.ring, matBasic(pd.color));
+    pring.rotation.x = -Math.PI/2; pring.position.y = -6; g.add(pring);
   } else {
     var col = l.type === "wood" ? "#c98d4b" : l.type === "brick" ? "#c96a5a" : "#aeb9c2";
     g.add(boxMesh(16, 16, 16, col));
@@ -3168,7 +4180,11 @@ function newFighter(name, isPlayer, x, y){
     ammo:{ light:0, medium:0, heavy:0, shells:0, rockets:0 },
     mats:{ wood:60, brick:0, metal:0 },
     fireCd:0, swingCd:0, reloadT:0, healT:0, healItem:null, hurtT:0, jumpT:0, landT:0, pickT:0, buildT:0, deadT:0,
-    elims:0, skin:null, emote:null, emoteT:0, stormTick:0, dead:false, alt:0, vz:0
+    elims:0, skin:null, emote:null, emoteT:0, stormTick:0, dead:false, alt:0, vz:0,
+    /* v2.8 BN28 W3: per-match perk state — rebuilt every match by newFighter,
+       so no perk ever survives into the next match. Bots get the same fields
+       and never have them set. */
+    perks:{}, maxHp:100, jumpsUsed:0, jetFuel:0, grappleN:0, grapple:null, slowT:0
   };
 }
 function curWeapon(f){ var s = f.slots[f.sel]; return s && s.kind==="weapon" ? s : null; }
@@ -3207,6 +4223,7 @@ function spawnFloorLoot(){ /* v2.3 W5: scattered floor loot so open ground isn't
     if (roll < 0.45) G.loot.push(makeWeaponLoot(fx, fy, 0.1));
     else if (roll < 0.7) G.loot.push(makeHealLoot(fx, fy));
     else if (roll < 0.9) G.loot.push(makeAmmoLoot(fx, fy));
+    else if (roll < 0.92){ var pk2 = makePerkLoot(fx, fy); if (pk2) G.loot.push(pk2); else G.loot.push(makeMatLoot(fx, fy)); }
     else G.loot.push(makeMatLoot(fx, fy));
   }
 }
@@ -3231,10 +4248,11 @@ function startMatch(){
     phase:"bus", t:0, stormT:0, over:false, paused:false,
     player:p, bots:[], loot:[], rockets:[], tracers:[],
     busX:0, busY:0, busDir:1, busSpeed:520, busT:0, busAng:0, busDX:1, busDY:0, busTravel:0,
-    dropT:0, cam:{x:0,y:0}, kills:0, earnedElims:0, earnedWin:0, startAlive:100,
+    dropT:0, cam:{x:0,y:0}, kills:0, earnedElims:0, earnedWin:0, startAlive: BN28.practice ? 20 : 100, practice: BN28.practice,
     shots:0, hits:0, dist:0, matsGathered:0,
     feed:[], shake:0, winner:null, botThinkIdx:0, over1v1:false
   };
+  BN28.practice = false; /* v2.8 W6: practice flag consumed here — G.practice carries it for the match */
   /* v2.3 W3: Zero Build flag from the lobby mode picker — a flag only, no
      other match logic changes; build UI hides via the body class */
   G.zeroBuild = zeroBuild;
@@ -3245,7 +4263,7 @@ function startMatch(){
   G.busX = CX - G.busDX*(WORLD/2 + 400); G.busY = CY - G.busDY*(WORLD/2 + 400);
   G.busTravel = 0;
   camYaw = Math.atan2(CY - G.busY, CX - G.busX); /* default bus view faces the island, not open ocean */
-  for (var i=0;i<99;i++){
+  for (var i=0;i<(G.practice ? 19 : 99);i++){
     var b = newFighter(roster[i], false, CX, CY);
     b.skin = pick(BOT_SKINS);
     b.skill = Math.random();                       /* 0 = potato, 1 = scary */
@@ -3260,7 +4278,8 @@ function startMatch(){
   }
   spawnFloorLoot();
   createFighterMeshes();
-  profile.matches += 1; saveProfile(); refreshHomeStats();
+  if (!G.practice){ profile.matches += 1; saveProfile(); refreshHomeStats(); } /* v2.8 W6: practice never counts as a played match (anti-farm for the "Play 2 matches" quest) */
+bn27PresenceBeat();
   $("game").classList.remove("lobbyMode"); document.body.classList.remove("lobby3d");
   $("home").classList.add("hidden"); $("shop").classList.add("hidden");
   $("endMenu").classList.add("hidden"); $("game").classList.remove("hidden");
@@ -3293,27 +4312,38 @@ function endMatch(won){
   var placement = won ? 1 : aliveCount() + (G.player.alive ? 0 : 0);
   if (!won) placement = Math.max(2, G.placementAtDeath || aliveCount()+1);
   if (won){
-    var w = awardWin(); G.earnedWin = w.delta;   /* the ONE win award path */
+    if (!G.practice){ var w = awardWin(); G.earnedWin = w.delta; }   /* the ONE win award path — never in practice */
     sfx("win");
     doEmote(G.player, pick(ownedEmotes()).anim);
   } else sfx("lose");
   /* v2.2 W3: battle-pass XP for this match (XP only — never V-Bucks).
      A win pays the +500 win bonus instead of a placement bonus. */
-  var xpGain = XP_MATCH + (won ? XP_WIN : placementXP(placement));
-  awardXP(xpGain, "match");
+  var xpGain = 0;
+  if (!G.practice){
+    xpGain = XP_MATCH + (won ? XP_WIN : placementXP(placement));
+    awardXP(xpGain, "match");
+  }
   G.earnedXP = xpGain;
-  /* v2.3 W3: lifetime totals for the Career screen + quest placement check */
-  profile.shotsTotal = (profile.shotsTotal||0) + (G.shots||0);
-  profile.hitsTotal = (profile.hitsTotal||0) + (G.hits||0);
-  profile.dmgTotal = (profile.dmgTotal||0) + Math.round(G.dmgDealt||0);
-  profile.lastPlace = placement;
-  if (!profile.best || placement < profile.best) profile.best = placement;
+  /* v2.3 W3: lifetime totals for the Career screen + quest placement check.
+     v2.8 W6: practice matches record NOTHING — no totals, no best/last
+     placement (a 20-fighter practice #7 must never count as a top-10). */
+  if (!G.practice){
+    profile.shotsTotal = (profile.shotsTotal||0) + (G.shots||0);
+    profile.hitsTotal = (profile.hitsTotal||0) + (G.hits||0);
+    profile.dmgTotal = (profile.dmgTotal||0) + Math.round(G.dmgDealt||0);
+    profile.lastPlace = placement;
+    if (!profile.best || placement < profile.best) profile.best = placement;
+  }
+  /* v2.8 W5: leaderboard score from this match's own stats only — never in practice */
+  var lbGain = 0;
+  if (!G.practice) lbGain = bn28LbUpdate(won, G.kills, placement);
   saveProfile(); refreshHomeStats();
+bn27CloudSave(); bn27PresenceBeat();
   $("endTitle").textContent = won ? "👑 #1 VICTORY ROYALE" : "Eliminated!";
   if (won) $("endMenu").classList.add("win"); else $("endMenu").classList.remove("win");
   $("endTitle").style.color = won ? "#e8a200" : "#17324f";
   $("endPlace").textContent = "#"+placement;
-  $("endSub").textContent = "of 100 fighters (you + 99 bots)";
+  $("endSub").textContent = "of " + (G.startAlive || 100) + " fighters (you + " + ((G.startAlive || 100) - 1) + " bots)";
   var rows = "";
   rows += "<div><span>Eliminations</span><span>"+G.kills+"</span></div>";
   rows += "<div><span>Damage dealt</span><span>"+Math.round(G.dmgDealt||0)+"</span></div>";
@@ -3327,6 +4357,8 @@ function endMatch(won){
   if (won) rows += "<div><span>Victory Royale bonus</span><span class='vbEarn'>+"+fmt(G.earnedWin)+"</span></div>";
   rows += "<div><span>Total earned</span><span class='vbEarn'>+"+fmt(G.earnedElims + G.earnedWin)+" V-Bucks</span></div>";
   rows += "<div><span>Battle Pass XP earned</span><span>+"+fmt(G.earnedXP||0)+" XP (Tier "+passTier()+")</span></div>";
+  if (G.practice) rows += "<div><span>Practice match</span><span>No V-Bucks, no pass XP, no leaderboard score.</span></div>";
+  else if (lbGain) rows += "<div><span>Leaderboard score</span><span>+"+fmt(lbGain)+" pts (total "+fmt(profile.lbScore||0)+")</span></div>";
   rows += "<div><span>V-Bucks balance</span><span class='vbEarn'>"+fmt(profile.vbucks)+"</span></div>";
   $("endStats").innerHTML = rows;
   var er = $("endEmotes"); er.innerHTML = "";
@@ -3407,12 +4439,14 @@ function killFighter(target, attacker){
   feed(aName + " ⚔️ eliminated " + tName);
   if (attacker && attacker.isPlayer && !target.isPlayer){
     attacker.elims += 1; G.kills += 1;
-    var res = awardElim();               /* the ONE elim award path */
-    G.earnedElims += res.delta;
-    feed("💰 <span class='vb'>+"+res.delta+" V-Bucks</span> — balance "+fmt(res.balance));
+    if (!G.practice){
+      var res = awardElim();               /* the ONE elim award path — never in practice */
+      G.earnedElims += res.delta;
+      feed("💰 <span class='vb'>+"+res.delta+" V-Bucks</span> — balance "+fmt(res.balance));
+      awardXP(XP_ELIM, "elim");            /* battle-pass XP only — never V-Bucks */
+      feed("⭐ +"+XP_ELIM+" Battle Pass XP");
+    }
     sfx("elim");
-    awardXP(XP_ELIM, "elim");            /* battle-pass XP only — never V-Bucks */
-    feed("⭐ +"+XP_ELIM+" Battle Pass XP");
   }
   if (attacker && !attacker.isPlayer) attacker.elims += 1;
   if (target.isPlayer){
@@ -3438,7 +4472,7 @@ function losBlocked(x1, y1, x2, y2){
   return false;
 }
 function shootHitscan(f, wSlot){
-  var wd = WEAPONS[wSlot.type], mult = RARITY_MULT[wSlot.rarity];
+  var wd = WEAPONS[wSlot.type], mult = RARITY_MULT[wSlot.rarity] * bn28DmgMult(f, wSlot);
   var targets = f.isPlayer ? G.bots : [G.player].concat(G.bots.filter(function(b){ return b!==f; }));
   for (var p=0;p<wd.pellets;p++){
     var ang = f.aim + rand(-wd.spread, wd.spread);
@@ -3466,6 +4500,7 @@ function shootHitscan(f, wSlot){
     if (bestT && bd >= bestD - 1){
       var head = Math.random() < 0.18;
       damageFighter(bestT, wd.dmg * mult * (head ? 2 : 1), f, head);
+      if (wSlot.type === "tazer" && bestT.alive) bestT.slowT = 1.2; /* v2.8 BN28 W3: Tazer slows, it does not kill */
     }
     G.tracers.push({ x1:f.x+Math.cos(ang)*24, y1:f.y+Math.sin(ang)*24, x2:f.x+Math.cos(ang)*Math.min(bd, bestT?bestD:wd.range), y2:f.y+Math.sin(ang)*Math.min(bd, bestT?bestD:wd.range), t:0.06 });
   }
@@ -3479,7 +4514,8 @@ function fireWeapon(f){
   if (f.isPlayer) G.shots = (G.shots||0) + 1;
   if (f.isPlayer || dist(f.x, f.y, G.player.x, G.player.y) < 700) sfx(wd.kick);
   if (wd.projectile){
-    G.rockets.push({ x:f.x+Math.cos(f.aim)*26, y:f.y+Math.sin(f.aim)*26, vx:Math.cos(f.aim)*560, vy:Math.sin(f.aim)*560, owner:f, t:2.2, dmg:wd.dmg*RARITY_MULT[w.rarity] });
+    var psp = wd.pspeed || 560;
+    G.rockets.push({ x:f.x+Math.cos(f.aim)*26, y:f.y+Math.sin(f.aim)*26, vx:Math.cos(f.aim)*psp, vy:Math.sin(f.aim)*psp, owner:f, t:2.2, dmg:wd.dmg*RARITY_MULT[w.rarity]*bn28DmgMult(f, w), blast:wd.blast || 95 });
   } else shootHitscan(f, w);
   burst(f.x+Math.cos(f.aim)*26, f.y+Math.sin(f.aim)*26, "#ffd21f", 2);
   if (w.mag <= 0) startReload(f);
@@ -3505,15 +4541,16 @@ function explodeRocket(r){
   for (var i=0;i<all.length;i++){
     var t = all[i]; if (!t.alive) continue;
     var d = dist(r.x, r.y, t.x, t.y);
-    if (d < 95) damageFighter(t, r.dmg * (1 - d/130), r.owner, false);
+    var bl = r.blast || 95;
+    if (d < bl) damageFighter(t, r.dmg * (1 - d/(bl + 35)), r.owner, false);
   }
   for (var j=0;j<builds.length;j++){
     var b = builds[j];
-    if (b.hp>0 && dist(r.x, r.y, b.x+22, b.y+22) < 110) b.hp -= r.dmg*1.4;
+    if (b.hp>0 && dist(r.x, r.y, b.x+22, b.y+22) < (r.blast||95)+15) b.hp -= r.dmg*1.4;
   }
   for (var k=0;k<props.length;k++){
     var p = props[k];
-    if (p.hp>0 && dist(r.x, r.y, p.x, p.y) < 90){ p.hp -= r.dmg; if (p.hp<=0) harvestProp(p, r.owner, true); }
+    if (p.hp>0 && dist(r.x, r.y, p.x, p.y) < (r.blast||95)){ p.hp -= r.dmg; if (p.hp<=0) harvestProp(p, r.owner, true); }
   }
 }
 
@@ -3608,6 +4645,7 @@ function nearestLootFor(b){
   var best = null, bd = 700*700;
   for (var i=0;i<G.loot.length;i++){
     var l = G.loot[i], d = dist2(b.x, b.y, l.x, l.y);
+    if (l.kind === "perk") continue; /* v2.8 BN28 W3: bots never path to perk loot */
     if (d < bd){ bd = d; best = { x:l.x, y:l.y, loot:l }; }
   }
   for (var j=0;j<chests.length;j++){
@@ -3621,6 +4659,7 @@ function botPickup(b){
   for (var i=G.loot.length-1;i>=0;i--){
     var l = G.loot[i];
     if (dist2(b.x, b.y, l.x, l.y) < 34*34){
+      if (l.kind==="perk") continue; /* v2.8 BN28 W3: bots never take perk loot */
       if (l.kind==="weapon"){ if (!curWeapon(b) || Math.random()<0.4) giveWeapon(b, l.type, l.rarity); G.loot.splice(i,1); }
       else if (l.kind==="heal"){ giveHeal(b, l.type); G.loot.splice(i,1); }
       else if (l.kind==="ammo"){ G.loot.splice(i,1); }
@@ -3641,6 +4680,9 @@ function openChest(c, who){
   G.loot.push(Math.random()<0.75 ? makeHealLoot(c.x+rand(-30,30), c.y+rand(-30,30)) : makeAmmoLoot(c.x+rand(-30,30), c.y+rand(-30,30)));
   if (Math.random()<0.5) G.loot.push(makeAmmoLoot(c.x+rand(-34,34), c.y+rand(-34,34)));
   if (Math.random()<0.35) G.loot.push(makeMatLoot(c.x+rand(-34,34), c.y+rand(-34,34)));
+  /* v2.8 BN28 W3: rare perk loot — only from perks the player unlocked in
+     the shop; makePerkLoot returns null when the pool is empty. */
+  if (Math.random() < 0.04){ var pk = makePerkLoot(c.x+rand(-30,30), c.y+rand(-30,30)); if (pk) G.loot.push(pk); }
 }
 function botThink(b, storm){
   /* storm survival overrides everything */
@@ -3668,6 +4710,7 @@ function botThink(b, storm){
 function botUpdate(b, dt, storm){
   if (!b.alive) return;
   b.fireCd = Math.max(0, b.fireCd - dt);
+  b.slowT = Math.max(0, (b.slowT || 0) - dt);
   b.hurtT = Math.max(0, b.hurtT - dt);
   b.buildT = Math.max(0, (b.buildT || 0) - dt); /* S10 */
   if (b.emoteT > 0) b.emoteT -= dt;
@@ -3694,7 +4737,7 @@ function botUpdate(b, dt, storm){
   }
   b.think -= dt;
   if (b.think <= 0){ b.think = 0.28; botThink(b, storm); }
-  var mx = 0, my = 0, wantSpeed = b.speed * (0.82 + b.skill*0.25);
+  var mx = 0, my = 0, wantSpeed = b.speed * (0.82 + b.skill*0.25) * ((b.slowT || 0) > 0 ? 0.5 : 1);
   if (b.state === "storm"){
     var a2 = Math.atan2(storm.cy - b.y, storm.cx - b.x);
     mx = Math.cos(a2); my = Math.sin(a2);
@@ -3750,8 +4793,8 @@ function simulateBotFight(){
   var a = pick(aliveBots), b = pick(aliveBots), guard = 0;
   while (b === a && guard++ < 10) b = pick(aliveBots);
   if (a === b) return null;
-  if (!curWeapon(a)) giveWeapon(a, pick(WEAPON_KEYS), rollRarity(0));
-  if (!curWeapon(b)) giveWeapon(b, pick(WEAPON_KEYS), rollRarity(0));
+  if (!curWeapon(a)) giveWeapon(a, pick(bn28BotWeaponPool()), rollRarity(0));
+  if (!curWeapon(b)) giveWeapon(b, pick(bn28BotWeaponPool()), rollRarity(0));
   var rounds = 0;
   function dps(f){ var w = curWeapon(f); var wd = WEAPONS[w.type]; return wd.dmg * RARITY_MULT[w.rarity] * wd.pellets * (0.35 + f.skill*0.65) / Math.max(0.2, wd.rof); }
   var dA = dps(a), dB = dps(b);
@@ -3770,7 +4813,8 @@ function useHeal(f){
   var s = f.slots[f.sel];
   if (!s || s.kind !== "heal" || f.healT > 0) return;
   var h = HEALS[s.type];
-  if (h.hp > 0 && f.hp >= h.cap && h.shield === 0) { if (f.isPlayer) floatText(f.x, f.y-34, "Health full!", "#ffd21f"); return; }
+  var effCap = (h.cap >= 100) ? (f.maxHp || 100) : h.cap; /* v2.8 BN28 W3: Double Health raises the 100 cap to 200 */
+  if (h.hp > 0 && f.hp >= effCap && h.shield === 0) { if (f.isPlayer) floatText(f.x, f.y-34, "Health full!", "#ffd21f"); return; }
   if (h.shield > 0 && f.shield >= h.cap && h.hp === 0) { if (f.isPlayer) floatText(f.x, f.y-34, "Shield full!", "#7ed6ff"); return; }
   f.healT = h.time; f.healItem = s.type;
   if (f.isPlayer) sfx("heal");
@@ -3779,7 +4823,8 @@ function applyHeal(f){
   var s = f.slots[f.sel];
   if (!s || s.kind !== "heal" || s.type !== f.healItem) { f.healItem = null; return; }
   var h = HEALS[s.type];
-  f.hp = Math.min(h.hp > 0 ? 100 : f.hp, f.hp + h.hp);
+  var cap2 = (h.cap >= 100) ? (f.maxHp || 100) : h.cap;
+  f.hp = Math.min(h.hp > 0 ? cap2 : f.hp, f.hp + h.hp);
   if (s.type === "bandage") f.hp = Math.min(75, f.hp);
   f.shield = Math.min(100, f.shield + h.shield);
   s.count -= 1;
@@ -3803,6 +4848,7 @@ function lootLabel(l){
   if (l.kind === "weapon") return WEAPONS[l.type].name + " (" + RARITY_NAME[l.rarity] + ")";
   if (l.kind === "heal") return HEALS[l.type].name;
   if (l.kind === "ammo") return AMMO_NAME[l.type] + " x" + l.amt;
+  if (l.kind === "perk"){ var pd = bn28PerkDef(l.perk); return pd ? (pd.icon + " " + pd.name + " (Perk)") : "Perk"; }
   return l.type + " x" + l.amt;
 }
 function doInteract(){
@@ -3822,6 +4868,7 @@ function doInteract(){
     G.loot.splice(it.idx, 1);
   } else if (l.kind === "ammo"){ p.ammo[l.type] += l.amt; G.loot.splice(it.idx, 1); }
   else if (l.kind === "mats"){ p.mats[l.type] = Math.min(999, p.mats[l.type] + l.amt); G.loot.splice(it.idx, 1); }
+  else if (l.kind === "perk"){ if (!bn28GrantPerk(p, l.perk)) return; G.loot.splice(it.idx, 1); }
   sfx("pickup"); updateHUD(); renderSlots();
 }
 function playerUpdate(dt){
@@ -3832,7 +4879,22 @@ function playerUpdate(dt){
   p.jumpT = Math.max(0, p.jumpT - dt);
   p.landT = Math.max(0, (p.landT || 0) - dt); /* S1 landing crouch timer */
   p.pickT = Math.max(0, (p.pickT || 0) - dt); /* S5 pickaxe swing timer */
-  if (G.phase === "play" && p.alive){ p.alt = (p.alt||0) + (p.vz||0)*dt; p.vz = (p.vz||0) - 55*dt; if (p.alt > 0){ p.maxAlt = Math.max(p.maxAlt||0, p.alt); /* S1: track the jump apex while airborne */ } else { if ((p.maxAlt||0) > 2){ burst(p.x, p.y, "#d8c9a3", 8); p.landT = 0.18; } /* v2.2 W6 jump-landing dust — S1 fix: gate on the jump APEX (maxAlt > 2), not the previous frame's altitude — the per-frame drop near the ground is at most ~0.85u, so a prevAlt gate could never pass; landT drives the landing crouch */ p.alt = 0; p.vz = 0; p.maxAlt = 0; } }
+  p.slowT = Math.max(0, (p.slowT || 0) - dt); /* v2.8 BN28 W3: Tazer slow decay */
+  /* v2.8 BN28 W3: jetpack — hold Space while airborne, 45 fuel/s, no refill */
+  if (p.perks && p.perks.jetpack && keys[" "] && (p.alt || 0) > 0 && (p.jetFuel || 0) > 0){
+    p.vz = Math.min((p.vz || 0) + 110 * dt, 24);
+    p.jetFuel = Math.max(0, (p.jetFuel || 0) - 45 * dt);
+    if (Math.random() < dt * 20) burst(p.x, p.y, "#ff9d1c", 2);
+    bn28RenderPerks();
+  }
+  /* v2.8 BN28 W3: grapple pull — 950 u/s toward the grapple target for 0.4 s */
+  if (p.grapple && p.grapple.t > 0){
+    var gx = p.grapple.tx - p.x, gy = p.grapple.ty - p.y, gd = Math.sqrt(gx * gx + gy * gy);
+    if (gd < 24){ p.grapple.t = 0; }
+    else { collideMove(p, p.x + gx / gd * 950 * dt, p.y + gy / gd * 950 * dt); p.grapple.t -= dt; }
+    if (p.grapple.t <= 0) p.grapple = null;
+  }
+  if (G.phase === "play" && p.alive){ p.alt = (p.alt||0) + (p.vz||0)*dt; p.vz = (p.vz||0) - 55*dt; if (p.alt > 0){ p.maxAlt = Math.max(p.maxAlt||0, p.alt); /* S1: track the jump apex while airborne */ } else { if ((p.maxAlt||0) > 2){ burst(p.x, p.y, "#d8c9a3", 8); p.landT = 0.18; } /* v2.2 W6 jump-landing dust — S1 fix: gate on the jump APEX (maxAlt > 2), not the previous frame's altitude — the per-frame drop near the ground is at most ~0.85u, so a prevAlt gate could never pass; landT drives the landing crouch */ p.alt = 0; p.vz = 0; p.maxAlt = 0; p.jumpsUsed = 0; } }
   if (p.emoteT > 0) p.emoteT -= dt;
   if (p.reloadT > 0){ p.reloadT -= dt; if (p.reloadT <= 0) finishReload(p); renderSlots(); }
   if (G.phase === "drop"){
@@ -3848,7 +4910,7 @@ function playerUpdate(dt){
   p.aim = camYaw; /* third-person: aim follows the camera yaw (mouse look / touch drag) */
   var mv2 = moveVec();
   var sprint = (keys["shift"] || touch.sprint) ? 1.32 : 1;
-  var spd = p.speed * sprint * (inWater(p.x, p.y) ? 0.55 : 1) * (p.jumpT > 0.1 ? 1.45 : 1);
+  var spd = p.speed * sprint * (inWater(p.x, p.y) ? 0.55 : 1) * (p.jumpT > 0.1 ? 1.45 : 1) * ((p.slowT || 0) > 0 ? 0.5 : 1);
   if (p.healT > 0){ p.healT -= dt; if (p.healT <= 0) applyHeal(p); }
   else if (mv2.x || mv2.y){
     collideMove(p, p.x + mv2.x*spd*dt, p.y + mv2.y*spd*dt);
@@ -4015,12 +5077,13 @@ function updateHUD(){
   var p = G.player;
   $("hpNum").textContent = Math.max(0, Math.ceil(p.hp));
   $("shNum").textContent = Math.max(0, Math.ceil(p.shield));
-  $("hpFill").style.width = clamp(p.hp, 0, 100) + "%";
+  $("hpFill").style.width = clamp(100 * (p.hp || 0) / (p.maxHp || 100), 0, 100) + "%";
   $("shFill").style.width = clamp(p.shield, 0, 100) + "%";
   $("matWood").textContent = p.mats.wood; $("matBrick").textContent = p.mats.brick; $("matMetal").textContent = p.mats.metal;
   var cw = curWeapon(p);
   var ca = $("crossAmmo"); if (ca) ca.textContent = cw ? (cw.mag + " / " + p.ammo[WEAPONS[cw.type].ammo]) : "";
   $("aliveBox").textContent = "👥 " + aliveCount() + " alive • ⚔️ " + G.kills;
+  bn28RenderPerks(); /* v2.8 BN28 W3: HUD perk indicator */
 }
 setInterval(function(){ if (G && !G.over) updateHUD(); }, 400);
 
@@ -4084,7 +5147,7 @@ function renderSlots(){
       else if (s.kind === "weapon"){
         var wd = WEAPONS[s.type];
         d.className += " rar-" + s.rarity;
-        d.innerHTML = "<span class='key'>" + (i+1) + "</span><span class='ric'>" + wd.icon + "</span><span class='rnm'>" + wd.name.split(" ")[0] + "</span><span class='ammo'>" + (p.reloadT > 0 && p.sel === i ? "…" : s.mag + "/" + p.ammo[wd.ammo]) + "</span>";
+        d.innerHTML = "<span class='key'>" + (i+1) + "</span><span class='ric'>" + wd.icon + "</span><span class='rnm'>" + wd.name.split(" ")[0] + bn28UpgTag(s.type) + "</span><span class='ammo'>" + (p.reloadT > 0 && p.sel === i ? "…" : s.mag + "/" + p.ammo[wd.ammo]) + "</span>";
       } else {
         d.innerHTML = "<span class='key'>" + (i+1) + "</span><span class='ric'>" + HEALS[s.type].icon + "</span><span class='rnm'>" + HEALS[s.type].name.split(" ")[0] + "</span><span class='ammo'>x" + s.count + "</span>";
       }
@@ -4141,7 +5204,7 @@ window.addEventListener("keydown", function(e){
   audioInit();
   if (!G) return;
   if (G.paused || G.over) return;
-  if (k === " "){ e.preventDefault(); if (G.phase === "bus") playerJumpFromBus(); else if (G.phase === "play"){ G.player.jumpT = 0.32; if (!G.player.alt) G.player.vz = 17; sfx("jump"); } }
+  if (k === " "){ e.preventDefault(); if (G.phase === "bus") playerJumpFromBus(); else if (G.phase === "play") bn28TryJump(G.player); }
   if (G.phase !== "play" && G.phase !== "drop") return;
   if (k >= "1" && k <= "5"){
     var n = parseInt(k, 10);
@@ -4149,6 +5212,7 @@ window.addEventListener("keydown", function(e){
     else selectSlot(n - 1);
   }
   if (k === "r") startReload(G.player);
+  if (k === "g") bn28TryGrapple(G.player); /* v2.8 BN28 W3: Grapple Hook */
   if (k === "e") doInteract();
   if (k === "q") setBuildMode(!buildMode);
   if (k === "x" && buildMode){ buildSel.mat = buildSel.mat === "wood" ? "brick" : buildSel.mat === "brick" ? "metal" : "wood"; renderSlots(); }
@@ -4230,7 +5294,7 @@ bindTouch($("fireBtn"), function(){ touch.firing = true; }, function(){ touch.fi
 bindTouch($("jumpBtn"), function(){
   if (!G) return;
   if (G.phase === "bus") playerJumpFromBus();
-  else if (G.phase === "play"){ G.player.jumpT = 0.32; if (!G.player.alt) G.player.vz = 17; sfx("jump"); }
+  else if (G.phase === "play") bn28TryJump(G.player);
 });
 bindTouch($("pickBtn"), function(){ if (G && G.phase === "play") doInteract(); });
 bindTouch($("buildBtn"), function(){ if (G) setBuildMode(!buildMode); });
@@ -4311,6 +5375,7 @@ function questState(){
   if (!Array.isArray(q.done)) q.done = [];
   if (!Array.isArray(q.wdone)) q.wdone = [];
   if (changed) saveProfile();
+  bn28GrantDailySpin(); /* v2.8 W4: date-keyed daily spin — no-op unless a new day started */
   return q;
 }
 var DAILY_QUESTS = [
@@ -4319,9 +5384,10 @@ var DAILY_QUESTS = [
   { id:"d_top10",   name:"Reach top 10",         xp:150, target:1, prog:function(q){ return ((profile.best && profile.best <= 10) || (profile.lastPlace && profile.lastPlace <= 10)) ? 1 : 0; } }
 ];
 var WEEKLY_QUESTS = [
-  { id:"w_elims",   name:"Eliminate 25 fighters", xp:300, target:25, prog:function(q){ return (profile.elims||0) - q.wbase.elims; } },
-  { id:"w_wins",    name:"Win 2 matches",         xp:300, target:2,  prog:function(q){ return (profile.wins||0) - q.wbase.wins; } },
-  { id:"w_matches", name:"Play 10 matches",       xp:200, target:10, prog:function(q){ return (profile.matches||0) - q.wbase.matches; } }
+  { id:"w_elims",   name:"Eliminate 25 fighters", xp:300, target:25, spin:1, prog:function(q){ return (profile.elims||0) - q.wbase.elims; } },
+  { id:"w_wins",    name:"Win 2 matches",         xp:300, target:2,  spin:1, prog:function(q){ return (profile.wins||0) - q.wbase.wins; } },
+  { id:"w_matches", name:"Play 10 matches",       xp:200, target:10, spin:1, prog:function(q){ return (profile.matches||0) - q.wbase.matches; } },
+  { id:"w_glider",   name:"Win 1 match",            xp:300, target:1,  prog:function(q){ return (profile.wins||0) - q.wbase.wins; }, reward:"glider_flamingo" }
 ];
 function questRow(def, q, claimedList){
   var p = Math.max(0, Math.min(def.target, def.prog(q)));
@@ -4340,8 +5406,21 @@ function questRow(def, q, claimedList){
   if (claimed){
     var ct = document.createElement("span"); ct.className = "claimedTag"; ct.textContent = "Claimed ✓"; row.appendChild(ct);
   } else if (done){
-    var b = document.createElement("button"); b.className = "chunky claimBtn"; b.textContent = "Claim +" + def.xp + " XP";
-    b.addEventListener("click", function(){ claimedList.push(def.id); saveProfile(); awardXP(def.xp, "quest"); renderQuests(); });
+    var b = document.createElement("button"); b.className = "chunky claimBtn"; b.textContent = "Claim +" + def.xp + " XP" + (def.spin ? " + " + def.spin + " Spin" : "") + (def.reward ? " + " + (itemById(def.reward) ? itemById(def.reward).name : def.reward) : "");
+    b.addEventListener("click", function(){
+      claimedList.push(def.id);
+      /* v2.8 BN28 W2: quest reward item (Flamingo glider) — granted once, free */
+      if (def.reward && profile.owned.indexOf(def.reward) < 0){
+        profile.owned.push(def.reward);
+        var rit = itemById(def.reward);
+        if (rit && rit.cat === "Gliders"){
+          if (!Array.isArray(profile.glidersOwned)) profile.glidersOwned = ["glider_default"];
+          if (profile.glidersOwned.indexOf(def.reward) < 0) profile.glidersOwned.push(def.reward);
+        }
+        toast("Unlocked: " + (rit ? rit.name : def.reward) + "!");
+      }
+      saveProfile(); awardXP(def.xp, "quest"); if (def.spin) bn28GrantSpins(def.spin, "quest"); renderQuests();
+    });
     row.appendChild(b);
   }
   return row;
@@ -4349,12 +5428,13 @@ function questRow(def, q, claimedList){
 function renderQuests(){
   var body = $("questsBody"); if (!body) return; body.innerHTML = "";
   var q = questState();
+  bn28RenderSpinPanel(body); /* v2.8 W4: spins live on the Quests screen — they are earned here, never bought */
   var h1 = document.createElement("div"); h1.className = "catTitle"; h1.textContent = "📅 Daily Quests — reset at midnight"; body.appendChild(h1);
   DAILY_QUESTS.forEach(function(d){ body.appendChild(questRow(d, q, q.done)); });
   var h2 = document.createElement("div"); h2.className = "catTitle"; h2.textContent = "🗓️ Weekly Quests — reset every Monday"; body.appendChild(h2);
   WEEKLY_QUESTS.forEach(function(d){ body.appendChild(questRow(d, q, q.wdone)); });
   var note = document.createElement("div"); note.className = "rotNote";
-  note.textContent = "Quests pay Battle Pass XP only — never V-Bucks. V-Bucks still come only from eliminations (+100) and wins (+1,000).";
+  note.textContent = "Quests pay Battle Pass XP only — never V-Bucks. Weekly quests also earn +1 Spin each. V-Bucks still come only from eliminations (+100) and wins (+1,000).";
   body.appendChild(note);
 }
 
@@ -4391,10 +5471,11 @@ function renderCareer(){
     "<div><span>Accuracy</span><span>" + acc + "</span></div>" +
     "<div><span>Damage dealt (lifetime)</span><span>" + fmt(profile.dmgTotal||0) + "</span></div>" +
     "</div>";
+  bn28RenderLeaderboard(); /* v2.8 W5: local wins + score ladder */
 }
 
 /* ---------- Crew screen (friends + the 100-fighter roster) ---------- */
-function renderCrew(){ renderFriends(); renderRoster(); }
+function renderCrew(){ renderFriends(); renderRoster(); bn27RenderCrewExtras(); bn27RenderParty(); }
 
 /* ---------- Compete screen (weekly local ladder) ---------- */
 function renderCompete(){
@@ -4481,10 +5562,12 @@ function fillProfilePop(){
   var b = $("popVb"); if (b) b.textContent = fmt(profile.vbucks);
   var c = $("popWins"); if (c) c.textContent = fmt(profile.wins||0);
   var d = $("popBest"); if (d) d.textContent = profile.best ? "#"+profile.best : "—";
+  bn27SyncAcctUI();
 }
 
 /* ---------- Home / shop / end wiring ---------- */
 $("playBtn").addEventListener("click", function(){ startMatch(); });
+$("practiceBtn").addEventListener("click", function(){ bn28StartPractice(); });
 /* v2.3 W3: every nav entry routes somewhere real — no dead tabs */
 $("home").addEventListener("click", function(e){
   var t = e.target || {};
@@ -4517,6 +5600,14 @@ $("seasonBack").addEventListener("click", function(){ closeScreen("season"); });
 $("questsBack").addEventListener("click", function(){ closeScreen("quests"); });
 $("careerBack").addEventListener("click", function(){ closeScreen("career"); });
 $("crewBack").addEventListener("click", function(){ closeScreen("crew"); });
+$("bn27AddBtn").addEventListener("click", function(){ bn27AddFriendByName(($("bn27AddInput") || {}).value || ""); });
+$("bn27AddInput").addEventListener("keydown", function(e){ if (e.key === "Enter") bn27AddFriendByName(e.target.value || ""); });
+$("bn27PartyBtn").addEventListener("click", function(){ bn27CreateParty(); });
+$("bn28SquadPlayBtn").addEventListener("click", function(){
+  if (!BN27.party){ toast("You're not in a squad yet — create one first, or just hit PLAY for a solo match."); return; }
+  closeScreen("crew"); audioInit(); startMatch();
+  toast("Playing with your squad — your squad queues together, but this match is you + 99 bots.");
+});
 $("competeBack").addEventListener("click", function(){ closeScreen("compete"); });
 $("passOpenBtn").addEventListener("click", function(){ audioInit(); renderPass(); openScreen("pass"); });
 $("seasonCardBtn").addEventListener("click", function(){ audioInit(); renderPass(); openScreen("pass"); });
@@ -4542,6 +5633,11 @@ $("profileAvatar").addEventListener("click", function(){
   if ($("profilePop").classList.contains("hidden")){ fillProfilePop(); openScreen("profilePop"); }
   else closeScreen("profilePop");
 });
+/* v2.7 W2: in-popover sign-in / sign-out */
+$("bn27GoogleBtn").addEventListener("click", function(){ bn27SignInGoogle(); });
+$("bn27EmailBtn").addEventListener("click", function(){ bn27SignInEmail(); });
+$("bn27CreateBtn").addEventListener("click", function(){ bn27CreateEmail(); });
+$("bn27SignOutBtn").addEventListener("click", function(){ bn27SignOut(); });
 $("chatClose").addEventListener("click", function(){ closeScreen("chatDrawer"); });
 $("chatSend").addEventListener("click", function(){ sendChat(); });
 $("chatInput").addEventListener("keydown", function(e){ if (e.key === "Enter") sendChat(); });
@@ -4573,7 +5669,27 @@ window.BLOXNITE_DEBUG = {
       best: profile.best,
       passXp: passXP(),
       passTier: passTier(),
-      passClaimed: (profile.pass && profile.pass.claimed) ? profile.pass.claimed.slice() : []
+      passClaimed: (profile.pass && profile.pass.claimed) ? profile.pass.claimed.slice() : [],
+      bn27: { signedIn: !!BN27.uid, username: BN27.username, cloudReady: BN27.cloudReady,
+        cloudFailed: BN27.cloudFailed, friends: BN27.friends.length,
+        reqIn: BN27.reqIn.length, reqOut: BN27.reqOut.length,
+        party: BN27.party ? BN27.party.code : null,
+        partyMembers: BN27.party ? (BN27.party.memberUids || []).length : 0 },
+      bn28: { upgrades: (profile.upgrades || {}),
+        glidersOwned: (profile.glidersOwned || []).slice(),
+        perkUnlocks: (profile.perkUnlocks || []).slice(),
+        spins: (profile.spins || { count: 0, lastDaily: 0 }),
+        lastDaily: (profile.spins && profile.spins.lastDaily) || 0,
+        lastDailyDay: bn28DayKey((profile.spins && profile.spins.lastDaily) || 0),
+        lbScore: profile.lbScore || 0,
+        matchPerks: (G && G.player && G.player.perks) ? Object.keys(G.player.perks) : [],
+        matchMaxHp: (G && G.player) ? (G.player.maxHp || 100) : 100,
+        jetFuel: (G && G.player) ? Math.round(G.player.jetFuel || 0) : 0,
+        grappleN: (G && G.player) ? (G.player.grappleN || 0) : 0,
+        practice: !!(G && G.practice),
+        squadCode: BN27.party ? BN27.party.code : null,
+        squadMembers: BN27.party ? (BN27.party.memberUids || []).length : 0,
+        lastPrize: BN28.lastPrize }
     };
   },
   constants: { VBUCKS_PER_ELIM: VBUCKS_PER_ELIM, VBUCKS_PER_WIN: VBUCKS_PER_WIN },
@@ -4590,6 +5706,7 @@ function enterLobby3D(){
 
 /* ---------- Init ---------- */
 $("verSpan").textContent = "v" + BLOXNITE_VERSION;
+bn27Init();
 loadProfile();
 questState(); /* v2.3 W3: set today's / this week's quest baselines at load */
 refreshHomeStats();
