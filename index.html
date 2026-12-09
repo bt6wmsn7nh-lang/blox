@@ -1391,7 +1391,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.94</p> <!-- .83 W1: version bump -->
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.95</p> <!-- .83 W1: version bump -->
         </div>
       </div>
     </section>
@@ -2401,7 +2401,7 @@
       <div id="notifyHost70"></div>
     </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.94</span></footer> <!-- .83 W1: version bump -->
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.95</span></footer> <!-- .83 W1: version bump -->
     </div>
 
     <!-- .85 W1: maintenance lock overlay — full-viewport, OUTSIDE #appShell (the shell is hidden for editor/play views, so an in-shell overlay would vanish in a game). Big centered panel taking most of the screen. Covers the top bar, side nav and every view; pointer-events on, so it blocks ALL clicks underneath. Shown/hidden by renderStatusBanners(); never shown to the owner or on the auth view. No `hidden` attribute here on purpose: the CSS defaults it to display:none and JS toggles style.display (see E1). -->
@@ -3839,7 +3839,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.94"; /* .83 W1: version bump */ /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
+    window.BLOX_VERSION = "2026-11-30.95"; /* .83 W1: version bump */ /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
        .49 Dad fixes (from the .47 live play-test): the staircase is unmissable now (red-carpet steps, handrail, runner rug, glowing newel, floating STAIRS sign), the laundry doorway is widened to 2.8 with the washer + dryer facing it, and the camera raises over furniture / fades occluders / only hides the avatar inside-the-head close instead of filling the screen with wall.
        .49 99 Nights fixes: bot rescues are paced (player finds a site first, or one bot rescue per day from day 2), rescued children's tags say HOME SAFE, holding E by a pine chops it down (with the chop prompt + progress), chop power respects axe/class again, owls are repelled by firelight, and the 99 Nights byline reads BLOX on the card and the detail page alike.
        .49 Blade Ball fixes (from the .48 live play-test): the block window is widened and a block pressed while the ball closes in stays live until it arrives (deflect verified end-to-end), the Block READY pill is a real clickable button on desktop, a player elimination no longer ends the round — in Solo Practice the round ends there and the eliminated player returns to the lobby instead of auto-starting the next round; the winner is named in chat + banner with +10 Coins to the winning player/team.
@@ -39061,7 +39061,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         if (x > p.x - ex.hx - m && x < p.x + ex.hx + m && z > p.z - ex.hz - m && z < p.z + ex.hz + m &&
             y > p.y - p.sy/2 - m && y < p.y + p.sy/2 + m) return true;
       }
-      if (avatarBlocked57(x, y, z, 0.3)) return true; /* .57: a live avatar's body box blocks the march, like a part */
+      /* .95: characters NEVER block the march (Jeffery: see past bots/players without the camera fixing itself) — a bot/player between lens and avatar ghosts via fadeOccluders49 instead of pulling/swinging/levelling the camera. Only world geometry moves the camera. */
       return false;
     }
     function clampCam46(hx, hy, hz, tx, ty, tz){
@@ -39270,6 +39270,20 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
           }, "car");
         }
       }
+      /* .95: character-like roots that never faded before — 99 Nights children, the Haunted Escape monster (1.3x), the RPG elder + monsters, Pizza Place customers + drive-thru drivers. Same avatar box (monster wider/taller); all existence-guarded, seen91 dedupes. */
+      if (P.nights && P.nights.children) for (var ni95 = 0; ni95 < P.nights.children.length; ni95++)
+        if (P.nights.children[ni95] && P.nights.children[ni95].mesh) avatar91(P.nights.children[ni95].mesh, "child");
+      if (P.horror && P.horror.monster && P.horror.monster.mesh && P.horror.monster.mesh.position){
+        var mp95 = P.horror.monster.mesh.position;
+        add91(P.horror.monster.mesh, { cx: mp95.x, cy: mp95.y + 1.75, cz: mp95.z, hx: 0.9, hy: 1.75, hz: 0.9 }, "monster");
+      }
+      if (P.rpg && P.rpg.elder) avatar91(P.rpg.elder, "elder");
+      if (P.rpg && P.rpg.monsters) for (var rmi95 = 0; rmi95 < P.rpg.monsters.length; rmi95++)
+        if (P.rpg.monsters[rmi95] && !P.rpg.monsters[rmi95].dead && P.rpg.monsters[rmi95].mesh) avatar91(P.rpg.monsters[rmi95].mesh, "rpgmonster");
+      if (typeof PZ !== "undefined" && PZ && PZ._custList81) for (var pci95 = 0; pci95 < PZ._custList81.length; pci95++)
+        if (PZ._custList81[pci95] && PZ._custList81[pci95].mesh) avatar91(PZ._custList81[pci95].mesh, "customer");
+      if (typeof PZ !== "undefined" && PZ && PZ.driveThru) for (var pdi95 = 0; pdi95 < PZ.driveThru.length; pdi95++)
+        if (PZ.driveThru[pdi95] && PZ.driveThru[pdi95].mesh) avatar91(PZ.driveThru[pdi95].mesh, "driver");
       if (P.pet90 && P.pet90.mesh) pet91(P.pet90.mesh, "pet");
       if (P.adoptme && P.adoptme.botPets) for (var pi91 = 0; pi91 < P.adoptme.botPets.length; pi91++){
         var bp91 = P.adoptme.botPets[pi91];
@@ -39439,9 +39453,41 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
             var nz91 = Math.max(b91.cz - b91.hz - 0.15, Math.min(camPt.z, b91.cz + b91.hz + 0.15));
             if (Math.hypot(camPt.x - nx91, camPt.y - ny91, camPt.z - nz91) <= 1.5) hit91 = true;
           }
-          if (hit91) nowRoots91.add(roots91[ri91].root);
+          /* .95 column test: a character centred on the camera<->avatar
+             line in plan view (xz) between lens and avatar ghosts even
+             when every 9-origin segment passes OVER it — the bot near
+             the lens / below the pitched sight line, huge in the lower
+             frame, that .91-.94 left solid. Behind the avatar (t > 1
+             plus body overlap) or beside the line (perp > hx + 0.47,
+             the segment test's own reach) never fires. */
+          if (!hit91){
+            var ax95 = P.px - camPt.x, az95 = P.pz - camPt.z;
+            var al95 = Math.hypot(ax95, az95);
+            if (al95 > 0.05){
+              var rx95 = b91.cx - camPt.x, rz95 = b91.cz - camPt.z;
+              var t95 = (rx95 * ax95 + rz95 * az95) / (al95 * al95);
+              var perp95 = Math.abs(rx95 * az95 - rz95 * ax95) / al95;
+              if (t95 > -0.7 / al95 && t95 < 1 + 0.7 / al95 && perp95 < b91.hx + 0.47 &&
+                  b91.cy + b91.hy > P.py - 1.0 && b91.cy - b91.hy < camPt.y + 2.7) hit91 = true;
+            }
+          }
+          /* .95 hold hysteresis: a root that ghosted stays ghosted for
+             0.15s after the last hit, so a character straddling the
+             trigger edge cannot flicker; the existing opacity lerp
+             (dt*10) smooths entry and exit. Stale holds are pruned
+             against this frame's root set below. */
+          if (!P.charHold95) P.charHold95 = new Map();
+          if (hit91){ P.charHold95.set(roots91[ri91].root, 0.15); nowRoots91.add(roots91[ri91].root); }
+          else {
+            var hold95 = P.charHold95.get(roots91[ri91].root) || 0;
+            if (hold95 > 0){
+              P.charHold95.set(roots91[ri91].root, hold95 - ((typeof dt === "number" && isFinite(dt)) ? dt : 1 / 60));
+              nowRoots91.add(roots91[ri91].root);
+            }
+          }
         }
       }
+      if (P.charHold95) P.charHold95.forEach(function(v95, k95){ if (!rootSet91.has(k95)) P.charHold95.delete(k95); }); /* .95: drop holds for roots that left (MP leave, death, cleanup) */
       /* .91 apply: one faded entry per material (materials are fresh per
          part/avatar, so this never fades a twin), saving the exact
          original opacity/transparent/depthWrite/side for restore. .92 W4
@@ -39470,7 +39516,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         root.traverse(function(n91){
           if (!n91.material) return;
           if (n91.isMesh) ensure91(root, n91, true, false);
-          else if (n91.isSprite && n91.position && n91.position.y < 3.2) ensure91(root, n91, true, true);
+          else if (n91.isSprite) ensure91(root, n91, true, true); /* .95: EVERY sprite under a ghosted character ghosts with it — name tag (2.85), PvP health bar (3.45, solid before: above the old y<3.2 cutoff), Dad mood (4.0) and chat bubble (3.6) included; a solid tag/bar at the lens blocked the view the ghosted body no longer did */
         });
       });
       /* .91 step/restore: entries lerp toward ghost while their owner is
@@ -39513,7 +39559,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         var active91 = f.av ? nowRoots91.has(f.p) : nowParts91.has(f.p);
         if (f.sprite){
           if (Math.abs(mat91.opacity - f.lastW) > 1e-6) f.base = mat91.opacity;
-          var tgtS91 = active91 ? 0.25 : 1;
+          var tgtS91 = active91 ? 0.18 : 1; /* .95: tag/bar ghost matches the body ghost (was 0.25 — still a solid-looking slab at the lens) */
           f.cur += (tgtS91 - f.cur) * step91;
           if (Math.abs(f.cur - tgtS91) <= 0.01) f.cur = tgtS91;
           var w91 = Math.min(f.cur, f.base);
@@ -39563,7 +39609,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         if (x > p.x - ex.hx - m && x < p.x + ex.hx + m && z > p.z - ex.hz - m && z < p.z + ex.hz + m &&
             y > p.y - p.sy / 2 - m && y < p.y + p.sy / 2 + m) return false;
       }
-      if (avatarBlocked57(x, y, z, 0.05)) return false; /* .57: a live avatar's body box is not free space */
+      /* .95: a character's body box IS free space for the lens — the guarantee pass must not walk the camera out of/behind a bot or player (it ghosts instead). */
       return true;
     }
     /* .53: third-person camera resolver — replaces the .46 clamp +
@@ -39624,7 +39670,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
           if (x58 > p58.x - ex58.hx - m58 && x58 < p58.x + ex58.hx + m58 && z58 > p58.z - ex58.hz - m58 && z58 < p58.z + ex58.hz + m58 &&
               y58 > p58.y - p58.sy / 2 - m58 && y58 < p58.y + p58.sy / 2 + m58) return false;
         }
-        if (avatarBlocked57(x58, y58, z58, 0.05)) return false;
+        /* .95: characters do not fail segClear58 either — a rescue lens across a bot/player is fine, the character ghosts; only walls mean across-the-wall. */
       }
       return true;
     }
