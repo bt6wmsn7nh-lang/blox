@@ -12,6 +12,37 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <script>
+      /* .97 boot guard: if a CDN script fails or the main script dies before
+         show() runs, force the login card instead of stranding on black. */
+      (function(){
+        try {
+          window.__bloxBooted = false;
+          var forced97 = false;
+          function forceAuth97(){
+            try {
+              if (window.__bloxBooted || forced97) return;
+              var auth = document.getElementById("view-auth");
+              if (!auth) return; /* DOM not parsed yet; the timeout retries */
+              forced97 = true;
+              var views = document.querySelectorAll(".view");
+              for (var i = 0; i < views.length; i++) views[i].classList.remove("active");
+              auth.classList.add("active");
+              var loading = document.getElementById("authLoading77");
+              if (loading) loading.hidden = true;
+              var card = document.getElementById("authCard77");
+              if (card){ card.hidden = false; card.style.display = ""; }
+              var play = document.getElementById("view-play");
+              if (play) play.classList.remove("active"); /* class-only: a late boot must still be able to enter play */
+              var err = document.getElementById("authErr");
+              if (err && !err.textContent) err.textContent = "Blox took too long to start \u2014 log in or play as a guest. If this keeps happening, reload the page.";
+            } catch (e) {}
+          }
+          setTimeout(forceAuth97, 6000);
+          window.addEventListener("error", function(){ if (!window.__bloxBooted) forceAuth97(); });
+        } catch (e) {}
+      })();
+    </script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -1466,7 +1497,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.96</p> <!-- .83 W1: version bump -->
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.97</p> <!-- .83 W1: version bump -->
         </div>
       </div>
     </section>
@@ -2476,7 +2507,7 @@
       <div id="notifyHost70"></div>
     </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.96</span></footer> <!-- .83 W1: version bump -->
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.97</span></footer> <!-- .83 W1: version bump -->
     </div>
 
     <!-- .85 W1: maintenance lock overlay — full-viewport, OUTSIDE #appShell (the shell is hidden for editor/play views, so an in-shell overlay would vanish in a game). Big centered panel taking most of the screen. Covers the top bar, side nav and every view; pointer-events on, so it blocks ALL clicks underneath. Shown/hidden by renderStatusBanners(); never shown to the owner or on the auth view. No `hidden` attribute here on purpose: the CSS defaults it to display:none and JS toggles style.display (see E1). -->
@@ -4015,7 +4046,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.96"; /* .83 W1: version bump */ /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
+    window.BLOX_VERSION = "2026-11-30.97"; /* .83 W1: version bump */ /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
        .49 Dad fixes (from the .47 live play-test): the staircase is unmissable now (red-carpet steps, handrail, runner rug, glowing newel, floating STAIRS sign), the laundry doorway is widened to 2.8 with the washer + dryer facing it, and the camera raises over furniture / fades occluders / only hides the avatar inside-the-head close instead of filling the screen with wall.
        .49 99 Nights fixes: bot rescues are paced (player finds a site first, or one bot rescue per day from day 2), rescued children's tags say HOME SAFE, holding E by a pine chops it down (with the chop prompt + progress), chop power respects axe/class again, owls are repelled by firelight, and the 99 Nights byline reads BLOX on the card and the detail page alike.
        .49 Blade Ball fixes (from the .48 live play-test): the block window is widened and a block pressed while the ball closes in stays live until it arrives (deflect verified end-to-end), the Block READY pill is a real clickable button on desktop, a player elimination no longer ends the round — in Solo Practice the round ends there and the eliminated player returns to the lobby instead of auto-starting the next round; the winner is named in chat + banner with +10 Coins to the winning player/team.
@@ -13836,6 +13867,7 @@
     /* ================= View switching ================= */
     var VIEWS = ["auth","home","game","avatar","shop","profile","friends","communities","forums","messages","studio","editor","play","modnotice","discover","games","events","trading","leaderboards","badges","creator","daily69","devmarket69","notify70","storefront84"];
     function show(view, keepToast70){
+      window.__bloxBooted = true; /* .97: boot guard stands down once any view shows */
       /* .70 D7: a toast belongs to the moment that raised it — navigating
          clears it (and cancels its timer) so a stale toast never greets the
          next page or the next account. Callers whose toast IS the message
@@ -52573,7 +52605,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
        One in-game day is 5 real minutes. The sun and moon cross the sky,
        the light follows them, rent is due every morning, and every 5 days
        you age up a life stage: Kid → Teen → Adult → Elder. */
-    var BB_SKY_DAY = new THREE.Color(0x87b5e0), BB_SKY_DUSK = new THREE.Color(0xd98a5e), BB_SKY_NIGHT = new THREE.Color(0x141c33), BB_SKY_TMP = new THREE.Color();
+    var BB_SKY_DAY = window.THREE ? new THREE.Color(0x87b5e0) : null, BB_SKY_DUSK = window.THREE ? new THREE.Color(0xd98a5e) : null, BB_SKY_NIGHT = window.THREE ? new THREE.Color(0x141c33) : null, BB_SKY_TMP = window.THREE ? new THREE.Color() : null; /* .97: never let a failed THREE CDN kill the whole script at load */
     function bloxClockText(){
       var c = BB ? BB.clock : 8, h = Math.floor(c), m = Math.floor((c - h) * 60);
       var ap = h >= 12 ? "PM" : "AM", h12 = h % 12; if (h12 === 0) h12 = 12;
@@ -52588,6 +52620,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       if (BB.moonMesh) BB.moonMesh.position.set(-sx, -sy + 10, -60);
       var day = Math.max(0, Math.min(1, (Math.sin(ang) + 0.25) / 0.9));
       var dusk = Math.max(0, 1 - Math.abs(Math.sin(ang)) * 2.4) * (Math.cos(ang) > -0.4 ? 1 : 0.35);
+      if (!BB_SKY_TMP){ if (!window.THREE) return; BB_SKY_DAY = new THREE.Color(0x87b5e0); BB_SKY_DUSK = new THREE.Color(0xd98a5e); BB_SKY_NIGHT = new THREE.Color(0x141c33); BB_SKY_TMP = new THREE.Color(); } /* .97 lazy-init */
       BB_SKY_TMP.copy(BB_SKY_NIGHT).lerp(BB_SKY_DAY, day).lerp(BB_SKY_DUSK, dusk * 0.55);
       if (P.scene.background && P.scene.background.isColor) P.scene.background.copy(BB_SKY_TMP);
       if (P.scene.fog) P.scene.fog.color.copy(BB_SKY_TMP);
