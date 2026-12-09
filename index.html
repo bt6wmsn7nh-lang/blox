@@ -1390,7 +1390,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.92</p> <!-- .83 W1: version bump -->
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.93</p> <!-- .83 W1: version bump -->
         </div>
       </div>
     </section>
@@ -2400,7 +2400,7 @@
       <div id="notifyHost70"></div>
     </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.92</span></footer> <!-- .83 W1: version bump -->
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.93</span></footer> <!-- .83 W1: version bump -->
     </div>
 
     <!-- .85 W1: maintenance lock overlay — full-viewport, OUTSIDE #appShell (the shell is hidden for editor/play views, so an in-shell overlay would vanish in a game). Big centered panel taking most of the screen. Covers the top bar, side nav and every view; pointer-events on, so it blocks ALL clicks underneath. Shown/hidden by renderStatusBanners(); never shown to the owner or on the auth view. No `hidden` attribute here on purpose: the CSS defaults it to display:none and JS toggles style.display (see E1). -->
@@ -3838,7 +3838,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.92"; /* .83 W1: version bump */ /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
+    window.BLOX_VERSION = "2026-11-30.93"; /* .83 W1: version bump */ /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
        .49 Dad fixes (from the .47 live play-test): the staircase is unmissable now (red-carpet steps, handrail, runner rug, glowing newel, floating STAIRS sign), the laundry doorway is widened to 2.8 with the washer + dryer facing it, and the camera raises over furniture / fades occluders / only hides the avatar inside-the-head close instead of filling the screen with wall.
        .49 99 Nights fixes: bot rescues are paced (player finds a site first, or one bot rescue per day from day 2), rescued children's tags say HOME SAFE, holding E by a pine chops it down (with the chop prompt + progress), chop power respects axe/class again, owls are repelled by firelight, and the 99 Nights byline reads BLOX on the card and the detail page alike.
        .49 Blade Ball fixes (from the .48 live play-test): the block window is widened and a block pressed while the ball closes in stays live until it arrives (deflect verified end-to-end), the Block READY pill is a real clickable button on desktop, a player elimination no longer ends the round — in Solo Practice the round ends there and the eliminated player returns to the lobby instead of auto-starting the next round; the winner is named in chat + banner with +10 Coins to the winning player/team.
@@ -39614,6 +39614,17 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       var hx = px, hy = py + 1.7, hz = pz;
       var cp = Math.cos(pitch);
       var baseY = Math.max(py + 1.6 + Math.sin(pitch) * cd, py + 1.2);
+      /* .93: effective view pitch = elevation of the lens above the lookAt
+         point (px, py+1.7, pz) — playLoop always lookAts the head, so a
+         lens above head height IS a look-down view, whatever P.pitch says.
+         cap93: a rescue candidate may never be steeper than the pitch the
+         player asked for (+0.03 tol). Raised/diag/steep rescues exceed it
+         by construction, so they stop winning when wedged; the level93
+         lens below replaces them (the .92 ghost fade makes a level lens
+         inside/behind a block readable instead of a wall-colour screen). */
+      function elev93(pt){ return Math.atan2(pt.y - hy, Math.hypot(pt.x - px, pt.z - pz)); }
+      var cap93 = Math.max(0, Math.min(0.6, pitch)) + 0.03;
+      function ok93(pt){ return elev93(pt) <= cap93; }
       function tryAt(yaw2, y2){
         var tx = px - Math.sin(yaw2) * cp * cd;
         var tz = pz - Math.cos(yaw2) * cp * cd;
@@ -39659,7 +39670,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       var overWon58 = false; /* .58: set true when the diagonal overhead is adopted — the steep fallback must never replace a good diagonal (topstep 2.26), only a short same-side march. */
       if (blocked58 && best.dist < 2.5){ /* .56: was 2.0 — a 2.09-stud swing was accepted as good, but at that distance the head is 0.47 of the frame height (0.68-0.95 of the width in portrait): the live "giant brown box". The head only drops to the 0.40 height bar at ~2.5 studs. (.58: + blocked58 — see P1.) */
         var raised = tag91(tryAt(yaw, baseY + 2.5), "raised", 0);
-        if (raised.dist > best.dist) best = raised;
+        if (ok93(raised) && raised.dist > best.dist) best = raised; /* .93: raised ray is steeper than user pitch — never adopt */
       }
       if (blocked58 && best.dist < 2.5){ /* .58: + blocked58 — see P1. */
         var swings = [0.6, -0.6, 1.2, -1.2];
@@ -39685,6 +39696,24 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
            adopted on any improvement — same yaw, no view flip.) */
         var level57 = tag91(tryAt(yaw, py + 1.6), "level", 0);
         if (level57.dist > best.dist) best = level57;
+      }
+      /* .93 LEVEL lens: blocked + close (< 2.5 delivered) and either very
+         short (< 1.5, giant-head/degenerate) or looking down at all
+         (elev > 0.02 rad) -> put the lens at HEAD height (py+1.7, or
+         lower when the player pitched up) on the camera yaw, at the
+         framing distance min(max(cd,0.7),2.5), even if that point is
+         inside/behind the blocking part or character. The .92 ghost
+         (0.15-0.18, DoubleSide inside) / .91 character fade make it
+         readable; the view is level (elev 0, or the player's own
+         negative pitch) instead of the old 43-84 deg top-down. A clear
+         level/base/swing shot that is already level and >= 1.5 is kept
+         (no need to enter geometry). Exempt from guarantee56 below. */
+      if (blocked58 && best.dist < 2.5 && (best.dist < 1.5 || elev93(best) > 0.02)){
+        var d93 = Math.min(Math.max(cd, 0.7), 2.5);
+        var y93 = py + 1.7 + Math.min(0, Math.sin(pitch)) * d93;
+        var lvl93 = { x: px - Math.sin(yaw) * d93, y: y93, z: pz - Math.cos(yaw) * d93,
+                      dist: Math.hypot(d93, y93 - hy), _k91: "level93", _o91: 0 };
+        if (lvl93.dist >= best.dist || elev93(best) > 0.02) best = lvl93;
       }      if (blocked58 && best.dist < 2.5){ /* .55: was 1.4, .56: 2.0 -> 2.5 — see the note on the raised trigger above. */
         /* steep overhead: almost straight up, a short offset toward
            the camera side so the view keeps its horizontal sense (W
@@ -39699,7 +39728,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
            ceiling (roof2 upstairs caps it at ~2.9), and the old code
            compared the claimed dist, then walked it down below best. */
         var overG56 = guarantee56(over);
-        if (overG56.dist > best.dist && overG56.dist >= 2.0 && segClear58(hx, hy, hz, overG56.x, overG56.y, overG56.z)){ best = overG56; overWon58 = true; /* .59 D1: a walked-down diagonal is only adopted at >= 2.0 (P11's 1.5 floor raised) — below that it is a close-up, not a diagonal (topstep yaw 5.76: straight diagonal walked down to 1.56, head 0.64 of frame at every cd; 5.50: 1.86). A sub-2.0 diagonal must not block the steep fallback. */ /* .58 P11: only a REAL diagonal counts — a lens that started inside a part (wallpress frontE: diagonal lens inside the main roof, guarantee walked it down to 0.46, lens inside the head box) must NOT block the steep fallback. */ } /* .58: + segClear58 — the lens must not sit across a wall from the head (live .57 landing: the diagonal lens ended up outside the house behind the back wall, the avatar visible only through the faded wall, surfEff 0.78, direct 0). */
+        if (ok93(overG56) && overG56.dist > best.dist && overG56.dist >= 2.0 && segClear58(hx, hy, hz, overG56.x, overG56.y, overG56.z)){ best = overG56; /* .93 */ overWon58 = true; /* .59 D1: a walked-down diagonal is only adopted at >= 2.0 (P11's 1.5 floor raised) — below that it is a close-up, not a diagonal (topstep yaw 5.76: straight diagonal walked down to 1.56, head 0.64 of frame at every cd; 5.50: 1.86). A sub-2.0 diagonal must not block the steep fallback. */ /* .58 P11: only a REAL diagonal counts — a lens that started inside a part (wallpress frontE: diagonal lens inside the main roof, guarantee walked it down to 0.46, lens inside the head box) must NOT block the steep fallback. */ } /* .58: + segClear58 — the lens must not sit across a wall from the head (live .57 landing: the diagonal lens ended up outside the house behind the back wall, the avatar visible only through the faded wall, surfEff 0.78, direct 0). */
       }
       if (blocked58 && best.dist < 2.5 && !overWon58 && (best.dist < 1.5 || (best.y - hy) < 0.2 || (best.y - hy) / best.dist > 0.7)){ /* .60 G60: SWUNG diagonals — D2 runs exactly when the P10 steep below would fire (the incumbent is actually bad: < 1.5, flat, or elevation ratio > 0.7), so the swung diagonal gets a chance to beat the steep BEFORE the top-down fallback. The .59 v5 gate (straight diagonal walked down < 2.0 with its segment still clear) never fired at the landing north yaws: there the straight diagonal's lens sits FREE outside the house (dist 2.76) but its SEGMENT crosses the back wall (seg false) — so D2 never ran, the steep fired at every cd, and scroll-out did nothing (L1 yaw 0: camera byte-identical [15.4,10.3,-29.2] from cd 0.7 to 12.7 — the live .59 failure). A swung diagonal at yaw +/-1.2 DOES clear there (2.76, seg true). The gate is the P10 test itself, so D2 can only pre-empt the steep, never replace a good shot: step7/topstep yaw 0 (best 2.09, ratio 0.31) and L2 yaw 0 (best 2.09, ratio 0.31) never trigger it. At the NE corner no swung diagonal clears (all seg false), so the corner steep is untouched. At L3 yaw 0 (0.5 off the back wall) the best clear swung diagonal is 1.66 < 2.0, so the steep stays there too — documented residual. */
         /* .60 G60b: the steep the P10 below would fire, walked down — D2 must not pre-empt a steep that lands CLOSE (pitch bathroom yaw 0 pitch -0.9: the steep walks down under the second roof to 2.02, region 0.569, avatar 13.7% of frame — a good shot; the 2.76 diagonal there is smaller, region 0.444). Adopt the swung diagonal only when it gets the camera CLOSER than the steep would (closer = bigger avatar), or when the steep is jammed below 2.0 (a sub-2.0 top-down is a giant head) or would not fire at all. At the landing the steep lands at 3.32, so the 2.76 diagonal still wins. */
@@ -39714,7 +39743,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
           var over59 = { x: px - Math.sin(y59) * 2.0, y: py + 3.6, z: pz - Math.cos(y59) * 2.0, dist: Math.hypot(1.9, 2.0), _k91: "diag43", _o91: swings59[s59] };
           var overG59 = guarantee56(over59);
           var fl63 = (swings59[s59] === 1.5 || swings59[s59] === -1.5) ? 2.0 : floor61; /* .63 G63a: a WIDE swing must deliver a FULL diagonal (>= 2.0, the .59/.60 floor) -- a walked-down wide diagonal at 1.66-1.86 (L3 yaw 5.5, L4p yaw 4.97) must not pre-empt the 60-deg family, which reaches 2.36 there with a smaller head (0.44 vs 0.61 / 0.40 vs 0.50). The near swings keep floor61 (1.6 for a far steep): L3 yaw 0 keeps its 1.66, and the bathroom guard is untouched -- its wide swings are 2.76, blocked by the G60b guard (2.76 > 2.02 x 1.15) exactly like its near ones. */
-          if (overG59.dist > best.dist && overG59.dist >= fl63 && segClear58(hx, hy, hz, overG59.x, overG59.y, overG59.z) && (!steepFires60 || overG60s.dist < 2.0 || overG59.dist <= overG60s.dist * (overG59.dist >= 2.0 ? 1.15 : 1.0))){ best = overG59; overWon58 = true; }
+          if (ok93(overG59) && overG59.dist > best.dist && overG59.dist >= fl63 /* .93 */ && segClear58(hx, hy, hz, overG59.x, overG59.y, overG59.z) && (!steepFires60 || overG60s.dist < 2.0 || overG59.dist <= overG60s.dist * (overG59.dist >= 2.0 ? 1.15 : 1.0))){ best = overG59; overWon58 = true; }
         }
         /* .61 G61c: WALK-IN diagonal -- only when no swung diagonal adopted above. A swung lens can sit FREE outside the house (north/east of the landing walls) with its segment crossing the wall: guarantee56 never walks a free lens in, so D2 sees only seg-false 2.76s and the steep fires. Walk that lens toward the head in 0.15 steps and take the farthest point that is free AND whose segment clears (dist >= floor61, same steep guard). At the landing it fires nowhere: the in-room portion of any wall-crossing ray there is < 1.0 (the wall sits ~0.5 off the head), so no walk-in point >= floor61 can ever have a clear segment. It exists for door-gap rays elsewhere. Skipped for any swing whose guaranteed point already clears -- walking a seg-clear diagonal in would let the walk game the G60b distance guard (the bathroom 2.76 would walk down to 2.32 and pre-empt its guarded 2.02 steep). The corner stays steep: its walk-in ray stays across a wall at every dist >= floor61, so segClear never passes there. Runs only in the wedged D2 block, never in open play. */
         if (!overWon58){
@@ -39726,7 +39755,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
             var dx61 = overG61.x - hx, dy61 = overG61.y - hy, dz61 = overG61.z - hz, d61 = overG61.dist;
             for (var f61 = d61 - 0.15; f61 >= floor61; f61 -= 0.15){
               var w61 = { x: hx + dx61 * f61 / d61, y: hy + dy61 * f61 / d61, z: hz + dz61 * f61 / d61, dist: f61, _k91: "walk43", _o91: swings59[s61] };
-              if (w61.dist > best.dist && camFree53(w61.x, w61.y, w61.z) && segClear58(hx, hy, hz, w61.x, w61.y, w61.z) && (!steepFires60 || overG60s.dist < 2.0 || w61.dist <= overG60s.dist * (w61.dist >= 2.0 ? 1.15 : 1.0))){ best = w61; overWon58 = true; break; }
+              if (ok93(w61) && w61.dist > best.dist && camFree53(w61.x, w61.y, w61.z) /* .93 */ && segClear58(hx, hy, hz, w61.x, w61.y, w61.z) && (!steepFires60 || overG60s.dist < 2.0 || w61.dist <= overG60s.dist * (w61.dist >= 2.0 ? 1.15 : 1.0))){ best = w61; overWon58 = true; break; }
             }
           }
         }
@@ -39736,7 +39765,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
             var y61d = yaw + swings59[s61d];
             var over61d = { x: px - Math.sin(y61d) * 1.4, y: py + 4.12, z: pz - Math.cos(y61d) * 1.4, dist: Math.hypot(2.42, 1.4), _k91: "diag60", _o91: swings59[s61d] };
             var overG61d = guarantee56(over61d);
-            if (overG61d.dist > best.dist && overG61d.dist >= 1.85 && segClear58(hx, hy, hz, overG61d.x, overG61d.y, overG61d.z) && (!steepFires60 || overG60s.dist < 2.0 || overG61d.dist <= overG60s.dist)){ best = overG61d; overWon58 = true; }
+            if (ok93(overG61d) && overG61d.dist > best.dist && overG61d.dist >= 1.85 /* .93 */ && segClear58(hx, hy, hz, overG61d.x, overG61d.y, overG61d.z) && (!steepFires60 || overG60s.dist < 2.0 || overG61d.dist <= overG60s.dist)){ best = overG61d; overWon58 = true; }
           }
         }
       }
@@ -39744,7 +39773,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         var ox58 = px - Math.sin(yaw) * 0.35, oz58 = pz - Math.cos(yaw) * 0.35;
         var over58 = { x: ox58, y: py + 5.0, z: oz58, dist: Math.hypot(3.3, 0.35), _k91: "steep", _o91: 0 };
         var overG58 = guarantee56(over58);
-        if (overG58.dist > best.dist && segClear58(hx, hy, hz, overG58.x, overG58.y, overG58.z)) best = overG58;
+        if (ok93(overG58) && overG58.dist > best.dist && segClear58(hx, hy, hz, overG58.x, overG58.y, overG58.z)) best = overG58; /* .93 */
       }
       /* .84 B3: cd-scaled zoom diagonals — while wedged, every fallback above is cd-independent (fixed 2.76 diagonal / 3.32 steep), so O does nothing and I does nothing: the lens sits at ~2.7 no matter what cd the player asked for (live .83 HUSH-south wedge). When the delivered distance falls well short of the request (blocked58, best << cd, cd > 2.76), try a diagonal whose offset SCALES with cd, steep first (60 deg clears a 5-tall wall 2 studs out: tan 60 = 1.73, so the ray passes over the wall instead of walking down to its face), then the 43 deg family. Straight yaw first, then the same swings the D2 loop uses (never a flip: <= 1.5 rad). Adopt only a CLEAR win (dist > best + 1 and >= 3.5) so a good walked-down steep (the .59 bathroom 2.02) is never replaced by a marginal diagonal. Every candidate is validated by guarantee56 (lens never inside geometry) + segClear58. */
       if (blocked58 && best.dist < cd - 1.0 && cd > 2.76){
@@ -39756,7 +39785,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
             var y84 = yaw + swings84[s84];
             var over84 = { x: px - Math.sin(y84) * elev84[e84][0] * cd, y: py + 1.7 + elev84[e84][1] * cd, z: pz - Math.cos(y84) * elev84[e84][0] * cd, dist: cd, _k91: e84 === 0 ? "cd60" : "cd43", _o91: swings84[s84] };
             var overG84 = guarantee56(over84);
-            if (overG84.dist > best.dist + 1.0 && overG84.dist >= 3.5 && segClear58(hx, hy, hz, overG84.x, overG84.y, overG84.z)){ best = overG84; overWon58 = true; won84 = true; break; }
+            if (ok93(overG84) && overG84.dist > best.dist + 1.0 && overG84.dist >= 3.5 /* .93 */ && segClear58(hx, hy, hz, overG84.x, overG84.y, overG84.z)){ best = overG84; overWon58 = true; won84 = true; break; }
           }
         }
       }
@@ -39766,7 +39795,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
          segment, so it finds the free side even when the lens started
          across a wall from the head.) (.56: now guarantee56, defined
          above — the same walk, shared with the overhead validation.) */
-      best = guarantee56(best);
+      if (best._k91 !== "level93") best = guarantee56(best); /* .93: level lens may sit inside the ghosted block by design */
       /* .91: incumbent hysteresis — the spinning fix. The winner above is
          picked by threshold comparisons among discrete candidates, so near
          a threshold tiny player movement alternated the winner between
@@ -39795,6 +39824,14 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         return pt;
       }
       function evalInc91(inc){
+        if (inc.k === "raised" || inc.k === "diag" || inc.k === "diag43" || inc.k === "walk43" ||
+            inc.k === "diag60" || inc.k === "steep" || inc.k === "cd60" || inc.k === "cd43") return null; /* .93: overhead incumbent is never re-adopted */
+        if (inc.k === "level93"){
+          var d93i = Math.min(Math.max(cd, 0.7), 2.5);
+          var y93i = py + 1.7 + Math.min(0, Math.sin(pitch)) * d93i;
+          return { x: px - Math.sin(yaw) * d93i, y: y93i, z: pz - Math.cos(yaw) * d93i,
+                   dist: Math.hypot(d93i, y93i - hy), _k91: "level93", _o91: 0 };
+        }
         var off91 = inc.o || 0, y91 = yaw + off91, raw91 = null, seg91 = true;
         if (inc.k === "base"){ raw91 = tryAt(yaw, baseY); seg91 = false; }
         else if (inc.k === "raised"){ raw91 = tryAt(yaw, baseY + 2.5); seg91 = false; }
@@ -39831,6 +39868,8 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       if (Math.hypot(px - inc91.px, py - inc91.py, pz - inc91.pz) > 6 || Math.abs(cd - inc91.cd) > 3)
         return adopt91(best); /* teleport/respawn or drastic zoom change: no hysteresis */
       if (best._k91 === inc91.k && (best._o91 || 0) === inc91.o) return adopt91(best);
+      if (best._k91 === "level93" && inc91.k !== "level93") return adopt91(best); /* .93: level lens wins immediately over any incumbent */
+      if (inc91.k === "level93" && best._k91 !== "level93" && best.dist >= 2.5) return adopt91(best); /* .93: a clear >=2.5 shot beats the inside-geometry level lens */
       var incPt91 = evalInc91(inc91);
       if (!incPt91) return adopt91(best); /* incumbent blocked/invalid: immediate fallback */
       if (best.dist > incPt91.dist + 0.35) return adopt91(best);
