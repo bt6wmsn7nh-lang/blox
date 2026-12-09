@@ -718,6 +718,7 @@
       .pm-stats .st b{ display:block; font-size:1.02rem; }
       .pm-stats .st span{ font-size:.7rem; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; }
       .pause-card .btn{ width:100%; margin-top:.45rem; }
+      .pause-card .pm-key94{ opacity:.78; font-weight:800; } /* .94: pause-menu key hint (Esc/R/L) */
       .win-banner{ position:absolute; top:16%; left:50%; transform:translateX(-50%); z-index:7; background:var(--surface); border:2px solid var(--gold); color:var(--ink); border-radius:16px; padding:1rem 1.5rem; text-align:center; box-shadow:var(--shadow); width:min(360px,90vw); }
       .win-banner .big{ font-size:1.3rem; font-weight:900; }
       .win-banner p{ color:var(--muted); margin:.35rem 0 .8rem; }
@@ -1390,7 +1391,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.93</p> <!-- .83 W1: version bump -->
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.94</p> <!-- .83 W1: version bump -->
         </div>
       </div>
     </section>
@@ -1468,7 +1469,7 @@
             <h1>Hey, <span id="greetName">friend</span> 👋 — Jump into a game</h1>
             <p>21 games to play, and a studio to build your own.</p>
           </div>
-          <div id="installWrap74" style="margin:.2rem 0 1rem;display:flex;gap:1.2rem;align-items:flex-start;flex-wrap:wrap"><div style="display:flex;flex-direction:column;gap:.5rem;align-items:flex-start"><h2 style="margin:0;font-size:1.1rem">💻 Get Blox on PC — Blox Launcher</h2><p class="prof-note" style="margin:0">Download the Blox Launcher to install Blox on your computer. Blox downloads inside the launcher, and you open it from there.</p><!-- .88 W0: the launcher zip IS hosted on Google Drive (v2.5.0, same public link since Dec 5), so #btnLauncher85 is a real download link. target="_blank" is required: the 136 MB zip makes Drive answer the first click with its virus-scan warning page, and a new tab keeps Blox open while the user clicks "Download anyway". --><a class="btn btn-blue sm" id="btnLauncher85" href="https://drive.google.com/uc?id=1zJBCe5Fk0W-UaKSzE06ipGrGUQJcoqTN&export=download" target="_blank" rel="noopener">⬇️ Download Blox Launcher</a></div></div>
+          <div id="installWrap74" style="margin:.2rem 0 1rem;display:flex;gap:1.2rem;align-items:flex-start;flex-wrap:wrap"><div style="display:flex;flex-direction:column;gap:.5rem;align-items:flex-start"><h2 style="margin:0;font-size:1.1rem">💻 Get Blox on PC — Blox Launcher</h2><p class="prof-note" style="margin:0">Download the Blox Launcher to install Blox on your computer. Blox downloads inside the launcher, and you open it from there.</p><!-- .94: #btnLauncher85 links straight to Drive's usercontent download host with confirm=t, which replies with an attachment (blox-launcher.zip), so pressing it starts the download right away — no Drive preview or warning page and no extra click. No new-tab target: an attachment does not navigate away from Blox, and a blank tab would be left behind. No download attribute: browsers ignore it on cross-origin links, and Drive already sends the filename. --><a class="btn btn-blue sm" id="btnLauncher85" href="https://drive.usercontent.google.com/download?id=1zJBCe5Fk0W-UaKSzE06ipGrGUQJcoqTN&export=download&confirm=t">⬇️ Download Blox Launcher</a></div></div>
 
           
           <div class="play-online" id="playOnlineWrap" hidden>
@@ -2400,7 +2401,7 @@
       <div id="notifyHost70"></div>
     </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.93</span></footer> <!-- .83 W1: version bump -->
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.94</span></footer> <!-- .83 W1: version bump -->
     </div>
 
     <!-- .85 W1: maintenance lock overlay — full-viewport, OUTSIDE #appShell (the shell is hidden for editor/play views, so an in-shell overlay would vanish in a game). Big centered panel taking most of the screen. Covers the top bar, side nav and every view; pointer-events on, so it blocks ALL clicks underneath. Shown/hidden by renderStatusBanners(); never shown to the owner or on the auth view. No `hidden` attribute here on purpose: the CSS defaults it to display:none and JS toggles style.display (see E1). -->
@@ -3157,9 +3158,9 @@
               <div class="pm-players-label">Players here — tap a name for their profile</div>
               <div class="pm-players-row" id="pmPlayers"></div>
             </div>
-            <button class="btn btn-green" id="btnContinue" type="button">Continue</button>
-            <button class="btn" id="btnRespawn" type="button">Respawn</button>
-            <button class="btn btn-red" id="btnLeave" type="button">Leave Game</button>
+            <button class="btn btn-green" id="btnContinue" type="button" aria-keyshortcuts="Escape">Continue <span class="pm-key94">Esc</span></button>
+            <button class="btn" id="btnRespawn" type="button" aria-keyshortcuts="r">Respawn <span class="pm-key94">R</span></button>
+            <button class="btn btn-red" id="btnLeave" type="button" aria-keyshortcuts="l">Leave Game <span class="pm-key94">L</span></button>
           </div>
         </div>
       </div>
@@ -3838,7 +3839,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.93"; /* .83 W1: version bump */ /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
+    window.BLOX_VERSION = "2026-11-30.94"; /* .83 W1: version bump */ /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
        .49 Dad fixes (from the .47 live play-test): the staircase is unmissable now (red-carpet steps, handrail, runner rug, glowing newel, floating STAIRS sign), the laundry doorway is widened to 2.8 with the washer + dryer facing it, and the camera raises over furniture / fades occluders / only hides the avatar inside-the-head close instead of filling the screen with wall.
        .49 99 Nights fixes: bot rescues are paced (player finds a site first, or one bot rescue per day from day 2), rescued children's tags say HOME SAFE, holding E by a pine chops it down (with the chop prompt + progress), chop power respects axe/class again, owls are repelled by firelight, and the 99 Nights byline reads BLOX on the card and the detail page alike.
        .49 Blade Ball fixes (from the .48 live play-test): the block window is widened and a block pressed while the ball closes in stays live until it arrives (deflect verified end-to-end), the Block READY pill is a real clickable button on desktop, a player elimination no longer ends the round — in Solo Practice the round ends there and the eliminated player returns to the lobby instead of auto-starting the next round; the winner is named in chat + banner with +10 Coins to the winning player/team.
@@ -18393,7 +18394,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       var sb = $("btnInstall74");
       if (sb) sb.addEventListener("click", promptInstall74);
     })();
-    /* .88 W0: the launcher zip IS hosted on Google Drive (v2.5.0, same public link since Dec 5), so #btnLauncher85 is a real download link (see the comment next to #btnLauncher85 in the HTML). The honest-toast handler that used to sit here is deleted — the link needs no JS. */
+    /* .94: #btnLauncher85 is a plain link to Drive's usercontent download host (confirm=t), which serves the launcher zip as an attachment, so one press starts the download — the link needs no JS (see the comment next to #btnLauncher85 in the HTML). */
     registerSW74();
     syncInstall74();
     /* .75 cross-browser install/download. The .74 PWA block above is
@@ -35957,6 +35958,22 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       keys[e.code] = true;
       if (!P && E && e.code === "KeyR"){ setEdMode("rotate"); }
       if (!P) return;
+      /* .94: pause-menu keys (Jeffery Dec 9) — R respawns, L leaves,
+         Esc (below) resumes. Paused only, never while typing (guard
+         above), no repeat/modifier chords (Ctrl/Cmd+R/L stay browser
+         shortcuts; Shift+R/L still work via e.code), and return so
+         the R press that resumes can never fall through into the
+         unpaused reload/limp branch below. keys[] is cleared so
+         neither key sticks true after resume/leave. Exact button
+         behaviour: Respawn = doRespawn() then togglePause(false),
+         Leave = leavePlay(). */
+      if (P.paused && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && (e.code === "KeyR" || e.code === "KeyL")){
+        e.preventDefault();
+        keys[e.code] = false;
+        if (e.code === "KeyR"){ doRespawn(); togglePause(false); }
+        else leavePlay();
+        return;
+      }
       /* .76: I zooms the camera in, O zooms it out (zoomStep76 mirrors
          the scroll wheel: 1.2 studs per press, 0.6 close stop, 0-12
          range, never a flip). Repeats are NOT gated, so holding the
@@ -35969,11 +35986,12 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       if (e.code === "Period" && !e.repeat && !P.paused) toggleEmoteWheel32();
       if (e.code === "Escape"){
         e.preventDefault();
+        if (e.repeat) return; /* .94: holding Esc must not flap the pause menu open/closed — press again to resume */
         if (P.pizza && typeof PZ !== "undefined" && PZ && PZ.panelOpen && typeof closePizzaPanel === "function"){ closePizzaPanel(); return; }
         if (P.ragdoll && P.ragdoll.panelOpen && typeof ragdollCloseShrine82 === "function"){ ragdollCloseShrine82(); return; }
-        togglePause(!P.paused);
+        togglePause(!P.paused); return; /* .94: Esc again resumes; return so nothing below re-reads the flipped P.paused */
       }
-      if (e.code === "KeyR" && !P.paused){
+      if (e.code === "KeyR" && !P.paused && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey){ /* .94: a held menu-R must not spill into reload/limp after it resumes; Ctrl/Cmd+R stays the browser reload */
         if (P.arena) startReload();
         else if (P.mm && P.mm.role === "sheriff") mmStartReload();
         else if (P.rivals) rivalsStartReload();
