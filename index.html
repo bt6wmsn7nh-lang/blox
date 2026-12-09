@@ -1390,7 +1390,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.91</p> <!-- .83 W1: version bump -->
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.92</p> <!-- .83 W1: version bump -->
         </div>
       </div>
     </section>
@@ -2400,7 +2400,7 @@
       <div id="notifyHost70"></div>
     </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.91</span></footer> <!-- .83 W1: version bump -->
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.92</span></footer> <!-- .83 W1: version bump -->
     </div>
 
     <!-- .85 W1: maintenance lock overlay — full-viewport, OUTSIDE #appShell (the shell is hidden for editor/play views, so an in-shell overlay would vanish in a game). Big centered panel taking most of the screen. Covers the top bar, side nav and every view; pointer-events on, so it blocks ALL clicks underneath. Shown/hidden by renderStatusBanners(); never shown to the owner or on the auth view. No `hidden` attribute here on purpose: the CSS defaults it to display:none and JS toggles style.display (see E1). -->
@@ -2502,7 +2502,7 @@
             </div>
             <div id="edTab-scripts" hidden>
               <h3>Code — make a full game</h3>
-              <p class="sel-empty" style="margin:0 0 .5rem">Type real code for your game. It runs when you press <b>▶ Test</b> and when anyone plays your published game. Name parts in the Selected part panel, then use those names in code.</p>
+              <p class="sel-empty" style="margin:0 0 .5rem">Type real code for your game — code can build the map, the buttons, everything! It runs when you press <b>▶ Test</b> and when anyone plays your published game. Try a <b>Full Game</b> example below, or name parts in the Selected part panel and use those names in code.</p>
               <p class="sel-empty" id="code90Note" hidden style="margin:0 0 .5rem"></p>
               <div style="display:flex;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel2)">
                 <pre id="code90Lines" aria-hidden="true" style="margin:0;padding:.6rem .35rem;text-align:right;font:12px/1.45 ui-monospace,Menlo,Consolas,monospace;color:var(--muted);background:var(--panel);overflow:hidden;min-width:2.2rem;user-select:none">1</pre>
@@ -2523,6 +2523,9 @@
                   <option value="greeter">Chat Greeter</option>
                   <option value="lava">Lava Rising</option>
                   <option value="race">Checkpoint Race</option>
+                  <option value="codeobby">Full Game: Code Obby</option>
+                  <option value="clickertycoon">Full Game: Clicker Tycoon</option>
+                  <option value="pvparena">Full Game: PvP Arena</option>
                 </select>
                 <button class="btn btn-blue sm" id="code90Insert" type="button">Use example</button>
               </div>
@@ -2530,22 +2533,46 @@
               <details style="margin:0 0 .6rem">
                 <summary style="cursor:pointer;font-weight:600">📖 Code help — everything Blox can do</summary>
                 <div class="sel-empty" style="margin:.4rem 0 0;line-height:1.7">
+                  <b>🏁 Start, events and chat</b><br>
                   <code>Blox.onStart(fn)</code> — run once when the game starts.<br>
                   <code>Blox.onTick(fn)</code> — run every frame; fn gets <code>dt</code> (seconds).<br>
                   <code>Blox.onTouch("name", fn)</code> — run when the player touches that part (a part name, or a type like "finish").<br>
                   <code>Blox.onChat(fn)</code> — run when the player sends a chat message; fn gets the text.<br>
+                  <code>Blox.onRespawn(fn)</code> — run when the player respawns.<br>
+                  <code>Blox.keyDown("e")</code> — true while that key is held. Check it inside <code>onTick</code>. Keys: <code>w a s d e space shift</code> and the arrow keys.<br>
                   <code>Blox.message("hi")</code> — show a chat message. <code>Blox.toast("hi")</code> — pop-up message.<br>
-                  <code>Blox.spawnPart({type:"block", x:0, y:3, z:0, sx:4, sy:1, sz:4, color:"#3f9e4d", name:"lift"})</code> — make a part; gives back a handle.<br>
-                  Handle: <code>h.move(x,y,z)</code>, <code>h.setColor("#e5484d")</code>, <code>h.remove()</code>, <code>h.pos()</code>.<br>
-                  <code>Blox.part("door1")</code> — handle for a part you placed and named (or null).<br>
+                  <b>🧱 Build the whole map from code</b><br>
+                  <code>Blox.clearMap()</code> — clear the map for this play, so your code can build a fresh one. Your saved Studio parts are still there when you leave.<br>
+                  <code>Blox.spawnPart({type:"block", x:0, y:3, z:0, sx:4, sy:1, sz:4, color:"#3f9e4d", name:"lift"})</code> — make a part; gives back a handle. Extra choices: <code>material</code> ("plastic", "metal", "smooth", "neon", "glass" or "wood"), <code>transparency</code> (0 solid – 1 invisible), <code>anchored</code>, <code>rot</code> (turn in degrees), <code>canCollide:false</code> (walk through it).<br>
+                  Part types: <code>block, wall, ball, pillar, wedge, cylinder, sphere, torus, coin, lava, bounce, checkpoint, spawn, finish</code>. Code coins are decorations only — they never pay Coins. If you set <code>canCollide:false</code> on lava, a checkpoint or the finish, it becomes decoration too and stops triggering.<br>
+                  Handle: <code>h.move(x,y,z)</code>, <code>h.setColor("#e5484d")</code>, <code>h.resize(sx,sy,sz)</code>, <code>h.setTransparency(0.5)</code>, <code>h.setMaterial(name)</code>, <code>h.setCollide(true)</code>, <code>h.rotate(deg)</code>, <code>h.remove()</code>, <code>h.pos()</code>, <code>h.size()</code>.<br>
+                  <code>Blox.part("door1")</code> — handle for a part you placed and named (or null). <code>Blox.partCount()</code> — how many parts there are.<br>
+                  <code>Blox.setSpawn(x,y,z)</code> — where players start. <code>Blox.setCheckpoint(x,y,z)</code> — where they respawn next.<br>
                   <code>Blox.playerPos()</code> — {x, y, z}. <code>Blox.teleport(x,y,z)</code> — move the player.<br>
                   <code>Blox.setSpeed(1.5)</code> — walk speed ×0.5–2. <code>Blox.setJump(1.5)</code> — jump power ×0.5–2.<br>
                   <code>Blox.respawn()</code> — back to spawn.<br>
+                  <b>🖥️ Make your own buttons and labels</b><br>
+                  <code>Blox.ui.label({text:"Score: 0", x:50, y:6, w:520, h:44, size:22, bg:"#23252b", textColor:"#ffffff"})</code> — words that float on the game view.<br>
+                  <code>Blox.ui.button({text:"Click me!", x:50, y:60, w:320, h:90, size:26, bg:"#f5b301", textColor:"#23252b", onClick:fn})</code> — a button players can tap; fn runs when tapped.<br>
+                  <code>Blox.ui.panel({x:50, y:50, w:520, h:320, bg:"#23252b"})</code> — a box behind your labels and buttons. Put <code>inside:panelHandle</code> on a label or button and it moves and hides with the panel.<br>
+                  <code>Blox.ui.popup({title:"You win!", text:"Great job!", button:"OK", onClick:fn})</code> — a pop-up card with one button.<br>
+                  x and y are percents and point at the middle of the box: 50, 50 is the middle of the game view, 50, 6 is near the top. w and h are pixels — how wide and tall the box is.<br>
+                  UI handle: <code>h.setText("Score: 10")</code>, <code>h.setPos(x,y)</code>, <code>h.show()</code>, <code>h.hide()</code>, <code>h.remove()</code>.<br>
+                  <b>🌤️ Sky, sound and bots</b><br>
+                  <code>Blox.setSky("#87ceeb")</code> — sky color. <code>Blox.setFog("#cfe8ff", 60, 220)</code> — fog color, where it starts, where it gets thick. <code>Blox.setLighting(1)</code> — brightness from 0.2 (dim) to 1.5 (brightest).<br>
+                  <code>Blox.sound("coin")</code> — play a sound. Choices: <code>coin, jump, win, lose, click, pop</code>.<br>
+                  <code>Blox.spawnBot({name:"Guide", x:3, y:1.5, z:-3})</code> — add a bot (max 12 bots in a game). y is where its feet are, so set it to the floor height. Handle has <code>say("hi")</code>, <code>moveTo(x,z)</code>, <code>remove()</code>.<br>
+                  <code>Blox.bots()</code> — how many bots. <code>Blox.botSay("hi")</code> — a bot says it (bots don't spam).<br>
+                  <b>⚔️ PvP fighting</b><br>
+                  <code>Blox.setPvP(true)</code> — turn fighting on, so players can hurt each other. Off again with <code>Blox.setPvP(false)</code>. <code>Blox.isPvP()</code> — is fighting on?<br>
+                  <code>Blox.health()</code> — your health now (0–100). <code>Blox.setHealth(100)</code> — set it. <code>Blox.heal(25)</code> — add health back. setHealth and heal only work while PvP is on.<br>
+                  <code>Blox.onDamage(fn)</code> — run when you get hurt; fn gets info with <code>info.amount</code> and <code>info.attacker</code>. <code>Blox.onDeath(fn)</code> — run when you are knocked out. <code>Blox.onKill(fn)</code> — run when you knock someone out; <code>info.victim</code> is who it was.<br>
+                  <b>🪙 Coins, winning and timers</b><br>
                   <code>Blox.giveCoins(5)</code> — pay Coins (published games only, max 50 per play).<br>
                   <code>Blox.win()</code> — the player beat your game (+10 Coins, first time only).<br>
                   <code>Blox.time()</code> — seconds since start. <code>Blox.random(1, 10)</code> — random number.<br>
                   <code>Blox.after(3, fn)</code> — run fn in 3 seconds. <code>Blox.every(2, fn)</code> — run fn every 2 seconds.<br>
-                  <code>Blox.bots()</code> — how many bots. <code>Blox.botSay("hi")</code> — a bot says it (bots don't spam).<br>
+                  <b>Honest limits:</b> max 500 parts and 60 buttons/labels, and code can be 30,000 characters. Use var, functions and loops — no class or async. Pretend money in your code (like Clicker Tycoon cash) is just a number on the screen; real Coins only come from <code>giveCoins</code> (max 50, published games only) and <code>win</code>. Your code runs fresh on each player's screen, so parts and buttons your code makes are not sent to other players — each visitor builds their own copy. PvP hits are reported by each player's game with no server checking, so a cheater could lie — battle friends you trust. Game buttons can never fake a login, and Blox menus (chat, leave, settings) always stay on top of your buttons.<br>
                   <b>Staying safe:</b> code can only use the Blox list above — it can't touch accounts, Coins (past the 50 cap), or other games. If code breaks, Blox turns the broken part off and the game keeps running. Test your code before you publish!
                 </div>
               </details>
@@ -3811,7 +3838,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.91"; /* .83 W1: version bump */ /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
+    window.BLOX_VERSION = "2026-11-30.92"; /* .83 W1: version bump */ /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
        .49 Dad fixes (from the .47 live play-test): the staircase is unmissable now (red-carpet steps, handrail, runner rug, glowing newel, floating STAIRS sign), the laundry doorway is widened to 2.8 with the washer + dryer facing it, and the camera raises over furniture / fades occluders / only hides the avatar inside-the-head close instead of filling the screen with wall.
        .49 99 Nights fixes: bot rescues are paced (player finds a site first, or one bot rescue per day from day 2), rescued children's tags say HOME SAFE, holding E by a pine chops it down (with the chop prompt + progress), chop power respects axe/class again, owls are repelled by firelight, and the 99 Nights byline reads BLOX on the card and the detail page alike.
        .49 Blade Ball fixes (from the .48 live play-test): the block window is widened and a block pressed while the ball closes in stays live until it arrives (deflect verified end-to-end), the Block READY pill is a real clickable button on desktop, a player elimination no longer ends the round — in Solo Practice the round ends there and the eliminated player returns to the lobby instead of auto-starting the next round; the winner is named in chat + banner with +10 Coins to the winning player/team.
@@ -13245,6 +13272,7 @@
       if (!Array.isArray(p.editors)) p.editors = []; /* .78 §9: uids the owner has granted edit access (place editors) — owner-managed on the game page */
       if (p.difficulty78 !== "easy" && p.difficulty78 !== "hard") p.difficulty78 = "normal"; /* .78 §7B: owner difficulty — easy / normal / hard (wandering bots move slower or faster) */
       if (p.chat78 !== "off") p.chat78 = "on"; /* .78 §7B: owner chat switch — on / off for this game */
+      if (typeof p.pvp92 !== "boolean") p.pvp92 = false; /* .92 W5: owner PvP opt-in — default OFF, only true when the creator turns it on */
       if (typeof p.price !== "number" || !isFinite(p.price) || p.price < 0) p.price = 0; else p.price = Math.floor(Math.min(1000000, p.price)); /* .50: Coin price to play, 0 = free */
       if (typeof p.rbxlImported52 !== "boolean") p.rbxlImported52 = false; /* .52: a place that holds .rbxl-imported parts keeps the 5,000-part cap */
       if (typeof p.rbxlLighting54 !== "object" || p.rbxlLighting54 === null) p.rbxlLighting54 = null; /* .54: lighting preset imported from a .rbxl (sky/fog/ambient — stored, not applied: Blox has no place lighting settings) */
@@ -13279,6 +13307,7 @@
         howto: p.howto || "", trailer78: p.trailer78 || "", versions78: (p.versions78 || []).slice(-50), /* .78 §7A */
         editors: (p.editors || []).filter(function(x){ return typeof x === "string" && !!x; }).slice(0, 50), /* .78 §9: place editors (uids) */
         difficulty78: p.difficulty78 || "normal", chat78: p.chat78 || "on", /* .78 §7B: owner difficulty + chat switch */
+        pvp92: p.pvp92 === true, /* .92 W5: PvP opt-in rides the owner save (places rules have no key allowlist for owners) */
         rbxlImported52: !!p.rbxlImported52 /* .52: keeps the raised part cap for imported places */,
         rbxlLighting54: p.rbxlLighting54 || null, rbxlValues54: p.rbxlValues54 || [] /* .54: lighting preset + place-level values from a .rbxl import */
       };
@@ -13333,6 +13362,7 @@
                howto: d.howto || "", trailer78: d.trailer78 || "", versions78: Array.isArray(d.versions78) ? d.versions78 : [], /* .78 §7A */
                editors: Array.isArray(d.editors) ? d.editors.filter(function(x){ return typeof x === "string" && !!x; }) : [], /* .78 §9: place editors (uids) */
                difficulty78: d.difficulty78 || "normal", chat78: d.chat78 || "on", /* .78 §7B */
+               pvp92: d.pvp92 === true, /* .92 W5 */
                rbxlImported52: !!d.rbxlImported52, /* .52 */
                rbxlLighting54: (d.rbxlLighting54 && typeof d.rbxlLighting54 === "object") ? d.rbxlLighting54 : null,
                rbxlValues54: Array.isArray(d.rbxlValues54) ? d.rbxlValues54 : [] /* .54 */ });
@@ -13359,6 +13389,7 @@
         '<div class="field"><label for="' + px + 'SetMax">Max players per server (1–20)</label><input id="' + px + 'SetMax" type="number" min="1" max="20" step="1" /></div>' +
         '<div class="field"><label for="' + px + 'SetDiff78">Difficulty</label><select id="' + px + 'SetDiff78"><option value="easy">Easy — wandering bots stroll</option><option value="normal">Normal — the usual pace</option><option value="hard">Hard — wandering bots hurry</option></select><p class="prof-note" style="text-align:left;margin:.3rem 0 0">Sets how fast the practice bots wander your place. Easy slows them down, Hard speeds them up.</p></div>' +
         '<div class="field"><label for="' + px + 'SetChat78">In-game chat</label><select id="' + px + 'SetChat78"><option value="on">On — players can chat</option><option value="off">Off — the chat box is hidden and sending is blocked</option></select></div>' +
+        '<div class="field"><label for="' + px + 'SetPvp92">PvP fighting</label><select id="' + px + 'SetPvp92"><option value="off">Off — nobody can hurt anybody (default)</option><option value="on">On — players and practice bots can fight (100 HP, click/F/tap ⚔️ to swing)</option></select><p class="prof-note" style="text-align:left;margin:.3rem 0 0">PvP is off unless you turn it on. Players see a ⚔️ PvP badge in your game, respawn at your spawn point, and get 2 seconds of protection after respawning. Your game code can also switch it with Blox.setPvP(true).</p></div>' +
         '<div class="field"><label for="' + px + 'SetVis">Who can see and play it</label><select id="' + px + 'SetVis"><option value="public">Public — everyone</option><option value="private">Private — only me</option></select></div>' +
         '<div class="field"><label for="' + px + 'SetHome">Show on the homepage</label><select id="' + px + 'SetHome"><option value="yes">Yes — list it on the homepage</option><option value="no">No — keep it off the homepage</option></select></div>' +
         '<div class="field"><label for="' + px + 'SetRespawn">Respawn time (seconds, 0 = instant)</label><input id="' + px + 'SetRespawn" type="number" min="0" max="30" step="1" /></div>' +
@@ -13394,6 +13425,7 @@
         $(px + "SetMax").value = pl.maxPlayers || 20;
         $(px + "SetDiff78").value = pl.difficulty78 || "normal"; /* .78 §7B */
         $(px + "SetChat78").value = pl.chat78 || "on"; /* .78 §7B */
+        $(px + "SetPvp92").value = pl.pvp92 === true ? "on" : "off"; /* .92 W5 */
         $(px + "SetVis").value = pl.visibility || "public";
         $(px + "SetHome").value = pl.showOnHome === false ? "no" : "yes";
         $(px + "SetRespawn").value = pl.respawnTime || 0;
@@ -13468,6 +13500,7 @@
         var df78 = $(px + "SetDiff78").value; /* .78 §7B: owner difficulty */
         pl.difficulty78 = (df78 === "easy" || df78 === "hard") ? df78 : "normal";
         pl.chat78 = $(px + "SetChat78").value === "off" ? "off" : "on"; /* .78 §7B: owner chat switch */
+        pl.pvp92 = $(px + "SetPvp92").value === "on"; /* .92 W5: owner PvP opt-in (settings are owner-only — editors never reach here) */
         pl.visibility = $(px + "SetVis").value === "private" ? "private" : "public";
         pl.showOnHome = $(px + "SetHome").value !== "no";
         var rs = parseInt($(px + "SetRespawn").value, 10);
@@ -22840,7 +22873,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       var favd = S.user && S.user.favGames && S.user.favGames.indexOf(gid) >= 0;
       var followed86 = isFollowing86(gid); /* .86 W4 */
       var likeCount = likeCount66(game);
-      $("detailMeta").innerHTML = "<span data-plays77=\"" + gid + "\">▶ " + fmtPlays66(publicPlaysTotal77(game)) + "</span><span>♥ " + fmtLikes66(likeCount) + "</span><span data-rating78=\"" + gid + "\">" + ratingText78(game) + "</span>" + (game.goal ? "<span>🎯 " + esc(game.goal) + "</span>" : "") + (game.difficulty78 && game.difficulty78 !== "normal" ? "<span>🎚️ Difficulty: " + esc(game.difficulty78) + "</span>" : "") + (game.chat78 === "off" ? "<span>💬 Chat off</span>" : ""); /* .78 §7B: owner difficulty / chat shown honestly. .79 W0 B7: plays is the platform total now (same source as the Top players board + the game cards), repainted by paintCardCounts77 when the scan lands — not my own plays. */
+      $("detailMeta").innerHTML = "<span data-plays77=\"" + gid + "\">▶ " + fmtPlays66(publicPlaysTotal77(game)) + "</span><span>♥ " + fmtLikes66(likeCount) + "</span><span data-rating78=\"" + gid + "\">" + ratingText78(game) + "</span>" + (game.goal ? "<span>🎯 " + esc(game.goal) + "</span>" : "") + (game.difficulty78 && game.difficulty78 !== "normal" ? "<span>🎚️ Difficulty: " + esc(game.difficulty78) + "</span>" : "") + (game.chat78 === "off" ? "<span>💬 Chat off</span>" : "") + (game.pvp92 === true ? "<span>⚔️ PvP on</span>" : ""); /* .78 §7B: owner difficulty / chat shown honestly. .79 W0 B7: plays is the platform total now (same source as the Top players board + the game cards), repainted by paintCardCounts77 when the scan lands — not my own plays. */
       var servers = serversFor(game);
       var sel = Math.min(S.selectedServer || 0, servers.length - 1);
       $("detailServerNote").textContent = "Joining " + servers[sel].name + " · " + servers[sel].players.length + "/" + maxPlayersFor(game) + " players";
@@ -36296,6 +36329,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       if (P.gearId && P.gearId !== "none" && !game.mode){
         chatSys("⚔️ Click or press F to use your " + gearById(P.gearId).name + "!");
       }
+      initPvp92(game); /* .92 W5: PvP state + HUD first — creator code (initPlaceScripts below) may Blox.setPvP in onStart */
       buildPlayUi(game);
       updateGearButton();
       $("btnAct").style.display = ""; /* .48: Interact (E) rides the touch layer in EVERY game */
@@ -36868,6 +36902,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         rpgMeleeHit(8 + P.rpg.level * 2, 3.0);
         return;
       }
+      if (P.pvp92 && P.pvp92.on && (!gid || gid === "none" || gearUseDef(gid).kind === "melee")){ pvpAttack92(); return; } /* .92 W5: in a PvP game, bare hands / melee gear swing the PvP attack (fixed 20 dmg); guns, ranged, shield and fun gear keep their normal behavior below */
       if (!gid || gid === "none") return;
       if (P.time < (P.gearCdT || 0)) return;
       var def = gearUseDef(gid), shape = gearShapeOf(gid);
@@ -36985,7 +37020,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       try {
         var ref = FB.db.collection("gameChat").doc(MP.sessionId).collection("messages").doc();
         MP.seen[ref.id] = true;
-        var payload = { kind: kind, senderUid: S.user.uid, senderUsername: S.user.name, createdAt: fbTs() };
+        var payload = { kind: kind, senderUid: S.user.uid, senderUsername: S.user.name, text: "", createdAt: fbTs() }; /* .92 W5: gameChat rules require text is string — gunhit/gunelim may be rejected without it; dispatch checks kind first, so "" never renders as chat */
         Object.keys(data || {}).forEach(function(k){ payload[k] = data[k]; });
         ref.set(payload).catch(function(){});
       } catch(e){}
@@ -37012,6 +37047,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         rivalsDamagePlayer(dmg, null);
         if (!wasDeadR && P.rivals.dead) gunSend52("gunelim", { shooterUid: m.senderUid, shooterName: from, victimName: S.user.name });
       } else {
+        if (P.pvp92 && P.pvp92.on){ pvpReceive92(m, true); return; } /* .92 W5: a gun hit in a PvP game is PvP damage (same clamps, capped 25) */
         chatSys("💥 " + from + " shot you with a gun!");
         flashDamage();
       }
@@ -37050,6 +37086,349 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         if (V.elims >= 10) rivalsEndRound(true, null);
         updateRivalsHud();
       }
+    }
+    /* ================= .92 W5: PvP (opt-in per game) =================
+       Jeffery: "Allow pvp in blox". OFF by default; a creator turns it on
+       in game settings (place.pvp92) or from game code (Blox.setPvP).
+       Eligible only when the game has NO mode — creator places / code
+       games. Every built-in mode with its own combat, health or social
+       rules (arena, rivals, mm, bladeball, hush, egg, rpg, nights,
+       horror, disaster, ragdoll, adoptme, brookhaven, pizza, ...) can
+       never enable it, so those games are byte-for-byte unaffected.
+       Multiplayer damage is client-reported like gunhit: the attacker
+       sends pvp92hit over gameChat, the VICTIM's client applies it after
+       sanity clamps (max 25/hit, 0.35s per-attacker gap, 6-stud range,
+       spawn protection, blocked senders ignored). There is no server
+       authority and this is not anti-cheat-proof — same honesty as Arena
+       gun hits. HP for health bars rides the 1s position write (hp92).
+       PvP death never calls doRespawn: falls, Safety Net passes and win
+       state are untouched. No Coins for PvP kills (farmable otherwise). */
+    var PVP92 = { maxHp:100, meleeDmg:20, meleeRange:3.5, cd:0.45, maxHit:25,
+      minGap:0.35, recvRange:6, protect:2, deathDelay:1.2, botDmg:8, botCd:0.9,
+      botAggro:12, botRange:2.6, botHitGap:0.5 };
+    function pvpEligible92(game){ return !!(game && !game.mode); }
+    function initPvp92(game){
+      if (!P) return;
+      P.pvp92 = { on:false, eligible:pvpEligible92(game), hp:PVP92.maxHp, dead:false,
+        deathT:0, protectT:0, cdT:0, kills:0, deaths:0, lastHitFrom:{}, lastKillFrom:{},
+        lastBotHitT:-9, hudT:0, barT:0 };
+      if (game && game.pvp92 === true && setPvp92(true, true))
+        chatSys("⚔️ PvP is ON in this game — click, press F, or tap ⚔️ to swing. 100 HP, respawn at spawn with 2s protection.");
+    }
+    function setPvp92(on, quiet){
+      var V = P && P.pvp92; if (!V) return false;
+      on = !!on;
+      if (on && !V.eligible) return false; /* mode games can never PvP */
+      if (V.on === on){ paintPvpHud92(); return true; }
+      V.on = on;
+      if (on){
+        V.hp = PVP92.maxHp; V.dead = false; V.deathT = 0; V.protectT = PVP92.protect;
+        V.lastHitFrom = {}; V.lastKillFrom = {};
+        if (!quiet) chatSys("⚔️ PvP turned ON — click, press F, or tap ⚔️ to swing!");
+      } else {
+        if (V.dead){ V.dead = false; V.deathT = 0; V.hp = PVP92.maxHp;
+          if (P.dying37){ deathRestore37(); P.dying37 = false; P.deathT37 = 0; } }
+        removePvpBars92();
+        (P.bots || []).forEach(function(b){ if (b.pvp92 && b.pvp92.deadT > 0 && b.mesh) b.mesh.visible = true; b.pvp92 = null; });
+        if (!quiet) chatSys("🕊️ PvP turned OFF — nobody can hurt anybody now.");
+      }
+      paintPvpHud92();
+      return true;
+    }
+    function cleanupPvp92(){
+      var el = document.getElementById("pvp92Hud"); if (el) el.remove();
+      removePvpBars92();
+      if (P) P.pvp92 = null;
+    }
+    function paintPvpHud92(){
+      var V = P && P.pvp92, el = document.getElementById("pvp92Hud");
+      if (!V || !V.on){ if (el) el.remove(); return; }
+      if (!el){
+        el = document.createElement("div"); el.id = "pvp92Hud";
+        el.style.cssText = "position:absolute;bottom:86px;left:50%;transform:translateX(-50%);z-index:30;display:flex;gap:8px;align-items:center;background:rgba(10,16,32,.85);border:1px solid rgba(255,255,255,.28);border-radius:12px;padding:6px 10px;color:#fff;font:600 13px/1.3 system-ui,sans-serif;pointer-events:none";
+        el.innerHTML = '<span id="pvp92Badge">⚔️ PvP</span>' +
+          '<span style="display:inline-block;width:130px;height:12px;background:rgba(255,255,255,.18);border-radius:6px;overflow:hidden;vertical-align:middle"><span id="pvp92Fill" style="display:block;height:100%;width:100%;background:#3f9e4d"></span></span>' +
+          '<span id="pvp92Hp">100</span><span id="pvp92Kd"></span>' +
+          '<button id="pvp92Btn" type="button" aria-label="Attack" style="pointer-events:auto;font-size:20px;line-height:1;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:6px 10px;color:#fff">⚔️</button>';
+        $("playWrap").appendChild(el);
+        var btn = el.querySelector("#pvp92Btn");
+        var swing = function(e){ e.preventDefault(); e.stopPropagation(); pvpAttack92(); };
+        btn.addEventListener("pointerdown", swing);
+        btn.addEventListener("touchstart", swing, { passive:false });
+      }
+      var pct = Math.max(0, Math.min(100, V.hp));
+      var fill = el.querySelector("#pvp92Fill");
+      fill.style.width = pct + "%";
+      fill.style.background = pct <= 30 ? "#e5484d" : (pct <= 60 ? "#f5b301" : "#3f9e4d");
+      el.querySelector("#pvp92Hp").textContent = V.dead ? "💀" : Math.ceil(V.hp);
+      el.querySelector("#pvp92Badge").textContent = V.protectT > 0 ? "⚔️ PvP 🛡️" : "⚔️ PvP";
+      el.querySelector("#pvp92Kd").textContent = "🏆 " + V.kills + " · 💀 " + V.deaths;
+    }
+    function pvpBarSprite92(mesh){
+      var c = document.createElement("canvas"); c.width = 128; c.height = 20;
+      var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map:new THREE.CanvasTexture(c), transparent:true, depthTest:false }));
+      sp.scale.set(1.5, 0.23, 1); sp.position.y = 3.45;
+      sp.userData.pvpCanvas92 = c; sp.userData.pvpHp92 = null;
+      mesh.add(sp);
+      return sp;
+    }
+    function drawPvpBar92(sp, hp){
+      if (!sp || sp.userData.pvpHp92 === hp) return; /* redraw only on change */
+      sp.userData.pvpHp92 = hp;
+      var c = sp.userData.pvpCanvas92, g = c.getContext("2d");
+      g.clearRect(0, 0, 128, 20);
+      g.fillStyle = "rgba(0,0,0,0.5)"; g.beginPath(); g.roundRect(0, 0, 128, 20, 8); g.fill();
+      var w = Math.max(0, Math.min(100, hp)) / 100 * 120;
+      g.fillStyle = hp <= 30 ? "#e5484d" : (hp <= 60 ? "#f5b301" : "#3f9e4d");
+      if (w > 0){ g.beginPath(); g.roundRect(4, 4, w, 12, 6); g.fill(); }
+      sp.material.map.needsUpdate = true;
+    }
+    function removePvpBars92(){
+      if (!P) return;
+      (P.bots || []).forEach(function(b){
+        if (b.pvp92 && b.pvp92.bar){ if (b.mesh) b.mesh.remove(b.pvp92.bar); b.pvp92.bar = null; }
+      });
+      if (typeof MP !== "undefined" && MP && MP.players)
+        Object.keys(MP.players).forEach(function(uid){
+          var rec = MP.players[uid];
+          if (rec && rec.bar92){ if (rec.mesh) rec.mesh.remove(rec.bar92); rec.bar92 = null; }
+        });
+    }
+    function botPvp92(b){
+      if (!b.pvp92) b.pvp92 = { hp:PVP92.maxHp, cdT:0, deadT:0, protectT:0, aggroT:0, bar:null };
+      return b.pvp92;
+    }
+    function firePvpHook92(kind, info){
+      var sess = P && P.code90;
+      if (!sess || sess.dead || typeof callCode90 !== "function") return;
+      var list = sess["pvp" + kind + "92"];
+      if (!list) return;
+      list.slice().forEach(function(rec){ callCode90(sess, rec, [info], "on" + kind); });
+    }
+    function applyPvpDamage92(dmg, attackerName, attackerUid, srcPos){
+      var V = P && P.pvp92;
+      if (!V || !V.on || V.dead || V.protectT > 0 || P.paused || P.over) return false;
+      dmg = Math.max(0, Math.min(PVP92.maxHit, Number(dmg) || 0));
+      if (P.blockT > 0) dmg = Math.round(dmg / 2); /* shield gear block halves it */
+      if (dmg <= 0) return false;
+      V.hp = Math.max(0, V.hp - dmg);
+      flashDamage();
+      sfx(220, 0.12, "square", 0.12, 110);
+      if (srcPos){ /* small knockback, collision-aware via moveAxis */
+        var dx = P.px - srcPos.x, dz = P.pz - srcPos.z, d = Math.hypot(dx, dz) || 1;
+        moveAxis("x", dx / d * 0.6); moveAxis("z", dz / d * 0.6);
+      }
+      firePvpHook92("Damage", { amount:dmg, health:Math.ceil(V.hp), attacker:String(attackerName || "") });
+      paintPvpHud92();
+      if (V.hp <= 0) diePvp92(attackerName, attackerUid);
+      return true;
+    }
+    function diePvp92(attackerName, attackerUid){
+      var V = P && P.pvp92; if (!V || V.dead) return;
+      V.dead = true; V.deathT = PVP92.deathDelay; V.deaths++;
+      deathSound37();
+      P.dying37 = true; P.deathT37 = 0.9; /* fall-over + fade, no gore */
+      spawnHitFx(P.px, P.py + 1.2, P.pz, 0xffffff, true); /* poof */
+      var who = filterChat78(String(attackerName || "").slice(0, 40));
+      chatSys(who ? ("💀 " + who + " knocked you out! Respawning…") : "💀 You got knocked out! Respawning…");
+      firePvpHook92("Death", { attacker:who });
+      if (attackerUid) gunSend52("pvp92kill", { shooterUid:attackerUid, victimName:(S.user && S.user.name) || "a player", text:"" });
+      paintPvpHud92();
+    }
+    function respawnPvp92(){
+      var V = P && P.pvp92; if (!V) return;
+      P.px = P.respawn.x; P.py = P.respawn.y; P.pz = P.respawn.z; P.vy = 0; P._camCand91 = null;
+      if (P.dying37){ deathRestore37(); P.dying37 = false; P.deathT37 = 0; }
+      V.hp = PVP92.maxHp; V.dead = false; V.deathT = 0; V.protectT = PVP92.protect;
+      chatSys("🛡️ Back at spawn — protected for 2 seconds.");
+      paintPvpHud92();
+    }
+    function pvpOnRespawn92(){ /* doRespawn tail: fall/lava/manual reset */
+      var V = P && P.pvp92; if (!V || !V.on) return;
+      V.hp = PVP92.maxHp; V.dead = false; V.deathT = 0; V.protectT = PVP92.protect;
+      paintPvpHud92();
+    }
+    function damagePvpBot92(b, dmg){
+      var V = P && P.pvp92;
+      if (!V || !V.on || !b) return false;
+      var bs = botPvp92(b);
+      if (bs.deadT > 0 || bs.protectT > 0) return false;
+      bs.hp = Math.max(0, bs.hp - dmg); bs.aggroT = 6;
+      spawnHitFx(b.x, (b.y || 0) + 1.3, b.z, 0xffe08a);
+      flinchAvatar(b.mesh);
+      gunFloatText52(b.x, (b.y || 0) + 2.2, b.z, "-" + dmg);
+      showHitmarker();
+      sfx(980, 0.05, "sine", 0.06);
+      var dx = b.x - P.px, dz = b.z - P.pz, d = Math.hypot(dx, dz) || 1;
+      b.x += dx / d * 1.1; b.z += dz / d * 1.1; /* knockback */
+      if (bs.hp <= 0){
+        bs.deadT = 3; if (b.mesh) b.mesh.visible = false;
+        spawnHitFx(b.x, (b.y || 0) + 1.2, b.z, 0xffffff, true); /* poof */
+        V.kills++;
+        chatSys("⚔️ You knocked out " + b.def.name + " (bot)!");
+        sfx(660, 0.1, "sine", 0.055); sfx(990, 0.14, "sine", 0.05);
+        firePvpHook92("Kill", { victim:b.def.name });
+        paintPvpHud92();
+      } else if (bs.bar) drawPvpBar92(bs.bar, Math.ceil(bs.hp));
+      return true;
+    }
+    function pvpAttack92(){
+      var V = P && P.pvp92;
+      if (!V || !V.on || V.dead || P.paused || P.over) return false;
+      if (P.time < V.cdT) return false;
+      V.cdT = P.time + PVP92.cd;
+      P.faceYaw = P.yaw;
+      swingArm(P.playerMesh, "melee", 0.32);
+      sfx(300, 0.12, "sine", 0.03, 90); /* whoosh */
+      var fx = Math.sin(P.faceYaw), fz = Math.cos(P.faceYaw);
+      var best = null, bd = PVP92.meleeRange;
+      function consider(kind, ref, x, y, z){
+        var dx = x - P.px, dz = z - P.pz, d = Math.hypot(dx, dz);
+        if (d > bd || Math.abs(y - P.py) > 2.5) return;
+        var dot = d > 0.01 ? (dx * fx + dz * fz) / d : 1;
+        if (dot < 0.25 && d >= 1.6) return; /* arc, or point-blank */
+        best = { kind:kind, ref:ref }; bd = d;
+      }
+      (P.bots || []).forEach(function(b){
+        var bs = botPvp92(b);
+        if (bs.deadT <= 0) consider("bot", b, b.x, b.y || 0, b.z);
+      });
+      if (typeof MP !== "undefined" && MP && MP.players)
+        Object.keys(MP.players).forEach(function(uid){
+          var rec = MP.players[uid];
+          if (rec && rec.mesh) consider("player", { uid:uid, rec:rec },
+            rec.mesh.position.x, rec.mesh.position.y, rec.mesh.position.z);
+        });
+      if (!best) return true; /* whiff — swing still happened */
+      if (best.kind === "bot") damagePvpBot92(best.ref, PVP92.meleeDmg);
+      else {
+        showHitmarker();
+        sfx(1200, 0.05, "square", 0.08);
+        gunSend52("pvp92hit", { targetUid:best.ref.uid, dmg:PVP92.meleeDmg,
+          fromName:(S.user && S.user.name) || "a player", text:"" });
+      }
+      return true;
+    }
+    /* pure sanity check — probe-w5.js mirrors this exactly */
+    function pvpReceiveCheck92(V, m, now, atkPos){
+      if (!V || !V.on) return { ok:false, reason:"pvp-off" };
+      if (V.dead) return { ok:false, reason:"dead" };
+      if (V.protectT > 0) return { ok:false, reason:"protected" };
+      if (!m || typeof m.dmg !== "number" || !isFinite(m.dmg) || m.dmg <= 0)
+        return { ok:false, reason:"bad-dmg" };
+      if (!atkPos) return { ok:false, reason:"unknown-attacker" };
+      if (Math.hypot(atkPos.x - P.px, atkPos.z - P.pz) > PVP92.recvRange)
+        return { ok:false, reason:"out-of-range" };
+      if (Math.abs((atkPos.y || 0) - P.py) > 4) return { ok:false, reason:"out-of-range-y" };
+      var last = V.lastHitFrom[m.senderUid];
+      if (last != null && now - last < PVP92.minGap) return { ok:false, reason:"spam" };
+      return { ok:true, dmg:Math.min(PVP92.maxHit, m.dmg) };
+    }
+    function pvpReceive92(m, isGun){
+      var V = P && P.pvp92;
+      if (!V || !V.on || !S.user || !m) return;
+      if (m.senderUid === S.user.uid || m.targetUid !== S.user.uid) return;
+      if (P.paused || P.over) return;
+      if (m.senderUid && typeof isBlocked78 === "function" && isBlocked78(m.senderUid)) return;
+      var rec = (typeof MP !== "undefined" && MP && MP.players) ? MP.players[m.senderUid] : null;
+      var atkPos = rec ? { x:rec.tx, y:rec.ty, z:rec.tz } : null; /* last known pos (1s sync) */
+      var chk = pvpReceiveCheck92(V, m, P.time, atkPos);
+      if (!chk.ok) return;
+      V.lastHitFrom[m.senderUid] = P.time;
+      var from = filterChat78(String(m.fromName || m.senderUsername || "a player").slice(0, 40));
+      chatSys((isGun ? "💥 " : "⚔️ ") + from + (isGun ? " shot you" : " hit you") + " for " + Math.round(chk.dmg) + "!");
+      applyPvpDamage92(chk.dmg, from, m.senderUid, atkPos);
+    }
+    function pvpKillReceive92(m){
+      var V = P && P.pvp92;
+      if (!V || !V.on || !S.user || !m) return;
+      if (m.senderUid === S.user.uid || m.shooterUid !== S.user.uid) return;
+      var last = V.lastKillFrom[m.senderUid];
+      if (last != null && P.time - last < 1) return;
+      V.lastKillFrom[m.senderUid] = P.time;
+      var victim = filterChat78(String(m.victimName || m.senderUsername || "a player").slice(0, 40));
+      V.kills++;
+      toast("⚔️ You knocked out " + victim + "!");
+      chatSys("⚔️ You knocked out " + victim + "! (" + V.kills + " knockouts)");
+      sfx(660, 0.1, "sine", 0.055); sfx(990, 0.14, "sine", 0.05);
+      firePvpHook92("Kill", { victim:victim });
+      paintPvpHud92();
+    }
+    function tickPvp92(dt){
+      var V = P && P.pvp92;
+      if (!V || !V.on) return;
+      if (V.protectT > 0) V.protectT = Math.max(0, V.protectT - dt);
+      if (V.dead){ V.deathT -= dt; if (V.deathT <= 0) respawnPvp92(); }
+      /* bots: respawn, chase, attack — only ever inside PvP-on */
+      (P.bots || []).forEach(function(b, i){
+        var bs = botPvp92(b);
+        if (bs.protectT > 0) bs.protectT = Math.max(0, bs.protectT - dt);
+        if (bs.aggroT > 0) bs.aggroT -= dt;
+        if (bs.deadT > 0){
+          bs.deadT -= dt;
+          if (bs.deadT <= 0){
+            var ang = i / Math.max(1, P.bots.length) * Math.PI * 2;
+            b.x = P.botHome.x + Math.cos(ang) * 7; b.z = P.botHome.z + Math.sin(ang) * 7;
+            b.tx = b.x; b.tz = b.z; bs.hp = PVP92.maxHp; bs.protectT = PVP92.protect; bs.aggroT = 0;
+            if (b.mesh) b.mesh.visible = true;
+            if (bs.bar) drawPvpBar92(bs.bar, PVP92.maxHp);
+          }
+          return;
+        }
+        if (V.dead) return;
+        var dx = P.px - b.x, dz = P.pz - b.z, dist = Math.hypot(dx, dz);
+        if (dist < PVP92.botAggro || bs.aggroT > 0){
+          if (dist > 2.0){ b.tx = P.px; b.tz = P.pz; b.wait = 0; } /* wander mover chases */
+          else { b.wait = Math.max(b.wait, 0.3); b.faceYaw = Math.atan2(dx, dz); }
+          if (dist <= PVP92.botRange && P.time >= bs.cdT && P.time - V.lastBotHitT >= PVP92.botHitGap){
+            bs.cdT = P.time + PVP92.botCd; V.lastBotHitT = P.time;
+            b.faceYaw = Math.atan2(dx, dz);
+            swingArm(b.mesh, "melee", 0.3);
+            sfx(300, 0.1, "sine", 0.025, 90);
+            applyPvpDamage92(PVP92.botDmg, b.def.name, null, { x:b.x, z:b.z });
+          }
+        }
+      });
+      /* throttled bars + HUD (0.25s): create lazily, redraw on change */
+      V.barT -= dt;
+      if (V.barT <= 0){
+        V.barT = 0.25;
+        (P.bots || []).forEach(function(b){
+          var bs = botPvp92(b);
+          if (!bs.bar && b.mesh && window.THREE) bs.bar = pvpBarSprite92(b.mesh);
+          if (bs.bar){ bs.bar.visible = bs.deadT <= 0; drawPvpBar92(bs.bar, Math.ceil(bs.hp)); }
+        });
+        if (typeof MP !== "undefined" && MP && MP.players)
+          Object.keys(MP.players).forEach(function(uid){
+            var rec = MP.players[uid]; if (!rec || !rec.mesh) return;
+            if (rec.hp92 == null || rec.hp92 < 0){
+              if (rec.bar92) rec.bar92.visible = false;
+              return;
+            }
+            if (!rec.bar92 && window.THREE) rec.bar92 = pvpBarSprite92(rec.mesh);
+            if (rec.bar92){ rec.bar92.visible = true; drawPvpBar92(rec.bar92, Math.ceil(rec.hp92)); }
+          });
+        paintPvpHud92(); /* protection badge / HP text stay fresh */
+      }
+    }
+    /* code-API helpers (E19) */
+    function pvpHealth92(){ var V = P && P.pvp92; return V ? Math.ceil(V.hp) : PVP92.maxHp; }
+    function pvpSetHealth92(n){
+      var V = P && P.pvp92;
+      if (!V || !V.on || V.dead) return false;
+      n = Number(n); if (!isFinite(n)) return false;
+      V.hp = Math.max(0, Math.min(PVP92.maxHp, n));
+      paintPvpHud92();
+      if (V.hp <= 0) diePvp92("", null);
+      return Math.ceil(V.hp);
+    }
+    function pvpHeal92(n){
+      var V = P && P.pvp92;
+      if (!V || !V.on || V.dead) return false;
+      n = Number(n); if (!isFinite(n) || n <= 0) return Math.ceil(V.hp);
+      V.hp = Math.min(PVP92.maxHp, V.hp + n);
+      paintPvpHud92();
+      return Math.ceil(V.hp);
     }
     /* ---- Arena target boards: four shootable practice targets ---- */
     function initArenaTargets52(scene){
@@ -38468,7 +38847,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         uid: S.user.uid, username: S.user.name,
         x: P.px, y: P.py, z: P.pz, yaw: P.faceYaw,
         look: mpMyLook(),
-        gameId: gid, serverId: srvId, updatedAt: fbTs()
+        gameId: gid, serverId: srvId, hp92: (P.pvp92 && P.pvp92.on) ? Math.round(P.pvp92.hp) : -1, updatedAt: fbTs() /* .92 W5 */
       }).catch(function(){});
       MP.unsubP = db.collection("gameSessions").doc(sid).collection("players").onSnapshot(function(snap){
         if (!MP || MP.sessionId !== sid) return;
@@ -38498,6 +38877,8 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
             var cts = tsToMillis(m.createdAt);
             if (cts && cts < MP.joinTime - 30000) return; /* history from before I arrived */
             if (m.kind === "fx"){ applyTowerFx(m.fx, m.senderUsername, m.endsAt); return; } /* Tower chaos effect — applyTowerFx's own toast + chatSys line is the announcement, so it never shows as a chat line */
+            if (m.kind === "pvp92hit"){ pvpReceive92(m, false); return; } /* .92 W5: melee PvP hit — victim client decides, with clamps (pvpReceive92) */
+            if (m.kind === "pvp92kill"){ pvpKillReceive92(m); return; } /* .92 W5: a player I knocked out credits me here */
             if (m.kind === "gunhit"){ gunReceive52(m); return; } /* .52: a real player's gun hit me — damage lands on MY client, per Arena / Rivals rules (gunReceive52) */
             if (m.kind === "gunelim"){ gunElim52(m); return; } /* .52: a player I shot was eliminated by my gun — the +5 Coins / elim credit lands here, on the shooter's client (gunElim52) */
             if (m.senderUid && isBlocked78(m.senderUid)) return; /* .78 §4: a blocked player's chat lines + bubbles never render (gameplay messages above still land) */
@@ -38523,7 +38904,8 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         rec = MP.players[puid] = { mesh: mesh, name: d.username || "player",
           tx: +d.x || 0, ty: +d.y || 0, tz: +d.z || 0, yaw: +d.yaw || 0,
           lastUpd: upd || Date.now(), bubble: null, bubbleT: 0,
-          walkStyle: look.walkStyle || "default", animPack: look.animPack || "default" };
+          walkStyle: look.walkStyle || "default", animPack: look.animPack || "default",
+          hp92: (typeof d.hp92 === "number" && isFinite(d.hp92)) ? Math.max(-1, Math.min(100, d.hp92)) : -1 }; /* .92 W5 */
         if (MP.pendingBubble && MP.pendingBubble[puid]){ var pbText = MP.pendingBubble[puid]; delete MP.pendingBubble[puid]; mpBubbleFor(puid, pbText); }
         if (MP.ready) toast(rec.name + " joined the game");
         botEvent54(gameIdOf(P.game), "join", { name: rec.name }); /* .54 W3: bots greet a joining real player, in this game's voice. */
@@ -38533,6 +38915,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         return;
       }
       rec.tx = +d.x || 0; rec.ty = +d.y || 0; rec.tz = +d.z || 0; rec.yaw = +d.yaw || 0;
+      rec.hp92 = (typeof d.hp92 === "number" && isFinite(d.hp92)) ? Math.max(-1, Math.min(100, d.hp92)) : -1; /* .92 W5 */
       if (upd) rec.lastUpd = upd;
       if (d.username) rec.name = d.username;
     }
@@ -38557,7 +38940,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       MP.writeT += dt;
       if (MP.writeT >= 1){
         MP.writeT = 0;
-        if (MP.myRef) MP.myRef.set({ x: P.px, y: P.py, z: P.pz, yaw: P.faceYaw, updatedAt: fbTs() }, { merge:true }).catch(function(){});
+        if (MP.myRef) MP.myRef.set({ x: P.px, y: P.py, z: P.pz, yaw: P.faceYaw, hp92: (P.pvp92 && P.pvp92.on) ? Math.round(P.pvp92.hp) : -1, updatedAt: fbTs() }, { merge:true }).catch(function(){}); /* .92 W5: hp92 rides the position write for health bars (-1 = PvP off); gameSessions rules have no shape limit */
       }
       var nowMs = Date.now();
       Object.keys(MP.players).forEach(function(puid){
@@ -38895,6 +39278,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       var rootSet91 = new Set();
       roots91.forEach(function(r91){ rootSet91.add(r91.root); });
       var nowParts91 = new Set(), nowRoots91 = new Set();
+      var inside92 = new Set(); /* .92 W4: owners (parts/roots) the lens is inside this frame — their ghost materials go DoubleSide, because FrontSide renders NOTHING from inside a closed box (backface culling), which is the block fully disappearing Jeffery reported. */
       if (Math.hypot(dx, dy, dz) > 0.05){ /* .53: was 1.2 — a squeezed camera (dist < 1.2) never faded anything, exactly when it most needed to */
         /* .91: the nine origins (3 heights x 3 lateral offsets, .55/.56)
            are computed ONCE per frame and shared by the part loop and the
@@ -38906,8 +39290,8 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         var heights91 = [hy, P.py + 1.0, P.py + 0.35];
         for (var h91 = 0; h91 < 3; h91++) for (var l91 = -1; l91 <= 1; l91++)
           origins91.push([P.px + px91 * 0.32 * l91, heights91[h91], P.pz + pz91 * 0.32 * l91]);
-        /* .91 broad-phase cull: every fade rule (segment, near-lens 1.5,
-           backdrop 3.0) can only fire for a part whose AABB meets the
+        /* .91 broad-phase cull: every fade rule (segment, near-lens
+           <=3.0 since .92 W4, backdrop 3.0) can only fire for a part whose AABB meets the
            camera<->head segment bbox expanded by 3.2, so anything outside
            it is skipped with 6 compares — this is what keeps a 5,000-part
            imported place cheap. Results are identical to the full scan. */
@@ -38918,7 +39302,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         var parts91 = P.parts, ground91 = P.groundPart, occ91 = P.occMap49;
         for (var i = 0; i < parts91.length; i++){
           var p = parts91[i];
-          if (!p || p === ground91) continue; /* .85 W3: behavior parts fade now — a drivable car between the lens and the avatar is an occluder like any other part. P.groundPart still never fades. */
+          if (!p) continue; /* .85 W3: behavior parts fade now — a drivable car between the lens and the avatar is an occluder like any other part. .92 W4: P.groundPart is no longer skipped here — the ground skip moved below the camIn53 test so a lens wedged INSIDE the slab you stand on ghosts it (Jeffery: see through blocks, never fully disappear); standing on it with the lens above still never fades it. */
           var rad91 = (p.sx + p.sz) / 2; /* conservative bound (hx,hz <= rad91): rejects far parts before the trig in partExtents */
           if (p.x + rad91 < loX91 || p.x - rad91 > hiX91 ||
               p.y + p.sy / 2 < loY91 || p.y - p.sy / 2 > hiY91 ||
@@ -38937,6 +39321,11 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
                         camPt.z > p.z - ex.hz - m && camPt.z < p.z + ex.hz + m &&
                         camPt.y > p.y - p.sy / 2 - m && camPt.y < p.y + p.sy / 2 + m;
           if (p.y + p.sy / 2 <= P.py + 0.05 && !camIn53) continue; /* the floor under your feet never fades */
+          /* .92 W4: the ground part ghosts ONLY when the lens is strictly inside its real AABB (no 0.15 margin — a low camera skimming 0.1 above the slab top must not ghost the ground you stand on). camIn53 (with margin) still drives DoubleSide below, covering near-plane clipping of the face you are pressed against. */
+          if (p === ground91 && !(camPt.x > p.x - ex.hx && camPt.x < p.x + ex.hx &&
+                                 camPt.z > p.z - ex.hz && camPt.z < p.z + ex.hz &&
+                                 camPt.y > p.y - p.sy / 2 && camPt.y < p.y + p.sy / 2)) continue;
+          if (camIn53) inside92.add(p);
           /* segment vs AABB (slab test) over the WHOLE segment, from the
              nine origins (.55 head/chest/knees so a low slab hiding the
              legs fades; .56 lateral offsets so a chair back / vanity edge
@@ -38998,13 +39387,21 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
           }
           /* .56: near-lens fade — a part within 1.5 studs of the lens
              fills the frame even when it is not between the camera and
-             the avatar and not behind the avatar. */
+             the avatar and not behind the avatar. .92 W4: the radius is
+             size-aware — 1.5 + 0.1 * longest side, capped at 3.0 — so a
+             BIG block beside the lens covering half the frame ghosts even
+             when the avatar segment misses it, while small props keep
+             ~the .56 radius and distant scenery never fades. The 3.0 cap
+             (+0.15 margin = 3.15) stays inside the 3.2 broad-phase cull
+             expansion, so the cull still bounds every rule. Parts only;
+             roots keep 1.5. */
           var nearLens56 = false;
+          var nearR92 = Math.min(3.0, 1.5 + 0.1 * Math.max(p.sx, p.sy, p.sz));
           (function(){
             var nx56 = Math.max(p.x - ex.hx - m, Math.min(camPt.x, p.x + ex.hx + m));
             var ny56 = Math.max(p.y - p.sy / 2 - m, Math.min(camPt.y, p.y + p.sy / 2 + m));
             var nz56 = Math.max(p.z - ex.hz - m, Math.min(camPt.z, p.z + ex.hz + m));
-            nearLens56 = Math.hypot(camPt.x - nx56, camPt.y - ny56, camPt.z - nz56) <= 1.5;
+            nearLens56 = Math.hypot(camPt.x - nx56, camPt.y - ny56, camPt.z - nz56) <= nearR92;
           })();
           if (hit || camIn53 || nearLens56) nowParts91.add(p);
         }
@@ -39013,6 +39410,8 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
            backdrop rule for roots. */
         for (var ri91 = 0; ri91 < roots91.length; ri91++){
           var b91 = roots91[ri91].box;
+          /* .92 W4: lens inside a root's box (inside a bot/player/car/pet) — same DoubleSide ghost as parts, or the body vanishes from inside. */
+          if (Math.abs(camPt.x - b91.cx) < b91.hx + 0.15 && Math.abs(camPt.y - b91.cy) < b91.hy + 0.15 && Math.abs(camPt.z - b91.cz) < b91.hz + 0.15) inside92.add(roots91[ri91].root);
           var hit91 = false;
           for (var oi91 = 0; oi91 < 9 && !hit91; oi91++)
             if (segHits57(origins91[oi91][0], origins91[oi91][1], origins91[oi91][2], camPt.x, camPt.y, camPt.z, b91.cx, b91.cy, b91.cz, b91.hx, b91.hy, b91.hz, 0.15)) hit91 = true;
@@ -39027,9 +39426,10 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       }
       /* .91 apply: one faded entry per material (materials are fresh per
          part/avatar, so this never fades a twin), saving the exact
-         original opacity/transparent/depthWrite for restore. Ghost
-         target is min(original, 0.18) — already-transparent glass/decals
-         never get MORE opaque. Name-tag sprites under a faded root fade
+         original opacity/transparent/depthWrite/side for restore. .92 W4
+         ghost target: original opacity >= 0.05 ghosts into [0.15, 0.18]
+         (visible ghost, never vanishes); < 0.05 keeps its original
+         opacity (intentionally near-invisible, never revealed). Name-tag sprites under a faded root fade
          to 0.25 too (label sprites sit at y<=2.9; chat bubbles at y 3.6
          are speech and stay solid). */
       var byMat91 = new Map();
@@ -39038,6 +39438,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         var mat = node.material;
         if (!mat || byMat91.has(mat)) return;
         var e91 = { p: owner, mesh: node, op: mat.opacity, tr: mat.transparent, dw: mat.depthWrite,
+                    sd: (mat.side === undefined ? 0 : mat.side), /* .92 W4: exact side restore (0 = FrontSide default; capes etc. may already be DoubleSide) */
                     cur: mat.opacity, av: !!av, sprite: !!sprite, base: mat.opacity, lastW: mat.opacity };
         P.faded49.push(e91);
         byMat91.set(mat, e91);
@@ -39071,9 +39472,25 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         if (!mat91){ P.faded49.splice(r, 1); continue; }
         if (f.av && !rootSet91.has(f.p)){
           if (f.sprite) mat91.opacity = f.base;
-          else { mat91.opacity = f.op; mat91.transparent = f.tr; mat91.depthWrite = f.dw; }
+          else { mat91.opacity = f.op; mat91.transparent = f.tr; mat91.depthWrite = f.dw;
+                 if (mat91.side !== f.sd){ mat91.side = f.sd; mat91.needsUpdate = true; } /* .92 W4 exact side restore */ }
           P.faded49.splice(r, 1);
           continue;
+        }
+        /* .92 W4: stale-entry prune for parts — if the occ map was rebuilt
+           (part-count change, 60-frame cap, or a resize setting
+           P.occAge85 = 999) and this entry's mesh is no longer in its
+           part's mesh list, the mesh was swapped/removed: restore it
+           exactly and drop the entry instead of lerping a detached mesh
+           while the new mesh ghosts. */
+        if (!f.av && P.occMap49){
+          var occList92 = P.occMap49.get(f.p);
+          if (!occList92 || occList92.indexOf(f.mesh) < 0){
+            mat91.opacity = f.op; mat91.transparent = f.tr; mat91.depthWrite = f.dw;
+            if (mat91.side !== f.sd){ mat91.side = f.sd; mat91.needsUpdate = true; }
+            P.faded49.splice(r, 1);
+            continue;
+          }
         }
         var active91 = f.av ? nowRoots91.has(f.p) : nowParts91.has(f.p);
         if (f.sprite){
@@ -39086,14 +39503,28 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
           f.lastW = w91;
           if (!active91 && f.cur === 1){ mat91.opacity = f.base; P.faded49.splice(r, 1); }
         } else {
-          var tgt91 = active91 ? Math.min(f.op, 0.18) : f.op;
+          /* .92 W4 ghost floor (Jeffery: see through it, never fully
+             disappear): a meaningfully visible material (original opacity
+             >= 0.05) ghosts into [0.15, 0.18] — high-transparency glass
+             at 0.076 no longer vanishes to 0.076. Intentionally
+             near-invisible material (< 0.05: transparency~1 parts,
+             max-transparency glass at its 0.04 floor) keeps its original
+             opacity and is never revealed by the fade. */
+          var tgt91 = active91 ? (f.op < 0.05 ? f.op : Math.max(0.15, Math.min(f.op, 0.18))) : f.op;
           f.cur += (tgt91 - f.cur) * step91;
           if (Math.abs(f.cur - tgt91) <= 0.01) f.cur = tgt91;
           mat91.transparent = true;
           mat91.depthWrite = false;
+          /* .92 W4: lens inside the owner -> DoubleSide, so the interior
+             faces render as a visible ghost instead of backface-culled
+             nothing; outside -> exact original side. needsUpdate only on
+             an actual change (side is a program variant in three.js). */
+          var wantSide92 = (active91 && inside92.has(f.p)) ? THREE.DoubleSide : f.sd;
+          if (mat91.side !== wantSide92){ mat91.side = wantSide92; mat91.needsUpdate = true; }
           mat91.opacity = f.cur;
           if (!active91 && f.cur === f.op){
             mat91.opacity = f.op; mat91.transparent = f.tr; mat91.depthWrite = f.dw;
+            if (mat91.side !== f.sd){ mat91.side = f.sd; mat91.needsUpdate = true; }
             P.faded49.splice(r, 1);
           }
         }
@@ -39483,7 +39914,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       if (P.dying37){ deathRestore37(); P.dying37 = false; P.deathT37 = 0; }
       var rt = (!force && P.game && P.game.respawnTime) || 0;
       if (rt > 0){ P.respawnWait = rt; chatSys("⏳ Respawning in " + Math.ceil(rt) + "…"); return; }
-      P.px = P.respawn.x; P.py = P.respawn.y; P.pz = P.respawn.z; P.vy = 0; P._camCand91 = null; /* .91: respawn teleport — no camera hysteresis across it */ P.won = false; if (P.ragdoll){ P.ragdoll.limp = false; P.ragdoll.getUpT = 0; P.ragdoll.forceLimpT = 0; P.ragdoll.kvx = 0; P.ragdoll.kvz = 0; } /* .82 W3: respawn stands you back up — a pit fall while limp respawns normally, never limp-locked */
+      P.px = P.respawn.x; P.py = P.respawn.y; P.pz = P.respawn.z; P.vy = 0; P._camCand91 = null; /* .91: respawn teleport — no camera hysteresis across it */ P.won = false; if (P.ragdoll){ P.ragdoll.limp = false; P.ragdoll.getUpT = 0; P.ragdoll.forceLimpT = 0; P.ragdoll.kvx = 0; P.ragdoll.kvz = 0; } /* .82 W3: respawn stands you back up — a pit fall while limp respawns normally, never limp-locked */       if (typeof pvpOnRespawn92 === "function") pvpOnRespawn92(); /* .92 W5: fall/lava/manual respawn refills PvP HP + 2s protection (PvP death itself never routes through doRespawn — falls/win state untouched) */
       if (typeof PZ !== "undefined" && PZ && PZ.driving  ) { PZ.driving = false; } /* .81 PZ-C (B1): respawn clears the pizza driver state so the car is re-enterable; do NOT call pzParkVehicle here - it would move P back beside the car after the respawn teleport */
     }
     function onWin(){
@@ -39566,6 +39997,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         if (P.horror && P.horror.caughtT > 0){ f = 0; s = 0; } /* just caught — frozen in fright for a moment */
         if (P.disaster && P.disaster.dead){ f = 0; s = 0; }
         if (P.respawnWait > 0){ f = 0; s = 0; }
+        if (P.pvp92 && P.pvp92.dead){ f = 0; s = 0; } /* .92 W5: knocked out — no steering until respawn (mx/mz lines untouched) */
         if (P.blade && (P.blade.playerOut || P.blade.state === "count")){ f = 0; s = 0; } /* .48: out players and the countdown stand still */
         if (P.hush71 && P.hush71.player && P.hush71.player.inCar){ f = 0; s = 0; } /* .71 W2: driving — W6's tickCars moves the car; the on-foot controller must not also move P. */
         if (P.hush71 && P.hush71.driving){ f = 0; s = 0; } /* .71 W6: driving — WASD belongs to the car controller; on-foot movement suppressed (mx/mz lines untouched) */
@@ -39706,6 +40138,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       if (P.adoptme && !P.paused) updateAdoptMe90(dt); /* .90 W2: Adopt Me master tick — needs, stations/E, task channel, bots + pet followers */
       if (P.hush71 && !P.paused) HUSH71.tick(dt); /* .71 W2: master raid tick — calls tickPlayer/tickSquad/tickZombies/tickCombat/tickLoot/tickCars/tickNoise/tickHud in order (each typeof-guarded inside tick). */
       if (P.obby26 && !P.paused) obby26Tick(dt);
+      if (P.pvp92 && !P.paused) tickPvp92(dt); /* .92 W5: protection/death timers, bot chase+attack, throttled bars/HUD */
       if (MP) mpTick(dt);
       fadeMyBubble(dt);
       fadeStackedBotLabels60(); /* .60 W2 (a): stacked bot name tags fade to 0.12 (P3) — runs after every per-game bot update, before the camera block + render. */
@@ -45902,6 +46335,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       if (P.garden) cleanupGarden(); /* .52 */
       if (P.pizza) cleanupPizzaPlace(); /* .81 W1 */
       if (P.ragdoll) cleanupRagdoll(); /* .82 W1 */
+      cleanupPvp92(); /* .92 W5: PvP HUD + health bars never leak into the next game */
       if (P.code90 && typeof cleanupCode90 === "function") cleanupCode90(); /* .90 W4: timers are tick-driven (nothing to clear), spawned parts come out of the scene */
       if (P.brookhaven) cleanupBrookhaven90(); /* .90 W3 */
       if (P.adoptme) cleanupAdoptMe90(); /* .90 W2 */
@@ -56561,44 +56995,466 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       }
       return null;
     }
+    /* .92 W1 (MAP API): code alone builds the whole map. Helpers +
+       handle upgrades live here, next to handle90; every new global is
+       suffixed 92, existing 90 names keep working, mx/mz untouched. */
+    var MAT92 = { plastic:1, metal:1, smooth:1, neon:1, glass:1, wood:1 };
+    function colorOk92(c){ return typeof c === "string" && /^#[0-9a-fA-F]{6}$/.test(c); }
+    function occDirty92(){ if (P) P.occAge85 = 999; /* fade occ map rebuilds next fade tick (age cap is 60) */ }
+    function alive92(sess, part){ return !!(P && sess && !sess.dead && part && !part.dead92); }
+    function disposeMesh92(mesh){
+      if (!mesh || !mesh.traverse) return;
+      try { mesh.traverse(function(o){
+        if (o.geometry && o.geometry.dispose) o.geometry.dispose();
+        var m = o.material;
+        if (Array.isArray(m)) m.forEach(function(mm){ if (mm && mm.dispose) mm.dispose(); });
+        else if (m && m.dispose) m.dispose(); /* material.dispose never kills shared textures (wood/checker) */
+      }); } catch(e){}
+    }
+    function drop92(arr, pred){
+      if (!Array.isArray(arr)) return;
+      for (var i = arr.length - 1; i >= 0; i--) if (pred(arr[i])) arr.splice(i, 1);
+    }
+    function rebuildMesh92(sess, part){
+      /* resize / material / transparency on types whose look partMesh
+         bakes in (finish checker, coin, car group): build a fresh mesh
+         from the part, keep the old mesh's holder (placed parts live
+         under the world group, spawned parts under the scene), name and
+         userData (coin baseY etc.; part + weaponVisual come fresh from
+         partMesh, so a decal/weapon visual is rebuilt from part data),
+         and repoint every registry that held the old mesh. */
+      var old = meshOf90(part);
+      if (!old || !P || typeof partMesh !== "function") return null;
+      var holder92 = old.parent || P.scene;
+      var fresh = partMesh(part);
+      fresh.name = old.name || fresh.name;
+      if (old.userData) Object.keys(old.userData).forEach(function(k){
+        if (k !== "part" && k !== "weaponVisual") fresh.userData[k] = old.userData[k];
+      });
+      if (holder92) holder92.add(fresh);
+      if (old.parent) old.parent.remove(old);
+      if (P.partMeshes) P.partMeshes[part.id] = fresh;
+      if (sess && sess.spawned) sess.spawned.forEach(function(s){ if (s.part === part) s.mesh = fresh; });
+      [P.dynParts, P.coins, P.pickups, P.studioCars].forEach(function(list){
+        if (Array.isArray(list)) list.forEach(function(r){ if (r && r.part === part) r.mesh = fresh; });
+      });
+      if (P.faded49) P.faded49 = P.faded49.filter(function(f){ return f.av || f.p !== part; }); /* stale ghost entries point at the disposed mesh */
+      occDirty92();
+      disposeMesh92(old);
+      return fresh;
+    }
+    function refreshMat92(sess, part){
+      var mesh = meshOf90(part);
+      if (!mesh) return false;
+      if (part.type === "finish" || part.type === "coin" || !mesh.material || typeof partMaterial !== "function")
+        return !!rebuildMesh92(sess, part);
+      var oldMat = mesh.material;
+      mesh.material = partMaterial(part, part.behavior === "lava" ? 0xa62b00 : 0);
+      if (oldMat && oldMat.dispose) try { oldMat.dispose(); } catch(e){}
+      return true;
+    }
+    function setCollide92(part, on){
+      if (!P || !part) return false;
+      /* coin parts are visual-only (economy: a spawned coin never pays;
+         use onTouch + giveCoins), cars drive via studioCars and weapon
+         pickups are walk-over by design — none of them may join
+         P.colliders through code. */
+      if (on && (part.behavior === "coin" || part.behavior === "car" || part.weapon)) return false;
+      part.canCollide = !!on;
+      if (!Array.isArray(P.colliders)) P.colliders = [];
+      var i = P.colliders.indexOf(part);
+      if (on && i < 0) P.colliders.push(part);
+      if (!on && i >= 0) P.colliders.splice(i, 1);
+      return true;
+    }
+    function clearMap92(sess){
+      if (!P || !sess || sess.dead) return 0;
+      var count = Array.isArray(P.parts) ? P.parts.length : 0;
+      var meshes92 = [];
+      function collect92(m){ if (m && meshes92.indexOf(m) < 0) meshes92.push(m); }
+      if (P.partMeshes) Object.keys(P.partMeshes).forEach(function(k){ collect92(P.partMeshes[k]); });
+      (sess.spawned || []).forEach(function(s){ collect92(s.mesh); });
+      if (P.scene && P.scene.traverse) P.scene.traverse(function(o){
+        if (o.userData && o.userData.part) collect92(o);
+      });
+      (P.parts || []).forEach(function(p){ if (p) p.dead92 = true; }); /* every outstanding handle goes inert */
+      meshes92.forEach(function(m){
+        if (m.parent) m.parent.remove(m); /* placed meshes sit under world, spawned under scene */
+        disposeMesh92(m);
+      });
+      [P.parts, P.colliders, P.coins, P.pickups, P.studioCars, P.dynParts, P.scriptHidden].forEach(function(list){
+        if (Array.isArray(list)) list.length = 0; /* mutate: captured refs (startPlay locals) stay truthful */
+      });
+      if (P.partById) Object.keys(P.partById).forEach(function(k){ delete P.partById[k]; });
+      if (P.partMeshes) Object.keys(P.partMeshes).forEach(function(k){ delete P.partMeshes[k]; });
+      P.groundPart = null;
+      if (P.studioDriving){ P.studioDriving = null; P._studioCarETap = false;
+        if (typeof setStudioPrompt === "function") setStudioPrompt(""); }
+      sess.spawned = [];
+      if (P.faded49) P.faded49 = P.faded49.filter(function(f){ return f.av; }); /* keep avatar/bot ghost entries, drop part entries */
+      P.occMap49 = null; occDirty92();
+      return count; /* avatar, bots and pet are not parts — they stay; respawn point is unchanged */
+    }
+    function removeBot92(sess, bot){
+      if (!bot || bot.dead92) return;
+      bot.dead92 = true;
+      if (P && Array.isArray(P.bots)) drop92(P.bots, function(b){ return b === bot; });
+      if (bot.mesh && bot.mesh.parent) bot.mesh.parent.remove(bot.mesh);
+      if (sess && sess.bots92) sess.bots92 = sess.bots92.filter(function(b){ return b !== bot; });
+    }
+    function botHandle92(sess, bot){
+      var h = {
+        name: bot.def.name,
+        say: function(text){
+          if (bot.dead92 || !alive92(sess, bot)) return false;
+          var t = String(text == null ? "" : text).slice(0, 160);
+          if (typeof filterChat78 === "function") t = filterChat78(t);
+          if (!t || typeof botSayGated54 !== "function") return false;
+          return !!botSayGated54(bot, t); /* sanctioned gate: 10s per bot, 3s global — may stay silent */
+        },
+        moveTo: function(x, y, z){
+          if (bot.dead92 || !alive92(sess, bot)) return false;
+          if (arguments.length >= 3){ bot.y = clampCode90(y, -20, 300, bot.y); }
+          else { z = y; }
+          bot.tx = clampCode90(x, -500, 500, bot.x);
+          bot.tz = clampCode90(z, -500, 500, bot.z);
+          bot.hold92 = false; bot.moving92 = true; bot.wait = 0;
+          return true;
+        },
+        pos: function(){ return { x: bot.x, y: bot.y, z: bot.z }; },
+        remove: function(){ removeBot92(sess, bot); }
+      };
+      return Object.freeze(h);
+    }
     function handle90(sess, part){
       var dead = false;
+      function live(){ return !dead && alive92(sess, part); }
       var h = {
         name: part.name90 || "", type: part.type,
         move: function(x, y, z){
-          if (dead || sess.dead || !P) return;
+          if (!live() || part.anchored) return false; /* anchored = never moves, same promise as the Studio toggle */
           var nx = clampCode90(x, -500, 500, part.x), ny = clampCode90(y, -20, 300, part.y), nz = clampCode90(z, -500, 500, part.z);
           var dx = nx - part.x, dy = ny - part.y, dz = nz - part.z;
           part.x = nx; part.y = ny; part.z = nz;
           var mesh = meshOf90(part);
           if (mesh) mesh.position.set(nx, ny, nz);
           if (P.groundPart === part){ P.px += dx; P.py += dy; P.pz += dz; } /* riding, same as configured Move scripts */
+          return true;
         },
         setColor: function(c){
-          if (dead || sess.dead) return;
-          if (typeof c !== "string" || !/^#[0-9a-fA-F]{6}$/.test(c)) return;
+          if (!live() || !colorOk92(c)) return false;
           part.color = c.toLowerCase();
-          var mesh = meshOf90(part);
-          if (mesh && mesh.material && typeof partMaterial === "function") mesh.material = partMaterial(part);
+          return refreshMat92(sess, part);
         },
         remove: function(){
-          if (dead) return; dead = true;
+          if (dead) return false; dead = true;
+          if (!alive92(sess, part)) return false;
           removePart90(sess, part);
+          return true;
         },
-        pos: function(){ return { x: part.x, y: part.y, z: part.z }; }
+        pos: function(){ return { x: part.x, y: part.y, z: part.z }; },
+        resize: function(sx, sy, sz){
+          if (!live() || part.anchored) return false;
+          var oldSy = part.sy;
+          part.sx = clampCode90(sx, 0.25, 60, part.sx);
+          part.sy = clampCode90(sy, 0.25, 60, part.sy);
+          part.sz = clampCode90(sz, 0.25, 60, part.sz);
+          rebuildMesh92(sess, part); /* fresh geometry at the new size; holder/name/decal preserved */
+          if (P.groundPart === part) P.py += (part.sy - oldSy) / 2; /* rider stays on top */
+          occDirty92();
+          return true;
+        },
+        size: function(){ return { sx: part.sx, sy: part.sy, sz: part.sz }; },
+        setTransparency: function(v){
+          if (!live()) return false;
+          part.transparency = clampCode90(v, 0, 1, 0);
+          return refreshMat92(sess, part); /* still solid unless setCollide(false) — see-through is not walk-through */
+        },
+        transparency: function(){ return part.transparency || 0; },
+        setMaterial: function(m){
+          if (!live() || !MAT92[m]) return false;
+          part.material = m;
+          return refreshMat92(sess, part); /* finish checker + coin gold keep their baked look; the value is stored */
+        },
+        material: function(){ return part.material || "plastic"; },
+        setCollide: function(on){
+          if (!live()) return false;
+          return setCollide92(part, !!on);
+        },
+        canCollide: function(){ return part.canCollide !== false && part.behavior !== "coin"; },
+        setAnchored: function(on){
+          if (!live()) return false;
+          part.anchored = !!on; /* unlocking is always allowed; anchored blocks code move/resize/rotate + configured Move/Spin scripts */
+          return true;
+        },
+        anchored: function(){ return !!part.anchored; },
+        rotate: function(deg){
+          if (!live() || part.anchored) return false;
+          return h.setRotation((part.rot || 0) + clampCode90(deg, -3600, 3600, 0));
+        },
+        setRotation: function(deg){
+          if (!live() || part.anchored) return false;
+          var r = clampCode90(deg, -3600, 3600, part.rot || 0) % 360;
+          if (r < 0) r += 360;
+          part.rot = r; /* degrees, Y axis — partExtents + partMesh already speak this */
+          var mesh = meshOf90(part);
+          if (mesh) mesh.rotation.y = (r * Math.PI) / 180; /* wedge/coin keep their baked X/Z tilt */
+          occDirty92();
+          return true;
+        },
+        rotation: function(){ return part.rot || 0; }
       };
+      h.destroy = h.remove; /* alias */
       return Object.freeze(h);
     }
     function removePart90(sess, part){
-      if (!P || !part) return;
+      if (!P || !part || part.dead92) return;
+      part.dead92 = true; /* every other handle to this part goes inert too */
       var mesh = meshOf90(part);
-      if (mesh && P.scene) P.scene.remove(mesh);
-      if (P.colliders){ var ci = P.colliders.indexOf(part); if (ci >= 0) P.colliders.splice(ci, 1); }
-      if (P.parts){ var pi = P.parts.indexOf(part); if (pi >= 0) P.parts.splice(pi, 1); }
+      if (mesh && mesh.parent) mesh.parent.remove(mesh); /* placed: world group; spawned: scene (.90 only tried scene) */
+      if (mesh) disposeMesh92(mesh);
+      drop92(P.colliders, function(p){ return p === part; });
+      drop92(P.parts, function(p){ return p === part; });
+      drop92(P.coins, function(r){ return r && r.part === part; });
+      drop92(P.pickups, function(r){ return r && r.part === part; });
+      drop92(P.dynParts, function(r){ return r && r.part === part; });
+      drop92(P.scriptHidden, function(r){ return r && r.part === part; }); /* a disappear script must not resurrect it */
+      if (P.studioDriving && P.studioDriving.part === part){
+        P.studioDriving = null; P._studioCarETap = false;
+        if (typeof setStudioPrompt === "function") setStudioPrompt("");
+      }
+      drop92(P.studioCars, function(r){ return r && r.part === part; });
       if (P.partById) delete P.partById[part.id];
       if (P.partMeshes) delete P.partMeshes[part.id];
       if (sess) sess.spawned = sess.spawned.filter(function(s){ return s.part !== part; });
       if (P.groundPart === part) P.groundPart = null;
+      if (P.faded49) P.faded49 = P.faded49.filter(function(f){ return f.av || f.p !== part; });
+      occDirty92();
+    }
+    /* ---- .92 Blox.ui: code-built labels/buttons/panels/popup ----
+       Own layer #codeUi92 inside playWrap at z-index 4: below menu (5),
+       configured creator UI (6), win banner (7), pause (8) and chat (310),
+       so system UI is always above code UI and leave is never trapped.
+       Labels/panels never take clicks; buttons run creator callbacks via
+       callCode90. Text is textContent-only, filterChat78-masked, and
+       fake-system phrases (password/login/...) are replaced wholesale.
+       No input fields exist. Cap 60 live elements per session. */
+    var UI92_CAP = 60;
+    function uiColor92(v, dflt){
+      if (typeof v !== "string") return dflt;
+      v = v.trim().toLowerCase();
+      if (/^#[0-9a-f]{6}$/.test(v)) return v;
+      if (/^#[0-9a-f]{3}$/.test(v)) return "#" + v.charAt(1) + v.charAt(1) + v.charAt(2) + v.charAt(2) + v.charAt(3) + v.charAt(3);
+      return dflt;
+    }
+    function uiText92(v){
+      var t = String(v == null ? "" : v).slice(0, 200);
+      var norm = t.replace(/([a-z0-9])([A-Z])/g, "$1 $2")
+        .replace(/([a-zA-Z])@([a-zA-Z])/g, "$1a$2")
+        .replace(/([a-zA-Z])\$([a-zA-Z])/g, "$1s$2")
+        .replace(/([a-zA-Z])!([a-zA-Z])/g, "$1i$2")
+        .toLowerCase()
+        .replace(/[013457]/g, function(c){ return { "0":"o", "1":"i", "3":"e", "4":"a", "5":"s", "7":"t" }[c]; })
+        .replace(/[^a-z]+/g, " ");
+      norm = " " + norm.trim() + " ";
+      if (/ (password|pass word|passcode|pass code|login|log in|signin|sign in|username|user name|verify your account) /.test(norm)) return "🚫 Blocked";
+      if (typeof filterChat78 === "function") t = filterChat78(t);
+      return t;
+    }
+    function uiCapNote92(sess){
+      if (sess.uiCapNote92) return;
+      sess.uiCapNote92 = true;
+      if (typeof chatSys === "function") chatSys("⚠ Code UI: max " + UI92_CAP + " labels/buttons/panels at once — remove() one before making more.");
+    }
+    function initUi92(sess){
+      sess.ui = []; sess.uiLayer92 = null;
+      try {
+        if (typeof document === "undefined" || typeof $ !== "function") return;
+        var wrap = $("playWrap");
+        if (!wrap) return;
+        var stale = document.getElementById("codeUi92");
+        if (stale && stale.parentNode) stale.parentNode.removeChild(stale);
+        var layer = document.createElement("div");
+        layer.id = "codeUi92";
+        layer.style.cssText = "position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;";
+        wrap.appendChild(layer);
+        sess.uiLayer92 = layer;
+      } catch(e){ sess.uiLayer92 = null; }
+    }
+    function cleanupUi92(sess){
+      if (!sess) return;
+      (sess.ui || []).forEach(function(r){ r.dead = true; r.clickRec92 = null; });
+      sess.ui = [];
+      try { if (sess.uiLayer92 && sess.uiLayer92.parentNode) sess.uiLayer92.parentNode.removeChild(sess.uiLayer92); } catch(e){}
+      sess.uiLayer92 = null;
+    }
+    function uiFind92(sess, handle){
+      for (var i = 0; i < sess.ui.length; i++)
+        if (sess.ui[i].handle === handle && !sess.ui[i].dead) return sess.ui[i];
+      return null;
+    }
+    function uiRemove92(sess, rec){
+      if (!rec || rec.dead) return;
+      rec.children92.slice().forEach(function(c){ uiRemove92(sess, c); });
+      rec.dead = true; rec.clickRec92 = null;
+      var i = sess.ui.indexOf(rec);
+      if (i >= 0) sess.ui.splice(i, 1);
+      if (rec.parent92){
+        var j = rec.parent92.children92.indexOf(rec);
+        if (j >= 0) rec.parent92.children92.splice(j, 1);
+      }
+      try { if (rec.el.parentNode) rec.el.parentNode.removeChild(rec.el); } catch(e){}
+    }
+    function uiSetText92(rec, v){
+      var raw = String(v == null ? "" : v).slice(0, 200);
+      if (raw === rec.lastRaw92) return; /* cheap path: score labels updated every tick */
+      rec.lastRaw92 = raw;
+      rec.textEl92.textContent = uiText92(raw);
+    }
+    function uiPos92(rec, x, y){
+      rec.x92 = clampCode90(x, 0, 100, rec.x92);
+      rec.y92 = clampCode90(y, 0, 100, rec.y92);
+      rec.el.style.left = rec.x92 + "%";
+      rec.el.style.top = rec.y92 + "%";
+    }
+    function uiSize92(rec, w, h){
+      if (w != null && isFinite(Number(w))) rec.el.style.width = clampCode90(w, 24, 1200, 24) + "px";
+      if (h != null && isFinite(Number(h))) rec.el.style.height = clampCode90(h, 24, 800, 24) + "px";
+    }
+    function uiEl92(sess, kind, opts){
+      if (sess.dead || !sess.uiLayer92) return null;
+      if (sess.ui.length >= UI92_CAP){ uiCapNote92(sess); return null; }
+      opts = (opts && typeof opts === "object") ? opts : {};
+      var parentRec = opts.inside ? uiFind92(sess, opts.inside) : null;
+      if (parentRec && parentRec.kind !== "panel") parentRec = null;
+      var handleUi92;
+      try {
+        var el = document.createElement(kind === "button" ? "button" : "div");
+        if (kind === "button") el.type = "button";
+        var rec = { kind: kind, el: el, textEl92: el, dead: false, handle: null,
+          parent92: parentRec, children92: [], clickRec92: null, lastClick92: 0,
+          lastRaw92: null, shown92: !opts.hidden,
+          x92: 50, y92: kind === "label" ? 10 : kind === "button" ? 88 : 50 };
+        el.style.cssText = "position:absolute;transform:translate(-50%,-50%);box-sizing:border-box;margin:0;overflow:hidden;word-break:break-word;white-space:pre-wrap;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;font-family:inherit;" +
+          (parentRec ? "max-width:100%;max-height:100%;" : "max-width:92vw;max-height:45vh;");
+        if (kind === "panel"){
+          el.style.borderRadius = "14px";
+          el.style.border = "1px solid rgba(255,255,255,.18)";
+          el.style.pointerEvents = "none";
+          var span = document.createElement("span");
+          span.style.cssText = "position:absolute;inset:0;padding:.6em;overflow:hidden;word-break:break-word;pointer-events:none;box-sizing:border-box;";
+          el.appendChild(span);
+          rec.textEl92 = span; /* panel text lives in the span so setText never wipes children */
+        } else if (kind === "button"){
+          el.style.border = "0";
+          el.style.borderRadius = "12px";
+          el.style.padding = ".55em 1.1em";
+          el.style.minHeight = "44px";
+          el.style.cursor = "pointer";
+          el.style.pointerEvents = "auto";
+          el.style.touchAction = "manipulation";
+          el.style.boxShadow = "0 4px 14px rgba(0,0,0,.35)";
+        } else {
+          el.style.borderRadius = ".6em";
+          el.style.padding = ".25em .6em";
+          el.style.pointerEvents = "none";
+          el.style.textShadow = "0 2px 8px rgba(0,0,0,.45)";
+        }
+        var bg = uiColor92(opts.bg, uiColor92(opts.color, kind === "label" ? "" : kind === "button" ? "#0b7fd4" : "#141a2e"));
+        if (bg) el.style.background = bg;
+        el.style.color = uiColor92(opts.textColor, "#ffffff");
+        el.style.fontSize = clampCode90(opts.size, 10, 64, kind === "label" ? 20 : kind === "button" ? 18 : 16) + "px";
+        el.style.fontWeight = kind === "panel" ? "600" : "800";
+        el.style.textAlign = (opts.align === "left" || opts.align === "right") ? opts.align : "center";
+        el.style.opacity = String(clampCode90(opts.opacity, 0, 1, kind === "panel" ? 0.92 : 1));
+        if (kind === "panel") uiSize92(rec, opts.w != null ? opts.w : 320, opts.h != null ? opts.h : 200);
+        else uiSize92(rec, opts.w, opts.h);
+        uiPos92(rec, opts.x, opts.y);
+        if (!rec.shown92) el.style.display = "none";
+        uiSetText92(rec, opts.text != null ? opts.text : kind === "button" ? "Button" : "");
+        handleUi92 = {
+          setText: function(t){ if (!rec.dead) uiSetText92(rec, t); return handleUi92; },
+          setColor: function(c){ if (!rec.dead){ var v = uiColor92(c, ""); if (v) el.style.background = v; } return handleUi92; },
+          setTextColor: function(c){ if (!rec.dead){ var v = uiColor92(c, ""); if (v) el.style.color = v; } return handleUi92; },
+          setPos: function(x, y){ if (!rec.dead) uiPos92(rec, x, y); return handleUi92; },
+          setSize: function(w, hh){ if (!rec.dead) uiSize92(rec, w, hh); return handleUi92; },
+          show: function(){ if (!rec.dead){ rec.shown92 = true; el.style.display = ""; } return handleUi92; },
+          hide: function(){ if (!rec.dead){ rec.shown92 = false; el.style.display = "none"; } return handleUi92; },
+          toggle: function(){
+            if (rec.dead) return false;
+            rec.shown92 = !rec.shown92;
+            el.style.display = rec.shown92 ? "" : "none";
+            return rec.shown92;
+          },
+          remove: function(){ uiRemove92(sess, rec); }
+        };
+        if (kind === "button"){
+          handleUi92.onClick = function(fn){
+            if (!rec.dead) rec.clickRec92 = typeof fn === "function" ? { fn: fn, errs: 0, slow: 0, dead: false, cd: 0 } : null;
+            return handleUi92;
+          };
+          var stop92 = function(e){ if (e && e.stopPropagation) e.stopPropagation(); };
+          el.addEventListener("pointerdown", stop92);
+          el.addEventListener("touchstart", stop92, { passive: true });
+          el.addEventListener("click", function(e){
+            if (e){ if (e.stopPropagation) e.stopPropagation(); if (e.preventDefault) e.preventDefault(); }
+            try { el.blur(); } catch(err){}
+            if (rec.dead || sess.dead || !rec.clickRec92) return;
+            var now = Date.now();
+            if (now - rec.lastClick92 < 250) return; /* per-button click rate limit */
+            rec.lastClick92 = now;
+            callCode90(sess, rec.clickRec92, [], "ui button");
+          });
+          if (typeof opts.onClick === "function") handleUi92.onClick(opts.onClick);
+        }
+        rec.handle = Object.freeze(handleUi92);
+        (parentRec ? parentRec.el : sess.uiLayer92).appendChild(el);
+        if (parentRec) parentRec.children92.push(rec);
+        sess.ui.push(rec);
+        return rec.handle;
+      } catch(e){ return null; }
+    }
+    function uiPopup92(sess, opts){
+      if (sess.dead || !sess.uiLayer92) return null;
+      opts = (opts && typeof opts === "object") ? opts : {};
+      if (sess.ui.length + 4 > UI92_CAP){ uiCapNote92(sess); return null; } /* panel+title+text+button, atomic */
+      var panel = uiEl92(sess, "panel", { x: opts.x != null ? opts.x : 50, y: opts.y != null ? opts.y : 50,
+        w: opts.w != null ? opts.w : 340, h: opts.h != null ? opts.h : 240,
+        bg: opts.bg, color: opts.color, textColor: opts.textColor, opacity: opts.opacity, hidden: opts.hidden });
+      if (!panel) return null;
+      var panelRec = uiFind92(sess, panel);
+      if (panelRec){
+        panelRec.el.style.pointerEvents = "auto"; /* popup box swallows clicks; system UI still above at z5+ */
+        panelRec.el.addEventListener("pointerdown", function(e){ if (e && e.stopPropagation) e.stopPropagation(); });
+      }
+      var title = uiEl92(sess, "label", { inside: panel, x: 50, y: 16, w: 300, size: 28,
+        text: opts.title != null ? opts.title : "", textColor: opts.textColor });
+      var body = uiEl92(sess, "label", { inside: panel, x: 50, y: 47, w: 300, size: 17,
+        text: opts.text != null ? opts.text : "", textColor: opts.textColor });
+      var btn = uiEl92(sess, "button", { inside: panel, x: 50, y: 82, w: 190, h: 48,
+        text: opts.button != null ? opts.button : "OK", color: opts.buttonColor });
+      if (!title || !body || !btn){ panel.remove(); return null; }
+      if (typeof opts.onClick === "function") btn.onClick(opts.onClick);
+      else btn.onClick(function(){ panel.hide(); });
+      var h = {
+        show: function(){ panel.show(); return h; },
+        hide: function(){ panel.hide(); return h; },
+        toggle: function(){ return panel.toggle(); },
+        remove: function(){ panel.remove(); },
+        onClick: function(fn){ btn.onClick(fn); return h; },
+        setText: function(t){ body.setText(t); return h; },
+        setTitle: function(t){ title.setText(t); return h; }
+      };
+      return Object.freeze(h);
+    }
+    function makeUi92(sess){
+      return Object.freeze({
+        label: function(opts){ return uiEl92(sess, "label", opts); },
+        button: function(opts){ return uiEl92(sess, "button", opts); },
+        panel: function(opts){ return uiEl92(sess, "panel", opts); },
+        popup: function(opts){ return uiPopup92(sess, opts); },
+        clear: function(){ (sess.ui || []).slice().forEach(function(r){ uiRemove92(sess, r); }); }
+      });
     }
     function makeBlox90(sess){
       function rec90(list, fn, cap){
@@ -56630,28 +57486,186 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         },
         spawnPart: function(opts){
           if (sess.dead || !P || !P.scene || typeof mkPart !== "function" || typeof partMesh !== "function") return null;
-          if (sess.spawned.length >= 200) return null;
+          /* .92: the cap is TOTAL parts (placed + spawned) so code can
+             build a whole 500-part map on an empty place, and a full
+             place refuses honestly instead of silently. */
+          if (Array.isArray(P.parts) && P.parts.length >= 500){
+            if (sess.t - (sess.capMsgAt92 == null ? -9 : sess.capMsgAt92) >= 5){
+              sess.capMsgAt92 = sess.t;
+              if (typeof chatSys === "function") chatSys("⚠ Code: this game already has 500 parts (the max), so Blox could not add another part. Remove some parts first.");
+            }
+            return null;
+          }
           opts = opts || {};
-          var types = { block:1, wall:1, ball:1, pillar:1, lava:1, checkpoint:1, bounce:1, coin:1, wedge:1, cylinder:1, sphere:1, torus:1 };
+          var types = { block:1, wall:1, ball:1, pillar:1, lava:1, checkpoint:1, bounce:1, coin:1, finish:1, spawn:1, wedge:1, cylinder:1, sphere:1, torus:1 };
           var type = types[opts.type] ? opts.type : "block";
+          var rot92 = clampCode90(opts.rot, -3600, 3600, 0) % 360;
+          if (rot92 < 0) rot92 += 360;
           var part = mkPart(type,
             clampCode90(opts.x, -500, 500, 0), clampCode90(opts.y, -20, 300, 3), clampCode90(opts.z, -500, 500, 0),
             { sx: clampCode90(opts.sx, 0.25, 60, undefined), sy: clampCode90(opts.sy, 0.25, 60, undefined), sz: clampCode90(opts.sz, 0.25, 60, undefined),
-              color: (typeof opts.color === "string" && /^#[0-9a-fA-F]{6}$/.test(opts.color)) ? opts.color.toLowerCase() : undefined });
+              rot: rot92,
+              color: colorOk92(opts.color) ? opts.color.toLowerCase() : undefined });
           if (opts.name) part.name90 = String(opts.name).slice(0, 40);
-          if (opts.canCollide === false) part.canCollide = false;
+          if (MAT92[opts.material]) part.material = opts.material;
+          if (opts.transparency != null) part.transparency = clampCode90(opts.transparency, 0, 1, 0);
+          if (opts.anchored) part.anchored = true;
+          part.canCollide = opts.canCollide !== false;
           var mesh = partMesh(part);
           P.scene.add(mesh);
           P.parts.push(part);
-          if (P.partById) P.partById[part.id] = part;
-          if (P.partMeshes) P.partMeshes[part.id] = mesh;
+          if (!P.partById) P.partById = {};
+          if (!P.partMeshes) P.partMeshes = {};
+          P.partById[part.id] = part;
+          P.partMeshes[part.id] = mesh;
+          /* finish/checkpoint/lava/bounce win/kill/save through
+             moveAxis, so they must be colliders; coin never is
+             (visual-only — it pays nothing, onTouch + giveCoins is
+             the paying route). canCollide:false makes any of them
+             decorative: a see-through finish pad does not win. */
           if (part.canCollide !== false && part.behavior !== "coin" && P.colliders) P.colliders.push(part);
+          if (type === "spawn"){
+            /* a code spawn pad IS the respawn point, feet on its top —
+               same math startPlay uses for a placed spawn part */
+            P.respawn = { x: part.x, y: part.y + part.sy / 2 + 0.1, z: part.z };
+            P.botHome = { x: P.respawn.x, y: P.respawn.y, z: P.respawn.z };
+          }
           sess.spawned.push({ part: part, mesh: mesh });
+          occDirty92();
           return handle90(sess, part);
         },
         part: function(name){
           var p = findPart90(name);
           return p ? handle90(sess, p) : null;
+        },
+        clearMap: function(){ return clearMap92(sess); },
+        partCount: function(){ return (P && Array.isArray(P.parts)) ? P.parts.length : 0; },
+        findParts: function(name){
+          if (!P || !Array.isArray(P.parts) || name == null) return [];
+          var nm = String(name);
+          var byName = P.parts.filter(function(p){ return p && p.name90 === nm; });
+          var found = byName.length ? byName
+            : P.parts.filter(function(p){ return p && p.id === nm; });
+          if (!found.length) found = P.parts.filter(function(p){ return p && p.type === nm; });
+          return found.map(function(p){ return handle90(sess, p); });
+        },
+        setSpawn: function(x, y, z){
+          if (sess.dead || !P) return null;
+          P.respawn = { x: clampCode90(x, -500, 500, P.respawn.x),
+                        y: clampCode90(y, -20, 300, P.respawn.y),
+                        z: clampCode90(z, -500, 500, P.respawn.z) };
+          P.botHome = { x: P.respawn.x, y: P.respawn.y, z: P.respawn.z };
+          return { x: P.respawn.x, y: P.respawn.y, z: P.respawn.z }; /* y is FEET height, like playerPos */
+        },
+        spawnPos: function(){
+          return (P && P.respawn) ? { x: P.respawn.x, y: P.respawn.y, z: P.respawn.z } : { x: 0, y: 3, z: 0 };
+        },
+        setCheckpoint: function(x, y, z){
+          /* alias of setSpawn: mid-game, the checkpoint IS where you
+             come back — one respawn point, two names for the two jobs */
+          return api.setSpawn(x, y, z);
+        },
+        onRespawn: function(fn){
+          if (!sess.respawnFns92.length && P) sess.lastFalls92 = P.falls || 0; /* baseline at first registration */
+          rec90(sess.respawnFns92, fn);
+        },
+        setSky: function(c){
+          if (sess.dead || !P || !P.scene || !colorOk92(c) || typeof THREE === "undefined") return false;
+          P.scene.background = new THREE.Color(c.toLowerCase());
+          if (P.scene.fog && !sess.fogSet92 && P.scene.fog.color && P.scene.fog.color.set)
+            P.scene.fog.color.set(c.toLowerCase()); /* horizon follows the sky until setFog says otherwise */
+          return true;
+        },
+        setFog: function(c, near, far){
+          if (sess.dead || !P || !P.scene || typeof THREE === "undefined") return false;
+          if (c === "off" || c === null || c === false){ P.scene.fog = null; sess.fogSet92 = true; return true; }
+          if (!colorOk92(c)) return false;
+          var n92 = clampCode90(near, 0, 400, 90);
+          var f92 = clampCode90(far, n92 + 1, 1000, Math.max(220, n92 + 1));
+          if (P.scene.fog){ P.scene.fog.color.set(c.toLowerCase()); P.scene.fog.near = n92; P.scene.fog.far = f92; }
+          else P.scene.fog = new THREE.Fog(c.toLowerCase(), n92, f92);
+          sess.fogSet92 = true;
+          return true;
+        },
+        setLighting: function(mult){
+          if (sess.dead || !P || !P.scene || !P.scene.traverse) return false;
+          var m92 = clampCode90(mult, 0.2, 1.5, 1), seen92 = 0;
+          P.scene.traverse(function(o){
+            if (o && o.isLight && typeof o.intensity === "number"){
+              if (!o.userData) o.userData = {};
+              if (o.userData.base92 == null) o.userData.base92 = o.intensity; /* first call captures the base — calls never compound */
+              o.intensity = o.userData.base92 * m92;
+              seen92++;
+            }
+          });
+          return seen92 ? m92 : false;
+        },
+        sound: function(name){
+          var presets92 = { coin:[880, 0.12, "sine", 0.08, 1320], jump:[300, 0.16, "sine", 0.07, 700],
+            win:[660, 0.35, "triangle", 0.09, 990], lose:[330, 0.35, "sawtooth", 0.06, 110],
+            click:[600, 0.05, "square", 0.05, 0], pop:[500, 0.09, "triangle", 0.08, 900] };
+          var pr92 = presets92[String(name || "")];
+          if (!pr92 || sess.dead || !P || typeof sfx !== "function") return false;
+          if (sess.t - (sess.soundAt92 == null ? -9 : sess.soundAt92) < 0.1) return false; /* rate limit: 10 sounds a second, max */
+          sess.soundAt92 = sess.t;
+          sfx(pr92[0], pr92[1], pr92[2], pr92[3], pr92[4] || undefined); /* respects the player's sound-effects setting */
+          return true;
+        },
+        keyDown: function(name){
+          var map92 = { w:"KeyW", a:"KeyA", s:"KeyS", d:"KeyD", e:"KeyE", space:"Space",
+            arrowup:"ArrowUp", arrowdown:"ArrowDown", arrowleft:"ArrowLeft", arrowright:"ArrowRight",
+            up:"ArrowUp", down:"ArrowDown", left:"ArrowLeft", right:"ArrowRight" };
+          var k92 = String(name || "").toLowerCase().replace(/\s+/g, "");
+          if (k92 === "shift") return typeof keys !== "undefined" && !!(keys.ShiftLeft || keys.ShiftRight);
+          var code92 = map92[k92];
+          if (!code92 || typeof keys === "undefined") return false;
+          return !!keys[code92]; /* touch buttons set the same keys for w/a/s/d/e/space/shift; arrows are keyboard-only */
+        },
+        spawnBot: function(opts){
+          if (sess.dead || !P || !P.scene || !Array.isArray(P.bots) ||
+              typeof buildAvatarMesh !== "function" || typeof labelSprite !== "function") return null;
+          if (P.bots.length >= 12){
+            if (sess.t - (sess.botMsgAt92 == null ? -9 : sess.botMsgAt92) >= 5){
+              sess.botMsgAt92 = sess.t;
+              if (typeof chatSys === "function") chatSys("⚠ Code: this game already has 12 bots (the max), so Blox could not add another bot.");
+            }
+            return null;
+          }
+          opts = opts || {};
+          var nm92 = String(opts.name == null ? "buddy" : opts.name).slice(0, 24);
+          if (typeof filterChat78 === "function") nm92 = filterChat78(nm92);
+          nm92 = nm92.replace(/^\s+|\s+$/g, "").slice(0, 16);
+          if (!nm92 || nm92.indexOf("*") >= 0) nm92 = "buddy";
+          var base92 = (typeof BOT_DEFS !== "undefined" && BOT_DEFS.length)
+            ? BOT_DEFS[(sess.bots92.length) % BOT_DEFS.length] : null;
+          var cols92 = { head:"#f5cd30", torso:"#0b7fd4", arms:"#f5cd30", legs:"#a4bd47" };
+          if (base92 && base92.colors) ["head","torso","arms","legs"].forEach(function(k){
+            if (colorOk92(base92.colors[k])) cols92[k] = base92.colors[k];
+          });
+          if (opts.colors) ["head","torso","arms","legs"].forEach(function(k){
+            if (colorOk92(opts.colors[k])) cols92[k] = opts.colors[k].toLowerCase();
+          });
+          if (colorOk92(opts.color)) cols92.torso = opts.color.toLowerCase();
+          var faces92 = { happy:1, cool:1, grin:1, smile:1 };
+          var def92 = { name: nm92, colors: cols92, face: faces92[opts.face] ? opts.face : "smile" };
+          var home92 = P.respawn || { x: 0, y: 3, z: 0 };
+          var bx92 = clampCode90(opts.x, -500, 500, home92.x + 3);
+          var by92 = clampCode90(opts.y, -20, 300, home92.y);
+          var bz92 = clampCode90(opts.z, -500, 500, home92.z);
+          var mesh92 = buildAvatarMesh(def92);
+          P.scene.add(mesh92);
+          var label92 = labelSprite(nm92, "BOT"); /* always tagged BOT — a code bot can never pass as a player */
+          label92.position.y = 2.85;
+          mesh92.add(label92);
+          mesh92.position.set(bx92, by92, bz92);
+          var bot92 = { def: def92, mesh: mesh92, x: bx92, y: by92, z: bz92,
+            tx: bx92, tz: bz92, wait: 999, bubble: null, bubbleT: 0,
+            phase: Math.random() * 7, faceYaw: Math.PI,
+            code92: true, hold92: true, moving92: false };
+          bot92.label60 = label92;
+          P.bots.push(bot92); /* the generic wander loop animates it; tickCode90 pins wait so it stays put until moveTo */
+          sess.bots92.push(bot92);
+          return botHandle92(sess, bot92);
         },
         playerPos: function(){ return P ? { x: P.px, y: P.py, z: P.pz } : { x: 0, y: 0, z: 0 }; },
         teleport: function(x, y, z){
@@ -56710,19 +57724,34 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
           if (typeof filterChat78 === "function") t = filterChat78(t);
           if (!t || typeof botSayGated54 !== "function") return false;
           return !!botSayGated54(P.bots[0], t); /* sanctioned rate-limit gate — may stay silent */
-        }
+        },
+        ui: makeUi92(sess)
       };
+      /* ===== .92 W5 PvP API (delimited — W3 merges around this) ===== */
+      api.setPvP = function(on){ return (typeof setPvp92 === "function") ? setPvp92(!!on, false) : false; };
+      api.isPvP = function(){ return !!(P && P.pvp92 && P.pvp92.on); };
+      api.health = function(){ return (typeof pvpHealth92 === "function") ? pvpHealth92() : 100; };
+      api.setHealth = function(n){ return (typeof pvpSetHealth92 === "function") ? pvpSetHealth92(n) : false; };
+      api.heal = function(n){ return (typeof pvpHeal92 === "function") ? pvpHeal92(n) : false; };
+      api.onDamage = function(fn){ if (!sess.pvpDamage92) sess.pvpDamage92 = []; rec90(sess.pvpDamage92, fn); };
+      api.onDeath = function(fn){ if (!sess.pvpDeath92) sess.pvpDeath92 = []; rec90(sess.pvpDeath92, fn); };
+      api.onKill = function(fn){ if (!sess.pvpKill92) sess.pvpKill92 = []; rec90(sess.pvpKill92, fn); };
+      /* ===== end .92 W5 PvP API ===== */
       return Object.freeze(api);
     }
     function initCode90(game){
       if (!P || !game || typeof game.code90 !== "string" || !game.code90.trim()) return;
       var sess = { t: 0, test: !!P.test, dead: false, startFns: [], tickFns: [], touch: [], chatFns: [],
         timers: [], spawned: [], coinsGiven: 0, coinNoteShown: false, won90: false,
-        speedMult: 1, jumpMult: 1, msgAt: -9, toastAt: -9, errShown: false, src: game.code90 };
+        ui: [], uiLayer92: null, uiCapNote92: false,
+        speedMult: 1, jumpMult: 1, msgAt: -9, toastAt: -9, errShown: false, src: game.code90,
+        respawnFns92: [], lastFalls92: (P.falls || 0), bots92: [],
+        capMsgAt92: -9, botMsgAt92: -9, soundAt92: -9, fogSet92: false };
       P.code90 = sess;
+      initUi92(sess); /* .92: layer exists before code runs, so top-level Blox.ui works */
       var run;
       try { run = compileCode90(game.code90.slice(0, CODE90_CAP), makeBlox90(sess)); }
-      catch(err){ sess.dead = true; codeErr90(sess, err, "loading the code"); return; }
+      catch(err){ sess.dead = true; cleanupUi92(sess); codeErr90(sess, err, "loading the code"); return; }
       try { run(); }
       catch(err){ codeErr90(sess, err, "starting the code"); }
       sess.startFns.slice().forEach(function(rec){ callCode90(sess, rec, [], "onStart"); });
@@ -56731,6 +57760,27 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       var sess = P && P.code90;
       if (!sess || sess.dead) return;
       sess.t += dt;
+      /* .92 onRespawn: doRespawn bumps P.falls twice per death (death
+         start + forced teleport), so fire once, only after the death
+         beat ends — falls-change detection, no doRespawn edit. */
+      if (sess.respawnFns92 && sess.respawnFns92.length && (P.falls || 0) !== sess.lastFalls92 &&
+          !P.dying37 && !(P.respawnWait > 0)){
+        sess.lastFalls92 = P.falls || 0;
+        sess.respawnFns92.slice().forEach(function(rec){
+          callCode90(sess, rec, [sess.lastFalls92], "onRespawn");
+        });
+      }
+      /* .92 code bots: pin the wander loop's wait so a held bot stays
+         put and a moveTo bot keeps walking (the loop retargets around
+         botHome whenever wait runs out near its target). */
+      if (sess.bots92) sess.bots92.slice().forEach(function(b){
+        if (b.dead92) return;
+        if (b.hold92){ b.wait = 999; return; }
+        if (b.moving92){
+          if (Math.hypot(b.tx - b.x, b.tz - b.z) <= 1.2){ b.moving92 = false; b.hold92 = true; b.wait = 999; }
+          else b.wait = 0;
+        }
+      });
       for (var i = sess.timers.length - 1; i >= 0; i--){
         var tm = sess.timers[i];
         if (tm.dead){ sess.timers.splice(i, 1); continue; }
@@ -56766,8 +57816,11 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       var sess = P && P.code90;
       if (!sess) return;
       sess.dead = true;
+      cleanupUi92(sess); /* .92: code-UI layer + handles die with the session */
       sess.spawned.slice().forEach(function(s){ removePart90(sess, s.part); });
+      (sess.bots92 || []).slice().forEach(function(b){ removeBot92(sess, b); }); /* .92: code bots leave with the code */
       sess.timers = []; sess.tickFns = []; sess.touch = []; sess.chatFns = []; sess.startFns = [];
+      sess.respawnFns92 = []; sess.bots92 = [];
       if (P) P.code90 = null;
     }
     /* ---- Studio code editor ---- */
@@ -56876,6 +57929,563 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         "  if (stage < 4){ Blox.toast(\"Hit all 3 checkpoints first!\"); return; }",
         "  Blox.message(\"Finished in \" + Math.round(Blox.time() - startAt) + \" seconds!\");",
         "  Blox.win();",
+        "});"
+      ].join("\n") },
+      { id: "codeobby", label: "Full Game: Code Obby", code: [
+        "// Full Game: Code Obby",
+        "// This code builds the WHOLE game: the map, the timer,",
+        "// the checkpoints and the win popup. Press Test and play!",
+        "// Remix it: change the colors, gaps and heights.",
+        "",
+        "Blox.clearMap();",
+        "Blox.setSky(\"#87ceeb\");",
+        "Blox.setFog(\"#cfe8ff\", 60, 220);",
+        "",
+        "var done = false;",
+        "var stage = 0;",
+        "var runStart = 0;",
+        "var shown = -1;",
+        "var lastReset = -9;",
+        "",
+        "// The timer label that floats on the game view.",
+        "// x and y are percents, so 50 is the middle.",
+        "var hud = Blox.ui.label({ text: \"Time: 0  Checkpoint: 0/2\",",
+        "  x: 50, y: 6, w: 560, h: 44, size: 22,",
+        "  bg: \"#23252b\", textColor: \"#ffffff\" });",
+        "",
+        "function refreshHud() {",
+        "  var t = Math.floor((Blox.time() - runStart) * 10) / 10;",
+        "  if (t === shown) return;",
+        "  shown = t;",
+        "  hud.setText(\"Time: \" + t + \"   Checkpoint: \" + stage + \"/2\");",
+        "}",
+        "",
+        "Blox.onTick(function(dt) {",
+        "  if (done === false) refreshHud();",
+        "  // Press E to go back to your checkpoint.",
+        "  if (Blox.keyDown(\"e\") && Blox.time() - lastReset > 2) {",
+        "    lastReset = Blox.time();",
+        "    Blox.respawn();",
+        "  }",
+        "});",
+        "",
+        "// ---- The start pad ----",
+        "Blox.spawnPart({ type: \"block\", x: 0, y: 1, z: 0,",
+        "  sx: 12, sy: 1, sz: 12, color: \"#3a4356\",",
+        "  name: \"startPad\", anchored: true });",
+        "Blox.spawnPart({ type: \"spawn\", x: 0, y: 1.75, z: 0,",
+        "  sx: 5, sy: 0.5, sz: 5, color: \"#22c55e\", name: \"startSpawn\" });",
+        "Blox.setSpawn(0, 3, 0);",
+        "Blox.spawnPart({ type: \"pillar\", x: -5, y: 4, z: -5,",
+        "  sx: 1.6, sy: 6, sz: 1.6, color: \"#f5b301\" });",
+        "Blox.spawnPart({ type: \"pillar\", x: 5, y: 4, z: -5,",
+        "  sx: 1.6, sy: 6, sz: 1.6, color: \"#f5b301\" });",
+        "// A bounce pad in the corner, just for fun.",
+        "Blox.spawnPart({ type: \"bounce\", x: -4, y: 1.75, z: 4,",
+        "  sx: 3, sy: 0.5, sz: 3, color: \"#f5b301\", name: \"funBounce\" });",
+        "",
+        "// A guide bot who cheers you on.",
+        "var guide = Blox.spawnBot({ name: \"Guide\", x: 3, y: 1.5, z: -3 });",
+        "",
+        "// ---- Checkpoints save where you respawn ----",
+        "function makeCheckpoint(num, cx, cy, cz) {",
+        "  Blox.spawnPart({ type: \"checkpoint\", x: cx, y: cy + 0.75, z: cz,",
+        "    sx: 4, sy: 0.5, sz: 4, color: \"#22c55e\", name: \"cp\" + num });",
+        "  Blox.onTouch(\"cp\" + num, function() {",
+        "    if (stage >= num) return;",
+        "    stage = num;",
+        "    Blox.setCheckpoint(cx, cy + 2.5, cz);",
+        "    Blox.sound(\"coin\");",
+        "    Blox.toast(\"Checkpoint \" + num + \" saved!\");",
+        "    shown = -1;",
+        "    refreshHud();",
+        "  });",
+        "}",
+        "",
+        "// ---- The course: a loop builds 18 rainbow platforms ----",
+        "var colors = [\"#e5484d\", \"#f2780c\", \"#f5b301\", \"#3f9e4d\",",
+        "  \"#0b7fd4\", \"#8b4fa8\", \"#e56bb1\"];",
+        "var zig = [0, 3, 0, -3];",
+        "var colorPick = 0;",
+        "var zigPick = 0;",
+        "var lastX = 0;",
+        "var lastY = 1;",
+        "var lastZ = 0;",
+        "",
+        "for (var i = 0; i < 18; i = i + 1) {",
+        "  var px = 11 + i * 7;",
+        "  var py = 1 + i * 0.35;",
+        "  var pz = zig[zigPick];",
+        "  zigPick = zigPick + 1;",
+        "  if (zigPick >= zig.length) zigPick = 0;",
+        "  Blox.spawnPart({ type: \"block\", x: px, y: py, z: pz,",
+        "    sx: 4.5, sy: 1, sz: 4.5, color: colors[colorPick],",
+        "    name: \"plat\" + i, anchored: true });",
+        "  colorPick = colorPick + 1;",
+        "  if (colorPick >= colors.length) colorPick = 0;",
+        "  // A gold coin above every third platform (decoration).",
+        "  if (i === 2 || i === 5 || i === 8 || i === 11 || i === 14) {",
+        "    Blox.spawnPart({ type: \"coin\", x: px, y: py + 2, z: pz,",
+        "      name: \"coin\" + i });",
+        "  }",
+        "  if (i === 5) makeCheckpoint(1, px, py, pz);",
+        "  if (i === 11) makeCheckpoint(2, px, py, pz);",
+        "  lastX = px;",
+        "  lastY = py;",
+        "  lastZ = pz;",
+        "}",
+        "",
+        "// Code coins are decorations, not real Coins. Touching",
+        "// one makes it vanish with a ding.",
+        "Blox.onTouch(\"coin\", function(coinPart) {",
+        "  coinPart.remove();",
+        "  Blox.sound(\"coin\");",
+        "});",
+        "",
+        "// ---- Lava underneath, so falling matters ----",
+        "for (var s = 0; s < 3; s = s + 1) {",
+        "  Blox.spawnPart({ type: \"lava\", x: 20 + s * 48, y: -3, z: 0,",
+        "    sx: 48, sy: 1, sz: 34, name: \"lavaSea\" + s });",
+        "}",
+        "",
+        "// ---- Clouds you can see through (they do not block you) ----",
+        "for (var c = 0; c < 6; c = c + 1) {",
+        "  var cloudZ = -14;",
+        "  if (c === 1 || c === 3 || c === 5) cloudZ = 14;",
+        "  Blox.spawnPart({ type: \"ball\", x: 10 + c * 24, y: 17, z: cloudZ,",
+        "    sx: 9, sy: 3, sz: 6, color: \"#ffffff\",",
+        "    transparency: 0.35, canCollide: false });",
+        "}",
+        "",
+        "// ---- The finish ----",
+        "var finishX = lastX + 9;",
+        "var finishY = lastY + 0.35;",
+        "Blox.spawnPart({ type: \"block\", x: finishX, y: finishY, z: lastZ,",
+        "  sx: 10, sy: 1, sz: 10, color: \"#232a3a\",",
+        "  name: \"finishPad\", anchored: true });",
+        "Blox.spawnPart({ type: \"finish\", x: finishX, y: finishY + 0.75, z: lastZ,",
+        "  sx: 6, sy: 0.5, sz: 6, color: \"#ffffff\", name: \"finishLine\" });",
+        "Blox.spawnPart({ type: \"pillar\", x: finishX - 4, y: finishY + 3, z: lastZ - 4,",
+        "  sx: 1.6, sy: 6, sz: 1.6, color: \"#f5b301\" });",
+        "Blox.spawnPart({ type: \"pillar\", x: finishX + 4, y: finishY + 3, z: lastZ - 4,",
+        "  sx: 1.6, sy: 6, sz: 1.6, color: \"#f5b301\" });",
+        "Blox.spawnPart({ type: \"ball\", x: finishX, y: finishY + 5, z: lastZ,",
+        "  sx: 3, sy: 3, sz: 3, color: \"#f5b301\", canCollide: false });",
+        "",
+        "Blox.onTouch(\"finishLine\", function() {",
+        "  if (done) return;",
+        "  done = true;",
+        "  var t = Math.floor((Blox.time() - runStart) * 10) / 10;",
+        "  hud.setText(\"Finished in \" + t + \" seconds!\");",
+        "  Blox.sound(\"win\");",
+        "  Blox.win();",
+        "  Blox.ui.popup({ title: \"You win!\",",
+        "    text: \"You beat the Code Obby in \" + t + \" seconds!\",",
+        "    button: \"Play again\",",
+        "    onClick: function() {",
+        "      done = false;",
+        "      stage = 0;",
+        "      runStart = Blox.time();",
+        "      shown = -1;",
+        "      Blox.setCheckpoint(0, 3, 0);",
+        "      Blox.teleport(0, 3, 0);",
+        "      refreshHud();",
+        "    } });",
+        "});",
+        "",
+        "Blox.onRespawn(function() {",
+        "  if (Blox.time() < 2 || done) return;",
+        "  Blox.sound(\"pop\");",
+        "  Blox.toast(\"Back at your checkpoint. Keep going!\");",
+        "});",
+        "",
+        "Blox.onStart(function() {",
+        "  runStart = Blox.time();",
+        "  Blox.teleport(0, 3, 0);",
+        "  Blox.message(\"Race to the gold finish! Press E to go back to your checkpoint.\");",
+        "  if (guide) guide.say(\"Follow the rainbow platforms!\");",
+        "});"
+      ].join("\n") },
+      { id: "clickertycoon", label: "Full Game: Clicker Tycoon", code: [
+        "// Full Game: Clicker Tycoon",
+        "// This code builds the WHOLE game: the map, the big click",
+        "// button, the shop buttons and the buildings you buy.",
+        "// The cash here is pretend game money, not real Coins.",
+        "",
+        "Blox.clearMap();",
+        "Blox.setSky(\"#ffd9a0\");",
+        "Blox.setFog(\"#ffe9c9\", 70, 240);",
+        "",
+        "var cash = 0;",
+        "var perClick = 1;",
+        "var perSec = 0;",
+        "var clickCost = 15;",
+        "var autoCost = 50;",
+        "var houseOwned = false;",
+        "var shopOwned = false;",
+        "var towerOwned = false;",
+        "var milestonePaid = false;",
+        "",
+        "// ---- The land ----",
+        "Blox.spawnPart({ type: \"block\", x: 0, y: 0.5, z: 0,",
+        "  sx: 46, sy: 1, sz: 46, color: \"#3f9e4d\",",
+        "  name: \"base\", anchored: true });",
+        "Blox.spawnPart({ type: \"block\", x: 0, y: 1.1, z: 6,",
+        "  sx: 6, sy: 0.3, sz: 30, color: \"#c9a86a\", name: \"path\" });",
+        "Blox.spawnPart({ type: \"spawn\", x: 0, y: 1.4, z: 16,",
+        "  sx: 5, sy: 0.5, sz: 5, color: \"#22c55e\", name: \"startSpawn\" });",
+        "Blox.setSpawn(0, 3, 16);",
+        "",
+        "// Fence posts all the way around.",
+        "for (var f = -20; f <= 20; f = f + 5) {",
+        "  Blox.spawnPart({ type: \"pillar\", x: f, y: 2, z: -22,",
+        "    sx: 0.6, sy: 2, sz: 0.6, color: \"#8a5a33\" });",
+        "  Blox.spawnPart({ type: \"pillar\", x: f, y: 2, z: 22,",
+        "    sx: 0.6, sy: 2, sz: 0.6, color: \"#8a5a33\" });",
+        "  Blox.spawnPart({ type: \"pillar\", x: -22, y: 2, z: f,",
+        "    sx: 0.6, sy: 2, sz: 0.6, color: \"#8a5a33\" });",
+        "  Blox.spawnPart({ type: \"pillar\", x: 22, y: 2, z: f,",
+        "    sx: 0.6, sy: 2, sz: 0.6, color: \"#8a5a33\" });",
+        "}",
+        "",
+        "// Trees: a trunk and a leafy ball.",
+        "var treeX = [-17, -12, 14, 18, -18, 17];",
+        "var treeZ = [-16, 14, -17, 10, 2, -4];",
+        "for (var tr = 0; tr < treeX.length; tr = tr + 1) {",
+        "  Blox.spawnPart({ type: \"pillar\", x: treeX[tr], y: 3, z: treeZ[tr],",
+        "    sx: 1, sy: 4, sz: 1, color: \"#8a5a33\" });",
+        "  Blox.spawnPart({ type: \"ball\", x: treeX[tr], y: 6.5, z: treeZ[tr],",
+        "    sx: 4.5, sy: 4.5, sz: 4.5, color: \"#2e7d32\" });",
+        "}",
+        "",
+        "// A fountain in the middle.",
+        "Blox.spawnPart({ type: \"cylinder\", x: 0, y: 1.6, z: -8,",
+        "  sx: 8, sy: 1.2, sz: 8, color: \"#8f9bb0\", name: \"fountain\" });",
+        "Blox.spawnPart({ type: \"ball\", x: 0, y: 3.4, z: -8,",
+        "  sx: 3, sy: 3, sz: 3, color: \"#0b7fd4\",",
+        "  transparency: 0.3, canCollide: false });",
+        "",
+        "var shopBot = Blox.spawnBot({ name: \"Shop Bot\", x: 5, y: 1, z: 13 });",
+        "",
+        "// ---- Buildings appear when you buy them ----",
+        "function buildHouse() {",
+        "  Blox.spawnPart({ type: \"block\", x: -13, y: 3.5, z: -12,",
+        "    sx: 9, sy: 5, sz: 8, color: \"#f2e3c6\", material: \"wood\", name: \"house\" });",
+        "  Blox.spawnPart({ type: \"wedge\", x: -13, y: 7.5, z: -12,",
+        "    sx: 10, sy: 3, sz: 9, color: \"#e5484d\", name: \"houseRoof\" });",
+        "  Blox.spawnPart({ type: \"block\", x: -13, y: 2.5, z: -7.8,",
+        "    sx: 2, sy: 3.5, sz: 0.4, color: \"#8a5a33\", name: \"houseDoor\" });",
+        "}",
+        "function buildShop() {",
+        "  Blox.spawnPart({ type: \"block\", x: 13, y: 4, z: -13,",
+        "    sx: 11, sy: 6, sz: 9, color: \"#0b7fd4\", name: \"shop\" });",
+        "  Blox.spawnPart({ type: \"block\", x: 13, y: 7.5, z: -13,",
+        "    sx: 12, sy: 1, sz: 10, color: \"#23252b\", name: \"shopRoof\" });",
+        "  Blox.spawnPart({ type: \"block\", x: 13, y: 3, z: -8.3,",
+        "    sx: 7, sy: 3, sz: 0.4, color: \"#bfe3ff\",",
+        "    transparency: 0.35, name: \"shopWindow\" });",
+        "}",
+        "function buildTower() {",
+        "  Blox.spawnPart({ type: \"pillar\", x: 0, y: 9, z: -18,",
+        "    sx: 5, sy: 16, sz: 5, color: \"#8b4fa8\", name: \"tower\" });",
+        "  Blox.spawnPart({ type: \"ball\", x: 0, y: 19, z: -18,",
+        "    sx: 6, sy: 6, sz: 6, color: \"#f5b301\", material: \"neon\", name: \"towerOrb\" });",
+        "  Blox.spawnPart({ type: \"bounce\", x: 0, y: 1.4, z: -13,",
+        "    sx: 4, sy: 0.5, sz: 4, color: \"#f5b301\", name: \"towerBounce\" });",
+        "}",
+        "",
+        "// ---- The labels and buttons made by code ----",
+        "// x and y are percents, so 50 is the middle.",
+        "var scoreLabel = Blox.ui.label({ text: \"Cash: 0\",",
+        "  x: 50, y: 7, w: 440, h: 56, size: 30,",
+        "  bg: \"#23252b\", textColor: \"#f5b301\" });",
+        "var rateLabel = Blox.ui.label({ text: \"Per click: +1   Per second: +0\",",
+        "  x: 50, y: 15, w: 540, h: 40, size: 18,",
+        "  bg: \"#23252b\", textColor: \"#ffffff\" });",
+        "",
+        "var clickBtn = Blox.ui.button({ text: \"CLICK! +1\",",
+        "  x: 50, y: 52, w: 330, h: 110, size: 30,",
+        "  bg: \"#f5b301\", textColor: \"#23252b\",",
+        "  onClick: function() {",
+        "    Blox.sound(\"pop\");",
+        "    earn(perClick);",
+        "  } });",
+        "",
+        "var upgradeBtn = Blox.ui.button({ text: \"Better clicks: 15\",",
+        "  x: 28, y: 74, w: 250, h: 62, size: 18,",
+        "  bg: \"#0b7fd4\", textColor: \"#ffffff\",",
+        "  onClick: function() {",
+        "    if (pay(clickCost) === false) return;",
+        "    perClick = perClick + 1;",
+        "    clickCost = Math.floor(clickCost * 1.6) + 5;",
+        "    Blox.sound(\"coin\");",
+        "    refresh();",
+        "  } });",
+        "",
+        "var autoBtn = Blox.ui.button({ text: \"Auto earner: 50\",",
+        "  x: 72, y: 74, w: 250, h: 62, size: 18,",
+        "  bg: \"#3f9e4d\", textColor: \"#ffffff\",",
+        "  onClick: function() {",
+        "    if (pay(autoCost) === false) return;",
+        "    perSec = perSec + 1;",
+        "    autoCost = Math.floor(autoCost * 1.7) + 10;",
+        "    Blox.sound(\"coin\");",
+        "    refresh();",
+        "  } });",
+        "",
+        "var houseBtn = Blox.ui.button({ text: \"House +2/s: 100\",",
+        "  x: 18, y: 89, w: 180, h: 60, size: 15,",
+        "  bg: \"#e5484d\", textColor: \"#ffffff\",",
+        "  onClick: function() {",
+        "    if (houseOwned) { Blox.toast(\"You already own the house!\"); return; }",
+        "    if (pay(100) === false) return;",
+        "    houseOwned = true;",
+        "    perSec = perSec + 2;",
+        "    buildHouse();",
+        "    Blox.sound(\"win\");",
+        "    Blox.ui.popup({ title: \"House built!\",",
+        "      text: \"Your house earns +2 cash every second.\",",
+        "      button: \"Nice!\" });",
+        "    refresh();",
+        "  } });",
+        "",
+        "var shopBtn = Blox.ui.button({ text: \"Shop +8/s: 450\",",
+        "  x: 50, y: 89, w: 180, h: 60, size: 15,",
+        "  bg: \"#8b4fa8\", textColor: \"#ffffff\",",
+        "  onClick: function() {",
+        "    if (shopOwned) { Blox.toast(\"You already own the shop!\"); return; }",
+        "    if (pay(450) === false) return;",
+        "    shopOwned = true;",
+        "    perSec = perSec + 8;",
+        "    buildShop();",
+        "    Blox.sound(\"win\");",
+        "    Blox.ui.popup({ title: \"Shop built!\",",
+        "      text: \"Your shop earns +8 cash every second.\",",
+        "      button: \"Nice!\" });",
+        "    refresh();",
+        "  } });",
+        "",
+        "var towerBtn = Blox.ui.button({ text: \"Tower +30/s: 1500\",",
+        "  x: 82, y: 89, w: 180, h: 60, size: 15,",
+        "  bg: \"#23252b\", textColor: \"#f5b301\",",
+        "  onClick: function() {",
+        "    if (towerOwned) { Blox.toast(\"You already own the tower!\"); return; }",
+        "    if (pay(1500) === false) return;",
+        "    towerOwned = true;",
+        "    perSec = perSec + 30;",
+        "    buildTower();",
+        "    Blox.sound(\"win\");",
+        "    Blox.win();",
+        "    Blox.ui.popup({ title: \"Tycoon complete!\",",
+        "      text: \"You built the whole town. Keep clicking to grow your cash!\",",
+        "      button: \"Keep playing\" });",
+        "    refresh();",
+        "  } });",
+        "",
+        "function refresh() {",
+        "  scoreLabel.setText(\"Cash: \" + cash);",
+        "  rateLabel.setText(\"Per click: +\" + perClick + \"   Per second: +\" + perSec);",
+        "  clickBtn.setText(\"CLICK! +\" + perClick);",
+        "  upgradeBtn.setText(\"Better clicks: \" + clickCost);",
+        "  autoBtn.setText(\"Auto earner: \" + autoCost);",
+        "  if (houseOwned) houseBtn.setText(\"House OWNED\");",
+        "  if (shopOwned) shopBtn.setText(\"Shop OWNED\");",
+        "  if (towerOwned) towerBtn.setText(\"Tower OWNED\");",
+        "}",
+        "",
+        "function earn(amount) {",
+        "  cash = cash + amount;",
+        "  // One real reward: 5 Coins at 1,000 cash.",
+        "  // Coins only pay in published games, never in Test.",
+        "  if (cash >= 1000 && milestonePaid === false) {",
+        "    milestonePaid = true;",
+        "    Blox.giveCoins(5);",
+        "    Blox.message(\"1,000 cash! You earned a Coin bonus!\");",
+        "  }",
+        "  refresh();",
+        "}",
+        "",
+        "function pay(cost) {",
+        "  if (cash < cost) {",
+        "    Blox.sound(\"lose\");",
+        "    Blox.toast(\"Not enough cash yet \u2014 keep clicking!\");",
+        "    return false;",
+        "  }",
+        "  cash = cash - cost;",
+        "  return true;",
+        "}",
+        "",
+        "// Auto income ticks once every second.",
+        "Blox.every(1, function() {",
+        "  if (perSec > 0) earn(perSec);",
+        "});",
+        "",
+        "Blox.onStart(function() {",
+        "  Blox.teleport(0, 3, 16);",
+        "  Blox.message(\"Tap the big gold button, buy upgrades, build the town!\");",
+        "  if (shopBot) shopBot.say(\"Welcome to Clicker Tycoon!\");",
+        "  refresh();",
+        "});"
+      ].join("\n") },
+      { id: "pvparena", label: "Full Game: PvP Arena", code: [
+        "// Full Game: PvP Arena",
+        "// This code builds the WHOLE game: the arena, the score",
+        "// label and the fighting rules. First to 5 knockouts wins!",
+        "// Publish it and invite friends \u2014 PvP needs real players.",
+        "// The two bots are just practice buddies for Test mode.",
+        "",
+        "Blox.clearMap();",
+        "Blox.setSky(\"#2b2d5c\");",
+        "Blox.setFog(\"#2b2d5c\", 55, 190);",
+        "Blox.setPvP(true);",
+        "",
+        "var kills = 0;",
+        "var deaths = 0;",
+        "var done = false;",
+        "var shownHealth = -1;",
+        "var lastHitSound = -9;",
+        "var lastHeal = -9;",
+        "",
+        "// The score label that floats on the game view.",
+        "// x and y are percents, so 50 is the middle.",
+        "var hud = Blox.ui.label({ text: \"Kills: 0/5   Deaths: 0   Health: 100\",",
+        "  x: 50, y: 6, w: 560, h: 44, size: 22,",
+        "  bg: \"#23252b\", textColor: \"#ffffff\" });",
+        "",
+        "function refreshHud() {",
+        "  var hp = Math.round(Blox.health());",
+        "  shownHealth = hp;",
+        "  hud.setText(\"Kills: \" + kills + \"/5   Deaths: \" + deaths + \"   Health: \" + hp);",
+        "}",
+        "",
+        "Blox.onTick(function(dt) {",
+        "  if (Math.round(Blox.health()) !== shownHealth) refreshHud();",
+        "});",
+        "",
+        "// ---- The arena floor and walls ----",
+        "Blox.spawnPart({ type: \"block\", x: 0, y: 0.5, z: 0,",
+        "  sx: 48, sy: 1, sz: 48, color: \"#3a4356\",",
+        "  name: \"arenaFloor\", anchored: true });",
+        "Blox.spawnPart({ type: \"block\", x: 0, y: 4, z: -24,",
+        "  sx: 49, sy: 7, sz: 1, color: \"#8b4fa8\",",
+        "  transparency: 0.15, name: \"wallNorth\" });",
+        "Blox.spawnPart({ type: \"block\", x: 0, y: 4, z: 24,",
+        "  sx: 49, sy: 7, sz: 1, color: \"#8b4fa8\",",
+        "  transparency: 0.15, name: \"wallSouth\" });",
+        "Blox.spawnPart({ type: \"block\", x: -24, y: 4, z: 0,",
+        "  sx: 1, sy: 7, sz: 49, color: \"#8b4fa8\",",
+        "  transparency: 0.15, name: \"wallWest\" });",
+        "Blox.spawnPart({ type: \"block\", x: 24, y: 4, z: 0,",
+        "  sx: 1, sy: 7, sz: 49, color: \"#8b4fa8\",",
+        "  transparency: 0.15, name: \"wallEast\" });",
+        "",
+        "// Corner towers.",
+        "var cornerX = [-22, 22, -22, 22];",
+        "var cornerZ = [-22, -22, 22, 22];",
+        "for (var t = 0; t < 4; t = t + 1) {",
+        "  Blox.spawnPart({ type: \"pillar\", x: cornerX[t], y: 6, z: cornerZ[t],",
+        "    sx: 3, sy: 12, sz: 3, color: \"#23252b\" });",
+        "  Blox.spawnPart({ type: \"ball\", x: cornerX[t], y: 13.5, z: cornerZ[t],",
+        "    sx: 3.5, sy: 3.5, sz: 3.5, color: \"#e5484d\", canCollide: false });",
+        "}",
+        "",
+        "// Cover blocks to hide behind. rot turns a part in degrees.",
+        "var coverX = [-12, 12, -12, 12, 0, 0, -16, 16];",
+        "var coverZ = [-12, -12, 12, 12, -16, 16, 0, 0];",
+        "for (var cv = 0; cv < coverX.length; cv = cv + 1) {",
+        "  var turn = 0;",
+        "  if (cv === 1 || cv === 3 || cv === 6 || cv === 7) turn = 90;",
+        "  Blox.spawnPart({ type: \"block\", x: coverX[cv], y: 2.5, z: coverZ[cv],",
+        "    sx: 6, sy: 3, sz: 1.5, color: \"#0b7fd4\",",
+        "    rot: turn, name: \"cover\" + cv });",
+        "}",
+        "",
+        "// A gold bounce pad in the middle for big jumps.",
+        "Blox.spawnPart({ type: \"cylinder\", x: 0, y: 1.3, z: 0,",
+        "  sx: 9, sy: 0.6, sz: 9, color: \"#f5b301\", name: \"centerPad\" });",
+        "Blox.spawnPart({ type: \"bounce\", x: 0, y: 1.9, z: 0,",
+        "  sx: 4, sy: 0.5, sz: 4, color: \"#f2780c\", name: \"centerBounce\" });",
+        "",
+        "// A heal pad on the east side. It needs 5 seconds to recharge.",
+        "Blox.spawnPart({ type: \"block\", x: 19, y: 1.25, z: 0,",
+        "  sx: 4, sy: 0.5, sz: 4, color: \"#22c55e\", name: \"healPad\" });",
+        "Blox.onTouch(\"healPad\", function() {",
+        "  if (Blox.time() - lastHeal < 5) return;",
+        "  lastHeal = Blox.time();",
+        "  Blox.heal(60);",
+        "  Blox.sound(\"coin\");",
+        "  Blox.toast(\"Healed +60!\");",
+        "  refreshHud();",
+        "});",
+        "",
+        "// Spawn pads in the corners.",
+        "var padX = [-18, 18, -18, 18];",
+        "var padZ = [-18, -18, 18, 18];",
+        "for (var p = 0; p < 4; p = p + 1) {",
+        "  Blox.spawnPart({ type: \"spawn\", x: padX[p], y: 1.25, z: padZ[p],",
+        "    sx: 5, sy: 0.5, sz: 5, color: \"#22c55e\", name: \"spawnPad\" + p });",
+        "}",
+        "Blox.setSpawn(-18, 3, -18);",
+        "",
+        "// Practice bots wander the arena.",
+        "var botA = Blox.spawnBot({ name: \"Practice Bot\", x: 8, y: 1, z: 8 });",
+        "var botB = Blox.spawnBot({ name: \"Buddy Bot\", x: -8, y: 1, z: 8 });",
+        "Blox.every(4, function() {",
+        "  if (botA) botA.moveTo(Blox.random(-18, 18), Blox.random(-18, 18));",
+        "  if (botB) botB.moveTo(Blox.random(-18, 18), Blox.random(-18, 18));",
+        "});",
+        "",
+        "// ---- Fighting rules ----",
+        "Blox.onDamage(function(info) {",
+        "  if (Blox.time() - lastHitSound > 0.3) {",
+        "    lastHitSound = Blox.time();",
+        "    Blox.sound(\"pop\");",
+        "  }",
+        "  refreshHud();",
+        "});",
+        "",
+        "Blox.onKill(function() {",
+        "  kills = kills + 1;",
+        "  Blox.sound(\"coin\");",
+        "  Blox.message(\"Knockout! Kills: \" + kills + \"/5\");",
+        "  refreshHud();",
+        "  if (kills >= 5 && done === false) {",
+        "    done = true;",
+        "    Blox.sound(\"win\");",
+        "    Blox.win();",
+        "    Blox.giveCoins(10);",
+        "    Blox.ui.popup({ title: \"Arena champion!\",",
+        "      text: \"You got 5 knockouts and won the PvP Arena!\",",
+        "      button: \"Keep fighting\",",
+        "      onClick: function() {",
+        "        kills = 0;",
+        "        deaths = 0;",
+        "        done = false;",
+        "        Blox.setHealth(100);",
+        "        refreshHud();",
+        "      } });",
+        "  }",
+        "});",
+        "",
+        "Blox.onDeath(function() {",
+        "  deaths = deaths + 1;",
+        "  Blox.sound(\"lose\");",
+        "  Blox.toast(\"Knocked out! Deaths: \" + deaths);",
+        "  refreshHud();",
+        "});",
+        "",
+        "Blox.onRespawn(function() {",
+        "  Blox.setHealth(100);",
+        "  if (Blox.time() > 2) Blox.toast(\"Back in the fight!\");",
+        "  refreshHud();",
+        "});",
+        "",
+        "Blox.onStart(function() {",
+        "  Blox.setHealth(100);",
+        "  Blox.teleport(-18, 3, -18);",
+        "  Blox.message(\"PvP is ON! First to 5 knockouts wins. Invite friends to battle!\");",
+        "  if (botA) botA.say(\"Practice on me, then battle your friends!\");",
+        "  refreshHud();",
         "});"
       ].join("\n") }
     ];
