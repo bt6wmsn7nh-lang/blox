@@ -1332,18 +1332,18 @@
             <button id="tabLogin" class="active" type="button">Log In</button>
             <button id="tabSignup" type="button">Sign Up</button>
           </div>
-          <form id="authForm" autocomplete="off">
+          <form id="authForm">
             <div class="field" id="fieldUser" hidden>
               <label for="authUser">Username</label>
-              <input id="authUser" type="text" maxlength="16" placeholder="e.g. block_builder" />
+              <input id="authUser" name="username" type="text" maxlength="16" autocomplete="username" placeholder="e.g. block_builder" />
             </div>
             <div class="field">
               <label for="authEmail">Email</label>
-              <input id="authEmail" type="email" maxlength="60" placeholder="you@example.com" />
+              <input id="authEmail" name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com" />
             </div>
             <div class="field">
               <label for="authPass">Password</label>
-              <input id="authPass" type="password" maxlength="40" placeholder="Your password" />
+              <input id="authPass" name="password" type="password" maxlength="128" autocomplete="current-password" placeholder="Your password" />
             </div>
             <p class="auth-err" id="authErr"></p>
             <button class="btn btn-blue" id="authSubmit" type="submit">Log In</button>
@@ -1352,7 +1352,7 @@
           <div id="resetBox" hidden>
             <div class="field">
               <label for="resetEmail">Email for your account</label>
-              <input id="resetEmail" type="email" maxlength="60" placeholder="you@example.com" />
+              <input id="resetEmail" name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com" />
             </div>
             <p class="auth-err" id="resetMsg"></p>
             <button class="btn btn-blue" id="btnSendReset" type="button">Send password reset email</button>
@@ -1390,7 +1390,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.90</p> <!-- .83 W1: version bump -->
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.91</p> <!-- .83 W1: version bump -->
         </div>
       </div>
     </section>
@@ -2400,7 +2400,7 @@
       <div id="notifyHost70"></div>
     </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.90</span></footer> <!-- .83 W1: version bump -->
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.91</span></footer> <!-- .83 W1: version bump -->
     </div>
 
     <!-- .85 W1: maintenance lock overlay — full-viewport, OUTSIDE #appShell (the shell is hidden for editor/play views, so an in-shell overlay would vanish in a game). Big centered panel taking most of the screen. Covers the top bar, side nav and every view; pointer-events on, so it blocks ALL clicks underneath. Shown/hidden by renderStatusBanners(); never shown to the owner or on the auth view. No `hidden` attribute here on purpose: the CSS defaults it to display:none and JS toggles style.display (see E1). -->
@@ -3811,7 +3811,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.90"; /* .83 W1: version bump */ /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
+    window.BLOX_VERSION = "2026-11-30.91"; /* .83 W1: version bump */ /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
        .49 Dad fixes (from the .47 live play-test): the staircase is unmissable now (red-carpet steps, handrail, runner rug, glowing newel, floating STAIRS sign), the laundry doorway is widened to 2.8 with the washer + dryer facing it, and the camera raises over furniture / fades occluders / only hides the avatar inside-the-head close instead of filling the screen with wall.
        .49 99 Nights fixes: bot rescues are paced (player finds a site first, or one bot rescue per day from day 2), rescued children's tags say HOME SAFE, holding E by a pine chops it down (with the chop prompt + progress), chop power respects axe/class again, owls are repelled by firelight, and the 99 Nights byline reads BLOX on the card and the detail page alike.
        .49 Blade Ball fixes (from the .48 live play-test): the block window is widened and a block pressed while the ball closes in stays live until it arrives (deflect verified end-to-end), the Block READY pill is a real clickable button on desktop, a player elimination no longer ends the round — in Solo Practice the round ends there and the eliminated player returns to the lobby instead of auto-starting the next round; the winner is named in chat + banner with +10 Coins to the winning player/team.
@@ -3912,7 +3912,7 @@
       messagingSenderId: "451971797402",
       appId: "1:451971797402:web:3ce49d462ca3e271696a23"
     };
-    var FB = { ok:false, auth:null, db:null, rtdb:null };
+    var FB = { ok:false, auth:null, db:null, rtdb:null, persist91:null }; /* .91: setPersistence promise kept so sign-in handlers can chain it (item 10) */
     try {
       if (window.firebase && window.firebase.initializeApp){
         if (!window.firebase.apps || !window.firebase.apps.length) window.firebase.initializeApp(firebaseConfig);
@@ -3924,7 +3924,7 @@
         try {
           if (window.firebase.database && firebaseConfig.databaseURL) FB.rtdb = window.firebase.database();
         } catch(e2){ FB.rtdb = null; }
-        FB.auth.setPersistence(window.firebase.auth.Auth.Persistence.LOCAL).catch(function(){});
+        FB.persist91 = FB.auth.setPersistence(window.firebase.auth.Auth.Persistence.LOCAL).catch(function(){}); /* .91: keep the promise — email/Google sign-in chain it so a sign-in can't persist session-only */
         FB.ok = true;
       }
     } catch(e){ FB.ok = false; }
@@ -11889,9 +11889,7 @@
       var bob = Math.abs(Math.sin(f.phase)) * (dist > 0.4 ? 0.16 : 0.04);
       f.mesh.position.set(f.x, f.y + bob, f.z);
       var targetYaw = dist > 0.25 ? Math.atan2(dx, dz) : P.faceYaw;
-      var dy = targetYaw - f.yaw;
-      while (dy > Math.PI) dy -= Math.PI * 2;
-      while (dy < -Math.PI) dy += Math.PI * 2;
+      var dy = Math.atan2(Math.sin(targetYaw - f.yaw), Math.cos(targetYaw - f.yaw)); /* .91 spin fix: modulo wrap — the old while-loop iterated once per accumulated player turn per frame */
       f.yaw += dy * Math.min(1, dt * 8);
       f.mesh.rotation.y = f.yaw;
       if (f.tail) f.tail.rotation.y = Math.sin(f.phase * 1.7) * 0.55; /* tail wag */
@@ -12471,7 +12469,8 @@
     var lastSavedSig = "";
     function sigOf(u){ try { return JSON.stringify(profileDocData(u)); } catch(e){ return ""; } }
     function userFromProfile(uid_, data){
-      var u = defaultLook(data.username || "player");
+      if (!data || typeof data !== "object") data = {}; /* .91: a malformed save/profile shape must not crash sign-in or guest resume */
+      var u = defaultLook(typeof data.username === "string" && data.username ? data.username : (data.username != null && data.username !== "" ? String(data.username) : "player")); /* .91: coerce username to string (a numeric username crashed syncTopBar charAt) */
       u.uid = uid_; u.email = data.email || "";
       if (typeof data.coins === "number") u.coins = data.coins;
       u.banned = !!data.banned;
@@ -12481,7 +12480,7 @@
       u.modRemoval = (data.modRemoval && typeof data.modRemoval === "object") ? data.modRemoval : null;
       u.earnedTotal = data.lifetimeEarned || 0;
       u.beaten = data.beaten || {};
-      if (data.colors) u.colors = data.colors;
+      if (data.colors && typeof data.colors === "object") u.colors = data.colors; /* .91: colors must be an object */
       ["face","hat","gear","hair","walkStyle","animPack","bodyType","shirt","pants","tshirt","dress","helmet","chest","shoulders","gauntlets","boots","accFace","accEars","accNeck","accBack","accHands","package","body","avatarHeight"].forEach(function(k){ if (data[k]) u[k] = data[k]; });
       ["owned","ownedFaces","ownedGear","ownedShirts","ownedPants","ownedTshirts","ownedDresses","ownedArmory","ownedAcc","ownedDecals","ownedEmotes","ownedWalks","ownedAnimPacks","ownedPackages","ownedBodies","ownedHairs","ownedLimiteds67","tradedAway67"].forEach(function(k){ if (Array.isArray(data[k])) u[k] = data[k]; });
       if (Array.isArray(u.ownedLimiteds67)) u.ownedLimiteds67 = u.ownedLimiteds67.filter(function(e){ return e && typeof e.id === "string" && typeof e.serial === "number"; }); /* .67 W2 */
@@ -17620,6 +17619,7 @@ function reassignGuestTrades67(u){
       $("tabSignup").classList.toggle("active", m==="signup");
       if (!AUTH_BUSY) $("authSubmit").textContent = m==="login" ? "Log In" : "Sign Up"; /* .70 D11: don't clobber the "Signing in…" label mid-submit */
       $("fieldUser").hidden = m !== "signup";
+      var ap91 = $("authPass"); if (ap91) ap91.setAttribute("autocomplete", m === "signup" ? "new-password" : "current-password"); /* .91: password-manager token follows the mode */
       $("authErr").textContent = "";
     }
     $("tabLogin").addEventListener("click", function(){ setAuthMode("login"); });
@@ -17635,6 +17635,17 @@ function reassignGuestTrades67(u){
       if (c === "auth/popup-closed-by-user") return "Google sign-in was closed before it finished — try again.";
       if (c === "auth/network-request-failed") return "Network hiccup — check your connection and try again.";
       if (c === "auth/too-many-requests") return "Too many tries — wait a minute and try again.";
+      if (c === "auth/unauthorized-domain") return "Google sign-in isn't allowed on this Blox link yet — open Blox from the main link (bt6wmsn7nh-lang.github.io/blox) and try again, or sign in with your email here.";
+      if (c === "auth/internal-error") return "Sign-in hit a hiccup on Google's side — wait a moment and try again, or sign in with your email.";
+      if (c === "auth/cancelled-popup-request") return "Google sign-in got interrupted by another try — tap Continue with Google once, then wait for it to finish.";
+      if (c === "auth/popup-blocked") return "Your browser blocked the Google sign-in window — allow pop-ups for Blox, or sign in with your email.";
+      if (c === "auth/account-exists-with-different-credential") return "That Google email already has an email/password account — sign in with your email and password instead.";
+      if (c === "auth/user-disabled") return "This account has been turned off — message the owner (BLOX) in the Blox Discord if you think that's a mistake.";
+      if (c === "auth/operation-not-allowed") return "That way of signing in is turned off right now — try your email and password.";
+      if (c === "auth/requires-recent-login") return "For safety, sign in again first, then try that once more.";
+      if (c === "auth/expired-action-code" || c === "auth/invalid-action-code") return "That link has expired or was already used — ask for a fresh one and try again.";
+      if (c === "auth/invalid-api-key" || c === "auth/app-not-authorized") return "Blox sign-in is misconfigured on this link — open Blox from the main link (bt6wmsn7nh-lang.github.io/blox) and try again.";
+      if (c) return "Something went wrong signing in — try again. (" + c + ")"; /* .91: never show raw Firebase internals */
       return (e && e.message) || "Something went wrong — try again.";
     }
     var USERNAME_COOLDOWN_MS88 = 7 * 24 * 3600 * 1000; /* .88 W4: 7-day username-change cooldown */ function usernameCooldownUntil88(u){ var t = (u && typeof u.usernameChangedAt88 === "number") ? u.usernameChangedAt88 : 0; return t > 0 ? t + USERNAME_COOLDOWN_MS88 : 0; } /* 0 = never renamed — first rename is always free (keeps the Google starter-rename path working) */ function usernameTaken(name){
@@ -17722,12 +17733,17 @@ function reassignGuestTrades67(u){
         }
       }, 250);
     }
+    function withPersistence91(fn){ /* .91: run a sign-in only after LOCAL persistence settles, so it can't persist session-only */
+      var p = (FB && FB.persist91) ? FB.persist91 : Promise.resolve();
+      return p.then(fn, fn);
+    }
     $("authForm").addEventListener("submit", function(e){
       e.preventDefault();
       var err = $("authErr");
       if (!FB.ok){ err.textContent = "Online accounts couldn't load — check your connection and refresh."; return; }
       if (AUTH_BUSY) return;
       var email = $("authEmail").value.trim(), pass = $("authPass").value;
+      if (email.indexOf("@") < 0) { err.textContent = "Use your email address, not your username."; return; } /* .91: predictable Roblox-style attempt, named honestly (no username lookup) */
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = "Enter a valid email address."; return; }
       if (pass.length < 6) { err.textContent = "Password needs at least 6 characters."; return; }
       setAuthBusy70(true); err.textContent = "";
@@ -17740,12 +17756,12 @@ function reassignGuestTrades67(u){
           usernameTaken(name).then(function(taken){
             if (taken){ setAuthBusy70(false); err.textContent = "That username is taken — try another."; return null; }
             PENDING_USERNAME = name;
-            return FB.auth.createUserWithEmailAndPassword(email, pass)
+            return withPersistence91(function(){ return FB.auth.createUserWithEmailAndPassword(email, pass); })
               .then(function(cred){ waitForLogin70(); return createProfileFor(cred.user, name); })
               .then(function(){ toast("Welcome to Blox, " + name + "! You got " + fmtCoins(startingCoins()) + " Coins and your own starter place — find it under Create."); });
           }).catch(function(ex){ setAuthBusy70(false); err.textContent = authErrText(ex); PENDING_USERNAME = null; });
         } else {
-          FB.auth.signInWithEmailAndPassword(email, pass)
+          withPersistence91(function(){ return FB.auth.signInWithEmailAndPassword(email, pass); })
             .then(function(){ waitForLogin70(); })
             .catch(function(ex){ setAuthBusy70(false); err.textContent = authErrText(ex); });
         }
@@ -17757,16 +17773,39 @@ function reassignGuestTrades67(u){
       }
     });
     $("btnGoogle").addEventListener("click", function(){
+      /* .91: Google failures were silent (uncaught sync throw, uncaught
+         redirect promise, no busy state). Busy until the popup settles,
+         every path surfaces authErrText. */
       var err = $("authErr"); err.textContent = "";
+      var btn91 = $("btnGoogle");
+      if (btn91 && btn91.disabled) return;
       if (!FB.ok){ err.textContent = "Online accounts couldn't load — check your connection and refresh."; return; }
-      var provider = new window.firebase.auth.GoogleAuthProvider();
-      FB.auth.signInWithPopup(provider).catch(function(ex){
-        if (ex && ex.code === "auth/popup-blocked"){ FB.auth.signInWithRedirect(provider); return; }
-        if (ex && ex.code === "auth/account-exists-with-different-credential"){
-          err.textContent = "That Google email already has an email/password account — sign in with your email and password instead."; return;
-        }
+      var restored91 = false;
+      function restoreGoogle91(){
+        if (restored91) return; restored91 = true;
+        if (btn91){ btn91.disabled = false; btn91.innerHTML = '<span class="g-mark">G</span> Continue with Google'; }
+      }
+      try {
+        var provider = new window.firebase.auth.GoogleAuthProvider();
+        if (btn91){ btn91.disabled = true; btn91.textContent = "Opening Google…"; }
+        withPersistence91(function(){ return FB.auth.signInWithPopup(provider); }).then(function(){
+          restoreGoogle91();
+        }).catch(function(ex){
+          if (ex && ex.code === "auth/popup-blocked"){
+            try {
+              var rp91 = FB.auth.signInWithRedirect(provider);
+              if (rp91 && rp91.catch) rp91.catch(function(ex2){ restoreGoogle91(); err.textContent = authErrText(ex2); });
+              else restoreGoogle91();
+            } catch (ex2){ restoreGoogle91(); err.textContent = authErrText(ex2); }
+            return;
+          }
+          restoreGoogle91();
+          err.textContent = authErrText(ex);
+        });
+      } catch (ex){
+        restoreGoogle91();
         err.textContent = authErrText(ex);
-      });
+      }
     });
     /* ================= .73 W7 PASSKEYS — WebAuthn, per-device biometric gate =================
        HONEST MODEL (read before touching this): there is no Blox server on
@@ -17960,7 +17999,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
     $("btnForgot").addEventListener("click", function(){
       var box = $("resetBox");
       box.hidden = !box.hidden;
-      if (!box.hidden){ $("resetEmail").value = $("authEmail").value.trim(); $("resetMsg").textContent = ""; }
+      if (!box.hidden){ var rb91 = $("recoverBox90"); if (rb91) rb91.hidden = true; /* .91: one panel at a time */ $("resetEmail").value = $("authEmail").value.trim(); $("resetMsg").textContent = ""; }
     });
     $("btnSendReset").addEventListener("click", function(){
       var msg = $("resetMsg");
@@ -17982,7 +18021,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
     $("btnRecover90").addEventListener("click", function(){
       var box = $("recoverBox90");
       box.hidden = !box.hidden;
-      if (!box.hidden) $("recMsg90").textContent = "";
+      if (!box.hidden){ var rs91 = $("resetBox"); if (rs91) rs91.hidden = true; /* .91: one panel at a time */ $("recMsg90").textContent = ""; }
     });
     $("btnSendRecovery90").addEventListener("click", function(){
       var msg = $("recMsg90");
@@ -17995,16 +18034,30 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       if (!validEmail88(contact)){ msg.textContent = "Type an email the owner can actually reach you at."; return; }
       if (!FB.ok){ msg.textContent = "Online accounts couldn't load — check your connection and refresh. If this keeps happening, message the owner (BLOX) in the Blox Discord."; return; }
       if (typeof maintLock85 === "function" && maintLock85()){ msg.textContent = "Blox is under maintenance right now — try again in a bit, or message the owner (BLOX) in the Blox Discord."; return; }
+      var sendBtn91 = $("btnSendRecovery90");
+      if (sendBtn91 && sendBtn91.disabled) return; /* .91: no duplicate requests from double-taps */
+      if (sendBtn91){ sendBtn91.disabled = true; sendBtn91.textContent = "Sending…"; }
+      function sendDone91(){ if (sendBtn91){ sendBtn91.disabled = false; sendBtn91.textContent = "Send recovery request"; } }
       msg.textContent = "Sending…";
       FB.db.collection("recoveryRequests90").add({
         username: username, code: code, contactEmail: contact, note: note,
         status: "pending", createdAtMs: Date.now()
       }).then(function(){
+        sendDone91();
         $("recCode90").value = "";
         msg.textContent = "✅ Request sent. The owner (BLOX) checks codes by hand — if your code matches, he'll email a password reset link to your account or backup email. This can take a while; there's no instant unlock. Don't send the same code again — each code works once.";
       }).catch(function(e){
+        sendDone91();
         if (denied90(e)) msg.textContent = "Recovery requests aren't switched on yet — the owner still needs to publish the update. For now, message the owner (BLOX) in the Blox Discord and tell him you're locked out (don't post your code there).";
         else msg.textContent = "Couldn't send your request (" + ((e && e.code) || "error") + ") — check your connection and try again, or message the owner (BLOX) in the Blox Discord.";
+      });
+    });
+    /* .91: Enter submits the reset/recovery panels (they aren't <form>s,
+       so Enter used to do nothing and read as a dead form) */
+    [["resetEmail", "btnSendReset"], ["recUser90", "btnSendRecovery90"], ["recCode90", "btnSendRecovery90"], ["recEmail90", "btnSendRecovery90"], ["recNote90", "btnSendRecovery90"]].forEach(function(pair91){
+      var inp91 = $(pair91[0]); if (!inp91) return;
+      inp91.addEventListener("keydown", function(e){
+        if (e.key === "Enter"){ e.preventDefault(); var b91 = $(pair91[1]); if (b91) b91.click(); }
       });
     });
     $("btnBrowse").addEventListener("click", function(){
@@ -18167,7 +18220,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       var g = $("btnGoogle");
       var b = document.createElement("button");
       b.id = "btnPasskey73"; b.type = "button";
-      b.textContent = "🔐 Sign in with passkey";
+      b.textContent = "🔐 About passkeys"; /* .91: it can never sign in from scratch — the label says so; lock-screen unlock unchanged */
       if (g && g.className) b.className = g.className;
       b.addEventListener("click", function(){
         var err = $("authErr");
@@ -18446,14 +18499,15 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       $("userChip").style.display = logged ? "" : "none";
       var loTxt68 = logged ? (S.user.guest ? "Switch account / Sign In" : "Log Out") : "Log In";
       var loBtn68 = $("btnLogout");
-      if (loBtn68){ var loLab68 = loBtn68.querySelector(".side-label"); if (loLab68) loLab68.textContent = loTxt68; else loBtn68.textContent = loTxt68; loBtn68.hidden = isStandalone74(); /* .89: installed PWA hides Log out so the account stays signed in; a normal browser tab is untouched. */ }
+      if (loBtn68){ var loLab68 = loBtn68.querySelector(".side-label"); if (loLab68) loLab68.textContent = loTxt68; else loBtn68.textContent = loTxt68; loBtn68.hidden = false; /* .91: Log Out is back everywhere, installed/standalone PWA included (reverses .89 hiding); guests keep "Switch account / Sign In" too */ }
       syncGuestBanner();
       var admBtn = $("btnAdmin"); if (admBtn) admBtn.hidden = !(logged && isOwnerUid(S.user.uid));
       if (logged){
-        $("greetName").innerHTML = nameHTML(S.user.name, S.user.uid);
-        $("userName").innerHTML = nameHTML(S.user.name, S.user.uid);
-        $("userDot").textContent = S.user.name.charAt(0).toUpperCase();
-        $("userDot").style.background = S.user.colors.torso;
+        var nm91 = (typeof S.user.name === "string" && S.user.name) ? S.user.name : "player"; /* .91: guard name/colors shapes */
+        $("greetName").innerHTML = nameHTML(nm91, S.user.uid);
+        $("userName").innerHTML = nameHTML(nm91, S.user.uid);
+        $("userDot").textContent = nm91.charAt(0).toUpperCase();
+        $("userDot").style.background = (S.user.colors && typeof S.user.colors.torso === "string") ? S.user.colors.torso : "";
       }
       paintNotifyBadges70(); /* .77 P11: repaint both badges whenever the shell chrome syncs */
     }
@@ -19353,8 +19407,9 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
         if (out[k].revoked) revoked.push(k); else live.push(k);
       });
       live.sort(function(a, b){ return (out[b].lastSeenAtMs || 0) - (out[a].lastSeenAtMs || 0); });
+      revoked.sort(function(a, b){ return (out[b].revokedAtMs || 0) - (out[a].revokedAtMs || 0); }); /* .91: revoked entries are capped too, not kept unboundedly */
       var kept = {};
-      revoked.forEach(function(k){ kept[k] = out[k]; });
+      revoked.slice(0, 10).forEach(function(k){ kept[k] = out[k]; });
       live.slice(0, 10).forEach(function(k){ kept[k] = out[k]; });
       return kept;
     }
@@ -19371,7 +19426,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       try { localStorage.setItem("blox88-last-login-rec", JSON.stringify({ deviceId: deviceId, atMs: now })); } catch(e){}
       if (!u.sessions88 || typeof u.sessions88 !== "object") u.sessions88 = {};
       var prev = u.sessions88[deviceId] || {};
-      u.sessions88[deviceId] = { label: deviceLabel88(), firstSeenAtMs: (typeof prev.firstSeenAtMs === "number" && prev.firstSeenAtMs > 0) ? prev.firstSeenAtMs : now, lastSeenAtMs: now, revoked: !!prev.revoked, revokedAtMs: prev.revokedAtMs || 0 };
+      u.sessions88[deviceId] = { label: deviceLabel88(), firstSeenAtMs: (typeof prev.firstSeenAtMs === "number" && prev.firstSeenAtMs > 0) ? prev.firstSeenAtMs : now, lastSeenAtMs: now, revoked: false, revokedAtMs: 0 }; /* .91: a fresh sign-in on this device clears its own revocation */
       u.sessions88 = pruneSessions88(u.sessions88);
       try { saveProfileNow(); } catch(e){}
       var day = new Date(now).toISOString().slice(0, 10);
@@ -19380,13 +19435,34 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       } catch(e){}
     }
     function checkRevokedSession88(u){
+      /* .91: revocation ends the saved session ONCE — it does not ban the
+         device. The entry is cleared + persisted and a local consumed
+         stamp (keyed by revokedAtMs) guards against a stale profile read,
+         so the next fresh credential sign-in on this device works. The
+         reason goes in #authErr (a toast was erased by show("auth")). */
       if (!u || u.guest) return false;
-      var s = null;
-      try { s = (u.sessions88 || {})[passkeyDeviceId73()]; } catch(e){}
+      var deviceId91 = null, s = null;
+      try { deviceId91 = passkeyDeviceId73(); s = (u.sessions88 || {})[deviceId91]; } catch(e){}
       if (!s || !s.revoked) return false;
-      try { if (FB.ok) FB.auth.signOut().catch(function(){}); } catch(e){}
-      try { toast("This device's session was revoked — sign in again to continue."); } catch(e){}
+      var revokedAt91 = (typeof s.revokedAtMs === "number") ? s.revokedAtMs : 0;
+      var stamp91 = null;
+      try { stamp91 = JSON.parse(localStorage.getItem("blox91-revoked-consumed") || "null"); } catch(e){}
+      if (stamp91 && stamp91.uid === u.uid && stamp91.deviceId === deviceId91 && stamp91.revokedAtMs === revokedAt91){
+        s.revoked = false; s.revokedAtMs = 0; /* already consumed once — this fresh sign-in stands */
+        return false;
+      }
+      try { localStorage.setItem("blox91-revoked-consumed", JSON.stringify({ uid: u.uid, deviceId: deviceId91, revokedAtMs: revokedAt91 })); } catch(e){}
+      s.revoked = false; s.revokedAtMs = 0;
+      try { u.sessions88 = pruneSessions88(u.sessions88); } catch(e){}
+      var signOut91 = function(){ try { if (FB.ok) FB.auth.signOut().catch(function(){}); } catch(e){} };
+      try {
+        if (FB.ok && FB.db && u.uid){
+          /* persist the cleared entry before signing out (bounded wait) */
+          Promise.race([FB.db.collection("profiles").doc(u.uid).set({ sessions88: u.sessions88 }, { merge: true }), authTimeout84(4000)]).then(signOut91, signOut91);
+        } else signOut91();
+      } catch(e){ signOut91(); }
       try { show("auth"); } catch(e){}
+      try { var ae91 = $("authErr"); if (ae91) ae91.textContent = "This device's saved session was revoked, so you were signed out. Sign in again with your email and password (or Google) to keep playing on this device."; } catch(e){}
       return true;
     }
     function syncLoginHistory88(){
@@ -19440,7 +19516,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
         var row = document.createElement("div");
         row.className = "friend-row";
         var tag = (id === myId) ? " · this device — use Sign out above for this device." : "";
-        var rev = s.revoked ? " · revoked " + fmtAgo86(s.revokedAtMs) + " — only an Admin can clear this (Admin user row)." : "";
+        var rev = s.revoked ? " · revoked " + fmtAgo86(s.revokedAtMs) + " — that device gets signed out once, then signing in again there works." : ""; /* .91 semantics */
         row.innerHTML = '<span style="font-size:1.2rem" aria-hidden="true">📱</span><span class="fname">' + esc(s.label || "Unknown device") + '</span>' +
           '<span class="online-txt">first seen ' + esc(fmtAgo86(s.firstSeenAtMs)) + ' · last seen ' + esc(fmtAgo86(s.lastSeenAtMs)) + esc(tag) + esc(rev) + '</span>';
         if (id !== myId && !s.revoked){
@@ -19555,7 +19631,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
         '<p style="text-align:left;margin:.2rem 0 .6rem">Signed in as <b>' + esc(S.user.name || "—") + '</b>' +
         (S.user.guest ? ' (guest)' : (S.user.email ? ' · ' + esc(S.user.email) : '')) +
         '<br>Sign-in method: <b>' + esc(method) + '</b></p>' +
-        (isStandalone74() ? '' : '<div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn sm" id="setSignOut78" type="button">🚪 Sign out</button></div>') +
+        '<div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn sm" id="setSignOut78" type="button">🚪 Sign out</button></div>' + /* .91: Settings Sign out shows in standalone too */
         '<p style="text-align:left">Your other devices are listed below, under “Your sessions” — the devices that have signed in on this account. Revoking one ends its session the next time that device opens Blox; it can\'t force-sign-out a device that is already open. A session on another device can also be ended on that device (sign out there)' + (method === "Google" ? ". This account signs in with Google only, so there is no Blox password to change — revoking below, or signing out on that device, is how its session ends." : ", or by changing your password above.") + '</p>';
       var so = $("setSignOut78");
       if (so) so.addEventListener("click", function(){ closeSettings(); $("btnLogout").click(); });
@@ -20169,7 +20245,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
             if (store.profile.colors[part]) u.colors[part] = store.profile.colors[part];
           });
         }
-        u.places = (Array.isArray(store.places) ? store.places : []).map(function(p){ return placeDefaults(p); });
+        u.places = (Array.isArray(store.places) ? store.places : []).filter(function(p){ return p && typeof p === "object"; }).map(function(p){ return placeDefaults(p); }); /* .91: non-object places crashed placeDefaults */
       } else {
         var gid = "guest_" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
         u = defaultLook("Guest");
@@ -20183,6 +20259,16 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       return u;
     }
     function enterGuestMode(){
+      try { enterGuestMode91(); } catch(e){ guestSaveDamaged91(); } /* .91: a malformed guest save must land on auth with the save cleared, never a blank/stuck screen */
+    }
+    function guestSaveDamaged91(){
+      try { clearGuestSave(); } catch(e){}
+      S.user = null;
+      try { syncTopBar(); } catch(e){}
+      try { show("auth"); } catch(e){}
+      toast("Your guest save on this device was damaged, so it was cleared — play as a guest to start fresh, or sign in.");
+    }
+    function enterGuestMode91(){
       detachListeners();
       var u = makeGuestUser();
       /* .53: a resumed guest save can still carry the 45 removed .50
@@ -20207,9 +20293,11 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
     /* .44: auto-resume a saved guest on boot, so a reload lands back in
        the guest session instead of the login screen. */
     function resumeGuest44(){
-      var store = guestStore();
-      if (store && store.profile && store.id){ enterGuestMode(); return true; }
-      return false;
+      try {
+        var store = guestStore();
+        if (store && store.profile && store.id){ enterGuestMode(); return true; }
+        return false;
+      } catch(e){ guestSaveDamaged91(); return true; } /* .91: handled — landed on auth, don't let boot erase the message */
     }
     function attachGuestListeners(){
       if (!FB.ok) return;
@@ -22665,7 +22753,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
         return;
       }
       if (!GP78.connected || GP78.id !== (gp.id || "")){ GP78.connected = true; GP78.id = gp.id || ""; syncPad78(); }
-      if (!gamepadOn78()){ GP78.prev = []; return; }
+      if (!gamepadOn78()){ GP78.prev = []; if (GP78.stickLive){ joyVec.x = 0; joyVec.y = 0; GP78.stickLive = false; } return; } /* .91 spin fix: turning the pad off must not leave a live joyVec steering (only cleared when the pad owned it, so the touch stick is never zeroed) */
       var btn = function(n){ return !!(gp.buttons && gp.buttons[n] && gp.buttons[n].pressed); };
       var edge = function(n){ var now = btn(n); var was = !!GP78.prev[n]; GP78.prev[n] = now; return now && !was; };
       /* Start (9) and B / circle (1) toggle the pause menu — these work
@@ -22674,14 +22762,19 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       if (P.paused) return;
       var typing = document.activeElement === $("chatInput");
       if (typing){ if (GP78.aHeld && !btn(0)){ keys["Space"] = false; GP78.aHeld = false; } return; }
-      /* left stick -> joyVec (deadzone 0.2, rescaled). Only written while
+      /* left stick -> joyVec (deadzone 0.25, rescaled). Only written while
          the stick is actually pushed, so the touch stick is never zeroed
-         by an idle pad; on release it zeroes exactly once. */
+         by an idle pad; on release it zeroes exactly once. .91 spin fix:
+         sticks only count on a standard-mapping pad — on nonstandard pads
+         (generic USB pads, wheels, flight sticks, adapters) the axes are
+         triggers/throttles that can rest at -1, which spun the camera
+         hands-off. Buttons below still work on any pad. */
+      var stickOk91 = gp.mapping === "standard";
       var ax = (gp.axes && gp.axes.length > 0) ? gp.axes[0] : 0;
       var ay = (gp.axes && gp.axes.length > 1) ? gp.axes[1] : 0;
       var mag = Math.hypot(ax, ay);
-      if (mag > 0.2){
-        var sc = Math.min(1, (mag - 0.2) / 0.8) / (mag || 1);
+      if (stickOk91 && mag > 0.25){
+        var sc = Math.min(1, (mag - 0.25) / 0.75) / (mag || 1);
         joyVec.x = ax * sc; joyVec.y = ay * sc; GP78.stickLive = true;
       } else if (GP78.stickLive){ joyVec.x = 0; joyVec.y = 0; GP78.stickLive = false; }
       /* D-pad -> digital movement, added to f/s in playLoop by the seam */
@@ -22689,11 +22782,19 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       if (btn(15)) GP78.s += 1;
       if (btn(12)) GP78.f += 1;
       if (btn(13)) GP78.f -= 1;
-      /* right stick -> look: arrow-key rates, shared pitch band, per-game invert-Y */
+      /* right stick -> look: arrow-key rates, shared pitch band, per-game invert-Y.
+         .91 spin fix: standard-mapping pads only (see left stick above), and
+         the 0.25 deadzone is rescaled so a worn stick drifting to 0.3 turns
+         at 0.14 rad/s instead of 0.63, while full deflection still gives
+         the full 2.1 rad/s. */
       var rx = (gp.axes && gp.axes.length > 2) ? gp.axes[2] : 0;
       var ry = (gp.axes && gp.axes.length > 3) ? gp.axes[3] : 0;
-      if (Math.abs(rx) > 0.2) P.yaw -= rx * 2.1 * dt;
-      if (Math.abs(ry) > 0.2) P.pitch = Math.max(-0.2, Math.min(0.6, P.pitch + ry * 1.7 * dt * (invertYOn78() ? -1 : 1)));
+      if (stickOk91){
+        rx = Math.abs(rx) > 0.25 ? Math.sign(rx) * (Math.abs(rx) - 0.25) / 0.75 : 0;
+        ry = Math.abs(ry) > 0.25 ? Math.sign(ry) * (Math.abs(ry) - 0.25) / 0.75 : 0;
+        if (rx) P.yaw -= rx * 2.1 * dt;
+        if (ry) P.pitch = Math.max(-0.2, Math.min(0.6, P.pitch + ry * 1.7 * dt * (invertYOn78() ? -1 : 1)));
+      }
       /* A / cross (0) — jump, held exactly like Space */
       if (btn(0)){ keys["Space"] = true; GP78.aHeld = true; }
       else if (GP78.aHeld){ keys["Space"] = false; GP78.aHeld = false; }
@@ -35791,6 +35892,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
     /* ================= Play engine ================= */
     var P = null; /* active play session */
     var keys = {};
+    var PLAY_GEN91 = 0; /* .91 spin fix: playLoop generation token — startPlay bumps it and each rAF chain carries its generation, so a stale chain from a double Play / leave+start returns immediately instead of running the frame body twice */
     /* True when the event target is somewhere the user types: a text input,
        textarea, select, or any content-editable element. While typing, the
        game keys must stay out of the way — Space types a space (it does NOT
@@ -35886,6 +35988,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
     });
     document.addEventListener("keyup", function(e){ keys[e.code] = false; });
     window.addEventListener("blur", function(){ keys = {}; }); /* .71 W2: focus loss used to leave engine keys stuck true (phantom movement / stuck sprint after alt-tab) — same lesson as the old HUSH69 blur clear (2D loop deleted in .71 W7). */
+    document.addEventListener("visibilitychange", function(){ if (document.hidden) keys = {}; }); /* .91 spin fix: tab hidden mid-hold must not leave an arrow key stuck turning the camera */
 
     /* ================= .26 OBBY TIMER (original obbies only) =================
        The four original obbies (Lava Leap, Rainbow Tower, 20 Stage Obby, Coin
@@ -35914,6 +36017,10 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
 
     function startPlay(game, opts){
       opts = opts || {};
+      /* .91 spin fix: no input state carries into a session — a key or stick
+         held in the menu/editor (or left live by the last game) must not
+         turn or steer this one hands-off. */
+      keys = {}; joyVec.x = 0; joyVec.y = 0; GP78.stickLive = false; GP78.aHeld = false;
       /* .85 W1: maintenance lock — refuse before any play state is built. */
       if (typeof maintLock85 === "function" && maintLock85()){ toast("Blox is under maintenance right now — check back soon."); return; }
       if (!S.user){ S.browsing = false; toast("Log in or sign up to play — your progress saves online."); show("auth", true); return; }
@@ -36001,7 +36108,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         respawn: { x:spawnPoint.x, y:spawnPoint.y, z:spawnPoint.z },
         botHome: { x:spawnPoint.x, y:spawnPoint.y, z:spawnPoint.z },
         playerMesh: avatar,
-        yaw: Math.PI, pitch: 0.32, faceYaw: Math.PI, camDist: 10.5,
+        yaw: Math.PI, pitch: 0.32, faceYaw: Math.PI, camDist: 10.5, _camCand91: null, /* .91: camera-resolver incumbent for hysteresis — fresh P, no incumbent */
         arena: null, gunMesh: null, fpGun: null, arenaSpawns: null, egg: null, mm: null, disaster: null, tycoon: null, tower: null, bloxburg: null,
         rpg: null, rivals: null, brainrot: null, obby26: null, dad: null, nights: null, blade: null, garden: null, hush71: null, /* .71 W2: P.hush71 slot — set by initHush71, cleared by cleanupHush71 */
         pizza: null, /* .81 W1: P.pizza slot — set by initPizzaPlace, cleared by cleanupPizzaPlace */
@@ -36201,7 +36308,8 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
          on its own so one failure can't kill the rest, and reports to the
          visible error line. */
       var playErrEl40 = $("playErr"); if (playErrEl40){ playErrEl40.textContent = ""; playErrEl40.hidden = true; }
-      P.raf = requestAnimationFrame(playLoop);
+      var gen91 = ++PLAY_GEN91; P.gen91 = gen91; /* .91 spin fix: this session's loop generation — any older rAF chain still queued now returns immediately (bumped here, at the schedule point, so a refused startPlay can never kill a live session's loop; HUSH deploy falls through to this same tail) */
+      P.raf = requestAnimationFrame(function(now){ playLoop(now, gen91); });
       try { sizePlay(); } catch(e){ reportPlayErr40("Game setup (size): " + (e && e.message ? e.message : e)); }
       /* .57: re-assert the size on the next two animation frames too — if
          the viewport was still settling when startPlay sized the canvas,
@@ -37228,11 +37336,16 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         }
       };
       canvas.onpointermove = function(e){
-        if (dragId !== e.pointerId || !P || P.pointerLocked) return;
+        if (dragId !== e.pointerId || !P || P.pointerLocked || P.paused) return; /* .91 spin fix: drag look is pause-gated like pointer-lock look — dragging over the pause menu must not rotate the camera behind it */
         tapMoved = Math.max(tapMoved, Math.hypot(e.clientX - tapX, e.clientY - tapY));
         if (P && P.hush71 && tapMoved > 6) P.hush71._shootArm71 = false; /* .72 F4: a drag past the click threshold (6px, the engine's own click definition) disarms the shot — dragging the camera must never fire. */
-        P.yaw -= (e.clientX - lx) * 0.005;
-        P.pitch = Math.max(-0.2, Math.min(0.6, P.pitch + (e.clientY - ly) * 0.004 * (invertYOn78() ? -1 : 1))); /* .78 §7B: per-game invert-Y flips the pitch delta BEFORE the clamp. .77 P1: ONE shared third-person band [-0.2, 0.6] at all three look inputs — the old [-0.9, 1.2] global + [-0.45, 0.85] HUSH/Dad clamps still allowed 49-69 deg top-down and ankle-level views, which is why .72/.73/.76 passed the gates and failed live. 0.6 is 34 deg down, below camResolve53's own 0.7 steep gate; -0.2 keeps cos(pitch) >= 0.98 so the camera holds its requested distance. No per-mode re-clamp: this band is tighter than both old mode bands on both ends. */
+        /* .91 spin fix: per-event delta clamped to ±120px — a pointer-capture
+           glitch event (800px in one move) used to snap the view -4.0 rad;
+           now one event can turn at most 0.6 rad. Normal drags unchanged. */
+        var dx91 = Math.max(-120, Math.min(120, e.clientX - lx));
+        var dy91 = Math.max(-120, Math.min(120, e.clientY - ly));
+        P.yaw -= dx91 * 0.005;
+        P.pitch = Math.max(-0.2, Math.min(0.6, P.pitch + dy91 * 0.004 * (invertYOn78() ? -1 : 1))); /* .78 §7B: per-game invert-Y flips the pitch delta BEFORE the clamp. .77 P1: ONE shared third-person band [-0.2, 0.6] at all three look inputs — the old [-0.9, 1.2] global + [-0.45, 0.85] HUSH/Dad clamps still allowed 49-69 deg top-down and ankle-level views, which is why .72/.73/.76 passed the gates and failed live. 0.6 is 34 deg down, below camResolve53's own 0.7 steep gate; -0.2 keeps cos(pitch) >= 0.98 so the camera holds its requested distance. No per-mode re-clamp: this band is tighter than both old mode bands on both ends. */
         lx = e.clientX; ly = e.clientY;
       };
       canvas.onpointerup = canvas.onpointercancel = function(e){
@@ -37276,6 +37389,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       canvas.addEventListener("pointerup", function(e){
         if (e.button === 2 && document.pointerLockElement) document.exitPointerLock();
       });
+      canvas.addEventListener("lostpointercapture", function(){ dragId = null; }); /* .91 spin fix: capture lost without a pointerup must not leave a live drag steering the camera */
       canvas.addEventListener("contextmenu", function(e){ e.preventDefault(); });
       /* scroll wheel zooms the camera — two-stage first-person (.59 W1): scrolling in stops at cd 0.6 (closest third-person zoom, avatar huge but visible); a further deliberate scroll-in enters first-person. */
       canvas.addEventListener("wheel", function(e){
@@ -37321,8 +37435,13 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
     });
     document.addEventListener("mousemove", function(e){
       if (!P || !P.pointerLocked || P.paused) return;
-      P.yaw -= (e.movementX || 0) * 0.0026;
-      P.pitch = Math.max(-0.2, Math.min(0.6, P.pitch + (e.movementY || 0) * 0.0022 * (invertYOn78() ? -1 : 1))); /* .78 §7B: per-game invert-Y flips the pitch delta BEFORE the clamp. .77 P1: same shared [-0.2, 0.6] band as the drag / arrow look — see the drag handler. */
+      /* .91 spin fix: per-event delta clamped to ±200 — pointer lock can emit
+         huge movementX spikes on engage/exit (one 2000 event was a -5.2 rad
+         snap); now one event turns at most 0.52 rad. */
+      var mx91 = Math.max(-200, Math.min(200, e.movementX || 0));
+      var my91 = Math.max(-200, Math.min(200, e.movementY || 0));
+      P.yaw -= mx91 * 0.0026;
+      P.pitch = Math.max(-0.2, Math.min(0.6, P.pitch + my91 * 0.0022 * (invertYOn78() ? -1 : 1))); /* .78 §7B: per-game invert-Y flips the pitch delta BEFORE the clamp. .77 P1: same shared [-0.2, 0.6] band as the drag / arrow look — see the drag handler. */
     });
     /* Your own speech bubble: the same text box the bots and the other
        real players get, floating over YOUR avatar for a few seconds when
@@ -38524,6 +38643,13 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         var b57 = P.bots[i57];
         if (b57 && b57.mesh && b57.mesh.position && hit57(b57.mesh.position.x, b57.mesh.position.y, b57.mesh.position.z)) return true;
       }
+      if (typeof MP !== "undefined" && MP && MP.players){ /* .91: real players are solid for the march too, same body box */
+        var uids57 = Object.keys(MP.players);
+        for (var j57 = 0; j57 < uids57.length; j57++){
+          var rec57 = MP.players[uids57[j57]];
+          if (rec57 && rec57.mesh && rec57.mesh.position && hit57(rec57.mesh.position.x, rec57.mesh.position.y, rec57.mesh.position.z)) return true;
+        }
+      }
       return false;
     }
     function camBlocked46(x, y, z){
@@ -38600,10 +38726,9 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
        bot leaves the list). Separated bots are untouched: their rects
        never meet. Cost is trivial (<= 11 labels, <= 55 pairs, one
        project each) and it runs inside playLoop's try/catch, so a
-       failure here can never break a frame. It never fights the avatar
-       fade: that only touches meshes, and a sprite is not a mesh (the
-       .57 comment on fadeOccluders49 says the nameplate "is not a mesh
-       and stays visible"). Chat bubbles (y 3.6, a different sprite)
+       failure here can never break a frame. Since .91 the occluder fade also fades a ghosted
+       root's name tag; it runs after this pass and composes via min(),
+       only ever lowering what this pass set. Chat bubbles (y 3.6, a different sprite)
        are never touched — only the stored name label (label60).
        Egg owners are included when P.egg exists (their labels are the
        same kind); engine-backed egg owners are covered once, through
@@ -38677,29 +38802,133 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       P.occAge85 = 0;
       if (!P.faded49) P.faded49 = [];
     }
-    function fadeOccluders49(camPt){
-      if (!P || !P.scene) return;
-      /* .85 W3: occluder-fade v2 — the index is a part -> mesh LIST, rebuilt
-         whenever the part set changes (see buildOccMap85). */
-      if (!P.occMap49 || P.occLen85 !== P.parts.length || (P.occAge85 || 0) >= 60) buildOccMap85();
-      else {
-        P.occAge85 = (P.occAge85 || 0) + 1;
-        for (var cb85 = 0; cb85 < P.parts.length; cb85++){
-          if (!P.occMap49.has(P.parts[cb85])){ buildOccMap85(); break; }
+    /* .91 fade v3: every non-part occluder root in one collector — Dad,
+       generic bots, REAL multiplayer players (MP.players; they never faded
+       before .91, so a real player between the lens and you filled the
+       frame solid), non-engine Steal-an-Egg owners, HUSH squad / infected /
+       cars, the own-pet follower and Adopt Me bot pets. Built fresh each
+       frame, everything existence-guarded; the local avatar is never in
+       the list. Avatar-like roots keep the .57 body box (feet at mesh y,
+       2.7 tall, 0.7 half-width — the avatarBlocked57 box); HUSH cars get
+       their collision half-extents (1.15 x 2.35) rotated by heading into
+       an AABB, 1.7 tall centred y+0.85; pets get 0.45 half-width, 1.0
+       tall. No backdrop rule for any root: a person (or pet, or car)
+       behind you stays solid. */
+    function fadeRoots91(){
+      var roots91 = [], seen91 = new Set();
+      function add91(root, box, kind){
+        if (!root || !root.position || !root.traverse || !box) return;
+        if (P && root === P.playerMesh) return;
+        if (seen91.has(root)) return;
+        seen91.add(root);
+        roots91.push({ root: root, box: box, kind: kind });
+      }
+      function avatar91(root, kind){
+        if (!root || !root.position) return;
+        var p91 = root.position;
+        add91(root, { cx: p91.x, cy: p91.y + 1.35, cz: p91.z, hx: 0.7, hy: 1.35, hz: 0.7 }, kind);
+      }
+      function pet91(root, kind){
+        if (!root || !root.position) return;
+        var p91 = root.position;
+        add91(root, { cx: p91.x, cy: p91.y + 0.5, cz: p91.z, hx: 0.45, hy: 0.5, hz: 0.45 }, kind);
+      }
+      if (!P) return roots91;
+      if (P.dad && P.dad.dadMesh) avatar91(P.dad.dadMesh, "dad");
+      if (P.bots) for (var bi91 = 0; bi91 < P.bots.length; bi91++)
+        if (P.bots[bi91] && P.bots[bi91].mesh) avatar91(P.bots[bi91].mesh, "bot");
+      if (typeof MP !== "undefined" && MP && MP.players){
+        var uids91 = Object.keys(MP.players);
+        for (var mi91 = 0; mi91 < uids91.length; mi91++){
+          var rec91 = MP.players[uids91[mi91]];
+          if (rec91 && rec91.mesh) avatar91(rec91.mesh, "mp");
         }
       }
+      if (P.egg && P.egg.owners) for (var ei91 = 0; ei91 < P.egg.owners.length; ei91++){
+        var o91 = P.egg.owners[ei91];
+        if (o91 && !o91.eng && o91.mesh) avatar91(o91.mesh, "egg"); /* engine-backed owners already ride P.bots — never twice */
+      }
+      if (P.hush71){
+        var H91 = P.hush71;
+        if (H91.squad) for (var si91 = 0; si91 < H91.squad.length; si91++)
+          if (H91.squad[si91] && H91.squad[si91].mesh) avatar91(H91.squad[si91].mesh, "squad");
+        if (H91.zombies) for (var zi91 = 0; zi91 < H91.zombies.length; zi91++){
+          var z91 = H91.zombies[zi91];
+          if (z91 && !z91.dead && z91.mesh) avatar91(z91.mesh, "zombie");
+        }
+        if (H91.cars) for (var ci91 = 0; ci91 < H91.cars.length; ci91++){
+          var c91 = H91.cars[ci91];
+          if (!c91 || !c91.mesh || !c91.mesh.position) continue;
+          var a91 = (typeof c91.a === "number" && isFinite(c91.a)) ? c91.a : 0;
+          var ca91 = Math.abs(Math.cos(a91)), sa91 = Math.abs(Math.sin(a91));
+          add91(c91.mesh, {
+            cx: (typeof c91.x === "number") ? c91.x : c91.mesh.position.x,
+            cy: ((typeof c91.y === "number") ? c91.y : c91.mesh.position.y) + 0.85,
+            cz: (typeof c91.z === "number") ? c91.z : c91.mesh.position.z,
+            hx: 1.15 * ca91 + 2.35 * sa91, hy: 0.85, hz: 1.15 * sa91 + 2.35 * ca91
+          }, "car");
+        }
+      }
+      if (P.pet90 && P.pet90.mesh) pet91(P.pet90.mesh, "pet");
+      if (P.adoptme && P.adoptme.botPets) for (var pi91 = 0; pi91 < P.adoptme.botPets.length; pi91++){
+        var bp91 = P.adoptme.botPets[pi91];
+        if (bp91 && bp91.mesh) pet91(bp91.mesh, "botpet");
+      }
+      return roots91;
+    }
+    function fadeOccluders49(camPt, dt){
+      if (!P || !P.scene) return;
+      /* .85 W3: occluder-fade v2 — the index is a part -> mesh LIST, rebuilt
+         whenever the part set changes (see buildOccMap85). .91: the old
+         per-frame occMap49.has() scan over every part is gone — a
+         same-length part swap is caught by the 60-frame age cap. */
+      if (!P.occMap49 || P.occLen85 !== P.parts.length || (P.occAge85 || 0) >= 60) buildOccMap85();
+      else P.occAge85 = (P.occAge85 || 0) + 1;
+      if (!P.faded49) P.faded49 = [];
+      /* .91: smooth ghost — opacity lerps toward the target (ghost or
+         original) instead of popping; ~0.1s time constant, snap within
+         0.01 so restore lands on the exact original value. */
+      var step91 = Math.min(1, Math.max(0, ((typeof dt === "number" && isFinite(dt)) ? dt : 1 / 60) * 10));
       var hx = P.px, hy = P.py + 1.7, hz = P.pz;
       var dx = camPt.x - hx, dy = camPt.y - hy, dz = camPt.z - hz;
-      var nowFaded = [];
-      var nowFadedAv57 = []; /* .57: avatar roots faded this frame (see P3c/P3e) */
+      var roots91 = fadeRoots91();
+      var rootSet91 = new Set();
+      roots91.forEach(function(r91){ rootSet91.add(r91.root); });
+      var nowParts91 = new Set(), nowRoots91 = new Set();
       if (Math.hypot(dx, dy, dz) > 0.05){ /* .53: was 1.2 — a squeezed camera (dist < 1.2) never faded anything, exactly when it most needed to */
-        /* .52 FIX 3: iterate P.parts (ALL parts), not P.colliders — Dad furniture is built with HN/HNT (canCollide === false) and never entered P.colliders, so the .49 fade never saw the furniture that was actually hiding the avatar. Behaviour parts and the ground part still never fade; the floor-under-feet guard below still applies. */
-        for (var i = 0; i < P.parts.length; i++){
-          var p = P.parts[i];
-          if (!p || p === P.groundPart) continue; /* .85 W3: behavior parts fade now — a drivable car between the lens and the avatar is an occluder like any other part (the old skip left it solid forever). P.groundPart still never fades. */
-          var meshes49 = P.occMap49.get(p);
-          if (!meshes49 || !meshes49.length) continue;
+        /* .91: the nine origins (3 heights x 3 lateral offsets, .55/.56)
+           are computed ONCE per frame and shared by the part loop and the
+           root loop — they used to be rebuilt inside the per-part loop. */
+        var dirx91 = hx - camPt.x, dirz91 = hz - camPt.z;
+        var dl91 = Math.hypot(dirx91, dirz91) || 1;
+        var px91 = -dirz91 / dl91, pz91 = dirx91 / dl91;
+        var origins91 = [];
+        var heights91 = [hy, P.py + 1.0, P.py + 0.35];
+        for (var h91 = 0; h91 < 3; h91++) for (var l91 = -1; l91 <= 1; l91++)
+          origins91.push([P.px + px91 * 0.32 * l91, heights91[h91], P.pz + pz91 * 0.32 * l91]);
+        /* .91 broad-phase cull: every fade rule (segment, near-lens 1.5,
+           backdrop 3.0) can only fire for a part whose AABB meets the
+           camera<->head segment bbox expanded by 3.2, so anything outside
+           it is skipped with 6 compares — this is what keeps a 5,000-part
+           imported place cheap. Results are identical to the full scan. */
+        var loX91 = Math.min(camPt.x, hx) - 3.2, hiX91 = Math.max(camPt.x, hx) + 3.2;
+        var loY91 = Math.min(camPt.y, hy) - 3.2, hiY91 = Math.max(camPt.y, hy) + 3.2;
+        var loZ91 = Math.min(camPt.z, hz) - 3.2, hiZ91 = Math.max(camPt.z, hz) + 3.2;
+        /* .52 FIX 3: iterate P.parts (ALL parts), not P.colliders — Dad furniture is built with HN/HNT (canCollide === false) and never entered P.colliders, so the .49 fade never saw the furniture that was actually hiding the avatar. */
+        var parts91 = P.parts, ground91 = P.groundPart, occ91 = P.occMap49;
+        for (var i = 0; i < parts91.length; i++){
+          var p = parts91[i];
+          if (!p || p === ground91) continue; /* .85 W3: behavior parts fade now — a drivable car between the lens and the avatar is an occluder like any other part. P.groundPart still never fades. */
+          var rad91 = (p.sx + p.sz) / 2; /* conservative bound (hx,hz <= rad91): rejects far parts before the trig in partExtents */
+          if (p.x + rad91 < loX91 || p.x - rad91 > hiX91 ||
+              p.y + p.sy / 2 < loY91 || p.y - p.sy / 2 > hiY91 ||
+              p.z + rad91 < loZ91 || p.z - rad91 > hiZ91) continue; /* .91 broad-phase cull */
           var ex = partExtents(p), m = 0.15;
+          if (p.x + ex.hx < loX91 || p.x - ex.hx > hiX91 ||
+              p.y + p.sy / 2 < loY91 || p.y - p.sy / 2 > hiY91 ||
+              p.z + ex.hz < loZ91 || p.z - ex.hz > hiZ91) continue; /* .91 exact AABB cull for survivors */
+          var meshes49 = occ91.get(p);
+          if (!meshes49 || !meshes49.length) continue;
           /* .53: the lens itself sitting inside this part fades it, even
              when the floor-under-feet guard below would skip it — the
              old guard skipped the very slab the camera was wedged in
@@ -38708,41 +38937,13 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
                         camPt.z > p.z - ex.hz - m && camPt.z < p.z + ex.hz + m &&
                         camPt.y > p.y - p.sy / 2 - m && camPt.y < p.y + p.sy / 2 + m;
           if (p.y + p.sy / 2 <= P.py + 0.05 && !camIn53) continue; /* the floor under your feet never fades */
-          /* segment vs AABB (slab test) over the WHOLE segment — the old
-             [0.12, 0.95] window missed a part the segment only clips
-             near the lens end, which is exactly the camera-inside-a-part
-             case the fade is the backup for. (.55: the test runs from
-             THREE points on the avatar — head, chest and knees — not
-             just the head. A low slab (the dining table top, the kitchen
-             counter top, the sink) sits BELOW the head ray, so the
-             head-only segment cleared it while the slab still hid the
-             torso and legs: the .54 live table failure ("avatar vanishes
-             except a blue sliver") is exactly that — the table top was
-             never on the head segment, so it never faded. Any of the
-             three segments hitting the part fades it; the
-             floor-under-feet guard above still applies.) */
+          /* segment vs AABB (slab test) over the WHOLE segment, from the
+             nine origins (.55 head/chest/knees so a low slab hiding the
+             legs fades; .56 lateral offsets so a chair back / vanity edge
+             hiding the limbs fades). Any origin hitting fades the part. */
           var hit = false;
-          /* .56: nine origins — 3 heights x 3 lateral offsets. The .55
-             centre-line segments miss a part offset laterally from the
-             centre line (a chair backrest, the vanity, a table edge, the
-             east wall for the avatar's wall-side limbs): it hides the
-             limbs without ever touching a centre segment, so it never
-             faded. The lateral offsets run along the avatar's silhouette
-             edges (0.32 = half the avatar's width); the perpendicular is
-             taken from the horizontal camera direction, and falls back to
-             east-west when the camera is directly overhead. */
-          var origins56 = (function(){
-            var dirx56 = hx - camPt.x, dirz56 = hz - camPt.z;
-            var dl56 = Math.hypot(dirx56, dirz56) || 1;
-            var px56 = -dirz56 / dl56, pz56 = dirx56 / dl56;
-            var out56 = [];
-            var heights56 = [hy, P.py + 1.0, P.py + 0.35];
-            for (var h56 = 0; h56 < 3; h56++) for (var l56 = -1; l56 <= 1; l56++)
-              out56.push([P.px + px56 * 0.32 * l56, heights56[h56], P.pz + pz56 * 0.32 * l56]);
-            return out56;
-          })();
           for (var oi55 = 0; oi55 < 9 && !hit; oi55++){
-            var ox55 = origins56[oi55][0], oy55 = origins56[oi55][1], oz55 = origins56[oi55][2];
+            var ox55 = origins91[oi55][0], oy55 = origins91[oi55][1], oz55 = origins91[oi55][2];
             var ddx55 = camPt.x - ox55, ddy55 = camPt.y - oy55, ddz55 = camPt.z - oz55;
             var t055 = 0, t155 = 1, hit55 = true;
             var axes55 = [[ox55, ddx55, p.x - ex.hx - m, p.x + ex.hx + m], [oy55, ddy55, p.y - p.sy / 2 - m, p.y + p.sy / 2 + m], [oz55, ddz55, p.z - ex.hz - m, p.z + ex.hz + m]];
@@ -38759,17 +38960,12 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
             }
             if (hit55) hit = true;
           }
-          /* .54: BACKDROP fade — the wall BEHIND the avatar (past the head,
-             away from the camera) fills the screen when the player is
-             pressed against it, but it is never on the head→camera segment,
-             so the segment test above never sees it (Dad landing: beige
-             wall 0.18 past the head; Plaza corner: pink building 0.25 past
-             the head — both at full opacity in the .53 live play-test).
-             Cast a short ray from the head AWAY from the camera (3.0 studs,
-             same slab test + margin): a part it hits is the flat colour
-             framing the avatar, so it fades like an occluder. The
-             floor-under-feet guard above still applies, and the
-             first-person gate (dist <= 0.05) still restores everything. */
+          /* .54/.56 BACKDROP fade: a part within 3.0 studs of the head
+             whose nearest AABB point is on the far side of the head from
+             the camera (the wall you're pressed against, filling the
+             frame behind you) fades — it is never on the head->camera
+             segment, so the segment test never sees it. Parts only,
+             never roots. The floor-under-feet guard above still applies. */
           if (!hit && !camIn53){
             var bx54 = hx - camPt.x, by54 = hy - camPt.y, bz54 = hz - camPt.z;
             var bl54 = Math.hypot(bx54, by54, bz54) || 1;
@@ -38787,18 +38983,6 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
                 if (t054 > t154) hit54 = false;
               }
             }
-            /* .56: backdrop shell — the .54 ray above only covers the
-               single camera-away axis, so a wall 1-2 studs behind the
-               avatar but off-axis (the front wall at the dining table,
-               the back wall at the landing) never fades and fills
-               0.41-0.47 of the frame at full opacity. Fade any part whose
-               AABB comes within 3.0 studs of the head (the .54 ray
-               length) and whose nearest point is on the far side of the
-               head from the camera. The nearest point — not the centre —
-               is what matters: a wide wall's centre can be far off-axis
-               while its edge is right behind the avatar. A strictly
-               positive far-side test means parts directly above/below
-               the head (roof, upper slab) never fade. */
             var shell56 = false;
             (function(){
               var nx56 = Math.max(p.x - ex.hx - m, Math.min(hx, p.x + ex.hx + m));
@@ -38810,14 +38994,11 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
               var vx56 = nx56 - hx, vz56 = nz56 - hz;
               shell56 = (vx56 * cdx56 + vz56 * cdz56) / cdl56 > 0;
             })();
-            if (hit54 || shell56) nowFaded.push(p);
+            if (hit54 || shell56) nowParts91.add(p);
           }
           /* .56: near-lens fade — a part within 1.5 studs of the lens
              fills the frame even when it is not between the camera and
-             the avatar and not behind the avatar (the diagonal-yaw wall
-             beside the lens). The floor-under-feet guard above still
-             applies: a part whose top is at or below the avatar's feet
-             is skipped before this point unless the lens is inside it. */
+             the avatar and not behind the avatar. */
           var nearLens56 = false;
           (function(){
             var nx56 = Math.max(p.x - ex.hx - m, Math.min(camPt.x, p.x + ex.hx + m));
@@ -38825,79 +39006,98 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
             var nz56 = Math.max(p.z - ex.hz - m, Math.min(camPt.z, p.z + ex.hz + m));
             nearLens56 = Math.hypot(camPt.x - nx56, camPt.y - ny56, camPt.z - nz56) <= 1.5;
           })();
-          if (hit || camIn53 || nearLens56) nowFaded.push(p);
+          if (hit || camIn53 || nearLens56) nowParts91.add(p);
         }
-        /* .57: avatar occluders — Dad and the practice bots are not parts,
-           so the segment fade above never sees them; Dad standing between
-           the lens and the player hid the player with no fade at all (live
-           .56 at the recliner: Dad hid 95% of the avatar's surface). Test
-           the same nine lens->avatar segments (plus the near-lens rule)
-           against each live avatar's body box (feet at the mesh's y, 2.7
-           tall, 0.7 half-width — the same box avatarBlocked57 uses). The
-           backdrop shell is NOT applied to avatars: Dad standing behind
-           the player is a person, not a wall, and must stay solid. The
-           player's own avatar is never in this list. */
-        (function(){
-          var roots57 = [];
-          if (P.dad && P.dad.dadMesh) roots57.push(P.dad.dadMesh);
-          if (P.bots) for (var bi57 = 0; bi57 < P.bots.length; bi57++)
-            if (P.bots[bi57] && P.bots[bi57].mesh) roots57.push(P.bots[bi57].mesh);
-          var dirx57 = hx - camPt.x, dirz57 = hz - camPt.z;
-          var dl57 = Math.hypot(dirx57, dirz57) || 1;
-          var px57 = -dirz57 / dl57, pz57 = dirx57 / dl57;
-          var origins57 = [];
-          var heights57 = [hy, P.py + 1.0, P.py + 0.35];
-          for (var h57 = 0; h57 < 3; h57++) for (var l57 = -1; l57 <= 1; l57++)
-            origins57.push([P.px + px57 * 0.32 * l57, heights57[h57], P.pz + pz57 * 0.32 * l57]);
-          for (var ri57 = 0; ri57 < roots57.length; ri57++){
-            var root57 = roots57[ri57];
-            var mx57 = root57.position.x, my57 = root57.position.y, mz57 = root57.position.z;
-            var hit57 = false;
-            for (var oi57 = 0; oi57 < 9 && !hit57; oi57++)
-              if (segHits57(origins57[oi57][0], origins57[oi57][1], origins57[oi57][2], camPt.x, camPt.y, camPt.z, mx57, my57 + 1.35, mz57, 0.7, 1.35, 0.7, 0.15)) hit57 = true;
-            if (!hit57){
-              var nx57 = Math.max(mx57 - 0.7 - 0.15, Math.min(camPt.x, mx57 + 0.7 + 0.15));
-              var ny57 = Math.max(my57 - 0.15, Math.min(camPt.y, my57 + 2.7 + 0.15));
-              var nz57 = Math.max(mz57 - 0.7 - 0.15, Math.min(camPt.z, mz57 + 0.7 + 0.15));
-              if (Math.hypot(camPt.x - nx57, camPt.y - ny57, camPt.z - nz57) <= 1.5) hit57 = true;
-            }
-            if (hit57) nowFadedAv57.push(root57);
+        /* .57/.91: root occluders — the same nine segments plus the
+           near-lens rule against each root's box (fadeRoots91). No
+           backdrop rule for roots. */
+        for (var ri91 = 0; ri91 < roots91.length; ri91++){
+          var b91 = roots91[ri91].box;
+          var hit91 = false;
+          for (var oi91 = 0; oi91 < 9 && !hit91; oi91++)
+            if (segHits57(origins91[oi91][0], origins91[oi91][1], origins91[oi91][2], camPt.x, camPt.y, camPt.z, b91.cx, b91.cy, b91.cz, b91.hx, b91.hy, b91.hz, 0.15)) hit91 = true;
+          if (!hit91){
+            var nx91 = Math.max(b91.cx - b91.hx - 0.15, Math.min(camPt.x, b91.cx + b91.hx + 0.15));
+            var ny91 = Math.max(b91.cy - b91.hy - 0.15, Math.min(camPt.y, b91.cy + b91.hy + 0.15));
+            var nz91 = Math.max(b91.cz - b91.hz - 0.15, Math.min(camPt.z, b91.cz + b91.hz + 0.15));
+            if (Math.hypot(camPt.x - nx91, camPt.y - ny91, camPt.z - nz91) <= 1.5) hit91 = true;
           }
-        })();
+          if (hit91) nowRoots91.add(roots91[ri91].root);
+        }
       }
+      /* .91 apply: one faded entry per material (materials are fresh per
+         part/avatar, so this never fades a twin), saving the exact
+         original opacity/transparent/depthWrite for restore. Ghost
+         target is min(original, 0.18) — already-transparent glass/decals
+         never get MORE opaque. Name-tag sprites under a faded root fade
+         to 0.25 too (label sprites sit at y<=2.9; chat bubbles at y 3.6
+         are speech and stay solid). */
+      var byMat91 = new Map();
+      P.faded49.forEach(function(f){ if (f.mesh && f.mesh.material) byMat91.set(f.mesh.material, f); });
+      function ensure91(owner, node, av, sprite){
+        var mat = node.material;
+        if (!mat || byMat91.has(mat)) return;
+        var e91 = { p: owner, mesh: node, op: mat.opacity, tr: mat.transparent, dw: mat.depthWrite,
+                    cur: mat.opacity, av: !!av, sprite: !!sprite, base: mat.opacity, lastW: mat.opacity };
+        P.faded49.push(e91);
+        byMat91.set(mat, e91);
+      }
+      nowParts91.forEach(function(p){
+        (P.occMap49.get(p) || []).forEach(function(mesh2){
+          if (mesh2.material) ensure91(p, mesh2, false, false);
+        });
+      });
+      nowRoots91.forEach(function(root){
+        root.traverse(function(n91){
+          if (!n91.material) return;
+          if (n91.isMesh) ensure91(root, n91, true, false);
+          else if (n91.isSprite && n91.position && n91.position.y < 3.2) ensure91(root, n91, true, true);
+        });
+      });
+      /* .91 step/restore: entries lerp toward ghost while their owner is
+         faded this frame and back toward the original once it clears;
+         an entry drops only at the exact original, restoring
+         transparent/depthWrite exactly. depthWrite is off while ghosted
+         so ghosts don't cull transparent things behind them. A root that
+         left the collector (MP player left, zombie died, pet cleaned up)
+         restores immediately — never lerp a detached mesh. Sprite
+         entries compose with fadeStackedBotLabels60 (which ran earlier
+         this frame) via min(): if the stacked pass rewrote the label
+         opacity since our last write, that value is the base and we only
+         ever lower it while ghosted. */
       for (var r = P.faded49.length - 1; r >= 0; r--){
         var f = P.faded49[r];
-        /* .57: avatar entries (f.av) restore when their root leaves
-           nowFadedAv57; part entries use nowFaded as before. */
-        if (f.av ? nowFadedAv57.indexOf(f.p) < 0 : nowFaded.indexOf(f.p) < 0){
-          f.mesh.material.transparent = f.tr; f.mesh.material.opacity = f.op;
+        var mat91 = f.mesh && f.mesh.material;
+        if (!mat91){ P.faded49.splice(r, 1); continue; }
+        if (f.av && !rootSet91.has(f.p)){
+          if (f.sprite) mat91.opacity = f.base;
+          else { mat91.opacity = f.op; mat91.transparent = f.tr; mat91.depthWrite = f.dw; }
           P.faded49.splice(r, 1);
+          continue;
+        }
+        var active91 = f.av ? nowRoots91.has(f.p) : nowParts91.has(f.p);
+        if (f.sprite){
+          if (Math.abs(mat91.opacity - f.lastW) > 1e-6) f.base = mat91.opacity;
+          var tgtS91 = active91 ? 0.25 : 1;
+          f.cur += (tgtS91 - f.cur) * step91;
+          if (Math.abs(f.cur - tgtS91) <= 0.01) f.cur = tgtS91;
+          var w91 = Math.min(f.cur, f.base);
+          mat91.opacity = w91;
+          f.lastW = w91;
+          if (!active91 && f.cur === 1){ mat91.opacity = f.base; P.faded49.splice(r, 1); }
+        } else {
+          var tgt91 = active91 ? Math.min(f.op, 0.18) : f.op;
+          f.cur += (tgt91 - f.cur) * step91;
+          if (Math.abs(f.cur - tgt91) <= 0.01) f.cur = tgt91;
+          mat91.transparent = true;
+          mat91.depthWrite = false;
+          mat91.opacity = f.cur;
+          if (!active91 && f.cur === f.op){
+            mat91.opacity = f.op; mat91.transparent = f.tr; mat91.depthWrite = f.dw;
+            P.faded49.splice(r, 1);
+          }
         }
       }
-      nowFaded.forEach(function(p){
-        var meshes85 = P.occMap49.get(p) || [];
-        meshes85.forEach(function(mesh2){
-          if (!mesh2.material) return;
-          if (P.faded49.some(function(f){ return !f.av && f.mesh === mesh2; })) return;
-          P.faded49.push({ p: p, mesh: mesh2, op: mesh2.material.opacity, tr: mesh2.material.transparent });
-          mesh2.material.transparent = true;
-          mesh2.material.opacity = Math.min(mesh2.material.opacity, 0.22);
-        });
-      });
-      /* .57: fade the avatars in nowFadedAv57 — every mesh under the
-         avatar's root (body, face, hair, hat, gear), each saving its own
-         opacity/transparent so the restore is exact. The nameplate sprite
-         is not a mesh and stays visible. Materials are fresh per avatar
-         (buildAvatarMesh), so fading Dad never fades the player. */
-      nowFadedAv57.forEach(function(root57){
-        if (P.faded49.some(function(f){ return f.av && f.p === root57; })) return;
-        root57.traverse(function(m57){
-          if (!m57.isMesh || !m57.material) return;
-          P.faded49.push({ p: root57, mesh: m57, op: m57.material.opacity, tr: m57.material.transparent, av: true });
-          m57.material.transparent = true;
-          m57.material.opacity = Math.min(m57.material.opacity, 0.22);
-        });
-      });
     }
     /* .53: is this point in free space? — the camera guarantee. Tests
        the point against EVERY part's real bounds (P.parts, not just the
@@ -38988,6 +39188,12 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         var tz = pz - Math.cos(yaw2) * cp * cd;
         return clampCam46(hx, hy, hz, tx, y2, tz);
       }
+      /* .91: tag a candidate with its identity (kind + azimuth offset) so
+         the hysteresis pass at the end of camResolve53 can store the
+         adopted candidate on P and re-evaluate it next frame. Tagging
+         only — candidate construction, thresholds and validation are
+         exactly as before. */
+      function tag91(pt, kind, off){ pt._k91 = kind; pt._o91 = off; return pt; }
       /* .56: guarantee56 — the guarantee pass as a helper. Nudges a
          candidate toward the head until camFree53 says the lens is in
          free space, and returns the REAL (post-nudge) distance. Returns
@@ -39001,11 +39207,11 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         for (var nd56 = d56 - 0.1; nd56 >= 0.35; nd56 -= 0.1){
           var f56 = d56 > 0.001 ? nd56 / d56 : 0;
           var nx56 = hx + dx56 * f56, ny56 = hy + dy56 * f56, nz56 = hz + dz56 * f56;
-          if (camFree53(nx56, ny56, nz56)) return { x: nx56, y: ny56, z: nz56, dist: nd56 };
+          if (camFree53(nx56, ny56, nz56)) return { x: nx56, y: ny56, z: nz56, dist: nd56, _k91: pt._k91, _o91: pt._o91 }; /* .91: candidate identity (kind + azimuth offset) survives the guarantee walk, for hysteresis */
         }
         return pt;
       }
-      var best = tryAt(yaw, baseY);
+      var best = tag91(tryAt(yaw, baseY), "base", 0);
       /* .58: blocked58 — was the base march actually STOPPED by geometry?
          want58 is the distance the base march would reach unblocked
          (horizontal cp*cd, vertical baseY - head height); only a march
@@ -39021,13 +39227,13 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       var blocked58 = best.dist < want58 - 0.05;
       var overWon58 = false; /* .58: set true when the diagonal overhead is adopted — the steep fallback must never replace a good diagonal (topstep 2.26), only a short same-side march. */
       if (blocked58 && best.dist < 2.5){ /* .56: was 2.0 — a 2.09-stud swing was accepted as good, but at that distance the head is 0.47 of the frame height (0.68-0.95 of the width in portrait): the live "giant brown box". The head only drops to the 0.40 height bar at ~2.5 studs. (.58: + blocked58 — see P1.) */
-        var raised = tryAt(yaw, baseY + 2.5);
+        var raised = tag91(tryAt(yaw, baseY + 2.5), "raised", 0);
         if (raised.dist > best.dist) best = raised;
       }
       if (blocked58 && best.dist < 2.5){ /* .58: + blocked58 — see P1. */
         var swings = [0.6, -0.6, 1.2, -1.2];
         for (var s = 0; s < swings.length; s++){
-          var pt = tryAt(yaw + swings[s], baseY);
+          var pt = tag91(tryAt(yaw + swings[s], baseY), "swing", swings[s]);
           if (pt.dist > best.dist + 0.3) best = pt;
           if (best.dist >= 2.5) break;
         }
@@ -39046,7 +39252,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
            overhead's 2.76 beat the level's 9.97 and the level never ran.
            The overhead still runs when the level is short (< 2.5). It is
            adopted on any improvement — same yaw, no view flip.) */
-        var level57 = tryAt(yaw, py + 1.6);
+        var level57 = tag91(tryAt(yaw, py + 1.6), "level", 0);
         if (level57.dist > best.dist) best = level57;
       }      if (blocked58 && best.dist < 2.5){ /* .55: was 1.4, .56: 2.0 -> 2.5 — see the note on the raised trigger above. */
         /* steep overhead: almost straight up, a short offset toward
@@ -39056,7 +39262,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
            clamp's inflated ones — the inflated march would kill it
            the moment the head is 0.39 off a wall. */
         var ox = px - Math.sin(yaw) * 2.0, oz = pz - Math.cos(yaw) * 2.0; /* .58: was 0.35 — see P3b */
-        var over = { x: ox, y: py + 3.6, z: oz, dist: Math.hypot(1.9, 2.0) }; /* .58: was py + 5.0 / hypot(3.3, 0.35) — the old steep overhead sat 3.3 above the head and 0.35 off the vertical (5 deg off vertical): lookAt went near-degenerate (tilted frame, giant head) and the avatar showed top-down as ~4% of the frame with its projected box 2/3 floor/steps/lawn (live .57 stairwell corner + landing, region 0.31). Now a diagonal high shot: 1.9 above the head, 2.0 out (43 deg elevation, dist 2.76) — the avatar is seen at an angle and fills the frame, and the view direction is far from vertical so lookAt stays stable. The guarantee pass still walks it down if a low ceiling blocks it. */
+        var over = { x: ox, y: py + 3.6, z: oz, dist: Math.hypot(1.9, 2.0), _k91: "diag", _o91: 0 }; /* .58: was py + 5.0 / hypot(3.3, 0.35) — the old steep overhead sat 3.3 above the head and 0.35 off the vertical (5 deg off vertical): lookAt went near-degenerate (tilted frame, giant head) and the avatar showed top-down as ~4% of the frame with its projected box 2/3 floor/steps/lawn (live .57 stairwell corner + landing, region 0.31). Now a diagonal high shot: 1.9 above the head, 2.0 out (43 deg elevation, dist 2.76) — the avatar is seen at an angle and fills the frame, and the view direction is far from vertical so lookAt stays stable. The guarantee pass still walks it down if a low ceiling blocks it. */
         /* .56: validate the overhead through the guarantee BEFORE
            comparing it — its claimed 2.76 can walk down under a low
            ceiling (roof2 upstairs caps it at ~2.9), and the old code
@@ -39074,7 +39280,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         var swings59 = [0.6, -0.6, 1.2, -1.2, 1.5, -1.5]; /* .63 G63a: WIDE swings -- a +-1.5 rad (86 deg) swing turns the lens far enough west/east that it stays in-room south of the back wall instead of landing inside it: at L3p yaw 0 the +1.5 swing clears at the full 2.76 (43 deg, head 0.31 of frame) where +1.2 walks down to 1.26; same at L4p/L8p yaw 0 and the NE corner yaw 0. The list is shared by the 43-deg loop below, the G61c walk-in and the G61d 60-deg loop, so all three try the wide swings. A wide swing is still a swing, not a flip: D2 runs only when the P10 steep would otherwise fire, and the camera keeps its horizontal sense (W still drives the avatar away from the lens, at most 86 deg off-axis). */
         for (var s59 = 0; s59 < swings59.length; s59++){
           var y59 = yaw + swings59[s59];
-          var over59 = { x: px - Math.sin(y59) * 2.0, y: py + 3.6, z: pz - Math.cos(y59) * 2.0, dist: Math.hypot(1.9, 2.0) };
+          var over59 = { x: px - Math.sin(y59) * 2.0, y: py + 3.6, z: pz - Math.cos(y59) * 2.0, dist: Math.hypot(1.9, 2.0), _k91: "diag43", _o91: swings59[s59] };
           var overG59 = guarantee56(over59);
           var fl63 = (swings59[s59] === 1.5 || swings59[s59] === -1.5) ? 2.0 : floor61; /* .63 G63a: a WIDE swing must deliver a FULL diagonal (>= 2.0, the .59/.60 floor) -- a walked-down wide diagonal at 1.66-1.86 (L3 yaw 5.5, L4p yaw 4.97) must not pre-empt the 60-deg family, which reaches 2.36 there with a smaller head (0.44 vs 0.61 / 0.40 vs 0.50). The near swings keep floor61 (1.6 for a far steep): L3 yaw 0 keeps its 1.66, and the bathroom guard is untouched -- its wide swings are 2.76, blocked by the G60b guard (2.76 > 2.02 x 1.15) exactly like its near ones. */
           if (overG59.dist > best.dist && overG59.dist >= fl63 && segClear58(hx, hy, hz, overG59.x, overG59.y, overG59.z) && (!steepFires60 || overG60s.dist < 2.0 || overG59.dist <= overG60s.dist * (overG59.dist >= 2.0 ? 1.15 : 1.0))){ best = overG59; overWon58 = true; }
@@ -39088,7 +39294,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
             if (segClear58(hx, hy, hz, overG61.x, overG61.y, overG61.z)) continue;
             var dx61 = overG61.x - hx, dy61 = overG61.y - hy, dz61 = overG61.z - hz, d61 = overG61.dist;
             for (var f61 = d61 - 0.15; f61 >= floor61; f61 -= 0.15){
-              var w61 = { x: hx + dx61 * f61 / d61, y: hy + dy61 * f61 / d61, z: hz + dz61 * f61 / d61, dist: f61 };
+              var w61 = { x: hx + dx61 * f61 / d61, y: hy + dy61 * f61 / d61, z: hz + dz61 * f61 / d61, dist: f61, _k91: "walk43", _o91: swings59[s61] };
               if (w61.dist > best.dist && camFree53(w61.x, w61.y, w61.z) && segClear58(hx, hy, hz, w61.x, w61.y, w61.z) && (!steepFires60 || overG60s.dist < 2.0 || w61.dist <= overG60s.dist * (w61.dist >= 2.0 ? 1.15 : 1.0))){ best = w61; overWon58 = true; break; }
             }
           }
@@ -39097,7 +39303,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         if (!overWon58){
           for (var s61d = 0; s61d < swings59.length; s61d++){
             var y61d = yaw + swings59[s61d];
-            var over61d = { x: px - Math.sin(y61d) * 1.4, y: py + 4.12, z: pz - Math.cos(y61d) * 1.4, dist: Math.hypot(2.42, 1.4) };
+            var over61d = { x: px - Math.sin(y61d) * 1.4, y: py + 4.12, z: pz - Math.cos(y61d) * 1.4, dist: Math.hypot(2.42, 1.4), _k91: "diag60", _o91: swings59[s61d] };
             var overG61d = guarantee56(over61d);
             if (overG61d.dist > best.dist && overG61d.dist >= 1.85 && segClear58(hx, hy, hz, overG61d.x, overG61d.y, overG61d.z) && (!steepFires60 || overG60s.dist < 2.0 || overG61d.dist <= overG60s.dist)){ best = overG61d; overWon58 = true; }
           }
@@ -39105,7 +39311,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       }
       if (blocked58 && best.dist < 2.5 && !overWon58 && (best.dist < 1.5 || (best.y - hy) < 0.2 || (best.y - hy) / best.dist > 0.7)){ /* .58 P10: the steep only replaces a same-side shot that is actually bad — flat/at head height (lens within 0.2 of the head: the counter level 1.64, head 0.485), essentially at the head (< 1.5), or looking down so steeply at close range that the furniture hides the avatar's legs (elevation ratio > 0.7, ~44 deg: counter pitch 0.8/1.2, region 0.41). A slightly-down same-side shot (landing yaw 5.76 swing 1.72 at 17 deg, region 0.472, avatar 19% of frame) is kept. */ /* .58: STEEP fallback — the diagonal overhead was rejected by segClear58 (its segment crosses a wall) or came back short, and every same-side march is essentially at the head (best < 1.5): the avatar is wedged in a corner (landingE, best 0.45). The old steep overhead (0.35 off the vertical, py + 5.0) is the last resort: its segment goes nearly straight up through the roof, which the dollhouse hiding makes invisible while the player is inside, so segClear58 passes it; the avatar shows top-down, small but fully visible (stock .57 landingE: region 0.306, surf 1.0) — better than a 0.45-stud lens with the head filling the frame. The 2.0 gate + overWon58 keep it from replacing a good diagonal (topstep 2.26, adopted) or a good swing (landing 2.39, above 2.0); below 2.0 with no diagonal adopted, the best same-side march is a near-horizontal shot with the head 0.43-0.5 of the frame (counter yaw -1.57: level 1.64, head 0.485, region 0.41) — the steep 3.32 top-down (head 0.27, region >= 0.5) is the better shot there. */
         var ox58 = px - Math.sin(yaw) * 0.35, oz58 = pz - Math.cos(yaw) * 0.35;
-        var over58 = { x: ox58, y: py + 5.0, z: oz58, dist: Math.hypot(3.3, 0.35) };
+        var over58 = { x: ox58, y: py + 5.0, z: oz58, dist: Math.hypot(3.3, 0.35), _k91: "steep", _o91: 0 };
         var overG58 = guarantee56(over58);
         if (overG58.dist > best.dist && segClear58(hx, hy, hz, overG58.x, overG58.y, overG58.z)) best = overG58;
       }
@@ -39117,7 +39323,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         for (var e84 = 0; e84 < elev84.length && !won84; e84++){
           for (var s84 = 0; s84 < swings84.length; s84++){
             var y84 = yaw + swings84[s84];
-            var over84 = { x: px - Math.sin(y84) * elev84[e84][0] * cd, y: py + 1.7 + elev84[e84][1] * cd, z: pz - Math.cos(y84) * elev84[e84][0] * cd, dist: cd };
+            var over84 = { x: px - Math.sin(y84) * elev84[e84][0] * cd, y: py + 1.7 + elev84[e84][1] * cd, z: pz - Math.cos(y84) * elev84[e84][0] * cd, dist: cd, _k91: e84 === 0 ? "cd60" : "cd43", _o91: swings84[s84] };
             var overG84 = guarantee56(over84);
             if (overG84.dist > best.dist + 1.0 && overG84.dist >= 3.5 && segClear58(hx, hy, hz, overG84.x, overG84.y, overG84.z)){ best = overG84; overWon58 = true; won84 = true; break; }
           }
@@ -39130,7 +39336,75 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
          across a wall from the head.) (.56: now guarantee56, defined
          above — the same walk, shared with the overhead validation.) */
       best = guarantee56(best);
-      return best;
+      /* .91: incumbent hysteresis — the spinning fix. The winner above is
+         picked by threshold comparisons among discrete candidates, so near
+         a threshold tiny player movement alternated the winner between
+         e.g. the +1.5 and -1.5 rad swung diagonals and the lens jumped
+         ~172 degrees of azimuth frame-to-frame at constant yaw. Now the
+         adopted candidate's identity (kind + azimuth offset) is stored on
+         P._camCand91; each frame the incumbent is re-evaluated at its own
+         offset with this frame's position/yaw/pitch/cd and put through the
+         same validation its kind always gets (clampCam46 march for the
+         tryAt family, guarantee56 + segClear58 for the overhead family,
+         camFree53 for every lens — the never-inside-geometry guarantee is
+         absolute and overrides hysteresis). A challenger replaces a valid
+         incumbent only when its delivered dist beats the incumbent's by
+         more than 0.35 studs. No position smoothing/lerp: a lerped lens
+         can pass through walls. The incumbent is dropped (normal winner
+         adopted immediately) when it is invalid/blocked this frame, when
+         the base march was not blocked at all (open field — a swing must
+         never stick there), or when the player teleported/respawned
+         (> 6 studs since the incumbent was adopted) or changed zoom band
+         drastically (|cd change| > 3). startPlay's fresh P and entering
+         first-person also clear it. */
+      var inc91 = (typeof P !== "undefined" && P) ? P._camCand91 : null;
+      function adopt91(pt){
+        if (typeof P !== "undefined" && P)
+          P._camCand91 = pt._k91 ? { k: pt._k91, o: pt._o91 || 0, px: px, py: py, pz: pz, cd: cd } : null;
+        return pt;
+      }
+      function evalInc91(inc){
+        var off91 = inc.o || 0, y91 = yaw + off91, raw91 = null, seg91 = true;
+        if (inc.k === "base"){ raw91 = tryAt(yaw, baseY); seg91 = false; }
+        else if (inc.k === "raised"){ raw91 = tryAt(yaw, baseY + 2.5); seg91 = false; }
+        else if (inc.k === "swing"){ raw91 = tryAt(y91, baseY); seg91 = false; }
+        else if (inc.k === "level"){ raw91 = tryAt(yaw, py + 1.6); seg91 = false; }
+        else if (inc.k === "diag" || inc.k === "diag43")
+          raw91 = { x: px - Math.sin(y91) * 2.0, y: py + 3.6, z: pz - Math.cos(y91) * 2.0, dist: Math.hypot(1.9, 2.0) };
+        else if (inc.k === "walk43"){
+          var g91 = guarantee56(tag91({ x: px - Math.sin(y91) * 2.0, y: py + 3.6, z: pz - Math.cos(y91) * 2.0, dist: Math.hypot(1.9, 2.0) }, "walk43", off91));
+          if (camFree53(g91.x, g91.y, g91.z) && segClear58(hx, hy, hz, g91.x, g91.y, g91.z)) return g91;
+          var dx91 = g91.x - hx, dy91 = g91.y - hy, dz91 = g91.z - hz, d91 = g91.dist;
+          if (!(d91 > 0.35)) return null;
+          for (var f91 = d91 - 0.15; f91 >= 0.35; f91 -= 0.15){
+            var w91 = { x: hx + dx91 * f91 / d91, y: hy + dy91 * f91 / d91, z: hz + dz91 * f91 / d91, dist: f91, _k91: "walk43", _o91: off91 };
+            if (camFree53(w91.x, w91.y, w91.z) && segClear58(hx, hy, hz, w91.x, w91.y, w91.z)) return w91;
+          }
+          return null;
+        }
+        else if (inc.k === "diag60")
+          raw91 = { x: px - Math.sin(y91) * 1.4, y: py + 4.12, z: pz - Math.cos(y91) * 1.4, dist: Math.hypot(2.42, 1.4) };
+        else if (inc.k === "steep")
+          raw91 = { x: px - Math.sin(yaw) * 0.35, y: py + 5.0, z: pz - Math.cos(yaw) * 0.35, dist: Math.hypot(3.3, 0.35) };
+        else if (inc.k === "cd60")
+          raw91 = { x: px - Math.sin(y91) * 0.5 * cd, y: py + 1.7 + 0.866 * cd, z: pz - Math.cos(y91) * 0.5 * cd, dist: cd };
+        else if (inc.k === "cd43")
+          raw91 = { x: px - Math.sin(y91) * 0.725 * cd, y: py + 1.7 + 0.688 * cd, z: pz - Math.cos(y91) * 0.725 * cd, dist: cd };
+        else return null;
+        var pt91 = guarantee56(tag91(raw91, inc.k, off91));
+        if (!camFree53(pt91.x, pt91.y, pt91.z)) return null;
+        if (seg91 && !segClear58(hx, hy, hz, pt91.x, pt91.y, pt91.z)) return null;
+        return pt91;
+      }
+      if (!blocked58 || !inc91 || !inc91.k) return adopt91(best);
+      if (Math.hypot(px - inc91.px, py - inc91.py, pz - inc91.pz) > 6 || Math.abs(cd - inc91.cd) > 3)
+        return adopt91(best); /* teleport/respawn or drastic zoom change: no hysteresis */
+      if (best._k91 === inc91.k && (best._o91 || 0) === inc91.o) return adopt91(best);
+      var incPt91 = evalInc91(inc91);
+      if (!incPt91) return adopt91(best); /* incumbent blocked/invalid: immediate fallback */
+      if (best.dist > incPt91.dist + 0.35) return adopt91(best);
+      inc91.px = px; inc91.py = py; inc91.pz = pz; inc91.cd = cd;
+      return incPt91;
     }
     function moveAxis(axis, amt){
       if (axis === "x") P.px += amt; else if (axis === "z") P.pz += amt; else P.py += amt;
@@ -39175,7 +39449,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
          back at the highest point you reached instead of the bottom */
       if (!force && P.tower && P.tower.bestPos && !P.tower.netUsed && hasPass("tower-of-hell", "safety-net")){
         P.tower.netUsed = true;
-        P.px = P.tower.bestPos.x; P.py = P.tower.bestPos.y; P.pz = P.tower.bestPos.z; P.vy = 0;
+        P.px = P.tower.bestPos.x; P.py = P.tower.bestPos.y; P.pz = P.tower.bestPos.z; P.vy = 0; P._camCand91 = null; /* .91: teleport — no camera hysteresis across it */
         chatSys("🪂 Safety Net! You're back at the highest point you reached — it works once per round.");
         /* .54 W2: the Safety Net saved the climb — bots react to the save. */
         botEvent54("tower", "netSave", { pct: towerHeightPct(TWR.bestY), player: S.user ? S.user.name : "you" });
@@ -39187,7 +39461,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
          stood on instead of respawning */
       if (!force && !P.tower && !P.test && P.game && P.game.id && P.lastGroundPos && !P.netUsed && hasPass(P.game.id, "safety-net")){
         P.netUsed = true;
-        P.px = P.lastGroundPos.x; P.py = P.lastGroundPos.y + 0.1; P.pz = P.lastGroundPos.z; P.vy = 0;
+        P.px = P.lastGroundPos.x; P.py = P.lastGroundPos.y + 0.1; P.pz = P.lastGroundPos.z; P.vy = 0; P._camCand91 = null; /* .91: teleport — no camera hysteresis across it */
         chatSys("🪂 Safety Net! Caught you — back on solid ground. It works once per run.");
         return;
       }
@@ -39209,7 +39483,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       if (P.dying37){ deathRestore37(); P.dying37 = false; P.deathT37 = 0; }
       var rt = (!force && P.game && P.game.respawnTime) || 0;
       if (rt > 0){ P.respawnWait = rt; chatSys("⏳ Respawning in " + Math.ceil(rt) + "…"); return; }
-      P.px = P.respawn.x; P.py = P.respawn.y; P.pz = P.respawn.z; P.vy = 0; P.won = false; if (P.ragdoll){ P.ragdoll.limp = false; P.ragdoll.getUpT = 0; P.ragdoll.forceLimpT = 0; P.ragdoll.kvx = 0; P.ragdoll.kvz = 0; } /* .82 W3: respawn stands you back up — a pit fall while limp respawns normally, never limp-locked */
+      P.px = P.respawn.x; P.py = P.respawn.y; P.pz = P.respawn.z; P.vy = 0; P._camCand91 = null; /* .91: respawn teleport — no camera hysteresis across it */ P.won = false; if (P.ragdoll){ P.ragdoll.limp = false; P.ragdoll.getUpT = 0; P.ragdoll.forceLimpT = 0; P.ragdoll.kvx = 0; P.ragdoll.kvz = 0; } /* .82 W3: respawn stands you back up — a pit fall while limp respawns normally, never limp-locked */
       if (typeof PZ !== "undefined" && PZ && PZ.driving  ) { PZ.driving = false; } /* .81 PZ-C (B1): respawn clears the pizza driver state so the car is re-enterable; do NOT call pzParkVehicle here - it would move P back beside the car after the respawn teleport */
     }
     function onWin(){
@@ -39249,14 +39523,15 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
     });
     $("btnWinLeave").addEventListener("click", function(){ leavePlay(); });
 
-    function playLoop(now){
+    function playLoop(now, gen91){
+      if (gen91 !== PLAY_GEN91) return; /* .91 spin fix: stale chain from an earlier session — die quietly, never run the frame body a second time */
       if (!P || P.over) return;
-      P.raf = requestAnimationFrame(playLoop);
+      P.raf = requestAnimationFrame(function(now2){ playLoop(now2, gen91); });
       /* .40: the whole frame body runs in try/catch — a bad frame reports
          itself on the visible error line and STILL renders, so one throwing
          line can never black the canvas or freeze the timer silently. */
       try {
-      var dt = Math.min(0.05, (now - P.last)/1000); P.last = now;
+      var dt = Math.max(0, Math.min(0.05, (now - P.last)/1000)); P.last = now; /* .91 spin fix: dt floored at 0 — a first rAF timestamp earlier than P.last gave a small negative dt (one reverse step) */
       pollGamepad78(dt); /* .78 §7B: controller — writes joyVec / GP78 (D-pad) / look / buttons before movement reads them; pause toggles inside work while paused too */
       if (!P.paused){
         P.time += dt;
@@ -39283,6 +39558,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
             P.pitch = Math.max(-0.2, Math.min(0.6, P.pitch + dp76)); /* .77 P1: same shared [-0.2, 0.6] band as the drag / pointer-lock look — see the drag handler. */
           }
         }
+        P.yaw = Math.atan2(Math.sin(P.yaw), Math.cos(P.yaw)); /* .91 spin fix: yaw wrapped to [-π, π] once per frame (after arrow look, before the movement sin/cos — sin/cos identical, mx/mz untouched) so it never accumulates unbounded turns */
         f += -joyVec.y; s += joyVec.x;
         f += GP78.f; s += GP78.s; /* .78 §7B: controller D-pad, digital — added at the same seam as the stick, normalized by the len clamp below */
         if (P.arena && P.arena.dead){ f = 0; s = 0; }
@@ -39458,7 +39734,8 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       if (P.rivals && P.rivals.dead) player.visible = false;
       if (P.blade && P.blade.playerOut && P.playerMesh) P.playerMesh.visible = false; /* .48 */
       if (fp){
-        fadeOccluders49({ x: P.px, y: P.py + 1.7, z: P.pz }); /* .49: first person — restore anything faded */
+        P._camCand91 = null; /* .91: first-person clears the camera-resolver incumbent */
+        fadeOccluders49({ x: P.px, y: P.py + 1.7, z: P.pz }, dt); /* .49: first person — restore anything faded */
         var fx2 = Math.sin(P.yaw), fz2 = Math.cos(P.yaw), cp2 = Math.cos(P.pitch);
         P.cam.position.set(P.px + fx2 * 0.3, P.py + 1.95, P.pz + fz2 * 0.3);
         P.cam.lookAt(P.cam.position.x + fx2 * cp2 * 10, P.cam.position.y - Math.sin(P.pitch) * 10, P.cam.position.z + fz2 * cp2 * 10);
@@ -39482,7 +39759,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         P.cam.lookAt(P.px, P.py + 1.7, P.pz);
         /* .49: whatever solid geometry is STILL between the camera and
            the avatar goes transparent — the avatar stays on screen */
-        fadeOccluders49(camPt46);
+        fadeOccluders49(camPt46, dt);
         /* .47: a wall (or a close zoom) put the camera inside the head's
            space — hide the avatar, first-person style, rather than show
            the inside of its head. .49: the threshold drops from 1.5 to
@@ -45591,6 +45868,11 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
     document.addEventListener("fullscreenchange", sizePlay);
     function leavePlay(){
       hideToast(); /* .58 W3: leaving must not carry a toast into the next game */
+      /* .91 spin fix: input state and the loop generation die with the
+         session — even on the !P early return below, so no stuck key/stick
+         or stale rAF chain can steer the next game. */
+      keys = {}; joyVec.x = 0; joyVec.y = 0; GP78.stickLive = false; GP78.aHeld = false;
+      PLAY_GEN91++;
       if (!P) return;
       /* .77 P10: leaving a raid early counts the raid — route it through settle (won=false) like death/timeout, so raids++, kills/jobs settle and trader stock rotates once. The HUSH modal is closed synchronously so it can't linger over Home. */
       if (P.hush71 && (P.hush71.state === "playing" || P.hush71.state === "raid") && !P.hush71._settled71 && typeof HUSH71 !== "undefined" && typeof HUSH71.loseRaid === "function"){ try { HUSH71.loseRaid("Left the raid early"); } catch(e){} var hm71 = $("hush69-modal"); if (hm71) hm71.classList.remove("open"); }
@@ -63449,9 +63731,32 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
           if ($("view-home").classList.contains("active")) renderHome();
         }
       }).catch(function(){});
-      try { FB.auth.getRedirectResult().catch(function(){}); } catch(e){}
+      try {
+        var rr91 = FB.auth.getRedirectResult();
+        if (rr91 && rr91.catch) rr91.catch(function(ex){ /* .91: a failed Google redirect must say why, not vanish */
+          var card91 = $("authCard77");
+          if (card91 && !card91.hidden){ var ae91 = $("authErr"); if (ae91) ae91.textContent = authErrText(ex); }
+        });
+      } catch(e){}
       var bootDone = false;
+      var authCallbackRan91 = false;
+      /* .91 boot watchdog: if onAuthStateChanged never fires (blocked auth
+         backend, stuck IndexedDB, school filter), the login card + guest
+         escape must still appear. bootDone is NOT set here — a late
+         callback still wins. */
+      setTimeout(function(){
+        if (authCallbackRan91 || bootDone) return;
+        try {
+          show("auth");
+          var ae91 = $("authErr");
+          if (ae91 && !ae91.textContent) ae91.textContent = "Still checking your saved sign-in — you can log in or play as a guest; if you're already signed in this will finish on its own.";
+        } catch(e){}
+      }, 8000);
       FB.auth.onAuthStateChanged(function(fbUser){
+        authCallbackRan91 = true;
+        try {
+          var aeW91 = $("authErr");
+          if (aeW91 && aeW91.textContent.indexOf("Still checking your saved sign-in") === 0) aeW91.textContent = "";
         if (!fbUser){
           if (!bootDone && resumeGuest44()){ bootDone = true; return; }
           detachListeners();
@@ -63503,8 +63808,13 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
             toast("Welcome to Blox! Your username is " + u.name + " — you can change it any time on your Profile page.");
             bootDone = true;
           });
-        }).catch(function(){
+        }).catch(function(origEx91){
           PENDING_USERNAME = null; /* .72 F7: the auth handler never ran, so the pending signup name must not survive to a later sign-up */
+          /* .91: when the failure was a throw (no Firebase code), surface its
+             mapped text instead of only the generic line */
+          var failText91 = (origEx91 && !origEx91.code && origEx91.message)
+            ? ("Couldn't load your profile: " + authErrText(origEx91))
+            : "Couldn't load your profile — check your connection, then try signing in again.";
           /* .26: the server read failed (offline?) — NEVER create a profile
              on a failed read. Fall back to the on-device cached profile for
              display only; saves stay blocked (PROFILE_FROM_CACHE) until a
@@ -63515,7 +63825,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
              on the first auth callback at boot and never reset, so a rejected
              server read returned to the form silently. The cache fallback and
              the "Couldn't load your profile" error below now always run. */
-          ref.get({ source: "cache" }).then(function(cdoc){
+          Promise.race([ref.get({ source: "cache" }), authTimeout84(8000, "Your profile is taking too long to load — check your connection and try again.")]).then(function(cdoc){ /* .91: cache read gets a timeout race too */
             if (cdoc.exists){
               PROFILE_FROM_CACHE = true;
               LOCAL_FROM_CACHE = true; /* .29: this copy came from the on-device cache — the snapshot listener treats it as stale once live data arrives */
@@ -63525,9 +63835,19 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
               loginAs(u0);
               toast("📶 You're offline — showing your profile saved on this device. Changes will sync when you're back online.");
               bootDone = true;
-            } else { show("auth"); var ae79 = $("authErr"); if (ae79) ae79.textContent = "Couldn't load your profile — check your connection, then try signing in again."; bootDone = true; }
-          }).catch(function(){ if (!bootDone){ show("auth"); var ae79 = $("authErr"); if (ae79) ae79.textContent = "Couldn't load your profile — check your connection, then try signing in again."; bootDone = true; } });
+            } else { show("auth"); var ae79 = $("authErr"); if (ae79) ae79.textContent = failText91; bootDone = true; }
+          }).catch(function(cacheEx91){ /* .91: no bootDone gate — a post-boot profile failure must show its error too */
+            show("auth");
+            var ae79 = $("authErr");
+            if (ae79) ae79.textContent = (cacheEx91 && !cacheEx91.code && cacheEx91.message && cacheEx91.message !== failText91)
+              ? ("Couldn't load your profile: " + authErrText(cacheEx91)) : failText91;
+            bootDone = true;
+          });
         });
+        } catch (bootEx91){ /* .91: no throw inside the auth callback may strand the loader */
+          bootDone = true;
+          try { show("auth"); var aeB91 = $("authErr"); if (aeB91) aeB91.textContent = authErrText(bootEx91); } catch(e){}
+        }
       });
     } else {
       if (!resumeGuest44()) show("auth");
