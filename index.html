@@ -497,6 +497,35 @@
       .byline{ color:var(--muted); font-size:.85rem; }
       .card-meta{ color:var(--muted); font-size:.82rem; display:flex; gap:.9rem; margin-top:.1rem; flex-wrap:wrap; }
       .empty-note{ color:var(--muted); background:var(--surface); border:1px dashed var(--line); border-radius:var(--radius); padding:1.1rem 1.2rem; line-height:var(--lh-body); font-size:var(--fs-body); }
+      /* .99 design polish: shop cards get the same subtle hover lift game
+         cards already had; keyboard focus gets a visible outline again
+         (:focus-visible only, so mouse/touch taps stay outline-free per
+         the .48 no-blue-box rule); skeleton shimmer placeholders sit in
+         the static home game rows until renderHome fills them; empty
+         states share one look. All colours read theme variables, so the
+         light/dark toggle keeps working exactly as before. */
+      .shop-card:hover{ border-color:var(--muted); box-shadow:var(--shadow); transform:translateY(-2px); }
+      button:focus-visible, .btn:focus-visible, [role="button"]:focus-visible, summary:focus-visible, a:focus-visible{
+        outline:3px solid var(--accent) !important; outline-offset:2px;
+      }
+      .empty-note{ background:var(--bg2); margin:.2rem 0 1rem; }
+      .skel99{ pointer-events:none; }
+      .skel-thumb99{ aspect-ratio:16/10; width:100%; }
+      .skel-line99{ height:.85rem; border-radius:6px; margin:.75rem .9rem 0; }
+      .skel-line99.short99{ width:55%; margin-bottom:.95rem; }
+      .skel-thumb99, .skel-line99{
+        background:linear-gradient(100deg, var(--surface2) 40%, var(--line) 50%, var(--surface2) 60%);
+        background-size:200% 100%;
+        animation:skelShimmer99 1.4s ease-in-out infinite;
+      }
+      @keyframes skelShimmer99{ 0%{ background-position:120% 0; } 100%{ background-position:-80% 0; } }
+      @media (prefers-reduced-motion: reduce){
+        html{ scroll-behavior:auto; }
+        .card, .shop-card, .btn{ transition:none; }
+        .card:hover, .shop-card:hover, .btn:hover{ transform:none; }
+        .skel-thumb99, .skel-line99{ animation:none; }
+      }
+      body.reduce-motion78 .card:hover, body.reduce-motion78 .shop-card:hover, body.reduce-motion78 .btn:hover{ transform:none; }
 
       /* ---------- Avatar ---------- */
       .avatar-layout{ display:grid; grid-template-columns:400px 1fr; gap:1.2rem; align-items:start; }
@@ -1497,7 +1526,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.98</p> <!-- .83 W1: version bump -->
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.99</p> <!-- .83 W1: version bump -->
         </div>
       </div>
     </section>
@@ -1610,11 +1639,11 @@
           <div id="homeHero83"></div>
 
           <div class="section-head"><h2>Continue Playing</h2><p>Your recently played games, newest first</p></div>
-          <div class="game-row" id="continueRow62"></div>
+          <div class="game-row" id="continueRow62"><div class="card skel99" aria-hidden="true"><div class="skel-thumb99"></div><div class="skel-line99"></div><div class="skel-line99 short99"></div></div><div class="card skel99" aria-hidden="true"><div class="skel-thumb99"></div><div class="skel-line99"></div><div class="skel-line99 short99"></div></div><div class="card skel99" aria-hidden="true"><div class="skel-thumb99"></div><div class="skel-line99"></div><div class="skel-line99 short99"></div></div></div>
           <p class="empty-note" id="continueEmpty62" hidden>Nothing played yet — play a game and it will show up here.</p>
 
           <div class="section-head"><h2>Your Favorites</h2><p>Games you starred with ☆ Favorite</p></div>
-          <div class="game-row" id="favRow62"></div>
+          <div class="game-row" id="favRow62"><div class="card skel99" aria-hidden="true"><div class="skel-thumb99"></div><div class="skel-line99"></div><div class="skel-line99 short99"></div></div><div class="card skel99" aria-hidden="true"><div class="skel-thumb99"></div><div class="skel-line99"></div><div class="skel-line99 short99"></div></div><div class="card skel99" aria-hidden="true"><div class="skel-thumb99"></div><div class="skel-line99"></div><div class="skel-line99 short99"></div></div></div>
           <p class="empty-note" id="favEmpty62" hidden>No favorites yet — tap ☆ Favorite on any game card.</p>
 <div class="section-head"><h2>My collections</h2><p>Your named game lists — private to you, no sharing yet</p></div>
 <div class="game-row" id="colsRow86"></div>
@@ -1637,23 +1666,25 @@
   </div>
 </div>
 
-          <div class="section-head"><h2>Recommended For You</h2><p id="recoSub62">Based on games you liked, favorited and played</p></div>
-          <div class="game-row" id="recoRow62"></div>
-          <p class="empty-note" id="recoEmpty62" hidden>Like or favorite a game to get personal picks.</p>
+          <div id="recoWrap99" hidden>
+          <div class="section-head"><h2>Recommended for you</h2><p id="recoSub62">More like the games you've played recently</p></div>
+          <div class="game-row" id="recoRow62"><div class="card skel99" aria-hidden="true"><div class="skel-thumb99"></div><div class="skel-line99"></div><div class="skel-line99 short99"></div></div><div class="card skel99" aria-hidden="true"><div class="skel-thumb99"></div><div class="skel-line99"></div><div class="skel-line99 short99"></div></div><div class="card skel99" aria-hidden="true"><div class="skel-thumb99"></div><div class="skel-line99"></div><div class="skel-line99 short99"></div></div></div>
+          <p class="empty-note" id="recoEmpty62" hidden>Play a game and games like it will show up here.</p>
+          </div>
 
           <div class="section-head"><h2>BLOX Originals</h2><p>Made for Blox — not a remake of another game</p></div>
           <div class="game-row" id="originalsRow78"></div>
           <p class="empty-note" id="originalsEmpty78" hidden>No Originals yet.</p>
 
           <div class="section-head"><h2>Popular This Week</h2><p>Most plays + likes in the last 7 days <button class="btn btn-blue sm" id="btnDiscover62" type="button">See all in Discover →</button></p></div>
-          <div class="game-row" id="popularRow"></div>
+          <div class="game-row" id="popularRow"><div class="card skel99" aria-hidden="true"><div class="skel-thumb99"></div><div class="skel-line99"></div><div class="skel-line99 short99"></div></div><div class="card skel99" aria-hidden="true"><div class="skel-thumb99"></div><div class="skel-line99"></div><div class="skel-line99 short99"></div></div><div class="card skel99" aria-hidden="true"><div class="skel-thumb99"></div><div class="skel-line99"></div><div class="skel-line99 short99"></div></div></div>
           <p class="w3-note" id="popularWeekNote77">Counting this week's plays…</p>
           <p class="empty-note" id="popularEmpty77" hidden>No plays recorded this week yet — play a game and it will show up here. Plays only count from this update onward.</p>
 
           <div class="section-head"><h2>Trending</h2><p>Most likes per day since release</p></div>
           <div class="carousel83" id="trendingCarousel83">
             <button class="btn carousel83-arrow" id="trendingPrev83" type="button" aria-label="Scroll Trending left">‹</button>
-            <div class="game-row carousel83-row" id="trendingRow62"></div>
+            <div class="game-row carousel83-row" id="trendingRow62"><div class="card skel99" aria-hidden="true"><div class="skel-thumb99"></div><div class="skel-line99"></div><div class="skel-line99 short99"></div></div><div class="card skel99" aria-hidden="true"><div class="skel-thumb99"></div><div class="skel-line99"></div><div class="skel-line99 short99"></div></div><div class="card skel99" aria-hidden="true"><div class="skel-thumb99"></div><div class="skel-line99"></div><div class="skel-line99 short99"></div></div></div>
             <button class="btn carousel83-arrow" id="trendingNext83" type="button" aria-label="Scroll Trending right">›</button>
           </div>
           <p class="empty-note" id="trendingEmpty62" hidden>No trending games yet.</p>
@@ -1671,15 +1702,15 @@
           <p class="empty-note" id="becauseEmpty77" hidden>Play a game and recommendations based on it will show up here.</p>
 
           <div class="section-head"><h2>Recently Updated</h2><p>Newest updates first</p></div>
-          <div class="game-row" id="updatedRow62"></div>
+          <div class="game-row" id="updatedRow62"><div class="card skel99" aria-hidden="true"><div class="skel-thumb99"></div><div class="skel-line99"></div><div class="skel-line99 short99"></div></div><div class="card skel99" aria-hidden="true"><div class="skel-thumb99"></div><div class="skel-line99"></div><div class="skel-line99 short99"></div></div><div class="card skel99" aria-hidden="true"><div class="skel-thumb99"></div><div class="skel-line99"></div><div class="skel-line99 short99"></div></div></div>
           <p class="empty-note" id="updatedEmpty62" hidden>No games yet.</p>
 
           <div class="section-head"><h2>New Experiences</h2><p>Newest games first</p></div>
-          <div class="game-row" id="newRow62"></div>
+          <div class="game-row" id="newRow62"><div class="card skel99" aria-hidden="true"><div class="skel-thumb99"></div><div class="skel-line99"></div><div class="skel-line99 short99"></div></div><div class="card skel99" aria-hidden="true"><div class="skel-thumb99"></div><div class="skel-line99"></div><div class="skel-line99 short99"></div></div><div class="card skel99" aria-hidden="true"><div class="skel-thumb99"></div><div class="skel-line99"></div><div class="skel-line99 short99"></div></div></div>
           <p class="empty-note" id="newEmpty62" hidden>No games yet.</p>
 
           <div class="section-head"><h2>Featured Experiences</h2><p>Most-liked games, plus staff picks from published games</p></div>
-          <div class="game-row" id="featuredRow62"></div>
+          <div class="game-row" id="featuredRow62"><div class="card skel99" aria-hidden="true"><div class="skel-thumb99"></div><div class="skel-line99"></div><div class="skel-line99 short99"></div></div><div class="card skel99" aria-hidden="true"><div class="skel-thumb99"></div><div class="skel-line99"></div><div class="skel-line99 short99"></div></div><div class="card skel99" aria-hidden="true"><div class="skel-thumb99"></div><div class="skel-line99"></div><div class="skel-line99 short99"></div></div></div>
           <p class="empty-note" id="featuredEmpty62" hidden>No featured games yet.</p>
 
           <div class="section-head"><h2>Games Your Friends Play</h2><p>What your friends are playing now, and what they play most</p></div>
@@ -1815,6 +1846,8 @@
                 <button class="btn sm" type="button" data-stage-pose="wave">👋 Wave</button>
                 <button class="btn sm" type="button" data-stage-pose="dance">🕺 Dance</button>
                 <button class="btn sm" type="button" data-stage-pose="hero">🦸 Hero</button>
+                <button class="btn sm" type="button" data-stage-pose="run">🏃 Run</button>
+                <button class="btn sm" type="button" data-stage-pose="jump">⬆️ Jump</button>
                 <button class="btn sm" type="button" id="btnZoomOut79" aria-label="Zoom out">−</button>
                 <button class="btn sm" type="button" id="btnZoomIn79" aria-label="Zoom in">+</button>
                 <span id="stageZoomLabel79" style="color:var(--muted);font-size:.82rem;align-self:center">5.4 studs</span>
@@ -2507,7 +2540,7 @@
       <div id="notifyHost70"></div>
     </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.98</span></footer> <!-- .83 W1: version bump -->
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.99</span></footer> <!-- .83 W1: version bump -->
     </div>
 
     <!-- .85 W1: maintenance lock overlay — full-viewport, OUTSIDE #appShell (the shell is hidden for editor/play views, so an in-shell overlay would vanish in a game). Big centered panel taking most of the screen. Covers the top bar, side nav and every view; pointer-events on, so it blocks ALL clicks underneath. Shown/hidden by renderStatusBanners(); never shown to the owner or on the auth view. No `hidden` attribute here on purpose: the CSS defaults it to display:none and JS toggles style.display (see E1). -->
@@ -2527,6 +2560,8 @@
           <button class="btn sm" id="btnEdBack" type="button">← Places</button>
           <input id="edName" type="text" maxlength="40" aria-label="Place name" />
           <span class="parts-count" id="edPartsCount">Parts: 0</span>
+          <button class="btn sm" id="btnUndo99" type="button" disabled title="Undo (Ctrl+Z)">↩ Undo</button>
+          <button class="btn sm" id="btnRedo99" type="button" disabled title="Redo (Ctrl+Shift+Z)">↪ Redo</button>
           <span style="flex:1"></span>
           <span class="coin-pill" title="Your Coin balance"><span class="coin-ico"></span><span id="edCoinCount">0</span></span>
           <button class="btn btn-green" id="btnTest" type="button">▶ Test</button>
@@ -4046,7 +4081,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.98"; /* .83 W1: version bump */ /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
+    window.BLOX_VERSION = "2026-11-30.99"; /* .83 W1: version bump */ /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
        .49 Dad fixes (from the .47 live play-test): the staircase is unmissable now (red-carpet steps, handrail, runner rug, glowing newel, floating STAIRS sign), the laundry doorway is widened to 2.8 with the washer + dryer facing it, and the camera raises over furniture / fades occluders / only hides the avatar inside-the-head close instead of filling the screen with wall.
        .49 99 Nights fixes: bot rescues are paced (player finds a site first, or one bot rescue per day from day 2), rescued children's tags say HOME SAFE, holding E by a pine chops it down (with the chop prompt + progress), chop power respects axe/class again, owls are repelled by firelight, and the 99 Nights byline reads BLOX on the card and the detail page alike.
        .49 Blade Ball fixes (from the .48 live play-test): the block window is widened and a block pressed while the ball closes in stays live until it arrives (deflect verified end-to-end), the Block READY pill is a real clickable button on desktop, a player elimination no longer ends the round — in Solo Practice the round ends there and the eliminated player returns to the lobby instead of auto-starting the next round; the winner is named in chat + banner with +10 Coins to the winning player/team.
@@ -14112,7 +14147,7 @@
           '<button class="btn" id="discFavToggle62" type="button" aria-pressed="false">☆ Favorites only</button>' +
           '<select id="discColSel86" aria-label="Filter by collection"><option value="">All collections ▾</option></select></div>' +
           '<div class="tabs" id="discCats62" role="tablist"></div>' +
-          '<div class="section-head"><h2>Recommended for you</h2><p id="discRecoSub62"></p></div><div class="game-row" id="discRecoRow62"></div><p class="empty-note" id="discRecoEmpty62" hidden></p>' +
+          '<div id="discRecoWrap99" hidden><div class="section-head"><h2>Recommended for you</h2><p id="discRecoSub62"></p></div><div class="game-row" id="discRecoRow62"></div><p class="empty-note" id="discRecoEmpty62" hidden></p></div>' +
           '<div class="section-head"><h2>BLOX Originals</h2><p>Made for Blox — not a remake of another game</p></div><div class="game-row" id="discOriginalsRow78"></div><p class="empty-note" id="discOriginalsEmpty78" hidden>No Originals yet.</p>' +
           '<div class="section-head"><h2>Recently played</h2><p>Your last-played games, newest first</p></div><div class="game-row" id="discRecentRow62"></div><p class="empty-note" id="discRecentEmpty62" hidden>Nothing played yet — play a game and it will show up here.</p>' +
           '<div class="section-head"><h2>Browse</h2><p id="discCount62"></p></div><div class="game-row" id="discResults62"></div><p class="empty-note" id="discEmpty62" hidden></p>' +
@@ -14169,10 +14204,12 @@
       if (sel2) sel2.value = discSort62;
       var reco = recommended62(8);
       fillRow62("discRecoRow62", reco.list, { limit: 8, emptyId: "discRecoEmpty62" });
+      /* .99: the whole Recommended row (heading included) stays hidden
+         until the player has real play history to base it on. */
+      var rw99 = $("discRecoWrap99");
+      if (rw99) rw99.hidden = !reco.list.length;
       var rs = $("discRecoSub62");
-      if (rs) rs.textContent = reco.personal ? "Based on games you liked, favorited and played" : "Most-liked games — like or favorite a game to get personal picks";
-      var re = $("discRecoEmpty62");
-      if (re && !reco.list.length) re.textContent = "Like or favorite a game to get personal picks.";
+      if (rs) rs.textContent = "More like the games you've played recently";
       fillRow62("discRecentRow62", recentlyPlayed62(), { limit: 8, emptyId: "discRecentEmpty62" });
       renderOriginals78(); /* .78 §7A: BLOX Originals row (Home + Discover hosts) */
       renderDiscResults62();
@@ -14214,7 +14251,7 @@
           if (discCat62 === "Racing") empty.textContent = "No Racing games on Blox yet — Blox has no racing game. Try another category.";
           else if (discCol86) empty.textContent = "Nothing in this collection matches — try another word, category or collection.";
           else if (discFavsOnly62) empty.textContent = "No favorites match — tap ☆ Favorite on any game card to add one.";
-          else if (discCat62 === "Recommended") empty.textContent = "No recommendations yet — like or favorite a game to get personal picks.";
+          else if (discCat62 === "Recommended") empty.textContent = "No recommendations yet — play a game and games like it will show up here.";
           else empty.textContent = "No games match — try another word, category or sort.";
         }
       }
@@ -25516,38 +25553,37 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       Object.keys((S.user && S.user.beaten) || {}).forEach(function(gid){ out[gid] = true; });
       return out;
     }
-    /* Recommended: score every unplayed / unliked / unfavorited game by how
-       many categories it shares with the games the user liked, favorited,
-       played or beat. No signal at all -> { personal:false } and the
-       top-by-likes list, labelled as such in the UI. */
+    /* .99 Recommended for you: derived ONLY from the games the player
+       actually played recently (recentlyPlayed62 — real lastPlayedAt
+       stamps). Unplayed games sharing a genre/category with those seeds
+       rank by how many seed categories they share, then by likes. No
+       play history (or no same-category game left to suggest) means an
+       EMPTY list — callers hide the whole row rather than showing
+       most-liked games dressed up as personal picks. Likes/favorites
+       are deliberately NOT a signal here. */
     function recommended62(limit){
+      var recent = recentlyPlayed62();
+      if (!recent.length) return { list: [], personal: false };
       var signal = {};
-      var played = myPlayedIds62();
-      var seedIds = [];
-      (S.user ? (S.user.likedGames || []).concat(S.user.favGames || []) : []).concat(Object.keys(played)).forEach(function(gid){
-        if (seedIds.indexOf(gid) < 0) seedIds.push(gid);
-      });
-      seedIds.forEach(function(gid){
-        var g = builtinById(gid) || findPlace(gid);
-        if (!g) return;
+      recent.forEach(function(g){
         catsForGame62(g).forEach(function(c){ signal[c] = (signal[c] || 0) + 1; });
       });
-      var personal = Object.keys(signal).length > 0;
+      if (!Object.keys(signal).length) return { list: [], personal: false };
+      var played = myPlayedIds62();
       function score(g){
-        var s = 0;
-        catsForGame62(g).forEach(function(c){ s += signal[c] || 0; });
-        return s;
+        var sc = 0;
+        catsForGame62(g).forEach(function(c){ sc += signal[c] || 0; });
+        return sc;
       }
       var pool = allGames62().filter(function(g){
-        var gid = gameIdOf(g);
-        return !played[gid] && !isLiked62(gid) && !isFav62(gid);
+        return !played[gameIdOf(g)] && score(g) > 0;
       });
       pool.sort(function(a, b){
         var d = score(b) - score(a);
         if (d) return d;
         return byLikes62(a, b);
       });
-      return { list: pool.slice(0, limit || 8), personal: personal };
+      return { list: pool.slice(0, limit || 8), personal: true };
     }
     function toggleFav62(game){
       if (!S.user){ toast("Log in or sign up to favorite games."); return; }
@@ -26727,8 +26763,11 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       renderColsRow86(); /* .86 W7: "My collections" row, directly after Your Favorites */
       var reco62 = recommended62(8);
       fillRow62("recoRow62", reco62.list, { limit: 8, emptyId: "recoEmpty62" });
+      /* .99: hidden entirely with no play history — never fake picks. */
+      var recoWrap99 = $("recoWrap99");
+      if (recoWrap99) recoWrap99.hidden = !reco62.list.length;
       var recoSub62 = $("recoSub62");
-      if (recoSub62) recoSub62.textContent = reco62.personal ? "Based on games you liked, favorited and played" : "Most-liked games — like or favorite a game to get personal picks";
+      if (recoSub62) recoSub62.textContent = "More like the games you've played recently";
       renderOriginals78(); /* .78 §7A: BLOX Originals row (Home + Discover hosts) */
       renderPopularWeek77(); /* .77 W2: Popular This Week — real weekly window, not relabelled all-time */
       fillRow62("trendingRow62", all62.slice().sort(byTrend62), { limit: 16, emptyId: "trendingEmpty62" }); /* .83 W1-2: carousel — 16 in the row, arrows + swipe scroll it; the limit is row stock, not per-view */
@@ -28108,11 +28147,23 @@ function openTradeComposer67(puid, pname){
        stage rebuild clears). */
     var STAGE_POSE79 = "idle";
     var STAGE_POSE_EMOTE79 = { wave:"wave", dance:"dance", hero:"heropose" };
+    /* .99: Run / Jump previews. Not emotes — the stage loop feeds them to
+       the existing updateAvatarAnim as sprint (the GAITS49 run built from
+       the equipped walk style) and as a repeating in-place jump
+       (airborne vy + baseY arc), so the stage avatar really runs and
+       jumps. STAGE_JUMP_T99 stamps when Jump was picked so each jump
+       starts from the ground. */
+    var STAGE_JUMP_T99 = 0;
     function syncStagePose79(){ document.querySelectorAll("[data-stage-pose]").forEach(function(b){ b.classList.toggle("btn-blue", b.getAttribute("data-stage-pose") === STAGE_POSE79); }); }
     function setStagePose79(pose){
-      if (!STAGE_POSE_EMOTE79[pose] && pose !== "idle") return;
+      if (!STAGE_POSE_EMOTE79[pose] && pose !== "idle" && pose !== "run" && pose !== "jump") return;
       STAGE_POSE79 = pose;
-      if (STAGE_AV){ var a79 = getAnim(STAGE_AV); if (pose === "idle") a79.emote = null; else startEmote(STAGE_AV, STAGE_POSE_EMOTE79[pose]); }
+      if (pose === "run" || pose === "jump"){
+        STAGE_WALK = false;
+        var wp99 = $("btnWalkPreview"); if (wp99) wp99.classList.remove("btn-blue");
+        if (pose === "jump") STAGE_JUMP_T99 = performance.now() / 1000;
+      }
+      if (STAGE_AV){ var a79 = getAnim(STAGE_AV); if (STAGE_POSE_EMOTE79[pose]) startEmote(STAGE_AV, STAGE_POSE_EMOTE79[pose]); else a79.emote = null; }
       syncStagePose79();
     }
     function wearingText(u){
@@ -29346,7 +29397,7 @@ function renderDevMarketPage69(){
       $("stageName").innerHTML = nameHTML(S.user.name, S.user.uid);
       $("stageWearing").textContent = wearingText(S.user);
       var wp = $("btnWalkPreview");
-      if (wp) wp.classList.toggle("btn-blue", STAGE_WALK);
+      if (wp) wp.classList.toggle("btn-blue", STAGE_WALK && STAGE_POSE79 !== "run" && STAGE_POSE79 !== "jump"); /* .99 */
       applyStageBg79(); /* .79 W2-3: restore the saved stage background */
       syncAutoRotateBtn78(); /* .78 §2 */
       syncStagePose79(); /* .79 W2-2: pose buttons reflect the held pose */
@@ -29902,6 +29953,8 @@ function renderDevMarketPage69(){
     /* walk preview toggle — Avatar page stage */
     $("btnWalkPreview").addEventListener("click", function(){
       STAGE_WALK = !STAGE_WALK;
+      /* .99: turning Walk on ends a Run/Jump preview (one preview at a time) */
+      if (STAGE_WALK && (STAGE_POSE79 === "run" || STAGE_POSE79 === "jump")){ STAGE_POSE79 = "idle"; syncStagePose79(); }
       $("btnWalkPreview").classList.toggle("btn-blue", STAGE_WALK);
     });
     /* .79 W2-3: stage background swatches (static buttons, wired once). */
@@ -36791,8 +36844,22 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         var t = (now - t0)/1000;
         var dt = Math.min(0.05, (now - lastStage)/1000); lastStage = now;
         if (STAGE_SPIN78 && !REDUCE_MOTION78 && !STAGE_DRAG78.active) STAGE_YAW78 += dt * 0.8; /* .78 §2: auto-rotate advance (.78 §14: Reduce motion stops it) */
-        updateAvatarAnim(av, dt, { moving: isMain ? STAGE_WALK : false, sprint:false, grounded:true, vy:0,
-          baseYaw: STAGE_YAW78 + ((STAGE_SPIN78 || REDUCE_MOTION78) ? 0 : Math.sin(t*0.6)*0.55), baseY:0, inGame:false,
+        /* .99: Run = sprint through the equipped GAITS49 gait; Jump = a
+           repeating in-place hop (0.8s airborne arc + a grounded beat),
+           jump pose rising and fall pose coming down. */
+        var pose99 = isMain ? STAGE_POSE79 : "idle";
+        var jumpY99 = 0, jumpVy99 = 0, grounded99 = true;
+        if (pose99 === "jump"){
+          var jt99 = ((performance.now() / 1000 - STAGE_JUMP_T99) % 1.15 + 1.15) % 1.15;
+          if (jt99 < 0.8){
+            var ju99 = jt99 / 0.8;
+            jumpY99 = 0.55 * 4 * ju99 * (1 - ju99);
+            jumpVy99 = ju99 < 0.5 ? 3 : -3;
+            grounded99 = false;
+          }
+        }
+        updateAvatarAnim(av, dt, { moving: isMain ? (pose99 === "run" ? true : pose99 === "jump" ? false : STAGE_WALK) : false, sprint: pose99 === "run", grounded: grounded99, vy: jumpVy99,
+          baseYaw: STAGE_YAW78 + ((STAGE_SPIN78 || REDUCE_MOTION78) ? 0 : Math.sin(t*0.6)*0.55), baseY: jumpY99, inGame:false,
           /* .49: the main (Avatar page) stage previews the CURRENTLY
              selected walk style's real gait from GAITS49 — the same
              table the in-game avatar uses — read live from the profile
@@ -54628,6 +54695,11 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       }
       hideToast(); /* .58 W3: same stale-toast bug at the Studio entry — a toast from the last game must not linger over the editor */
       closeEditor();
+      /* .99: undo history belongs to one place — a different place starts
+         fresh; reopening the same place (back from Test) keeps it. */
+      if (typeof ED_HIST99 !== "undefined" && ED_HIST99.placeId !== place.id){
+        ED_HIST99.placeId = place.id; ED_HIST99.undo.length = 0; ED_HIST99.redo.length = 0;
+      }
       S.editingId = place.id;
       $("edName").value = place.name;
       $("btnPublish").textContent = place.published ? "Published ✓ — Save update (free)" : "Publish — 100 Coins";
@@ -54660,6 +54732,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       renderEdScripts();
       if (typeof renderCode90 === "function") renderCode90(); /* .90 W4 */
       updatePartsCount();
+      syncEdHist99(); /* .99 */
       E.raf = requestAnimationFrame(edLoop);
     }
     function closeEditor(){
@@ -54670,6 +54743,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       wrap.querySelectorAll("canvas").forEach(function(c){ c.remove(); });
       E = null; S.editingId = null;
       $("edUiPreview").innerHTML = "";
+      syncEdHist99(); /* .99 */
     }
     function addEdMesh(p){
       var m = partMesh(p); E.scene.add(m); E.meshes.set(p.id, m);
@@ -54996,6 +55070,97 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       return changed;
     }
     function updatePartsCount(){ if (E) $("edPartsCount").textContent = "Parts: " + placedPartsCount(E.place) + " / " + rbxlCap52(E.place); }
+    /* ================= .99 Studio undo/redo =================
+       Real history for part editing. Every mutating action (add, delete,
+       duplicate, mirror, drag move/scale/rotate, nudge, property change,
+       group/ungroup, decal change, toolbox/RBXL insert) snapshots the
+       part list (deep copy) BEFORE it changes anything; undo/redo swap
+       the current list with the top of the other stack and rebuild the
+       viewport meshes + selection panel. Stacks cap at 50 and belong to
+       one place (openEditor resets them when the place changes, keeps
+       them across a Test round-trip). Continuous inputs (color picker,
+       sliders, held arrow keys) coalesce into one step per burst, and
+       drags only commit a step if the parts actually changed. */
+    var ED_HIST99 = { placeId: null, undo: [], redo: [] };
+    var ED_COALESCE99 = { key: "", at: 0 };
+    var ED_LIVE99 = {}; /* position fields already snapshotted by their live input handler */
+    function edSnapParts99(){ return JSON.parse(JSON.stringify((E && E.place && E.place.parts) || [])); }
+    function syncEdHist99(){
+      if (typeof ED_HIST99 === "undefined") return;
+      var u = $("btnUndo99"), r = $("btnRedo99");
+      if (u) u.disabled = !E || !ED_HIST99.undo.length;
+      if (r) r.disabled = !E || !ED_HIST99.redo.length;
+    }
+    function edPushUndo99(){
+      if (!E || !E.place) return;
+      ED_HIST99.undo.push(edSnapParts99());
+      if (ED_HIST99.undo.length > 50) ED_HIST99.undo.shift();
+      ED_HIST99.redo.length = 0;
+      ED_COALESCE99.key = "";
+      syncEdHist99();
+    }
+    function edPushUndoCoalesce99(key){
+      var now = Date.now();
+      if (ED_COALESCE99.key === key && now - ED_COALESCE99.at < 900){ ED_COALESCE99.at = now; return; }
+      edPushUndo99();
+      ED_COALESCE99.key = key; ED_COALESCE99.at = now;
+    }
+    function edCommitDragUndo99(snap){
+      if (!E || !snap) return;
+      if (JSON.stringify(snap) !== JSON.stringify(E.place.parts || [])){
+        ED_HIST99.undo.push(snap);
+        if (ED_HIST99.undo.length > 50) ED_HIST99.undo.shift();
+        ED_HIST99.redo.length = 0;
+        ED_COALESCE99.key = "";
+      }
+      syncEdHist99();
+    }
+    function edRestoreParts99(parts){
+      if (!E) return;
+      ED_COALESCE99.key = ""; ED_LIVE99 = {};
+      var selId = E.selected ? E.selected.id : null;
+      E.place.parts = JSON.parse(JSON.stringify(parts || []));
+      E.meshes.forEach(function(m){ E.scene.remove(m); });
+      E.meshes.clear();
+      if (E.helper){ E.scene.remove(E.helper); E.helper = null; }
+      clearEdHandles(); clearEdArrows();
+      Object.keys(E.multiHelpers || {}).forEach(function(k){ E.scene.remove(E.multiHelpers[k]); });
+      E.multiHelpers = {};
+      Object.keys(E.groupHelpers || {}).forEach(function(k){ E.scene.remove(E.groupHelpers[k]); });
+      E.groupHelpers = {};
+      E.multi = []; E.selected = null;
+      E.place.parts.forEach(function(pt){ addEdMesh(pt); });
+      var sel = null;
+      E.place.parts.forEach(function(pt){ if (pt.id === selId) sel = pt; });
+      selectPart(sel); /* rebuilds the selection panel (the explorer side) */
+      updatePartsCount();
+      if (typeof renderEdScripts === "function") renderEdScripts();
+      savePlace(E.place);
+      syncEdHist99();
+    }
+    function edUndo99(){
+      if (!E || !ED_HIST99.undo.length) return;
+      ED_HIST99.redo.push(edSnapParts99());
+      if (ED_HIST99.redo.length > 50) ED_HIST99.redo.shift();
+      edRestoreParts99(ED_HIST99.undo.pop());
+    }
+    function edRedo99(){
+      if (!E || !ED_HIST99.redo.length) return;
+      ED_HIST99.undo.push(edSnapParts99());
+      if (ED_HIST99.undo.length > 50) ED_HIST99.undo.shift();
+      edRestoreParts99(ED_HIST99.redo.pop());
+    }
+    var btnUndo99El = $("btnUndo99");
+    if (btnUndo99El) btnUndo99El.addEventListener("click", edUndo99);
+    var btnRedo99El = $("btnRedo99");
+    if (btnRedo99El) btnRedo99El.addEventListener("click", edRedo99);
+    document.addEventListener("keydown", function(e){
+      if (!E || P) return;
+      if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+      if (typeof typingInField === "function" && typingInField(e.target)) return; /* text fields keep their own undo */
+      if (e.code === "KeyZ"){ e.preventDefault(); if (e.shiftKey) edRedo99(); else edUndo99(); }
+      else if (e.code === "KeyY" && !e.shiftKey){ e.preventDefault(); edRedo99(); }
+    });
     function bindEditorInput(canvas){
       var ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
       var dragMode = null, lx = 0, ly = 0, startSX = 0, startRot = 0, rotAcc = 0, rotBase = null, rotMembers = null, panPointers85 = new Map(), panMid85 = null;
@@ -55043,6 +55208,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         E.tz = Math.max(-60, Math.min(60, E.tz - dx * k85 * rz85 - dy * k85 * fz85));
       }
       var hnd = null, hStart = null, hPt = null, hCum = 0;
+      var dragSnap99 = null; /* .99: pre-drag part list, committed on pointerup only if the drag changed something */
       var arrowAxis = null, arrowStart = null, arrowPt = null;
       var arrowGroup = null, moveGroup = null, moveStart = null; /* .24 group drag snapshots */
       function pickArrow(e){
@@ -55116,6 +55282,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
             E.pendingDecal = null;
             var note2 = $("edDecalNote"); if (note2) note2.textContent = "No decal picked — tap one above, then click a part.";
             var attach = function(src){
+              edPushUndo99(); /* .99 */
               dp.decal = { kind: pend.kind, src: src, face: (dp.decal && dp.decal.face) || "front", size: (dp.decal && dp.decal.size) || 0.7, ox: 0, oy: 0 };
               refreshEdMesh(dp); selectPart(dp); renderEdDecalPicker(); savePlace(E.place);
               toast("🖼️ Decal stuck on the " + (PART_TYPES[dp.type] ? PART_TYPES[dp.type].label : dp.type) + " — change its face or size in the panel on the right.");
@@ -55146,8 +55313,10 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
           return;
         }
         clearEdMulti();
+        dragSnap99 = null; /* .99: captured below only if a mutating drag starts */
         var hHit = pickHandle(e);
         if (hHit && E.selected){
+          dragSnap99 = edSnapParts99(); /* .99 */
           dragMode = "handle";
           hnd = hHit.object.userData.hnd;
           hStart = { sx:E.selected.sx, sy:E.selected.sy, sz:E.selected.sz, x:E.selected.x, y:E.selected.y, z:E.selected.z };
@@ -55161,6 +55330,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
            block clicking parts anywhere else. */
         var aHit = pickArrow(e);
         if (aHit && E.selected){
+          dragSnap99 = edSnapParts99(); /* .99 */
           dragMode = "arrow";
           arrowAxis = aHit.object.userData.arrowAxis;
           arrowStart = { x:E.selected.x, y:E.selected.y, z:E.selected.z };
@@ -55172,6 +55342,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         var hit = pick(e);
         var hitPart80 = edPartFromHit(hit);
         if (hitPart80){
+          if (E.mode === "move" || E.mode === "scale" || E.mode === "rotate") dragSnap99 = edSnapParts99(); /* .99 */
           selectPart(hitPart80);
           if (E.mode === "move"){
             dragMode = "move";
@@ -55286,7 +55457,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         }
         lx = e.clientX; ly = e.clientY;
       };
-      canvas.onpointerup = canvas.onpointercancel = function(e){ if (e) panPointers85.delete(e.pointerId); if (panPointers85.size < 2) panMid85 = null; if ((dragMode === "handle" || dragMode === "rotate" || dragMode === "arrow" || dragMode === "move") && E){ savePlace(E.place); renderSelPanel(); } dragMode = null; hnd = null; arrowAxis = null; arrowPt = null; arrowGroup = null; moveGroup = null; moveStart = null; rotBase = null; rotMembers = null; };
+      canvas.onpointerup = canvas.onpointercancel = function(e){ if (e) panPointers85.delete(e.pointerId); if (panPointers85.size < 2) panMid85 = null; if ((dragMode === "handle" || dragMode === "rotate" || dragMode === "arrow" || dragMode === "move" || dragMode === "scale") && E){ edCommitDragUndo99(dragSnap99); savePlace(E.place); renderSelPanel(); } dragSnap99 = null; dragMode = null; hnd = null; arrowAxis = null; arrowPt = null; arrowGroup = null; moveGroup = null; moveStart = null; rotBase = null; rotMembers = null; };
       canvas.onwheel = function(e){ e.preventDefault(); E.dist = Math.max(10, Math.min(110, E.dist + e.deltaY * 0.05)); };
       /* .85 W6: right-drag pan needs the browser menu suppressed on this
          canvas (there is no editor contextmenu handler today — the menu
@@ -55307,6 +55478,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         b.addEventListener("click", function(){
           if (!E) return;
           if (placedPartsCount(E.place) >= rbxlCap52(E.place)){ toast("Part limit reached (" + rbxlCap52(E.place) + ")."); return; }
+          edPushUndo99(); /* .99 */
           var p = mkPart(key, Math.round(E.tx) + (Math.random()*4-2), 0, Math.round(E.tz) + (Math.random()*4-2));
           if (ED_SNAP){ p.x = Math.round(p.x * 2) / 2; p.z = Math.round(p.z * 2) / 2; } /* .25: inserted parts snap to 0.5 studs when Snap is on */
           if (ED_PICK_TOUCHED) p.color = ED_PICK;
@@ -55733,6 +55905,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       var placeableSpecs = (specs || []).filter(function(s){ return s && PART_TYPES[s.type]; }); /* .27: specs of unknown types are skipped, so they must not eat the cap */
       if (placedPartsCount(E.place) + placeableSpecs.length > rbxlCap52(E.place)){ toast("Not enough room — your place is near the " + rbxlCap52(E.place) + " part limit."); return; }
       placeDefaults(E.place);
+      edPushUndo99(); /* .99 */
       var ox = Math.round(E.tx + Math.sin(E.theta) * 8), oz = Math.round(E.tz + Math.cos(E.theta) * 8);
       var created = [];
       specs.forEach(function(s){
@@ -55913,6 +56086,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
     function duplicateSelected(){
       if (!E || !E.selected){ toast("Select a part first."); return; }
       if (placedPartsCount(E.place) >= rbxlCap52(E.place)){ toast("Part limit reached (" + rbxlCap52(E.place) + ")."); return; }
+      edPushUndo99(); /* .99 */
       var c = JSON.parse(JSON.stringify(E.selected)); c.id = uid(); c.x += 3; c.z += 3;
       delete c.group; /* a fresh copy starts ungrouped */
       E.place.parts.push(c); addEdMesh(c); selectPart(c); updatePartsCount(); savePlace(E.place);
@@ -55921,6 +56095,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       if (!E || !E.selected){ toast("Select a part first."); return; }
       var sel = edSelectionParts().length ? edSelectionParts() : [E.selected];
       var cx = 0; sel.forEach(function(s){ cx += s.x; }); cx /= sel.length;
+      edPushUndo99(); /* .99 */
       sel.forEach(function(s){ s.x = 2 * cx - s.x; s.rot = normRot(-(s.rot || 0)); refreshEdMesh(s); });
       renderSelPanel(); savePlace(E.place);
       toast("Mirrored " + sel.length + " part" + (sel.length > 1 ? "s" : "") + " across the center.");
@@ -55977,6 +56152,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
          and kind tag; a car with no carKind stays "Car ·car". Sizes are
          per-part already (p.sx/p.sy/p.sz), and all three kinds are
          2.2 × 1.6 × 4.4, so no size change is needed. */
+      ED_LIVE99 = {}; /* .99: a rebuilt panel means any half-typed position edit is over */
       var carKind81 = (p.type === "car" || p.behavior === "car") ? (p.carKind || "car") : null;
       var selName81 = t.label;
       if (carKind81 === "truck") selName81 = "Drivable Truck";
@@ -56053,13 +56229,14 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       ED_COLORS.forEach(function(c){
         var b = document.createElement("button");
         b.type = "button"; b.style.background = c; if (p.color === c) b.className = "sel";
-        b.addEventListener("click", function(){ p.color = c; refreshEdMesh(p); renderSelPanel(); });
+        b.addEventListener("click", function(){ if (p.color !== c) edPushUndo99(); p.color = c; refreshEdMesh(p); renderSelPanel(); }); /* .99 */
         cg.appendChild(b);
       });
       panel.querySelectorAll("[data-n]").forEach(function(b){
         b.addEventListener("click", function(){
           var d = b.getAttribute("data-n").split(",").map(Number);
           var st25 = ED_SNAP ? 1 : 0.5; /* .25: nudges are 1 stud with Snap on, 0.5 with it off */
+          edPushUndo99(); /* .99 */
           edMoveWithGroup(p, d[0] * st25, d[1] * st25, d[2] * st25); /* .24: nudges move the whole group */
           renderSelPanel();
           savePlace(E.place);
@@ -56068,6 +56245,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       panel.querySelectorAll("[data-s]").forEach(function(b){
         b.addEventListener("click", function(){
           var k = b.getAttribute("data-s");
+          edPushUndo99(); /* .99 */
           if (k === "w+"){ p.sx += 1; p.sz += 1; } else if (k === "w-"){ p.sx = Math.max(0.5, p.sx-1); p.sz = Math.max(0.5, p.sz-1); }
           else if (k === "h+"){ p.sy += 1; } else { p.sy = Math.max(0.25, p.sy-1); }
           refreshEdMesh(p); renderSelPanel();
@@ -56088,6 +56266,8 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         el.addEventListener("change", function(){
           var v = parseFloat(el.value);
           if (!isFinite(v)) { renderSelPanel(); return; }
+          /* .99: position fields already snapshotted on live input (ED_LIVE99) */
+          if (ED_LIVE99[id]) delete ED_LIVE99[id]; else edPushUndo99();
           fn(v); savePlace(E.place);
         });
       }
@@ -56100,6 +56280,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         el.addEventListener("input", function(){
           var v = parseFloat(el.value);
           if (!isFinite(v)) return;
+          if (!ED_LIVE99[id]){ edPushUndo99(); ED_LIVE99[id] = true; } /* .99 */
           fn(v);
         });
       }
@@ -56112,6 +56293,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       var transEl = $("selTrans");
       if (transEl){
         transEl.addEventListener("input", function(){
+          edPushUndoCoalesce99("trans-" + p.id); /* .99 */
           p.transparency = (parseInt(transEl.value, 10) || 0) / 100;
           var lbl = $("selTransVal"); if (lbl) lbl.textContent = transEl.value + "%";
           applyMatLive();
@@ -56119,16 +56301,17 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         transEl.addEventListener("change", function(){ savePlace(E.place); });
       }
       var matEl = $("selMat");
-      if (matEl) matEl.addEventListener("change", function(){ p.material = matEl.value; applyMatLive(); savePlace(E.place); });
+      if (matEl) matEl.addEventListener("change", function(){ if ((p.material || "plastic") !== matEl.value) edPushUndo99(); p.material = matEl.value; applyMatLive(); savePlace(E.place); }); /* .99 */
       var name90El = $("selName90"); /* .90 W4: part name for code — rides the part object through save/load (prunePlaceParts keeps unknown fields) */
-      if (name90El) name90El.addEventListener("change", function(){ var nv90 = name90El.value.trim().slice(0, 40); if (nv90) p.name90 = nv90; else delete p.name90; savePlace(E.place); });
+      if (name90El) name90El.addEventListener("change", function(){ var nv90 = name90El.value.trim().slice(0, 40); if ((p.name90 || "") !== nv90) edPushUndo99(); if (nv90) p.name90 = nv90; else delete p.name90; savePlace(E.place); }); /* .99 */
       var anchEl = $("selAnchored");
-      if (anchEl) anchEl.addEventListener("change", function(){ p.anchored = anchEl.checked; savePlace(E.place); });
+      if (anchEl) anchEl.addEventListener("change", function(){ edPushUndo99(); p.anchored = anchEl.checked; savePlace(E.place); }); /* .99 */
       var colEl = $("selCollide");
-      if (colEl) colEl.addEventListener("change", function(){ p.canCollide = colEl.checked; savePlace(E.place); });
+      if (colEl) colEl.addEventListener("change", function(){ edPushUndo99(); p.canCollide = colEl.checked; savePlace(E.place); }); /* .99 */
       var hexPick = $("selHexPick"), hexTxt = $("selHex");
       function setHex(v){
         if (!/^#[0-9a-fA-F]{6}$/.test(v)) return;
+        if (p.color !== v.toLowerCase()) edPushUndoCoalesce99("hex-" + p.id); /* .99 */
         p.color = v.toLowerCase();
         if (hexPick) hexPick.value = p.color;
         if (hexTxt) hexTxt.value = p.color;
@@ -56138,10 +56321,12 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       if (hexPick) hexPick.addEventListener("change", function(){ savePlace(E.place); renderSelPanel(); });
       if (hexTxt) hexTxt.addEventListener("change", function(){ setHex(hexTxt.value.trim()); savePlace(E.place); renderSelPanel(); });
       $("btnRot90").addEventListener("click", function(){
+        edPushUndo99(); /* .99 */
         edRotateGroup(p, 90);
         refreshEdMesh(p); renderSelPanel(); savePlace(E.place);
       });
       $("btnRotReset").addEventListener("click", function(){
+        edPushUndo99(); /* .99 */
         edResetGroupRotation(p);
         refreshEdMesh(p); renderSelPanel(); savePlace(E.place);
       });
@@ -56152,6 +56337,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       if (grpBtn) grpBtn.addEventListener("click", function(){
         var sel = edSelectionParts();
         if (sel.length < 2){ toast("Shift+click more parts first, then group them."); return; }
+        edPushUndo99(); /* .99 */
         var gid = "grp_" + uid();
         sel.forEach(function(sp){ sp.group = gid; });
         clearEdMulti();
@@ -56163,6 +56349,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       var ungBtn = $("btnUngroup");
       if (ungBtn) ungBtn.addEventListener("click", function(){
         var n = groupMembers(p).length;
+        edPushUndo99(); /* .99 */
         groupMembers(p).forEach(function(m){ delete m.group; });
         savePlace(E.place);
         syncGroupHelper(p);
@@ -56174,6 +56361,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
            save at once — the old handler never saved, so a deleted part
            came back (and its count with it) the next time the place loaded. */
         var doomed = edSelectionParts();
+        if (doomed.length) edPushUndo99(); /* .99 */
         var doomedIds = {};
         doomed.forEach(function(dp){ doomedIds[dp.id] = true; });
         E.place.parts = placedParts(E.place).filter(function(x){ return !doomedIds[x.id]; });
@@ -56189,19 +56377,19 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       });
       /* .27: decal controls — face / size / offset / remove, all saved with the place */
       var _df = $("selDecalFace");
-      if (_df) _df.addEventListener("change", function(){ p.decal.face = _df.value; refreshEdMesh(p); savePlace(E.place); renderSelPanel(); });
+      if (_df) _df.addEventListener("change", function(){ if ((p.decal.face || "front") !== _df.value) edPushUndo99(); p.decal.face = _df.value; refreshEdMesh(p); savePlace(E.place); renderSelPanel(); }); /* .99 */
       var _ds = $("selDecalSize");
       if (_ds){
-        _ds.addEventListener("input", function(){ p.decal.size = (parseInt(_ds.value, 10) || 70) / 100; var _lv = $("selDecalSizeVal"); if (_lv) _lv.textContent = _ds.value + "%"; refreshEdMesh(p); });
+        _ds.addEventListener("input", function(){ edPushUndoCoalesce99("decalsize-" + p.id); p.decal.size = (parseInt(_ds.value, 10) || 70) / 100; /* .99 */ var _lv = $("selDecalSizeVal"); if (_lv) _lv.textContent = _ds.value + "%"; refreshEdMesh(p); });
         _ds.addEventListener("change", function(){ savePlace(E.place); });
       }
       function _decOff(id, key){
         var el = $(id); if (!el) return;
-        el.addEventListener("change", function(){ var v = parseFloat(el.value); if (!isFinite(v)) { renderSelPanel(); return; } p.decal[key] = Math.max(-2, Math.min(2, Math.round(v * 4) / 4)); refreshEdMesh(p); savePlace(E.place); renderSelPanel(); });
+        el.addEventListener("change", function(){ var v = parseFloat(el.value); if (!isFinite(v)) { renderSelPanel(); return; } edPushUndo99(); p.decal[key] = Math.max(-2, Math.min(2, Math.round(v * 4) / 4)); refreshEdMesh(p); savePlace(E.place); renderSelPanel(); }); /* .99 */
       }
       if (p.decal){ _decOff("selDecalOX", "ox"); _decOff("selDecalOY", "oy"); }
       var _dr = $("btnDecalRemove");
-      if (_dr) _dr.addEventListener("click", function(){ delete p.decal; refreshEdMesh(p); savePlace(E.place); renderSelPanel(); toast("Decal peeled off."); });
+      if (_dr) _dr.addEventListener("click", function(){ edPushUndo99(); delete p.decal; refreshEdMesh(p); savePlace(E.place); renderSelPanel(); toast("Decal peeled off."); }); /* .99 */
     }
     /* ================= Studio tabs ================= */
     document.querySelectorAll("[data-edtab]").forEach(function(b){
@@ -56251,7 +56439,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       $("edColorNow").style.background = c;
       var ci = $("edCustomColor"); if (ci && ci.value.toLowerCase() !== String(c).toLowerCase()) ci.value = c;
       document.querySelectorAll("#edPaletteColors button").forEach(function(b){ b.classList.toggle("sel", b.getAttribute("data-c") === c); });
-      if (paintSelected && E && E.selected){ E.selected.color = c; refreshEdMesh(E.selected); }
+      if (paintSelected && E && E.selected){ if (E.selected.color !== c) edPushUndoCoalesce99("pick-" + E.selected.id); E.selected.color = c; refreshEdMesh(E.selected); } /* .99 */
     }
     (function buildEdPalette(){
       var wrap = $("edPaletteColors");
@@ -59942,6 +60130,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       if (ndy) part.y = Math.max(0.25, Math.round((part.y + ndy) * 4) / 4);
       var ddx = part.x - sx0, ddy = part.y - sy0, ddz = part.z - sz0;
       part.x = sx0; part.y = sy0; part.z = sz0;
+      if (ddx || ddy || ddz) edPushUndoCoalesce99("nudge-" + part.id); /* .99 */
       edMoveWithGroup(part, ddx, ddy, ddz);
       renderSelPanel(true);
       savePlace(E.place);
@@ -61601,6 +61790,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         rbxlPending.valuesApplied = true;
       }
       var first = batch[0] || (rbxlPending.parts[0] || null);
+      if (batch.length) edPushUndo99(); /* .99 */
       batch.forEach(function(p){ E.place.parts.push(p); addEdMesh(p); });
       rbxlPending.addedSoFar = (rbxlPending.addedSoFar || 0) + batch.length;
       updatePartsCount(); savePlace(E.place);
