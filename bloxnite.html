@@ -162,6 +162,28 @@
   #buildPanel{ bottom:232px; left:50%; transform:translateX(-50%); display:flex; gap:6px; pointer-events:auto; }
   #buildPanel button{ background:rgba(255,255,255,.92); color:var(--ink); font-size:13.5px; padding:6px 10px; border-radius:10px; }
   #buildPanel button.sel{ background:var(--gold); }
+  /* v2.9: E inventory panel — dark HUD card, game keeps running behind it */
+  #invBtn{ left:34px; bottom:248px; width:56px; height:56px; background:rgba(10,35,60,.85); font-size:24px; }
+  #invPanel{ position:absolute; right:14px; bottom:86px; width:min(400px,94vw);
+    max-height:88vh; overflow-y:auto; z-index:40; pointer-events:auto; color:#fff;
+    background:rgba(10,35,60,.93); border:3px solid rgba(255,210,31,.75); border-radius:16px;
+    box-shadow:var(--shadow); padding:14px 16px; }
+  #invPanel h3{ font-family:"Baloo 2",sans-serif; margin:0; font-size:24px; }
+  #invHead{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  #invClose{ background:rgba(255,255,255,.92); color:var(--ink); font-size:16px; width:40px; height:40px; padding:0; border-radius:10px; }
+  #invVitals{ font-weight:800; font-size:15px; margin:6px 0 10px; }
+  .invSlot{ display:flex; align-items:center; gap:10px; background:rgba(255,255,255,.1);
+    border:3px solid rgba(255,255,255,.22); border-radius:12px; padding:7px 10px; margin-bottom:6px; cursor:pointer; }
+  .invSlot.sel{ border-color:var(--gold); background:rgba(255,184,0,.18); }
+  .invSlot.empty{ opacity:.55; cursor:default; }
+  .invSlot .ic{ font-size:24px; line-height:1; }
+  .invSlot .nm{ font-weight:800; font-size:15.5px; }
+  .invSlot .sub{ font-size:12.5px; font-weight:700; color:#bcd7ea; }
+  .invSlot .keyN{ margin-left:auto; background:#ffe066; color:var(--ink); border-radius:5px; padding:0 7px; font-weight:800; font-size:13px; }
+  .invLbl{ font-family:"Baloo 2",sans-serif; font-size:16px; margin:12px 0 6px; color:#ffe066; }
+  .invChips{ display:flex; flex-wrap:wrap; gap:6px; }
+  .invChip{ background:rgba(255,255,255,.12); border-radius:10px; padding:5px 10px; font-weight:800; font-size:14px; }
+  #invHint{ margin-top:12px; font-size:12.5px; font-weight:700; color:#bcd7ea; }
   @media (hover:hover) and (pointer:fine){ #touchUI{ display:none; } }
   /* phone layout: health/mats sit centered above the hotbar, stick floats clear on the left */
   @media (max-width:640px){
@@ -187,6 +209,8 @@
     #pickBtn{ right:30px; bottom:292px; }
     #emoteBtnT{ right:190px; bottom:186px; }
     #useBtn{ right:190px; bottom:256px; }
+    #invBtn{ left:32px; bottom:302px; }
+    #invPanel{ right:50%; bottom:50%; transform:translate(50%,50%); }
     #prompt{ bottom:362px; font-size:13.5px; }
     #minimap{ width:104px; height:104px; }
     #killfeed{ top:104px; }
@@ -433,7 +457,7 @@ body.zeroBuild #buildBtn, body.zeroBuild #buildPanel{ display:none !important; }
 
     <div id="chatBubble" class="hidden"></div>
 
-    <div class="fineprint">Bloxnite is a free fan-made homage built for fun. It is not affiliated with, endorsed by, or connected to Epic Games or Fortnite. No real money, no purchases, no ads — ever. · <span id="verSpan" style="white-space:nowrap">v2026-12-05.2.8</span></div>
+    <div class="fineprint">Bloxnite is a free fan-made homage built for fun. It is not affiliated with, endorsed by, or connected to Epic Games or Fortnite. No real money, no purchases, no ads — ever. · <span id="verSpan" style="white-space:nowrap">v2026-12-05.2.9</span></div>
   </div>
 </div>
 
@@ -606,6 +630,17 @@ body.zeroBuild #buildBtn, body.zeroBuild #buildPanel{ display:none !important; }
     <div class="tBtn" id="buildBtn">BUILD</div>
     <div class="tBtn" id="emoteBtnT">EMOTE</div>
     <div class="tBtn" id="useBtn">USE</div>
+    <div class="tBtn" id="invBtn" title="Inventory (E)">🎒</div>
+  </div>
+  <div id="invPanel" class="hidden">
+    <div id="invHead"><h3>🎒 Inventory</h3><button class="chunky" id="invClose" title="Close (E / Esc)">✕</button></div>
+    <div id="invVitals"></div>
+    <div id="invSlots"></div>
+    <div class="invLbl">Ammo</div>
+    <div class="invChips" id="invAmmo"></div>
+    <div class="invLbl">Materials</div>
+    <div class="invChips" id="invMats"></div>
+    <div id="invHint">E inventory · F interact · Esc closes — the match keeps running while this is open.</div>
   </div>
 </div>
 
@@ -639,8 +674,8 @@ body.zeroBuild #buildBtn, body.zeroBuild #buildPanel{ display:none !important; }
   <div class="card" style="text-align:left;">
     <h2 style="text-align:center;">How to Play</h2>
     <p><b>Goal:</b> be the last of 100 fighters standing. Ride the battle bus, jump when you're over a good spot, glide down, loot chests, and stay inside the storm circle.</p>
-    <p><b>PC:</b> WASD move • mouse look (click the game to lock the mouse) • click/hold shoot • 1–5 weapons • R reload • E pick up / open chest • Q build mode (1 wall, 2 floor, 3 ramp, X material, click to place) • Shift sprint • Space jump / leave bus • B emote • Esc pause.</p>
-    <p><b>Phone:</b> left stick (joystick) moves, drag right side to look, FIRE shoots, plus JUMP, PICK UP, BUILD, USE and EMOTE buttons.</p>
+    <p><b>PC:</b> WASD move • mouse look (click the game to lock the mouse) • click/hold shoot • 1–5 weapons • R reload • E inventory • F pick up / open chest • Q build mode (1 wall, 2 floor, 3 ramp, X material, click to place) • Shift sprint • Space jump / leave bus • B emote • Esc pause.</p>
+    <p><b>Phone:</b> left stick (joystick) moves, drag right side to look, FIRE shoots, plus JUMP, PICK UP, BUILD, USE, EMOTE and 🎒 inventory buttons.</p>
     <p><b>Building:</b> smack trees (wood), rocks (brick) and cars (metal) with your pickaxe — just click/tap them up close. Builds cost 10 materials and can be shot down.</p>
     <p><b>Money:</b> +100 V-Bucks per elimination, +1,000 per Victory Royale. Nothing else pays. Spend them in the shop on skins, pickaxes, gliders and emotes.</p>
     <p><b>Battle Pass:</b> earn XP from eliminations (+100), placement (top 3 +300, top 10 +200, top 25 +100, top 50 +50, otherwise +25), wins (+500) and finishing a match (+50). Every 1,000 XP unlocks a tier — 25 tiers of free skins and emotes in the PASSES tab. The pass never pays V-Bucks.</p>
@@ -726,7 +761,7 @@ body.zeroBuild #buildBtn, body.zeroBuild #buildPanel{ display:none !important; }
    All opponents are bots. No real money anywhere.
    ================================================================ */
 
-var BLOXNITE_VERSION = "2026-12-05.2.8";
+var BLOXNITE_VERSION = "2026-12-05.2.9";
 
 /* ---------- Economy constants (the ONLY V-Bucks sources) ---------- */
 var VBUCKS_PER_ELIM = 100;
@@ -4229,6 +4264,7 @@ function spawnFloorLoot(){ /* v2.3 W5: scattered floor loot so open ground isn't
 }
 function startMatch(){
   audioInit();
+  if (invOpen) closeInventory(); /* v2.9: never carry the panel into a new match */
   if (buildMode) setBuildMode(false); /* C: never carry build mode into a new match */
   mouse.down = false; mouse.clicked = false; mouse.holdUsed = false; touch.firing = false; touch.buildTap = false;
   genWorld(); makeStormPlan(); builds = [];
@@ -4307,6 +4343,7 @@ function landPlayer(){
 }
 function endMatch(won){
   if (G.over) return;
+  if (invOpen) closeInventory(); /* v2.9 */
   if (document.pointerLockElement) document.exitPointerLock(); /* v2.2 W2: free the cursor for the end screen */
   G.over = true; G.phase = "over";
   var placement = won ? 1 : aliveCount() + (G.player.alive ? 0 : 0);
@@ -4373,6 +4410,7 @@ bn27CloudSave(); bn27PresenceBeat();
   setTimeout(function(){ $("endMenu").classList.remove("hidden"); }, won ? 900 : 500);
 }
 function quitToLobby(){
+  if (invOpen) closeInventory(); /* v2.9 */
   if (document.pointerLockElement) document.exitPointerLock(); /* v2.2 W2 */
   G = null; builds = [];
   if (buildMode) setBuildMode(false); /* C: holding the mouse must not place builds after quitting */
@@ -4950,7 +4988,7 @@ function playerUpdate(dt){
   var pr = $("prompt");
   if (it && !buildMode){
     pr.classList.remove("hidden");
-    pr.innerHTML = it.type === "chest" ? "<b>E</b> Open Chest" : "<b>E</b> Pick up " + lootLabel(it.loot);
+    pr.innerHTML = it.type === "chest" ? "<b>F</b> Open Chest" : "<b>F</b> Pick up " + lootLabel(it.loot);
   } else pr.classList.add("hidden");
 }
 
@@ -5085,7 +5123,7 @@ function updateHUD(){
   $("aliveBox").textContent = "👥 " + aliveCount() + " alive • ⚔️ " + G.kills;
   bn28RenderPerks(); /* v2.8 BN28 W3: HUD perk indicator */
 }
-setInterval(function(){ if (G && !G.over) updateHUD(); }, 400);
+setInterval(function(){ if (G && !G.over){ updateHUD(); if (invOpen) renderInventory(); } }, 400);
 
 /* ================================================================
    RENDERING (top-down canvas)
@@ -5196,9 +5234,60 @@ function setBuildMode(on){
   if (G) showMsg(on ? "🔨 Build mode" : "🔫 Combat mode", on ? "1 wall • 2 floor • 3 ramp • X material • click to place" : "");
   renderSlots();
 }
+/* v2.9: E = inventory. Real player state only; the match keeps running
+   (no pause). Opening frees the pointer; closing never forces a re-lock —
+   the click-to-lock prompt handles that. */
+var invOpen = false, invExitLock = false;
+function renderInventory(){
+  if (!G) return;
+  var p = G.player;
+  $("invVitals").textContent = "❤️ " + Math.max(0, Math.ceil(p.hp)) + " / " + (p.maxHp || 100) + " health   🛡️ " + Math.max(0, Math.ceil(p.shield)) + " shield";
+  var html = "";
+  for (var i=0;i<5;i++){
+    var sl = p.slots[i];
+    if (!sl) html += "<div class='invSlot empty'><span class='ic'>·</span><span><span class='nm'>Empty slot</span></span><span class='keyN'>" + (i+1) + "</span></div>";
+    else if (sl.kind === "weapon"){
+      var wd = WEAPONS[sl.type];
+      html += "<div class='invSlot" + (p.sel === i ? " sel" : "") + "' data-i='" + i + "'><span class='ic'>" + wd.icon + "</span><span><span class='nm'>" + wd.name + bn28UpgTag(sl.type) + "</span><br /><span class='sub'>" + RARITY_NAME[sl.rarity] + " · " + sl.mag + " / " + p.ammo[wd.ammo] + " " + AMMO_NAME[wd.ammo].toLowerCase() + "</span></span><span class='keyN'>" + (i+1) + "</span></div>";
+    } else {
+      html += "<div class='invSlot" + (p.sel === i ? " sel" : "") + "' data-i='" + i + "'><span class='ic'>" + HEALS[sl.type].icon + "</span><span><span class='nm'>" + HEALS[sl.type].name + "</span><br /><span class='sub'>x" + sl.count + "</span></span><span class='keyN'>" + (i+1) + "</span></div>";
+    }
+  }
+  $("invSlots").innerHTML = html;
+  var ammoHtml = "";
+  ["light","medium","heavy","shells","rockets"].forEach(function(t){
+    ammoHtml += "<span class='invChip'>" + AMMO_NAME[t] + " · " + p.ammo[t] + "</span>";
+  });
+  $("invAmmo").innerHTML = ammoHtml;
+  $("invMats").innerHTML = "<span class='invChip'>🪵 Wood · " + p.mats.wood + "</span><span class='invChip'>🧱 Brick · " + p.mats.brick + "</span><span class='invChip'>🔩 Metal · " + p.mats.metal + "</span>";
+}
+function openInventory(){
+  if (!G || G.paused || G.over || (G.phase !== "play" && G.phase !== "drop")) return;
+  invOpen = true;
+  mouse.down = false; mouse.clicked = false; touch.firing = false;
+  renderInventory();
+  $("invPanel").classList.remove("hidden");
+  if (document.pointerLockElement){ invExitLock = true; document.exitPointerLock(); }
+  syncLockPrompt();
+}
+function closeInventory(){
+  invOpen = false; invExitLock = false;
+  $("invPanel").classList.add("hidden");
+  syncLockPrompt();
+}
+function toggleInventory(){ if (invOpen) closeInventory(); else openInventory(); }
+$("invClose").addEventListener("click", function(){ closeInventory(); });
+$("invSlots").addEventListener("click", function(e){
+  var row = e.target.closest ? e.target.closest("[data-i]") : null;
+  if (row && G){ selectSlot(parseInt(row.dataset.i, 10)); renderInventory(); }
+});
 window.addEventListener("keydown", function(e){
   var k = e.key.toLowerCase();
+  var tg = e.target;
+  if (tg && (tg.tagName === "INPUT" || tg.tagName === "TEXTAREA" || tg.tagName === "SELECT" || tg.isContentEditable) && k !== "escape") return; /* typing: E/F/etc type normally */
   keys[k] = true;
+  /* v2.9: Esc closes the inventory FIRST — it must not also pause. */
+  if (k === "escape" && invOpen){ closeInventory(); return; }
   /* Escape pauses FIRST — just the flag flip, before any audio init work. */
   if (G && k === "escape"){ togglePause(); return; }
   audioInit();
@@ -5213,7 +5302,8 @@ window.addEventListener("keydown", function(e){
   }
   if (k === "r") startReload(G.player);
   if (k === "g") bn28TryGrapple(G.player); /* v2.8 BN28 W3: Grapple Hook */
-  if (k === "e") doInteract();
+  if (k === "e" && !e.repeat) toggleInventory(); /* v2.9: E = inventory */
+  if (k === "f") doInteract(); /* v2.9: interact moved E -> F */
   if (k === "q") setBuildMode(!buildMode);
   if (k === "x" && buildMode){ buildSel.mat = buildSel.mat === "wood" ? "brick" : buildSel.mat === "brick" ? "metal" : "wood"; renderSlots(); }
   if (k === "b") openEmoteWheel();
@@ -5228,17 +5318,27 @@ window.addEventListener("keyup", function(e){ keys[e.key.toLowerCase()] = false;
    Touch drag-to-look is untouched. The unlock click only locks — it must not fire. */
 var isTouchDevice = ("ontouchstart" in window) || (navigator.maxTouchPoints > 0);
 function requestLock(){
+  if (invOpen) return; /* v2.9: mouse stays free while inventory is open */
   if (isTouchDevice || !cv.requestPointerLock) return;
   try { var _pr = cv.requestPointerLock(); if (_pr && _pr.catch) _pr.catch(function(){ setTimeout(function(){ if (G && (G.phase === "play" || G.phase === "drop" || G.phase === "bus") && !G.paused && document.pointerLockElement !== cv) requestLock(); }, 1400); }); } catch(err){}
 }
 function syncLockPrompt(){
   var el = $("lockPrompt"); if (!el) return;
-  var show = !isTouchDevice && !!G && !G.paused && !G.over &&
+  var show = !isTouchDevice && !!G && !G.paused && !G.over && !invOpen &&
     (G.phase === "play" || G.phase === "drop" || G.phase === "bus") &&
     document.pointerLockElement !== cv;
   el.classList.toggle("hidden", !show);
 }
-document.addEventListener("pointerlockchange", function(){ syncLockPrompt(); });
+document.addEventListener("pointerlockchange", function(){
+  /* v2.9: Esc while locked is eaten by the browser to unlock — if the
+     inventory was open (and this unlock wasn't our own open-inventory
+     exit), that Esc closes the inventory too, without pausing. */
+  if (invOpen && !document.pointerLockElement){
+    if (invExitLock) invExitLock = false;
+    else { closeInventory(); return; }
+  }
+  syncLockPrompt();
+});
 cv.addEventListener("mousemove", function(e){ mouse.x = e.clientX; mouse.y = e.clientY; mouse.in = true; var sens = (profile.settings.sens||100)/100; if (document.pointerLockElement === cv){ camYaw -= e.movementX*0.0028*sens; camPitch = clamp(camPitch + e.movementY*0.0022*sens, -0.9, 0.9); } else if (mouse.down){ camYaw -= e.movementX*0.004; camPitch = clamp(camPitch + e.movementY*0.003, -0.9, 0.9); } });
 cv.addEventListener("mousedown", function(e){ audioInit(); if (!isTouchDevice && document.pointerLockElement !== cv){ requestLock(); mouse.down = false; mouse.clicked = false; return; } mouse.down = true; mouse.clicked = true; });
 window.addEventListener("mouseup", function(){ mouse.down = false; });
@@ -5300,6 +5400,7 @@ bindTouch($("pickBtn"), function(){ if (G && G.phase === "play") doInteract(); }
 bindTouch($("buildBtn"), function(){ if (G) setBuildMode(!buildMode); });
 bindTouch($("emoteBtnT"), function(){ if (G) openEmoteWheel(); });
 bindTouch($("useBtn"), function(){ if (G && G.phase === "play") useHeal(G.player); });
+bindTouch($("invBtn"), function(){ toggleInventory(); }); /* v2.9: 🎒 touch inventory */
 $("busBtn").addEventListener("click", function(){ audioInit(); playerJumpFromBus(); });
 document.querySelectorAll("#buildPanel [data-bt]").forEach(function(b){
   b.addEventListener("click", function(){ buildSel.type = b.dataset.bt; renderSlots(); });
@@ -5312,6 +5413,7 @@ $("matCycle").addEventListener("click", function(){
 /* ---------- Pause / settings / mute ---------- */
 function togglePause(){
   if (!G || G.over) return;
+  if (invOpen) closeInventory(); /* v2.9 */
   /* Flag flip + menu visibility only — no loops, no audio init, no heavy work. */
   G.paused = !G.paused;
   if (G.paused){ G.pauseDrawn = false; /* loop draws one frozen frame, then idles */
