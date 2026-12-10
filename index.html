@@ -1471,9 +1471,9 @@
             <p class="auth-note" style="text-align:left">Three ways back in, honestly:<br>
             <b>1. Password reset email</b> — tap "Forgot password?" above; fastest if you can still open your account email.<br>
             <b>2. Backup contact email</b> — if you saved one in Settings, the owner (BLOX) can reach you there.<br>
-            <b>3. Recovery code</b> — if you made recovery codes in Settings before getting locked out, send one below. The owner checks it by hand and emails you a password reset link. There is no instant unlock — this can take a while.</p>
+            <b>3. Recovery code</b> — if you made recovery codes in Settings before getting locked out, send one below. The owner checks it by hand and emails a password reset link <b>to your account email</b> — you set the new password yourself on Firebase's page. Nobody at Blox can see or set your password. There is no instant unlock — this can take a while.</p>
             <div class="field">
-              <label for="recUser90">Your Blox username</label>
+              <label for="recUser90">Your Blox username (exactly as shown — capitals matter)</label>
               <input id="recUser90" type="text" maxlength="16" placeholder="e.g. block_builder" />
             </div>
             <div class="field">
@@ -1497,7 +1497,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.97</p> <!-- .83 W1: version bump -->
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.98</p> <!-- .83 W1: version bump -->
         </div>
       </div>
     </section>
@@ -2507,7 +2507,7 @@
       <div id="notifyHost70"></div>
     </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.97</span></footer> <!-- .83 W1: version bump -->
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.98</span></footer> <!-- .83 W1: version bump -->
     </div>
 
     <!-- .85 W1: maintenance lock overlay — full-viewport, OUTSIDE #appShell (the shell is hidden for editor/play views, so an in-shell overlay would vanish in a game). Big centered panel taking most of the screen. Covers the top bar, side nav and every view; pointer-events on, so it blocks ALL clicks underneath. Shown/hidden by renderStatusBanners(); never shown to the owner or on the auth view. No `hidden` attribute here on purpose: the CSS defaults it to display:none and JS toggles style.display (see E1). -->
@@ -3639,9 +3639,9 @@
         <p class="prof-note" style="margin:0 0 .5rem;text-align:left">Every Admin action — Coins, bans, removals, site switches, report decisions — is recorded here, newest first (latest 50). Only the owner can read this log.</p>
         <div id="admLogs78"><p class="prof-note" style="margin:0;text-align:left">Loading…</p></div>
         <div class="cr-label">👥 User management — real player profiles</div>
-        <p class="prof-note" style="margin:0 0 .5rem;text-align:left">Password reset emails only work for accounts with a real email inbox. Accounts with a game-only email — for example lucy@blox.game — have no inbox, so the reset email can never arrive. Sending one to such an account does nothing.</p>
+        <p class="prof-note" style="margin:0 0 .5rem;text-align:left">You can see each account's email here and send them a password reset email. <b>You can't see or set anyone's password</b> — Firebase only stores a scrambled version, so there is nothing to show, and only the player can set a new one from the reset link. Reset emails only work for accounts with a real inbox; a game-only address (for example lucy@blox.game) can never receive one.</p>
         <p class="prof-note" style="margin:0 0 .5rem;text-align:left">Logging in as another player is not available: it needs a paid backend to mint a sign-in token, and Blox has no backend — so there is no login-as button here.</p>
-        <div class="field"><label for="admUserSearch70">Search by username</label><input id="admUserSearch70" type="text" maxlength="40" placeholder="Type at least 2 characters, then Enter…" /></div>
+        <div class="field"><label for="admUserSearch70">Search by username, email, or account ID</label><input id="admUserSearch70" type="text" maxlength="254" placeholder="Username, email, or UID, then Enter…" /></div>
         <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.5rem">
           <button class="btn sm" id="admUserClear70" type="button">Show all players</button>
         </div>
@@ -3649,7 +3649,7 @@
         <div id="admUserList70"><p class="prof-note" style="margin:0;text-align:left">Loading…</p></div>
         <div style="margin-top:.5rem"><button class="btn sm" id="admUserMore70" type="button" hidden>Load more players</button></div>
         <div class="cr-label">🛟 Account recovery requests — locked-out players with a recovery code</div>
-        <p class="prof-note" style="margin:0 0 .5rem;text-align:left">Each request carries ONE recovery code the player typed on the log-in screen. "Verify code" checks it against the scrambled codes stored for that account — a match burns that code, then you send a Firebase password reset email (account email, backup contact, or the contact email they gave). The request is deleted once decided, so the typed code doesn't sit in the database. A code never resets anything by itself; you are the check. Until the .90 rules are published this queue can't load and says so.</p>
+        <p class="prof-note" style="margin:0 0 .5rem;text-align:left">Each request carries ONE recovery code the player typed on the log-in screen. "Verify code" checks it against the scrambled codes stored for that account — a match burns that code, then you send a Firebase password reset email (to the account email — that's the only address a reset link works for; backup/contact addresses are shown so you can reach the player yourself). The request is deleted once decided, so the typed code doesn't sit in the database. A code never resets anything by itself; you are the check. Until the recovery rules are published this queue can't load and says so.</p>
         <div id="admRecovery90"><p class="prof-note" style="margin:0;text-align:left">Loading…</p></div>
         <div class="cr-label">🎮 Game Jams — create a jam (owner only)</div>
         <p class="prof-note" style="margin:0 0 .5rem;text-align:left">Community game jams — build a game on a theme, submit it while the jam is open, and players vote for the winner. No entry fee; the prize is paid in Coins by Blox. Only the owner creates jams in v1. Jams are one-off and dated — the status (upcoming / open / voting / closed) is derived from the dates, never stored.</p>
@@ -3708,7 +3708,7 @@
           <p class="auth-err" id="recoveryMsg90" style="text-align:left"></p>
           <div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn btn-blue sm" id="btnGenCodes90" type="button">Make recovery codes</button></div>
         </div>
-        <p style="text-align:left">🔐 <b>The password itself still only changes through a reset email.</b> The link comes from Firebase — nobody can set a new password for you from inside Blox, and a recovery code can't either; it just proves it's you so the owner sends that link to an inbox you can open. If your account's email has no inbox (for example a game-only address like lucy@blox.game) and you have no codes or backup email, ask the owner for help in the Blox Discord. Accounts signed in with Google recover through Google instead.</p>
+        <p style="text-align:left">🔐 <b>The password itself still only changes through a reset email.</b> The link comes from Firebase — nobody can set a new password for you from inside Blox, and a recovery code can't either; it just proves it's you so the owner sends that link to an inbox you can open. If your account's email has no inbox (for example a game-only address like lucy@blox.game) and you have no codes or backup email, ask the owner for help in the Blox Discord. Accounts signed in with Google recover through Google instead. The owner can't see your password or type a new one for you — the reset link to your account email is the only way a password ever changes.</p>
         <div class="cr-label">📲 Install Blox</div>
         <p style="text-align:left">Two ways to get Blox on your device — pick either. Installing as an app needs no file to download; the Windows PC app is a file download, because the file IS the installer. Installing as an app gives Blox its own window and launcher icon, and it opens even when you're offline. It does not get around the school filter: you still have to reach Blox once to install it.</p>
         <p class="auth-err" id="installMsg74" style="text-align:left"></p>
@@ -4046,7 +4046,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.97"; /* .83 W1: version bump */ /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
+    window.BLOX_VERSION = "2026-11-30.98"; /* .83 W1: version bump */ /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
        .49 Dad fixes (from the .47 live play-test): the staircase is unmissable now (red-carpet steps, handrail, runner rug, glowing newel, floating STAIRS sign), the laundry doorway is widened to 2.8 with the washer + dryer facing it, and the camera raises over furniture / fades occluders / only hides the avatar inside-the-head close instead of filling the screen with wall.
        .49 99 Nights fixes: bot rescues are paced (player finds a site first, or one bot rescue per day from day 2), rescued children's tags say HOME SAFE, holding E by a pine chops it down (with the chop prompt + progress), chop power respects axe/class again, owls are repelled by firelight, and the 99 Nights byline reads BLOX on the card and the detail page alike.
        .49 Blade Ball fixes (from the .48 live play-test): the block window is widened and a block pressed while the ball closes in stays live until it arrives (deflect verified end-to-end), the Block READY pill is a real clickable button on desktop, a player elimination no longer ends the round — in Solo Practice the round ends there and the eliminated player returns to the lobby instead of auto-starting the next round; the winner is named in chat + banner with +10 Coins to the winning player/team.
@@ -12671,9 +12671,76 @@
        stats and sales history all persist online. */
     var saveTimer = null, listeners = [], heartbeatTimer = null;
     var PENDING_USERNAME = null, AUTH_BUSY = false;
+    /* ================= .98 — private account emails + recovery hardening =================
+       profiles/{uid} is public-read, so account/backup/parent emails must
+       NEVER live there. They live in accountPrivate98/{uid} (self or owner
+       only, per the .98 rules draft Jeffery publishes). profileDocData no
+       longer writes the three fields; migratePrivate98 moves any legacy
+       copies into the private doc on sign-in and only THEN scrubs the
+       public profile with FieldValue.delete(). If the private write is
+       refused (rules not published yet) nothing is scrubbed and nothing is
+       lost — it retries next sign-in. Passwords are never stored, shown or
+       set anywhere here: Firebase keeps only a scrambled hash, and the
+       only password change is the player using a reset-email link. */
+    var PRIV98_DONE = {};
+    function resetErrText98(ex){
+      var code98 = (ex && ex.code) || "error";
+      if (code98 === "auth/too-many-requests") return "Firebase is rate-limiting reset emails — wait a bit and try again. (" + code98 + ")";
+      if (code98 === "auth/user-not-found") return "Firebase has no account with that email — the profile email may be stale/Google-only. (" + code98 + ")";
+      return "Couldn't send the reset email (" + code98 + "): " + ((ex && ex.message) || "try again.");
+    }
+    function savePrivate98(fields, uid98){
+      var target98 = uid98 || (S.user && S.user.uid) || "";
+      if (!FB.ok || !target98) return Promise.reject(new Error("offline"));
+      var payload98 = {};
+      ["email", "recoveryEmail88", "parentEmail88"].forEach(function(k98){
+        var v98 = fields && fields[k98];
+        if (typeof v98 === "string" && v98.trim() !== "") payload98[k98] = v98.trim().slice(0, 254);
+      });
+      if (fields && typeof fields.username === "string" && fields.username.trim() !== "") payload98.username = fields.username.trim().slice(0, 16);
+      payload98.updatedAtMs = Date.now();
+      return FB.db.collection("accountPrivate98").doc(target98).set(payload98, { merge: true });
+    }
+    function migratePrivate98(u, legacyData){
+      if (!u || !u.uid || u.guest || !FB.ok) return;
+      if (PRIV98_DONE[u.uid]) return;
+      PRIV98_DONE[u.uid] = true;
+      var legacy98 = (legacyData && typeof legacyData === "object") ? legacyData : {};
+      var hasLegacy98 = ("email" in legacy98) || ("recoveryEmail88" in legacy98) || ("parentEmail88" in legacy98);
+      var authEmail98 = "";
+      try {
+        if (FB.auth && FB.auth.currentUser && FB.auth.currentUser.uid === u.uid) authEmail98 = FB.auth.currentUser.email || "";
+      } catch (e98) {}
+      if (authEmail98) u.email = authEmail98; /* account email comes from Auth now, not the public profile */
+      FB.db.collection("accountPrivate98").doc(u.uid).get().then(function(doc98){
+        var priv98 = doc98.exists ? (doc98.data() || {}) : null;
+        if (priv98){
+          if (!u.email && typeof priv98.email === "string") u.email = priv98.email;
+          if (typeof priv98.recoveryEmail88 === "string" && priv98.recoveryEmail88) u.recoveryEmail88 = priv98.recoveryEmail88;
+          if (typeof priv98.parentEmail88 === "string" && priv98.parentEmail88) u.parentEmail88 = priv98.parentEmail88;
+          if (S.user && S.user.uid === u.uid){
+            if (typeof syncRecovery88 === "function") syncRecovery88();
+            if (typeof syncParental88 === "function") syncParental88();
+          }
+        }
+        if (!hasLegacy98 && priv98) return null;
+        return savePrivate98({
+          email: authEmail98 || (priv98 && priv98.email) || u.email || legacy98.email || "",
+          recoveryEmail88: (priv98 && priv98.recoveryEmail88) || u.recoveryEmail88 || legacy98.recoveryEmail88 || "",
+          parentEmail88: (priv98 && priv98.parentEmail88) || u.parentEmail88 || legacy98.parentEmail88 || "",
+          username: u.name || legacy98.username || ""
+        }, u.uid).then(function(){
+          if (!hasLegacy98) return null;
+          var del98;
+          try { del98 = window.firebase.firestore.FieldValue.delete(); } catch (e98) { return null; }
+          /* scrub ONLY after the private copy landed */
+          return FB.db.collection("profiles").doc(u.uid).update({ email: del98, recoveryEmail88: del98, parentEmail88: del98 });
+        });
+      }).catch(function(){ /* denied pre-publish: keep legacy behaviour, no scrub, retry next sign-in */ });
+    }
     function profileDocData(u){
       return {
-        username: u.name, email: u.email || "", coins: u.coins,
+        username: u.name, coins: u.coins, /* .98: account email NEVER on the public profile — accountPrivate98 only */
         lifetimeEarned: u.earnedTotal || 0,
         gamesBeaten: Object.keys(u.beaten || {}).length, beaten: u.beaten || {},
         colors: u.colors, face: u.face, hat: u.hat, gear: u.gear, hair: u.hair,
@@ -12703,7 +12770,7 @@
         gameSaves78: (u.gameSaves78 && typeof u.gameSaves78 === "object") ? u.gameSaves78 : {}, gameSettings78: (u.gameSettings78 && typeof u.gameSettings78 === "object") ? u.gameSettings78 : {}, gamepadOn78: u.gamepadOn78 !== false, quality78: (u.quality78 === "low" || u.quality78 === "med") ? u.quality78 : "high", /* .78 §7B */
         profileBg78: typeof u.profileBg78 === "string" ? u.profileBg78 : "", favCreators78: Array.isArray(u.favCreators78) ? u.favCreators78.slice(0, 200) : [], followedGames86: Array.isArray(u.followedGames86) ? u.followedGames86.filter(function(x){ return typeof x === "string" && !!x; }).slice(0, 200) : [], /* .86 W4 */ profileLayout86: (u.profileLayout86 === "showcase" || u.profileLayout86 === "compact") ? u.profileLayout86 : "classic", featuredGame86: typeof u.featuredGame86 === "string" ? u.featuredGame86 : "", /* .86 W3 */ /* .78 §4 */
         seenGameVers78: (u.seenGameVers78 && typeof u.seenGameVers78 === "object") ? u.seenGameVers78 : {}, /* .78 §10: last-seen versions78 lengths per game (game-update notifications) */
-        feedSeen86: (u.feedSeen86 && typeof u.feedSeen86 === "object") ? { beaten: u.feedSeen86.beaten || {}, following: u.feedSeen86.following || {}, levels: u.feedSeen86.levels || {}, miles: u.feedSeen86.miles || {} } : {beaten:{}, following:{}, levels:{}, miles:{}}, /* .86 W1 */ jamPrizes87: (u.jamPrizes87 && typeof u.jamPrizes87 === "object") ? u.jamPrizes87 : {}, jamEntries87: Array.isArray(u.jamEntries87) ? u.jamEntries87.filter(function(id){ return typeof id === "string" && !!id; }).slice(0, 50) : [], jamSeen87: (u.jamSeen87 && typeof u.jamSeen87 === "object") ? u.jamSeen87 : {}, forumSeen87: (u.forumSeen87 && typeof u.forumSeen87 === "object") ? u.forumSeen87 : {}, sessions88: (u.sessions88 && typeof u.sessions88 === "object") ? pruneSessions88(u.sessions88) : {}, verifNotified87: !!u.verifNotified87, recoveryEmail88: typeof u.recoveryEmail88 === "string" ? u.recoveryEmail88.slice(0, 254) : "", parentEmail88: typeof u.parentEmail88 === "string" ? u.parentEmail88.slice(0, 254) : "", restricted88: !!u.restricted88, restrictedPrev88: (u.restrictedPrev88 && typeof u.restrictedPrev88 === "object") ? { msgFrom: (u.restrictedPrev88.msgFrom === "friends" || u.restrictedPrev88.msgFrom === "nobody") ? u.restrictedPrev88.msgFrom : "everyone", friendReqFrom: u.restrictedPrev88.friendReqFrom === "nobody" ? "nobody" : "everyone" } : {}, /* .88 W3/W6: backup contact + parent email + restricted mode + restore snapshot. The PIN and its hash are DELIBERATELY ABSENT here: a 4-digit PIN has only 10,000 possibilities, so a hash in this shared doc could be brute-forced by anyone who can read it — the hash lives ONLY in this device's local storage (loadPinHash88/storePinHash88), which matches the PIN's design as a household lock checked on this device only. verified87 stays DELIBERATELY ABSENT here. */ usernameChangedAt88: (typeof u.usernameChangedAt88 === "number" && u.usernameChangedAt88 > 0) ? u.usernameChangedAt88 : 0, /* .88 W4: last rename stamp, 0 = never renamed */ /* .87: claimed jam prizes {jamId:true} (the exactly-once prize guard), my jam entries [jamId], last jam notification stage {jamId:"voting"|"closed"}, forum reply snapshots {threadId:lastReplyAtMs}, verified-notification guard. verified87 is DELIBERATELY ABSENT here — only the Admin approve/revoke direct update may write it (see firestore-87.rules adminFieldsUnchanged). */
+        feedSeen86: (u.feedSeen86 && typeof u.feedSeen86 === "object") ? { beaten: u.feedSeen86.beaten || {}, following: u.feedSeen86.following || {}, levels: u.feedSeen86.levels || {}, miles: u.feedSeen86.miles || {} } : {beaten:{}, following:{}, levels:{}, miles:{}}, /* .86 W1 */ jamPrizes87: (u.jamPrizes87 && typeof u.jamPrizes87 === "object") ? u.jamPrizes87 : {}, jamEntries87: Array.isArray(u.jamEntries87) ? u.jamEntries87.filter(function(id){ return typeof id === "string" && !!id; }).slice(0, 50) : [], jamSeen87: (u.jamSeen87 && typeof u.jamSeen87 === "object") ? u.jamSeen87 : {}, forumSeen87: (u.forumSeen87 && typeof u.forumSeen87 === "object") ? u.forumSeen87 : {}, sessions88: (u.sessions88 && typeof u.sessions88 === "object") ? pruneSessions88(u.sessions88) : {}, verifNotified87: !!u.verifNotified87, restricted88: !!u.restricted88, restrictedPrev88: (u.restrictedPrev88 && typeof u.restrictedPrev88 === "object") ? { msgFrom: (u.restrictedPrev88.msgFrom === "friends" || u.restrictedPrev88.msgFrom === "nobody") ? u.restrictedPrev88.msgFrom : "everyone", friendReqFrom: u.restrictedPrev88.friendReqFrom === "nobody" ? "nobody" : "everyone" } : {}, /* .98: backup contact + parent email are NOT written here any more (public-read profile) — they live in accountPrivate98 (savePrivate98/migratePrivate98). .88 W6: restricted mode + restore snapshot. The PIN and its hash are DELIBERATELY ABSENT here: a 4-digit PIN has only 10,000 possibilities, so a hash in this shared doc could be brute-forced by anyone who can read it — the hash lives ONLY in this device's local storage (loadPinHash88/storePinHash88), which matches the PIN's design as a household lock checked on this device only. verified87 stays DELIBERATELY ABSENT here. */ usernameChangedAt88: (typeof u.usernameChangedAt88 === "number" && u.usernameChangedAt88 > 0) ? u.usernameChangedAt88 : 0, /* .88 W4: last rename stamp, 0 = never renamed */ /* .87: claimed jam prizes {jamId:true} (the exactly-once prize guard), my jam entries [jamId], last jam notification stage {jamId:"voting"|"closed"}, forum reply snapshots {threadId:lastReplyAtMs}, verified-notification guard. verified87 is DELIBERATELY ABSENT here — only the Admin approve/revoke direct update may write it (see firestore-87.rules adminFieldsUnchanged). */
         quests78: (u.quests78 && typeof u.quests78 === "object") ? u.quests78 : null, season78: (u.season78 && typeof u.season78 === "object") ? u.season78 : null, favItems78: Array.isArray(u.favItems78) ? u.favItems78.slice(0, 200) : [], tradesCompleted78: typeof u.tradesCompleted78 === "number" ? u.tradesCompleted78 : 0, xp86: (typeof u.xp86 === "number" && u.xp86 > 0) ? Math.floor(u.xp86) : 0, level86: (typeof u.level86 === "number" && u.level86 >= 1) ? Math.floor(u.level86) : 1, /* .78 §6 — .86 W5: xp86/level86 ride the profile doc (public-read, like tradesCompleted78) */
         competitionWins78: Array.isArray(u.competitionWins78) ? u.competitionWins78.slice(0, 52) : [], eventAtt78: (u.eventAtt78 && typeof u.eventAtt78 === "object") ? u.eventAtt78 : {}, eventClaims78: (u.eventClaims78 && typeof u.eventClaims78 === "object") ? u.eventClaims78 : {}, /* .78 §8 */
         lastDailyDay: u.lastDailyDay || "", dailyStreak: u.dailyStreak || 0, lastClaim66: u.lastClaim66 || "", /* .62 W3; .66 W1 */
@@ -12726,7 +12793,8 @@
     function userFromProfile(uid_, data){
       if (!data || typeof data !== "object") data = {}; /* .91: a malformed save/profile shape must not crash sign-in or guest resume */
       var u = defaultLook(typeof data.username === "string" && data.username ? data.username : (data.username != null && data.username !== "" ? String(data.username) : "player")); /* .91: coerce username to string (a numeric username crashed syncTopBar charAt) */
-      u.uid = uid_; u.email = data.email || "";
+      u.uid = uid_; u.email = data.email || ""; /* .98: legacy read only — profileDocData never writes it back */
+      if (("email" in data) || ("recoveryEmail88" in data) || ("parentEmail88" in data)) u.legacyEmails98 = { email: typeof data.email === "string" ? data.email : "", recoveryEmail88: typeof data.recoveryEmail88 === "string" ? data.recoveryEmail88 : "", parentEmail88: typeof data.parentEmail88 === "string" ? data.parentEmail88 : "", username: typeof data.username === "string" ? data.username : "" };
       if (typeof data.coins === "number") u.coins = data.coins;
       u.banned = !!data.banned;
       /* .36: the 1-hour moderation ban + what was removed (written by the
@@ -18363,7 +18431,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       }).then(function(){
         sendDone91();
         $("recCode90").value = "";
-        msg.textContent = "✅ Request sent. The owner (BLOX) checks codes by hand — if your code matches, he'll email a password reset link to your account or backup email. This can take a while; there's no instant unlock. Don't send the same code again — each code works once.";
+        msg.textContent = "✅ Request sent. The owner (BLOX) checks codes by hand — if your code matches, he'll send a password reset link to your account email. Open it to set a new password. This can take a while; there's no instant unlock. Don't send the same code again — each code works once.";
       }).catch(function(e){
         sendDone91();
         if (denied90(e)) msg.textContent = "Recovery requests aren't switched on yet — the owner still needs to publish the update. For now, message the owner (BLOX) in the Blox Discord and tell him you're locked out (don't post your code there).";
@@ -19067,12 +19135,24 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
     $("btnSaveRecovery88").addEventListener("click", function(){
       var msg = $("setRecoveryMsg88");
       if (!S.user) return;
+      if (S.user.guest){ if (msg) msg.textContent = "Backup contact email is for signed-in accounts — sign in first, then save it here."; return; }
       if (maintLock85()){ if (msg) msg.textContent = "Blox is under maintenance right now — try again in a bit."; return; }
       var v = ($("setRecoveryEmail88").value || "").trim();
       if (!validEmail88(v)){ if (msg) msg.textContent = "That email doesn't look right — check it and try again."; return; }
-      S.user.recoveryEmail88 = v;
-      saveProfile();
-      if (msg) msg.textContent = "✅ Saved — the owner (BLOX) can use this address to reach you if you're locked out.";
+      if (!FB.ok){ if (msg) msg.textContent = "Offline — your backup email was NOT saved. Check your connection and try again."; return; }
+      var prev98 = S.user.recoveryEmail88 || "";
+      if (msg) msg.textContent = "Saving…";
+      /* .98: private doc only — never fall back to the public profile */
+      savePrivate98({ recoveryEmail88: v, username: S.user.name || "" }).then(function(){
+        S.user.recoveryEmail88 = v;
+        if (msg) msg.textContent = "✅ Saved — the owner (BLOX) can use this address to reach you if you're locked out.";
+      }).catch(function(e){
+        S.user.recoveryEmail88 = prev98;
+        var inp98 = $("setRecoveryEmail88"); if (inp98) inp98.value = prev98;
+        if (msg) msg.textContent = denied90(e)
+          ? "Backup email saving isn't switched on yet — the owner still needs to publish the update. It was NOT saved."
+          : "Couldn't save your backup email (" + ((e && e.code) || "error") + ") — it was NOT saved. Try again.";
+      });
     });
     /* ================= .90 W5 — recovery codes =================
        8 one-time codes, 10 chars from the 32-char Crockford alphabet (50 bits),
@@ -19126,7 +19206,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       var box = $("recoveryBox90"); if (!box) return;
       if (!S.user || S.user.guest){ box.hidden = true; return; }
       box.hidden = false;
-      if (!force && RECOVERY90.uid === S.user.uid){ recoveryStatusText90(); return; }
+      if (!force && RECOVERY90.uid === S.user.uid && !RECOVERY90.denied){ recoveryStatusText90(); return; } /* .98: while denied, re-check on each Settings open so publishing the rules switches codes on without a reload */
       var myUid = S.user.uid;
       RECOVERY90 = { uid: myUid, active: -1, createdAt: 0, busy: false, denied: false };
       recoveryStatusText90();
@@ -19280,12 +19360,24 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
     $("btnSaveParent88").addEventListener("click", function(){
       var msg = $("setParentMsg88");
       if (!S.user) return;
+      if (S.user.guest){ if (msg) msg.textContent = "Parent email is for signed-in accounts — sign in first, then save it here."; return; }
       if (maintLock85()){ if (msg) msg.textContent = "Blox is under maintenance right now — try again in a bit."; return; }
       var v = ($("setParentEmail88").value || "").trim();
       if (!validEmail88(v)){ if (msg) msg.textContent = "That email doesn't look right — check it and try again."; return; }
-      S.user.parentEmail88 = v;
-      saveProfile();
-      if (msg) msg.textContent = "✅ Saved — the owner can use this address to reach a parent if something needs a grown-up.";
+      if (!FB.ok){ if (msg) msg.textContent = "Offline — the parent email was NOT saved. Check your connection and try again."; return; }
+      var prev98 = S.user.parentEmail88 || "";
+      if (msg) msg.textContent = "Saving…";
+      /* .98: private doc only — never fall back to the public profile */
+      savePrivate98({ parentEmail88: v, username: S.user.name || "" }).then(function(){
+        S.user.parentEmail88 = v;
+        if (msg) msg.textContent = "✅ Saved — the owner can use this address to reach a parent if something needs a grown-up.";
+      }).catch(function(e){
+        S.user.parentEmail88 = prev98;
+        var inp98 = $("setParentEmail88"); if (inp98) inp98.value = prev98;
+        if (msg) msg.textContent = denied90(e)
+          ? "Parent email saving isn't switched on yet — the owner still needs to publish the update. It was NOT saved."
+          : "Couldn't save the parent email (" + ((e && e.code) || "error") + ") — it was NOT saved. Try again.";
+      });
     });
     function applyRestrictedOn88(){
       var msg = $("setRestrictedMsg88");
@@ -20465,6 +20557,8 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
          map) — fire-and-forget, skipped for guests / offline-cache loads /
          maintenance, and never allowed to break sign-in. */
       try { recordLogin88(u); } catch(e){}
+      /* .98: move legacy public-profile emails into accountPrivate98 + scrub (fire-and-forget; skipped on offline-cache loads, denied = no scrub) */
+      if (!PROFILE_FROM_CACHE){ try { migratePrivate98(u, u.legacyEmails98 || null); } catch(e){} }
       resetTradeState67(); /* .70 D10: never show the previous account's "Trading with …" form */
       clearSearchState72(); /* .72 F9: a fresh sign-in starts with empty searches + default filters */
       clearNotifyState77(); /* .77 P11: a fresh sign-in starts with zero notifications */
@@ -21531,6 +21625,10 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
           });
         }
         fresh.places = S.user.places;
+        /* .98: emails live in accountPrivate98/Auth, not the profile doc — an adopted snapshot must never wipe them */
+        if (!fresh.email) fresh.email = S.user.email || ((FB.auth && FB.auth.currentUser && FB.auth.currentUser.uid === myUid) ? (FB.auth.currentUser.email || "") : "");
+        if (!fresh.recoveryEmail88) fresh.recoveryEmail88 = S.user.recoveryEmail88 || "";
+        if (!fresh.parentEmail88) fresh.parentEmail88 = S.user.parentEmail88 || "";
         S.user = fresh;
         applyPrefs78(); /* .78 §14: an adopted live profile carries its language + accessibility with it */
         LOCAL_FROM_CACHE = false; /* the live doc is adopted — local is no longer a cache copy */
@@ -65402,7 +65500,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
        site.announcement_clear, content.remove_game, content.remove_item,
        user.timed_ban, user.timed_ban_lift, user.password_reset_sent,
        report.dismiss, report.actioned. (.90 W5 adds recovery.approved,
-       recovery.denied, recovery.reset_sent, recovery.deleted.) Fire-and-forget: called ONLY
+       recovery.denied, recovery.reset_sent, recovery.deleted. .98 adds user.emails_privatized.) Fire-and-forget: called ONLY
        inside the primary write's success path (a failed action never
        logs a success), never blocks the action, never toasts on failure
        — a cosmetic log must not scare the admin. Failures are not logged
@@ -65464,7 +65562,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         renderAdmRecovery90();
       }).catch(function(e){
         host.innerHTML = denied90(e)
-          ? '<p class="prof-note" style="margin:0;text-align:left">Recovery requests aren\'t switched on yet — publish the .90 rules draft and this queue will load.</p>'
+          ? '<p class="prof-note" style="margin:0;text-align:left">Recovery requests aren\'t switched on yet — publish the recovery rules update and this queue will load.</p>'
           : '<p class="prof-note" style="margin:0;text-align:left">Couldn\'t load recovery requests (' + esc((e && e.code) || "error") + ') — check your connection.</p>';
       });
     }
@@ -65474,12 +65572,33 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       delete ADMREC90.msg[id]; delete ADMREC90.verified[id];
       renderAdmRecovery90();
     }
+    function admRecLoadVerified98(req, doc, prof){
+      /* .98 dual-read: prefer accountPrivate98, fall back to legacy profile fields */
+      var base98 = { uid: doc.id, username: req.username, email: (prof && prof.email) || "", backup: (prof && prof.recoveryEmail88) || "", contact: req.contactEmail || "" };
+      function finish98(){ ADMREC90.verified[req._id] = base98; return base98; }
+      if (!FB.ok) return Promise.resolve(finish98());
+      return FB.db.collection("accountPrivate98").doc(doc.id).get().then(function(pdoc98){
+        if (pdoc98.exists){
+          var p98 = pdoc98.data() || {};
+          if (typeof p98.email === "string" && p98.email) base98.email = p98.email;
+          if (typeof p98.recoveryEmail88 === "string" && p98.recoveryEmail88) base98.backup = p98.recoveryEmail88;
+        }
+        return finish98();
+      }).catch(function(){ return finish98(); });
+    }
     function admVerifyRecovery90(req){
+      if (!S.user || !isOwnerUid(S.user.uid)) return;
       if (maintLock85()){ admRecSay90(req._id, "Maintenance is on — try again when it's off."); return; }
-      admRecSay90(req._id, "Checking…");
+      admRecSay90(req._id, req.status === "approved" ? "Loading account…" : "Checking…");
       admFindProfile(req.username).then(function(doc){
-        if (!doc){ admRecSay90(req._id, "❌ No player named “" + req.username + "” — check the spelling, or deny/delete this request."); return null; }
+        if (!doc){ admRecSay90(req._id, "❌ No player named “" + req.username + "” — check spelling AND capitals, or find them in User management below and compare. Deny/delete if it isn't a real player."); return null; }
         var prof = doc.data() || {};
+        /* .98: already approved (code burned earlier, maybe before a reload) — never re-check the burned code */
+        if (req.status === "approved"){
+          return admRecLoadVerified98(req, doc, prof).then(function(){
+            admRecSay90(req._id, "✅ Already verified earlier — send the reset email below.");
+          });
+        }
         return FB.db.collection("recovery90").doc(doc.id).get().then(function(rdoc){
           if (!rdoc.exists){ admRecSay90(req._id, "❌ " + req.username + " has no recovery codes on file — this code can't match. Deny, or help them another way."); return null; }
           var d = rdoc.data() || {};
@@ -65501,22 +65620,21 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
               .then(function(){ return FB.db.collection("recoveryRequests90").doc(req._id).update({ status: "approved" }); })
               .then(function(){
                 req.status = "approved";
-                ADMREC90.verified[req._id] = {
-                  uid: doc.id, username: req.username,
-                  email: prof.email || "", backup: prof.recoveryEmail88 || "", contact: req.contactEmail || ""
-                };
-                admLog78("recovery.approved", doc.id, req.username, "user", "Recovery code verified and burned");
-                admRecSay90(req._id, "✅ Code matches — burned. Now send the reset email below; the request deletes itself after a successful send.");
+                return admRecLoadVerified98(req, doc, prof).then(function(){
+                  admLog78("recovery.approved", doc.id, req.username, "user", "Recovery code verified and burned");
+                  admRecSay90(req._id, "✅ Code matches — burned. Now send the reset email below; the request deletes itself after a successful send.");
+                });
               });
           });
         });
       }).catch(function(e){
         admRecSay90(req._id, denied90(e)
-          ? "Recovery isn't switched on yet — publish the .90 rules draft first."
+          ? "Recovery isn't switched on yet — publish the recovery rules update first."
           : "Couldn't verify (" + ((e && e.code) || "error") + ") — check your connection and try again.");
       });
     }
     function admSendRecoveryReset90(req, email, label){
+      if (!S.user || !isOwnerUid(S.user.uid)) return;
       var v = ADMREC90.verified[req._id];
       if (!v || !email) return;
       admRecSay90(req._id, "Sending reset email to " + email + "…");
@@ -65527,7 +65645,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
           admRecRemove90(req._id);
         });
       }).catch(function(ex){
-        admRecSay90(req._id, "Couldn't send the reset email (" + ((ex && ex.code) || "error") + "): " + ((ex && ex.message) || "try again.") + " The request is still here — try another address or delete it when handled.");
+        admRecSay90(req._id, resetErrText98(ex) + " The request is still here — try again, or delete it when handled.");
       });
     }
     function admDenyRecovery90(req){
@@ -65571,7 +65689,11 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         if (req.note) h += "<br>Note: " + esc(filterChat78(req.note));
         if (v){
           h += "<br><span style=\"color:var(--muted)\">Account email: " + esc(v.email || "—") +
-            (v.backup ? " · Backup contact: " + esc(v.backup) : " · No backup contact saved") + "</span>";
+            " · UID <span style=\"font-family:monospace\">" + esc(v.uid || "") + "</span>" +
+            (v.backup ? "<br>Backup contact: " + esc(v.backup) : "<br>No backup contact saved") +
+            (v.contact ? "<br>Contact they gave: " + esc(v.contact) : "") + "</span>" +
+            "<br><span style=\"color:var(--muted)\">Backup/contact addresses are for reaching the player yourself — a reset link only works when sent to the account email.</span>";
+          if (!v.email) h += "<br><b>No account email on file — a reset link can't be sent; reach them at the backup/contact address and help them start over / fix their email while signed in.</b>";
         }
         if (ADMREC90.msg[req._id]) h += "<br><b>" + esc(ADMREC90.msg[req._id]) + "</b>";
         row.innerHTML = h;
@@ -65582,12 +65704,8 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
           b.type = "button"; b.className = "btn sm" + (cls ? " " + cls : ""); b.textContent = label;
           b.addEventListener("click", fn); bar.appendChild(b);
         }
-        if (req.status !== "approved" || !v) mkBtn90("🔍 Verify code", "btn-blue", function(){ admVerifyRecovery90(req); });
-        if (v){
-          if (v.email) mkBtn90("📧 Reset → account email", "btn-green", function(){ admSendRecoveryReset90(req, v.email, "account"); });
-          if (v.backup && v.backup !== v.email) mkBtn90("📧 Reset → backup contact", "", function(){ admSendRecoveryReset90(req, v.backup, "backup"); });
-          if (v.contact && v.contact !== v.email && v.contact !== v.backup) mkBtn90("📧 Reset → contact they gave", "", function(){ admSendRecoveryReset90(req, v.contact, "contact"); });
-        }
+        if (!v) mkBtn90(req.status === "approved" ? "📧 Load account (already verified)" : "🔍 Verify code", "btn-blue", function(){ admVerifyRecovery90(req); });
+        if (v && v.email) mkBtn90("📧 Send password reset email → account email", "btn-green", function(){ admSendRecoveryReset90(req, v.email, "account"); });
         mkBtn90("Deny", "btn-red", function(){ admDenyRecovery90(req); });
         mkBtn90("Delete (spam)", "", function(){ admDeleteRecovery90(req); });
         row.appendChild(bar);
@@ -65928,7 +66046,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
        it failed (resetErr). Rendered by admUserRow70; cleared by
        admResetUsers70 whenever the list is reloaded. No password is ever
        stored here or anywhere in this feature. */
-    var ADM70 = { users: [], lastDoc: null, mode: "browse", q: "", loading: false, loaded: false, wired: false, hasMore: true, capped: false, failed: false, confirmUid: null, confirmReport: null, resetUid: null, resetMsg: "", resetErr: false,
+    var ADM70 = { users: [], lastDoc: null, mode: "browse", q: "", loading: false, loaded: false, wired: false, hasMore: true, capped: false, failed: false, confirmUid: null, confirmReport: null, resetUid: null, resetMsg: "", resetErr: false, privDenied98: false, lookupKind98: "",
       /* .78 §11: report queue state — the loaded docs are cached so the
          status filter + two-tap confirms re-render without a refetch;
          reportFilter is "open" (default) | "actioned" | "dismissed" | "all"; confirmReportAct is { id, act } for the remove/ban taps; reportKindFilter is "all" (default) | "user" | "game" | "item" | "forum-thread" | "forum-reply" — client-side on the same cached queue, same pattern as reportFilter; kinds are the openReport78 targetKind values (report docs carry targetKind, older docs kind) */
@@ -66256,18 +66374,96 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       docs.forEach(function(d){
         var dd = d.data() || {};
         if (ADM70.users.some(function(x){ return x.uid === d.id; })) return;
-        ADM70.users.push({ uid: d.id, name: dd.username || "player", email: dd.email || "", coins: dd.coins || 0, banned: !!dd.banned, bannedUntil: dd.bannedUntil || 0, modRemoval: (dd.modRemoval && typeof dd.modRemoval === "object") ? dd.modRemoval : null, recoveryEmail88: (typeof dd.recoveryEmail88 === "string" ? dd.recoveryEmail88 : ""), parentEmail88: (typeof dd.parentEmail88 === "string" ? dd.parentEmail88 : "") }); /* .88 W3/W6: backup contact + parent email ride the row so the owner can reach the player or a parent when helping with a recovery */
+        ADM70.users.push({ uid: d.id, name: dd.username || "player", email: dd.email || "", coins: dd.coins || 0, banned: !!dd.banned, bannedUntil: dd.bannedUntil || 0, modRemoval: (dd.modRemoval && typeof dd.modRemoval === "object") ? dd.modRemoval : null, recoveryEmail88: (typeof dd.recoveryEmail88 === "string" ? dd.recoveryEmail88 : ""), parentEmail88: (typeof dd.parentEmail88 === "string" ? dd.parentEmail88 : ""), lastSeen98: (typeof tsToMillis === "function" ? tsToMillis(dd.lastSeen) : 0), legacyEmails98: ("email" in dd) || ("recoveryEmail88" in dd) || ("parentEmail88" in dd), privChecked98: false }); /* .98: legacy email fields flag the row for the privatize button; accountPrivate98 overlay below prefers private values */
       });
       if (docs.length) ADM70.lastDoc = docs[docs.length - 1];
       ADM70.hasMore = docs.length === ADM70_PAGE;
       if (ADM70.users.length >= ADM70_MAXROWS){ ADM70.users = ADM70.users.slice(0, ADM70_MAXROWS); ADM70.capped = true; ADM70.hasMore = false; }
       ADM70.failed = false;
       renderAdmUsers70();
+      admOverlayPrivate98();
+    }
+    function admOverlayPrivate98(){
+      /* .98 dual-read: private emails win over legacy public-profile ones */
+      if (!S.user || !isOwnerUid(S.user.uid) || !FB.ok) return;
+      var rows98 = ADM70.users.filter(function(e){ return !e.privChecked98; });
+      if (!rows98.length) return;
+      rows98.forEach(function(e){ e.privChecked98 = true; });
+      Promise.all(rows98.map(function(e){
+        return FB.db.collection("accountPrivate98").doc(e.uid).get().then(function(doc98){
+          if (doc98.exists){
+            var p98 = doc98.data() || {};
+            if (typeof p98.email === "string" && p98.email) e.email = p98.email;
+            if (typeof p98.recoveryEmail88 === "string" && p98.recoveryEmail88) e.recoveryEmail88 = p98.recoveryEmail88;
+            if (typeof p98.parentEmail88 === "string" && p98.parentEmail88) e.parentEmail88 = p98.parentEmail88;
+          }
+        }).catch(function(err98){ if (denied90(err98)) ADM70.privDenied98 = true; });
+      })).then(function(){ renderAdmUsers70(); });
+    }
+    function admPrivatize98(e){
+      /* .98: dormant accounts — owner moves legacy public emails private, then scrubs */
+      if (!S.user || !isOwnerUid(S.user.uid) || !e) return;
+      if (!FB.ok){ admSay("Online data couldn't load — check your connection.", true); return; }
+      admSay("Moving " + e.name + "'s emails to private…");
+      savePrivate98({ email: e.email || "", recoveryEmail88: e.recoveryEmail88 || "", parentEmail88: e.parentEmail88 || "", username: e.name || "" }, e.uid)
+        .then(function(){
+          var del98 = window.firebase.firestore.FieldValue.delete();
+          return FB.db.collection("profiles").doc(e.uid).update({ email: del98, recoveryEmail88: del98, parentEmail88: del98 });
+        })
+        .then(function(){
+          e.legacyEmails98 = false;
+          admLog78("user.emails_privatized", e.uid, e.name || "", "user", "Emails moved to accountPrivate98 and scrubbed from public profile");
+          admSay("✓ " + e.name + "'s emails are private now — removed from their public profile.");
+          renderAdmUsers70();
+        })
+        .catch(function(err98){
+          admSay(denied90(err98)
+            ? "Private emails aren't switched on yet — publish the rules update first. Nothing was moved."
+            : "Couldn't move emails (" + ((err98 && err98.code) || "error") + ") — nothing was scrubbed.", true);
+        });
+    }
+    function admLookup98(q){
+      /* .98: search by email (private first, legacy fallback) or UID */
+      if (!S.user || !isOwnerUid(S.user.uid)) return;
+      ADM70.mode = "search"; ADM70.q = q; ADM70.users = []; ADM70.lastDoc = null;
+      ADM70.hasMore = false; ADM70.capped = false; ADM70.failed = false;
+      ADM70.confirmUid = null; ADM70.resetUid = null; ADM70.resetMsg = ""; ADM70.resetErr = false;
+      ADM70.privDenied98 = false; ADM70.loading = true;
+      ADM70.lookupKind98 = q.indexOf("@") >= 0 ? "email" : "uid";
+      renderAdmUsers70();
+      if (!FB.ok){ ADM70.loading = false; ADM70.failed = true; renderAdmUsers70(); return; }
+      function still98(){ return ADM70.q === q && ADM70.lookupKind98 !== ""; }
+      function ingest98(doc98){
+        if (!still98()) return;
+        ADM70.loading = false;
+        if (doc98 && doc98.exists){ admUsersIngest70({ docs: [doc98] }); ADM70.hasMore = false; }
+        renderAdmUsers70();
+      }
+      function fail98(){ if (!still98()) return; ADM70.loading = false; ADM70.failed = true; renderAdmUsers70(); }
+      if (ADM70.lookupKind98 === "uid"){
+        FB.db.collection("profiles").doc(q).get().then(function(doc98){
+          if (!still98()) return;
+          if (doc98.exists) ingest98(doc98);
+          else { ADM70.lookupKind98 = ""; admResetUsers70("search", q); } /* not a UID — try username */
+        }).catch(fail98);
+        return;
+      }
+      function legacyEmail98(){
+        return FB.db.collection("profiles").where("email", "==", q).limit(1).get()
+          .then(function(snap98){ ingest98(snap98.empty ? null : snap98.docs[0]); })
+          .catch(fail98);
+      }
+      FB.db.collection("accountPrivate98").where("email", "==", q).limit(1).get().then(function(snap98){
+        if (!still98()) return null;
+        if (snap98.empty) return legacyEmail98();
+        return FB.db.collection("profiles").doc(snap98.docs[0].id).get().then(ingest98);
+      }).catch(function(){ if (still98()) return legacyEmail98(); return null; });
     }
     function admLoadUsers70(refresh){
       if (!FB.ok) return;
       if (ADM70.loading) return;
-      if (refresh){ ADM70.users = []; ADM70.lastDoc = null; ADM70.hasMore = true; ADM70.capped = false; }
+      if (ADM70.lookupKind98) return; /* .98: email/UID lookup is single-result, no paging */
+      if (refresh){ ADM70.users = []; ADM70.lastDoc = null; ADM70.hasMore = true; ADM70.capped = false; ADM70.privDenied98 = false; }
       ADM70.loading = true;
       var q70;
       if (ADM70.mode === "search"){
@@ -66281,7 +66477,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
     }
     function admResetUsers70(mode, q){
       ADM70.mode = mode; ADM70.q = q || "";
-      ADM70.users = []; ADM70.lastDoc = null; ADM70.hasMore = true; ADM70.capped = false; ADM70.failed = false; ADM70.confirmUid = null; ADM70.resetUid = null; ADM70.resetMsg = ""; ADM70.resetErr = false;
+      ADM70.users = []; ADM70.lastDoc = null; ADM70.hasMore = true; ADM70.capped = false; ADM70.failed = false; ADM70.confirmUid = null; ADM70.resetUid = null; ADM70.resetMsg = ""; ADM70.resetErr = false; ADM70.privDenied98 = false; ADM70.lookupKind98 = "";
       admLoadUsers70(false);
       renderAdmUsers70();
     }
@@ -66311,7 +66507,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         admLog78("user.password_reset_sent", e.uid, e.name || "", "user", "Password reset email sent"); /* .78 §11: logged on success only — this action has no Firestore write of its own */
       }).catch(function(ex){
         ADM70.resetUid = e.uid;
-        ADM70.resetMsg = "Couldn't send the reset email (" + ((ex && ex.code) || "error") + "): " + ((ex && ex.message) || "try again.");
+        ADM70.resetMsg = resetErrText98(ex);
         ADM70.resetErr = true; renderAdmUsers70();
       });
     }
@@ -66322,7 +66518,14 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       row.innerHTML = '<span class="avatar-dot" style="background:#5b6b8c">' + esc((e.name || "?").charAt(0).toUpperCase()) + '</span>' +
         '<span class="fname">' + nameHTML(e.name, e.uid) + '</span>' +
         '<span style="color:var(--muted);font-size:.85rem">' + fmtCoins(e.coins || 0) + ' Coins' +
-        (e.banned ? ' · 🚫 banned' : '') + (timed ? ' · ⏱️ ' + fmtLeft36((e.bannedUntil || 0) - Date.now()) + ' left' : '') + '</span><span style="flex:1"></span>';
+        (e.banned ? ' · 🚫 banned' : '') + (timed ? ' · ⏱️ ' + fmtLeft36((e.bannedUntil || 0) - Date.now()) + ' left' : '') + '</span><span style="flex:1"></span>' +
+        /* .98: account email + UID + last seen, owner-only (this row only renders in the owner-gated Admin panel; re-checked anyway) */
+        ((S.user && isOwnerUid(S.user.uid))
+          ? '<span style="color:var(--muted);font-size:.85rem;flex-basis:100%">' +
+            (e.email ? '📧 ' + esc(e.email) : 'No email on file') +
+            ' · UID <span style="font-family:monospace">' + esc(e.uid || "") + '</span>' +
+            (e.lastSeen98 ? ' · last seen ' + esc(fmtAgo86(e.lastSeen98)) : '') + '</span>'
+          : '');
       row.style.cursor = "pointer";
       row.addEventListener("click", function(){ openPublicProfile32(e.uid, e.name, null); });
       if (ADM70.confirmUid === e.uid){
@@ -66362,8 +66565,13 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         if (S.user && isOwnerUid(S.user.uid) && !isOwnerUid(e.uid)){
           if (e.email){
             var rb = document.createElement("button");
-            rb.type = "button"; rb.className = "btn sm"; rb.textContent = "Send password reset";
-            rb.addEventListener("click", function(ev){ ev.stopPropagation(); admSendReset71(e); });
+            rb.type = "button"; rb.className = "btn sm"; rb.textContent = "Send password reset email";
+            rb.addEventListener("click", function(ev){
+              ev.stopPropagation();
+              confirmAction("Send password reset email?",
+                e.name + " will get a Firebase email at " + e.email + " with a link to set a new password. You won't see the new password — nobody can. Their current password keeps working until they use the link.",
+                "Send reset email", function(){ admSendReset71(e); });
+            });
             row.appendChild(rb);
           } else {
             var ne = document.createElement("span");
@@ -66378,6 +66586,13 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
           ce.style.cssText = "font-size:.85rem;color:var(--muted)";
           ce.textContent = (e.recoveryEmail88 ? "Backup: " + e.recoveryEmail88 : "") + ((e.recoveryEmail88 && e.parentEmail88) ? " · " : "") + (e.parentEmail88 ? "Parent: " + e.parentEmail88 : "");
           row.appendChild(ce);
+        }
+        /* .98: legacy emails still on the public profile — owner can move them private now */
+        if (S.user && isOwnerUid(S.user.uid) && e.legacyEmails98 && e.privChecked98){
+          var pb98 = document.createElement("button");
+          pb98.type = "button"; pb98.className = "btn sm"; pb98.textContent = "🔒 Move emails to private";
+          pb98.addEventListener("click", function(ev){ ev.stopPropagation(); admPrivatize98(e); });
+          row.appendChild(pb98);
         }
         var vb = document.createElement("button");
         vb.type = "button"; vb.className = "btn sm"; vb.textContent = "View";
@@ -66429,7 +66644,8 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
           if (ev.key !== "Enter") return;
           ev.preventDefault();
           var q = f70.value.trim();
-          if (q.length < 2){ var n = $("admUserNote70"); if (n) n.textContent = "Type at least 2 characters of a username."; return; }
+          if (q.indexOf("@") >= 0 || /^[A-Za-z0-9]{20,}$/.test(q)){ admLookup98(q); return; } /* .98: email or UID */
+          if (q.length < 2){ var n = $("admUserNote70"); if (n) n.textContent = "Type at least 2 characters of a username, or a full email / account ID."; return; }
           admResetUsers70("search", q);
         });
         var c70 = $("admUserClear70");
@@ -66450,7 +66666,11 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">' +
           (ADM70.failed ? "Couldn't load players — check your connection and try again." :
           (!FB.ok ? "User management needs a connection." :
-          (ADM70.mode === "search" ? 'No players found for “' + esc(ADM70.q) + '”. Usernames are case-sensitive — check the spelling.' :
+          (ADM70.mode === "search" ? (ADM70.lookupKind98 === "email"
+            ? 'No player found with email “' + esc(ADM70.q) + '”. Check the address — this searches private account emails plus any address still on a public profile.'
+            : ADM70.lookupKind98 === "uid"
+            ? 'No player found with account ID “' + esc(ADM70.q) + '”.'
+            : 'No players found for “' + esc(ADM70.q) + '”. Usernames are case-sensitive — check the spelling.') :
           "No players yet."))) + '</p>';
       } else {
         ADM70.users.forEach(function(e){ host.appendChild(admUserRow70(e)); });
@@ -66460,6 +66680,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         else if (ADM70.mode === "search" && ADM70.users.length) note.textContent = ADM70.users.length + (ADM70.users.length === 1 ? " player" : " players") + ' matching “' + ADM70.q + '”.';
         else if (ADM70.mode === "browse" && ADM70.users.length) note.textContent = "Showing " + ADM70.users.length + " players, A to Z.";
         else note.textContent = "";
+        if (ADM70.privDenied98 && ADM70.users.length) note.textContent = (note.textContent ? note.textContent + " " : "") + "Private emails aren't switched on yet — showing addresses still on public profiles. Publish the rules update to lock them down.";
       }
       if (more) more.hidden = ADM70.loading || !ADM70.users.length || !ADM70.hasMore || ADM70.capped;
     }
