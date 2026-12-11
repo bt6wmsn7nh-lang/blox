@@ -76,6 +76,18 @@
  *     spellings are allow-listed below so the Admin Menu works from the
  *     launcher however the runtime labels the page. See the comment on
  *     ALLOWED_ORIGINS for why that does not weaken anything.
+ *   - Blox can also run inside a Google Sites "Embed code" block
+ *     (~/workspace/blox-google-sites-embed.html fetches the page from
+ *     raw.githubusercontent.com and document.writes it). Google Sites runs
+ *     that code in a sandboxed iframe whose origin is a per-site
+ *     subdomain of atari-embeds.googleusercontent.com — NOT
+ *     sites.google.com, which is only the parent page. That suffix family
+ *     is allow-listed below (exact suffix match, https only). Dec 11,
+ *     2026: Jeffery tried Change password on the Google Sites copy and
+ *     got the "not set up" dialog because the preflight from that origin
+ *     was 403; the page treats any fetch/CORS failure as setup-missing,
+ *     so the dialog was misleading — the backend was live (unauth curl
+ *     returned 401, not NOT_SET_UP).
  *   - Deleting an account removes the Firebase *login*. Firestore game
  *     data stored under that uid may remain until it is cleaned up.
  *   - The rate limit is per warm serverless instance (in memory), so it
@@ -92,14 +104,54 @@ const TOKEN_URL = "https://oauth2.googleapis.com/token";
 const IDENTITY_BASE =
   "https://identitytoolkit.googleapis.com/v1/projects/" + PROJECT_ID + "/accounts";
 const OAUTH_SCOPE = "https://www.googleapis.com/auth/identitytoolkit";
-// CORS allow-list: the two Blox web origins, plus the two spellings of
-// "this page was opened from a local file" for the Blox Launcher / PC app
-// playing a downloaded copy (Electron loadFile). A file:// page has an
-// opaque origin, so Chromium sends Origin: null (the literal string);
-// some runtimes send Origin: file:// instead, and Electron 38.8.6 was
-// probe-tested sending no Origin at all. All three arrivals are handled.
+// CORS allow-list: the two Blox web origins, the Google Sites parent page,
+// plus the two spellings of "this page was opened from a local file" for
+// the Blox Launcher / PC app playing a downloaded copy (Electron loadFile).
+// A file:// page has an opaque origin, so Chromium sends Origin: null (the
+// literal string); some runtimes send Origin: file:// instead, and Electron
+// 38.8.6 was probe-tested sending no Origin at all. All three arrivals are
+// handled.
 //
-// Why allowing "null" / "file://" is safe HERE, when it often is not:
+// Google Sites embeds are NOT served from sites.google.com: the pasted code
+// runs in a sandboxed iframe on a per-site subdomain of
+// atari-embeds.googleusercontent.com (verified Dec 11, 2026 against Google
+// Sites docs/community reports of the embed sandbox). That is a SUFFIX
+// family, so it cannot live in the exact-match set — see isAllowedOrigin()
+// below. It is deliberately the atari-embeds subdomain only, not all of
+// *.googleusercontent.com (which also hosts unrelated Drive/user content):
+// the narrower the family, the fewer stranger pages may ask. As with
+// "null", the token — not CORS — is the auth boundary, so a hostile page
+// on any allowed origin still gets 401/403 without Jeffery's owner token.
+const ALLOWED_ORIGINS = new Set([
+  "https://bt6wmsn7nh-lang.github.io", // Blox on GitHub Pages (also the launcher's online play)
+  "https://blox-topaz.vercel.app", //     Blox on Vercel, where this function lives
+  "https://sites.google.com", //          Google Sites parent page (the embed itself runs below)
+  "null", //                              downloaded copy from disk (opaque origin)
+  "file://", //                           same, in runtimes that spell it this way
+]);
+// Google Sites "Embed code" blocks execute on per-site subdomains of this
+// suffix, e.g. https://<site-id>.atari-embeds.googleusercontent.com
+const GOOGLE_SITES_EMBED_SUFFIX = ".atari-embeds.googleusercontent.com";
+
+function isAllowedOrigin(origin) {
+  if (typeof origin !== "string" || !origin) return false;
+  if (ALLOWED_ORIGINS.has(origin)) return true;
+  // Suffix family, https only, with a non-empty subdomain in front:
+  // "https://x.atari-embeds.googleusercontent.com" passes;
+  // "https://atari-embeds.googleusercontent.com" (no subdomain),
+  // "https://evil-atari-embeds.googleusercontent.com" (the suffix must
+  // start at a label boundary — the leading "." in the suffix enforces
+  // this) and "http://..." do not. Dots inside the subdomain are fine:
+  // any subdomain of atari-embeds is a Google Sites embed sandbox.
+  if (!origin.startsWith("https://")) return false;
+  const host = origin.slice("https://".length);
+  if (!host.endsWith(GOOGLE_SITES_EMBED_SUFFIX)) return false;
+  const label = host.slice(0, -GOOGLE_SITES_EMBED_SUFFIX.length);
+  return label.length > 0;
+}
+
+// Why allowing "null" / "file://" / the Google Sites embed family is safe
+// HERE, when it often is not:
 //   - CORS is not the auth boundary in this file; the Firebase ID token
 //     is. Every POST, from every origin including these, must carry a
 //     token whose RS256 signature verifies against Google's certificates
@@ -109,21 +161,16 @@ const OAUTH_SCOPE = "https://www.googleapis.com/auth/identitytoolkit";
 //   - The token travels in an Authorization header the page sets itself,
 //     never in a cookie, and no Access-Control-Allow-Credentials header
 //     is ever sent. So there is no ambient credential for a hostile
-//     "null"-origin page to ride on (no CSRF shape): without the token
-//     string itself, a request from anywhere is just an unauthenticated
-//     POST, exactly like curl.
-//   - The grant is still an exact-match reflection, never "*": named
-//     https origins that are not Blox keep getting no CORS grant and no
-//     service, which keeps other websites from using this endpoint as a
-//     free oracle from their visitors' browsers.
+//     page to ride on (no CSRF shape): without the token string itself,
+//     a request from anywhere is just an unauthenticated POST, exactly
+//     like curl.
+//   - The grant is still exact-match reflection (plus the one narrow
+//     atari-embeds suffix), never "*": named https origins that are not
+//     Blox keep getting no CORS grant and no service, which keeps other
+//     websites from using this endpoint as a free oracle from their
+//     visitors' browsers.
 // In short, this widens which pages may ASK; it changes nothing about
 // who is ANSWERED. That is decided below, by the verified owner token.
-const ALLOWED_ORIGINS = new Set([
-  "https://bt6wmsn7nh-lang.github.io", // Blox on GitHub Pages (also the launcher's online play)
-  "https://blox-topaz.vercel.app", //     Blox on Vercel, where this function lives
-  "null", //                              downloaded copy from disk (opaque origin)
-  "file://", //                           same, in runtimes that spell it this way
-]);
 const MAX_BODY_BYTES = 16 * 1024;
 const CLOCK_SKEW_SECONDS = 60;
 const FETCH_TIMEOUT_MS = 10000;
@@ -549,7 +596,7 @@ function createHandler(deps) {
 
   return async function handler(req, res) {
     const origin = req.headers && (req.headers.origin || req.headers.Origin);
-    const originAllowed = typeof origin === "string" && ALLOWED_ORIGINS.has(origin);
+    const originAllowed = isAllowedOrigin(origin);
     const send = (status, payload) => {
       res.statusCode = status;
       res.setHeader("Vary", "Origin");
@@ -617,6 +664,7 @@ module.exports._test = {
   createHandler,
   verifyIdTokenWithCerts,
   loadServiceAccount,
+  isAllowedOrigin,
   OWNER_UID,
   PROJECT_ID,
   OAUTH_SCOPE,
