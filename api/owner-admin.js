@@ -66,6 +66,16 @@
  *   - This endpoint only exists on the Vercel deployment. When Blox is
  *     opened from GitHub Pages the page still calls the Vercel URL
  *     (that is what the CORS allow-list below is for).
+ *   - The Blox Launcher / PC app can also play a DOWNLOADED copy of the
+ *     page from disk (Electron loadFile, a file:// page). Such a page has
+ *     no web origin to allow-list: Chromium gives file pages an opaque
+ *     origin, so the Origin header arrives as the literal string "null"
+ *     (some builds send "file://" instead; Electron 38.8.6 on Linux was
+ *     probe-tested Dec 11, 2026 sending no Origin header and no preflight
+ *     at all from loadFile, which this handler already accepted). Both
+ *     spellings are allow-listed below so the Admin Menu works from the
+ *     launcher however the runtime labels the page. See the comment on
+ *     ALLOWED_ORIGINS for why that does not weaken anything.
  *   - Deleting an account removes the Firebase *login*. Firestore game
  *     data stored under that uid may remain until it is cleaned up.
  *   - The rate limit is per warm serverless instance (in memory), so it
@@ -82,9 +92,37 @@ const TOKEN_URL = "https://oauth2.googleapis.com/token";
 const IDENTITY_BASE =
   "https://identitytoolkit.googleapis.com/v1/projects/" + PROJECT_ID + "/accounts";
 const OAUTH_SCOPE = "https://www.googleapis.com/auth/identitytoolkit";
+// CORS allow-list: the two Blox web origins, plus the two spellings of
+// "this page was opened from a local file" for the Blox Launcher / PC app
+// playing a downloaded copy (Electron loadFile). A file:// page has an
+// opaque origin, so Chromium sends Origin: null (the literal string);
+// some runtimes send Origin: file:// instead, and Electron 38.8.6 was
+// probe-tested sending no Origin at all. All three arrivals are handled.
+//
+// Why allowing "null" / "file://" is safe HERE, when it often is not:
+//   - CORS is not the auth boundary in this file; the Firebase ID token
+//     is. Every POST, from every origin including these, must carry a
+//     token whose RS256 signature verifies against Google's certificates
+//     and whose uid is exactly the owner. A stranger's page in a
+//     sandboxed iframe also has Origin "null" — and still gets 401/403,
+//     because it does not have Jeffery's owner token and cannot mint one.
+//   - The token travels in an Authorization header the page sets itself,
+//     never in a cookie, and no Access-Control-Allow-Credentials header
+//     is ever sent. So there is no ambient credential for a hostile
+//     "null"-origin page to ride on (no CSRF shape): without the token
+//     string itself, a request from anywhere is just an unauthenticated
+//     POST, exactly like curl.
+//   - The grant is still an exact-match reflection, never "*": named
+//     https origins that are not Blox keep getting no CORS grant and no
+//     service, which keeps other websites from using this endpoint as a
+//     free oracle from their visitors' browsers.
+// In short, this widens which pages may ASK; it changes nothing about
+// who is ANSWERED. That is decided below, by the verified owner token.
 const ALLOWED_ORIGINS = new Set([
-  "https://bt6wmsn7nh-lang.github.io",
-  "https://blox-topaz.vercel.app",
+  "https://bt6wmsn7nh-lang.github.io", // Blox on GitHub Pages (also the launcher's online play)
+  "https://blox-topaz.vercel.app", //     Blox on Vercel, where this function lives
+  "null", //                              downloaded copy from disk (opaque origin)
+  "file://", //                           same, in runtimes that spell it this way
 ]);
 const MAX_BODY_BYTES = 16 * 1024;
 const CLOCK_SKEW_SECONDS = 60;
@@ -528,9 +566,11 @@ function createHandler(deps) {
     };
 
     try {
-      // A browser origin that is not Blox gets no CORS grant and no service.
-      // (Requests with no Origin at all still have to present a verified
-      // owner token below — CORS is a browser rule, not the security here.)
+      // A named browser origin that is not Blox gets no CORS grant and no
+      // service. The local-file spellings ("null", "file://") and requests
+      // with no Origin at all pass this gate and then face the real one:
+      // a server-verified owner ID token below. CORS is a browser rule
+      // about who may ask, not the security here (see ALLOWED_ORIGINS).
       if (origin && !originAllowed) {
         throw new ApiError(403, "FORBIDDEN", "This endpoint only answers the Blox site.");
       }
