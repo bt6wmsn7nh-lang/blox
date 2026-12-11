@@ -1,0 +1,583 @@
+"use strict";
+
+/**
+ * Blox owner-admin backend — a single Vercel serverless function.
+ *
+ * What this is: the server side of the owner-only Admin Menu for Jeffery's
+ * own Blox platform (Firebase project "blox-b273c"). A web page can never
+ * safely hold a Firebase service-account key, so the three account actions
+ * that need admin rights (set a password, disable/enable, delete a login)
+ * happen here instead, on Vercel's server.
+ *
+ * How it stays safe:
+ *   1. The service-account key exists ONLY in the Vercel environment
+ *      variable BLOX_SERVICE_ACCOUNT_JSON. It is never in this file, never
+ *      sent to a browser, never logged, and never put in a response.
+ *   2. Every caller must send a real Firebase ID token. The token's RS256
+ *      signature is verified here against Google's published securetoken
+ *      certificates, and its expiry, audience and issuer are checked.
+ *      Nothing the browser merely *claims* (a uid in the body, a flag, a
+ *      header) is trusted for identity.
+ *   3. Exactly one uid — the Blox owner account — is authorized. A valid
+ *      token for any other Blox player gets 403.
+ *   4. The owner account itself cannot be deleted or disabled here, so a
+ *      misclick (or a stolen session) cannot lock Jeffery out of Blox.
+ *   5. Passwords are only ever *set*. Firebase stores one-way hashes; no
+ *      API, and nothing in this file, can read a password back. Hashes,
+ *      salts, tokens and the key are never returned or logged.
+ *
+ * Zero dependencies: Node's built-in crypto + the global fetch (Node 18+,
+ * which is what Vercel runs). No package.json change is needed; dropping
+ * this file at api/owner-admin.js in the Vercel project is enough.
+ *
+ * Google APIs used (least privilege):
+ *   - OAuth2 scope: https://www.googleapis.com/auth/identitytoolkit ONLY.
+ *     Google's Identity Platform REST reference lists that scope (or the
+ *     much broader cloud-platform) for projects.accounts:lookup, :update
+ *     and :delete, so cloud-platform is deliberately NOT requested.
+ *   - POST https://identitytoolkit.googleapis.com/v1/projects/blox-b273c/accounts:lookup
+ *         { localId: [uid] }                       -> { users: [...] }
+ *   - POST .../accounts:update
+ *         { localId, password, validSince }        (change password)
+ *         { localId, disableUser, validSince? }    (disable / enable)
+ *     "validSince" is documented as a string int64: "the minimum timestamp
+ *     in seconds for an ID token to be considered valid". Setting it to
+ *     now is how the Firebase Admin SDK implements revokeRefreshTokens(),
+ *     so it is sent in the SAME update as a password change or a disable:
+ *     old sessions stop being accepted instead of living on until their
+ *     refresh token happens to expire. One atomic call, rather than a
+ *     second call that could fail after the password already changed.
+ *   - POST .../accounts:delete { localId }
+ *
+ * Contract (the Admin Menu UI is built to exactly this):
+ *   POST JSON, header "Authorization: Bearer <Firebase ID token>"
+ *     { action: "changePassword", uid, password }
+ *     { action: "deleteAccount",  uid, confirm }  // confirm = the target's
+ *                                                  // email (any case, trimmed)
+ *                                                  // or the target's uid
+ *     { action: "setDisabled",    uid, disabled: true|false }
+ *   Success: 200 { ok: true, action, uid }
+ *   Failure:     { ok: false, error, message } with error one of
+ *     NOT_SET_UP 503 · UNAUTHORIZED 401 · FORBIDDEN 403 · VALIDATION 400 ·
+ *     CONFIRM_MISMATCH 400 · OWNER_PROTECTED 400 · NOT_FOUND 404 ·
+ *     METHOD 405 · RATE_LIMITED 429 · UPSTREAM 502
+ *
+ * Honest limits:
+ *   - This endpoint only exists on the Vercel deployment. When Blox is
+ *     opened from GitHub Pages the page still calls the Vercel URL
+ *     (that is what the CORS allow-list below is for).
+ *   - Deleting an account removes the Firebase *login*. Firestore game
+ *     data stored under that uid may remain until it is cleaned up.
+ *   - The rate limit is per warm serverless instance (in memory), so it
+ *     slows down hammering; it is not a distributed quota.
+ */
+
+const crypto = require("node:crypto");
+
+const PROJECT_ID = "blox-b273c";
+const OWNER_UID = "EXv0LjIOjJXGydYtXxMyJLDYda42";
+const CERTS_URL =
+  "https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com";
+const TOKEN_URL = "https://oauth2.googleapis.com/token";
+const IDENTITY_BASE =
+  "https://identitytoolkit.googleapis.com/v1/projects/" + PROJECT_ID + "/accounts";
+const OAUTH_SCOPE = "https://www.googleapis.com/auth/identitytoolkit";
+const ALLOWED_ORIGINS = new Set([
+  "https://bt6wmsn7nh-lang.github.io",
+  "https://blox-topaz.vercel.app",
+]);
+const MAX_BODY_BYTES = 16 * 1024;
+const CLOCK_SKEW_SECONDS = 60;
+const FETCH_TIMEOUT_MS = 10000;
+
+class ApiError extends Error {
+  constructor(status, code, message) {
+    super(message);
+    this.status = status;
+    this.code = code;
+  }
+}
+const notSetUp = () =>
+  new ApiError(
+    503,
+    "NOT_SET_UP",
+    "Owner admin backend is not set up yet. The BLOX_SERVICE_ACCOUNT_JSON " +
+      "environment variable is missing or invalid in Vercel. See OWNER-ADMIN-SETUP.md."
+  );
+const unauthorized = () =>
+  new ApiError(401, "UNAUTHORIZED", "Sign in again and retry. Your session could not be verified.");
+const validation = (message) => new ApiError(400, "VALIDATION", message);
+const upstream = () =>
+  new ApiError(502, "UPSTREAM", "Google's account service did not complete that. Nothing was changed by this request; try again in a minute.");
+
+/* ------------------------------------------------------------------ */
+/* small helpers                                                       */
+/* ------------------------------------------------------------------ */
+
+function base64urlJson(value) {
+  return Buffer.from(JSON.stringify(value), "utf8").toString("base64url");
+}
+
+function decodeJsonSegment(segment) {
+  // Throws on anything malformed; callers turn that into 401.
+  const parsed = JSON.parse(Buffer.from(segment, "base64url").toString("utf8"));
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error("bad segment");
+  return parsed;
+}
+
+function publicKeyFromPem(pem) {
+  if (typeof pem !== "string") throw new Error("bad key");
+  if (pem.includes("BEGIN CERTIFICATE")) {
+    return new crypto.X509Certificate(pem).publicKey;
+  }
+  return crypto.createPublicKey(pem); // plain public-key PEM (also used by tests)
+}
+
+async function fetchWithTimeout(fetchImpl, url, options) {
+  const opts = Object.assign({}, options || {});
+  if (typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function") {
+    opts.signal = AbortSignal.timeout(FETCH_TIMEOUT_MS);
+  }
+  return fetchImpl(url, opts);
+}
+
+async function readJsonResponse(response) {
+  try {
+    return await response.json();
+  } catch (_) {
+    return null;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* service account (environment only)                                  */
+/* ------------------------------------------------------------------ */
+
+function loadServiceAccount(env) {
+  const raw = env && env.BLOX_SERVICE_ACCOUNT_JSON;
+  if (typeof raw !== "string" || !raw.trim()) throw notSetUp();
+  let parsed;
+  try {
+    parsed = JSON.parse(raw);
+  } catch (_) {
+    throw notSetUp();
+  }
+  if (!parsed || typeof parsed !== "object") throw notSetUp();
+  // Refuse a key for some other project rather than silently acting on it.
+  if (parsed.project_id && parsed.project_id !== PROJECT_ID) throw notSetUp();
+  if (parsed.type && parsed.type !== "service_account") throw notSetUp();
+  const clientEmail = parsed.client_email;
+  let privateKey = parsed.private_key;
+  if (typeof clientEmail !== "string" || !clientEmail.includes("@")) throw notSetUp();
+  if (typeof privateKey !== "string" || !privateKey.includes("PRIVATE KEY")) throw notSetUp();
+  // Vercel env values are sometimes pasted with the newlines double-escaped.
+  privateKey = privateKey.replace(/\\n/g, "\n");
+  try {
+    crypto.createPrivateKey(privateKey); // fail here as NOT_SET_UP, not later as 502
+  } catch (_) {
+    throw notSetUp();
+  }
+  return {
+    clientEmail,
+    privateKey,
+    privateKeyId: typeof parsed.private_key_id === "string" ? parsed.private_key_id : undefined,
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Firebase ID token verification                                      */
+/* ------------------------------------------------------------------ */
+
+function verifyIdTokenWithCerts(token, certsByKid, nowMs) {
+  if (typeof token !== "string" || token.length > 8192) throw unauthorized();
+  const parts = token.split(".");
+  if (parts.length !== 3 || parts.some((p) => !p)) throw unauthorized();
+
+  let header, payload;
+  try {
+    header = decodeJsonSegment(parts[0]);
+    payload = decodeJsonSegment(parts[1]);
+  } catch (_) {
+    throw unauthorized();
+  }
+  if (header.alg !== "RS256" || typeof header.kid !== "string" || !header.kid) throw unauthorized();
+  const pem = certsByKid && certsByKid[header.kid];
+  if (!pem) throw unauthorized();
+
+  let signatureOk = false;
+  try {
+    signatureOk = crypto.verify(
+      "RSA-SHA256",
+      Buffer.from(parts[0] + "." + parts[1], "utf8"),
+      publicKeyFromPem(pem),
+      Buffer.from(parts[2], "base64url")
+    );
+  } catch (_) {
+    signatureOk = false;
+  }
+  if (!signatureOk) throw unauthorized();
+
+  const now = Math.floor(nowMs / 1000);
+  if (payload.aud !== PROJECT_ID) throw unauthorized();
+  if (payload.iss !== "https://securetoken.google.com/" + PROJECT_ID) throw unauthorized();
+  if (typeof payload.sub !== "string" || !payload.sub || payload.sub.length > 128) throw unauthorized();
+  if (payload.user_id !== undefined && payload.user_id !== payload.sub) throw unauthorized();
+  if (typeof payload.exp !== "number" || payload.exp <= now - CLOCK_SKEW_SECONDS) throw unauthorized();
+  if (typeof payload.iat !== "number" || payload.iat > now + CLOCK_SKEW_SECONDS) throw unauthorized();
+  if (payload.auth_time !== undefined &&
+      (typeof payload.auth_time !== "number" || payload.auth_time > now + CLOCK_SKEW_SECONDS)) {
+    throw unauthorized();
+  }
+  return payload.sub;
+}
+
+/* ------------------------------------------------------------------ */
+/* handler factory (fetch / env / clock injectable for tests)          */
+/* ------------------------------------------------------------------ */
+
+function createHandler(deps) {
+  deps = deps || {};
+  const fetchImpl = deps.fetch || ((url, opts) => fetch(url, opts));
+  const env = deps.env || process.env;
+  const now = deps.now || (() => Date.now());
+  const rateLimitMax = deps.rateLimitMax || 30;
+  const rateLimitWindowMs = deps.rateLimitWindowMs || 60 * 1000;
+
+  // Per-instance caches. `deps.certificates` (a kid -> PEM map) is a test
+  // seam only; production always fetches Google's published certificates.
+  let certCache = deps.certificates ? { certs: deps.certificates, expiresAt: Infinity } : null;
+  let accessTokenCache = null; // { token, expiresAt, fingerprint }
+  const rateBuckets = new Map(); // key -> [timestamps]
+
+  async function getCertificates(forceRefresh) {
+    if (!forceRefresh && certCache && certCache.expiresAt > now()) return certCache.certs;
+    let response;
+    try {
+      response = await fetchWithTimeout(fetchImpl, CERTS_URL, { method: "GET" });
+    } catch (_) {
+      if (certCache) return certCache.certs; // stale Google certs beat no certs
+      throw upstream();
+    }
+    if (!response.ok) {
+      if (certCache) return certCache.certs;
+      throw upstream();
+    }
+    const certs = await readJsonResponse(response);
+    if (!certs || typeof certs !== "object" || !Object.keys(certs).length) throw upstream();
+    let maxAge = 3600;
+    try {
+      const header =
+        response.headers && typeof response.headers.get === "function"
+          ? response.headers.get("cache-control") || ""
+          : "";
+      const match = /max-age=(\d+)/.exec(header);
+      if (match) maxAge = Number(match[1]);
+    } catch (_) { /* keep the default */ }
+    maxAge = Math.min(Math.max(maxAge, 60), 24 * 3600);
+    certCache = { certs, expiresAt: now() + maxAge * 1000 };
+    return certs;
+  }
+
+  async function verifyCaller(req) {
+    const header = req.headers && (req.headers.authorization || req.headers.Authorization);
+    const match = typeof header === "string" && /^Bearer\s+(\S+)$/i.exec(header.trim());
+    if (!match) throw unauthorized();
+    const token = match[1];
+    let certs = await getCertificates(false);
+    try {
+      return verifyIdTokenWithCerts(token, certs, now());
+    } catch (err) {
+      // Google rotates signing keys. If the kid is simply unknown to a
+      // cached set, refresh once before giving up — but never refresh on
+      // a bad signature for a kid we do know.
+      if (!(err instanceof ApiError) || err.code !== "UNAUTHORIZED" || deps.certificates) throw err;
+      let kid = null;
+      try { kid = decodeJsonSegment(token.split(".")[0]).kid; } catch (_) { kid = null; }
+      if (!kid || certs[kid]) throw err;
+      certs = await getCertificates(true);
+      return verifyIdTokenWithCerts(token, certs, now());
+    }
+  }
+
+  async function getAccessToken(serviceAccount) {
+    const fingerprint = crypto
+      .createHash("sha256")
+      .update(serviceAccount.clientEmail + "\n" + serviceAccount.privateKey)
+      .digest("hex");
+    if (
+      accessTokenCache &&
+      accessTokenCache.fingerprint === fingerprint &&
+      accessTokenCache.expiresAt > now() + 60 * 1000
+    ) {
+      return accessTokenCache.token;
+    }
+    const issuedAt = Math.floor(now() / 1000);
+    const header = { alg: "RS256", typ: "JWT" };
+    if (serviceAccount.privateKeyId) header.kid = serviceAccount.privateKeyId;
+    const claims = {
+      iss: serviceAccount.clientEmail,
+      sub: serviceAccount.clientEmail,
+      aud: TOKEN_URL,
+      scope: OAUTH_SCOPE,
+      iat: issuedAt,
+      exp: issuedAt + 3600,
+    };
+    const unsigned = base64urlJson(header) + "." + base64urlJson(claims);
+    let assertion;
+    try {
+      const signature = crypto.sign("RSA-SHA256", Buffer.from(unsigned, "utf8"), serviceAccount.privateKey);
+      assertion = unsigned + "." + signature.toString("base64url");
+    } catch (_) {
+      throw notSetUp();
+    }
+    let response;
+    try {
+      response = await fetchWithTimeout(fetchImpl, TOKEN_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({
+          grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
+          assertion,
+        }).toString(),
+      });
+    } catch (_) {
+      throw upstream();
+    }
+    const data = await readJsonResponse(response);
+    if (!response.ok || !data || typeof data.access_token !== "string") {
+      // A rejected key (deleted, wrong project, API not enabled) lands here.
+      // Say so plainly without echoing Google's response, which is not ours
+      // to forward and helps nobody in the Admin Menu.
+      throw new ApiError(
+        503,
+        "NOT_SET_UP",
+        "Google did not accept the service-account key in Vercel. It may have been " +
+          "deleted or replaced. Make a fresh key and update BLOX_SERVICE_ACCOUNT_JSON " +
+          "(see OWNER-ADMIN-SETUP.md)."
+      );
+    }
+    const ttlSeconds = typeof data.expires_in === "number" && data.expires_in > 0 ? data.expires_in : 3600;
+    accessTokenCache = { token: data.access_token, expiresAt: now() + ttlSeconds * 1000, fingerprint };
+    return data.access_token;
+  }
+
+  async function identityCall(accessToken, verb, body) {
+    let response;
+    try {
+      response = await fetchWithTimeout(fetchImpl, IDENTITY_BASE + ":" + verb, {
+        method: "POST",
+        headers: {
+          Authorization: "Bearer " + accessToken,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(body),
+      });
+    } catch (_) {
+      throw upstream();
+    }
+    const data = await readJsonResponse(response);
+    if (response.ok) return data || {};
+    // Map only the two upstream codes the owner can act on. The upstream
+    // body itself is never forwarded or logged.
+    const code =
+      data && data.error && typeof data.error.message === "string" ? data.error.message : "";
+    if (code.includes("USER_NOT_FOUND") || code.includes("EMAIL_NOT_FOUND")) {
+      throw new ApiError(404, "NOT_FOUND", "That Blox account does not exist any more.");
+    }
+    if (code.includes("WEAK_PASSWORD") || code.includes("INVALID_PASSWORD")) {
+      throw validation("Google rejected that password. Use at least 6 characters.");
+    }
+    throw upstream();
+  }
+
+  function checkRateLimit(key) {
+    const at = now();
+    const recent = (rateBuckets.get(key) || []).filter((t) => at - t < rateLimitWindowMs);
+    if (recent.length >= rateLimitMax) {
+      rateBuckets.set(key, recent);
+      throw new ApiError(429, "RATE_LIMITED", "Too many admin requests in a minute. Wait a moment and try again.");
+    }
+    recent.push(at);
+    rateBuckets.set(key, recent);
+    if (rateBuckets.size > 1000) { // keep a warm instance from growing forever
+      for (const [k, v] of rateBuckets) {
+        if (!v.some((t) => at - t < rateLimitWindowMs)) rateBuckets.delete(k);
+      }
+    }
+  }
+
+  async function readBody(req) {
+    const declared = Number(req.headers && req.headers["content-length"]);
+    if (Number.isFinite(declared) && declared > MAX_BODY_BYTES) throw validation("Request is too large.");
+    let body = req.body;
+    if (body === undefined || body === null) {
+      // Raw stream (Vercel usually pre-parses JSON, but do not rely on it).
+      if (typeof req.on !== "function") throw validation("Send a JSON request body.");
+      const chunks = [];
+      let size = 0;
+      for await (const chunk of req) {
+        size += chunk.length;
+        if (size > MAX_BODY_BYTES) throw validation("Request is too large.");
+        chunks.push(chunk);
+      }
+      body = Buffer.concat(chunks).toString("utf8");
+    }
+    if (Buffer.isBuffer(body)) body = body.toString("utf8");
+    if (typeof body === "string") {
+      if (Buffer.byteLength(body, "utf8") > MAX_BODY_BYTES) throw validation("Request is too large.");
+      try {
+        body = JSON.parse(body);
+      } catch (_) {
+        throw validation("Send a JSON request body.");
+      }
+    }
+    if (!body || typeof body !== "object" || Array.isArray(body)) throw validation("Send a JSON request body.");
+    if (JSON.stringify(body).length > MAX_BODY_BYTES) throw validation("Request is too large.");
+    return body;
+  }
+
+  function validateRequest(body) {
+    const action = body.action;
+    if (action !== "changePassword" && action !== "deleteAccount" && action !== "setDisabled") {
+      throw validation("Unknown action. Use changePassword, deleteAccount, or setDisabled.");
+    }
+    const uid = body.uid;
+    if (typeof uid !== "string" || !/^[A-Za-z0-9_-]{1,128}$/.test(uid)) {
+      throw validation("That account id does not look like a Blox account id.");
+    }
+    if (action === "changePassword") {
+      if (typeof body.password !== "string" || body.password.length < 6 || body.password.length > 128) {
+        throw validation("The new password must be 6 to 128 characters.");
+      }
+      // Changing the owner's OWN password is allowed on purpose: the token
+      // has been verified as the owner, and locking Jeffery out of fixing
+      // his own account would be the worse failure.
+      return { action, uid, password: body.password };
+    }
+    if (uid === OWNER_UID) {
+      throw new ApiError(
+        400,
+        "OWNER_PROTECTED",
+        "The owner account cannot be deleted or disabled from the Admin Menu. " +
+          "That guard is there so a misclick can never lock you out of Blox."
+      );
+    }
+    if (action === "setDisabled") {
+      if (typeof body.disabled !== "boolean") throw validation("Say whether the account should be disabled (true or false).");
+      return { action, uid, disabled: body.disabled };
+    }
+    if (typeof body.confirm !== "string" || !body.confirm.trim()) {
+      throw validation("Type the account's email (or its account id) to confirm the delete.");
+    }
+    return { action, uid, confirm: body.confirm.trim() };
+  }
+
+  async function perform(serviceAccount, request) {
+    const accessToken = await getAccessToken(serviceAccount);
+    // Look the target up first, every time: a clean NOT_FOUND instead of a
+    // confusing upstream error, and the real email to check a delete
+    // confirmation against (never an email supplied by the browser).
+    const found = await identityCall(accessToken, "lookup", { localId: [request.uid] });
+    const users = Array.isArray(found.users) ? found.users : [];
+    const target = users.find((u) => u && u.localId === request.uid);
+    if (!target) throw new ApiError(404, "NOT_FOUND", "That Blox account does not exist any more.");
+
+    const validSince = String(Math.floor(now() / 1000));
+    if (request.action === "changePassword") {
+      await identityCall(accessToken, "update", {
+        localId: request.uid,
+        password: request.password,
+        validSince, // revokes existing sessions / refresh tokens
+      });
+    } else if (request.action === "setDisabled") {
+      const update = { localId: request.uid, disableUser: request.disabled };
+      if (request.disabled) update.validSince = validSince; // kick live sessions too
+      await identityCall(accessToken, "update", update);
+    } else {
+      const email = typeof target.email === "string" ? target.email.trim() : "";
+      const matchesEmail = email && request.confirm.toLowerCase() === email.toLowerCase();
+      const matchesUid = request.confirm === request.uid;
+      if (!matchesEmail && !matchesUid) {
+        throw new ApiError(
+          400,
+          "CONFIRM_MISMATCH",
+          "That confirmation does not match this account's email or account id, so nothing was deleted."
+        );
+      }
+      await identityCall(accessToken, "delete", { localId: request.uid });
+    }
+    return { ok: true, action: request.action, uid: request.uid };
+  }
+
+  return async function handler(req, res) {
+    const origin = req.headers && (req.headers.origin || req.headers.Origin);
+    const originAllowed = typeof origin === "string" && ALLOWED_ORIGINS.has(origin);
+    const send = (status, payload) => {
+      res.statusCode = status;
+      res.setHeader("Vary", "Origin");
+      res.setHeader("Cache-Control", "no-store");
+      if (originAllowed) {
+        res.setHeader("Access-Control-Allow-Origin", origin);
+        res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
+        res.setHeader("Access-Control-Allow-Headers", "Authorization, Content-Type");
+        res.setHeader("Access-Control-Max-Age", "86400");
+      }
+      if (payload === null) return res.end();
+      res.setHeader("Content-Type", "application/json; charset=utf-8");
+      return res.end(JSON.stringify(payload));
+    };
+
+    try {
+      // A browser origin that is not Blox gets no CORS grant and no service.
+      // (Requests with no Origin at all still have to present a verified
+      // owner token below — CORS is a browser rule, not the security here.)
+      if (origin && !originAllowed) {
+        throw new ApiError(403, "FORBIDDEN", "This endpoint only answers the Blox site.");
+      }
+      if (req.method === "OPTIONS") return send(204, null);
+      if (req.method !== "POST") {
+        res.setHeader("Allow", "POST, OPTIONS");
+        throw new ApiError(405, "METHOD", "Owner admin only accepts POST requests.");
+      }
+
+      const forwarded = req.headers && req.headers["x-forwarded-for"];
+      const ip =
+        (typeof forwarded === "string" && forwarded.split(",")[0].trim()) ||
+        (req.socket && req.socket.remoteAddress) ||
+        "unknown";
+      checkRateLimit("ip:" + ip);
+
+      // Setup state first, so Jeffery gets "not set up yet" instead of a
+      // mystery sign-in error while he is following the setup guide. This
+      // reveals only that a variable is absent — no key, no account data.
+      const serviceAccount = loadServiceAccount(env);
+
+      const callerUid = await verifyCaller(req);
+      checkRateLimit("uid:" + callerUid);
+      if (callerUid !== OWNER_UID) {
+        throw new ApiError(403, "FORBIDDEN", "Only the Blox owner account can use owner admin.");
+      }
+
+      const request = validateRequest(await readBody(req));
+      return send(200, await perform(serviceAccount, request));
+    } catch (err) {
+      if (err instanceof ApiError) {
+        return send(err.status, { ok: false, error: err.code, message: err.message });
+      }
+      // Deliberately no logging of the error object, body, headers or token:
+      // an unexpected failure must not become a place secrets leak into logs.
+      return send(502, { ok: false, error: "UPSTREAM", message: upstream().message });
+    }
+  };
+}
+
+module.exports = createHandler();
+// Test seam; Vercel only calls the exported handler function itself.
+module.exports._test = {
+  createHandler,
+  verifyIdTokenWithCerts,
+  loadServiceAccount,
+  OWNER_UID,
+  PROJECT_ID,
+  OAUTH_SCOPE,
+};
