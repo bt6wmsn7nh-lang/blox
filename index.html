@@ -2177,6 +2177,68 @@
         #totpGate111{ backdrop-filter:none; -webkit-backdrop-filter:none; }
       }
       /* ================= end V1.11 account security ================= */
+      /* ================= V1.12 organized Settings sidebar =================
+         Desktop: sticky-feeling left sidebar (its own scroll column) +
+         scrolling right panel inside a wider modal. Phone: the sidebar
+         collapses to a wrapping pill row on top (never clipped, no hidden
+         scrollbar). Colours read the .107 tokens, so light + dark both work. */
+      #settingsModal .settings-card112{ width:min(920px,100%); height:min(780px,92dvh);
+        padding:0; overflow:hidden; display:flex; flex-direction:column; text-align:left; }
+      .set-head112{ flex:none; padding:1rem 3.4rem .75rem 1.25rem; border-bottom:1px solid var(--line); }
+      .set-head112 h3{ margin:0; }
+      .set-layout112{ flex:1; min-height:0; display:grid; grid-template-columns:212px minmax(0,1fr); }
+      .set-side112{ border-right:1px solid var(--line); background:var(--bg2);
+        padding:.9rem .7rem 1rem; overflow-y:auto; min-height:0; }
+      .set-sr112{ position:absolute; width:1px; height:1px; overflow:hidden;
+        clip:rect(0 0 0 0); white-space:nowrap; }
+      .set-search112{ margin-bottom:.35rem; }
+      .set-search112 input{ width:100%; box-sizing:border-box; border-radius:999px;
+        border:1.5px solid var(--line); background:var(--surface); color:var(--ink);
+        padding:.55rem .85rem; min-height:2.6rem; font:inherit; }
+      .set-search112 input:focus{ border-color:var(--accent); outline:none;
+        box-shadow:0 0 0 3px var(--tint-strong); }
+      .set-search-msg112{ margin:.15rem .2rem .5rem; font-size:.82rem; color:var(--muted);
+        line-height:1.4; min-height:1.1em; }
+      .set-nav112{ display:flex; flex-direction:column; gap:.3rem; }
+      .set-nav112 button{ display:flex; align-items:center; gap:.55rem; width:100%;
+        text-align:left; border:1.5px solid transparent; background:transparent;
+        color:var(--ink); font:inherit; font-weight:700; font-size:.95rem;
+        padding:.55rem .7rem; border-radius:12px; min-height:2.7rem; cursor:pointer;
+        transition:background var(--dur107, .15s), color var(--dur107, .15s), box-shadow var(--dur107, .15s); }
+      .set-nav112 button:hover{ background:var(--tint); }
+      .set-nav112 button.active{ background:var(--grad-accent); color:#fff; box-shadow:var(--glow-soft); }
+      .set-nav112 button.set-nav-hit112:not(.active){ border-color:var(--accent); background:var(--tint); }
+      .set-nav-ico112{ flex:none; font-size:1.05rem; line-height:1; }
+      .set-panel112{ overflow-y:auto; min-height:0; min-width:0;
+        padding:.35rem 1.3rem 1.4rem; -webkit-overflow-scrolling:touch; }
+      .set-sec-title112{ font-size:1.15rem; font-weight:var(--fw-heading);
+        margin:.85rem 0 .2rem; }
+      .set-sec112 > .cr-label:first-of-type{ margin-top:.55rem; }
+      .set-danger112{ margin-top:1.4rem; border:1.5px solid rgba(229,72,77,.5);
+        background:rgba(229,72,77,.07); border-radius:var(--radius-md); padding:.2rem 1rem 1.1rem; }
+      .set-danger112 .cr-label{ color:var(--red); }
+      .set-hit112{ outline:2px solid var(--accent); outline-offset:2px;
+        border-radius:8px; background:var(--tint); }
+      #passkeyBox73 h3, #purchaseHistBox78 h3{ font-weight:var(--fw-strong);
+        font-size:var(--fs-small); color:var(--muted); margin:.95rem 0 .45rem; }
+      #passkeyBox73 button{ margin:.25rem .4rem .25rem 0; padding:.5rem .9rem;
+        border-radius:10px; border:1.5px solid var(--line); background:var(--surface2);
+        color:var(--ink); font:inherit; font-weight:700; cursor:pointer; }
+      .set-about-links112{ display:flex; gap:.5rem; flex-wrap:wrap; margin:.6rem 0; }
+      @media (max-width:700px){
+        #settingsModal .settings-card112{ height:min(94dvh, 780px); }
+        .set-head112{ padding:.85rem 3.2rem .6rem 1rem; }
+        .set-layout112{ grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(0,1fr); }
+        .set-side112{ border-right:0; border-bottom:1px solid var(--line);
+          padding:.7rem .8rem .75rem; overflow:visible; }
+        .set-nav112{ flex-direction:row; flex-wrap:wrap; gap:.4rem; }
+        .set-nav112 button{ width:auto; flex:0 1 auto; border-radius:999px;
+          border-color:var(--line); background:var(--surface);
+          padding:.45rem .8rem; min-height:2.5rem; font-size:.9rem; }
+        .set-nav112 button.active{ border-color:transparent; }
+        .set-panel112{ padding:.3rem 1rem 1.2rem; }
+      }
+      /* ================= end V1.12 Settings sidebar ================= */
     </style>
   </head>
   <body>
@@ -2268,7 +2330,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">V1.11</p> <!-- V1.11 -->
+          <p class="auth-note blox-version" style="margin-top:.6rem">V1.12</p> <!-- V1.12 -->
         </div>
       </div>
     </section>
@@ -3306,7 +3368,7 @@
       <div id="notifyHost70"></div>
     </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">V1.11</span></footer> <!-- V1.11 -->
+      <footer class="site-footer"><span class="blox-version">V1.12</span></footer> <!-- V1.12 -->
     </div>
 
     <!-- .85 W1: maintenance lock overlay — full-viewport, OUTSIDE #appShell (the shell is hidden for editor/play views, so an in-shell overlay would vanish in a game). Big centered panel taking most of the screen. Covers the top bar, side nav and every view; pointer-events on, so it blocks ALL clicks underneath. Shown/hidden by renderStatusBanners(); never shown to the owner or on the auth view. No `hidden` attribute here on purpose: the CSS defaults it to display:none and JS toggles style.display (see E1). -->
@@ -4858,10 +4920,38 @@
       </div>
     </div>
 
-    <div class="bot-modal" id="settingsModal" hidden>
-      <div class="bot-card creator-card">
+    <!-- V1.12: Settings organized into a sidebar — Account / Security /
+         Recovery / Appearance / Gameplay / Privacy / Notifications / Data /
+         About. Every pre-V1.12 control moved here intact (same ids, same
+         handlers); the V1.11 security blocks that used to share #secBox111
+         are now .sec111-part112 wrappers in Account, Security and Recovery,
+         hidden for guests together by syncSecurity111(). -->
+    <div class="bot-modal" id="settingsModal" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle112">
+      <div class="bot-card creator-card settings-card112">
         <button class="btn sm bot-close" id="settingsClose" type="button" aria-label="Close settings">✕</button>
-        <h3 style="margin-top:0;text-align:left">⚙️ Settings</h3>
+        <div class="set-head112"><h3 id="settingsTitle112">⚙️ Settings</h3></div>
+        <div class="set-layout112">
+          <div class="set-side112">
+            <div class="set-search112">
+              <label class="set-sr112" for="setSearch112">Search settings</label>
+              <input id="setSearch112" type="search" placeholder="🔎 Search settings…" autocomplete="off" />
+            </div>
+            <p class="set-search-msg112" id="setSearchMsg112" aria-live="polite"></p>
+            <nav class="set-nav112" id="setNav112" role="tablist" aria-label="Settings sections">
+            <button type="button" role="tab" id="setNav-account112" data-setsec112="account" aria-controls="setPanel-account112" aria-selected="true" class="active"><span class="set-nav-ico112" aria-hidden="true">👤</span>Account</button>
+            <button type="button" role="tab" id="setNav-security112" data-setsec112="security" aria-controls="setPanel-security112" aria-selected="false"><span class="set-nav-ico112" aria-hidden="true">🔐</span>Security</button>
+            <button type="button" role="tab" id="setNav-recovery112" data-setsec112="recovery" aria-controls="setPanel-recovery112" aria-selected="false"><span class="set-nav-ico112" aria-hidden="true">🛟</span>Recovery</button>
+            <button type="button" role="tab" id="setNav-appearance112" data-setsec112="appearance" aria-controls="setPanel-appearance112" aria-selected="false"><span class="set-nav-ico112" aria-hidden="true">🎨</span>Appearance</button>
+            <button type="button" role="tab" id="setNav-gameplay112" data-setsec112="gameplay" aria-controls="setPanel-gameplay112" aria-selected="false"><span class="set-nav-ico112" aria-hidden="true">🎮</span>Gameplay</button>
+            <button type="button" role="tab" id="setNav-privacy112" data-setsec112="privacy" aria-controls="setPanel-privacy112" aria-selected="false"><span class="set-nav-ico112" aria-hidden="true">🔒</span>Privacy</button>
+            <button type="button" role="tab" id="setNav-notifications112" data-setsec112="notifications" aria-controls="setPanel-notifications112" aria-selected="false"><span class="set-nav-ico112" aria-hidden="true">🔔</span>Notifications</button>
+            <button type="button" role="tab" id="setNav-data112" data-setsec112="data" aria-controls="setPanel-data112" aria-selected="false"><span class="set-nav-ico112" aria-hidden="true">💾</span>Data</button>
+            <button type="button" role="tab" id="setNav-about112" data-setsec112="about" aria-controls="setPanel-about112" aria-selected="false"><span class="set-nav-ico112" aria-hidden="true">ℹ️</span>About</button>
+            </nav>
+          </div>
+          <div class="set-panel112" id="setPanelScroll112">
+          <section class="set-sec112" id="setPanel-account112" role="tabpanel" aria-labelledby="setNav-account112" data-setpanel112="account">
+            <h4 class="set-sec-title112">👤 Account</h4>
         <div class="cr-label">👤 Profile</div>
         <p style="text-align:left">Signed in as <b id="setName">—</b>. Change your username on your Profile page, and your avatar colors on the Avatar page.</p>
         <div class="field" style="margin-bottom:.6rem">
@@ -4874,28 +4964,7 @@
           <button class="btn sm" id="btnGoProfile" type="button">👤 My profile (change username)</button>
           <button class="btn sm" id="btnGoAvatar" type="button">🎨 Avatar colors</button>
         </div>
-        <div class="cr-label">🔑 Password</div>
-        <p style="text-align:left">Change your password — we'll email a reset link to <b id="setEmail">your account email</b>. Set your new password on that page, then come back and log in with it.</p>
-        <p class="auth-err" id="setMsg" style="text-align:left"></p>
-        <div style="display:flex;gap:.5rem;flex-wrap:wrap">
-          <button class="btn btn-blue sm" id="btnChangePass" type="button">Email me a password reset link</button>
-        </div>
-        <div id="secAnswerRow111" hidden>
-          <div class="field" style="margin-bottom:.6rem;margin-top:.6rem"><label for="setSecAnswer111">Security answer — needed because you saved recovery details</label><input id="setSecAnswer111" type="text" maxlength="140" autocomplete="off" placeholder="Your security answer" style="width:100%;box-sizing:border-box;border-radius:10px;border:1.5px solid var(--line);background:var(--panel-2);color:var(--ink);padding:.6rem" /></div>
-        </div>
-        <div id="secBox111">
-        <div class="cr-label">🛡️ Account security — recovery details</div>
-        <p style="text-align:left">Save the details only you would know. <b>What you put here is what you'll need to recover your account</b> — if you ever get locked out, recovery checks your first + last name and your security answer before it helps. These stay private (never on your public profile), and your answer is stored scrambled, so nobody can read it back.</p>
-        <p class="prof-note" id="recDetStatus111" style="text-align:left">Checking your saved recovery details…</p>
-        <div class="sec111-grid">
-          <div class="field"><label for="setFirst111">First name</label><input id="setFirst111" type="text" maxlength="60" autocomplete="given-name" placeholder="Your first name" class="sec111-input" /></div>
-          <div class="field"><label for="setLast111">Last name</label><input id="setLast111" type="text" maxlength="60" autocomplete="family-name" placeholder="Your last name" class="sec111-input" /></div>
-        </div>
-        <div class="field" style="margin-bottom:.6rem"><label for="setRecEmail111">Recovery email</label><input id="setRecEmail111" type="email" maxlength="254" placeholder="another email you can actually open" class="sec111-input" /></div>
-        <div class="field" style="margin-bottom:.6rem"><label for="setSecQ111">Security question</label><input id="setSecQ111" type="text" maxlength="140" placeholder="e.g. What was my first pet's name?" class="sec111-input" /></div>
-        <div class="field" style="margin-bottom:.6rem"><label for="setSecA111">Security answer</label><input id="setSecA111" type="text" maxlength="140" autocomplete="off" placeholder="Your answer (only you would know it)" class="sec111-input" /></div>
-        <p class="auth-err" id="recDetMsg111" style="text-align:left"></p>
-        <div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn btn-blue sm" id="btnSaveRecovery111" type="button">Save recovery details</button></div>
+        <div class="sec111-part112">
         <div class="cr-label">🏷️ Display name</div>
         <p class="prof-note" id="dispStatus111" style="text-align:left"></p>
         <div class="field" style="margin-bottom:.6rem"><label for="setDispName111">New display name (username)</label><input id="setDispName111" type="text" maxlength="16" placeholder="New username" class="sec111-input" /></div>
@@ -4907,6 +4976,30 @@
         <div class="field" style="margin-bottom:.6rem"><label for="setEmailPass111">Your current password (Google accounts: leave blank)</label><input id="setEmailPass111" type="password" maxlength="128" autocomplete="current-password" placeholder="Your password" class="sec111-input" /></div>
         <p class="auth-err" id="emailMsg111" style="text-align:left"></p>
         <div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn btn-blue sm" id="btnChangeEmail111" type="button">Change account email</button></div>
+        </div>
+        <div class="set-danger112">
+        <div class="cr-label">⚠️ Danger zone — deactivate or delete</div>
+        <p style="text-align:left"><b>Deactivate</b> hides your account — you disappear from search, friends lists and leaderboards, and you can't play or chat — but nothing is deleted, and signing back in lets you reactivate and pick up right where you left off. <b>Delete</b> is permanent: your profile, Coins, wardrobe, friends, chats, published games and created items are all removed for good.</p>
+        <p class="auth-err" id="acctMsg" style="text-align:left"></p>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+          <button class="btn sm" id="btnDeactivate" type="button">Deactivate account</button>
+          <button class="btn btn-red sm" id="btnDeleteAccount" type="button">Delete account</button>
+        </div>
+        </div>
+          </section>
+          <section class="set-sec112" id="setPanel-security112" role="tabpanel" aria-labelledby="setNav-security112" data-setpanel112="security" hidden>
+            <h4 class="set-sec-title112">🔐 Security</h4>
+        <div class="cr-label">🔑 Password</div>
+        <p style="text-align:left">Change your password — we'll email a reset link to <b id="setEmail">your account email</b>. Set your new password on that page, then come back and log in with it.</p>
+        <p class="auth-err" id="setMsg" style="text-align:left"></p>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+          <button class="btn btn-blue sm" id="btnChangePass" type="button">Email me a password reset link</button>
+        </div>
+        <div id="secAnswerRow111" hidden>
+          <div class="field" style="margin-bottom:.6rem;margin-top:.6rem"><label for="setSecAnswer111">Security answer — needed because you saved recovery details</label><input id="setSecAnswer111" type="text" maxlength="140" autocomplete="off" placeholder="Your security answer" style="width:100%;box-sizing:border-box;border-radius:10px;border:1.5px solid var(--line);background:var(--panel-2);color:var(--ink);padding:.6rem" /></div>
+        </div>
+        <div id="setPasskeySlot112"></div>
+        <div class="sec111-part112">
         <div class="cr-label">🔐 Two-factor authentication (2FA)</div>
         <p style="text-align:left">Add an authenticator app code on top of your password: after you sign in, Blox asks for the 6-digit code before letting you in. <b>Honest limit:</b> this is an extra code check inside Blox (app-level), not Firebase/Google MFA — it protects you inside Blox and the launcher, and a recovery code can stand in if you lose your phone.</p>
         <p class="prof-note" id="totpStatus111" style="text-align:left">Checking your 2FA status…</p>
@@ -4924,6 +5017,33 @@
         </div>
         <p class="auth-err" id="totpMsg111" style="text-align:left"></p>
         </div>
+        <div class="cr-label">📱 Connected devices</div>
+        <p style="text-align:left">Blox can't list every device you're signed in on — that takes a server Blox doesn't have. The closest real list is your <b>passkey devices on this account</b>: the devices where you set up a passkey (Face ID / Touch ID) for Blox, managed in the Passkey section above. Each passkey below has a Remove button — removing one ends that device's Face ID / Touch ID gate for Blox.</p>
+        <div id="setDevices78" style="display:grid;gap:.45rem;text-align:left"><p class="prof-note" style="margin:0;text-align:left">Loading…</p></div>
+        <div class="cr-label">🖥️ This session</div>
+        <div id="setSession78" style="text-align:left"></div>
+        <div class="cr-label">📱 Your sessions</div>
+        <div id="setSessions88" style="display:grid;gap:.45rem;text-align:left"><p class="prof-note" style="margin:0;text-align:left">Loading…</p></div>
+        <div class="cr-label">🕘 Login history</div>
+        <p style="text-align:left">Every sign-in on this account, grouped by device and day. Blox records the device and the day, never your IP address or location.</p>
+        <div id="setLoginHistory88" style="display:grid;gap:.45rem;text-align:left"><p class="prof-note" style="margin:0;text-align:left">Loading…</p></div>
+          </section>
+          <section class="set-sec112" id="setPanel-recovery112" role="tabpanel" aria-labelledby="setNav-recovery112" data-setpanel112="recovery" hidden>
+            <h4 class="set-sec-title112">🛟 Recovery</h4>
+        <div class="sec111-part112" id="secBox111">
+        <div class="cr-label">🛡️ Account security — recovery details</div>
+        <p style="text-align:left">Save the details only you would know. <b>What you put here is what you'll need to recover your account</b> — if you ever get locked out, recovery checks your first + last name and your security answer before it helps. These stay private (never on your public profile), and your answer is stored scrambled, so nobody can read it back.</p>
+        <p class="prof-note" id="recDetStatus111" style="text-align:left">Checking your saved recovery details…</p>
+        <div class="sec111-grid">
+          <div class="field"><label for="setFirst111">First name</label><input id="setFirst111" type="text" maxlength="60" autocomplete="given-name" placeholder="Your first name" class="sec111-input" /></div>
+          <div class="field"><label for="setLast111">Last name</label><input id="setLast111" type="text" maxlength="60" autocomplete="family-name" placeholder="Your last name" class="sec111-input" /></div>
+        </div>
+        <div class="field" style="margin-bottom:.6rem"><label for="setRecEmail111">Recovery email</label><input id="setRecEmail111" type="email" maxlength="254" placeholder="another email you can actually open" class="sec111-input" /></div>
+        <div class="field" style="margin-bottom:.6rem"><label for="setSecQ111">Security question</label><input id="setSecQ111" type="text" maxlength="140" placeholder="e.g. What was my first pet's name?" class="sec111-input" /></div>
+        <div class="field" style="margin-bottom:.6rem"><label for="setSecA111">Security answer</label><input id="setSecA111" type="text" maxlength="140" autocomplete="off" placeholder="Your answer (only you would know it)" class="sec111-input" /></div>
+        <p class="auth-err" id="recDetMsg111" style="text-align:left"></p>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn btn-blue sm" id="btnSaveRecovery111" type="button">Save recovery details</button></div>
+        </div>
         <!-- .88 W3 backup contact email (recoveryEmail88) + .90 W5 recovery codes. Blox has NO server that can send mail, so Blox never emails the backup address itself; it is the address the owner (BLOX) uses to reach a locked-out player. Recovery codes (.90): only salted SHA-256 hashes are stored, in the PRIVATE recovery90/{uid} doc — never on the public-read profile, which is why .88 refused codes and .90 can offer them honestly. A code proves ownership to the owner by hand; it never resets a password by itself. -->
         <div class="field" style="margin-bottom:.6rem;margin-top:.6rem"><label for="setRecoveryEmail88">Backup contact email</label><input id="setRecoveryEmail88" type="email" maxlength="254" placeholder="another email you can actually open" style="width:100%;box-sizing:border-box;border-radius:10px;border:1.5px solid var(--line);background:var(--panel-2);color:var(--ink);padding:.6rem" /></div>
         <p style="text-align:left">Blox can't email this address for you — there's no server to send from. It's the address the owner (BLOX) uses to reach you if you're locked out.</p>
@@ -4937,84 +5057,9 @@
           <div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn btn-blue sm" id="btnGenCodes90" type="button">Make recovery codes</button></div>
         </div>
         <p style="text-align:left">🔐 <b>Your password changes through a reset email — or the owner can set a new one for you.</b> The reset link comes from Firebase and you pick the new password yourself; a recovery code can't change it by itself, it just proves it's you so the owner sends that link to an inbox you can open. If your account's email has no inbox (for example a game-only address like lucy@blox.game) and you have no codes or backup email, ask the owner for help in the Blox Discord — the owner can set a new password for you from the Admin Panel. Accounts signed in with Google recover through Google instead. Nobody can see your current password — Firebase only stores it scrambled.</p>
-        <div class="cr-label">📲 Install Blox</div>
-        <p style="text-align:left">Two ways to get Blox on your device — pick either. Installing as an app needs no file to download; the Windows PC app is a file download, because the file IS the installer. Installing as an app gives Blox its own window and launcher icon, and it opens even when you're offline. It does not get around the school filter: you still have to reach Blox once to install it.</p>
-        <p class="auth-err" id="installMsg74" style="text-align:left"></p>
-        <div style="display:flex;gap:1.2rem;align-items:flex-start;flex-wrap:wrap">
-          <div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap"><button class="btn btn-blue sm" id="btnInstall74" type="button">📲 Install Blox</button></div>
-          <div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap"><a class="btn sm" id="btnPCAppSettings79" href="/blox-pc-app.zip" download title="Download the Blox app for Windows PC">💻 Windows PC app</a><span class="prof-note" style="margin:0">Downloads the Windows installer file. It isn't hosted yet, so the download may fail for now — Blox in your browser works fine meanwhile.</span></div>
-        </div>
-        <div class="cr-label">🔊 Sound effects</div>
-        <div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap">
-          <button class="btn sm" id="btnSfxToggle" type="button">🔊 Sound effects: On</button>
-          <span class="prof-note" style="margin:0;text-align:left">The blips and booms in games. Saved to your profile.</span>
-        </div>
-        <div class="cr-label">🎵 Background music</div>
-        <div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap">
-          <button class="btn sm" id="btnMusicToggle" type="button">🎵 Music: On</button>
-          <span class="prof-note" style="margin:0;text-align:left">The in-game music loop. Saved to your profile.</span>
-        </div>
-        <div class="cr-label">🎮 Controller</div>
-        <div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap">
-          <button class="btn sm" id="btnPadToggle78" type="button">🎮 Controller: On</button>
-          <span class="prof-note" style="margin:0;text-align:left" id="padStatus78">No controller connected. Plug one in or pair it, then press any button — in games it works alongside keyboard and mouse: left stick / D-pad moves, A jumps, X interacts, Start pauses.</span>
-        </div>
-        <div class="cr-label">🖥️ Graphics quality</div>
-        <div style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap" id="qualitySeg78">
-          <button class="btn sm" type="button" data-q78="low">Low</button>
-          <button class="btn sm" type="button" data-q78="med">Medium</button>
-          <button class="btn sm" type="button" data-q78="high">High</button>
-          <span class="prof-note" style="margin:0;text-align:left">Lower quality runs smoother on slow devices: fewer pixels, shorter view distance, fewer effects. Antialiasing changes on next launch; the rest apply right away. A game can override this on its own page. Saved to your profile.</span>
-        </div>
-        <div class="cr-label">🔊 Test sound</div>
-        <div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap">
-          <button class="btn btn-blue sm" id="btnTestSound52" type="button">🔊 Test sound</button>
-          <span class="prof-note" style="margin:0;text-align:left">Plays a tone, a footstep and a music note — if you hear all three, sound works. (Hearing nothing? Tap the button again, then check your phone's volume / silent switch.)</span>
-        </div>
-        <div class="cr-label">🔒 Privacy — who can reach you</div>
-        <p style="text-align:left">These are stored on your profile and enforced when someone tries to message you or send you a friend request. Blocked attempts get an honest message — never a silent failure.</p>
-        <p style="text-align:left">Chat, DMs and group walls also pass through a basic word filter on your device that masks rude words with asterisks before a message is sent — and again when it's shown, so rude words stay masked here even if someone else's app sent them raw. It's a politeness filter, not a guarantee: it runs only in the app on your device, so it can't catch everything and isn't a replacement for reporting.</p>
-        <div class="field" style="margin-bottom:.6rem">
-          <label for="setMsgFrom">Who can message me</label>
-          <select id="setMsgFrom" style="width:100%;padding:.6rem .8rem;border-radius:10px;border:1.5px solid var(--line);background:var(--bg2);min-height:2.7rem">
-            <option value="everyone">Everyone</option>
-            <option value="friends">Friends only</option>
-            <option value="nobody">Nobody</option>
-          </select>
-        </div>
-        <div class="field" style="margin-bottom:.6rem">
-          <label for="setFriendReqFrom">Who can send me friend requests</label>
-          <select id="setFriendReqFrom" style="width:100%;padding:.6rem .8rem;border-radius:10px;border:1.5px solid var(--line);background:var(--bg2);min-height:2.7rem">
-            <option value="everyone">Everyone</option>
-            <option value="nobody">Nobody</option>
-          </select>
-        </div>
-        <p class="auth-err" id="setPrivMsg" style="text-align:left"></p>
-        <div class="cr-label">⚑ My reports</div>
-        <p style="text-align:left">Reports you've sent, and what the owner did about them. Only you can see this list.</p>
-        <div id="myReports88" style="display:grid;gap:.45rem;text-align:left"><p class="prof-note" style="margin:0">Loading…</p></div>
-        <div id="parentalBox88">
-        <div class="cr-label">👨‍👩‍👧 Parental controls</div>
-        <p style="text-align:left">A household lock for a parent or guardian. Restricted mode does three things: only friends can message this account, nobody can send it friend requests, and trading is off. It does not hide games, does not filter chat beyond the existing filter, does not block group/party joins, and does not lock the Shop (Coins are earn-only — there is nothing to spend real money on).</p>
-        <p style="text-align:left">This PIN is a household lock — it stops casual changes on this device. Blox has no server that can enforce it, so it isn't a password and a determined bypass is possible.</p>
-        <div class="field" style="margin-bottom:.6rem"><label for="setParentEmail88">Parent / guardian email</label><input id="setParentEmail88" type="email" maxlength="254" placeholder="a parent or guardian's email" style="width:100%;box-sizing:border-box;border-radius:10px;border:1.5px solid var(--line);background:var(--panel-2);color:var(--ink);padding:.6rem" /></div>
-        <p style="text-align:left">The email of a parent or guardian. Blox never emails this address by itself — it's here so the owner can reach a parent if something needs a grown-up.</p>
-        <p class="auth-err" id="setParentMsg88" style="text-align:left"></p>
-        <div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn btn-blue sm" id="btnSaveParent88" type="button">Save parent email</button></div>
-        <p style="text-align:left" id="restrictedStatus88">Restricted mode is off.</p>
-        <div id="pinSet88"><div class="field" style="margin-bottom:.6rem"><label for="setPinNew88">Set a 4-digit parent PIN</label><input id="setPinNew88" type="password" inputmode="numeric" maxlength="4" placeholder="4 digits" style="width:100%;box-sizing:border-box;border-radius:10px;border:1.5px solid var(--line);background:var(--panel-2);color:var(--ink);padding:.6rem" /></div><div class="field" style="margin-bottom:.6rem"><label for="setPinConfirm88">Type the PIN again</label><input id="setPinConfirm88" type="password" inputmode="numeric" maxlength="4" placeholder="4 digits" style="width:100%;box-sizing:border-box;border-radius:10px;border:1.5px solid var(--line);background:var(--panel-2);color:var(--ink);padding:.6rem" /></div></div>
-        <div id="pinOn88" hidden><div class="field" style="margin-bottom:.6rem"><label for="pinOnInput88">Parent PIN — to turn restricted mode on</label><input id="pinOnInput88" type="password" inputmode="numeric" maxlength="4" placeholder="4 digits" style="width:100%;box-sizing:border-box;border-radius:10px;border:1.5px solid var(--line);background:var(--panel-2);color:var(--ink);padding:.6rem" /></div></div>
-        <div id="restrictedOnBtn88" style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn btn-blue sm" id="btnRestrictedOn88" type="button">Turn restricted mode on</button></div>
-        <div id="pinOff88" hidden><div class="field" style="margin-bottom:.6rem;margin-top:.6rem"><label for="pinOffInput88">Parent PIN — to turn restricted mode off</label><input id="pinOffInput88" type="password" inputmode="numeric" maxlength="4" placeholder="4 digits" style="width:100%;box-sizing:border-box;border-radius:10px;border:1.5px solid var(--line);background:var(--panel-2);color:var(--ink);padding:.6rem" /></div><div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn sm" id="btnRestrictedOff88" type="button">Turn restricted mode off</button></div></div>
-        <div id="pinChange88" hidden><div class="field" style="margin-bottom:.6rem;margin-top:.6rem"><label for="pinCur88">Current PIN</label><input id="pinCur88" type="password" inputmode="numeric" maxlength="4" placeholder="4 digits" style="width:100%;box-sizing:border-box;border-radius:10px;border:1.5px solid var(--line);background:var(--panel-2);color:var(--ink);padding:.6rem" /></div><div class="field" style="margin-bottom:.6rem"><label for="pinNew88">New PIN</label><input id="pinNew88" type="password" inputmode="numeric" maxlength="4" placeholder="4 digits" style="width:100%;box-sizing:border-box;border-radius:10px;border:1.5px solid var(--line);background:var(--panel-2);color:var(--ink);padding:.6rem" /></div><div class="field" style="margin-bottom:.6rem"><label for="pinNewConfirm88">Type the new PIN again</label><input id="pinNewConfirm88" type="password" inputmode="numeric" maxlength="4" placeholder="4 digits" style="width:100%;box-sizing:border-box;border-radius:10px;border:1.5px solid var(--line);background:var(--panel-2);color:var(--ink);padding:.6rem" /></div><div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn sm" id="btnPinChange88" type="button">Change PIN</button></div></div>
-        <p class="auth-err" id="setRestrictedMsg88" style="text-align:left"></p>
-        </div>
-        <div class="cr-label">🚫 Blocked players</div>
-        <p style="text-align:left">Players you've blocked can't message you, send you friend requests or trades, and their chat and profiles stay hidden from you. This is the same list as on your Profile page.</p>
-        <div id="setBlockedList78" style="display:grid;gap:.45rem;text-align:left"><p class="prof-note" style="margin:0;text-align:left">You haven't blocked anyone.</p></div>
-        <div class="cr-label">🔔 Notification preferences</div>
-        <p style="text-align:left">Pick which notifications you get. Turned-off types are never written to your inbox — nothing is faked, and nothing you switched off shows up later.</p>
-        <div id="setNotifList" style="display:grid;gap:.45rem;text-align:left"></div>
+          </section>
+          <section class="set-sec112" id="setPanel-appearance112" role="tabpanel" aria-labelledby="setNav-appearance112" data-setpanel112="appearance" hidden>
+            <h4 class="set-sec-title112">🎨 Appearance</h4>
         <div class="cr-label">🌙 Theme</div>
         <div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap">
           <button class="btn sm" id="btnThemeToggle" type="button">🌙 Theme: Light</button>
@@ -5042,6 +5087,89 @@
           </div>
         </div>
         <p class="prof-note" style="text-align:left">All three apply right away and save to your profile (guests: this device).</p>
+          </section>
+          <section class="set-sec112" id="setPanel-gameplay112" role="tabpanel" aria-labelledby="setNav-gameplay112" data-setpanel112="gameplay" hidden>
+            <h4 class="set-sec-title112">🎮 Gameplay</h4>
+        <div class="cr-label">🔊 Sound effects</div>
+        <div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap">
+          <button class="btn sm" id="btnSfxToggle" type="button">🔊 Sound effects: On</button>
+          <span class="prof-note" style="margin:0;text-align:left">The blips and booms in games. Saved to your profile.</span>
+        </div>
+        <div class="cr-label">🎵 Background music</div>
+        <div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap">
+          <button class="btn sm" id="btnMusicToggle" type="button">🎵 Music: On</button>
+          <span class="prof-note" style="margin:0;text-align:left">The in-game music loop. Saved to your profile.</span>
+        </div>
+        <div class="cr-label">🎮 Controller</div>
+        <div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap">
+          <button class="btn sm" id="btnPadToggle78" type="button">🎮 Controller: On</button>
+          <span class="prof-note" style="margin:0;text-align:left" id="padStatus78">No controller connected. Plug one in or pair it, then press any button — in games it works alongside keyboard and mouse: left stick / D-pad moves, A jumps, X interacts, Start pauses.</span>
+        </div>
+        <div class="cr-label">🖥️ Graphics quality</div>
+        <div style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap" id="qualitySeg78">
+          <button class="btn sm" type="button" data-q78="low">Low</button>
+          <button class="btn sm" type="button" data-q78="med">Medium</button>
+          <button class="btn sm" type="button" data-q78="high">High</button>
+          <span class="prof-note" style="margin:0;text-align:left">Lower quality runs smoother on slow devices: fewer pixels, shorter view distance, fewer effects. Antialiasing changes on next launch; the rest apply right away. A game can override this on its own page. Saved to your profile.</span>
+        </div>
+        <div class="cr-label">🔊 Test sound</div>
+        <div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap">
+          <button class="btn btn-blue sm" id="btnTestSound52" type="button">🔊 Test sound</button>
+          <span class="prof-note" style="margin:0;text-align:left">Plays a tone, a footstep and a music note — if you hear all three, sound works. (Hearing nothing? Tap the button again, then check your phone's volume / silent switch.)</span>
+        </div>
+          </section>
+          <section class="set-sec112" id="setPanel-privacy112" role="tabpanel" aria-labelledby="setNav-privacy112" data-setpanel112="privacy" hidden>
+            <h4 class="set-sec-title112">🔒 Privacy</h4>
+        <div class="cr-label">🔒 Privacy — who can reach you</div>
+        <p style="text-align:left">These are stored on your profile and enforced when someone tries to message you or send you a friend request. Blocked attempts get an honest message — never a silent failure.</p>
+        <p style="text-align:left">Chat, DMs and group walls also pass through a basic word filter on your device that masks rude words with asterisks before a message is sent — and again when it's shown, so rude words stay masked here even if someone else's app sent them raw. It's a politeness filter, not a guarantee: it runs only in the app on your device, so it can't catch everything and isn't a replacement for reporting.</p>
+        <div class="field" style="margin-bottom:.6rem">
+          <label for="setMsgFrom">Who can message me</label>
+          <select id="setMsgFrom" style="width:100%;padding:.6rem .8rem;border-radius:10px;border:1.5px solid var(--line);background:var(--bg2);min-height:2.7rem">
+            <option value="everyone">Everyone</option>
+            <option value="friends">Friends only</option>
+            <option value="nobody">Nobody</option>
+          </select>
+        </div>
+        <div class="field" style="margin-bottom:.6rem">
+          <label for="setFriendReqFrom">Who can send me friend requests</label>
+          <select id="setFriendReqFrom" style="width:100%;padding:.6rem .8rem;border-radius:10px;border:1.5px solid var(--line);background:var(--bg2);min-height:2.7rem">
+            <option value="everyone">Everyone</option>
+            <option value="nobody">Nobody</option>
+          </select>
+        </div>
+        <p class="auth-err" id="setPrivMsg" style="text-align:left"></p>
+        <div class="cr-label">🚫 Blocked players</div>
+        <p style="text-align:left">Players you've blocked can't message you, send you friend requests or trades, and their chat and profiles stay hidden from you. This is the same list as on your Profile page.</p>
+        <div id="setBlockedList78" style="display:grid;gap:.45rem;text-align:left"><p class="prof-note" style="margin:0;text-align:left">You haven't blocked anyone.</p></div>
+        <div id="parentalBox88">
+        <div class="cr-label">👨‍👩‍👧 Parental controls</div>
+        <p style="text-align:left">A household lock for a parent or guardian. Restricted mode does three things: only friends can message this account, nobody can send it friend requests, and trading is off. It does not hide games, does not filter chat beyond the existing filter, does not block group/party joins, and does not lock the Shop (Coins are earn-only — there is nothing to spend real money on).</p>
+        <p style="text-align:left">This PIN is a household lock — it stops casual changes on this device. Blox has no server that can enforce it, so it isn't a password and a determined bypass is possible.</p>
+        <div class="field" style="margin-bottom:.6rem"><label for="setParentEmail88">Parent / guardian email</label><input id="setParentEmail88" type="email" maxlength="254" placeholder="a parent or guardian's email" style="width:100%;box-sizing:border-box;border-radius:10px;border:1.5px solid var(--line);background:var(--panel-2);color:var(--ink);padding:.6rem" /></div>
+        <p style="text-align:left">The email of a parent or guardian. Blox never emails this address by itself — it's here so the owner can reach a parent if something needs a grown-up.</p>
+        <p class="auth-err" id="setParentMsg88" style="text-align:left"></p>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn btn-blue sm" id="btnSaveParent88" type="button">Save parent email</button></div>
+        <p style="text-align:left" id="restrictedStatus88">Restricted mode is off.</p>
+        <div id="pinSet88"><div class="field" style="margin-bottom:.6rem"><label for="setPinNew88">Set a 4-digit parent PIN</label><input id="setPinNew88" type="password" inputmode="numeric" maxlength="4" placeholder="4 digits" style="width:100%;box-sizing:border-box;border-radius:10px;border:1.5px solid var(--line);background:var(--panel-2);color:var(--ink);padding:.6rem" /></div><div class="field" style="margin-bottom:.6rem"><label for="setPinConfirm88">Type the PIN again</label><input id="setPinConfirm88" type="password" inputmode="numeric" maxlength="4" placeholder="4 digits" style="width:100%;box-sizing:border-box;border-radius:10px;border:1.5px solid var(--line);background:var(--panel-2);color:var(--ink);padding:.6rem" /></div></div>
+        <div id="pinOn88" hidden><div class="field" style="margin-bottom:.6rem"><label for="pinOnInput88">Parent PIN — to turn restricted mode on</label><input id="pinOnInput88" type="password" inputmode="numeric" maxlength="4" placeholder="4 digits" style="width:100%;box-sizing:border-box;border-radius:10px;border:1.5px solid var(--line);background:var(--panel-2);color:var(--ink);padding:.6rem" /></div></div>
+        <div id="restrictedOnBtn88" style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn btn-blue sm" id="btnRestrictedOn88" type="button">Turn restricted mode on</button></div>
+        <div id="pinOff88" hidden><div class="field" style="margin-bottom:.6rem;margin-top:.6rem"><label for="pinOffInput88">Parent PIN — to turn restricted mode off</label><input id="pinOffInput88" type="password" inputmode="numeric" maxlength="4" placeholder="4 digits" style="width:100%;box-sizing:border-box;border-radius:10px;border:1.5px solid var(--line);background:var(--panel-2);color:var(--ink);padding:.6rem" /></div><div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn sm" id="btnRestrictedOff88" type="button">Turn restricted mode off</button></div></div>
+        <div id="pinChange88" hidden><div class="field" style="margin-bottom:.6rem;margin-top:.6rem"><label for="pinCur88">Current PIN</label><input id="pinCur88" type="password" inputmode="numeric" maxlength="4" placeholder="4 digits" style="width:100%;box-sizing:border-box;border-radius:10px;border:1.5px solid var(--line);background:var(--panel-2);color:var(--ink);padding:.6rem" /></div><div class="field" style="margin-bottom:.6rem"><label for="pinNew88">New PIN</label><input id="pinNew88" type="password" inputmode="numeric" maxlength="4" placeholder="4 digits" style="width:100%;box-sizing:border-box;border-radius:10px;border:1.5px solid var(--line);background:var(--panel-2);color:var(--ink);padding:.6rem" /></div><div class="field" style="margin-bottom:.6rem"><label for="pinNewConfirm88">Type the new PIN again</label><input id="pinNewConfirm88" type="password" inputmode="numeric" maxlength="4" placeholder="4 digits" style="width:100%;box-sizing:border-box;border-radius:10px;border:1.5px solid var(--line);background:var(--panel-2);color:var(--ink);padding:.6rem" /></div><div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn sm" id="btnPinChange88" type="button">Change PIN</button></div></div>
+        <p class="auth-err" id="setRestrictedMsg88" style="text-align:left"></p>
+        </div>
+        <div class="cr-label">⚑ My reports</div>
+        <p style="text-align:left">Reports you've sent, and what the owner did about them. Only you can see this list.</p>
+        <div id="myReports88" style="display:grid;gap:.45rem;text-align:left"><p class="prof-note" style="margin:0">Loading…</p></div>
+          </section>
+          <section class="set-sec112" id="setPanel-notifications112" role="tabpanel" aria-labelledby="setNav-notifications112" data-setpanel112="notifications" hidden>
+            <h4 class="set-sec-title112">🔔 Notifications</h4>
+        <div class="cr-label">🔔 Notification preferences</div>
+        <p style="text-align:left">Pick which notifications you get. Turned-off types are never written to your inbox — nothing is faked, and nothing you switched off shows up later.</p>
+        <div id="setNotifList" style="display:grid;gap:.45rem;text-align:left"></div>
+          </section>
+          <section class="set-sec112" id="setPanel-data112" role="tabpanel" aria-labelledby="setNav-data112" data-setpanel112="data" hidden>
+            <h4 class="set-sec-title112">💾 Data</h4>
         <div class="cr-label">💾 Save Code — move your progress between Blox links</div>
         <p style="text-align:left">Browsers don't share saved data between different websites, so guest progress lives on this device, on this link. Copy a Save Code (or a carry link) to move it to another Blox link — importing <b>merges</b>: your own code keeps the higher Coin balance (never doubled), a different player's code adds Coins, items, passes and badges combine, stats keep the best. Signed in? The code merges into your online account too.</p>
         <textarea id="saveCodeBox" rows="3" placeholder="Your Save Code appears here — or paste a code from another link and tap Load" style="width:100%;box-sizing:border-box;border-radius:10px;border:1.5px solid var(--line);background:var(--panel-2);color:var(--ink);padding:.6rem;font-family:ui-monospace,monospace;font-size:.78rem"></textarea>
@@ -5067,22 +5195,28 @@
         <div style="display:flex;gap:.5rem;flex-wrap:wrap">
           <button class="btn btn-red sm" id="btnClearLocal" type="button">🗑️ Clear local progress</button>
         </div>
-        <div class="cr-label">📱 Connected devices</div>
-        <p style="text-align:left">Blox can't list every device you're signed in on — that takes a server Blox doesn't have. The closest real list is your <b>passkey devices on this account</b>: the devices where you set up a passkey (Face ID / Touch ID) for Blox, managed in the Passkey section above. Each passkey below has a Remove button — removing one ends that device's Face ID / Touch ID gate for Blox.</p>
-        <div id="setDevices78" style="display:grid;gap:.45rem;text-align:left"><p class="prof-note" style="margin:0;text-align:left">Loading…</p></div>
-        <div class="cr-label">🖥️ This session</div>
-        <div id="setSession78" style="text-align:left"></div>
-        <div class="cr-label">📱 Your sessions</div>
-        <div id="setSessions88" style="display:grid;gap:.45rem;text-align:left"><p class="prof-note" style="margin:0;text-align:left">Loading…</p></div>
-        <div class="cr-label">🕘 Login history</div>
-        <p style="text-align:left">Every sign-in on this account, grouped by device and day. Blox records the device and the day, never your IP address or location.</p>
-        <div id="setLoginHistory88" style="display:grid;gap:.45rem;text-align:left"><p class="prof-note" style="margin:0;text-align:left">Loading…</p></div>
-        <div class="cr-label">👤 Account</div>
-        <p style="text-align:left"><b>Deactivate</b> hides your account — you disappear from search, friends lists and leaderboards, and you can't play or chat — but nothing is deleted, and signing back in lets you reactivate and pick up right where you left off. <b>Delete</b> is permanent: your profile, Coins, wardrobe, friends, chats, published games and created items are all removed for good.</p>
-        <p class="auth-err" id="acctMsg" style="text-align:left"></p>
-        <div style="display:flex;gap:.5rem;flex-wrap:wrap">
-          <button class="btn sm" id="btnDeactivate" type="button">Deactivate account</button>
-          <button class="btn btn-red sm" id="btnDeleteAccount" type="button">Delete account</button>
+        <div class="cr-label">📲 Install Blox</div>
+        <p style="text-align:left">Two ways to get Blox on your device — pick either. Installing as an app needs no file to download; the Windows PC app is a file download, because the file IS the installer. Installing as an app gives Blox its own window and launcher icon, and it opens even when you're offline. It does not get around the school filter: you still have to reach Blox once to install it.</p>
+        <p class="auth-err" id="installMsg74" style="text-align:left"></p>
+        <div style="display:flex;gap:1.2rem;align-items:flex-start;flex-wrap:wrap">
+          <div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap"><button class="btn btn-blue sm" id="btnInstall74" type="button">📲 Install Blox</button></div>
+          <div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap"><a class="btn sm" id="btnPCAppSettings79" href="/blox-pc-app.zip" download title="Download the Blox app for Windows PC">💻 Windows PC app</a><span class="prof-note" style="margin:0">Downloads the Windows installer file. It isn't hosted yet, so the download may fail for now — Blox in your browser works fine meanwhile.</span></div>
+        </div>
+        <div id="setPurchaseSlot112"></div>
+          </section>
+          <section class="set-sec112" id="setPanel-about112" role="tabpanel" aria-labelledby="setNav-about112" data-setpanel112="about" hidden>
+            <h4 class="set-sec-title112">ℹ️ About</h4>
+        <p style="text-align:left"><b>Blox</b> <span class="blox-version">V1.12</span> — play games, build your own in Studio, and dress up your avatar.</p>
+        <p style="text-align:left">Everything on Blox is free: Coins are earned by playing, never bought, and there is nothing to pay for anywhere.</p>
+        <div class="cr-label">🔗 Blox links</div>
+        <p style="text-align:left">The main Blox link is GitHub Pages; Vercel and Neocities are backups. Your account signs in the same on all of them — guest progress moves with a Save Code (in Data).</p>
+        <div class="set-about-links112">
+          <a class="btn sm" href="https://bt6wmsn7nh-lang.github.io/blox/" target="_blank" rel="noopener">⭐ GitHub Pages (main link)</a>
+          <a class="btn sm" href="https://blox-topaz.vercel.app" target="_blank" rel="noopener">Vercel (backup)</a>
+          <a class="btn sm" href="https://bt6wmsn7nh-lang.neocities.org" target="_blank" rel="noopener">Neocities (backup)</a>
+        </div>
+          </section>
+          </div>
         </div>
       </div>
     </div>
@@ -5308,7 +5442,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "V1.11"; /* V1.11: account security — recovery details, 2FA, email/display-name cooldowns */ /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
+    window.BLOX_VERSION = "V1.12"; /* V1.12: organized Settings sidebar (Account / Security / Recovery / Appearance / Gameplay / Privacy / Notifications / Data / About); V1.11 account security unchanged */ /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
        .49 Dad fixes (from the .47 live play-test): the staircase is unmissable now (red-carpet steps, handrail, runner rug, glowing newel, floating STAIRS sign), the laundry doorway is widened to 2.8 with the washer + dryer facing it, and the camera raises over furniture / fades occluders / only hides the avatar inside-the-head close instead of filling the screen with wall.
        .49 99 Nights fixes: bot rescues are paced (player finds a site first, or one bot rescue per day from day 2), rescued children's tags say HOME SAFE, holding E by a pine chops it down (with the chop prompt + progress), chop power respects axe/class again, owls are repelled by firelight, and the 99 Nights byline reads BLOX on the card and the detail page alike.
        .49 Blade Ball fixes (from the .48 live play-test): the block window is widened and a block pressed while the ball closes in stays live until it arrives (deflect verified end-to-end), the Block READY pill is a real clickable button on desktop, a player elimination no longer ends the round — in Solo Practice the round ends there and the eliminated player returns to the lobby instead of auto-starting the next round; the winner is named in chat + banner with +10 Coins to the winning player/team.
@@ -21016,11 +21150,142 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       renderBlockedList78(); /* .78 §4: the blocked-players list lives here + on the Profile page */
       syncPurchaseHistory78(); /* .78 §6: purchase-history entry point (opens the existing Coin transactions modal) */
       applyPrefs78(); /* .78 §14: language, accessibility, devices + session sections refresh on every open */
+      syncSettingsSection112(); /* V1.12: reopen at the remembered sidebar section, search cleared */
       $("settingsModal").hidden = false;
     }
     function closeSettings(){ $("settingsModal").hidden = true; }
     $("settingsClose").addEventListener("click", closeSettings);
     $("settingsModal").addEventListener("click", function(e){ if (e.target === $("settingsModal")) closeSettings(); });
+    /* ================= V1.12 Settings sidebar =================
+       Section switching only shows/hides panels — no data reload, no new
+       listeners on the network side; the V1.11 load-on-open in
+       syncSettings70()/syncSecurity111() is unchanged. The last section
+       the player picked is remembered on this device. Search is a plain
+       text match over the panels' labels/buttons: it highlights matches,
+       marks the sections that contain them, and jumps to the first one;
+       clearing the box goes back to where you were. */
+    var SET_SECS112 = ["account","security","recovery","appearance","gameplay","privacy","notifications","data","about"];
+    var SET_SEC_KEY112 = "blox112-settings-section";
+    var setSec112 = "account";
+    var setSecBeforeSearch112 = null;
+    function setSettingsSection112(name, persist){
+      if (SET_SECS112.indexOf(name) < 0) name = "account";
+      setSec112 = name;
+      SET_SECS112.forEach(function(k){
+        var panel = $("setPanel-" + k + "112");
+        if (panel) panel.hidden = (k !== name);
+        var btn = $("setNav-" + k + "112");
+        if (btn){
+          btn.classList.toggle("active", k === name);
+          btn.setAttribute("aria-selected", k === name ? "true" : "false");
+        }
+      });
+      var scroller = $("setPanelScroll112");
+      if (scroller) scroller.scrollTop = 0;
+      if (persist){ try { localStorage.setItem(SET_SEC_KEY112, name); } catch(e){} }
+    }
+    function clearSettingsSearch112(){
+      document.querySelectorAll("#settingsModal .set-hit112").forEach(function(el){ el.classList.remove("set-hit112"); });
+      document.querySelectorAll("#setNav112 .set-nav-hit112").forEach(function(el){ el.classList.remove("set-nav-hit112"); });
+      var msg = $("setSearchMsg112"); if (msg) msg.textContent = "";
+    }
+    function syncSettingsSection112(){
+      /* on open: drop any leftover search, reopen where they left off */
+      var inp = $("setSearch112"); if (inp) inp.value = "";
+      clearSettingsSearch112();
+      setSecBeforeSearch112 = null;
+      var saved = "";
+      try { saved = localStorage.getItem(SET_SEC_KEY112) || ""; } catch(e){}
+      setSettingsSection112(SET_SECS112.indexOf(saved) >= 0 ? saved : "account", false);
+    }
+    (function(){
+      var nav = $("setNav112"); if (!nav) return;
+      nav.querySelectorAll("[data-setsec112]").forEach(function(btn){
+        btn.addEventListener("click", function(){
+          var inp = $("setSearch112"); if (inp) inp.value = "";
+          clearSettingsSearch112();
+          setSecBeforeSearch112 = null;
+          setSettingsSection112(btn.getAttribute("data-setsec112"), true);
+        });
+      });
+      nav.addEventListener("keydown", function(e){
+        var keys = ["ArrowDown","ArrowRight","ArrowUp","ArrowLeft"];
+        if (keys.indexOf(e.key) < 0) return;
+        var btns = Array.prototype.slice.call(nav.querySelectorAll("[data-setsec112]"));
+        var ix = btns.indexOf(document.activeElement);
+        if (ix < 0) return;
+        e.preventDefault();
+        var step = (e.key === "ArrowDown" || e.key === "ArrowRight") ? 1 : -1;
+        var next = btns[(ix + step + btns.length) % btns.length];
+        next.focus();
+        next.click();
+      });
+      var inp = $("setSearch112");
+      if (inp) inp.addEventListener("input", function(){
+        var q = (inp.value || "").trim().toLowerCase();
+        clearSettingsSearch112();
+        if (!q){
+          if (setSecBeforeSearch112){ setSettingsSection112(setSecBeforeSearch112, false); setSecBeforeSearch112 = null; }
+          return;
+        }
+        if (!setSecBeforeSearch112) setSecBeforeSearch112 = setSec112;
+        var hits = [], hitSecs = [];
+        SET_SECS112.forEach(function(k){
+          var panel = $("setPanel-" + k + "112"); if (!panel) return;
+          var cands = panel.querySelectorAll(".cr-label, label, button, h3, h4, a, input, textarea, select");
+          var secHit = false;
+          cands.forEach(function(el){
+            /* skip controls inside a guest-hidden / collapsed block */
+            var node = el, buried = false;
+            while (node && node !== panel){ if (node.hidden){ buried = true; break; } node = node.parentNode; }
+            if (buried) return;
+            var text = ((el.textContent || "") + " " + (el.placeholder || "") + " " +
+              (el.getAttribute && el.getAttribute("aria-label") || "")).toLowerCase();
+            if (text.indexOf(q) >= 0){ el.classList.add("set-hit112"); hits.push(el); secHit = true; }
+          });
+          if (secHit){
+            hitSecs.push(k);
+            var nb = $("setNav-" + k + "112"); if (nb) nb.classList.add("set-nav-hit112");
+          }
+        });
+        var msg = $("setSearchMsg112");
+        if (!hits.length){
+          if (msg) msg.textContent = "No settings match \u201C" + inp.value.trim() + "\u201D.";
+          return;
+        }
+        var firstSec = hitSecs[0];
+        setSettingsSection112(firstSec, false);
+        var first = null;
+        for (var i = 0; i < hits.length; i++){
+          var p = hits[i].closest ? hits[i].closest(".set-sec112") : null;
+          if (p && p.getAttribute("data-setpanel112") === firstSec){ first = hits[i]; break; }
+        }
+        if (first){
+          var scroller = $("setPanelScroll112");
+          if (scroller){
+            var sr = scroller.getBoundingClientRect(), fr = first.getBoundingClientRect();
+            scroller.scrollTop += (fr.top - sr.top) - 70;
+          }
+        }
+        if (msg){
+          var navBtn = $("setNav-" + firstSec + "112");
+          msg.textContent = hits.length + (hits.length === 1 ? " match" : " matches") +
+            (hitSecs.length > 1 ? " in " + hitSecs.length + " sections" : "") +
+            " — showing " + (navBtn ? navBtn.textContent.trim() : firstSec) + ".";
+        }
+      });
+      document.addEventListener("keydown", function(e){
+        if (e.key !== "Escape") return;
+        var modal = $("settingsModal");
+        if (!modal || modal.hidden) return;
+        /* a confirm / codes modal on top of Settings owns Escape first */
+        var above = ["confirmModal","codesModal90","deleteModal"];
+        for (var i = 0; i < above.length; i++){ var m = $(above[i]); if (m && !m.hidden) return; }
+        closeSettings();
+      });
+      syncSettingsSection112();
+    })();
+
     $("btnSfxToggle").addEventListener("click", function(){
       if (!S.user) return;
       S.user.sfxOn = S.user.sfxOn === false ? true : false;
@@ -21809,10 +22074,14 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
     /* ---- Settings: account security sections ---- */
     function secSay111(id, text){ var el = $(id); if (el) el.textContent = text || ""; }
     function syncSecurity111(forceLoad){
-      var box = $("secBox111");
-      if (!box) return;
-      if (!S.user || S.user.guest){ box.hidden = true; return; }
-      box.hidden = false;
+      /* V1.12: the old single #secBox111 is split across Account (display
+         name + email), Security (2FA) and Recovery (recovery details,
+         which keeps the secBox111 id) — guest hiding toggles all three
+         .sec111-part112 wrappers together, exactly as before. */
+      var parts = document.querySelectorAll(".sec111-part112");
+      if (!parts.length) return;
+      if (!S.user || S.user.guest){ parts.forEach(function(p){ p.hidden = true; }); return; }
+      parts.forEach(function(p){ p.hidden = false; });
       var myUid = S.user.uid;
       if (PRIV111.uid !== myUid){
         /* never show the previous account's recovery details in the form */
@@ -22583,8 +22852,8 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       });
     });
     /* .73 W7 — Settings passkey section. Built in JS (no Settings-HTML edit):
-       the section is inserted before the Change-password button the first
-       time Settings opens, and rebuilt on every open. Lists this device's
+       the section is built into its Security-section slot (#setPasskeySlot112,
+       V1.12) the first time Settings opens, and rebuilt on every open. Lists this device's
        passkey (with the lock on/off switch + remove) separately from
        passkeys on other devices (remove only — a passkey only works where
        it was made). */
@@ -22594,8 +22863,8 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       if (!box){
         box = document.createElement("div");
         box.id = "passkeyBox73";
-        var anchor = $("btnChangePass");
-        if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(box, anchor);
+        var slot112 = $("setPasskeySlot112"); /* V1.12: Security section */
+        if (slot112) slot112.appendChild(box);
         else if ($("settingsModal")) $("settingsModal").appendChild(box);
         else return;
       }
@@ -29962,8 +30231,8 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       if (!box){
         box = document.createElement("div");
         box.id = "purchaseHistBox78";
-        var anchor = $("btnChangePass");
-        if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(box, anchor);
+        var slot112 = $("setPurchaseSlot112"); /* V1.12: Data section */
+        if (slot112) slot112.appendChild(box);
         else if ($("settingsModal")) $("settingsModal").appendChild(box);
         else return;
       }
