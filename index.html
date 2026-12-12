@@ -1735,8 +1735,10 @@
       .adm102-pill.ok{ background:rgba(22,163,74,.15); color:var(--green); }
       .adm102-pill.bad{ background:rgba(229,72,77,.15); color:var(--red); }
       .adm102-pill.warn{ background:var(--gold-tint); color:var(--gold-ink); }
-      /* owner-backend dialogs (.103) — sit above the Admin panel */
-      .adm103-modal{ z-index:280; }
+      /* owner-backend dialogs (.103) — sit above the Admin panel
+         (#adminModal is z 500 since .85; .109 lifts these above it so
+         Change password / Log in as / Unban all are actually clickable) */
+      .adm103-modal{ z-index:510; }
       .adm103-card{ width:min(480px,100%); text-align:left;
         padding-bottom:calc(1.2rem + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
       .adm103-body p{ text-align:left; }
@@ -1749,6 +1751,54 @@
       .adm103-err:empty{ display:none; }
       .adm103-btns{ display:flex; gap:.5rem; flex-wrap:wrap; margin-top:.9rem; }
       .adm103-btns .btn{ flex:1 1 auto; min-height:2.7rem; }
+      /* ================= .109: game loading screen + login-as banner =================
+         The loading overlay sits above the play view (z 100) and the sidebar,
+         below modals (260/280) and the toast (300). The login-as banner is a
+         slim fixed pill below the overlay, above page content, below modals,
+         so it never covers game HUD controls for long and modals still win. */
+      #load109{ position:fixed; inset:0; z-index:240; display:grid; place-items:center;
+        padding:1rem; overflow:hidden;
+        background:
+          radial-gradient(900px 460px at 12% -6%, rgba(124,58,237,.16) 0%, transparent 60%),
+          radial-gradient(900px 520px at 92% -4%, rgba(37,99,235,.14) 0%, transparent 60%),
+          var(--bg);
+        opacity:0; transition:opacity .22s ease; }
+      #load109[hidden]{ display:none; }
+      #load109.show109{ opacity:1; }
+      .load109-card{ width:min(420px,100%); text-align:center; display:grid; justify-items:center; gap:.65rem; }
+      .load109-logo{ animation:bootPulse79 1.6s ease-in-out infinite; }
+      .load109-cover{ width:min(340px,86vw); aspect-ratio:16/10; border-radius:16px;
+        overflow:hidden; border:1px solid var(--line); box-shadow:var(--shadow-md); background:var(--surface2); }
+      .load109-cover svg, .load109-cover img{ width:100%; height:100%; display:block; object-fit:cover; }
+      .load109-name{ font-size:var(--fs-title); font-weight:900; line-height:1.15; overflow-wrap:anywhere; }
+      .load109-by{ color:var(--muted); font-weight:600; margin-top:-.35rem; overflow-wrap:anywhere; }
+      .load109-bar{ width:min(340px,86vw); height:10px; border-radius:999px; overflow:hidden;
+        background:var(--surface2); border:1px solid var(--line); }
+      .load109-fill{ height:100%; width:25%; border-radius:999px; background:var(--grad-accent);
+        transition:width .3s ease; }
+      .load109-stage{ color:var(--muted); font-weight:700; min-height:1.5em; }
+      .load109-err{ display:grid; justify-items:center; gap:.6rem; }
+      .load109-err[hidden]{ display:none; }
+      .load109-err-title{ font-weight:900; font-size:1.1rem; }
+      .load109-err-msg{ color:var(--muted); overflow-wrap:anywhere; max-width:100%; }
+      .load109-btns{ display:flex; gap:.5rem; flex-wrap:wrap; justify-content:center; }
+      .load109-leave{ position:absolute; top:max(.7rem, env(safe-area-inset-top, 0px)); right:.7rem; }
+      @media (prefers-reduced-motion: reduce){
+        #load109{ transition:none; }
+        .load109-logo{ animation:none !important; }
+        .load109-fill{ transition:none; }
+      }
+      body.reduce-motion78 .load109-logo{ animation:none !important; }
+      #loginAsBanner109{ position:fixed; top:max(.55rem, env(safe-area-inset-top, 0px)); left:50%;
+        transform:translateX(-50%); z-index:235; display:flex; align-items:center; gap:.6rem;
+        max-width:min(94vw, 560px); padding:.38rem .5rem .38rem .95rem; border-radius:999px;
+        background:var(--grad-accent); color:#fff; font-weight:800; font-size:.88rem;
+        box-shadow:var(--glow-soft); }
+      #loginAsBanner109[hidden]{ display:none; }
+      #loginAsBanner109 .lab109-text{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+      #loginAsBanner109 .btn{ flex:none; background:rgba(255,255,255,.18);
+        border-color:rgba(255,255,255,.55); color:#fff; box-shadow:none; }
+      #loginAsBanner109 .btn:hover{ background:rgba(255,255,255,.3); }
       @media (max-width:560px){
         #adminModal{ padding:.5rem; }
         #adminModal .adm102-card{ padding:.9rem .8rem calc(.9rem + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
@@ -2174,7 +2224,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.108</p> <!-- .106: version bump -->
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.109</p> <!-- .106: version bump -->
         </div>
       </div>
     </section>
@@ -3212,7 +3262,7 @@
       <div id="notifyHost70"></div>
     </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.108</span></footer> <!-- .106: version bump -->
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.109</span></footer> <!-- .106: version bump -->
     </div>
 
     <!-- .85 W1: maintenance lock overlay — full-viewport, OUTSIDE #appShell (the shell is hidden for editor/play views, so an in-shell overlay would vanish in a game). Big centered panel taking most of the screen. Covers the top bar, side nav and every view; pointer-events on, so it blocks ALL clicks underneath. Shown/hidden by renderStatusBanners(); never shown to the owner or on the auth view. No `hidden` attribute here on purpose: the CSS defaults it to display:none and JS toggles style.display (see E1). -->
@@ -4535,7 +4585,7 @@
         <section class="adm102-panel" role="tabpanel" id="admPanel-accounts" aria-labelledby="admTab-accounts" hidden>
           <div class="adm102-sec">
             <h4>👥 Player accounts</h4>
-            <p class="prof-note" style="margin:0 0 .6rem;text-align:left"><b>Change password</b> sets a player's new password yourself, through the private owner backend. <b>Send password reset email</b> is different — it emails a reset link to the account's own email and the player picks their new password. Current passwords can't be viewed anywhere. <b>Disable login</b> locks a sign-in without deleting it; <b>Delete account</b> permanently removes the login (their game data may remain). The panel can't see whether a login is currently disabled, so both Disable and Enable are offered. Reset emails only work for accounts with a real inbox; a game-only address (for example lucy@blox.game) can never receive one. Tap an account to open its profile.</p>
+            <p class="prof-note" style="margin:0 0 .6rem;text-align:left"><b>Log in as</b> signs you in as that player through the private owner backend — your owner session is replaced, a banner reminds you whose account you're in, and you log out and sign back in as yourself afterwards. <b>Change password</b> sets a player's new password yourself, through the same backend. <b>Send password reset email</b> is different — it emails a reset link to the account's own email and the player picks their new password. Current passwords can't be viewed anywhere. <b>Disable login</b> locks a sign-in without deleting it; <b>Delete account</b> permanently removes the login (their game data may remain). The panel can't see whether a login is currently disabled, so both Disable and Enable are offered. Reset emails only work for accounts with a real inbox; a game-only address (for example lucy@blox.game) can never receive one. Tap an account to open its profile.</p>
             <div class="field"><label for="admUserSearch70">Search by username, email, or account ID</label><input id="admUserSearch70" type="text" maxlength="254" placeholder="Username, email, or UID, then Enter…" /></div>
             <div class="adm102-actions" style="margin-bottom:.5rem">
               <button class="btn sm" id="admUserClear70" type="button">Show all players</button>
@@ -4556,11 +4606,12 @@
           </div>
           <div class="adm102-sec">
             <h4>🚫 Ban / unban</h4>
-            <p class="prof-note" style="margin:0 0 .6rem;text-align:left">A ban flags the account in Blox: the player can't play games or use the site while it's on, and unbanning lifts it. It does not delete or lock their Firebase sign-in account — use <b>Disable login</b> or <b>Delete account</b> on their account card above for that.</p>
+            <p class="prof-note" style="margin:0 0 .6rem;text-align:left">A ban flags the account in Blox: the player can't play games or use the site while it's on, and unbanning lifts it. It does not delete or lock their Firebase sign-in account — use <b>Disable login</b> or <b>Delete account</b> on their account card above for that. <b>Unban all</b> lifts every Blox ban at once (permanent + timed) — it does not enable disabled logins.</p>
             <div class="field"><label for="admBanUser">Player username</label><input id="admBanUser" type="text" maxlength="24" placeholder="e.g. maya_fan99" /></div>
             <div class="adm102-actions">
               <button class="btn btn-red sm" id="admBan" type="button">Ban player</button>
               <button class="btn sm" id="admUnban" type="button">Unban player</button>
+              <button class="btn btn-green sm" id="admUnbanAll109" type="button">Unban all</button>
             </div>
           </div>
         </section>
@@ -4688,7 +4739,7 @@
             <h4>🧭 Where everything lives</h4>
             <ul>
               <li><b>Overview</b> — site stats, report counts, and the recent admin activity log.</li>
-              <li><b>Accounts</b> — search players, change passwords, disable / enable / delete logins, reset emails, Coins, and ban / unban.</li>
+              <li><b>Accounts</b> — search players, log in as a player, change passwords, disable / enable / delete logins, reset emails, Coins, and ban / unban.</li>
               <li><b>Recovery</b> — recovery-code requests from locked-out players.</li>
               <li><b>Reports &amp; Moderation</b> — report queue, removing games/items, timed bans, forum threads, and creator verification.</li>
               <li><b>Games &amp; Featured</b> — your featured picks and Game Jams.</li>
@@ -4710,6 +4761,37 @@
         <p class="auth-err adm103-err" id="adm103Err" role="alert"></p>
         <div class="adm103-btns" id="adm103Btns"></div>
       </div>
+    </div>
+
+    <!-- .109 game loading screen: shown by startPlay's wrapper before the
+         world build blocks the main thread; hidden once the game is playable
+         (or refused / stalled / left). Cover + name + creator are filled in
+         per game; the stages are real milestones, never a fake percentage. -->
+    <div id="load109" hidden role="dialog" aria-modal="true" aria-labelledby="loadName109" aria-describedby="loadStage109">
+      <button class="btn sm load109-leave" id="loadLeave109" type="button">✕ Leave</button>
+      <div class="load109-card">
+        <span class="logo-mark big load109-logo" aria-hidden="true"></span>
+        <div class="load109-cover" id="loadCover109" aria-hidden="true"></div>
+        <div class="load109-name" id="loadName109">Game</div>
+        <div class="load109-by" id="loadBy109"></div>
+        <div class="load109-bar" id="loadBar109" role="progressbar" aria-label="Loading" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1"><div class="load109-fill" id="loadFill109"></div></div>
+        <div class="load109-stage" id="loadStage109" aria-live="polite">Joining…</div>
+        <div class="load109-err" id="loadErr109" hidden>
+          <div class="load109-err-title" id="loadErrTitle109">This is taking longer than usual…</div>
+          <div class="load109-err-msg" id="loadErrMsg109"></div>
+          <div class="load109-btns">
+            <button class="btn btn-blue" id="loadRetry109" type="button">Try again</button>
+            <button class="btn" id="loadErrLeave109" type="button">Leave</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- .109 owner login-as banner: only while the owner is signed in as
+         another account via Admin → Accounts → Log in as. -->
+    <div id="loginAsBanner109" hidden role="status">
+      <span class="lab109-text" id="loginAsText109"></span>
+      <button class="btn sm" id="loginAsLogout109" type="button">Log out</button>
     </div>
 
     <div class="bot-modal" id="settingsModal" hidden>
@@ -5118,7 +5200,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.108"; /* .106: version bump */ /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
+    window.BLOX_VERSION = "2026-11-30.109"; /* .106: version bump */ /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
        .49 Dad fixes (from the .47 live play-test): the staircase is unmissable now (red-carpet steps, handrail, runner rug, glowing newel, floating STAIRS sign), the laundry doorway is widened to 2.8 with the washer + dryer facing it, and the camera raises over furniture / fades occluders / only hides the avatar inside-the-head close instead of filling the screen with wall.
        .49 99 Nights fixes: bot rescues are paced (player finds a site first, or one bot rescue per day from day 2), rescued children's tags say HOME SAFE, holding E by a pine chops it down (with the chop prompt + progress), chop power respects axe/class again, owls are repelled by firelight, and the 99 Nights byline reads BLOX on the card and the detail page alike.
        .49 Blade Ball fixes (from the .48 live play-test): the block window is widened and a block pressed while the ball closes in stays live until it arrives (deflect verified end-to-end), the Block READY pill is a real clickable button on desktop, a player elimination no longer ends the round — in Solo Practice the round ends there and the eliminated player returns to the lobby instead of auto-starting the next round; the winner is named in chat + banner with +10 Coins to the winning player/team.
@@ -15741,6 +15823,7 @@
          renderStatusBanners only fires while P/E exist, and they are
          nulled by the exit before any nested show() runs. */
       if (typeof renderStatusBanners === "function") renderStatusBanners();
+      if (typeof syncLoginAsBanner109 === "function") syncLoginAsBanner109(); /* .109: login-as banner follows navigation */
       window.scrollTo(0,0);
     }
     document.querySelectorAll(".nav button").forEach(function(b){
@@ -20673,6 +20756,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       var loBtn68 = $("btnLogout");
       if (loBtn68){ var loLab68 = loBtn68.querySelector(".side-label"); if (loLab68) loLab68.textContent = loTxt68; else loBtn68.textContent = loTxt68; loBtn68.hidden = false; /* .91: Log Out is back everywhere, installed/standalone PWA included (reverses .89 hiding); guests keep "Switch account / Sign In" too */ }
       syncGuestBanner();
+      if (typeof syncLoginAsBanner109 === "function") syncLoginAsBanner109(); /* .109: login-as banner follows sign-in/out */
       var admBtn = $("btnAdmin"); if (admBtn) admBtn.hidden = !(logged && isOwnerUid(S.user.uid));
       if (logged){
         var nm91 = (typeof S.user.name === "string" && S.user.name) ? S.user.name : "player"; /* .91: guard name/colors shapes */
@@ -22392,6 +22476,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       sweepTrades67(); /* .70 D1: finish any accepted trade whose snapshot was missed last session */
       show("home");
       if (u.deactivated) showDeactivatedScreen(); /* .24: a deactivated account lands on the reactivate screen, not the homepage */
+      if (typeof syncLoginAsBanner109 === "function") syncLoginAsBanner109(); /* .109: banner on once the login-as profile lands; a normal sign-in clears a stale flag */
     }
     /* ================= Guests, device saves & Save Codes (.23) =================
        Sign-in state is per-website, so a new Blox link starts signed out.
@@ -23580,6 +23665,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       heartbeatTimer = setInterval(beat, 60000);
     }
     $("btnLogout").addEventListener("click", function(){
+      if (typeof clearLoginAsFlag109 === "function") clearLoginAsFlag109(); /* .109: any log out ends login-as */
       if (S.user && S.user.guest){ guestGoSignIn(); return; }
       if (!S.user){ S.browsing = false; show("auth"); return; }
       if (P) leavePlay();
@@ -39490,7 +39576,190 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
     }
     function obby26Cleanup(){ var d = $("obby26Hud"); if (d) d.remove(); }
 
+    /* ================= .109 game loading screen =================
+       startPlay is now a wrapper: it paints a full-screen loading overlay
+       (cover, name, creator, animated Blox logo, real stage text) and only
+       then — after a double rAF so the overlay actually paints — runs the
+       original synchronous startPlay body (startPlayInner109), which would
+       otherwise block the main thread before anything could show. The
+       overlay stays until the game is playable (world built, P created,
+       controls bound in the inner tail, first playLoop frame rendered),
+       with a ~600ms minimum so it never flashes. Refusals inside the inner
+       (maintenance / banned / private / paid / no THREE / signed out) hide
+       it immediately and keep their existing toast/redirect. A 20s stall
+       or an inner exception switches it to an honest error state with
+       Try again / Leave — never an infinite spinner. Leaving mid-load
+       cancels the deferred start via the generation token and reuses
+       leavePlay teardown, so no zombie rAF/audio/listeners survive.
+       Respawn never comes through here; rejoin and game-to-game switches
+       do (every startPlay caller gets the overlay). No Firestore reads. */
+    var LOAD109 = null; /* active load: {gen, game, opts, shownAt, stallTimer, hideTimer, innerDone, error} */
+    var LOAD_GEN109 = 0;
+    function loadStage109(n, text){
+      if (!LOAD109 || LOAD109.error) return;
+      var s = $("loadStage109"); if (s && text) s.textContent = text;
+      var f = $("loadFill109"); if (f) f.style.width = (n * 25) + "%";
+      var bar = $("loadBar109"); if (bar) bar.setAttribute("aria-valuenow", String(n));
+    }
+    function loadClearTimers109(cur){
+      if (!cur) return;
+      if (cur.stallTimer){ clearTimeout(cur.stallTimer); cur.stallTimer = null; }
+      if (cur.hideTimer){ clearTimeout(cur.hideTimer); cur.hideTimer = null; }
+    }
+    function loadHideNow109(){
+      var ov = $("load109");
+      if (ov){ ov.hidden = true; ov.classList.remove("show109"); }
+    }
+    function loadCancel109(){
+      /* Leave / log out / leavePlay mid-load: kill the deferred start and
+         any pending hide, drop the overlay immediately. */
+      LOAD_GEN109++;
+      loadClearTimers109(LOAD109);
+      LOAD109 = null;
+      loadHideNow109();
+    }
+    function loadClearError109(){
+      if (LOAD109) LOAD109.error = false;
+      var err = $("loadErr109"); if (err) err.hidden = true;
+      var bar = $("loadBar109"); if (bar) bar.hidden = false;
+      var st = $("loadStage109"); if (st) st.hidden = false;
+    }
+    function loadShow109(game, opts){
+      loadClearTimers109(LOAD109);
+      var gen = ++LOAD_GEN109;
+      var ov = $("load109");
+      var kind109 = (game && typeof game.build === "function") ? game.id : "user";
+      var cover = $("loadCover109");
+      if (cover){ try { cover.innerHTML = thumbHTML(game, kind109); } catch(e){ cover.innerHTML = ""; } }
+      var nm = $("loadName109"); if (nm) nm.textContent = (game && game.name) || "Game";
+      var by = $("loadBy109");
+      if (by){
+        var author109 = "";
+        try { author109 = gameAuthorName(game) || (game && game.author) || "Blox Team"; }
+        catch(e){ author109 = (game && game.author) || "Blox Team"; }
+        by.textContent = author109 ? ("by " + author109) : "";
+      }
+      loadClearError109();
+      LOAD109 = { gen: gen, game: game, opts: opts || {}, shownAt: Date.now(),
+                  stallTimer: null, hideTimer: null, innerDone: false, error: false };
+      loadStage109(1, "Joining…");
+      if (ov){ ov.hidden = false; void ov.offsetWidth; ov.classList.add("show109"); }
+      LOAD109.stallTimer = setTimeout(function(){
+        if (gen !== LOAD_GEN109 || !LOAD109 || LOAD109.gen !== gen) return;
+        if (LOAD109.innerDone){ loadFinish109(gen); return; } /* built — just waiting on a frame (hidden tab) */
+        loadFail109(gen, "This is taking longer than usual…",
+          "The game hasn't finished loading. You can keep waiting a bit, try again, or leave — nothing is lost.");
+      }, 20000);
+      return gen;
+    }
+    function loadFinish109(gen){
+      var cur = LOAD109;
+      if (!cur || cur.gen !== gen || gen !== LOAD_GEN109 || cur.error) return;
+      if (cur.stallTimer){ clearTimeout(cur.stallTimer); cur.stallTimer = null; }
+      loadStage109(4, "Ready!");
+      var wait109 = Math.max(0, 600 - (Date.now() - cur.shownAt));
+      cur.hideTimer = setTimeout(function(){
+        if (gen !== LOAD_GEN109 || !LOAD109 || LOAD109.gen !== gen) return;
+        var ov = $("load109");
+        if (ov) ov.classList.remove("show109");
+        cur.hideTimer = setTimeout(function(){
+          if (gen !== LOAD_GEN109 || !LOAD109 || LOAD109.gen !== gen) return;
+          loadHideNow109();
+          LOAD109 = null;
+        }, 230);
+      }, wait109);
+    }
+    function loadFail109(gen, title, msg){
+      var cur = LOAD109;
+      if (!cur || cur.gen !== gen || gen !== LOAD_GEN109) return;
+      cur.error = true;
+      loadClearTimers109(cur);
+      var t = $("loadErrTitle109"); if (t) t.textContent = title;
+      var m = $("loadErrMsg109"); if (m) m.textContent = msg || "";
+      var err = $("loadErr109"); if (err) err.hidden = false;
+      var bar = $("loadBar109"); if (bar) bar.hidden = true;
+      var st = $("loadStage109"); if (st) st.hidden = true;
+      var ov = $("load109"); if (ov){ ov.hidden = false; ov.classList.add("show109"); }
+    }
+    function loadLeave109(){
+      var cur = LOAD109;
+      var from109 = (cur && cur.opts && cur.opts.from) || "home";
+      loadCancel109();
+      if (P){ leavePlay(); return; }
+      var root109 = document.getElementById("hush69-root");
+      if (root109 && !root109.hidden && typeof HUSH69 !== "undefined" && HUSH69.exitToBlox){ HUSH69.exitToBlox(); return; }
+      if (from109 === "editor") show("editor");
+      else if (from109 === "game") show("game");
+      else show("home");
+    }
+    function loadRetry109(){
+      var cur = LOAD109;
+      if (!cur) return;
+      var game109 = cur.game, opts109 = cur.opts;
+      loadCancel109();
+      if (P) leavePlay(); /* clean up any half-built session first */
+      else {
+        var root109 = document.getElementById("hush69-root");
+        if (root109 && !root109.hidden && typeof HUSH69 !== "undefined" && HUSH69.exitToBlox) HUSH69.exitToBlox();
+      }
+      startPlay(game109, opts109);
+    }
+    (function(){
+      var lv = $("loadLeave109"); if (lv) lv.addEventListener("click", loadLeave109);
+      var el = $("loadErrLeave109"); if (el) el.addEventListener("click", loadLeave109);
+      var rt = $("loadRetry109"); if (rt) rt.addEventListener("click", loadRetry109);
+    })();
     function startPlay(game, opts){
+      opts = opts || {};
+      var gen109 = loadShow109(game, opts);
+      /* Double rAF: the overlay paints before the synchronous build below
+         blocks the main thread. The generation token cancels a deferred
+         start if the player leaves (or starts another game) first. */
+      requestAnimationFrame(function(){
+        requestAnimationFrame(function(){
+          if (gen109 !== LOAD_GEN109 || !LOAD109 || LOAD109.gen !== gen109) return;
+          var pBefore109 = P;
+          var started109 = false;
+          try {
+            started109 = startPlayInner109(game, opts) === true;
+          } catch(ex109){
+            loadFail109(gen109, "Something went wrong loading this game.",
+              (ex109 && ex109.message) ? String(ex109.message) : "The game couldn't start. Try again, or leave and pick another game.");
+            return;
+          }
+          if (gen109 !== LOAD_GEN109 || !LOAD109 || LOAD109.gen !== gen109) return; /* left during the build */
+          var hushMenu109 = false;
+          if (!started109){
+            var root109 = document.getElementById("hush69-root");
+            hushMenu109 = !!(game && game.mode === "hush" && !(opts && opts.deploy71) && root109 && !root109.hidden);
+          }
+          if (!started109 && !hushMenu109){
+            /* Refused inside (maintenance / banned / private / paid /
+               no THREE / signed out): its toast/redirect already ran —
+               drop the overlay right away, no minimum-display hold. */
+            loadCancel109();
+            return;
+          }
+          if (LOAD109.error) loadClearError109(); /* a stall fired while a hidden tab held the start back — it landed after all */
+          LOAD109.innerDone = true;
+          if (hushMenu109 || !P || P === pBefore109){
+            loadFinish109(gen109); /* HUSH menu mounted = the playable surface */
+            return;
+          }
+          /* Stay until the first playLoop frame has rendered: the inner
+             scheduled it with rAF, so a double rAF here lands after it. */
+          var p109 = P, pg109 = P.gen91;
+          requestAnimationFrame(function(){
+            requestAnimationFrame(function(){
+              if (gen109 !== LOAD_GEN109 || !LOAD109 || LOAD109.gen !== gen109) return;
+              if (P !== p109 || P.gen91 !== pg109) return; /* left / switched — that path owns the overlay */
+              loadFinish109(gen109);
+            });
+          });
+        });
+      });
+    }
+    function startPlayInner109(game, opts){
       opts = opts || {};
       /* .91 spin fix: no input state carries into a session — a key or stick
          held in the menu/editor (or left live by the last game) must not
@@ -39504,7 +39773,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       if (S.user.deactivated){ toast("Your account is deactivated — reactivate it to play games again."); return; }
       if (game.visibility === "private" && game.author !== S.user.name){ toast("🔒 This game is private — only its creator can play it."); return; }
       if (gamePrice(game) > 0 && !canPlayGame(game)){ toast("🔒 “" + (game.name || "This game") + "” costs " + fmtCoins(gamePrice(game)) + " Coins to play — open its game page to unlock it once, then it's yours forever."); openGameDetail(game, (typeof game.build === "function" ? game.id : "user")); return; }
-      if (game.mode === "hush" && !(opts && opts.deploy71)){ hushStart69(game, opts); return; }
+      if (game.mode === "hush" && !(opts && opts.deploy71)){ loadStage109(2, "Loading world…"); hushStart69(game, opts); return; } /* .109: menu mount is the playable surface — the wrapper finishes the overlay */
       if (game.mode === "hush" && opts && opts.deploy71){ hushStart71(game, opts); /* .71 W2: deploy — NO return: fall through to the normal 3D setup below (THREE guard, server pick, parts, renderer, scene, avatar, P, HUD reset, initHush71, tail). */ }
       if (!window.THREE){ toast("3D failed to load — check your connection and try again."); return; }
       hideToast(); /* .58 W3: a badge toast from the last game must not greet this one */
@@ -39515,6 +39784,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         : ((S.detailGame && S.detailGame === game) ? (S.selectedServer || 0) : 0));
       srvIdx = Math.max(0, Math.min(2, srvIdx|0));
       var srvId = opts.serverId || serverIdFromIndex(srvIdx);
+      loadStage109(2, "Loading world…"); /* .109 real milestone: the parts/world build starts here */
       var parts = game.build ? game.build() : cloneParts(game.parts);
       parts = parts.filter(function(p){ return p.hidden104 !== true; }); /* .104: hidden parts don't load — no mesh, no collider, no coin, no spawn */
       game.plays = (game.plays || 0) + 1;
@@ -39572,6 +39842,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         world.add(buildTerrainScatter105(terr105));
         spawnPoint.y = Math.max(spawnPoint.y, terrainHeightAt105(terr105, spawnPoint.x, spawnPoint.z) + 0.1); /* never spawn under a hill */
       }
+      loadStage109(3, "Spawning…"); /* .109 real milestone: avatar + player session setup starts here */
       var avatar = buildAvatarMesh(engPlayerLook105(game)); /* .105 Character Maker: the place's designed character, or your own avatar */
       if (game.char105) avatar.scale.setScalar(game.char105.scale || 1);
       scene.add(avatar);
@@ -39835,6 +40106,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       if (game.mode !== "hush") try { ambStart48(game); } catch(e){ reportPlayErr40("Game setup (ambience): " + (e && e.message ? e.message : e)); } /* .48: the game's background noise starts with the game — .71 W5: not in HUSH */
       try { var sp52 = $("soundPrompt52"); if (sp52 && !sp52.onclick) sp52.onclick = function(){ try { audioUnlock52(); } catch(e){} try { testSound52(); } catch(e){} sp52.hidden = true; }; audioMaybePrompt52(); } catch(e){ reportPlayErr40("Game setup (sound prompt): " + (e && e.message ? e.message : e)); }
       try { syncMusicMuteBtn37(); } catch(e){ reportPlayErr40("Game setup (music button): " + (e && e.message ? e.message : e)); }
+      return true; /* .109: started — the wrapper keeps the overlay up until the first frame renders */
     }
     /* ================= Creator UI + scripts at play time =================
        A place's saved UI elements float over the game screen; its saved
@@ -50014,6 +50286,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
     document.addEventListener("fullscreenchange", sizePlay);
     function leavePlay(){
       hideToast(); /* .58 W3: leaving must not carry a toast into the next game */
+      if (typeof loadCancel109 === "function" && LOAD109) loadCancel109(); /* .109: leaving mid-load cancels the deferred start + overlay */
       /* .91 spin fix: input state and the loop generation die with the
          session — even on the !P early return below, so no stuck key/stick
          or stale rAF chain can steer the next game. */
@@ -71408,6 +71681,179 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
     }
     $("admBan").addEventListener("click", function(){ admBanAction(true); });
     $("admUnban").addEventListener("click", function(){ admBanAction(false); });
+    /* ================= .109 Unban all =================
+       Lifts EVERY Blox account ban at once: permanent (profiles.banned,
+       admBanAction) and timed (profiles.bannedUntil, admTimedBan70 /
+       removals). Disabled logins are separate and are NOT touched;
+       community bannedUids are per-community and are NOT touched; there
+       is no IP/device ban in Blox. The real banned set is queried fresh
+       (paginated one-shot gets, no listener — .108 quota discipline),
+       deduped by uid, and confirmed with the real count before any
+       write. Writes are batched (chunks of 400) clearing all ban state
+       with admTimedBan70's lift semantics (a ban-only modRemoval marker
+       clears; a removal record stays). A refused batch falls back to
+       per-doc writes so failures are isolated and reported honestly —
+       never claimed as success. */
+    var ADM_UNBAN_ALL_BUSY109 = false;
+    function admUnbanAllBtn109(label, disabled){
+      var b = $("admUnbanAll109");
+      if (b){ if (label) b.textContent = label; b.disabled = !!disabled; }
+    }
+    function admUnbanAllQuery109(){
+      var byUid = {};
+      function page(field, op, val, mark){
+        var last = null;
+        function step(){
+          var q = FB.db.collection("profiles").where(field, op, val).orderBy(field).limit(200);
+          if (last) q = q.startAfter(last);
+          return q.get().then(function(snap){
+            snap.docs.forEach(function(d){
+              var data = d.data() || {};
+              if (!byUid[d.id]) byUid[d.id] = {
+                uid: d.id, name: data.username || "player",
+                modRemoval: (data.modRemoval && typeof data.modRemoval === "object") ? data.modRemoval : null,
+                perm: false, timed: false
+              };
+              mark(byUid[d.id]);
+            });
+            if (snap.docs.length === 200){ last = snap.docs[snap.docs.length - 1]; return step(); }
+            return null;
+          });
+        }
+        return step();
+      }
+      return page("banned", "==", true, function(e){ e.perm = true; })
+        .then(function(){ return page("bannedUntil", ">", Date.now(), function(e){ e.timed = true; }); })
+        .then(function(){
+          var list = Object.keys(byUid).map(function(k){ return byUid[k]; });
+          var perm = 0, timed = 0;
+          list.forEach(function(e){ if (e.perm) perm++; if (e.timed) timed++; });
+          return { list: list, perm: perm, timed: timed };
+        });
+    }
+    function admUnbanAllRun109(list, onProgress){
+      var total = list.length, done = 0, failed = [], firstErr = null;
+      function payload(e){
+        var upd = { banned: false, bannedAt: fbTs(), bannedBy: S.user ? S.user.name : "",
+                    bannedUntil: 0, timedBanBy: S.user ? S.user.name : "", timedBanReason: "" };
+        if (e.modRemoval && e.modRemoval.kind === "ban") upd.modRemoval = null;
+        return upd;
+      }
+      function progress(){ if (onProgress) onProgress(done + failed.length, total); }
+      function chunk(i){
+        if (i >= list.length) return Promise.resolve();
+        var slice = list.slice(i, i + 400);
+        var batch = FB.db.batch();
+        slice.forEach(function(e){ batch.update(FB.db.collection("profiles").doc(e.uid), payload(e)); });
+        return batch.commit().then(function(){
+          done += slice.length; progress();
+          return chunk(i + 400);
+        }).catch(function(err){
+          if (!firstErr) firstErr = err;
+          var chain = Promise.resolve();
+          slice.forEach(function(e){
+            chain = chain.then(function(){
+              return FB.db.collection("profiles").doc(e.uid).update(payload(e)).then(function(){
+                done++; progress();
+              }).catch(function(e2){
+                if (!firstErr) firstErr = e2;
+                failed.push(e.name); progress();
+              });
+            });
+          });
+          return chain.then(function(){ return chunk(i + 400); });
+        });
+      }
+      progress();
+      return chunk(0).then(function(){ return { done: done, failed: failed, firstErr: firstErr }; });
+    }
+    function admUnbanAll109(){
+      if (!S.user || !isOwnerUid(S.user.uid)){ admSay("Only the owner account can do this.", true); return; }
+      if (!FB.ok){ admSay("Online data couldn't load — check your connection.", true); return; }
+      if (ADM_UNBAN_ALL_BUSY109 || ADM103_BUSY) return;
+      ADM_UNBAN_ALL_BUSY109 = true;
+      admUnbanAllBtn109("Checking bans…", true);
+      admSay("Checking who is banned…");
+      admUnbanAllQuery109().then(function(res){
+        var total = res.list.length;
+        if (!total){
+          ADM_UNBAN_ALL_BUSY109 = false;
+          admUnbanAllBtn109("Unban all", false);
+          admSay("✓ Nobody is banned right now — nothing to unban.");
+          toast("✓ Nobody is banned right now.");
+          return;
+        }
+        var parts = [];
+        if (res.perm) parts.push(res.perm + " permanent");
+        if (res.timed) parts.push(res.timed + " timed");
+        var ui = adm103Open("Unban all " + total + (total === 1 ? " player" : " players") + "?");
+        if (!ui){ ADM_UNBAN_ALL_BUSY109 = false; admUnbanAllBtn109("Unban all", false); return; }
+        ui.body.appendChild(adm103El("p", null,
+          "This lifts every Blox ban right now — " + total + (total === 1 ? " account" : " accounts") +
+          " (" + parts.join(", ") + "). Everyone unbanned can play again immediately."));
+        ui.body.appendChild(adm103El("p", null,
+          "This only lifts Blox bans. It does not enable disabled logins (use Enable login on an account card for that), and it doesn't touch community bans."));
+        var prog = adm103El("p", null, "");
+        ui.body.appendChild(prog);
+        var cancel = adm103Btn("Cancel", "", function(){
+          adm103Close();
+          ADM_UNBAN_ALL_BUSY109 = false;
+          admUnbanAllBtn109("Unban all", false);
+          admSay("Unban all cancelled — nothing was changed.");
+        });
+        var yes = adm103Btn("Unban all", "btn-green", function(){
+          if (ADM103_BUSY) return;
+          if (!S.user || !isOwnerUid(S.user.uid)){
+            adm103Err("Only the owner account can do this. Nothing was changed.");
+            return;
+          }
+          adm103SetBusy(yes, "Unbanning… 0/" + total);
+          adm103Err("");
+          admUnbanAllRun109(res.list, function(x, y){
+            prog.textContent = "Unbanning… " + x + " of " + y;
+            yes.textContent = "Unbanning… " + x + "/" + y;
+            admUnbanAllBtn109("Unbanning… " + x + "/" + y, true);
+            admSay("Unbanning… " + x + " of " + y);
+          }).then(function(out){
+            ADM_UNBAN_ALL_BUSY109 = false;
+            adm103ClearBusy(); adm103Close();
+            var isErr = out.failed.length > 0, msg;
+            if (!isErr){
+              msg = "✓ Unbanned " + out.done + (out.done === 1 ? " player" : " players") + " — every Blox ban is lifted.";
+              admUnbanAllBtn109("Unban all", false);
+            } else {
+              var code = (out.firstErr && out.firstErr.code) || "error";
+              msg = "⚠️ Unbanned " + out.done + " of " + total + " — " + out.failed.length +
+                " couldn't be unbanned (" + code + "). " +
+                (code === "permission-denied"
+                  ? "The database refused the write — the Firestore rules may not let the owner edit other players' profiles yet; an owner exception has to be added to the rules before this works. "
+                  : "") +
+                "Still banned: " + out.failed.slice(0, 8).join(", ") +
+                (out.failed.length > 8 ? ", and " + (out.failed.length - 8) + " more" : "") + ".";
+              admUnbanAllBtn109("Retry — unban remaining", false);
+            }
+            admSay(msg, isErr);
+            toast(isErr
+              ? "⚠️ Unbanned " + out.done + " of " + total + " — see the Admin panel."
+              : "✓ Unbanned " + out.done + (out.done === 1 ? " player." : " players."));
+            if (out.done > 0) admLog78("user.unban", "", "", "user",
+              "Unban all: lifted " + out.done + " ban" + (out.done === 1 ? "" : "s") +
+              (out.failed.length ? " (" + out.failed.length + " failed)" : ""));
+            admLoadTimedBans36();
+            admLoadUsers70(true); renderAdmUsers70();
+          });
+        });
+        ui.btns.appendChild(cancel);
+        ui.btns.appendChild(yes);
+        yes.focus();
+      }).catch(function(err){
+        ADM_UNBAN_ALL_BUSY109 = false;
+        admUnbanAllBtn109("Unban all", false);
+        admSay("⚠️ Couldn't check who is banned — the database refused the read (" +
+          ((err && err.code) || "error") + "). Nothing was changed.", true);
+      });
+    }
+    $("admUnbanAll109").addEventListener("click", admUnbanAll109);
     function admMaintAction(on){
       if (!FB.ok){ admSay("Online data couldn't load — check your connection.", true); return; }
       var msg = $("admMaintMsg").value.trim();
@@ -72123,10 +72569,9 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
        (rendered by admUserRow70). Failure shows the exact Firebase error code
        and message — NOT authErrText (which rewrites auth/user-not-found as a
        login hint) and never a generic message. No password is ever stored,
-       displayed or accepted anywhere in this feature. "Login as user" is
-       deliberately NOT built: it needs a backend to mint a Firebase custom
-       token (a paid server-side admin tool) and Blox has no
-       backend — the User management area says so in plain text instead. */
+       displayed or accepted anywhere in this feature. (.109: "Log in as"
+       IS built now — the private owner backend mints a one-time Firebase
+       custom token; see admLoginAs109 below.) */
     function admSendReset71(e){
       if (!S.user || !isOwnerUid(S.user.uid)) return;
       if (!FB.ok){ ADM70.resetUid = e.uid; ADM70.resetMsg = "Online accounts couldn't load — check your connection and refresh."; ADM70.resetErr = true; renderAdmUsers70(); return; }
@@ -72144,8 +72589,9 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       });
     }
     /* ================= .103 owner-admin backend actions =================
-       Change password / delete account / disable+enable login run on a
-       private Vercel backend (POST /api/owner-admin). The secret key
+       Change password / delete account / disable+enable login / log in as
+       (.109) run on a private Vercel backend (POST /api/owner-admin).
+       The secret key
        lives ONLY in that backend's environment variables — never in
        this page. Every handler re-checks the owner UID, and the backend
        independently verifies the signed-in owner's ID token before
@@ -72170,6 +72616,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         CONFIRM_MISMATCH: "The confirmation didn't match that account, so nothing was changed. Check what you typed and try again.",
         OWNER_PROTECTED: "The owner account is protected — that action can't be used on it. Nothing was changed.",
         NOT_FOUND: "That account couldn't be found — it may already be deleted. Nothing was changed.",
+        ACCOUNT_DISABLED: "That account's login is disabled — enable it first, then log in as them. Nothing was changed.",
         RATE_LIMITED: "Too many tries in a row. Wait a bit, then try again. Nothing was changed.",
         UPSTREAM: "The account service had a problem handling that. Nothing was changed — try again in a bit."
       };
@@ -72260,7 +72707,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
     }
     function adm103Setup(){
       var ui = adm103Open("Owner backend not set up yet"); if (!ui) return;
-      ui.body.appendChild(adm103El("p", null, "That action didn't happen — nothing was changed. Changing passwords, deleting accounts, and disabling logins run on a private backend, and it isn't set up yet (or couldn't be reached). To switch it on:"));
+      ui.body.appendChild(adm103El("p", null, "That action didn't happen — nothing was changed. Changing passwords, deleting accounts, disabling logins, and logging in as a player run on a private backend, and it isn't set up yet (or couldn't be reached). To switch it on:"));
       var ol = adm103El("ol", "adm103-steps");
       [
         "Firebase console → blox-b273c → gear → Project settings → Service accounts → Generate new private key.",
@@ -72397,6 +72844,125 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       ui.btns.appendChild(yes);
       yes.focus();
     }
+    /* ================= .109 owner "Log in as" =================
+       Admin → Accounts → Log in as: the private owner backend verifies the
+       owner's ID token server-side and mints a one-time Firebase custom
+       token for the target account (600s expiry). This page exchanges it
+       with signInWithCustomToken — a plain REST exchange, no popup or
+       redirect — so it works identically on GitHub Pages, Vercel,
+       Neocities, the launcher/downloaded copy, and the sites.google.com
+       embed. The token lives only in a local variable for the exchange:
+       never stored, never in a URL, never logged or shown. The owner's
+       session is replaced by the target's; coming back means logging out
+       (banner button) and signing in as the owner again. A sessionStorage
+       flag remembers whose account this is so the banner survives
+       navigation and reloads; it is cleared on sign-out and whenever a
+       different account signs in normally. While logged in as a non-owner
+       the Admin menu stays hidden (existing owner-UID gating, no
+       exceptions added here). */
+    var LOGIN_AS_KEY109 = "blox109:loginAs";
+    function loginAsFlag109(){
+      try {
+        var raw = sessionStorage.getItem(LOGIN_AS_KEY109);
+        if (!raw) return null;
+        var f = JSON.parse(raw);
+        return (f && f.uid) ? f : null;
+      } catch(e){ return null; }
+    }
+    function setLoginAsFlag109(uid, name){
+      try { sessionStorage.setItem(LOGIN_AS_KEY109, JSON.stringify({ uid: uid, name: name || "", at: Date.now() })); } catch(e){}
+    }
+    function clearLoginAsFlag109(){
+      try { sessionStorage.removeItem(LOGIN_AS_KEY109); } catch(e){}
+    }
+    function syncLoginAsBanner109(){
+      var bar = $("loginAsBanner109"); if (!bar) return;
+      var flag = loginAsFlag109();
+      /* A normal sign-in as anyone else (or as the owner) ends login-as:
+         the flag only ever describes the account it was set for. Logging
+         in as your own account shows no banner and clears the flag. One
+         grace window: right after the token exchange S.user is still the
+         owner profile until the target profile lands — a fresh flag with
+         the owner still current is that pending switch, not a normal
+         sign-in, so it is kept (banner stays hidden until the uid match). */
+      if (flag && S.user && (flag.uid !== S.user.uid || isOwnerUid(S.user.uid))){
+        var pending109 = isOwnerUid(S.user.uid) && flag.uid !== S.user.uid &&
+          flag.at && (Date.now() - flag.at < 60000);
+        if (!pending109){ clearLoginAsFlag109(); flag = null; }
+      }
+      var show109 = !!(flag && S.user && flag.uid === S.user.uid && !isOwnerUid(S.user.uid));
+      bar.hidden = !show109;
+      if (show109){
+        var t = $("loginAsText109");
+        if (t) t.textContent = "👤 You're logged in as " + (S.user.name || flag.name || "player") + " (owner login-as)";
+      }
+    }
+    function admLoginAs109(e){
+      if (!admOwnerGate103()){ admSay("Only the owner account can do this.", true); return; }
+      var ui = adm103Open("Log in as " + (e.name || "player") + "?"); if (!ui) return;
+      ui.body.appendChild(adm103El("p", null, "You'll be signed in as " + adm103Who(e) + " — you'll see Blox exactly as they do, and anything you do happens on their account."));
+      ui.body.appendChild(adm103El("p", null, "Your owner session is replaced while you're in their account. A banner at the top will remind you whose account you're in; use its Log out button when you're done, then sign back in as yourself."));
+      var cancel = adm103Btn("Cancel", "", adm103Close);
+      var yes = adm103Btn("Log in as " + (e.name || "player"), "btn-blue", function(){
+        if (ADM103_BUSY) return;
+        if (!admOwnerGate103()){ adm103Err("Only the owner account can do this. Nothing was changed — you're still signed in as yourself."); return; }
+        adm103SetBusy(yes, "Signing in…");
+        adm103Err("");
+        admOwnerCall103({ action: "loginAs", uid: e.uid }).then(function(data){
+          var token109 = data && data.customToken;
+          if (!token109 || typeof token109 !== "string"){
+            adm103Fail({ text: "The owner backend didn't return a sign-in token. Nothing was changed — you're still signed in as yourself." });
+            return;
+          }
+          /* Flag first, so the banner is right the moment the new session
+             lands, then exchange. The token stays in this local variable
+             only and is cleared right after the call. */
+          setLoginAsFlag109(e.uid, e.name || "");
+          var exchange109;
+          try { exchange109 = FB.auth.signInWithCustomToken(token109); }
+          catch(ex109){ exchange109 = Promise.reject(ex109); }
+          token109 = "";
+          exchange109.then(function(){
+            adm103ClearBusy(); adm103Close();
+            admLog78("user.login_as", e.uid, e.name || "", "user", "Owner logged in as this account via backend");
+            /* onAuthStateChanged loads the target profile and loginAs(u)
+               lands Home; the banner syncs then, from the flag + uid
+               match (S.user is still the owner profile at this instant). */
+            if (!isOwnerUid(e.uid)) toast("👤 You're now logged in as " + (e.name || "player") + ". Log out from the banner when you're done.");
+          }).catch(function(){
+            /* Firebase keeps the current user when the exchange fails, so
+               there is no half-switched session — say so honestly. */
+            clearLoginAsFlag109();
+            var stillOwner109 = !!(FB.auth && FB.auth.currentUser && isOwnerUid(FB.auth.currentUser.uid));
+            adm103Fail({ text: "That sign-in didn't go through. " + (stillOwner109
+              ? "Nothing was changed — you're still signed in as yourself."
+              : "Check who you're signed in as before trying again.") });
+            syncLoginAsBanner109();
+          });
+        }).catch(function(err){
+          /* Backend / network / setup failure: the owner session is
+             untouched. The setup dialog already says nothing changed. */
+          if (err && err.text) err = { text: err.text + " You're still signed in as yourself." };
+          adm103Fail(err);
+        });
+      });
+      ui.btns.appendChild(cancel);
+      ui.btns.appendChild(yes);
+      yes.focus();
+    }
+    /* Banner Log out: clear the flag, then the existing log-out flow
+       (leave game, clear presence, detach, sign out, login screen) — the
+       owner signs back in himself. Wired once; the markup is static. */
+    (function(){
+      var b = $("loginAsLogout109"); if (!b) return;
+      b.addEventListener("click", function(){
+        clearLoginAsFlag109();
+        var bar = $("loginAsBanner109"); if (bar) bar.hidden = true;
+        var lo = $("btnLogout");
+        if (lo) lo.click();
+        else if (FB.ok && FB.auth) FB.auth.signOut().catch(function(){});
+      });
+    })();
     function admUserRow70(e){
       /* .102: tidy account card — name + status up top, email / UID /
          last seen / recovery status as meta lines, and one actions row.
@@ -72472,7 +73038,8 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
           }
         }
         /* .103 owner-backend actions — owner only; each handler re-checks
-           the owner UID. Delete/disable/enable are hidden on the owner row. */
+           the owner UID. Log in as (.109) + Change password show on every
+           row incl. the owner's; delete/disable/enable hide on the owner row. */
         if (S.user && isOwnerUid(S.user.uid)){
           var mk103 = function(label, cls, fn){
             var b = document.createElement("button");
@@ -72481,6 +73048,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
             bar.appendChild(b);
             return b;
           };
+          mk103("Log in as", "btn-blue", function(){ admLoginAs109(e); });
           mk103("Change password", "btn-green", function(){ admChangePassword103(e); });
           if (!isOwnerUid(e.uid)){
             mk103("Disable login", "", function(){ admSetDisabled103(e, true); });
@@ -72644,6 +73212,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
           var aeW91 = $("authErr");
           if (aeW91 && aeW91.textContent.indexOf("Still checking your saved sign-in") === 0) aeW91.textContent = "";
         if (!fbUser){
+          clearLoginAsFlag109(); /* .109: sign-out ends login-as (banner hides via syncTopBar/show hooks) */
           if (!bootDone && resumeGuest44()){ bootDone = true; return; }
           detachListeners();
           clearNotifyState77(); /* .77 P11: covers sign-outs that bypass btnLogout (passkey sign-out, account deletion) via the auth-state callback */
