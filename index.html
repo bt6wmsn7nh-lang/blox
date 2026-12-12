@@ -2151,6 +2151,32 @@
         .section-head{ margin:1.8rem 0 .85rem; }
       }
       /* ================= end .107 visual upgrade ================= */
+      /* ================= V1.11 account security ================= */
+      .sec111-input{ width:100%; box-sizing:border-box; border-radius:10px;
+        border:1.5px solid var(--line); background:var(--panel-2); color:var(--ink);
+        padding:.6rem; min-height:2.7rem; }
+      .sec111-grid{ display:grid; grid-template-columns:1fr 1fr; gap:.6rem; margin-bottom:.6rem; }
+      @media (max-width:560px){ .sec111-grid{ grid-template-columns:1fr; } }
+      #totpGate111{ position:fixed; inset:0; z-index:10001; display:grid; place-items:center;
+        padding:1rem; padding-bottom:calc(1rem + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        background:rgba(10,8,24,.72); backdrop-filter:blur(8px) saturate(1.3);
+        -webkit-backdrop-filter:blur(8px) saturate(1.3); overflow-y:auto; }
+      #totpGate111[hidden]{ display:none; }
+      .totp111-card{ width:min(420px,100%); box-sizing:border-box; background:var(--panel);
+        color:var(--ink); border:1px solid var(--line); border-radius:20px;
+        padding:1.6rem 1.4rem; box-shadow:var(--shadow-md, 0 18px 50px rgba(0,0,0,.35));
+        text-align:left; }
+      .totp111-card h2{ margin:0 0 .5rem; font-size:1.35rem; }
+      .totp111-card p{ color:var(--muted); line-height:1.55; }
+      #totpGateCode111{ width:100%; box-sizing:border-box; border-radius:12px;
+        border:1.5px solid var(--line); background:var(--panel-2); color:var(--ink);
+        padding:.8rem; font-size:1.3rem; letter-spacing:.18em; text-align:center;
+        font-family:ui-monospace,monospace; }
+      .totp111-btns{ display:flex; gap:.5rem; flex-wrap:wrap; margin-top:.9rem; }
+      @media (prefers-reduced-motion: reduce){
+        #totpGate111{ backdrop-filter:none; -webkit-backdrop-filter:none; }
+      }
+      /* ================= end V1.11 account security ================= */
     </style>
   </head>
   <body>
@@ -2220,16 +2246,29 @@
               <label for="recNote90">Note for the owner (optional)</label>
               <input id="recNote90" type="text" maxlength="300" placeholder="Anything that helps prove it's you" />
             </div>
+            <p class="auth-note" style="text-align:left">Saved recovery details in Settings (first + last name, security question)? Fill these in too — the owner checks them against your account before helping, and a mismatch means no reset. Never saved any? Leave them blank.</p>
+            <div class="field">
+              <label for="recFirst111">First name (from your recovery details)</label>
+              <input id="recFirst111" type="text" maxlength="60" autocomplete="given-name" placeholder="Your first name" />
+            </div>
+            <div class="field">
+              <label for="recLast111">Last name (from your recovery details)</label>
+              <input id="recLast111" type="text" maxlength="60" autocomplete="family-name" placeholder="Your last name" />
+            </div>
+            <div class="field">
+              <label for="recAnswer111">Security answer (from your recovery details)</label>
+              <input id="recAnswer111" type="text" maxlength="140" autocomplete="off" placeholder="Your security answer" />
+            </div>
             <p class="auth-err" id="recMsg90"></p>
             <button class="btn btn-blue" id="btnSendRecovery90" type="button">Send recovery request</button>
-            <p class="auth-note">Only ever type a recovery code into this form. Blox staff will NEVER ask for a code in chat, DMs, or Discord — anyone who does is trying to steal your account. Each code works once.</p>
+            <p class="auth-note">Only ever type a recovery code into this form, or into the 2FA code prompt after you sign in. Blox staff will NEVER ask for a code in chat, DMs, or Discord — anyone who does is trying to steal your account. Each code works once.</p>
           </div>
           <div class="auth-or">or</div>
           <button class="btn btn-google" id="btnGoogle" type="button"><span class="g-mark">G</span> Continue with Google</button>
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">V1.10</p> <!-- .106: version bump -->
+          <p class="auth-note blox-version" style="margin-top:.6rem">V1.11</p> <!-- V1.11 -->
         </div>
       </div>
     </section>
@@ -3267,7 +3306,7 @@
       <div id="notifyHost70"></div>
     </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">V1.10</span></footer> <!-- .106: version bump -->
+      <footer class="site-footer"><span class="blox-version">V1.11</span></footer> <!-- V1.11 -->
     </div>
 
     <!-- .85 W1: maintenance lock overlay — full-viewport, OUTSIDE #appShell (the shell is hidden for editor/play views, so an in-shell overlay would vanish in a game). Big centered panel taking most of the screen. Covers the top bar, side nav and every view; pointer-events on, so it blocks ALL clicks underneath. Shown/hidden by renderStatusBanners(); never shown to the owner or on the auth view. No `hidden` attribute here on purpose: the CSS defaults it to display:none and JS toggles style.display (see E1). -->
@@ -4799,6 +4838,26 @@
       <button class="btn sm" id="loginAsLogout109" type="button">Log out</button>
     </div>
 
+    <!-- V1.11 2FA sign-in gate: shown after password/Google sign-in when
+         the account has app-level TOTP on. Blocks entering Blox until a
+         valid authenticator code or a single-use recovery code is entered. -->
+    <div id="totpGate111" hidden role="dialog" aria-modal="true" aria-labelledby="totpGateTitle111">
+      <div class="totp111-card">
+        <h2 id="totpGateTitle111">🔐 Two-factor check</h2>
+        <p>Your account has 2FA on. Type the 6-digit code from your authenticator app to finish signing in — or type a recovery code (XXXXX-XXXXX) if you don't have your phone. Each recovery code works once.</p>
+        <div class="field">
+          <label for="totpGateCode111">Authenticator or recovery code</label>
+          <input id="totpGateCode111" type="text" inputmode="text" autocomplete="one-time-code" maxlength="14" placeholder="123456" />
+        </div>
+        <p class="auth-err" id="totpGateMsg111" style="text-align:left"></p>
+        <div class="totp111-btns">
+          <button class="btn btn-blue" id="btnTotpGate111" type="button">Verify &amp; enter Blox</button>
+          <button class="btn" id="btnTotpGateOut111" type="button">Sign out</button>
+        </div>
+        <p style="font-size:.85rem">Lost your phone and your recovery codes? Sign out and use "Can't log in? Recover your account" — the owner checks recovery details by hand.</p>
+      </div>
+    </div>
+
     <div class="bot-modal" id="settingsModal" hidden>
       <div class="bot-card creator-card">
         <button class="btn sm bot-close" id="settingsClose" type="button" aria-label="Close settings">✕</button>
@@ -4821,6 +4880,50 @@
         <div style="display:flex;gap:.5rem;flex-wrap:wrap">
           <button class="btn btn-blue sm" id="btnChangePass" type="button">Email me a password reset link</button>
         </div>
+        <div id="secAnswerRow111" hidden>
+          <div class="field" style="margin-bottom:.6rem;margin-top:.6rem"><label for="setSecAnswer111">Security answer — needed because you saved recovery details</label><input id="setSecAnswer111" type="text" maxlength="140" autocomplete="off" placeholder="Your security answer" style="width:100%;box-sizing:border-box;border-radius:10px;border:1.5px solid var(--line);background:var(--panel-2);color:var(--ink);padding:.6rem" /></div>
+        </div>
+        <div id="secBox111">
+        <div class="cr-label">🛡️ Account security — recovery details</div>
+        <p style="text-align:left">Save the details only you would know. <b>What you put here is what you'll need to recover your account</b> — if you ever get locked out, recovery checks your first + last name and your security answer before it helps. These stay private (never on your public profile), and your answer is stored scrambled, so nobody can read it back.</p>
+        <p class="prof-note" id="recDetStatus111" style="text-align:left">Checking your saved recovery details…</p>
+        <div class="sec111-grid">
+          <div class="field"><label for="setFirst111">First name</label><input id="setFirst111" type="text" maxlength="60" autocomplete="given-name" placeholder="Your first name" class="sec111-input" /></div>
+          <div class="field"><label for="setLast111">Last name</label><input id="setLast111" type="text" maxlength="60" autocomplete="family-name" placeholder="Your last name" class="sec111-input" /></div>
+        </div>
+        <div class="field" style="margin-bottom:.6rem"><label for="setRecEmail111">Recovery email</label><input id="setRecEmail111" type="email" maxlength="254" placeholder="another email you can actually open" class="sec111-input" /></div>
+        <div class="field" style="margin-bottom:.6rem"><label for="setSecQ111">Security question</label><input id="setSecQ111" type="text" maxlength="140" placeholder="e.g. What was my first pet's name?" class="sec111-input" /></div>
+        <div class="field" style="margin-bottom:.6rem"><label for="setSecA111">Security answer</label><input id="setSecA111" type="text" maxlength="140" autocomplete="off" placeholder="Your answer (only you would know it)" class="sec111-input" /></div>
+        <p class="auth-err" id="recDetMsg111" style="text-align:left"></p>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn btn-blue sm" id="btnSaveRecovery111" type="button">Save recovery details</button></div>
+        <div class="cr-label">🏷️ Display name</div>
+        <p class="prof-note" id="dispStatus111" style="text-align:left"></p>
+        <div class="field" style="margin-bottom:.6rem"><label for="setDispName111">New display name (username)</label><input id="setDispName111" type="text" maxlength="16" placeholder="New username" class="sec111-input" /></div>
+        <p class="auth-err" id="dispMsg111" style="text-align:left"></p>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn btn-blue sm" id="btnDispName111" type="button">Change display name</button></div>
+        <div class="cr-label">📧 Account email</div>
+        <p class="prof-note" id="emailStatus111" style="text-align:left">Checking your email change history…</p>
+        <div class="field" style="margin-bottom:.6rem"><label for="setNewEmail111">New account email</label><input id="setNewEmail111" type="email" maxlength="254" placeholder="you@example.com" class="sec111-input" /></div>
+        <div class="field" style="margin-bottom:.6rem"><label for="setEmailPass111">Your current password (Google accounts: leave blank)</label><input id="setEmailPass111" type="password" maxlength="128" autocomplete="current-password" placeholder="Your password" class="sec111-input" /></div>
+        <p class="auth-err" id="emailMsg111" style="text-align:left"></p>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn btn-blue sm" id="btnChangeEmail111" type="button">Change account email</button></div>
+        <div class="cr-label">🔐 Two-factor authentication (2FA)</div>
+        <p style="text-align:left">Add an authenticator app code on top of your password: after you sign in, Blox asks for the 6-digit code before letting you in. <b>Honest limit:</b> this is an extra code check inside Blox (app-level), not Firebase/Google MFA — it protects you inside Blox and the launcher, and a recovery code can stand in if you lose your phone.</p>
+        <p class="prof-note" id="totpStatus111" style="text-align:left">Checking your 2FA status…</p>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn btn-blue sm" id="btnTotpEnroll111" type="button">Set up 2FA</button><button class="btn sm" id="btnTotpCodes111" type="button" hidden>Make recovery codes</button></div>
+        <div id="totpEnroll111" hidden>
+          <div id="totpQrWrap111" style="text-align:left;margin:.6rem 0"><canvas id="totpQr111" width="220" height="220" style="max-width:100%;height:auto;border-radius:12px;border:1.5px solid var(--line);background:#fff" role="img" aria-label="QR code to scan with your authenticator app"></canvas></div>
+          <p style="text-align:left">Can't scan? Type this key into your authenticator app by hand:<br><b id="totpKey111" style="font-family:ui-monospace,monospace;word-break:break-all"></b><br><a id="totpLink111" href="#" >Open in my authenticator app</a> (works on phones with one installed).</p>
+          <div class="field" style="margin-bottom:.6rem"><label for="totpEnrollCode111">6-digit code from your app</label><input id="totpEnrollCode111" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="123456" class="sec111-input" /></div>
+          <div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn btn-blue sm" id="btnTotpConfirm111" type="button">Turn on 2FA</button><button class="btn sm" id="btnTotpCancel111" type="button">Cancel</button></div>
+        </div>
+        <div id="totpDisable111" hidden>
+          <div class="field" style="margin-bottom:.6rem;margin-top:.6rem"><label for="totpOffPass111">Your current password (Google accounts: leave blank)</label><input id="totpOffPass111" type="password" maxlength="128" autocomplete="current-password" placeholder="Your password" class="sec111-input" /></div>
+          <div class="field" style="margin-bottom:.6rem"><label for="totpOffCode111">Current 6-digit code</label><input id="totpOffCode111" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="123456" class="sec111-input" /></div>
+          <div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn btn-red sm" id="btnTotpDisable111" type="button">Turn off 2FA</button></div>
+        </div>
+        <p class="auth-err" id="totpMsg111" style="text-align:left"></p>
+        </div>
         <!-- .88 W3 backup contact email (recoveryEmail88) + .90 W5 recovery codes. Blox has NO server that can send mail, so Blox never emails the backup address itself; it is the address the owner (BLOX) uses to reach a locked-out player. Recovery codes (.90): only salted SHA-256 hashes are stored, in the PRIVATE recovery90/{uid} doc — never on the public-read profile, which is why .88 refused codes and .90 can offer them honestly. A code proves ownership to the owner by hand; it never resets a password by itself. -->
         <div class="field" style="margin-bottom:.6rem;margin-top:.6rem"><label for="setRecoveryEmail88">Backup contact email</label><input id="setRecoveryEmail88" type="email" maxlength="254" placeholder="another email you can actually open" style="width:100%;box-sizing:border-box;border-radius:10px;border:1.5px solid var(--line);background:var(--panel-2);color:var(--ink);padding:.6rem" /></div>
         <p style="text-align:left">Blox can't email this address for you — there's no server to send from. It's the address the owner (BLOX) uses to reach you if you're locked out.</p>
@@ -4828,7 +4931,7 @@
         <div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn btn-blue sm" id="btnSaveRecovery88" type="button">Save backup contact email</button></div>
         <div id="recoveryBox90">
           <div class="cr-label">🛟 Recovery codes</div>
-          <p style="text-align:left">Make 8 one-time codes and save them somewhere safe (a notebook, a screenshot your parents keep). If you ever get locked out, one code proves to the owner (BLOX) that it's really you, and he'll email you a password reset link. <b>Codes don't unlock your account instantly</b> — the owner checks them by hand, so it can take a while. Blox only stores scrambled versions of your codes, never the codes themselves, so nobody can read them back — not even the owner. <b>Never share a code with anyone.</b> Blox staff will never ask for one in chat or DMs; the only place a code ever goes is the "Can't log in?" form on the log-in screen.</p>
+          <p style="text-align:left">Make 8 one-time codes and save them somewhere safe (a notebook, a screenshot your parents keep). If you ever get locked out, one code proves to the owner (BLOX) that it's really you, and he'll email you a password reset link. <b>Codes don't unlock your account instantly</b> — the owner checks them by hand, so it can take a while. Blox only stores scrambled versions of your codes, never the codes themselves, so nobody can read them back — not even the owner. <b>Never share a code with anyone.</b> Blox staff will never ask for one in chat or DMs; the only places a code ever goes are the "Can't log in?" form on the log-in screen and the 2FA code prompt after you sign in.</p>
           <p class="prof-note" id="recoveryStatus90" style="text-align:left">Checking your codes…</p>
           <p class="auth-err" id="recoveryMsg90" style="text-align:left"></p>
           <div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn btn-blue sm" id="btnGenCodes90" type="button">Make recovery codes</button></div>
@@ -5205,7 +5308,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "V1.10"; /* .106: version bump */ /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
+    window.BLOX_VERSION = "V1.11"; /* V1.11: account security — recovery details, 2FA, email/display-name cooldowns */ /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
        .49 Dad fixes (from the .47 live play-test): the staircase is unmissable now (red-carpet steps, handrail, runner rug, glowing newel, floating STAIRS sign), the laundry doorway is widened to 2.8 with the washer + dryer facing it, and the camera raises over furniture / fades occluders / only hides the avatar inside-the-head close instead of filling the screen with wall.
        .49 99 Nights fixes: bot rescues are paced (player finds a site first, or one bot rescue per day from day 2), rescued children's tags say HOME SAFE, holding E by a pine chops it down (with the chop prompt + progress), chop power respects axe/class again, owls are repelled by firelight, and the 99 Nights byline reads BLOX on the card and the detail page alike.
        .49 Blade Ball fixes (from the .48 live play-test): the block window is widened and a block pressed while the ball closes in stays live until it arrives (deflect verified end-to-end), the Block READY pill is a real clickable button on desktop, a player elimination no longer ends the round — in Solo Practice the round ends there and the eliminated player returns to the lobby instead of auto-starting the next round; the winner is named in chat + banner with +10 Coins to the winning player/team.
@@ -14277,6 +14380,22 @@
         var v98 = fields && fields[k98];
         if (typeof v98 === "string" && v98.trim() !== "") payload98[k98] = v98.trim().slice(0, 254);
       });
+      /* V1.11 account-security fields (accountPrivate98 only, shared with
+         the launcher). Empty strings are written for these so a field can
+         be cleared; totpEnabled is a real boolean; the *ChangedAt stamps
+         are ms numbers. Until the owner publishes rules allowing them,
+         writes carrying them are refused — callers surface that honestly. */
+      [["firstName", 60], ["lastName", 60], ["recoveryEmail", 254],
+       ["securityQuestion", 140], ["securityAnswerHash", 200], ["totpSecret", 64]
+      ].forEach(function(pair111){
+        var v111 = fields && fields[pair111[0]];
+        if (typeof v111 === "string") payload98[pair111[0]] = v111.trim().slice(0, pair111[1]);
+      });
+      if (fields && typeof fields.totpEnabled === "boolean") payload98.totpEnabled = fields.totpEnabled;
+      ["emailChangedAt", "displayNameChangedAt"].forEach(function(k111){
+        var t111 = fields && fields[k111];
+        if (typeof t111 === "number" && t111 > 0) payload98[k111] = Math.floor(t111);
+      });
       if (fields && typeof fields.username === "string" && fields.username.trim() !== "") payload98.username = fields.username.trim().slice(0, 16);
       payload98.updatedAtMs = Date.now();
       return FB.db.collection("accountPrivate98").doc(target98).set(payload98, { merge: true });
@@ -14292,24 +14411,43 @@
         if (FB.auth && FB.auth.currentUser && FB.auth.currentUser.uid === u.uid) authEmail98 = FB.auth.currentUser.email || "";
       } catch (e98) {}
       if (authEmail98) u.email = authEmail98; /* account email comes from Auth now, not the public profile */
-      FB.db.collection("accountPrivate98").doc(u.uid).get().then(function(doc98){
-        var priv98 = doc98.exists ? (doc98.data() || {}) : null;
-        if (priv98){
-          if (!u.email && typeof priv98.email === "string") u.email = priv98.email;
-          if (typeof priv98.recoveryEmail88 === "string" && priv98.recoveryEmail88) u.recoveryEmail88 = priv98.recoveryEmail88;
-          if (typeof priv98.parentEmail88 === "string" && priv98.parentEmail88) u.parentEmail88 = priv98.parentEmail88;
-          if (S.user && S.user.uid === u.uid){
-            if (typeof syncRecovery88 === "function") syncRecovery88();
-            if (typeof syncParental88 === "function") syncParental88();
-          }
+      /* V1.11: one shared private-doc read at sign-in — loadPrivate111
+         caches it for the 2FA gate, Settings and the cooldown checks. */
+      loadPrivate111(u.uid).then(function(priv98){
+        if (!priv98) return null; /* read refused/offline: no scrub, retry next sign-in */
+        var rec98 = (typeof priv98.recoveryEmail === "string" && priv98.recoveryEmail)
+          ? priv98.recoveryEmail
+          : ((typeof priv98.recoveryEmail88 === "string" && priv98.recoveryEmail88) ? priv98.recoveryEmail88 : "");
+        if (!u.email && typeof priv98.email === "string") u.email = priv98.email;
+        if (rec98) u.recoveryEmail88 = rec98; /* dual-read: recoveryEmail || legacy recoveryEmail88 */
+        if (typeof priv98.parentEmail88 === "string" && priv98.parentEmail88) u.parentEmail88 = priv98.parentEmail88;
+        if (S.user && S.user.uid === u.uid){
+          if (typeof syncRecovery88 === "function") syncRecovery88();
+          if (typeof syncParental88 === "function") syncParental88();
         }
-        if (!hasLegacy98 && priv98) return null;
+        function syncRec111(){
+          /* keep recoveryEmail + recoveryEmail88 in sync for old + new
+             clients, and the private account email in sync with Auth
+             (e.g. after a verified email change lands); best-effort so a
+             pre-rules refusal changes nothing */
+          var want98 = rec98 || u.recoveryEmail88 || legacy98.recoveryEmail88 || "";
+          var fields98 = {};
+          if (want98 && priv98.recoveryEmail !== want98) fields98.recoveryEmail = want98;
+          if (authEmail98 && priv98.email !== authEmail98) fields98.email = authEmail98;
+          if (!Object.keys(fields98).length) return null;
+          return savePrivate98(fields98, u.uid).then(function(){
+            if (typeof mergePriv111 === "function" && PRIV111.uid === u.uid) mergePriv111(fields98);
+          }).catch(function(){});
+        }
+        if (!hasLegacy98 && priv98.email) return syncRec111();
         return savePrivate98({
-          email: authEmail98 || (priv98 && priv98.email) || u.email || legacy98.email || "",
-          recoveryEmail88: (priv98 && priv98.recoveryEmail88) || u.recoveryEmail88 || legacy98.recoveryEmail88 || "",
-          parentEmail88: (priv98 && priv98.parentEmail88) || u.parentEmail88 || legacy98.parentEmail88 || "",
+          email: authEmail98 || priv98.email || u.email || legacy98.email || "",
+          recoveryEmail88: rec98 || u.recoveryEmail88 || legacy98.recoveryEmail88 || "",
+          parentEmail88: priv98.parentEmail88 || u.parentEmail88 || legacy98.parentEmail88 || "",
           username: u.name || legacy98.username || ""
         }, u.uid).then(function(){
+          return syncRec111();
+        }).then(function(){
           if (!hasLegacy98) return null;
           var del98;
           try { del98 = window.firebase.firestore.FieldValue.delete(); } catch (e98) { return null; }
@@ -19952,7 +20090,7 @@ function reassignGuestTrades67(u){
       if (c) return "Something went wrong signing in — try again. (" + c + ")"; /* .91: never show raw Firebase internals */
       return (e && e.message) || "Something went wrong — try again.";
     }
-    var USERNAME_COOLDOWN_MS88 = 7 * 24 * 3600 * 1000; /* .88 W4: 7-day username-change cooldown */ function usernameCooldownUntil88(u){ var t = (u && typeof u.usernameChangedAt88 === "number") ? u.usernameChangedAt88 : 0; return t > 0 ? t + USERNAME_COOLDOWN_MS88 : 0; } /* 0 = never renamed — first rename is always free (keeps the Google starter-rename path working) */ function usernameTaken(name){
+    var USERNAME_COOLDOWN_MS88 = 14 * 24 * 3600 * 1000; /* V1.11: display-name (username) changes are once every 2 weeks (was 7 days in .88) */ function usernameCooldownUntil88(u){ var priv111 = (typeof PRIV111 !== "undefined" && PRIV111.loaded && u && PRIV111.uid === u.uid) ? PRIV111.data : null; return (typeof displayNameCooldownUntil111 === "function") ? displayNameCooldownUntil111(u, priv111) : 0; } /* 0 = never renamed — first rename is always free (keeps the Google starter-rename path working) */ function usernameTaken(name){
       return FB.db.collection("profiles").where("username", "==", name).limit(1).get()
         .then(function(snap){ return !snap.empty; });
     }
@@ -20333,6 +20471,9 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       var code = normalizeCode90($("recCode90").value || "");
       var contact = ($("recEmail90").value || "").trim();
       var note = filterChat78(($("recNote90").value || "").trim()).slice(0, 300);
+      var recFirst111 = ($("recFirst111").value || "").trim().slice(0, 60);
+      var recLast111 = ($("recLast111").value || "").trim().slice(0, 60);
+      var recAnswer111 = ($("recAnswer111").value || "").trim().slice(0, 140);
       if (username.length < 3 || username.length > 16){ msg.textContent = "Type your Blox username (3–16 characters)."; return; }
       if (!validCode90(code)){ msg.textContent = "That code doesn't look right — it's 10 letters/numbers, like ABCDE-FGHJK. Check what you saved and try again."; return; }
       if (!validEmail88(contact)){ msg.textContent = "Type an email the owner can actually reach you at."; return; }
@@ -20343,13 +20484,33 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       if (sendBtn91){ sendBtn91.disabled = true; sendBtn91.textContent = "Sending…"; }
       function sendDone91(){ if (sendBtn91){ sendBtn91.disabled = false; sendBtn91.textContent = "Send recovery request"; } }
       msg.textContent = "Sending…";
-      FB.db.collection("recoveryRequests90").add({
+      var req111 = {
         username: username, code: code, contactEmail: contact, note: note,
         status: "pending", createdAtMs: Date.now()
-      }).then(function(){
+      };
+      var hasDetails111 = !!(recFirst111 || recLast111 || recAnswer111);
+      var reqFull111 = hasDetails111 ? Object.assign({}, req111, {
+        firstName: recFirst111, lastName: recLast111, securityAnswer: recAnswer111
+      }) : req111;
+      FB.db.collection("recoveryRequests90").add(reqFull111).catch(function(e){
+        /* V1.11: the strict recoveryRequests90 rules may not allow the new
+           detail fields yet — retry with the legacy shape (name appended
+           to the note for the owner; the answer is never put in the note)
+           so the request itself is never blocked. */
+        if (!hasDetails111 || !denied90(e)) throw e;
+        var legacyNote111 = (note ? note + " " : "") +
+          "[Recovery name: " + (recFirst111 + " " + recLast111).trim() + "]";
+        return FB.db.collection("recoveryRequests90").add(Object.assign({}, req111, {
+          note: legacyNote111.slice(0, 300)
+        })).then(function(){ return "legacy"; });
+      }).then(function(how111){
         sendDone91();
         $("recCode90").value = "";
-        msg.textContent = "✅ Request sent. The owner (BLOX) checks codes by hand — if your code matches, he'll send a password reset link to your account email. Open it to set a new password. This can take a while; there's no instant unlock. Don't send the same code again — each code works once.";
+        $("recAnswer111").value = "";
+        msg.textContent = "✅ Request sent. The owner (BLOX) checks codes by hand" +
+          (hasDetails111 ? " and checks your recovery details against your account" : "") +
+          " — if they match, he'll send a password reset link to your account email. Open it to set a new password. This can take a while; there's no instant unlock. Don't send the same code again — each code works once." +
+          (how111 === "legacy" ? " (Your security answer couldn't be attached yet — the database rules need an update — so the owner may ask you for it another way. Never post it in Discord.)" : "");
       }).catch(function(e){
         sendDone91();
         if (denied90(e)) msg.textContent = "The database refused your recovery request (permission) — it was NOT sent. Message the owner (BLOX) in the Blox Discord and tell him you're locked out (don't post your code there).";
@@ -20468,12 +20629,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
     /* The tail of loginAs() that the lock gate skips — run it after a good unlock. */
     function finishPasskeyUnlock73(){
       if (!S.user) return;
-      MY_PLACES_LOADED = false;
-      FRIENDS_LOADED70 = false;
-      attachListeners(S.user);
-      sweepTrades67(); /* .70 D1: finish any accepted trade whose snapshot was missed last session */
-      show("home");
-      if (S.user.deactivated) showDeactivatedScreen(); /* .24 */
+      maybeTotpGate111(S.user); /* V1.11: 2FA gate runs after the passkey unlock too */
     }
     /* Lock screen: a fixed overlay on top of the login view, so no auth-form
        element ever has to be hidden (and un-hidden) — hiding the overlay is
@@ -21005,6 +21161,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       var bm = $("setBioMsg"); if (bm) bm.textContent = "";
       syncPrivacy70(); renderNotifPrefs70(); applyTheme70();
       syncRecovery88(); syncMyReports88(); syncParental88(); syncRecovery90();
+      syncSecurity111(true); /* V1.11: recovery details / cooldowns / 2FA (one private-doc read per Settings open) */
     }
     /* ================= .88 W3/W5/W6 — backup contact, my reports, parental controls =================
        W3: recoveryEmail88 — one profile field, saved via saveProfile(). Blox has no server that can
@@ -21064,6 +21221,13 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       /* .98: private doc only — never fall back to the public profile */
       savePrivate98({ recoveryEmail88: v, username: S.user.name || "" }).then(function(){
         S.user.recoveryEmail88 = v;
+        /* V1.11: keep the shared recoveryEmail field in sync (best-effort —
+           refused until the rules update, and the backup save above already
+           landed either way) */
+        savePrivate98({ recoveryEmail: v }).then(function(){
+          if (typeof mergePriv111 === "function") mergePriv111({ recoveryEmail: v, recoveryEmail88: v });
+          if (typeof renderSecurity111 === "function") renderSecurity111();
+        }).catch(function(){});
         if (msg) msg.textContent = "✅ Saved — the owner (BLOX) can use this address to reach you if you're locked out.";
       }).catch(function(e){
         S.user.recoveryEmail88 = prev98;
@@ -21209,6 +21373,1027 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback);
       else fallback();
     });
+    /* ================= V1.11 — account security (site parity with launcher) =================
+       Recovery details, display-name/email change cooldowns, and app-level
+       TOTP 2FA. EVERYTHING here lives ONLY in the private accountPrivate98/{uid}
+       doc (self/owner read) — never on the public-read profile, and
+       profileDocData writes none of it. Fields (shared with the launcher):
+       firstName, lastName, recoveryEmail (dual-read with legacy
+       recoveryEmail88, written in sync), securityQuestion,
+       securityAnswerHash ("v1:<hex>", hex = SHA-256 of uid + ":" + the
+       normalized answer — the exact launcher scheme, so site and launcher
+       verify each other's saved answers; plaintext never stored),
+       totpSecret (base32), totpEnabled,
+       emailChangedAt, displayNameChangedAt (ms numbers).
+       HONEST LIMITS: this 2FA is an extra code check inside Blox
+       (app-level), not Firebase/Google MFA — Firebase itself still accepts
+       the password alone. The published Firestore rules allowlist for
+       accountPrivate98 does not include the new fields yet, so saves can be
+       refused (permission-denied) until the owner publishes updated rules:
+       every save below surfaces that honestly, never fakes success, and the
+       sign-in gate fails OPEN (with a toast) if the private doc can't be
+       read, so nobody is ever locked out by a rules/offline problem. */
+    var PRIV111 = { uid: "", data: null, loaded: false, failed: false, loading: null, err: null };
+    var TOTP111 = { pendingSecret: "", busy: false, gateAttempts: 0, gateUid: "", gateSecret: "" };
+    var TOTP_UNLOCK_KEY111 = "blox111:totpUnlocked";
+    function mergePriv111(fields){
+      if (!PRIV111.data || typeof PRIV111.data !== "object") PRIV111.data = {};
+      Object.keys(fields || {}).forEach(function(k){ PRIV111.data[k] = fields[k]; });
+    }
+    /* One private-doc read at sign-in (shared with migratePrivate98 through
+       this cache) + one on Settings open (force). No listeners (.108). */
+    function loadPrivate111(uid, force){
+      if (!uid || !FB.ok){
+        PRIV111 = { uid: uid || "", data: null, loaded: false, failed: true, loading: null, err: null };
+        return Promise.resolve(null);
+      }
+      if (!force && PRIV111.uid === uid && PRIV111.loaded) return Promise.resolve(PRIV111.data);
+      if (!force && PRIV111.uid === uid && PRIV111.failed) return Promise.resolve(null);
+      if (!force && PRIV111.uid === uid && PRIV111.loading) return PRIV111.loading;
+      PRIV111.uid = uid;
+      var p111 = Promise.race([
+        FB.db.collection("accountPrivate98").doc(uid).get(),
+        authTimeout84(8000, "security-check-timeout")
+      ]).then(function(doc){
+        var d = doc.exists ? (doc.data() || {}) : {};
+        PRIV111.data = d; PRIV111.loaded = true; PRIV111.failed = false; PRIV111.loading = null; PRIV111.err = null;
+        return d;
+      }).catch(function(e){
+        PRIV111.data = null; PRIV111.loaded = false; PRIV111.failed = true; PRIV111.loading = null; PRIV111.err = e;
+        return null;
+      });
+      PRIV111.loading = p111;
+      return p111;
+    }
+    function rulesMsg111(what){
+      return "The database refused to save " + what + " (permission) — it was NOT saved. The Firestore rules need an update before Blox can store the new security fields; ask the owner (BLOX) to publish them, then try again.";
+    }
+    function normalizeAnswer111(v){
+      return String(v || "").trim().toLowerCase().replace(/\s+/g, " ");
+    }
+    /* Launcher-shared format, EXACTLY: "v1:<hex>" where hex is the SHA-256
+       hex of (uid + ":" + normalizedAnswer). The launcher stores/verifies
+       the same string, so an answer saved on either side checks out on
+       both. */
+    function securityAnswerHash111(answer, uid){
+      if (!(window.crypto && window.crypto.subtle && typeof window.crypto.subtle.digest === "function")) return Promise.resolve(null);
+      return window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(uid) + ":" + normalizeAnswer111(answer))).then(function(buf){
+        var bytes = new Uint8Array(buf), hex = "";
+        for (var i = 0; i < bytes.length; i++){ var h = bytes[i].toString(16); if (h.length < 2) h = "0" + h; hex += h; }
+        return "v1:" + hex;
+      }).catch(function(){ return null; });
+    }
+    function verifySecurityAnswer111(stored, answer, uid){
+      if (!stored || typeof stored !== "string" || stored.indexOf(":") < 0) return Promise.resolve(false);
+      if (stored.indexOf("v1:") === 0){
+        return securityAnswerHash111(answer, uid).then(function(hash){
+          return !!(hash && eqHex90(hash.slice(3), stored.slice(3)));
+        });
+      }
+      /* Legacy fallback: "salt:hash" values saved by the site before the
+         v1 alignment (SHA-256 of salt + ":" + normalizedAnswer + ":" + uid). */
+      var parts = stored.split(":");
+      return codeHash90(parts[0], normalizeAnswer111(answer), uid).then(function(hash){
+        return !!(hash && eqHex90(hash, parts[1] || ""));
+      });
+    }
+    /* Recovery-detail check wherever the private doc IS readable (owner
+       verifying a recovery request; signed-in paths). Returns a promise of
+       "none" (no details saved), "match", or "mismatch". Signed-out users
+       cannot read accountPrivate98 under the rules, so their reset-email
+       flow is never blocked by this — it degrades to the existing flow. */
+    function checkRecoveryDetails111(priv, first, last, answer, uid){
+      if (!priv) return Promise.resolve("none");
+      var hasName = !!(priv.firstName || priv.lastName);
+      var hasAnswer = !!priv.securityAnswerHash;
+      if (!hasName && !hasAnswer) return Promise.resolve("none");
+      if (hasName){
+        var wantF = String(priv.firstName || "").trim().toLowerCase();
+        var wantL = String(priv.lastName || "").trim().toLowerCase();
+        if (String(first || "").trim().toLowerCase() !== wantF ||
+            String(last || "").trim().toLowerCase() !== wantL)
+          return Promise.resolve("mismatch");
+      }
+      if (!hasAnswer) return Promise.resolve("match");
+      return verifySecurityAnswer111(priv.securityAnswerHash, answer, uid).then(function(ok){
+        return ok ? "match" : "mismatch";
+      });
+    }
+    /* ---- cooldowns ---- */
+    function addMonths111(ts, months){
+      var d = new Date(ts);
+      var day = d.getDate();
+      d.setDate(1);
+      d.setMonth(d.getMonth() + months);
+      var lastDay = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+      d.setDate(Math.min(day, lastDay));
+      return d.getTime();
+    }
+    function emailCooldownUntil111(priv){
+      var t = (priv && typeof priv.emailChangedAt === "number") ? priv.emailChangedAt : 0;
+      return t > 0 ? addMonths111(t, 3) : 0; /* 0 = never changed — first change allowed */
+    }
+    function displayNameCooldownUntil111(u, priv){
+      var t1 = (u && typeof u.usernameChangedAt88 === "number") ? u.usernameChangedAt88 : 0;
+      var t2 = (priv && typeof priv.displayNameChangedAt === "number") ? priv.displayNameChangedAt : 0;
+      var t = Math.max(t1, t2);
+      return t > 0 ? t + 14 * 24 * 3600 * 1000 : 0; /* 2 weeks; 0 = never — first change allowed */
+    }
+    /* ---- TOTP (RFC 6238: HMAC-SHA-1, 30s step, 6 digits, ±1 window) ---- */
+    var B32_111 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+    function base32Encode111(bytes){
+      var out = "", bits = 0, val = 0;
+      for (var i = 0; i < bytes.length; i++){
+        val = (val << 8) | bytes[i]; bits += 8;
+        while (bits >= 5){ out += B32_111[(val >>> (bits - 5)) & 31]; bits -= 5; }
+      }
+      if (bits > 0) out += B32_111[(val << (5 - bits)) & 31];
+      return out;
+    }
+    function base32Decode111(secret){
+      var clean = String(secret || "").toUpperCase().replace(/[\s\-=]/g, "");
+      var out = [], bits = 0, val = 0;
+      for (var i = 0; i < clean.length; i++){
+        var idx = B32_111.indexOf(clean[i]);
+        if (idx < 0) return null;
+        val = (val << 5) | idx; bits += 5;
+        if (bits >= 8){ out.push((val >>> (bits - 8)) & 255); bits -= 8; }
+      }
+      return new Uint8Array(out);
+    }
+    function makeTotpSecret111(){
+      var a = new Uint8Array(20);
+      window.crypto.getRandomValues(a);
+      return base32Encode111(a); /* 32 base32 chars, no padding */
+    }
+    function totpCode111(secret, timeMs){
+      var keyBytes = base32Decode111(secret);
+      if (!keyBytes || !keyBytes.length) return Promise.resolve(null);
+      if (!(window.crypto && window.crypto.subtle)) return Promise.resolve(null);
+      var counter = Math.floor((typeof timeMs === "number" ? timeMs : Date.now()) / 30000);
+      var msg = new Uint8Array(8);
+      var c = counter;
+      for (var i = 7; i >= 0; i--){ msg[i] = c & 255; c = Math.floor(c / 256); }
+      return window.crypto.subtle.importKey("raw", keyBytes, { name: "HMAC", hash: "SHA-1" }, false, ["sign"])
+        .then(function(key){ return window.crypto.subtle.sign("HMAC", key, msg); })
+        .then(function(sig){
+          var h = new Uint8Array(sig);
+          var off = h[h.length - 1] & 15;
+          var code = ((h[off] & 127) << 24) | ((h[off + 1] & 255) << 16) | ((h[off + 2] & 255) << 8) | (h[off + 3] & 255);
+          var s = String(code % 1000000);
+          while (s.length < 6) s = "0" + s;
+          return s;
+        }).catch(function(){ return null; });
+    }
+    function verifyTotp111(secret, code, timeMs){
+      var clean = String(code || "").replace(/\s/g, "");
+      if (!/^\d{6}$/.test(clean)) return Promise.resolve(false);
+      var now = typeof timeMs === "number" ? timeMs : Date.now();
+      return Promise.all([
+        totpCode111(secret, now - 30000),
+        totpCode111(secret, now),
+        totpCode111(secret, now + 30000)
+      ]).then(function(codes){
+        return codes.some(function(c){ return !!c && eqHex90(c, clean); });
+      });
+    }
+    /* ---- compact QR encoder (byte mode, EC level M, versions 1–10) ----
+       No QR library exists in the page and no new CDN scripts are allowed,
+       so enrollment QR codes are drawn by this inline encoder (verified
+       against a real decoder at build time). Manual key + otpauth link are
+       shown alongside as the fallback. */
+    var QR111_ECC_PER_BLOCK_M = [10,16,26,18,24,16,18,22,22,26];
+    var QR111_NUM_BLOCKS_M = [1,1,1,2,2,4,4,4,5,5];
+    function qr111RawModules(ver){
+      var result = (16 * ver + 128) * ver + 64;
+      if (ver >= 2){
+        var numAlign = Math.floor(ver / 7) + 2;
+        result -= (25 * numAlign - 10) * numAlign - 55;
+        if (ver >= 7) result -= 36;
+      }
+      return result;
+    }
+    function qr111DataCodewords(ver){
+      return Math.floor(qr111RawModules(ver) / 8) - QR111_ECC_PER_BLOCK_M[ver - 1] * QR111_NUM_BLOCKS_M[ver - 1];
+    }
+    function qr111GfMul(x, y){
+      var z = 0;
+      for (var i = 7; i >= 0; i--){
+        z = (z << 1) ^ ((z >>> 7) * 0x11D);
+        if (((y >>> i) & 1) !== 0) z ^= x;
+      }
+      return z & 0xFF;
+    }
+    function qr111RsDivisor(degree){
+      var result = [], i, j, k, root = 1;
+      for (i = 0; i < degree - 1; i++) result.push(0);
+      result.push(1);
+      for (j = 0; j < degree; j++){
+        for (k = 0; k < result.length; k++){
+          result[k] = qr111GfMul(result[k], root);
+          if (k + 1 < result.length) result[k] ^= result[k + 1];
+        }
+        root = qr111GfMul(root, 0x02);
+      }
+      return result;
+    }
+    function qr111RsRemainder(data, divisor){
+      var result = divisor.map(function(){ return 0; });
+      data.forEach(function(b){
+        var factor = b ^ result.shift();
+        result.push(0);
+        divisor.forEach(function(coef, i){ result[i] ^= qr111GfMul(coef, factor); });
+      });
+      return result;
+    }
+    function qr111Encode(text){
+      var bytes = [], utf8 = unescape(encodeURIComponent(text)), i;
+      for (i = 0; i < utf8.length; i++) bytes.push(utf8.charCodeAt(i));
+      var ver = 0, dataCw = 0;
+      for (var v = 1; v <= 10; v++){
+        var needBits = 4 + (v <= 9 ? 8 : 16) + bytes.length * 8;
+        if (needBits <= qr111DataCodewords(v) * 8){ ver = v; dataCw = qr111DataCodewords(v); break; }
+      }
+      if (!ver) return null;
+      var bits = [];
+      function pushBits(val, len){ for (var j = len - 1; j >= 0; j--) bits.push((val >>> j) & 1); }
+      pushBits(0x4, 4);
+      pushBits(bytes.length, ver <= 9 ? 8 : 16);
+      bytes.forEach(function(b){ pushBits(b, 8); });
+      var capBits = dataCw * 8;
+      var term = Math.min(4, capBits - bits.length);
+      for (i = 0; i < term; i++) bits.push(0);
+      while (bits.length % 8 !== 0) bits.push(0);
+      var padBytes = [0xEC, 0x11], pi = 0;
+      while (bits.length < capBits){ pushBits(padBytes[pi % 2], 8); pi++; }
+      var data = [];
+      for (var d = 0; d < bits.length; d += 8){
+        var byte = 0;
+        for (var b2 = 0; b2 < 8; b2++) byte = (byte << 1) | bits[d + b2];
+        data.push(byte);
+      }
+      var numBlocks = QR111_NUM_BLOCKS_M[ver - 1];
+      var eccLen = QR111_ECC_PER_BLOCK_M[ver - 1];
+      var totalCw = Math.floor(qr111RawModules(ver) / 8);
+      var numShort = numBlocks - (totalCw % numBlocks);
+      var shortLen = Math.floor(totalCw / numBlocks);
+      var divisor = qr111RsDivisor(eccLen);
+      var blocks = [], k = 0;
+      for (var bi = 0; bi < numBlocks; bi++){
+        var datLen = shortLen - eccLen + (bi >= numShort ? 1 : 0);
+        var block = data.slice(k, k + datLen); k += datLen;
+        blocks.push({ data: block, ecc: qr111RsRemainder(block, divisor) });
+      }
+      var result = [];
+      var maxDat = Math.max.apply(null, blocks.map(function(x){ return x.data.length; }));
+      for (var ci = 0; ci < maxDat; ci++)
+        blocks.forEach(function(x){ if (ci < x.data.length) result.push(x.data[ci]); });
+      for (var ei = 0; ei < eccLen; ei++)
+        blocks.forEach(function(x){ result.push(x.ecc[ei]); });
+      var size = ver * 4 + 17;
+      var modules = [], isFunc = [];
+      for (var y = 0; y < size; y++){
+        modules.push(new Array(size).fill(0));
+        isFunc.push(new Array(size).fill(false));
+      }
+      function setFunc(x, y, val){
+        if (x >= 0 && x < size && y >= 0 && y < size){ modules[y][x] = val ? 1 : 0; isFunc[y][x] = true; }
+      }
+      for (var ti = 0; ti < size; ti++){
+        setFunc(6, ti, ti % 2 === 0);
+        setFunc(ti, 6, ti % 2 === 0);
+      }
+      function finder(cx, cy){
+        for (var dy = -4; dy <= 4; dy++) for (var dx = -4; dx <= 4; dx++){
+          var dist = Math.max(Math.abs(dx), Math.abs(dy));
+          setFunc(cx + dx, cy + dy, dist !== 2 && dist !== 4);
+        }
+      }
+      finder(3, 3); finder(size - 4, 3); finder(3, size - 4);
+      if (ver >= 2){
+        var num = Math.floor(ver / 7) + 2;
+        var step = Math.ceil((ver * 4 + 4) / (num * 2 - 2)) * 2;
+        var pos = [6];
+        for (var ai = 0, p = size - 7; ai < num - 1; ai++, p -= step) pos.splice(1, 0, p);
+        for (var ay = 0; ay < pos.length; ay++) for (var ax = 0; ax < pos.length; ax++){
+          if ((ax === 0 && ay === 0) || (ax === 0 && ay === pos.length - 1) || (ax === pos.length - 1 && ay === 0)) continue;
+          for (var dy2 = -2; dy2 <= 2; dy2++) for (var dx2 = -2; dx2 <= 2; dx2++)
+            setFunc(pos[ax] + dx2, pos[ay] + dy2, Math.max(Math.abs(dx2), Math.abs(dy2)) !== 1);
+        }
+      }
+      function drawFormat(mask){
+        var dataFmt = mask; /* EC level M format bits are 00 */
+        var rem = dataFmt;
+        for (var i2 = 0; i2 < 10; i2++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
+        var bitsFmt = ((dataFmt << 10) | rem) ^ 0x5412;
+        function bit(i3){ return ((bitsFmt >>> i3) & 1) !== 0; }
+        for (var a = 0; a <= 5; a++) setFunc(8, a, bit(a));
+        setFunc(8, 7, bit(6));
+        setFunc(8, 8, bit(7));
+        setFunc(7, 8, bit(8));
+        for (var b3 = 9; b3 < 15; b3++) setFunc(14 - b3, 8, bit(b3));
+        for (var c3 = 0; c3 < 8; c3++) setFunc(size - 1 - c3, 8, bit(c3));
+        for (var d3 = 8; d3 < 15; d3++) setFunc(8, size - 15 + d3, bit(d3));
+        setFunc(8, size - 8, true);
+      }
+      drawFormat(0); /* reserve format modules before data placement */
+      if (ver >= 7){
+        var remV = ver;
+        for (var vi = 0; vi < 12; vi++) remV = (remV << 1) ^ ((remV >>> 11) * 0x1F25);
+        var bitsV = (ver << 12) | remV;
+        for (var vj = 0; vj < 18; vj++){
+          var bitV = ((bitsV >>> vj) & 1) !== 0;
+          setFunc(size - 11 + (vj % 3), Math.floor(vj / 3), bitV);
+          setFunc(Math.floor(vj / 3), size - 11 + (vj % 3), bitV);
+        }
+      }
+      var allBits = [];
+      result.forEach(function(b){ for (var i4 = 7; i4 >= 0; i4--) allBits.push((b >>> i4) & 1); });
+      var bitIdx = 0;
+      for (var right = size - 1; right >= 1; right -= 2){
+        if (right === 6) right = 5;
+        for (var vert = 0; vert < size; vert++){
+          for (var j2 = 0; j2 < 2; j2++){
+            var x = right - j2;
+            var upward = ((right + 1) & 2) === 0;
+            var yy = upward ? size - 1 - vert : vert;
+            if (!isFunc[yy][x]) modules[yy][x] = bitIdx < allBits.length ? allBits[bitIdx++] : 0;
+          }
+        }
+      }
+      function maskBit(mask, x, y){
+        switch (mask){
+          case 0: return (x + y) % 2 === 0;
+          case 1: return y % 2 === 0;
+          case 2: return x % 3 === 0;
+          case 3: return (x + y) % 3 === 0;
+          case 4: return (Math.floor(y / 2) + Math.floor(x / 3)) % 2 === 0;
+          case 5: return (x * y) % 2 + (x * y) % 3 === 0;
+          case 6: return ((x * y) % 2 + (x * y) % 3) % 2 === 0;
+          case 7: return ((x + y) % 2 + (x * y) % 3) % 2 === 0;
+        }
+        return false;
+      }
+      function applyMask(mask){
+        for (var y2 = 0; y2 < size; y2++) for (var x2 = 0; x2 < size; x2++)
+          if (!isFunc[y2][x2] && maskBit(mask, x2, y2)) modules[y2][x2] ^= 1;
+      }
+      function penalty(){
+        var score = 0, dark = 0, x, y;
+        for (y = 0; y < size; y++){
+          var runColor = modules[y][0], runLen = 1;
+          for (x = 1; x < size; x++){
+            dark += modules[y][x];
+            if (modules[y][x] === runColor) runLen++;
+            else { if (runLen >= 5) score += runLen - 2; runColor = modules[y][x]; runLen = 1; }
+          }
+          dark += modules[y][0];
+          if (runLen >= 5) score += runLen - 2;
+        }
+        for (x = 0; x < size; x++){
+          var rc = modules[0][x], rl = 1;
+          for (y = 1; y < size; y++){
+            if (modules[y][x] === rc) rl++;
+            else { if (rl >= 5) score += rl - 2; rc = modules[y][x]; rl = 1; }
+          }
+          if (rl >= 5) score += rl - 2;
+        }
+        for (y = 0; y < size - 1; y++) for (x = 0; x < size - 1; x++){
+          var c = modules[y][x];
+          if (c === modules[y][x + 1] && c === modules[y + 1][x] && c === modules[y + 1][x + 1]) score += 3;
+        }
+        var total = size * size;
+        score += Math.floor(Math.abs(dark * 20 - total * 10) / total) * 10;
+        return score;
+      }
+      var bestMask = 0, bestScore = Infinity;
+      for (var m = 0; m < 8; m++){
+        applyMask(m); drawFormat(m);
+        var s = penalty();
+        if (s < bestScore){ bestScore = s; bestMask = m; }
+        applyMask(m);
+      }
+      applyMask(bestMask); drawFormat(bestMask);
+      return modules;
+    }
+    function drawQr111(canvas, text){
+      var modules = qr111Encode(text);
+      if (!modules || !canvas) return false;
+      var size = modules.length, quiet = 4;
+      var scale = Math.max(2, Math.floor(220 / (size + quiet * 2)));
+      canvas.width = (size + quiet * 2) * scale;
+      canvas.height = (size + quiet * 2) * scale;
+      var ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#000000";
+      for (var y = 0; y < size; y++) for (var x = 0; x < size; x++)
+        if (modules[y][x]) ctx.fillRect((x + quiet) * scale, (y + quiet) * scale, scale, scale);
+      return true;
+    }
+    /* ---- re-authentication (password or Google popup) ---- */
+    function reauth111(password){
+      var cu = FB.ok ? FB.auth.currentUser : null;
+      if (!cu) return Promise.reject(new Error("not-signed-in"));
+      var providers = (cu.providerData || []).map(function(p){ return p.providerId; });
+      if (providers.indexOf("google.com") >= 0)
+        return cu.reauthenticateWithPopup(new window.firebase.auth.GoogleAuthProvider());
+      if (!password){
+        var e = new Error("Type your current password to verify it's you.");
+        e.code = "blox/password-needed";
+        return Promise.reject(e);
+      }
+      return cu.reauthenticateWithCredential(
+        window.firebase.auth.EmailAuthProvider.credential(cu.email, password));
+    }
+    /* ---- Settings: account security sections ---- */
+    function secSay111(id, text){ var el = $(id); if (el) el.textContent = text || ""; }
+    function syncSecurity111(forceLoad){
+      var box = $("secBox111");
+      if (!box) return;
+      if (!S.user || S.user.guest){ box.hidden = true; return; }
+      box.hidden = false;
+      var myUid = S.user.uid;
+      if (PRIV111.uid !== myUid){
+        /* never show the previous account's recovery details in the form */
+        ["setFirst111","setLast111","setRecEmail111","setSecQ111","setSecA111",
+         "setDispName111","setNewEmail111","setEmailPass111","totpOffPass111","totpOffCode111"]
+          .forEach(function(id){ var el = $(id); if (el) el.value = ""; });
+      }
+      if (forceLoad || PRIV111.uid !== myUid || (!PRIV111.loaded && !PRIV111.failed && !PRIV111.loading)){
+        secSay111("recDetStatus111", "Checking your saved recovery details…");
+        loadPrivate111(myUid, !!forceLoad).then(function(){
+          if (S.user && S.user.uid === myUid) renderSecurity111();
+        });
+      }
+      renderSecurity111();
+    }
+    function renderSecurity111(){
+      if (!S.user || S.user.guest) return;
+      var priv = (PRIV111.loaded && PRIV111.uid === S.user.uid) ? (PRIV111.data || {}) : null;
+      var loadFailed = PRIV111.failed && PRIV111.uid === S.user.uid;
+      function fill(id, val){
+        var el = $(id);
+        if (!el || document.activeElement === el) return;
+        /* only fill empty fields or fields still holding the last filled
+           value — never overwrite something the player typed */
+        if (el.value === "" || el.value === (el.dataset.filled111 || "")){
+          el.value = val || "";
+          el.dataset.filled111 = el.value;
+        }
+      }
+      if (priv){
+        fill("setFirst111", priv.firstName);
+        fill("setLast111", priv.lastName);
+        fill("setRecEmail111", priv.recoveryEmail || priv.recoveryEmail88 || S.user.recoveryEmail88);
+        fill("setSecQ111", priv.securityQuestion);
+        var ans = $("setSecA111");
+        if (ans) ans.placeholder = priv.securityAnswerHash
+          ? "Answer saved — type a new one only to change it"
+          : "Your answer (only you would know it)";
+        var saved = [];
+        if (priv.firstName || priv.lastName) saved.push("name");
+        if (priv.recoveryEmail || priv.recoveryEmail88) saved.push("recovery email");
+        if (priv.securityAnswerHash) saved.push("security question");
+        secSay111("recDetStatus111", saved.length
+          ? "✅ Saved: " + saved.join(", ") + ". What you put here is what you'll need to recover your account."
+          : "Nothing saved yet — add your details so recovery can check it's really you.");
+        var row = $("secAnswerRow111");
+        if (row) row.hidden = !priv.securityAnswerHash;
+      } else if (loadFailed){
+        secSay111("recDetStatus111", "Couldn't load your saved recovery details (permission or connection) — nothing was changed. Close and reopen Settings to retry.");
+      }
+      /* display name (username) cooldown */
+      var dispUntil = displayNameCooldownUntil111(S.user, priv);
+      var dispCooling = dispUntil > Date.now();
+      secSay111("dispStatus111", dispCooling
+        ? "You're " + (S.user.name || "player") + ". Display name changes are once every 2 weeks — you can change yours again on " + new Date(dispUntil).toLocaleDateString() + "."
+        : "You're " + (S.user.name || "player") + ". You can change your display name (username) once every 2 weeks.");
+      var dispBtn = $("btnDispName111");
+      if (dispBtn) dispBtn.disabled = dispCooling;
+      var profBtn = $("btnChangeName");
+      if (profBtn) profBtn.disabled = dispCooling;
+      /* email cooldown */
+      var curEmail = S.user.email || (FB.ok && FB.auth.currentUser && FB.auth.currentUser.email) || "";
+      if (priv){
+        var emailUntil = emailCooldownUntil111(priv);
+        var emailCooling = emailUntil > Date.now();
+        secSay111("emailStatus111", emailCooling
+          ? "Your account email is " + (curEmail || "—") + ". Email changes are once every 3 months — you can change yours again on " + new Date(emailUntil).toLocaleDateString() + "."
+          : "Your account email is " + (curEmail || "—") + ". You can change it once every 3 months. We'll verify it's you, then email a confirmation link to the new address.");
+        var emailBtn = $("btnChangeEmail111");
+        if (emailBtn) emailBtn.disabled = emailCooling;
+      } else {
+        secSay111("emailStatus111", loadFailed
+          ? "Couldn't check your last email change — reopen Settings to retry before changing your email."
+          : "Checking your email change history…");
+      }
+      /* 2FA status */
+      var totpOn = !!(priv && priv.totpEnabled);
+      var totpBroken = !!(priv && priv.totpEnabled && !priv.totpSecret);
+      secSay111("totpStatus111", !priv
+        ? (loadFailed ? "Couldn't load your 2FA status — reopen Settings to retry." : "Checking your 2FA status…")
+        : totpBroken
+          ? "⚠️ 2FA is marked on but its key is missing, so the code check can't run. Turn it off below, then set it up again."
+          : totpOn
+            ? "✅ 2FA is ON — after signing in, Blox asks for a 6-digit code from your authenticator app (or a recovery code)."
+            : "2FA is off. Turn it on and Blox will ask for a 6-digit authenticator code after you sign in.");
+      var enrollBtn = $("btnTotpEnroll111");
+      if (enrollBtn) enrollBtn.hidden = totpOn || !priv;
+      var disableBox = $("totpDisable111");
+      if (disableBox) disableBox.hidden = !totpOn;
+      if (totpOn){ var eb = $("totpEnroll111"); if (eb) eb.hidden = true; TOTP111.pendingSecret = ""; }
+    }
+    /* recovery details save */
+    (function(){
+      var btn = $("btnSaveRecovery111");
+      if (!btn) return;
+      btn.addEventListener("click", function(){
+        if (!S.user || S.user.guest) return;
+        if (maintLock85()){ secSay111("recDetMsg111", "Blox is under maintenance right now — try again in a bit."); return; }
+        if (!FB.ok){ secSay111("recDetMsg111", "Offline — your recovery details were NOT saved. Check your connection and try again."); return; }
+        var first = ($("setFirst111").value || "").trim().slice(0, 60);
+        var last = ($("setLast111").value || "").trim().slice(0, 60);
+        var recEmail = ($("setRecEmail111").value || "").trim();
+        var question = ($("setSecQ111").value || "").trim().slice(0, 140);
+        var answer = $("setSecA111").value || "";
+        if (!PRIV111.loaded || PRIV111.uid !== S.user.uid){
+          secSay111("recDetMsg111", "Your saved recovery details haven't loaded yet, so nothing was saved (saving now could wipe them). Close and reopen Settings, wait for the ✅ line, then save.");
+          return;
+        }
+        var priv = PRIV111.data || {};
+        if ((first && !last) || (!first && last)){
+          secSay111("recDetMsg111", "Put both your first AND last name — recovery checks the pair together."); return;
+        }
+        if (recEmail && !validEmail88(recEmail)){
+          secSay111("recDetMsg111", "That recovery email doesn't look right — check it and try again."); return;
+        }
+        if (question && !answer.trim() && !priv.securityAnswerHash){
+          secSay111("recDetMsg111", "Type the answer to your security question — that's the part recovery checks."); return;
+        }
+        if (answer.trim() && !question){
+          secSay111("recDetMsg111", "Write the security question too, so future-you knows what to answer."); return;
+        }
+        if (!first && !recEmail && !question){
+          secSay111("recDetMsg111", "Fill in at least your name, a recovery email, or a security question first."); return;
+        }
+        var myUid = S.user.uid;
+        secSay111("recDetMsg111", "Saving…");
+        btn.disabled = true;
+        var hashP = answer.trim() ? securityAnswerHash111(answer, myUid) : Promise.resolve(null);
+        hashP.then(function(hash){
+          if (answer.trim() && !hash) throw new Error("hash-unavailable");
+          var fields = {
+            firstName: first, lastName: last,
+            securityQuestion: question,
+            username: S.user.name || ""
+          };
+          if (hash) fields.securityAnswerHash = hash;
+          if (!question) fields.securityAnswerHash = ""; /* clearing the question clears the answer */
+          if (recEmail){ fields.recoveryEmail = recEmail; fields.recoveryEmail88 = recEmail; }
+          return savePrivate98(fields).then(function(){ return fields; });
+        }).then(function(fields){
+          btn.disabled = false;
+          mergePriv111(fields);
+          if (recEmail){
+            S.user.recoveryEmail88 = recEmail;
+            if (typeof syncRecovery88 === "function") syncRecovery88();
+          }
+          $("setSecA111").value = ""; /* never leave the answer sitting in the form */
+          secSay111("recDetMsg111", "✅ Saved — what you put here is what you'll need to recover your account. Remember your security answer; Blox stores it scrambled and can't read it back.");
+          renderSecurity111();
+        }).catch(function(e){
+          btn.disabled = false;
+          if (denied90(e) && recEmail){
+            /* Degrade honestly: the legacy backup-email field is allowed by
+               the current rules, so save that part and say the rest needs
+               the rules update. Never fake the whole save. */
+            savePrivate98({ recoveryEmail88: recEmail, username: S.user.name || "" }).then(function(){
+              S.user.recoveryEmail88 = recEmail;
+              mergePriv111({ recoveryEmail88: recEmail });
+              if (typeof syncRecovery88 === "function") syncRecovery88();
+              secSay111("recDetMsg111", "Your recovery email was saved as your backup contact email, but your name/security question were NOT saved — the Firestore rules need an update before Blox can store them. Ask the owner (BLOX) to publish the new rules, then save again.");
+            }).catch(function(){
+              secSay111("recDetMsg111", rulesMsg111("your recovery details"));
+            });
+          } else if (denied90(e)){
+            secSay111("recDetMsg111", rulesMsg111("your recovery details"));
+          } else {
+            secSay111("recDetMsg111", "Couldn't save your recovery details (" + ((e && e.code) || (e && e.message) || "error") + ") — they were NOT saved. Try again.");
+          }
+        });
+      });
+    })();
+    /* display name change — shared by Settings + Profile. Blox's display
+       name IS the username; the 2-week cooldown stamps both the profile's
+       usernameChangedAt88 (enforced on the site even before the rules
+       update) and the private displayNameChangedAt (launcher parity). */
+    function doChangeUsername111(name, errEl){
+      function say(t){ if (errEl) errEl.textContent = t; }
+      if (!S.user) return Promise.resolve(false);
+      if (typeof maintLock85 === "function" && maintLock85()){ say("Blox is under maintenance right now — check back soon."); return Promise.resolve(false); }
+      if (name.length < 3){ say("Username needs at least 3 characters."); return Promise.resolve(false); }
+      if (!/^[a-zA-Z0-9_ ]+$/.test(name)){ say("Letters, numbers, spaces and _ only."); return Promise.resolve(false); }
+      if (name === S.user.name){ say("That's already your username."); return Promise.resolve(false); }
+      if (filterChat78(name) !== name){ say("That username isn't allowed — pick another."); return Promise.resolve(false); }
+      var priv = (PRIV111.loaded && PRIV111.uid === S.user.uid) ? PRIV111.data : null;
+      var until = displayNameCooldownUntil111(S.user, priv);
+      if (until > Date.now()){
+        say("Display name changes are once every 2 weeks — you can change yours again on " + new Date(until).toLocaleDateString() + ".");
+        return Promise.resolve(false);
+      }
+      say("Checking…");
+      return usernameTaken(name).then(function(taken){
+        if (taken){ say("That username is taken — try another."); return false; }
+        var stamp = Date.now();
+        S.user.name = name;
+        S.user.usernameChangedAt88 = stamp;
+        noteOwnerName(S.user);
+        S.user.places.forEach(function(p){ if (p.author) p.author = name; });
+        return saveProfileNow().then(function(){
+          if (FRIEND_PROFILES[S.user.uid]) FRIEND_PROFILES[S.user.uid].username = name;
+          DIR69.entries.forEach(function(x){ if (x.uid === S.user.uid) x.name = name; });
+          if (DIR69.loaded) renderDir69();
+          syncTopBar();
+          toast("Username saved — you're now " + name + ".");
+          renderProfile();
+          renderSecurity111();
+          /* private stamp for launcher parity — best-effort, honest if refused */
+          if (!S.user.guest && FB.ok){
+            return savePrivate98({ displayNameChangedAt: stamp, username: name }).then(function(){
+              mergePriv111({ displayNameChangedAt: stamp });
+              say("");
+              return true;
+            }).catch(function(e){
+              say(denied90(e)
+                ? "Your new name is saved. The 2-week cooldown is recorded on your profile; syncing it to the launcher needs the Firestore rules update."
+                : "Your new name is saved, but the cooldown stamp couldn't sync (" + ((e && e.code) || "error") + ").");
+              return true;
+            });
+          }
+          say("");
+          return true;
+        });
+      }).catch(function(){ say("Couldn't save — try again."); return false; });
+    }
+    (function(){
+      var btn = $("btnDispName111");
+      if (!btn) return;
+      btn.addEventListener("click", function(){
+        var input = $("setDispName111");
+        doChangeUsername111((input.value || "").trim(), $("dispMsg111")).then(function(ok){
+          if (ok) input.value = "";
+        });
+      });
+    })();
+    /* email change — 3-month cooldown, re-auth, Firebase verification */
+    (function(){
+      var btn = $("btnChangeEmail111");
+      if (!btn) return;
+      btn.addEventListener("click", function(){
+        if (!S.user || S.user.guest){ secSay111("emailMsg111", "Email changes are for signed-in accounts — sign in first."); return; }
+        if (maintLock85()){ secSay111("emailMsg111", "Blox is under maintenance right now — try again in a bit."); return; }
+        if (!FB.ok || !FB.auth.currentUser){ secSay111("emailMsg111", "Online accounts couldn't load — check your connection and refresh."); return; }
+        var newEmail = ($("setNewEmail111").value || "").trim();
+        var password = $("setEmailPass111").value || "";
+        if (!validEmail88(newEmail)){ secSay111("emailMsg111", "That new email doesn't look right — check it and try again."); return; }
+        var cu = FB.auth.currentUser;
+        if (cu.email && newEmail.toLowerCase() === cu.email.toLowerCase()){
+          secSay111("emailMsg111", "That's already your account email."); return;
+        }
+        var myUid = S.user.uid;
+        btn.disabled = true;
+        secSay111("emailMsg111", "Checking your last email change…");
+        loadPrivate111(myUid, true).then(function(priv){
+          if (!priv){
+            btn.disabled = false;
+            secSay111("emailMsg111", "Couldn't check your last email change (permission or connection), so your email was NOT changed. Reopen Settings and try again.");
+            renderSecurity111();
+            return null;
+          }
+          var until = emailCooldownUntil111(priv);
+          if (until > Date.now()){
+            btn.disabled = false;
+            secSay111("emailMsg111", "Email changes are once every 3 months — you can change yours again on " + new Date(until).toLocaleDateString() + ".");
+            renderSecurity111();
+            return null;
+          }
+          secSay111("emailMsg111", "Verifying it's you…");
+          return reauth111(password).then(function(){
+            secSay111("emailMsg111", "Sending the confirmation to your new email…");
+            if (typeof cu.verifyBeforeUpdateEmail === "function")
+              return cu.verifyBeforeUpdateEmail(newEmail).then(function(){ return "verify"; });
+            return cu.updateEmail(newEmail).then(function(){ return "done"; });
+          }).then(function(mode){
+            var stamp = Date.now();
+            var fields = { emailChangedAt: stamp, username: S.user.name || "" };
+            if (mode === "done") fields.email = newEmail;
+            return savePrivate98(fields).then(function(){
+              mergePriv111(fields);
+              return { mode: mode, stamped: true };
+            }).catch(function(e){
+              return { mode: mode, stamped: false, stampErr: e };
+            });
+          }).then(function(res){
+            btn.disabled = false;
+            $("setEmailPass111").value = "";
+            if (res.mode === "done"){
+              S.user.email = newEmail;
+              var se = $("setEmail"); if (se) se.textContent = newEmail;
+            }
+            var base = res.mode === "verify"
+              ? "✅ Almost done — Firebase emailed a confirmation link to " + newEmail + ". Open it to finish switching your account email; until then your old email still signs you in. Your 3-month cooldown starts now."
+              : "✅ Your account email is now " + newEmail + ". Sign in with it from now on. Your 3-month cooldown starts now.";
+            if (!res.stamped)
+              base += denied90(res.stampErr)
+                ? " (Heads-up: the cooldown stamp couldn't save — the Firestore rules need an update, so the launcher may not see this change yet.)"
+                : " (Heads-up: the cooldown stamp couldn't save — " + ((res.stampErr && res.stampErr.code) || "error") + ".)";
+            secSay111("emailMsg111", base);
+            renderSecurity111();
+          });
+        }).catch(function(e){
+          btn.disabled = false;
+          if (e && e.code === "blox/password-needed") secSay111("emailMsg111", e.message + " (Google accounts: leave the password blank and verify with the Google popup.)");
+          else if (e && e.code === "auth/email-already-in-use") secSay111("emailMsg111", "Another Blox account already uses that email — pick a different one. Your email was NOT changed.");
+          else if (e && e.code === "auth/operation-not-allowed") secSay111("emailMsg111", "Firebase won't change this account's email here (Google accounts keep their Google email). Your email was NOT changed.");
+          else secSay111("emailMsg111", authErrText(e) + " Your email was NOT changed.");
+        });
+      });
+    })();
+    /* 2FA enrollment / disable */
+    (function(){
+      var enrollBtn = $("btnTotpEnroll111");
+      if (!enrollBtn) return;
+      enrollBtn.addEventListener("click", function(){
+        if (!S.user || S.user.guest) return;
+        if (maintLock85()){ secSay111("totpMsg111", "Blox is under maintenance right now — try again in a bit."); return; }
+        if (!(window.crypto && window.crypto.getRandomValues && window.crypto.subtle)){
+          secSay111("totpMsg111", "This browser can't make secure 2FA keys — try a newer browser."); return;
+        }
+        TOTP111.pendingSecret = makeTotpSecret111();
+        var label = encodeURIComponent("Blox:" + (S.user.name || "player"));
+        var uri = "otpauth://totp/" + label + "?secret=" + TOTP111.pendingSecret +
+          "&issuer=Blox&digits=6&period=30";
+        var box = $("totpEnroll111");
+        if (box) box.hidden = false;
+        var drew = drawQr111($("totpQr111"), uri);
+        var qrWrap = $("totpQrWrap111");
+        if (qrWrap) qrWrap.hidden = !drew;
+        var keyEl = $("totpKey111");
+        if (keyEl) keyEl.textContent = TOTP111.pendingSecret.replace(/(.{4})/g, "$1 ").trim();
+        var link = $("totpLink111");
+        if (link) link.href = uri;
+        secSay111("totpMsg111", "Scan the QR code with your authenticator app (Google Authenticator, Authy, 1Password…), or type the key in by hand. Then enter the 6-digit code it shows to turn 2FA on. Nothing is saved until a code checks out.");
+        var codeInp = $("totpEnrollCode111");
+        if (codeInp){ codeInp.value = ""; codeInp.focus(); }
+      });
+      $("btnTotpCancel111").addEventListener("click", function(){
+        TOTP111.pendingSecret = "";
+        var box = $("totpEnroll111"); if (box) box.hidden = true;
+        var keyEl = $("totpKey111"); if (keyEl) keyEl.textContent = "";
+        secSay111("totpMsg111", "2FA setup cancelled — nothing was saved.");
+      });
+      $("btnTotpConfirm111").addEventListener("click", function(){
+        if (!S.user || S.user.guest || TOTP111.busy) return;
+        if (!TOTP111.pendingSecret){ secSay111("totpMsg111", "Tap “Set up 2FA” first so Blox can make your key."); return; }
+        var code = ($("totpEnrollCode111").value || "").trim();
+        if (!/^\d{6}$/.test(code.replace(/\s/g, ""))){
+          secSay111("totpMsg111", "Type the 6-digit code from your authenticator app."); return;
+        }
+        TOTP111.busy = true;
+        secSay111("totpMsg111", "Checking your code…");
+        verifyTotp111(TOTP111.pendingSecret, code).then(function(ok){
+          if (!ok){
+            TOTP111.busy = false;
+            secSay111("totpMsg111", "That code doesn't match — check your authenticator app (codes change every 30 seconds) and try again. 2FA is NOT on yet.");
+            return null;
+          }
+          var secret = TOTP111.pendingSecret;
+          return savePrivate98({ totpSecret: secret, totpEnabled: true, username: S.user.name || "" })
+            .then(function(){ return secret; });
+        }).then(function(secret){
+          TOTP111.busy = false;
+          if (!secret) return;
+          mergePriv111({ totpSecret: secret, totpEnabled: true });
+          TOTP111.pendingSecret = "";
+          var box = $("totpEnroll111"); if (box) box.hidden = true;
+          var keyEl = $("totpKey111"); if (keyEl) keyEl.textContent = "";
+          try { sessionStorage.setItem(TOTP_UNLOCK_KEY111, S.user.uid); } catch(e){}
+          var hasCodes = typeof RECOVERY90 !== "undefined" && RECOVERY90.active > 0;
+          secSay111("totpMsg111", hasCodes
+            ? "✅ 2FA is ON. Your recovery codes also work at the code prompt if you ever lose your phone — each code works once."
+            : "✅ 2FA is ON. Now make recovery codes below — if you lose your phone, a recovery code is how you get past the code prompt.");
+          var codesBtn = $("btnTotpCodes111");
+          if (codesBtn) codesBtn.hidden = hasCodes;
+          renderSecurity111();
+        }).catch(function(e){
+          TOTP111.busy = false;
+          secSay111("totpMsg111", denied90(e)
+            ? rulesMsg111("your 2FA key") + " 2FA is NOT on yet — your key above stays valid for another try once the rules are published."
+            : "Couldn't save your 2FA key (" + ((e && e.code) || "error") + ") — 2FA is NOT on yet. Try again.");
+        });
+      });
+      var codesBtn2 = $("btnTotpCodes111");
+      if (codesBtn2) codesBtn2.addEventListener("click", function(){
+        var gen = $("btnGenCodes90");
+        if (gen) gen.click();
+      });
+      $("btnTotpDisable111").addEventListener("click", function(){
+        if (!S.user || S.user.guest || TOTP111.busy) return;
+        if (maintLock85()){ secSay111("totpMsg111", "Blox is under maintenance right now — try again in a bit."); return; }
+        var priv = (PRIV111.loaded && PRIV111.uid === S.user.uid) ? (PRIV111.data || {}) : {};
+        var code = ($("totpOffCode111").value || "").trim();
+        var password = $("totpOffPass111").value || "";
+        if (priv.totpSecret && !/^\d{6}$/.test(code.replace(/\s/g, ""))){
+          secSay111("totpMsg111", "Type a current 6-digit code from your authenticator app to turn 2FA off."); return;
+        }
+        TOTP111.busy = true;
+        secSay111("totpMsg111", "Verifying it's you…");
+        reauth111(password).then(function(){
+          if (!priv.totpSecret) return true; /* broken state: re-auth alone may clear it */
+          return verifyTotp111(priv.totpSecret, code);
+        }).then(function(ok){
+          if (!ok){
+            TOTP111.busy = false;
+            secSay111("totpMsg111", "That code doesn't match — 2FA stays ON. Check your authenticator app and try again.");
+            return null;
+          }
+          return savePrivate98({ totpEnabled: false, totpSecret: "", username: S.user.name || "" });
+        }).then(function(res){
+          TOTP111.busy = false;
+          if (res === null) return;
+          mergePriv111({ totpEnabled: false, totpSecret: "" });
+          $("totpOffCode111").value = ""; $("totpOffPass111").value = "";
+          try { sessionStorage.removeItem(TOTP_UNLOCK_KEY111); } catch(e){}
+          secSay111("totpMsg111", "2FA is off. Blox will no longer ask for a code after you sign in.");
+          renderSecurity111();
+        }).catch(function(e){
+          TOTP111.busy = false;
+          if (e && e.code === "blox/password-needed") secSay111("totpMsg111", e.message + " (Google accounts: leave the password blank and verify with the Google popup.)");
+          else if (denied90(e)) secSay111("totpMsg111", rulesMsg111("the 2FA change") + " 2FA stays ON.");
+          else secSay111("totpMsg111", authErrText(e) + " 2FA stays ON.");
+        });
+      });
+    })();
+    /* ---- sign-in gate ---- */
+    function proceedEnter111(){
+      if (!S.user) return;
+      MY_PLACES_LOADED = false;
+      FRIENDS_LOADED70 = false;
+      attachListeners(S.user);
+      sweepTrades67();
+      show("home");
+      if (S.user.deactivated) showDeactivatedScreen();
+      if (typeof syncLoginAsBanner109 === "function") syncLoginAsBanner109();
+    }
+    function totpUnlocked111(uid){
+      try { return sessionStorage.getItem(TOTP_UNLOCK_KEY111) === uid; } catch(e){ return false; }
+    }
+    function clearTotpGate111(){
+      var gate = $("totpGate111");
+      if (gate) gate.hidden = true;
+      TOTP111.gateSecret = ""; TOTP111.gateUid = ""; TOTP111.gateAttempts = 0;
+      TOTP111.pendingSecret = "";
+      PRIV111 = { uid: "", data: null, loaded: false, failed: false, loading: null, err: null };
+      var inp = $("totpGateCode111"); if (inp) inp.value = "";
+      try { sessionStorage.removeItem(TOTP_UNLOCK_KEY111); } catch(e){}
+    }
+    function maybeTotpGate111(u){
+      if (!u || u.guest || !FB.ok){ proceedEnter111(); return; }
+      /* Owner login-as sessions are already authenticated through the owner
+         backend — never gate them. */
+      var flag = (typeof loginAsFlag109 === "function") ? loginAsFlag109() : null;
+      if (flag && flag.uid === u.uid && !isOwnerUid(u.uid)){ proceedEnter111(); return; }
+      if (totpUnlocked111(u.uid)){
+        loadPrivate111(u.uid); /* keep the cache warm for Settings/cooldowns */
+        proceedEnter111();
+        return;
+      }
+      loadPrivate111(u.uid).then(function(priv){
+        if (!S.user || S.user.uid !== u.uid) return; /* signed out / switched while checking */
+        if (!priv){
+          /* Fail OPEN, honestly: a rules/offline read failure must never
+             lock anyone out of their account. */
+          toast("⚠️ Your 2FA security check couldn't load, so Blox let you in without it this time. If you use 2FA, check Settings → Account security.");
+          proceedEnter111();
+          return;
+        }
+        if (priv.totpEnabled && priv.totpSecret){ showTotpGate111(u, priv.totpSecret); return; }
+        if (priv.totpEnabled && !priv.totpSecret)
+          toast("⚠️ 2FA is marked on for your account but its key is missing, so the code check couldn't run. Fix it in Settings → Account security.");
+        proceedEnter111();
+      });
+    }
+    function showTotpGate111(u, secret){
+      TOTP111.gateUid = u.uid;
+      TOTP111.gateSecret = secret;
+      TOTP111.gateAttempts = 0;
+      show("auth");
+      var gate = $("totpGate111");
+      if (gate) gate.hidden = false;
+      secSay111("totpGateMsg111", "");
+      var inp = $("totpGateCode111");
+      if (inp){ inp.value = ""; setTimeout(function(){ inp.focus(); }, 50); }
+    }
+    function totpGatePass111(){
+      try { sessionStorage.setItem(TOTP_UNLOCK_KEY111, TOTP111.gateUid); } catch(e){}
+      var gate = $("totpGate111");
+      if (gate) gate.hidden = true;
+      TOTP111.gateSecret = ""; TOTP111.gateAttempts = 0;
+      var inp = $("totpGateCode111"); if (inp) inp.value = "";
+      proceedEnter111();
+    }
+    function totpGateWrong111(){
+      TOTP111.gateAttempts++;
+      var left = 5 - TOTP111.gateAttempts;
+      if (left <= 0){
+        secSay111("totpGateMsg111", "Too many wrong codes — signing you out. Sign in again and use a fresh code from your authenticator app, or a recovery code.");
+        clearTotpGate111();
+        if (FB.ok && FB.auth) FB.auth.signOut().catch(function(){});
+        S.user = null; syncTopBar(); show("auth");
+        return;
+      }
+      secSay111("totpGateMsg111", "That code doesn't match. " + left + (left === 1 ? " try" : " tries") + " left before Blox signs you out. Authenticator codes change every 30 seconds — use the newest one, or type a recovery code (XXXXX-XXXXX).");
+    }
+    (function(){
+      var btn = $("btnTotpGate111");
+      if (!btn) return;
+      function submitGate111(){
+        if (!S.user || S.user.uid !== TOTP111.gateUid || TOTP111.busy) return;
+        var raw = ($("totpGateCode111").value || "").trim();
+        if (!raw){ secSay111("totpGateMsg111", "Type the 6-digit code from your authenticator app, or a recovery code."); return; }
+        TOTP111.busy = true;
+        btn.disabled = true;
+        function done(){ TOTP111.busy = false; btn.disabled = false; }
+        if (/^\d{6}$/.test(raw.replace(/\s/g, ""))){
+          verifyTotp111(TOTP111.gateSecret, raw).then(function(ok){
+            done();
+            if (ok) totpGatePass111(); else totpGateWrong111();
+          });
+          return;
+        }
+        var code = normalizeCode90(raw);
+        if (!validCode90(code)){
+          done();
+          secSay111("totpGateMsg111", "That doesn't look like a 6-digit authenticator code or a recovery code (XXXXX-XXXXX).");
+          return;
+        }
+        /* single-use recovery code against the recovery90 hashes */
+        var myUid = TOTP111.gateUid;
+        FB.db.collection("recovery90").doc(myUid).get().then(function(doc){
+          if (!doc.exists){ done(); totpGateWrong111(); return null; }
+          var d = doc.data() || {};
+          var hashes = Array.isArray(d.hashes) ? d.hashes : [];
+          var chain = Promise.resolve(-1);
+          hashes.forEach(function(h, idx){
+            chain = chain.then(function(found){
+              if (found >= 0 || !h || h.usedAt) return found;
+              return codeHash90(h.salt || "", code, myUid).then(function(hash){
+                return (hash && eqHex90(hash, h.hash || "")) ? idx : -1;
+              });
+            });
+          });
+          return chain.then(function(found){
+            if (found < 0){ done(); totpGateWrong111(); return null; }
+            hashes[found].usedAt = Date.now(); /* burn before letting them in */
+            return FB.db.collection("recovery90").doc(myUid)
+              .set({ hashes: hashes, createdAt: d.createdAt || Date.now(), codeCount: hashes.length })
+              .then(function(){ done(); totpGatePass111(); toast("🛟 Recovery code accepted — that code is now used up. Make fresh codes in Settings."); })
+              .catch(function(){
+                done(); totpGatePass111();
+                toast("🛟 Recovery code accepted, but Blox couldn't mark it used — make fresh recovery codes in Settings right away.");
+              });
+          });
+        }).catch(function(e){
+          done();
+          secSay111("totpGateMsg111", "Couldn't check that recovery code (" + ((e && e.code) || "error") + ") — check your connection, or use your authenticator code.");
+        });
+      }
+      btn.addEventListener("click", submitGate111);
+      var inp = $("totpGateCode111");
+      if (inp) inp.addEventListener("keydown", function(e){
+        if (e.key === "Enter"){ e.preventDefault(); submitGate111(); }
+      });
+      var out = $("btnTotpGateOut111");
+      if (out) out.addEventListener("click", function(){
+        clearTotpGate111();
+        if (FB.ok && FB.auth) FB.auth.signOut().catch(function(){});
+        S.user = null; syncTopBar(); show("auth");
+        toast("Signed out. Sign in again when you have your authenticator code or a recovery code.");
+      });
+    })();
+    /* Pure helpers for testing — no secrets exposed. */
+    window.__blox111 = {
+      version: "V1.11",
+      totpCode: totpCode111,
+      verifyTotp: verifyTotp111,
+      emailCooldownUntil: emailCooldownUntil111,
+      displayNameCooldownUntil: displayNameCooldownUntil111,
+      addMonths: addMonths111,
+      normalizeAnswer: normalizeAnswer111,
+      checkRecoveryDetails: checkRecoveryDetails111,
+      qrModules: qr111Encode
+    };
     function reportTsMs88(v){
       if (typeof v === "number" && isFinite(v)) return v;
       if (v && typeof v.toMillis === "function"){ try { return v.toMillis(); } catch (e) { return 0; } }
@@ -22037,10 +23222,34 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       if (!FB.ok){ msg.textContent = "Online accounts couldn't load — check your connection and refresh."; return; }
       var email = S.user.email || (FB.auth.currentUser && FB.auth.currentUser.email) || "";
       if (!email){ msg.textContent = "There's no email address on this account to send the reset link to."; return; }
-      msg.textContent = "Sending…";
-      Promise.race([FB.auth.sendPasswordResetEmail(email), authTimeout84(15000)]).then(function(){
-        msg.textContent = "If an account exists for that email, a reset link is on its way — check " + email + " for the reset link, set a new password, then log in with it.";
-        toast("📧 If an account exists, a reset link is on its way.");
+      /* V1.11: signed in, the private doc is readable — if recovery
+         details are saved, the security answer is required before a reset
+         email goes out. (Signed-out reset stays unblocked: that doc can't
+         be read signed-out, so the check degrades to the existing flow.) */
+      msg.textContent = "Checking your recovery details…";
+      loadPrivate111(S.user.uid).then(function(priv){
+        if (priv && priv.securityAnswerHash){
+          var ansEl = $("setSecAnswer111");
+          var ans = ansEl ? ansEl.value : "";
+          if (!ans.trim()){
+            var row = $("secAnswerRow111"); if (row) row.hidden = false;
+            msg.textContent = "You saved recovery details — type your security answer above first, then tap again.";
+            return null;
+          }
+          return verifySecurityAnswer111(priv.securityAnswerHash, ans, S.user.uid).then(function(ok){
+            if (!ok){ msg.textContent = "That security answer doesn't match — no reset email was sent. Check the answer you saved in Account security below."; return null; }
+            if (ansEl) ansEl.value = "";
+            return true;
+          });
+        }
+        return true;
+      }).then(function(go){
+        if (!go) return null;
+        msg.textContent = "Sending…";
+        return Promise.race([FB.auth.sendPasswordResetEmail(email), authTimeout84(15000)]).then(function(){
+          msg.textContent = "If an account exists for that email, a reset link is on its way — check " + email + " for the reset link, set a new password, then log in with it.";
+          toast("📧 If an account exists, a reset link is on its way.");
+        });
       }).catch(function(ex){
         msg.textContent = authErrText(ex);
       });
@@ -22519,13 +23728,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
          duplicate and the Friends-widget flicker exactly. Reset per sign-in,
          before the listeners attach. */
       if (passkeyLockBlocks73(u)){ show("auth"); showPasskeyLock73(); return; } /* .73 W7: a passkey lock is on for this account on this device — stop here, in a fresh tab, until Face ID / Touch ID (or sign-out) happens. attachListeners / Home wait for finishPasskeyUnlock73(). */
-      MY_PLACES_LOADED = false;
-      FRIENDS_LOADED70 = false;
-      attachListeners(u);
-      sweepTrades67(); /* .70 D1: finish any accepted trade whose snapshot was missed last session */
-      show("home");
-      if (u.deactivated) showDeactivatedScreen(); /* .24: a deactivated account lands on the reactivate screen, not the homepage */
-      if (typeof syncLoginAsBanner109 === "function") syncLoginAsBanner109(); /* .109: banner on once the login-as profile lands; a normal sign-in clears a stale flag */
+      maybeTotpGate111(u); /* V1.11: app-level 2FA gate (owner login-as + guests skip; fail-open if the private doc can't be read) — attachListeners/Home wait in proceedEnter111() */
     }
     /* ================= Guests, device saves & Save Codes (.23) =================
        Sign-in state is per-website, so a new Blox link starts signed out.
@@ -23715,6 +24918,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
     }
     $("btnLogout").addEventListener("click", function(){
       if (typeof clearLoginAsFlag109 === "function") clearLoginAsFlag109(); /* .109: any log out ends login-as */
+      if (typeof clearTotpGate111 === "function") clearTotpGate111(); /* V1.11: log out clears the 2FA gate */
       if (S.user && S.user.guest){ guestGoSignIn(); return; }
       if (!S.user){ S.browsing = false; show("auth"); return; }
       if (P) leavePlay();
@@ -29246,7 +30450,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       var myDev73 = (typeof DEV_LISTINGS68 !== "undefined" ? DEV_LISTINGS68 : []).filter(function(l){ return l && l.sellerUid === u.uid; });
       var em = $("profEmail"); if (em) em.textContent = u.email || "Google account";
       var nn = $("profNewName"); if (nn && document.activeElement !== nn) nn.value = "";
-      /* .88 W4: next-change date under the name input while a cooldown is active (one line, future date via toLocaleDateString — never fmtAgo86). */ (function(){ var nn88 = $("profNewName"); if (!nn88) return; var note88 = $("profNameNext88"); if (!note88){ note88 = document.createElement("div"); note88.id = "profNameNext88"; note88.className = "prof-note"; if (nn88.parentNode) nn88.parentNode.insertBefore(note88, nn88.nextSibling); } var until88 = usernameCooldownUntil88(S.user); if (until88 > 0 && Date.now() < until88){ note88.hidden = false; note88.textContent = "You can change your username again on " + new Date(until88).toLocaleDateString() + "."; } else { note88.hidden = true; note88.textContent = ""; } })();
+      /* V1.11: 2-week display-name cooldown — next-change date under the name input, button disabled while cooling down. */ (function(){ var nn88 = $("profNewName"); if (!nn88) return; var note88 = $("profNameNext88"); if (!note88){ note88 = document.createElement("div"); note88.id = "profNameNext88"; note88.className = "prof-note"; if (nn88.parentNode) nn88.parentNode.insertBefore(note88, nn88.nextSibling); } var until88 = usernameCooldownUntil88(S.user); var cooling111 = until88 > 0 && Date.now() < until88; var btn111 = $("btnChangeName"); if (btn111) btn111.disabled = cooling111; if (cooling111){ note88.hidden = false; note88.textContent = "Display name changes are once every 2 weeks — you can change yours again on " + new Date(until88).toLocaleDateString() + "."; } else { note88.hidden = true; note88.textContent = ""; } })();
       var totalSold = mine.reduce(function(sum, it){ return sum + (it.sales || 0); }, 0);
       $("profMade").textContent = mine.length + myDev73.length;
       $("profSold").textContent = totalSold;
@@ -29300,36 +30504,13 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
     document.querySelectorAll("[data-ptab]").forEach(function(b){
       b.addEventListener("click", function(){ S.ptab = b.getAttribute("data-ptab"); INV_OPENED86 = true; /* .86 W3: a tab tap is an explicit inventory open (Compact gate) */ if (typeof S_VIEWING32 !== "undefined" && S_VIEWING32) renderPublicProfile32(); else renderProfile(); });
     });
-    /* change username (also how Google sign-ups rename their starter username) */
+    /* change username (also how Google sign-ups rename their starter username).
+       V1.11: the logic lives in doChangeUsername111 (shared with Settings),
+       with the 2-week display-name cooldown. */
     $("btnChangeName").addEventListener("click", function(){
       var err = $("profNameErr");
-      var name = $("profNewName").value.trim();
       err.textContent = "";
-      if (!S.user) return;
-      if (typeof maintLock85 === "function" && maintLock85()){ err.textContent = "Blox is under maintenance right now — check back soon."; return; }
-      if (name.length < 3){ err.textContent = "Username needs at least 3 characters."; return; }
-      if (!/^[a-zA-Z0-9_ ]+$/.test(name)){ err.textContent = "Letters, numbers, spaces and _ only."; return; }
-      if (name === S.user.name){ err.textContent = "That's already your username."; return; }
-      /* .88 W8 surface 6: filter the NAME — a masked result is refused, never saved as asterisks (a "****" username would break the directory, mentions and the ^[a-zA-Z0-9_ ]+$ contract). Filter runs before the cooldown so a profane name gets the filter copy, not the wait copy. */ if (filterChat78(name) !== name){ err.textContent = "That username isn't allowed — pick another."; return; }
-      /* .88 W4: 7-day cooldown — 0 (never renamed) is always free, which is what keeps the Google starter-rename path working. Refusal happens before the availability check, so no write and no taken/leak. */ var until88 = usernameCooldownUntil88(S.user); if (until88 > 0 && Date.now() < until88){ err.textContent = "You can change your username again on " + new Date(until88).toLocaleDateString() + "."; return; }
-      usernameTaken(name).then(function(taken){
-        if (taken){ err.textContent = "That username is taken — try another."; return; }
-        S.user.name = name;
-        S.user.usernameChangedAt88 = Date.now(); /* .88 W4: stamp BEFORE saveProfileNow() so the timestamp and the new name persist in the same write */
-        noteOwnerName(S.user); /* the owner's badges/Admin/top-up key off his account ID, so they follow the new name on their own */
-        S.user.places.forEach(function(p){ if (p.author) p.author = name; });
-        return saveProfileNow().then(function(){
-          /* .72 F8: the rename must reach every current-name consumer now —
-             the directory's cached rows + the profile cache — and re-render
-             the directory, so it never shows the pre-rename name. */
-          if (FRIEND_PROFILES[S.user.uid]) FRIEND_PROFILES[S.user.uid].username = name;
-          DIR69.entries.forEach(function(x){ if (x.uid === S.user.uid) x.name = name; });
-          if (DIR69.loaded) renderDir69();
-          syncTopBar();
-          toast("Username saved — you're now " + name + ".");
-          renderProfile();
-        });
-      }).catch(function(){ err.textContent = "Couldn't save — try again."; });
+      doChangeUsername111($("profNewName").value.trim(), err);
     });
     /* profile Message buttons are friends-only: show them only when the
        profile's uid is in my friends list (never for my own profile, and
@@ -71706,13 +72887,16 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       function finish98(){ ADMREC90.verified[req._id] = base98; return base98; }
       if (!FB.ok) return Promise.resolve(finish98());
       return FB.db.collection("accountPrivate98").doc(doc.id).get().then(function(pdoc98){
-        if (pdoc98.exists){
-          var p98 = pdoc98.data() || {};
+        var p98 = pdoc98.exists ? (pdoc98.data() || {}) : null;
+        if (p98){
           if (typeof p98.email === "string" && p98.email) base98.email = p98.email;
-          if (typeof p98.recoveryEmail88 === "string" && p98.recoveryEmail88) base98.backup = p98.recoveryEmail88;
+          var bk111 = p98.recoveryEmail || p98.recoveryEmail88;
+          if (typeof bk111 === "string" && bk111) base98.backup = bk111;
         }
-        return finish98();
-      }).catch(function(){ return finish98(); });
+        /* V1.11: recovery-detail match state for the owner (name + answer) */
+        return checkRecoveryDetails111(p98, req.firstName, req.lastName, req.securityAnswer, doc.id)
+          .then(function(state111){ base98.detailState111 = state111; return finish98(); });
+      }).catch(function(){ base98.detailState111 = "unreadable"; return finish98(); });
     }
     function admVerifyRecovery90(req){
       if (!S.user || !isOwnerUid(S.user.uid)) return;
@@ -71727,6 +72911,28 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
             admRecSay90(req._id, "✅ Already verified earlier — send the reset email below.");
           });
         }
+        /* V1.11: if the account saved recovery details, the submitted
+           first + last name and security answer must match BEFORE the
+           code is checked/burned. Unreadable private doc degrades to the
+           existing code-only flow rather than locking the player out. */
+        return FB.db.collection("accountPrivate98").doc(doc.id).get().then(function(pdoc111){
+          var p111 = pdoc111.exists ? (pdoc111.data() || {}) : null;
+          return checkRecoveryDetails111(p111, req.firstName, req.lastName, req.securityAnswer, doc.id);
+        }).catch(function(){ return "unreadable"; }).then(function(detailState111){
+          if (detailState111 === "mismatch"){
+            admRecSay90(req._id, "❌ Recovery details do NOT match this account (first/last name or security answer). The code was NOT burned. Do not send a reset — deny, or ask them to try again with the exact details they saved in Settings.");
+            return null;
+          }
+          req._detailState111 = detailState111;
+          return admVerifyCode111(req, doc, prof);
+        });
+      }).catch(function(e){
+        admRecSay90(req._id, denied90(e)
+          ? "The database refused that check (permission) — make sure you're signed in as the owner and try again."
+          : "Couldn't verify (" + ((e && e.code) || "error") + ") — check your connection and try again.");
+      });
+    }
+    function admVerifyCode111(req, doc, prof){
         return FB.db.collection("recovery90").doc(doc.id).get().then(function(rdoc){
           if (!rdoc.exists){ admRecSay90(req._id, "❌ " + req.username + " has no recovery codes on file — this code can't match. Deny, or help them another way."); return null; }
           var d = rdoc.data() || {};
@@ -71750,16 +72956,18 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
                 req.status = "approved";
                 return admRecLoadVerified98(req, doc, prof).then(function(){
                   admLog78("recovery.approved", doc.id, req.username, "user", "Recovery code verified and burned");
-                  admRecSay90(req._id, "✅ Code matches — burned. Now send the reset email below; the request deletes itself after a successful send.");
+                  admRecSay90(req._id, "✅ Code matches — burned." +
+                    (req._detailState111 === "match" ? " Recovery details match too." :
+                     req._detailState111 === "unreadable" ? " (Recovery details couldn't be checked — private doc unreadable.)" : "") +
+                    " Now send the reset email below; the request deletes itself after a successful send.");
                 });
               });
           });
+        }).catch(function(e){
+          admRecSay90(req._id, denied90(e)
+            ? "The database refused that check (permission) — make sure you're signed in as the owner and try again."
+            : "Couldn't verify (" + ((e && e.code) || "error") + ") — check your connection and try again.");
         });
-      }).catch(function(e){
-        admRecSay90(req._id, denied90(e)
-          ? "The database refused that check (permission) — make sure you're signed in as the owner and try again."
-          : "Couldn't verify (" + ((e && e.code) || "error") + ") — check your connection and try again.");
-      });
     }
     function admSendRecoveryReset90(req, email, label){
       if (!S.user || !isOwnerUid(S.user.uid)) return;
@@ -71815,6 +73023,8 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         var h = "<b>" + esc(req.username || "player") + "</b> <span class=\"made-tag\">" + esc(String(req.status || "pending").toUpperCase()) + "</span>" +
           "<br><span style=\"color:var(--muted)\">Contact: " + esc(req.contactEmail || "—") + " · " + (req.createdAtMs ? esc(fmtAgo86(req.createdAtMs)) : "unknown time") + "</span>";
         if (req.note) h += "<br>Note: " + esc(filterChat78(req.note));
+        if (req.firstName || req.lastName) h += "<br><span style=\"color:var(--muted)\">Recovery name submitted:</span> " + esc(((req.firstName || "") + " " + (req.lastName || "")).trim());
+        if (v && v.detailState111) h += "<br><span style=\"color:var(--muted)\">Recovery details:</span> " + esc(v.detailState111 === "match" ? "✅ match" : v.detailState111 === "mismatch" ? "❌ do not match" : v.detailState111 === "none" ? "none saved on this account" : "couldn't be checked");
         if (v){
           h += "<br><span style=\"color:var(--muted)\">Account email: " + esc(v.email || "—") +
             " · UID <span style=\"font-family:monospace\">" + esc(v.uid || "") + "</span>" +
@@ -73445,6 +74655,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
           if (aeW91 && aeW91.textContent.indexOf("Still checking your saved sign-in") === 0) aeW91.textContent = "";
         if (!fbUser){
           clearLoginAsFlag109(); /* .109: sign-out ends login-as (banner hides via syncTopBar/show hooks) */
+          clearTotpGate111(); /* V1.11: sign-out clears the 2FA gate + session unlock */
           if (!bootDone && resumeGuest44()){ bootDone = true; return; }
           detachListeners();
           clearNotifyState77(); /* .77 P11: covers sign-outs that bypass btnLogout (passkey sign-out, account deletion) via the auth-state callback */
