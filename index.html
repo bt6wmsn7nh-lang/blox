@@ -2174,7 +2174,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.107</p> <!-- .106: version bump -->
+          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.108</p> <!-- .106: version bump -->
         </div>
       </div>
     </section>
@@ -3212,7 +3212,7 @@
       <div id="notifyHost70"></div>
     </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.107</span></footer> <!-- .106: version bump -->
+      <footer class="site-footer"><span class="blox-version">v2026-11-30.108</span></footer> <!-- .106: version bump -->
     </div>
 
     <!-- .85 W1: maintenance lock overlay — full-viewport, OUTSIDE #appShell (the shell is hidden for editor/play views, so an in-shell overlay would vanish in a game). Big centered panel taking most of the screen. Covers the top bar, side nav and every view; pointer-events on, so it blocks ALL clicks underneath. Shown/hidden by renderStatusBanners(); never shown to the owner or on the auth view. No `hidden` attribute here on purpose: the CSS defaults it to display:none and JS toggles style.display (see E1). -->
@@ -5118,7 +5118,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.107"; /* .106: version bump */ /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
+    window.BLOX_VERSION = "2026-11-30.108"; /* .106: version bump */ /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
        .49 Dad fixes (from the .47 live play-test): the staircase is unmissable now (red-carpet steps, handrail, runner rug, glowing newel, floating STAIRS sign), the laundry doorway is widened to 2.8 with the washer + dryer facing it, and the camera raises over furniture / fades occluders / only hides the avatar inside-the-head close instead of filling the screen with wall.
        .49 99 Nights fixes: bot rescues are paced (player finds a site first, or one bot rescue per day from day 2), rescued children's tags say HOME SAFE, holding E by a pine chops it down (with the chop prompt + progress), chop power respects axe/class again, owls are repelled by firelight, and the 99 Nights byline reads BLOX on the card and the detail page alike.
        .49 Blade Ball fixes (from the .48 live play-test): the block window is widened and a block pressed while the ball closes in stays live until it arrives (deflect verified end-to-end), the Block READY pill is a real clickable button on desktop, a player elimination no longer ends the round — in Solo Practice the round ends there and the eliminated player returns to the lobby instead of auto-starting the next round; the winner is named in chat + banner with +10 Coins to the winning player/team.
@@ -5237,6 +5237,330 @@
     } catch(e){ FB.ok = false; }
     function fbTs(){ return window.firebase.firestore.FieldValue.serverTimestamp(); }
     function fbInc(n){ return window.firebase.firestore.FieldValue.increment(n); }
+    /* ================= .108 LOADING — "isn't busy" round =================
+       Shared listener registry (one Firestore listener per query key, many
+       handlers), catalogs as cached one-off gets instead of full-catalog
+       listeners, a retry helper for transient failures, one profile cache,
+       and per-section failure state so nothing sits on "Loading…" forever.
+       Honest limit: Firebase's free plan has a daily quota ceiling — this
+       round cuts reads hard so it is hit far less; it cannot remove it. */
+    var SUB108 = {}, CAT108 = {}, PROF108 = {}, PLACES_OF108 = {}, RENDER108 = {};
+    var CAT108_FAILED = {}, CAT108_STALE = {}, CAT108_TRUNC = {}, LAZY108 = {};
+    var ITEMS_GRANT108_DONE = false, TRADE_SNAP108_AT = 0, TRADE_SWEEP108_AT = 0;
+    var FRIENDS_FAILED108 = false, CHATS_FAILED108 = false;
+    function ssGet108(k){ try { var v = sessionStorage.getItem(k); return v ? JSON.parse(v) : null; } catch(e){ return null; } }
+    function ssSet108(k, v){ try { sessionStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+    function ssDel108(k){ try { sessionStorage.removeItem(k); } catch(e){} }
+    function errRetryable108(e){
+      var c = (e && e.code) ? String(e.code) : "";
+      if (c === "permission-denied" || c === "unauthenticated" || c === "resource-exhausted") return false;
+      if (c === "unavailable" || c === "deadline-exceeded") return true;
+      return /network|offline|unavailable|deadline|failed to fetch/i.test(String((e && e.message) || e || ""));
+    }
+    /* get108: one-off read with up to 3 tries on transient failures only
+       (600ms then 1.8s backoff + jitter). Permission errors surface at once. */
+    function get108(make){
+      var attempt = 0;
+      function go(){
+        attempt++;
+        var q;
+        try { q = (typeof make === "function") ? make() : make; } catch(e){ return Promise.reject(e); }
+        return q.get().catch(function(e){
+          if (attempt >= 3 || !errRetryable108(e)) throw e;
+          var wait = (attempt === 1 ? 600 : 1800) + Math.random() * 300;
+          return new Promise(function(r){ setTimeout(r, wait); }).then(go);
+        });
+      }
+      return go();
+    }
+    /* sub108: session-singleton listener per key. Handlers share the one
+       underlying onSnapshot; the listener detaches only when the last
+       handler leaves. A late handler immediately receives the last
+       snapshot (unless opts.noReplay). On error every errHandler fires and
+       ONE re-attach is tried after 10s while handlers remain — no loop. */
+    function attachSub108(key, ent){
+      try {
+        ent.off = ent.makeQuery().onSnapshot(function(snap){
+          ent.lastSnap = snap; ent.err = null; ent.retried = false;
+          ent.handlers.slice().forEach(function(h){ try { h(snap); } catch(e){} });
+        }, function(err){
+          ent.err = err;
+          ent.errHandlers.slice().forEach(function(h){ try { h(err); } catch(e){} });
+          if (!ent.retried && ent.handlers.length){
+            ent.retried = true;
+            ent.timer = setTimeout(function(){
+              if (SUB108[key] === ent && ent.handlers.length){
+                if (ent.off) try { ent.off(); } catch(e){}
+                attachSub108(key, ent);
+              }
+            }, 10000);
+          }
+        });
+      } catch(e){ ent.err = e; }
+    }
+    function sub108(key, makeQuery, handler, errHandler, opts){
+      var ent = SUB108[key];
+      if (!ent){
+        ent = SUB108[key] = { handlers: [], errHandlers: [], off: null, lastSnap: null, err: null, retried: false, makeQuery: makeQuery, timer: null };
+        attachSub108(key, ent);
+      }
+      ent.handlers.push(handler);
+      if (errHandler) ent.errHandlers.push(errHandler);
+      if (ent.lastSnap && !(opts && opts.noReplay)){ try { handler(ent.lastSnap); } catch(e){} }
+      else if (ent.err && errHandler){ try { errHandler(ent.err); } catch(e){} }
+      var done = false;
+      return function(){
+        if (done) return; done = true;
+        ent.handlers = ent.handlers.filter(function(h){ return h !== handler; });
+        if (errHandler) ent.errHandlers = ent.errHandlers.filter(function(h){ return h !== errHandler; });
+        if (!ent.handlers.length){
+          if (ent.timer) clearTimeout(ent.timer);
+          if (ent.off) try { ent.off(); } catch(e){}
+          if (SUB108[key] === ent) delete SUB108[key];
+        }
+      };
+    }
+    function releaseSubs108(){
+      Object.keys(SUB108).forEach(function(k){
+        if (k.indexOf("status:") === 0) return; /* boot keys (maintenance/announcement/featured) live for the page */
+        var ent = SUB108[k];
+        if (ent.timer) clearTimeout(ent.timer);
+        if (ent.off) try { ent.off(); } catch(e){}
+      });
+      Object.keys(SUB108).forEach(function(k){ if (k.indexOf("status:") !== 0) delete SUB108[k]; });
+    }
+    /* Render coalescing: snapshot bursts collapse into one trailing render
+       per view (120ms); inactive views are skipped by the render itself. */
+    function coalesce108(view, fn){
+      if (RENDER108[view]) clearTimeout(RENDER108[view]);
+      RENDER108[view] = setTimeout(function(){
+        RENDER108[view] = null;
+        var el = document.getElementById("view-" + view);
+        if (el && !el.classList.contains("active")) return;
+        try { fn(); } catch(e){}
+      }, 120);
+    }
+    function active108(view){ var el = document.getElementById("view-" + view); return !!(el && el.classList.contains("active")); }
+    /* Trimmed projection for sessionStorage: plain JSON only, Firestore
+       timestamps flattened to {seconds}. Public catalog data only — never
+       profiles or anything private. */
+    function trim108(data){
+      if (!data || typeof data !== "object") return {};
+      var out = {};
+      Object.keys(data).forEach(function(k){
+        var v = data[k];
+        if (typeof v === "function") return;
+        if (v && typeof v === "object" && typeof v.toMillis === "function"){
+          try { out[k] = { seconds: Math.floor(v.toMillis() / 1000), nanoseconds: 0 }; } catch(e){}
+          return;
+        }
+        out[k] = v;
+      });
+      return out;
+    }
+    function fakeDoc108(d){ return { id: d.id, data: function(){ return d.data; } }; }
+    /* catalog108: paint instantly from memory, else the sessionStorage copy
+       (marked stale), then one deduped refresh when older than the TTL.
+       apply(docs, meta) runs inside try/catch — one catalog failing can
+       never blank another section. Loaded flags flip on failure too. */
+    function catalog108(name, makeQuery, ttlMs, cap, apply, opts){
+      opts = opts || {};
+      if (typeof FB === "undefined" || !FB.ok || !FB.db){ try { apply(null, { failed: true }); } catch(e){} return Promise.resolve(null); }
+      var ent = CAT108[name];
+      if (!ent){
+        ent = CAT108[name] = { at: 0, docs: null, inflight: null, applied: false };
+        var saved = ssGet108("blox108:cat:" + name);
+        if (saved && saved.at && Array.isArray(saved.docs)){
+          ent.at = saved.at; ent.docs = saved.docs;
+          CAT108_STALE[name] = (Date.now() - saved.at > ttlMs);
+          CAT108_TRUNC[name] = !!saved.truncated;
+        }
+      }
+      if (ent.docs && !ent.applied){
+        ent.applied = true;
+        try { apply(ent.docs, { stale: !!CAT108_STALE[name], cached: true }); } catch(e){}
+      }
+      var age = Date.now() - (ent.at || 0);
+      var want = opts.force || !ent.docs || age > ttlMs || (opts.staleMs && age > opts.staleMs);
+      if (want && !opts.force && typeof P !== "undefined" && P && ent.docs) want = false; /* .108: catalog refresh suspends while playing — the saved copy paints, refresh waits for exit */
+      if (!want) return Promise.resolve(ent.docs);
+      if (ent.inflight) return ent.inflight;
+      ent.inflight = get108(makeQuery).then(function(snap){
+        ent.inflight = null;
+        var docs = (snap.docs || []).map(function(d){ return { id: d.id, data: trim108(d.data() || {}) }; });
+        ent.docs = docs; ent.at = Date.now(); ent.applied = true;
+        CAT108_FAILED[name] = false; CAT108_STALE[name] = false;
+        CAT108_TRUNC[name] = !!(cap && docs.length >= cap);
+        ssSet108("blox108:cat:" + name, { at: ent.at, docs: docs, truncated: CAT108_TRUNC[name] });
+        try { apply(docs, { stale: false, cached: false }); } catch(e){}
+        return docs;
+      }).catch(function(err){
+        ent.inflight = null;
+        CAT108_FAILED[name] = true;
+        if (ent.docs) CAT108_STALE[name] = true;
+        try { apply(ent.docs, { failed: true, err: err, stale: !!ent.docs }); } catch(e){}
+        return ent.docs;
+      });
+      return ent.inflight;
+    }
+    function catalogAge108(name){ var ent = CAT108[name]; return ent && ent.at ? Date.now() - ent.at : Infinity; }
+    /* The five public catalogs. Caps bound every read; TTLs keep repeat
+       navigation free. Apply side-effects match the old listeners exactly. */
+    function loadPlaces108(opts){
+      return catalog108("places", function(){ return FB.db.collection("places").where("published", "==", true).limit(300); }, 3 * 60 * 1000, 300, function(docs){
+        if (docs) PLACES_ALL = docs.map(function(d){ return placeFromDoc(fakeDoc108(d)); });
+        if (typeof deriveGameUpdates78 === "function") deriveGameUpdates78();
+        if (active108("home")) coalesce108("home", function(){ renderHome(); });
+        if (active108("discover")) coalesce108("discover", function(){ renderDiscover62(); });
+        if (active108("games")) coalesce108("games", function(){ renderGames62(); });
+      }, opts);
+    }
+    function loadItems108(opts){
+      return catalog108("createdItems", function(){ return FB.db.collection("createdItems").limit(300); }, 5 * 60 * 1000, 300, function(docs, meta){
+        if (docs){ FIRE_ITEMS = docs.map(function(d){ return itemFromDoc(fakeDoc108(d)); }); rebuildCustomItems(); }
+        /* owner grant flush: first apply after sign-in, and after my own
+           upload (opts.own) — not on every catalog refresh */
+        if (S.user && !S.user.guest && (!ITEMS_GRANT108_DONE || (opts && opts.own))){
+          ITEMS_GRANT108_DONE = true;
+          if (applyBloxGrant(S.user)) saveProfile();
+          flushPrunedPassDeletes(S.user);
+        }
+        if (S.user && active108("shop")) coalesce108("shop", function(){ renderShop(); });
+        if (S.user && active108("avatar")) coalesce108("avatar", function(){ renderAvatar(); });
+        if (S.user && active108("profile")) coalesce108("profile", function(){ renderProfile(); });
+      }, opts);
+    }
+    function loadListings108(opts){
+      return catalog108("limitedListings", function(){ return FB.db.collection("limitedListings").limit(200); }, 2 * 60 * 1000, 200, function(docs){
+        if (docs) LISTINGS67 = docs.map(function(d){ var x = d.data || {}; x.id = d.id; return x; });
+        LISTINGS67_LOADED = true; /* flips on failure too — never infinite Loading */
+        var host = document.getElementById("limitedListings67");
+        if (host && active108("shop")) renderListings67(host);
+      }, opts);
+    }
+    function loadDevListings108(opts){
+      return catalog108("devListings", function(){ return FB.db.collection("devListings").limit(200); }, 2 * 60 * 1000, 200, function(docs){
+        if (docs) DEV_LISTINGS68 = docs.map(function(d){ var x = d.data || {}; x.id = d.id; return x; });
+        DEV_LISTINGS_LOADED68 = true;
+        if (active108("shop")) coalesce108("shop", function(){ renderShop(); });
+        if (active108("devmarket69")) coalesce108("devmarket69", function(){ renderDevMarketPage69(); });
+        if (active108("profile")) coalesce108("profile", function(){ renderProfile(); });
+      }, opts);
+    }
+    function loadCommunities108(opts){
+      return catalog108("communities", function(){ return FB.db.collection("communities").limit(300); }, 5 * 60 * 1000, 300, function(docs){
+        if (docs){
+          var next = {};
+          docs.forEach(function(d){ next[d.id] = commFromDoc(fakeDoc108(d)); });
+          /* keep my just-created/joined community visible even if the
+             refresh raced my write (optimistic local apply) */
+          Object.keys(COMM_FIRE).forEach(function(id){ if (!next[id] && S.user && COMM_FIRE[id] && (COMM_FIRE[id].ownerUid === S.user.uid || commIAmIn(COMM_FIRE[id]))) next[id] = COMM_FIRE[id]; });
+          COMM_FIRE = next;
+        }
+        if (active108("communities")) coalesce108("communities", function(){ renderCommunities(); });
+      }, opts);
+    }
+    function loadCatalogs108(opts){
+      loadPlaces108(opts); loadItems108(opts);
+      loadListings108(opts); loadDevListings108(opts); loadCommunities108(opts);
+    }
+    /* One profile cache: in-flight deduped, 5-min TTL for non-friends,
+       friends served from their live listener. A network failure is
+       retryable after 60s and NEVER marks the account deleted — only a
+       successful read that finds no doc does that. Resolves
+       { data, exists, error } and never rejects. */
+    function profile108(uid, opts){
+      opts = opts || {};
+      if (!uid || (typeof isBotUid === "function" && isBotUid(uid))) return Promise.resolve({ data: null, exists: false, error: null });
+      if (typeof FRIEND_PROFILES !== "undefined" && FRIEND_PROFILES[uid] && typeof FRIEND_LISTENING !== "undefined" && FRIEND_LISTENING[uid])
+        return Promise.resolve({ data: FRIEND_PROFILES[uid], exists: true, error: null, live: true });
+      var ent = PROF108[uid];
+      var now = Date.now();
+      if (ent && ent.inflight) return ent.inflight;
+      if (ent && !opts.force){
+        if (ent.error && now - ent.at < 60000) return Promise.resolve(ent.result);
+        if (!ent.error && now - ent.at < 5 * 60 * 1000) return Promise.resolve(ent.result);
+      }
+      if (typeof FB === "undefined" || !FB.ok || !FB.db) return Promise.resolve({ data: null, exists: false, error: new Error("offline") });
+      ent = PROF108[uid] = { at: now, inflight: null, error: false, result: null };
+      ent.inflight = get108(function(){ return FB.db.collection("profiles").doc(uid); }).then(function(doc){
+        ent.inflight = null; ent.at = Date.now(); ent.error = false;
+        ent.result = { data: doc.exists ? doc.data() : null, exists: !!doc.exists, error: null };
+        if (doc.exists && typeof FRIEND_PROFILES !== "undefined") FRIEND_PROFILES[uid] = doc.data();
+        return ent.result;
+      }).catch(function(err){
+        ent.inflight = null; ent.at = Date.now(); ent.error = true;
+        ent.result = { data: null, exists: false, error: err };
+        return ent.result;
+      });
+      return ent.inflight;
+    }
+    /* placesOf108: a player's published places, cached 3 min, capped. */
+    function placesOf108(uid, opts){
+      opts = opts || {};
+      if (!uid) return Promise.resolve([]);
+      var ent = PLACES_OF108[uid];
+      if (ent && ent.inflight) return ent.inflight;
+      if (ent && !opts.force && Date.now() - ent.at < 3 * 60 * 1000) return Promise.resolve(ent.places);
+      if (typeof FB === "undefined" || !FB.ok || !FB.db) return Promise.resolve(ent ? ent.places : []);
+      ent = PLACES_OF108[uid] = { at: Date.now(), places: ent ? ent.places : [], inflight: null };
+      ent.inflight = get108(function(){ return FB.db.collection("places").where("ownerUid", "==", uid).limit(100); }).then(function(snap){
+        ent.inflight = null; ent.at = Date.now();
+        ent.places = (snap.docs || []).map(placeFromDoc);
+        return ent.places;
+      }).catch(function(){ ent.inflight = null; return ent.places; });
+      return ent.inflight;
+    }
+    /* Per-section failure note with a working Retry, appended to a host
+       that has already painted its empty/stale copy. */
+    function failNote108(host, retryFn, stale){
+      if (!host) return;
+      var p = document.createElement("p");
+      p.className = "empty-note";
+      p.textContent = stale ? "Showing a saved copy — couldn't refresh just now. " : "Couldn't load — check your connection. ";
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "btn sm"; b.textContent = "Retry";
+      b.addEventListener("click", function(){ try { retryFn(); } catch(e){} });
+      p.appendChild(b);
+      host.appendChild(p);
+    }
+    function truncNote108(host, name, cap){
+      if (!host || !CAT108_TRUNC[name]) return;
+      var p = document.createElement("p");
+      p.className = "prof-note";
+      p.textContent = "Showing the first " + cap + " — there may be more.";
+      host.appendChild(p);
+    }
+    /* User-scoped caches clear on account switch / sign-out; the public
+       catalogs (places/items/listings/communities) may persist. */
+    function clearUserCaches108(){
+      PROF108 = {}; PLACES_OF108 = {}; LAZY108 = {};
+      ITEMS_GRANT108_DONE = false; TRADE_SNAP108_AT = 0; TRADE_SWEEP108_AT = 0;
+    }
+    /* Owner username: sessionStorage-cached 24h, refreshed in background. */
+    function ownerName108(){
+      var saved = ssGet108("blox108:ownerName");
+      if (saved && saved.name && Date.now() - (saved.at || 0) < 24 * 60 * 60 * 1000){
+        ownerNameNow = saved.name;
+        if (typeof FB !== "undefined" && FB.ok && FB.db){
+          FB.db.collection("profiles").doc(OWNER_UID).get().then(function(doc){
+            if (doc.exists && doc.data().username){
+              ownerNameNow = doc.data().username;
+              ssSet108("blox108:ownerName", { at: Date.now(), name: ownerNameNow });
+            }
+          }).catch(function(){});
+        }
+        return;
+      }
+      if (typeof FB === "undefined" || !FB.ok || !FB.db) return;
+      get108(function(){ return FB.db.collection("profiles").doc(OWNER_UID); }).then(function(doc){
+        if (doc.exists && doc.data().username){
+          ownerNameNow = doc.data().username;
+          ssSet108("blox108:ownerName", { at: Date.now(), name: ownerNameNow });
+          if (active108("home")) renderHome();
+        }
+      }).catch(function(){});
+    }
 
     /* ================= Helpers ================= */
     function $(id){ return document.getElementById(id); }
@@ -15018,10 +15342,22 @@
         FB.db.collection("places").doc(p.id).set(placeWriteData78(p), { merge:true }).catch(function(){});
       }, 300);
     }
+    var PLACE_REFRESH108_T = null;
     function savePlaceNow(p){
       if (S.user && S.user.guest){ saveGuestNow(); return; }
       if (!FB.ok || !S.user || !S.user.uid || !p) return;
-      FB.db.collection("places").doc(p.id).set(placeWriteData78(p), { merge:true }).catch(function(){});
+      FB.db.collection("places").doc(p.id).set(placeWriteData78(p), { merge:true }).then(function(){
+        /* .108: my published game appears immediately (optimistic local
+           apply), then one debounced catalog refresh confirms it */
+        if (p.published){
+          var found108 = false;
+          PLACES_ALL = PLACES_ALL.map(function(x){ if (x.id === p.id){ found108 = true; return p; } return x; });
+          if (!found108) PLACES_ALL.push(p);
+          if (PLACES_OF108[S.user.uid]) delete PLACES_OF108[S.user.uid];
+          clearTimeout(PLACE_REFRESH108_T);
+          PLACE_REFRESH108_T = setTimeout(function(){ loadPlaces108({ force: true }); }, 4000);
+        }
+      }).catch(function(){});
     }
     function placeFromDoc(doc){
       var d = doc.data();
@@ -15369,6 +15705,15 @@
           (view === "profile" && v62 === "profile" && S.ptab !== "backpack");
         b.classList.toggle("active", !!on62);
       });
+      /* .108: entering a catalog surface refreshes it only when the saved
+         copy is over 30s old (paint is instant from cache either way);
+         Friends/Notifications lazily attach parties + group invites. */
+      if (view==="shop"){ loadItems108({ staleMs: 30000 }); loadListings108({ staleMs: 30000 }); loadDevListings108({ staleMs: 30000 }); }
+      if (view==="communities") loadCommunities108({ staleMs: 30000 });
+      if (view==="discover" || view==="games" || view==="home") loadPlaces108({ staleMs: 30000 });
+      if (view==="avatar") loadItems108({ staleMs: 30000 });
+      if ((view==="friends" || view==="notify70") && typeof ensureSocial108 === "function") ensureSocial108();
+      if ((view==="studio" || view==="editor") && typeof ensureStudio108 === "function") ensureStudio108();
       if (view==="home") renderHome();
       if (view==="game") renderGameDetail();
       if (view==="avatar") renderAvatar();
@@ -15678,6 +16023,7 @@
     ];
     var RSVP_COUNTS66 = {}; /* event id -> number of signed-in profiles with it in eventsRsvp; absent = not loaded / no count shown */
     var RSVP_COUNTS_BUSY66 = {};
+    var RSVP_COUNTS_AT108 = {}; /* .108: event id -> fetched-at, 5-min TTL, deduped while busy */
     var RSVP_COUNTS_RETRY66 = {}; /* event id -> a busy-skipped confirmation re-read already has its one retry queued */
     function nextEvent66(ev, now){
       now = now || new Date();
@@ -15713,12 +16059,13 @@
     function loadRsvpCounts66(force){
       if (!FB.ok) return; /* offline / no Firestore: no count is shown anywhere — never an invented number */
       allEvents78().forEach(function(ev){ /* .78 §8: seasonal events get real RSVP counts the same way */
-        if (!force && Object.prototype.hasOwnProperty.call(RSVP_COUNTS66, ev.id)) return;
+        if (!force && Object.prototype.hasOwnProperty.call(RSVP_COUNTS66, ev.id) && Date.now() - (RSVP_COUNTS_AT108[ev.id] || 0) < 5 * 60 * 1000) return;
         if (RSVP_COUNTS_BUSY66[ev.id]){ if (force && !RSVP_COUNTS_RETRY66[ev.id]){ RSVP_COUNTS_RETRY66[ev.id] = true; setTimeout(function(){ RSVP_COUNTS_RETRY66[ev.id] = false; loadRsvpCounts66(true); }, 800); } return; }
         RSVP_COUNTS_BUSY66[ev.id] = true;
         /* Same pattern as fetchFollowers52: profiles where(<array field>, "array-contains", <value>) — the .62 leaderboard probe verified unauthenticated profiles reads. Guest RSVPs never reach Firestore (guests save to localStorage only), so this count covers signed-in players only. A failed query leaves the count absent: the card shows no count. */
-        FB.db.collection("profiles").where("eventsRsvp", "array-contains", ev.id).get().then(function(snap){
+        get108(function(){ return FB.db.collection("profiles").where("eventsRsvp", "array-contains", ev.id).limit(1000); }).then(function(snap){
           RSVP_COUNTS66[ev.id] = snap.size;
+          RSVP_COUNTS_AT108[ev.id] = Date.now();
           delete RSVP_COUNTS_BUSY66[ev.id];
           renderEvents66();
           renderHomeEvents66();
@@ -15886,7 +16233,7 @@
     function loadJamEntries87(jamId, force, cb){
       if (!FB.ok){ if (cb) cb([]); return; }
       if (!force && JAM_ENTRIES87[jamId]){ if (cb) cb(JAM_ENTRIES87[jamId]); return; }
-      FB.db.collection("gameJams87").doc(jamId).collection("entries").orderBy("submittedAtMs").get().then(function(snap){
+      get108(function(){ return FB.db.collection("gameJams87").doc(jamId).collection("entries").orderBy("submittedAtMs").limit(100); }).then(function(snap){
         var list = snap.docs.map(function(d){ var x = d.data() || {}; x._id = d.id; return x; });
         JAM_ENTRIES87[jamId] = list;
         if ($("view-events") && $("view-events").classList.contains("active")) renderJams87();
@@ -16196,7 +16543,7 @@
       JAM_CONFIRM87 = null;
       if (!FB.ok){ admSay("Online data couldn't load — check your connection.", true); return; }
       admSay("Working…");
-      FB.db.collection("gameJams87").doc(jamId).collection("entries").get().then(function(snap){
+      get108(function(){ return FB.db.collection("gameJams87").doc(jamId).collection("entries").limit(100); }).then(function(snap){
         var batch = FB.db.batch();
         snap.docs.forEach(function(d){ batch.delete(d.ref); });
         return batch.commit().then(function(){
@@ -17218,7 +17565,7 @@ function admVerifRevoke87(uid, name){
       if (typeof FB === "undefined" || !FB.db || !FB.ok){ finish([], null); return; }
       COMP78.loading = true;
       try {
-        FB.db.collection("profiles").limit(1000).get().then(function(snap){
+        get108(function(){ return FB.db.collection("profiles").limit(1000); }).then(function(snap){ /* .108: retry helper */
           var rows = [], recordedWinner = null;
           (snap.docs || []).forEach(function(d){
             var dd = d.data() || {};
@@ -17563,10 +17910,11 @@ function renderTrading62(){
      completes even if its live snapshot was missed. One timer max
      (resetTradeState67 stops it on sign-out / account switch). */
   if (!TRADE67.sweepTimer){
-    sweepTrades67();
+    sweepTrades108(false); /* .108: listener state first; a get only if no snapshot within 5s */
     TRADE67.sweepTimer = setInterval(function(){
       if (!S.user || !$("view-trading") || !$("view-trading").classList.contains("active")){ clearInterval(TRADE67.sweepTimer); TRADE67.sweepTimer = null; return; }
-      sweepTrades67();
+      if (document.hidden) return; /* .108: no sweeping from a hidden tab */
+      sweepTrades108(false);
     }, 20000);
   }
   if (!host._trade67bound){
@@ -18169,6 +18517,22 @@ function refreshMyTrades67(){
   }).catch(function(){});
 }
 
+function sweepTrades108(force){
+  /* .108: the sweep runs off listener state. It only re-reads when no trade
+     snapshot has landed within 5s, and at most once per Trading open —
+     the old path re-fetched both trade queries every 20s while open. */
+  if (!S.user || !FB.ok) return;
+  var now = Date.now();
+  if (!force && now - TRADE_SNAP108_AT < 5000){
+    (TRADE67.incoming || []).concat(TRADE67.outgoing || []).forEach(function(t){
+      if (t && t.status === "accepted") tradeDocSeen67(t, t.fromUid === S.user.uid);
+    });
+    return;
+  }
+  if (now - TRADE_SWEEP108_AT < 5000) return;
+  TRADE_SWEEP108_AT = now;
+  sweepTrades67();
+}
 function sweepTrades67(){
   /* .70 D1: completion sweep — the live snapshot listeners are the fast
      path, but a trade must never depend on them alone (a missed snapshot
@@ -18437,9 +18801,13 @@ function tradeDocSeen67(t, meIsSender){
 function attachTradeListeners67(db, myUid){
   if (!FB.ok || !S.user || S.user.guest || !db || !myUid) return;
   flushPendingTrades67();
+  /* .108: shared registry keys — the egg game and the notify badge reuse
+     these same listeners instead of attaching duplicates. Credit/trade
+     listeners stay unbounded on purpose: newest-first ordering would need
+     composite indexes, and correctness beats reads here. */
   try {
-    listeners.push(db.collection("trades").where("toUid", "==", myUid).onSnapshot(function(snap){ onTradeSnapshot67(snap, false); }, function(){}));
-    listeners.push(db.collection("trades").where("fromUid", "==", myUid).onSnapshot(function(snap){ onTradeSnapshot67(snap, true); }, function(){}));
+    listeners.push(sub108("trades:to:" + myUid, function(){ return db.collection("trades").where("toUid", "==", myUid); }, function(snap){ TRADE_SNAP108_AT = Date.now(); onTradeSnapshot67(snap, false); }, function(){ TRADE67.loaded = true; }));
+    listeners.push(sub108("trades:from:" + myUid, function(){ return db.collection("trades").where("fromUid", "==", myUid); }, function(snap){ TRADE_SNAP108_AT = Date.now(); onTradeSnapshot67(snap, true); }, function(){ TRADE67.loaded = true; }));
   } catch (e){}
 }
 function flushPendingTrades67(){
@@ -18531,7 +18899,7 @@ function reassignGuestTrades67(u){
       initPerGame65();
       var pHost = $("lbPlayers62");
       if (!pHost) return;
-      if (LB62_CACHE && (Date.now() - LB62_AT67) < 60000){ paintLbPlayers62(LB62_CACHE, pHost); return; }
+      if (LB62_CACHE && (Date.now() - LB62_AT67) < 5 * 60 * 1000){ paintLbPlayers62(LB62_CACHE, pHost); return; } /* .108: 5-min board cache */
       LB62_CACHE = null;
       pHost.innerHTML = "<p class=\"empty-note\">Loading the player boards…</p>";
       if (!FB.ok){ pHost.innerHTML = "<p class=\"empty-note\">Player boards need a connection — the game boards above still work offline.</p>"; return; }
@@ -19128,7 +19496,7 @@ function reassignGuestTrades67(u){
           .catch(function(){ return null; });
       }
       var pSales = grab("sales"), pLim = grab("limitedSales"), pDev = grab("devSales");
-      var pProf = FB.db.collection("profiles").limit(1000).get()
+      var pProf = get108(function(){ return FB.db.collection("profiles").limit(1000); }) /* .108 */
         .then(function(snap){ return (snap.docs || []).map(function(d){ return d.data() || {}; }); })
         .catch(function(){ return null; });
       Promise.all([pSales, pLim, pDev, pProf]).then(function(res){
@@ -22140,17 +22508,10 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       } catch(e){ guestSaveDamaged91(); return true; } /* .91: handled — landed on auth, don't let boot erase the message */
     }
     function attachGuestListeners(){
-      if (!FB.ok) return;
-      try {
-        listeners.push(FB.db.collection("places").where("published", "==", true).onSnapshot(function(snap){
-          PLACES_ALL = snap.docs.map(placeFromDoc);
-          if ($("view-home").classList.contains("active")) renderHome();
-        }, function(){}));
-        listeners.push(FB.db.collection("createdItems").onSnapshot(function(snap){
-          FIRE_ITEMS = snap.docs.map(itemFromDoc);
-          rebuildCustomItems();
-        }, function(){}));
-      } catch(e){}
+      /* .108: guests read the public catalogs through the cached-get path —
+         instant paint from the saved copy, one refresh when stale, and no
+         full-catalog listeners at all. */
+      loadPlaces108(); loadItems108(); loadCommunities108();
       var autosave = setInterval(saveGuestNow, 4000);
       listeners.push(function(){ clearInterval(autosave); });
     }
@@ -22994,6 +23355,8 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
     function detachListeners(){
       listeners.forEach(function(off){ try { off(); } catch(e){} });
       listeners = [];
+      releaseSubs108(); /* .108: session listener keys die with the session — no handler leaks across sign-ins */
+      clearUserCaches108(); /* .108: user-scoped caches clear; public catalogs may persist */
       if (heartbeatTimer){ clearInterval(heartbeatTimer); heartbeatTimer = null; }
     }
     function attachListeners(u){
@@ -23001,7 +23364,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       if (!FB.ok) return;
       var db = FB.db, myUid = u.uid;
       /* my profile — live balance, wardrobe and stats */
-      listeners.push(db.collection("profiles").doc(myUid).onSnapshot(function(doc){
+      listeners.push(sub108("profile:" + myUid, function(){ return db.collection("profiles").doc(myUid); }, function(doc){
         if (!doc.exists || !S.user || S.user.uid !== myUid) return;
         if (doc.metadata && doc.metadata.fromCache) return; /* .26: a cached snapshot is stale by definition — only live server data may move the profile */
         if (doc.metadata) PROFILE_FROM_CACHE = false; /* live server data arrived — saves may resume */
@@ -23078,40 +23441,29 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       var autosave = setInterval(saveProfile, 4000);
       listeners.push(function(){ clearInterval(autosave); });
       /* my places */
-      listeners.push(db.collection("places").where("ownerUid", "==", myUid).onSnapshot(function(snap){
+      listeners.push(sub108("places:mine:" + myUid, function(){ return db.collection("places").where("ownerUid", "==", myUid); }, function(snap){
         if (!S.user || S.user.uid !== myUid) return;
         S.user.places = snap.docs.map(placeFromDoc);
         MY_PLACES_LOADED = true;
         ensureStarterPlace52(); /* .52: zero places on sign-in -> one standard starter place (see starterPlace) */
         if ($("view-studio").classList.contains("active")) renderStudioList();
         if ($("view-profile").classList.contains("active")) renderProfile();
-      }, function(){}));
-      /* everyone's published places for the homepage */
-      listeners.push(db.collection("places").where("published", "==", true).onSnapshot(function(snap){
-        PLACES_ALL = snap.docs.map(placeFromDoc);
-        deriveGameUpdates78(); /* .86 W4: a favorited OR followed game whose versions78 grew past my last-seen length notifies me (recipient-side) */
-        if ($("view-home").classList.contains("active")) renderHome();
-      }, function(){}));
+      }, function(){ MY_PLACES_LOADED = true; }));
+      /* .108: everyone's published places — cached catalog get (3-min TTL),
+         not a permanent full-catalog listener. Apply keeps PLACES_ALL +
+         deriveGameUpdates78 + renderHome-if-active. */
+      loadPlaces108();
       /* .78 §9: places shared with me as an editor — they join my Studio
          list as editable (saves route through the restricted editor
          writer, see placeWriteData78); I never own them. */
-      listeners.push(db.collection("places").where("editors", "array-contains", myUid).onSnapshot(function(snap){
-        if (!S.user || S.user.uid !== myUid) return;
-        EDITOR_PLACES78 = snap.docs.map(placeFromDoc).filter(function(p){ return p.ownerUid !== myUid; });
-        if ($("view-studio").classList.contains("active")) renderStudioList();
-      }, function(){}));
-      /* player-made items for the Shop */
-      listeners.push(db.collection("createdItems").onSnapshot(function(snap){
-        FIRE_ITEMS = snap.docs.map(itemFromDoc);
-        rebuildCustomItems();
-        if (S.user && applyBloxGrant(S.user)) saveProfile(); /* .26: new custom items land in Jeffery's owned lists right away */
-        if (S.user) flushPrunedPassDeletes(S.user); /* .29: the grant's prune needs its FieldValue.delete flush — a merge-set alone never removes the keys */
-        if (S.user && $("view-shop").classList.contains("active")) renderShop();
-        if (S.user && $("view-avatar").classList.contains("active")) renderAvatar();
-        if (S.user && $("view-profile").classList.contains("active")) renderProfile();
-      }, function(){}));
+      /* .108: editor-shared places attach lazily on first Studio open
+         (ensureStudio108) — one fewer boot listener. */
+      /* .108: player-made items — cached catalog get (5-min TTL). The owner
+         grant flush runs on the first apply after sign-in and after my own
+         upload (loadItems108), not on every refresh. */
+      loadItems108();
       /* sales where I'm the seller — credit my 70% payout once per sale */
-      listeners.push(db.collection("sales").where("sellerUid", "==", myUid).onSnapshot(function(snap){
+      listeners.push(sub108("sales:" + myUid, function(){ return db.collection("sales").where("sellerUid", "==", myUid); }, function(snap){
         var counts = {};
         snap.docs.forEach(function(d){ counts[d.data().itemId] = (counts[d.data().itemId] || 0) + 1; });
         Object.keys(counts).forEach(function(k){ SALES_COUNT[k] = counts[k]; });
@@ -23146,7 +23498,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
          the seller's profile for a resale, so owner-write-only rules hold.
          If the seller is offline when a sale lands, the sale doc waits and
          this listener credits them exactly once when they next sign in. */
-      listeners.push(db.collection("limitedSales").where("sellerUid", "==", myUid).onSnapshot(function(snap){
+      listeners.push(sub108("limitedSales:" + myUid, function(){ return db.collection("limitedSales").where("sellerUid", "==", myUid); }, function(snap){
         if (!S.user || S.user.uid !== myUid) return;
         var changed = false;
         snap.docs.forEach(function(d){
@@ -23168,20 +23520,16 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
           if ($("view-profile").classList.contains("active")) renderProfile();
         }
       }, function(){}));
-      /* .67 W3: live resale market — every real listing in limitedListings */
-      listeners.push(db.collection("limitedListings").onSnapshot(function(snap){
-        LISTINGS67 = snap.docs.map(function(d){ var x = d.data() || {}; x.id = d.id; return x; });
-        LISTINGS67_LOADED = true;
-        var host67 = $("limitedListings67");
-        if (host67) renderListings67(host67);
-      }, function(){}));
+      /* .108: resale market — cached catalog get (2-min TTL, cap 200).
+         Buying still re-reads the listing inside its transaction. */
+      loadListings108();
       /* .68 W2: dev sales where I'm the seller — credit my 70% once per
          sale (mirrors the limitedSales listener above; the buyer only
          writes the devSales doc, this listener is the only thing that ever
          writes the seller's profile for a dev sale). If I am offline when
          a sale lands, the sale doc waits and this credits me exactly once
          when I next sign in. */
-      listeners.push(db.collection("devSales").where("sellerUid", "==", myUid).onSnapshot(function(snap){
+      listeners.push(sub108("devSales:" + myUid, function(){ return db.collection("devSales").where("sellerUid", "==", myUid); }, function(snap){
         if (!S.user || S.user.uid !== myUid) return;
         var changed = false;
         snap.docs.forEach(function(d){
@@ -23203,32 +23551,25 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
           if ($("view-profile").classList.contains("active")) renderProfile();
         }
       }, function(){}));
-      /* .68 W2: live dev market — every real listing in devListings */
-      listeners.push(db.collection("devListings").onSnapshot(function(snap){
-        DEV_LISTINGS68 = snap.docs.map(function(d){ var x = d.data() || {}; x.id = d.id; return x; });
-        DEV_LISTINGS_LOADED68 = true;
-        if ($("view-shop").classList.contains("active")) renderShop();
-        if ($("view-devmarket69").classList.contains("active")) renderDevMarketPage69();
-        if ($("view-profile").classList.contains("active")) renderProfile();
-      }, function(){}));
+      /* .108: dev market — cached catalog get (2-min TTL, cap 200) */
+      loadDevListings108();
       attachTradeListeners67(db, myUid); /* .67 W1: live trade offers + two-phase swap applier */
-      /* communities — groups anyone can join; memberships live on the doc */
-      listeners.push(db.collection("communities").onSnapshot(function(snap){
-        COMM_FIRE = {};
-        snap.docs.forEach(function(d){ COMM_FIRE[d.id] = commFromDoc(d); });
-        if ($("view-communities").classList.contains("active")) renderCommunities();
-      }, function(){}));
+      /* .108: communities — cached catalog get (5-min TTL, cap 300) */
+      loadCommunities108();
       /* friends + requests */
       attachFriendListeners(myUid);
       attachNotifyListeners70(myUid); /* .70 W1: real-event notifications (own listeners; friend/trade internals untouched) */
       /* direct messages — chat list at chats where I'm a participant */
       attachChatListeners(myUid);
-      attachPartyListeners78(myUid); /* .78 §4: parties I'm in + party invites to me */
-      attachGroupInviteListeners78(myUid); /* .78 §5: group invites addressed to me (groupInvites collection) */
+      /* .108: parties + group invites attach lazily on first Friends /
+         Notifications open (ensureSocial108 in show()). A capped boot
+         catch-up read still derives invite notifications right away. */
+      catchUpInvites108(myUid);
       /* presence heartbeat — also keeps my `playing` stamp fresh while I'm in a game,
          so friends only see a Join button for games I'm actually still in */
       var beat = function(){
         if (!S.user || S.user.uid !== myUid) return;
+        if (document.hidden && !(typeof MY_PLAYING !== "undefined" && MY_PLAYING)) return; /* .108: no heartbeat writes from a hidden tab (the in-game playing stamp still goes out) */
         var payload = { lastSeen: fbTs() };
         if (typeof MY_PLAYING !== "undefined" && MY_PLAYING){
           payload.playing = { gameId: MY_PLAYING.gameId, gameName: MY_PLAYING.gameName, serverId: MY_PLAYING.serverId, updatedAt: fbTs() };
@@ -23257,7 +23598,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
     });
     function updateCoins(){
       if (!S.user) return;
-      LB62_CACHE = null; /* .67 W0 (b): a balance change makes the cached player boards stale — the next Leaderboards visit refetches. */
+      LB62_AT67 = 0; /* .108: a balance change marks the boards stale (kept for instant paint), never nulls them */
       $("coinCount").textContent = fmtCoins(S.user.coins);
       var sc = $("shopCoinCount"); if (sc) sc.textContent = fmtCoins(S.user.coins);
       var ec = $("edCoinCount"); if (ec) ec.textContent = fmtCoins(S.user.coins);
@@ -25645,7 +25986,17 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
         return;
       }
       if (loading70) loading70.hidden = true;
-      if (!list.length){ grid.hidden = true; empty.hidden = false; return; }
+      if (!list.length){
+        grid.hidden = true; empty.hidden = false;
+        if (typeof FRIENDS_FAILED108 !== "undefined" && FRIENDS_FAILED108 && S.user && !S.user.guest){
+          empty.textContent = "Couldn't load your friends — check your connection. ";
+          var rb108 = document.createElement("button");
+          rb108.type = "button"; rb108.className = "btn sm"; rb108.textContent = "Retry";
+          rb108.addEventListener("click", function(){ FRIENDS_FAILED108 = false; FRIENDS_LOADED70 = false; renderHomeFriends(); attachFriendListeners(S.user.uid); });
+          empty.appendChild(rb108);
+        }
+        return;
+      }
       grid.hidden = false; empty.hidden = true;
       var rank = function(x){
         if (typeof friendPlayingInfo === "function" && friendPlayingInfo(x)) return 0; /* in a game — first */
@@ -25883,17 +26234,32 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
        never reach Firestore, so the UI says so where it matters. No new
        collection, no rules change. */
     var PLATFORM77_CACHE = { at: 0, total: {}, week: {}, weekLikes: {}, now: {} };
-    var PLATFORM77_TTL = 5 * 60 * 1000; /* totals + week window: 5 min */
-    var PLATFORM77_NOW_TTL = 75 * 1000; /* .83 W1-3: "playing now" is fresher — 75 s (inside the 60–90 s brief window). The scan is ONE profiles read either way; a stale `now` re-runs the same single scan, debounced by this TTL — never one scan per card. */
+    var PLATFORM77_TTL = 15 * 60 * 1000; /* .108: totals + week window: 15 min (was 5) */
+    var PLATFORM77_NOW_TTL = 5 * 60 * 1000; /* .108: "playing now" refreshes at most every 5 min, and only while a surface showing it is open (was 75 s — the scan re-ran on nearly every navigation). Counts are never labelled real-time. */
     var PLATFORM77_NOW_AT = 0; /* when the `now` map in the cache was last filled */
     var PLATFORM77_LOADING = false;
+    var PLATFORM77_PROMISE108 = null; /* .108: one shared scan promise for dashboard + competition + cards */
     function loadPlatform77(force){
-      if (PLATFORM77_LOADING) return;
-      if (!force && PLATFORM77_CACHE.at && Date.now() - PLATFORM77_CACHE.at < PLATFORM77_TTL && Date.now() - PLATFORM77_NOW_AT < PLATFORM77_NOW_TTL) return;
-      if (typeof FB === "undefined" || !FB.db || !FB.ok) return;
+      if (PLATFORM77_LOADING) return PLATFORM77_PROMISE108;
+      /* .108: never scan signed-out; guests only when Home is shown, cache-first */
+      if (!S.user && !S.browsing) return null;
+      if (S.user && S.user.guest && !(typeof active108 === "function" && active108("home"))) return null;
+      if (typeof P !== "undefined" && P && !force) return null; /* .108: no platform scan while playing */
+      if (!force && !PLATFORM77_CACHE.at){
+        var saved108 = ssGet108("blox108:platform");
+        if (saved108 && saved108.at && saved108.total){
+          PLATFORM77_CACHE = saved108; PLATFORM77_NOW_AT = saved108.at;
+          paintCardCounts77();
+        }
+      }
+      var totalsFresh108 = PLATFORM77_CACHE.at && Date.now() - PLATFORM77_CACHE.at < PLATFORM77_TTL;
+      var nowSurface108 = (typeof active108 === "function") && (active108("home") || active108("discover") || active108("games") || active108("game"));
+      var nowFresh108 = Date.now() - PLATFORM77_NOW_AT < PLATFORM77_NOW_TTL;
+      if (!force && totalsFresh108 && (!nowSurface108 || nowFresh108)) return null;
+      if (typeof FB === "undefined" || !FB.db || !FB.ok) return null;
       PLATFORM77_LOADING = true;
       try {
-        FB.db.collection("profiles").limit(1000).get().then(function(snap){
+        PLATFORM77_PROMISE108 = get108(function(){ return FB.db.collection("profiles").limit(1000); }).then(function(snap){
           var total = {}, week = {}, weekLikes = {}, now = {};
           var weekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
           (snap.docs || []).forEach(function(d){
@@ -25917,12 +26283,14 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
             }
           });
           PLATFORM77_CACHE = { at: Date.now(), total: total, week: week, weekLikes: weekLikes, now: now };
-          PLATFORM77_NOW_AT = Date.now(); /* .83 W1-3: stamp the `now` fill so the 75 s TTL can engage */
+          PLATFORM77_NOW_AT = Date.now();
           PLATFORM77_LOADING = false;
+          ssSet108("blox108:platform", PLATFORM77_CACHE); /* .108: computed maps only — never raw profiles */
           paintCardCounts77();
           if ($("view-home") && $("view-home").classList.contains("active")){ renderPopularWeek77(); renderGlobalMostPlayed77(); renderBecause77(); }
         }).catch(function(){ PLATFORM77_LOADING = false; });
-      } catch(e){ PLATFORM77_LOADING = false; }
+        return PLATFORM77_PROMISE108;
+      } catch(e){ PLATFORM77_LOADING = false; return null; }
     }
     function weekScore77(gid){
       return (PLATFORM77_CACHE.week[gid] || 0) + (PLATFORM77_CACHE.weekLikes[gid] || 0);
@@ -26006,21 +26374,23 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
        guest has none. The profile mirror gameRatings78 is display /
        optimistic only; the vote doc is the source of truth. */
     var RATING_TOTALS78 = { map: {}, at: 0 };
-    var RATING_TOTALS78_TTL = 5 * 60 * 1000;
+    var RATING_TOTALS78_TTL = 15 * 60 * 1000; /* .108: 15-min TTL + sessionStorage paint */
     var RATING_TOTALS78_LOADING = false;
     function loadRatingTotals78(force){
       if (RATING_TOTALS78_LOADING) return;
+      if (!force && !RATING_TOTALS78.at){ var sv108 = ssGet108("blox108:ratingTotals"); if (sv108 && sv108.at && sv108.map){ RATING_TOTALS78 = sv108; paintRatingCounts78(); } }
       if (!force && RATING_TOTALS78.at && Date.now() - RATING_TOTALS78.at < RATING_TOTALS78_TTL) return;
       if (typeof FB === "undefined" || !FB.db || !FB.ok) return;
       RATING_TOTALS78_LOADING = true;
       try {
-        FB.db.collection("ratingTotals").get().then(function(snap){
+        get108(function(){ return FB.db.collection("ratingTotals").limit(1000); }).then(function(snap){
           var map = {};
           (snap.docs || []).forEach(function(d){
             var dd = d.data() || {};
             map[d.id] = { sum: Number(dd.ratingSum) || 0, count: Number(dd.ratingCount) || 0 };
           });
           RATING_TOTALS78 = { map: map, at: Date.now() };
+          ssSet108("blox108:ratingTotals", RATING_TOTALS78);
           RATING_TOTALS78_LOADING = false;
           paintRatingCounts78();
         }).catch(function(){ RATING_TOTALS78_LOADING = false; });
@@ -26055,9 +26425,13 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
     /* Reconcile the mirror against the vote doc (the source of truth) when
        a game detail opens — a vote cast on another device, or a mirror
        written before the transaction landed, is corrected here. */
+    var MY_RATING_SEEN108 = {};
     function loadMyRating78(gid){
       if (!S.user || S.user.guest || !FB.ok || !FB.db) return;
-      FB.db.collection("ratings").doc(gid + "_" + S.user.uid).get().then(function(doc){
+      var key108 = gid + "_" + S.user.uid;
+      if (MY_RATING_SEEN108[key108]) return; /* .108: once per game per session */
+      MY_RATING_SEEN108[key108] = true;
+      get108(function(){ return FB.db.collection("ratings").doc(key108); }).then(function(doc){
         if (!S.user) return;
         var truth = (doc.exists && doc.data() && Number(doc.data().stars)) || 0;
         ensureShopFields(S.user);
@@ -26202,7 +26576,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       REVIEWS86.gid = gid;
       REVIEWS86.offline = false;
       try {
-        FB.db.collection("gameReviews86").where("gameId", "==", gid).get().then(function(snap){
+        get108(function(){ return FB.db.collection("gameReviews86").where("gameId", "==", gid).limit(100); }).then(function(snap){ /* .108: latest 100 reviews */
           if (!S.detailGame || gameIdOf(S.detailGame) !== gid) return; /* race guard: the player already opened another game */
           var list = [];
           (snap.docs || []).forEach(function(d){
@@ -26480,21 +26854,23 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       return "item:" + String(opts.itemId || "");
     }
     var ITEM_RATING_TOTALS84 = { map: {}, at: 0 };
-    var ITEM_RATING_TOTALS84_TTL = 5 * 60 * 1000;
+    var ITEM_RATING_TOTALS84_TTL = 15 * 60 * 1000; /* .108 */
     var ITEM_RATING_TOTALS84_LOADING = false;
     function loadItemRatingTotals84(force){
       if (ITEM_RATING_TOTALS84_LOADING) return;
+      if (!force && !ITEM_RATING_TOTALS84.at){ var sv84 = ssGet108("blox108:itemRatingTotals"); if (sv84 && sv84.at && sv84.map) ITEM_RATING_TOTALS84 = sv84; }
       if (!force && ITEM_RATING_TOTALS84.at && Date.now() - ITEM_RATING_TOTALS84.at < ITEM_RATING_TOTALS84_TTL) return;
       if (typeof FB === "undefined" || !FB.db || !FB.ok) return;
       ITEM_RATING_TOTALS84_LOADING = true;
       try {
-        FB.db.collection("itemRatingTotals").get().then(function(snap){
+        get108(function(){ return FB.db.collection("itemRatingTotals").limit(1000); }).then(function(snap){
           var map = {};
           (snap.docs || []).forEach(function(d){
             var dd = d.data() || {};
             map[d.id] = { sum: Number(dd.ratingSum) || 0, count: Number(dd.ratingCount) || 0 };
           });
           ITEM_RATING_TOTALS84 = { map: map, at: Date.now() };
+          ssSet108("blox108:itemRatingTotals", ITEM_RATING_TOTALS84);
           ITEM_RATING_TOTALS84_LOADING = false;
           paintItemRatingCounts84();
         }).catch(function(){ ITEM_RATING_TOTALS84_LOADING = false; });
@@ -26655,7 +27031,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       ITEM_COMMENTS84.key = key;
       ITEM_COMMENTS84.offline = false;
       try {
-        FB.db.collection("itemComments").where("itemId", "==", key).get().then(function(snap){
+        get108(function(){ return FB.db.collection("itemComments").where("itemId", "==", key).limit(100); }).then(function(snap){ /* .108: latest 100 comments */
           var list = [];
           (snap.docs || []).forEach(function(d){
             var dd = d.data() || {};
@@ -29148,6 +29524,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
     var FOLLOW_LIST_OPEN52 = null; /* "followers" | "following" | null */
     var FOLLOWERS52 = {}; /* uid -> [follower UIDs], from the array-contains query (fetchFollowers52) */
     var FOLLOWERS_BUSY52 = {}; /* uid -> true while a followers query for that uid is in flight */
+    var FOLLOWERS_AT108 = {}; /* .108: uid -> fetched-at, 5-min TTL */
     /* Followers of uid, from the public-read query over everyone's
        following[] — never from a stored field. force=true re-runs the
        query even when cached (toggleFollow52 reconciles after a change).
@@ -29157,14 +29534,15 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
        it and "…" (unknown) stays honest until the query lands. */
     function fetchFollowers52(uid, cb, force){
       if (!uid || isBotUid(uid)){ if (cb) cb([]); return; }
-      if (!force && Object.prototype.hasOwnProperty.call(FOLLOWERS52, uid)){ if (cb) cb(FOLLOWERS52[uid]); return; }
+      if (!force && Object.prototype.hasOwnProperty.call(FOLLOWERS52, uid) && Date.now() - (FOLLOWERS_AT108[uid] || 0) < 5 * 60 * 1000){ if (cb) cb(FOLLOWERS52[uid]); return; }
       if (FOLLOWERS_BUSY52[uid]){ if (cb) cb(FOLLOWERS52[uid] || []); return; } /* one query per uid at a time — a second caller gets the cached value (or [] until the first lands) */
       if (!FB.ok){ if (cb) cb(FOLLOWERS52[uid] || []); return; }
       FOLLOWERS_BUSY52[uid] = true;
-      FB.db.collection("profiles").where("following", "array-contains", uid).get().then(function(snap){
+      get108(function(){ return FB.db.collection("profiles").where("following", "array-contains", uid).limit(1000); }).then(function(snap){
         var out = [];
         (snap.docs || []).forEach(function(d){ out.push(d.id); });
         FOLLOWERS52[uid] = out;
+        FOLLOWERS_AT108[uid] = Date.now();
         delete FOLLOWERS_BUSY52[uid];
         if (cb) cb(out);
       }).catch(function(){
@@ -29422,15 +29800,17 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       };
       var fetch43 = function(){
         if (!FB.ok){ fail43(); return; }
-        FB.db.collection("profiles").doc(uid).get().then(function(doc){
-          if (doc.exists){
-            FRIEND_PROFILES[uid] = doc.data();
+        /* .108: paints from cache above; profile108 refetches only when the
+           copy is over 5 min old (friends come from their live listener) */
+        profile108(uid).then(function(r){
+          if (r.exists){
+            FRIEND_PROFILES[uid] = r.data;
             if (S_VIEWING32 && S_VIEWING32.uid === uid && !S_VIEWING32.isBot){
-              S_VIEWING32 = { uid: uid, look: userFromProfile(uid, doc.data()), raw: doc.data(), isBot: false, def: null, loading: false, error: false, hasReal: true };
+              S_VIEWING32 = { uid: uid, look: userFromProfile(uid, r.data), raw: r.data, isBot: false, def: null, loading: false, error: false, hasReal: true };
               renderPublicProfile32();
             }
           } else fail43();
-        }).catch(function(){ fail43(); });
+        });
       };
       fetch43();
     }
@@ -29586,12 +29966,11 @@ function openTradeComposer67(puid, pname){
          index Firestore doesn't have, so it silently returned 0 games.
          One code path for every uid: the owner also gets BUILTIN_GAMES. */
       var baseGames43 = isOwnerUid(v.uid) ? BUILTIN_GAMES.slice() : [];
-      if (FB.ok) FB.db.collection("places").where("ownerUid", "==", v.uid).get()
-        .then(function(snap){
+      if (FB.ok) placesOf108(v.uid).then(function(places){ /* .108: cached 3 min, cap 100 */
           var games = baseGames43.slice();
-          snap.docs.forEach(function(d){ var pl43 = placeFromDoc(d); if (pl43.published) games.push(pl43); });
+          places.forEach(function(pl43){ if (pl43.published) games.push(pl43); });
           done32(games);
-        }).catch(function(){ done32(baseGames43); });
+        });
       else done32(baseGames43);
       if (!blocked78) applyLayout86(layout86, { look: look, games: null }); /* .86 W3: sync-end applier — the moves that don't need the games list; done32 re-runs it with the games. Blocked profiles skip it entirely (stage stays hidden). */
     }
@@ -30069,8 +30448,8 @@ function buyListing67(listingId, btn){
   }).catch(function(e){
     if (btn){ btn.disabled = false; btn.textContent = listBtnLabel84; }
     var m = e && e.message ? e.message : "";
-    if (m === "listing-gone") toast("That listing just sold or was cancelled — nothing was charged.");
-    else if (m === "already-sold") toast("That copy just sold — nothing was charged.");
+    if (m === "listing-gone"){ toast("That listing just sold or was cancelled — nothing was charged."); loadListings108({ force: true }); }
+    else if (m === "already-sold"){ toast("That copy just sold — nothing was charged."); loadListings108({ force: true }); }
     else if (m === "own-listing") toast("That's your own listing — cancel it from your Inventory if you want it off the market.");
     else if (m === "not-enough-coins") toast("Not enough Coins for this copy — nothing was charged.");
     else if (m === "seller-no-longer-owns") toast("The seller no longer owns that copy, so the sale can't go through — nothing was charged.");
@@ -30096,16 +30475,10 @@ function cancelListing67(listingId){
     toast(e && e.message === "listing-gone" ? "That listing is already gone." : e && e.message === "already-sold" ? "That copy already sold — it can't be cancelled." : "Couldn't cancel that listing right now.");
   });
 }
-function loadListings67(){
+function loadListings67(force){
+  /* .108: cached catalog get; loaded flag flips on failure too */
   if (!FB.ok){ LISTINGS67_LOADED = true; var h0 = $("limitedListings67"); if (h0) renderListings67(h0); return; }
-  FB.db.collection("limitedListings").get().then(function(snap){
-    LISTINGS67 = snap.docs.map(function(d){ var x = d.data() || {}; x.id = d.id; return x; });
-    LISTINGS67_LOADED = true;
-    var host = $("limitedListings67"); if (host) renderListings67(host);
-  }).catch(function(){
-    LISTINGS67_LOADED = true;
-    var host2 = $("limitedListings67"); if (host2) renderListings67(host2);
-  });
+  loadListings108(force ? { force: true } : null);
 }
 function renderListings67(host){
   if (!host || !S.user) return;
@@ -30123,6 +30496,8 @@ function renderListings67(host){
     host.appendChild(ld);
     return;
   }
+  if (CAT108_FAILED.limitedListings) failNote108(host, function(){ loadListings108({ force: true }); }, LISTINGS67.length > 0);
+  truncNote108(host, "limitedListings", 200);
   var active67 = LISTINGS67.filter(function(l){ return l && l.status !== "sold" && l.status !== "cancelled"; });
   if (!active67.length){
     var em = document.createElement("p");
@@ -30520,7 +30895,7 @@ function buyDevListing68(listingId, btn){
   }).catch(function(e){
     if (btn){ btn.disabled = false; btn.textContent = devBtnLabel84; }
     var m = e && e.message ? e.message : "";
-    if (m === "listing-gone") toast("That listing was just delisted — nothing was charged.");
+    if (m === "listing-gone"){ toast("That listing was just delisted — nothing was charged."); loadDevListings108({ force: true }); }
     else if (m === "own-listing") toast("That's your own listing — delist it from the Dev Marketplace if you want it off the market.");
     else if (m === "not-enough-coins") toast("Not enough Coins for this asset — nothing was charged.");
     else if (m === "already-owned") toast("You already own this asset — one copy per listing. It's in your Studio Toolbox.");
@@ -30546,16 +30921,9 @@ function delistDev68(listingId){
     toast(e && e.message === "listing-gone" ? "That listing is already gone." : "Couldn't remove that listing right now.");
   });
 }
-function loadDevListings68(){
+function loadDevListings68(force){
   if (!FB.ok){ DEV_LISTINGS_LOADED68 = true; renderDevMarket68(); renderDevMarketPage69(); return; }
-  FB.db.collection("devListings").get().then(function(snap){
-    DEV_LISTINGS68 = snap.docs.map(function(d){ var x = d.data() || {}; x.id = d.id; return x; });
-    DEV_LISTINGS_LOADED68 = true;
-    renderDevMarket68(); renderDevMarketPage69();
-  }).catch(function(){
-    DEV_LISTINGS_LOADED68 = true;
-    renderDevMarket68(); renderDevMarketPage69();
-  });
+  loadDevListings108(force ? { force: true } : null); /* .108 */
 }
 /* Build the Dev Marketplace tab button + section in the DOM (mirrors
    ensureLimitedsTab67 — the Shop's tab buttons and stab-* sections live
@@ -32256,11 +32624,11 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       var base = isOwnerUid(uid) ? BUILTIN_GAMES.slice() : [];
       if (S.user && uid === S.user.uid) base = dedupeGames(base.concat(creatorGamesAll68()));
       if (!FB.ok){ done(dedupeGames(base)); return; }
-      FB.db.collection("places").where("ownerUid", "==", uid).get().then(function(snap){
+      placesOf108(uid).then(function(places){ /* .108 */
         var games = base.slice();
-        snap.docs.forEach(function(d){ var pl = placeFromDoc(d); if (pl.published) games.push(pl); });
+        places.forEach(function(pl){ if (pl.published) games.push(pl); });
         done(dedupeGames(games));
-      }).catch(function(){ done(dedupeGames(base)); });
+      });
     }
     function renderStorefront84(){
       var head = $("storefrontHead84"), body = $("storefrontBody84");
@@ -34020,6 +34388,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         CR = crDefaults96(); CR.recentColors96 = recents;
         $("crName").value = ""; $("crPrice").value = 25; $("crText").value = "";
         DRAFT_ITEM = null;
+        loadItems108({ force: true, own: true }); /* .108: my new item shows immediately; grant flush runs */
         $("createModal").hidden = true;
         $("createDisc").innerHTML = "";
         toast("Published! −25 Coins (non-refundable). Your " + it.name + " is in the Shop — you earn 70% (" + Math.floor(price * 0.7) + " Coins) every time it sells.");
@@ -49440,13 +49809,13 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         }, function(){ if (E){ E.lbReal = []; buildLbRows(); } }));
       } catch(e){ E.lbReal = []; buildLbRows(); }
       try {
-        E.offs.push(db.collection("trades").where("toUid", "==", myUid).where("status", "==", "pending").onSnapshot(function(snap){
+        E.offs.push(sub108("trades:to:" + myUid, function(){ return db.collection("trades").where("toUid", "==", myUid); }, function(snap){
           if (!E) return;
-          E.tradesIn = snap.docs.map(function(d){ var x = d.data(); x.id = d.id; return x; }).filter(function(t){ return !Array.isArray(t.offerItems); }); /* .67: new-format trades are handled by the .67 listeners, not the Steal-an-Egg panel */
+          E.tradesIn = snap.docs.map(function(d){ var x = d.data(); x.id = d.id; return x; }).filter(function(t){ return t.status === "pending" && !Array.isArray(t.offerItems); }); /* .108: pending filtered client-side on the shared listener */ /* .67: new-format trades are handled by the .67 listeners, not the Steal-an-Egg panel */
           if (E.tradesIn.length) eggMsg("📥 You have " + E.tradesIn.length + " trade offer" + (E.tradesIn.length > 1 ? "s" : "") + " — open Trade to answer!", 2.6);
           if (E.panelOpen && E.tab === "trade") renderEggPanel();
         }, function(){}));
-        E.offs.push(db.collection("trades").where("fromUid", "==", myUid).onSnapshot(function(snap){
+        E.offs.push(sub108("trades:from:" + myUid, function(){ return db.collection("trades").where("fromUid", "==", myUid); }, function(snap){
           if (!E || !S.user) return;
           var st = eggState(), changed = false;
           snap.docs.forEach(function(d){
@@ -66948,8 +67317,9 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       }).catch(function(){ delete NOTIFY_SEEN70[id]; }); /* rules refused it: drop the claim so a later retry can try again — the Inbox never invents the row */
     }
     function unreadNotify70(){ return NOTIFY_CACHE70.filter(function(n){ return n && !n.read; }).length; }
+    var NOTIFY_FAILED108 = false; /* .108: inbox listener failed — loaded flips so the view shows Retry, never infinite Loading */
     function paintNotifyBadges70(){
-      var n = unreadNotify70(), label = String(n);
+      var n = unreadNotify70(), label = n > 99 ? "99+" : String(n); /* .108: inbox is capped at the latest 100 — the badge says 99+ instead of pretending to count past it */
       var side70 = $("notifySideBadge70");
       if (side70){ side70.textContent = label; side70.hidden = (n === 0); }
       var bell70 = $("notifyBellBadge70");
@@ -66960,6 +67330,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       NOTIFY_CACHE70 = [];
       NOTIFY_SEEN70 = {};
       NOTIFY_LOADED70 = false;
+      NOTIFY_FAILED108 = false;
       NOTIFY_OWNER71 = null;
       paintNotifyBadges70();
     }
@@ -67120,8 +67491,12 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
          with followers but no games still gets their milestone. Same
          deterministic-id + exactly-once-ever rules as the game milestones. */
       if (!FB.ok || !S.user || S.user.guest || !S.user.uid) return;
-      if (Date.now() - CREATOR_MILE78_AT < 5 * 60 * 1000) return;
+      if (document.hidden) return; /* .108: milestone scans never run from a hidden tab */
+      var mileStamp108 = ssGet108("blox108:milestone:" + S.user.uid);
+      if (mileStamp108 && Date.now() - mileStamp108 < 15 * 60 * 1000) return; /* .108: at most every 15 min, stamped across reloads */
+      if (Date.now() - CREATOR_MILE78_AT < 15 * 60 * 1000) return;
       CREATOR_MILE78_AT = Date.now();
+      ssSet108("blox108:milestone:" + S.user.uid, CREATOR_MILE78_AT);
       checkFollowerMilestones86(); /* .86 W2: before the mine.length guard — see above */
       var mine = (S.user.places || []).filter(function(p){ return p && p.published && p.id; });
       if (!mine.length) return;
@@ -67734,7 +68109,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       paintNotifyBadges70(); /* .77 P11: the reset above used to leave the old count painted until the first snapshot landed */
       var db = FB.db;
       /* my inbox — the live source for the badge + Inbox view */
-      listeners.push(db.collection("notifications").where("uid", "==", myUid).onSnapshot(function(snap){
+      listeners.push(sub108("notifications:" + myUid, function(){ return db.collection("notifications").where("uid", "==", myUid).limit(100); }, function(snap){
         if (!S.user || S.user.uid !== myUid) return;
         /* .71 W0 (bug 4): merge by doc id, never wholesale-replace. The old
            `NOTIFY_CACHE70 = snap.docs.map(...)` dropped every row a
@@ -67756,10 +68131,10 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         NOTIFY_LOADED70 = true;
         paintNotifyBadges70();
         if ($("view-notify70") && $("view-notify70").classList.contains("active")) renderNotify70();
-      }, function(){}));
+      }, function(){ NOTIFY_LOADED70 = true; NOTIFY_FAILED108 = true; paintNotifyBadges70(); if ($("view-notify70") && $("view-notify70").classList.contains("active")) renderNotify70(); }));
       /* friend requests to me — a real pending request is a real notification.
          Own listener on the same query; attachFriendListeners is NOT edited. */
-      listeners.push(db.collection("friendRequests").where("toUid", "==", myUid).where("status", "==", "pending").onSnapshot(function(snap){
+      listeners.push(sub108("friendReq:to:pending:" + myUid, function(){ return db.collection("friendRequests").where("toUid", "==", myUid).where("status", "==", "pending"); }, function(snap){
         if (!S.user || S.user.uid !== myUid) return;
         snap.docs.forEach(function(d){
           var x = d.data() || {};
@@ -67770,10 +68145,13 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         });
       }, function(){}));
       /* trade offers to me — own listener on the same query; attachTradeListeners67 is NOT edited. */
-      listeners.push(db.collection("trades").where("toUid", "==", myUid).where("status", "==", "pending").onSnapshot(function(snap){
+      listeners.push(sub108("trades:to:" + myUid, function(){ return db.collection("trades").where("toUid", "==", myUid); }, function(snap){
+        /* .108: shares the main trades listener — pending filtered here,
+           no separate pending-trades query */
         if (!S.user || S.user.uid !== myUid) return;
         snap.docs.forEach(function(d){
           var x = d.data() || {};
+          if (x.status !== "pending") return;
           if (x.toUid !== myUid) return; /* .72 F5: only ever notify for offers addressed to me — a doc for someone else must never land in my inbox (sender-side copy) */
           if (x.fromUid === myUid) return; /* .72 F5: never notify myself about my own offer */
           var bits70 = [];
@@ -67788,7 +68166,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         });
       }, function(){}));
       deriveNotifications70();
-      NOTIFY_DERIVE_TIMER70 = setInterval(function(){ if (S.user && S.user.uid === myUid) deriveNotifications70(); }, 60000);
+      NOTIFY_DERIVE_TIMER70 = setInterval(function(){ if (document.hidden) return; if (S.user && S.user.uid === myUid) deriveNotifications70(); }, 60000); /* .108: no derive scans from a hidden tab */
       listeners.push(function(){ if (NOTIFY_DERIVE_TIMER70){ clearInterval(NOTIFY_DERIVE_TIMER70); NOTIFY_DERIVE_TIMER70 = null; } });
     }
     function markNotifyRead70(id){
@@ -67821,6 +68199,11 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       }
       if (!NOTIFY_LOADED70){
         host.innerHTML = '<p class="empty-note">Loading your notifications…</p>';
+        return;
+      }
+      if (NOTIFY_FAILED108 && !NOTIFY_CACHE70.length){
+        host.innerHTML = "";
+        failNote108(host, function(){ NOTIFY_FAILED108 = false; NOTIFY_LOADED70 = false; renderNotify70(); attachNotifyListeners70(S.user.uid); });
         return;
       }
       var html = '<p><button class="btn" type="button" id="notifyMarkAll70">Mark all read</button> <span class="w3-note">' + unreadNotify70() + ' unread · ' + NOTIFY_CACHE70.length + ' total</span></p>';
@@ -68219,12 +68602,55 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       for (var i = 0; i < all.length; i++){ if (gameIdOf(all[i]) === gid) return all[i]; }
       return null;
     }
+    /* .108: parties + group invites attach on first Friends/Notifications
+       open, not at boot. The boot catch-up is one capped read each so
+       invite notifications still derive immediately. */
+    function ensureStudio108(){
+      if (!S.user || S.user.guest || !FB.ok) return;
+      if (LAZY108.studio === S.user.uid) return;
+      LAZY108.studio = S.user.uid;
+      var myUid = S.user.uid;
+      listeners.push(sub108("places:editor:" + myUid, function(){ return FB.db.collection("places").where("editors", "array-contains", myUid).limit(100); }, function(snap){
+        if (!S.user || S.user.uid !== myUid) return;
+        EDITOR_PLACES78 = snap.docs.map(placeFromDoc).filter(function(p){ return p.ownerUid !== myUid; });
+        if ($("view-studio").classList.contains("active")) renderStudioList();
+      }, function(){}));
+    }
+    function ensureSocial108(){
+      if (!S.user || S.user.guest || !FB.ok) return;
+      if (LAZY108.social === S.user.uid) return;
+      LAZY108.social = S.user.uid;
+      attachPartyListeners78(S.user.uid);
+      attachGroupInviteListeners78(S.user.uid);
+    }
+    function catchUpInvites108(myUid){
+      if (!FB.ok || !myUid) return;
+      get108(function(){ return FB.db.collection("parties").where("invitedUids", "array-contains", myUid).limit(20); }).then(function(snap){
+        if (!S.user || S.user.uid !== myUid) return;
+        (snap.docs || []).forEach(function(d){
+          var x = d.data() || {};
+          if (x.status !== "open" || (x.memberUids || []).indexOf(myUid) >= 0) return;
+          writeNotify70("party", d.id, "party_invite", "🎉 Party invite",
+            (x.hostName || "A player") + " invited you to their party — code " + partyDisplay78(x.code || d.id) + ". Open Friends to accept or decline.",
+            "friends", "");
+        });
+      }).catch(function(){});
+      get108(function(){ return FB.db.collection("groupInvites").where("toUid", "==", myUid).where("status", "==", "pending").limit(20); }).then(function(snap){
+        if (!S.user || S.user.uid !== myUid) return;
+        GROUP_INVITES78 = (snap.docs || []).map(function(d){ var x = d.data() || {}; x._id = d.id; return x; });
+        GROUP_INVITES78.forEach(function(inv){
+          writeNotify70("group", inv._id, "group_invite", "🏘️ Group invite",
+            (inv.fromName || "A player") + " invited you to join the group " + (inv.groupName || "") + " — accept or decline right here in Notifications.",
+            "communities", inv._id);
+        });
+      }).catch(function(){});
+    }
     function attachPartyListeners78(myUid){
       PARTY78.mine = null; PARTY78.invites = []; PARTY78.launchedKey = ""; /* account boundary — never show the previous account's party */
       syncPartyRoomW3(); /* .78 W3b: mine is null here, so this detaches the previous account's lobby chat + presence */
       if (!FB.ok) return;
       var db = FB.db;
-      listeners.push(db.collection("parties").where("memberUids", "array-contains", myUid).onSnapshot(function(snap){
+      listeners.push(sub108("parties:member:" + myUid, function(){ return db.collection("parties").where("memberUids", "array-contains", myUid).limit(50); }, function(snap){
         if (!S.user || S.user.uid !== myUid) return;
         var docs = snap.docs.map(function(d){ var x = d.data() || {}; x._id = d.id; return x; });
         docs.sort(function(a, b){ return tsToMillis(b.createdAt) - tsToMillis(a.createdAt); });
@@ -68237,7 +68663,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         syncPartyRoomW3(); /* .78 W3b: attach/detach lobby chat + presence for the party I'm in now */
         if ($("view-friends").classList.contains("active")) renderParty78();
       }, function(){}));
-      listeners.push(db.collection("parties").where("invitedUids", "array-contains", myUid).onSnapshot(function(snap){
+      listeners.push(sub108("parties:invited:" + myUid, function(){ return db.collection("parties").where("invitedUids", "array-contains", myUid).limit(50); }, function(snap){
         if (!S.user || S.user.uid !== myUid) return;
         PARTY78.invites = snap.docs.map(function(d){ var x = d.data() || {}; x._id = d.id; return x; })
           .filter(function(p){ return p.status === "open" && (p.memberUids || []).indexOf(myUid) < 0; });
@@ -68843,7 +69269,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       FRIEND_PROFILES = {}; /* .73 B11: the live-profile cache is per-account too — a stale entry for a uid this account also befriends must never render as that friend's name */
       FEED86_CACHE86 = { friends: null, following: null }; FEED86_DERIVED_AT86 = 0; /* .86 W1: feed cache is per-account, like FRIEND_PROFILES above */
       FRIENDS_LOADED70 = false; /* .71 W0 (bug 5): a re-attach starts unloaded again — the widget must not show the previous account's friends (or "No friends yet") while the new list is in flight */
-      listeners.push(db.collection("friends").doc(myUid).collection("list").onSnapshot(function(snap){
+      listeners.push(sub108("friends:" + myUid, function(){ return db.collection("friends").doc(myUid).collection("list"); }, function(snap){
         FRIENDS = snap.docs.map(function(d){ var x = d.data(); return { friendUid: x.friendUid || d.id, friendUsername: x.friendUsername || d.id }; });
         FRIENDS_OWNER70 = myUid; /* .70 D9: stamp the list's owner (see renderHomeFriends) */
         FRIENDS_LOADED70 = true; /* .71 W0 (bug 5): first snapshot landed — the widget may now render the real state, empty or not */
@@ -68854,12 +69280,12 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         if ($("view-friends").classList.contains("active") && typeof renderDir69 === "function") renderDir69(); /* .70 D14: directory rows read FRIENDS — re-render them when the list changes, or a row keeps saying "Add friend" after the friendship lands. */
         if ($("view-home").classList.contains("active")) renderHomeFriends();
         if ($("view-home").classList.contains("active") && typeof renderFeed86 === "function") renderFeed86("friends"); /* .86 W1 (B2) */
-      }, function(){}));
-      listeners.push(db.collection("friendRequests").where("toUid", "==", myUid).where("status", "==", "pending").onSnapshot(function(snap){
+      }, function(){ FRIENDS_LOADED70 = true; FRIENDS_FAILED108 = true; if ($("view-friends").classList.contains("active")) renderFriends(); if ($("view-home").classList.contains("active")) renderHomeFriends(); }));
+      listeners.push(sub108("friendReq:to:pending:" + myUid, function(){ return db.collection("friendRequests").where("toUid", "==", myUid).where("status", "==", "pending"); }, function(snap){
         REQ_IN = snap.docs.map(function(d){ var x = d.data(); x.id = d.id; return x; });
         if ($("view-friends").classList.contains("active")) renderFriends();
       }, function(){}));
-      listeners.push(db.collection("friendRequests").where("fromUid", "==", myUid).onSnapshot(function(snap){
+      listeners.push(sub108("friendReq:from:" + myUid, function(){ return db.collection("friendRequests").where("fromUid", "==", myUid).limit(50); }, function(snap){
         REQ_OUT = [];
         snap.docs.forEach(function(d){
           var x = d.data(); x.id = d.id;
@@ -68895,19 +69321,20 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
     function fetchProfile52(uid52, cb){
       if (!uid52 || isBotUid(uid52)) return;
       if ((typeof FRIEND_PROFILES !== "undefined") && FRIEND_PROFILES[uid52]){ if (cb) cb(FRIEND_PROFILES[uid52]); return; }
-      if (FETCHED52[uid52]) return;
-      FETCHED52[uid52] = true;
       if (!FB.ok) return;
-      FB.db.collection("profiles").doc(uid52).get().then(function(doc){
-        if (doc.exists){ FRIEND_PROFILES[uid52] = doc.data(); }
-        else {
+      /* .108: one shared profile cache (deduped, 5-min TTL). Only a
+         successful read with no doc marks the account deleted — a network
+         failure never does, and it is retryable after 60s. */
+      profile108(uid52).then(function(r){
+        if (r.exists){ FRIEND_PROFILES[uid52] = r.data; }
+        else if (!r.error){
           DELETED_UIDS52[uid52] = true;
           if ($("view-friends").classList.contains("active")) renderFriends();
           if ($("view-home").classList.contains("active")) renderHomeFriends();
         }
         if (typeof renderFeed86 === "function") renderFeed86(FEED86_TAB86); /* .86 W1: a late profile landing re-renders the feed with its rows */
-        if (cb) cb(doc.exists ? doc.data() : null);
-      }).catch(function(){});
+        if (cb) cb(r.exists ? r.data : null);
+      });
     }
     /* .52: a profile is "deleted" when its doc is gone (DELETED_UIDS52) or
        the doc says deactivated — both render as "Account Deleted". */
@@ -68956,7 +69383,9 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         }).catch(function(){});
       });
     }
-    setInterval(function(){ if (S.user && ($("view-friends").classList.contains("active") || $("view-home").classList.contains("active"))) refreshFriendPresence(); }, 30000);
+    /* .108: the 30s refreshFriendPresence get-loop is gone — each friend's
+       profile already has a live listener (fetchFriendProfile), so polling
+       only duplicated reads. refreshFriendPresence stays for manual calls. */
     function friendLook(fuid){
       if (isBotUid(fuid)) return botDefByUid(fuid);
       var d = FRIEND_PROFILES[fuid];
@@ -69433,20 +69862,19 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         cardInvLook36 = look; cardInvTab36 = "all"; /* .36: full inventory first; the card's tabs filter it */
         renderPlayerInv36();
         $("playerModal").hidden = false;
-        if (FB.ok) FB.db.collection("places").where("ownerUid", "==", fuid).get()
-          .then(function(snap){
-            /* .43: published filtered client-side (single-field query — see renderPublicProfile32) */
-            var pubDocs43 = snap.docs.filter(function(d){ return !!((d.data() || {}).published); });
-            $("playerGames").textContent = !pubDocs43.length ? "Published games: none yet." :
-              "Published games: " + pubDocs43.map(function(d){ return d.data().name; }).join(", ");
-          }).catch(function(){ $("playerGames").textContent = ""; });
+        if (FB.ok) placesOf108(fuid).then(function(places){ /* .108 */
+            var pub43 = places.filter(function(pl){ return !!pl.published; });
+            $("playerGames").textContent = !pub43.length ? "Published games: none yet." :
+              "Published games: " + pub43.map(function(pl){ return pl.name; }).join(", ");
+          });
       };
       if (FRIEND_PROFILES[fuid]){ fill(FRIEND_PROFILES[fuid]); return; }
       if (!FB.ok) return;
-      FB.db.collection("profiles").doc(fuid).get().then(function(doc){
-        if (doc.exists){ FRIEND_PROFILES[fuid] = doc.data(); fill(doc.data()); }
-        else { DELETED_UIDS52[fuid] = true; toast("That account has been deleted."); } /* .52: no doc — deleted, don't open an empty card */
-      }).catch(function(){});
+      profile108(fuid).then(function(r){ /* .108: shared cache; deleted only on a successful empty read */
+        if (r.exists){ FRIEND_PROFILES[fuid] = r.data; fill(r.data); }
+        else if (!r.error){ DELETED_UIDS52[fuid] = true; toast("That account has been deleted."); }
+        else toast("Couldn't load that player — check your connection and try again.");
+      });
     }
     function closePlayerCard(){
       $("playerModal").hidden = true;
@@ -69553,8 +69981,11 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         announcements: c.announcements || [], wall: c.wall || [],
         groupGames: c.groupGames || [], groupItems: c.groupItems || [] };
     }
+    var COMM_REFRESH108_T = null;
     function saveCommunity(c){
-      COMM_FIRE[c.id] = c; /* instant local feedback; the snapshot confirms it */
+      COMM_FIRE[c.id] = c; /* instant local feedback; .108: one debounced catalog refresh confirms it */
+      clearTimeout(COMM_REFRESH108_T);
+      COMM_REFRESH108_T = setTimeout(function(){ loadCommunities108({ force: true }); }, 3000);
       if (FB.ok){
         FB.db.collection("communities").doc(c.id).set(commDocData(c), { merge:true })
           .catch(function(){ toast("Couldn't save that online — check your connection."); });
@@ -69887,7 +70318,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
     function attachGroupInviteListeners78(myUid){
       GROUP_INVITES78 = []; /* account boundary — never show the previous account's invites */
       if (!FB.ok) return;
-      listeners.push(FB.db.collection("groupInvites").where("toUid", "==", myUid).where("status", "==", "pending").onSnapshot(function(snap){
+      listeners.push(sub108("groupInvites:" + myUid, function(){ return FB.db.collection("groupInvites").where("toUid", "==", myUid).where("status", "==", "pending").limit(50); }, function(snap){
         if (!S.user || S.user.uid !== myUid) return;
         GROUP_INVITES78 = snap.docs.map(function(d){ var x = d.data() || {}; x._id = d.id; return x; });
         GROUP_INVITES78.forEach(function(inv){
@@ -70108,10 +70539,15 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       /* fetch real members' profiles so their avatars and online dots are real */
       if (FB.ok) (c.members || []).forEach(function(m){
         if (isBotUid(m.uid) || FRIEND_PROFILES[m.uid]) return;
-        FB.db.collection("profiles").doc(m.uid).get().then(function(doc){
-          if (doc.exists){ FRIEND_PROFILES[m.uid] = doc.data(); if (OPEN_COMM === id && $("view-communities").classList.contains("active")) renderCommDetail(commById(id)); }
-          else { DELETED_UIDS52[m.uid] = true; if (OPEN_COMM === id && $("view-communities").classList.contains("active")) renderCommDetail(commById(id)); } /* .52: member's doc is gone — renders as Account Deleted in the member list */
-        }).catch(function(){});
+        profile108(m.uid).then(function(r){ /* .108: shared cache, batch re-render debounced 150ms */
+          if (r.exists) FRIEND_PROFILES[m.uid] = r.data;
+          else if (!r.error) DELETED_UIDS52[m.uid] = true; /* member's doc is gone — Account Deleted; a network error never marks deleted */
+          else return;
+          if (OPEN_COMM === id && $("view-communities").classList.contains("active")){
+            clearTimeout(openCommunity._t108);
+            openCommunity._t108 = setTimeout(function(){ if (OPEN_COMM === id) renderCommDetail(commById(id)); }, 150);
+          }
+        });
       });
       window.scrollTo(0, 0);
     }
@@ -70299,18 +70735,18 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
     }
     function fetchChatProfile(fuid){
       if (!FB.ok || isBotUid(fuid) || FRIEND_PROFILES[fuid]) return;
-      FB.db.collection("profiles").doc(fuid).get().then(function(doc){
-        if (doc.exists){
-          FRIEND_PROFILES[fuid] = doc.data();
+      profile108(fuid).then(function(r){ /* .108: shared profile cache */
+        if (r.exists){
+          FRIEND_PROFILES[fuid] = r.data;
           if ($("view-messages").classList.contains("active")) renderMessages();
         }
-      }).catch(function(){});
+      });
     }
     function attachChatListeners(myUid){
       CHATS = []; MSG_UNREAD = {}; MSG_PREV_LAST = {}; MSG_LAST_SENT = {}; MSG_SEEDED = false;
       loadBotChats78(myUid); /* .79 W0 B4: restore this account's bot threads after the reset — keyed by uid, so the previous account's threads can never leak in. */
       if (!FB.ok) return;
-      listeners.push(FB.db.collection("chats").where("participants", "array-contains", myUid).onSnapshot(function(snap){
+      listeners.push(sub108("chats:" + myUid, function(){ return FB.db.collection("chats").where("participants", "array-contains", myUid).limit(50); }, function(snap){
         if (!S.user || S.user.uid !== myUid) return;
         var fresh = snap.docs.map(function(d){
           var x = d.data() || {};
@@ -70341,8 +70777,9 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         });
         MSG_SEEDED = true;
         CHATS = fresh;
+        CHATS_FAILED108 = false;
         if ($("view-messages").classList.contains("active")) renderMessages();
-      }, function(){}));
+      }, function(){ CHATS_FAILED108 = true; if ($("view-messages").classList.contains("active")) renderMessages(); }));
     }
     function closeMessages(){
       saveBotChats78(); /* .79 W0 B4: persist bot threads BEFORE the wipe below — this is the line that used to destroy them on sign-out. */
@@ -70641,12 +71078,14 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
     function startStatusListeners(){
       if (!FB.ok || startStatusListeners.done) return;
       startStatusListeners.done = true;
-      FB.db.collection("status").doc("maintenance").onSnapshot(function(doc){
+      /* .108: status x3 are the only listeners on the signed-out screen,
+         routed through the registry as boot keys (never session-released) */
+      sub108("status:maintenance", function(){ return FB.db.collection("status").doc("maintenance"); }, function(doc){
         var d = doc.exists ? doc.data() : {};
         SITE_MAINT = { active: !!d.active, message: d.message || "" };
         renderStatusBanners();
       }, function(){});
-      FB.db.collection("status").doc("announcement").onSnapshot(function(doc){
+      sub108("status:announcement", function(){ return FB.db.collection("status").doc("announcement"); }, function(doc){
         var d = doc.exists ? doc.data() : {};
         SITE_ANN = { message: d.message || "" };
         renderStatusBanners();
@@ -70654,7 +71093,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       /* .100: owner featured picks — same status collection, same
          read-for-everyone pattern. A rules refusal just leaves the
          most-liked Featured row in place. */
-      FB.db.collection("status").doc("featured100").onSnapshot(function(doc){
+      sub108("status:featured100", function(){ return FB.db.collection("status").doc("featured100"); }, function(doc){
         var d = doc.exists ? doc.data() : {};
         var ids = Array.isArray(d.gameIds) ? d.gameIds.filter(function(x){ return typeof x === "string" && !!x; }).slice(0, 8) : [];
         var changed = JSON.stringify(ids) !== JSON.stringify(typeof FEATURED100 !== "undefined" ? FEATURED100 : []);
@@ -71243,15 +71682,15 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       var host = $("admStats70"); if (!host) return;
       if (!FB.ok){ host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">Offline — site stats need a connection.</p>'; return; }
       host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">Counting…</p>';
-      var playersP = FB.db.collection("profiles").get().then(function(snap){ return snap.size; });
-      var gamesP = FB.db.collection("places").where("published", "==", true).get().then(function(snap){
+      var playersP = get108(function(){ return FB.db.collection("profiles").limit(1000); }).then(function(snap){ return snap.size; }); /* .108: capped count */
+      var gamesP = (CAT108.places && CAT108.places.docs ? Promise.resolve({ size: PLACES_ALL.length, docs: [] }) : get108(function(){ return FB.db.collection("places").where("published", "==", true).limit(1000); })).then(function(snap){
         var plays = 0;
         snap.docs.forEach(function(d){ plays += Number((d.data() || {}).playCount) || 0; });
         return { games: snap.size, plays: plays };
       });
       Promise.all([playersP, gamesP]).then(function(res){
         host.innerHTML = '<div class="adm101-stats">' +
-          '<div class="adm101-stat"><b>' + fmtCoins(res[0]) + '</b><span>registered players</span></div>' +
+          '<div class="adm101-stat"><b>' + (res[0] >= 1000 ? "1,000+" : fmtCoins(res[0])) + '</b><span>registered players</span></div>' +
           '<div class="adm101-stat"><b>' + fmtCoins(res[1].games) + '</b><span>published games</span></div>' +
           '<div class="adm101-stat"><b>' + fmtCoins(res[1].plays) + '</b><span>recorded plays</span></div></div>' +
           '<p class="prof-note" style="margin:.45rem 0 0;text-align:left">Counted from the database when this menu opened.</p>';
@@ -72173,21 +72612,11 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
     window.addEventListener("beforeunload", function(){ try { if (MY_PLAYING) clearPlayingPresence(); } catch(e){} try { mpDeleteMine(); } catch(e){} flushSave42(); });
     window.addEventListener("pagehide", function(){ flushSave42(); });
     if (FB.ok){
-      /* public homepage data, visible even while browsing signed-out */
-      FB.db.collection("places").where("published", "==", true).onSnapshot(function(snap){
-        PLACES_ALL = snap.docs.map(placeFromDoc);
-        if ($("view-home").classList.contains("active")) renderHome();
-      }, function(){});
-      /* the owner's current username, fetched once from his profile doc
-         (keyed by his account ID): built-in game bylines and the name-only
-         badge checks resolve through it, so his ✓ + OWNER badges sit on
-         his new name everywhere after a rename — never on the old one */
-      FB.db.collection("profiles").doc(OWNER_UID).get().then(function(doc){
-        if (doc.exists && doc.data().username){
-          ownerNameNow = doc.data().username;
-          if ($("view-home").classList.contains("active")) renderHome();
-        }
-      }).catch(function(){});
+      /* .108: no published-places listener on the auth screen — catalogs
+         load when a guest/sign-in/public surface actually shows (show()).
+         The owner's username is sessionStorage-cached 24h with a
+         background refresh (ownerName108). */
+      ownerName108();
       try {
         var rr91 = FB.auth.getRedirectResult();
         if (rr91 && rr91.catch) rr91.catch(function(ex){ /* .91: a failed Google redirect must say why, not vanish */
