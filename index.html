@@ -2330,7 +2330,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">V1.12</p> <!-- V1.12 -->
+          <p class="auth-note blox-version" style="margin-top:.6rem">V1.13</p> <!-- V1.13 -->
         </div>
       </div>
     </section>
@@ -3368,7 +3368,7 @@
       <div id="notifyHost70"></div>
     </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">V1.12</span></footer> <!-- V1.12 -->
+      <footer class="site-footer"><span class="blox-version">V1.13</span></footer> <!-- V1.13 -->
     </div>
 
     <!-- .85 W1: maintenance lock overlay — full-viewport, OUTSIDE #appShell (the shell is hidden for editor/play views, so an in-shell overlay would vanish in a game). Big centered panel taking most of the screen. Covers the top bar, side nav and every view; pointer-events on, so it blocks ALL clicks underneath. Shown/hidden by renderStatusBanners(); never shown to the owner or on the auth view. No `hidden` attribute here on purpose: the CSS defaults it to display:none and JS toggles style.display (see E1). -->
@@ -5011,8 +5011,10 @@
           <div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn btn-blue sm" id="btnTotpConfirm111" type="button">Turn on 2FA</button><button class="btn sm" id="btnTotpCancel111" type="button">Cancel</button></div>
         </div>
         <div id="totpDisable111" hidden>
-          <div class="field" style="margin-bottom:.6rem;margin-top:.6rem"><label for="totpOffPass111">Your current password (Google accounts: leave blank)</label><input id="totpOffPass111" type="password" maxlength="128" autocomplete="current-password" placeholder="Your password" class="sec111-input" /></div>
-          <div class="field" style="margin-bottom:.6rem"><label for="totpOffCode111">Current 6-digit code</label><input id="totpOffCode111" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="123456" class="sec111-input" /></div>
+          <p style="text-align:left;margin:.6rem 0">Turn 2FA off by proving it's you with <b>any ONE</b> of these — you don't need all of them:</p>
+          <div class="field" style="margin-bottom:.6rem"><label for="totpOffCode111">Authenticator code OR recovery code (XXXXX-XXXXX)</label><input id="totpOffCode111" type="text" inputmode="text" autocomplete="one-time-code" maxlength="14" placeholder="123456 or ABCDE-FGHJK" class="sec111-input" /></div>
+          <div class="field" style="margin-bottom:.6rem"><label for="totpOffPass111">…or your account password</label><input id="totpOffPass111" type="password" maxlength="128" autocomplete="current-password" placeholder="Your password" class="sec111-input" /></div>
+          <p class="prof-note" style="text-align:left">Google-only accounts have no Blox password: use a code above, or leave both boxes blank and tap “Turn off 2FA” to verify with a fresh Google sign-in popup.</p>
           <div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn btn-red sm" id="btnTotpDisable111" type="button">Turn off 2FA</button></div>
         </div>
         <p class="auth-err" id="totpMsg111" style="text-align:left"></p>
@@ -5206,7 +5208,7 @@
           </section>
           <section class="set-sec112" id="setPanel-about112" role="tabpanel" aria-labelledby="setNav-about112" data-setpanel112="about" hidden>
             <h4 class="set-sec-title112">ℹ️ About</h4>
-        <p style="text-align:left"><b>Blox</b> <span class="blox-version">V1.12</span> — play games, build your own in Studio, and dress up your avatar.</p>
+        <p style="text-align:left"><b>Blox</b> <span class="blox-version">V1.13</span> — play games, build your own in Studio, and dress up your avatar.</p>
         <p style="text-align:left">Everything on Blox is free: Coins are earned by playing, never bought, and there is nothing to pay for anywhere.</p>
         <div class="cr-label">🔗 Blox links</div>
         <p style="text-align:left">The main Blox link is GitHub Pages; Vercel and Neocities are backups. Your account signs in the same on all of them — guest progress moves with a Save Code (in Data).</p>
@@ -5442,7 +5444,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "V1.12"; /* V1.12: organized Settings sidebar (Account / Security / Recovery / Appearance / Gameplay / Privacy / Notifications / Data / About); V1.11 account security unchanged */ /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
+    window.BLOX_VERSION = "V1.13"; /* V1.13: 2FA turn-off works with ANY ONE proof (authenticator code OR recovery code OR password / fresh Google sign-in), confirm dialog, verify-by-re-read, honest quota/rules/network errors with retry; V1.12 organized Settings sidebar unchanged */ /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
        .49 Dad fixes (from the .47 live play-test): the staircase is unmissable now (red-carpet steps, handrail, runner rug, glowing newel, floating STAIRS sign), the laundry doorway is widened to 2.8 with the washer + dryer facing it, and the camera raises over furniture / fades occluders / only hides the avatar inside-the-head close instead of filling the screen with wall.
        .49 99 Nights fixes: bot rescues are paced (player finds a site first, or one bot rescue per day from day 2), rescued children's tags say HOME SAFE, holding E by a pine chops it down (with the chop prompt + progress), chop power respects axe/class again, owls are repelled by firelight, and the 99 Nights byline reads BLOX on the card and the detail page alike.
        .49 Blade Ball fixes (from the .48 live play-test): the block window is widened and a block pressed while the ball closes in stays live until it arrives (deflect verified end-to-end), the Block READY pill is a real clickable button on desktop, a player elimination no longer ends the round — in Solo Practice the round ends there and the eliminated player returns to the lobby instead of auto-starting the next round; the winner is named in chat + banner with +10 Coins to the winning player/team.
@@ -22161,7 +22163,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       var totpOn = !!(priv && priv.totpEnabled);
       var totpBroken = !!(priv && priv.totpEnabled && !priv.totpSecret);
       secSay111("totpStatus111", !priv
-        ? (loadFailed ? "Couldn't load your 2FA status — reopen Settings to retry." : "Checking your 2FA status…")
+        ? (loadFailed ? "Couldn't load your 2FA status — Blox may be busy or at its daily limit. You can still try turning 2FA off below; Blox re-checks first and will say honestly if it can't." : "Checking your 2FA status…")
         : totpBroken
           ? "⚠️ 2FA is marked on but its key is missing, so the code check can't run. Turn it off below, then set it up again."
           : totpOn
@@ -22170,7 +22172,10 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       var enrollBtn = $("btnTotpEnroll111");
       if (enrollBtn) enrollBtn.hidden = totpOn || !priv;
       var disableBox = $("totpDisable111");
-      if (disableBox) disableBox.hidden = !totpOn;
+      /* V1.13: also show turn-off when the status read failed (quota/busy)
+         — hiding it left no way to turn 2FA off exactly when Blox was busy.
+         The handler re-reads fresh and reports honestly either way. */
+      if (disableBox) disableBox.hidden = !(totpOn || loadFailed);
       if (totpOn){ var eb = $("totpEnroll111"); if (eb) eb.hidden = true; TOTP111.pendingSecret = ""; }
     }
     /* recovery details save */
@@ -22467,41 +22472,196 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
         var gen = $("btnGenCodes90");
         if (gen) gen.click();
       });
-      $("btnTotpDisable111").addEventListener("click", function(){
-        if (!S.user || S.user.guest || TOTP111.busy) return;
-        if (maintLock85()){ secSay111("totpMsg111", "Blox is under maintenance right now — try again in a bit."); return; }
-        var priv = (PRIV111.loaded && PRIV111.uid === S.user.uid) ? (PRIV111.data || {}) : {};
-        var code = ($("totpOffCode111").value || "").trim();
-        var password = $("totpOffPass111").value || "";
-        if (priv.totpSecret && !/^\d{6}$/.test(code.replace(/\s/g, ""))){
-          secSay111("totpMsg111", "Type a current 6-digit code from your authenticator app to turn 2FA off."); return;
-        }
+      /* ================= V1.13 — 2FA turn-off must work =================
+         ROOT CAUSE of "can't turn it off / the signing part failed": the
+         V1.11/V1.12 handler demanded BOTH proofs together — password (or
+         Google popup) re-auth AND a current authenticator code — with no
+         recovery-code option, so a lost authenticator, a forgotten
+         password, or a blocked/failed Google popup left no way out; the
+         Turn off button also vanished whenever the status read failed
+         (quota/busy). Now ANY ONE strong proof works: current TOTP code
+         OR a recovery code (burned on use) OR account-password re-entry
+         (Google-only accounts: fresh Google re-auth popup or a code —
+         stated honestly in the form). Confirm dialog first, write clears
+         totpEnabled=false AND totpSecret="" in accountPrivate98 only
+         (never profileDocData), then verify by re-reading before saying
+         "2FA is off". Quota/rules/network failures keep the button (and
+         the typed proof, except a burned recovery code) ready to retry
+         with the exact honest reason — never a silent fail. The sign-in
+         gate reads the same private doc, so off takes effect at the next
+         sign-in immediately; owner login-as + guests never reach here. */
+      function totpOffFail113(msg){ var e = new Error(msg); e.bloxMsg113 = msg; return e; }
+      function totpOffErr113(e, burnedRecovery){
+        var c = (e && e.code) || "";
+        var tail = burnedRecovery
+          ? " That recovery code is now used up — retry with your password, an authenticator code, or another recovery code."
+          : " Tap “Turn off 2FA” to retry — your proof above is kept ready.";
+        if (c === "resource-exhausted") return "Blox hit its free daily database limit, so the change couldn't save right now. 2FA stays ON — wait a bit (the limit resets daily), then retry." + tail;
+        if (denied90(e)) return rulesMsg111("the 2FA change") + " 2FA stays ON." + tail;
+        if (c === "unavailable" || c === "deadline-exceeded" || c === "auth/network-request-failed") return "Network hiccup — the change didn't save and 2FA stays ON. Check your connection, then retry. (" + c + ")" + tail;
+        if (c === "auth/wrong-password" || c === "auth/invalid-credential" || c === "auth/invalid-login-credentials") return "That password doesn't match this account — 2FA stays ON. Check it and try again, or use an authenticator/recovery code instead.";
+        if (c === "auth/too-many-requests") return "Too many tries — wait a minute, then tap “Turn off 2FA” again. 2FA stays ON for now.";
+        if (c.indexOf("auth/popup") === 0 || c === "auth/cancelled-popup-request" || c === "auth/unauthorized-domain" || c === "auth/operation-not-supported-in-this-environment" || c === "auth/internal-error")
+          return authErrText(e) + " 2FA stays ON — you can also turn it off with an authenticator code or a recovery code above, no Google popup needed.";
+        if (c) return "Couldn't turn 2FA off (" + c + ") — 2FA stays ON." + tail;
+        return "Couldn't turn 2FA off — " + ((e && e.message) || "try again.") + " 2FA stays ON." + tail;
+      }
+      /* Recovery-code proof: same salted-hash check + burn as the sign-in
+         gate, against recovery90/{uid}. Burned BEFORE the disable write,
+         so a code can never be replayed; if the burn write itself fails,
+         nothing is consumed and the error is surfaced honestly. */
+      function burnRecovery113(codeRaw, myUid){
+        var code = normalizeCode90(codeRaw);
+        return FB.db.collection("recovery90").doc(myUid).get().then(function(doc){
+          var d = doc.exists ? (doc.data() || {}) : {};
+          var hashes = Array.isArray(d.hashes) ? d.hashes : [];
+          var chain = Promise.resolve(-1);
+          hashes.forEach(function(h, idx){
+            chain = chain.then(function(found){
+              if (found >= 0 || !h || h.usedAt) return found;
+              return codeHash90(h.salt || "", code, myUid).then(function(hash){
+                return (hash && eqHex90(hash, h.hash || "")) ? idx : -1;
+              });
+            });
+          });
+          return chain.then(function(found){
+            if (found < 0) throw totpOffFail113("That recovery code doesn't match any unused code on this account — 2FA stays ON. Check the code, or use your authenticator code or password instead.");
+            hashes[found].usedAt = Date.now(); /* burn before turning 2FA off */
+            return FB.db.collection("recovery90").doc(myUid)
+              .set({ hashes: hashes, createdAt: d.createdAt || Date.now(), codeCount: hashes.length });
+          });
+        });
+      }
+      function doTotpDisable113(proof, codeRaw, password, myUid){
+        if (!S.user || S.user.uid !== myUid || S.user.guest || TOTP111.busy) return;
+        var btn = $("btnTotpDisable111");
         TOTP111.busy = true;
-        secSay111("totpMsg111", "Verifying it's you…");
-        reauth111(password).then(function(){
-          if (!priv.totpSecret) return true; /* broken state: re-auth alone may clear it */
-          return verifyTotp111(priv.totpSecret, code);
-        }).then(function(ok){
-          if (!ok){
-            TOTP111.busy = false;
-            secSay111("totpMsg111", "That code doesn't match — 2FA stays ON. Check your authenticator app and try again.");
-            return null;
-          }
-          return savePrivate98({ totpEnabled: false, totpSecret: "", username: S.user.name || "" });
-        }).then(function(res){
+        if (btn){ btn.disabled = true; btn.textContent = "Turning off…"; }
+        secSay111("totpMsg111", "Checking your 2FA status…");
+        var cachedPriv = (PRIV111.loaded && PRIV111.uid === myUid) ? (PRIV111.data || {}) : null;
+        var burnedRecovery = false;
+        var privUsed = null;
+        function finish113(){
           TOTP111.busy = false;
-          if (res === null) return;
+          if (btn){ btn.disabled = false; btn.textContent = "Turn off 2FA"; }
+        }
+        /* Google popup must start inside the confirm tap or browsers block
+           it ("the signing part failed") — create it synchronously here,
+           await it in the chain below. The dummy catch only stops an
+           unhandled-rejection log if an earlier step fails first; awaiting
+           googleP later still surfaces the real error. */
+        var googleP = null;
+        if (proof === "google"){
+          googleP = FB.auth.currentUser.reauthenticateWithPopup(new window.firebase.auth.GoogleAuthProvider());
+          googleP.catch(function(){});
+        }
+        loadPrivate111(myUid, true).then(function(fresh){
+          var priv = fresh || cachedPriv;
+          privUsed = priv;
+          if (!priv){
+            var c0 = (PRIV111.err && PRIV111.err.code) || "";
+            throw totpOffFail113("Couldn't load your 2FA status" + (c0 === "resource-exhausted"
+              ? " — Blox hit its free daily database limit. Nothing was changed; wait a bit (the limit resets daily) and tap “Turn off 2FA” again."
+              : " (permission or connection" + (c0 ? ", " + c0 : "") + ") — nothing was changed. Tap “Turn off 2FA” to retry."));
+          }
+          if (!priv.totpEnabled) return "already-off"; /* no proof consumed */
+          secSay111("totpMsg111", "Verifying it's you…");
+          if (proof === "totp"){
+            if (!priv.totpSecret) throw totpOffFail113("2FA is marked on but its key is missing, so an authenticator code can't be checked. Turn it off with your password or a recovery code instead — 2FA stays ON until then.");
+            return verifyTotp111(priv.totpSecret, codeRaw).then(function(ok){
+              if (!ok) throw totpOffFail113("That authenticator code doesn't match — 2FA stays ON. Codes change every 30 seconds; use the newest one, or use a recovery code or your password instead.");
+              return "proof-ok";
+            });
+          }
+          if (proof === "recovery")
+            return burnRecovery113(codeRaw, myUid).then(function(){ burnedRecovery = true; return "proof-ok"; });
+          if (proof === "password")
+            return FB.auth.currentUser.reauthenticateWithCredential(
+              window.firebase.auth.EmailAuthProvider.credential(FB.auth.currentUser.email, password)
+            ).then(function(){ return "proof-ok"; });
+          return googleP.then(function(){ return "proof-ok"; }); /* proof === "google" */
+        }).then(function(state){
+          if (state === "already-off") return { alreadyOff: true, verified: true };
+          secSay111("totpMsg111", "Proof accepted — turning 2FA off…");
+          function write113(attempt){
+            return savePrivate98({ totpEnabled: false, totpSecret: "", username: (S.user && S.user.name) || "" })
+              .catch(function(e){
+                var c = (e && e.code) || "";
+                if (attempt < 1 && (c === "unavailable" || c === "deadline-exceeded" || c === "aborted" || c === "internal")){
+                  secSay111("totpMsg111", "Blox is busy — retrying the save once…");
+                  return new Promise(function(r){ setTimeout(r, 1200); }).then(function(){ return write113(attempt + 1); });
+                }
+                throw e;
+              });
+          }
+          return write113(0).then(function(){
+            /* Verify by re-reading before claiming success. */
+            return loadPrivate111(myUid, true).then(function(fresh2){
+              if (fresh2 && (fresh2.totpEnabled || fresh2.totpSecret))
+                throw totpOffFail113("Blox re-checked your account and 2FA still shows ON, so it was NOT turned off." +
+                  (burnedRecovery ? " That recovery code is now used up — retry with your password, an authenticator code, or another recovery code." : " Tap “Turn off 2FA” to retry."));
+              return { alreadyOff: false, verified: !!fresh2 };
+            });
+          });
+        }).then(function(res){
+          finish113();
+          if (!res.verified && privUsed){
+            /* Write landed but the re-read couldn't run (busy/quota) and
+               loadPrivate111 nulled the cache — restore it from what we
+               know, so Settings doesn't claim the status is unknown. */
+            PRIV111 = { uid: myUid, data: Object.assign({}, privUsed, { totpEnabled: false, totpSecret: "" }),
+                        loaded: true, failed: false, loading: null, err: null };
+          }
           mergePriv111({ totpEnabled: false, totpSecret: "" });
           $("totpOffCode111").value = ""; $("totpOffPass111").value = "";
           try { sessionStorage.removeItem(TOTP_UNLOCK_KEY111); } catch(e){}
-          secSay111("totpMsg111", "2FA is off. Blox will no longer ask for a code after you sign in.");
+          if (TOTP111.gateUid === myUid){ var gate = $("totpGate111"); if (gate) gate.hidden = true; TOTP111.gateSecret = ""; }
           renderSecurity111();
+          secSay111("totpMsg111", res.alreadyOff
+            ? "✅ 2FA is already off — signing in won't ask for a code. (Nothing was changed, and a typed recovery code was not used up.)"
+            : res.verified
+              ? "✅ 2FA is off — Blox re-checked your account, and signing in will no longer ask for a code." + (burnedRecovery ? " That recovery code is now used up." : "")
+              : "✅ 2FA is off — the change saved, but Blox couldn't re-check just now (busy or connection). Reopen Settings in a bit to confirm it still says off; signing in should no longer ask for a code." + (burnedRecovery ? " That recovery code is now used up." : ""));
+          toast("2FA is off — signing in will no longer ask for a code.");
         }).catch(function(e){
-          TOTP111.busy = false;
-          if (e && e.code === "blox/password-needed") secSay111("totpMsg111", e.message + " (Google accounts: leave the password blank and verify with the Google popup.)");
-          else if (denied90(e)) secSay111("totpMsg111", rulesMsg111("the 2FA change") + " 2FA stays ON.");
-          else secSay111("totpMsg111", authErrText(e) + " 2FA stays ON.");
+          finish113();
+          if (burnedRecovery) $("totpOffCode111").value = ""; /* never resubmit a burned code */
+          renderSecurity111();
+          secSay111("totpMsg111", (e && e.bloxMsg113) ? e.bloxMsg113 : totpOffErr113(e, burnedRecovery));
         });
+      }
+      $("btnTotpDisable111").addEventListener("click", function(){
+        if (!S.user || S.user.guest || TOTP111.busy) return;
+        if (maintLock85()){ secSay111("totpMsg111", "Blox is under maintenance right now — try again in a bit."); return; }
+        if (!FB.ok || !FB.auth.currentUser){ secSay111("totpMsg111", "Online accounts couldn't load — check your connection and refresh, then try turning 2FA off again. 2FA stays ON."); return; }
+        var myUid = S.user.uid;
+        var codeRaw = ($("totpOffCode111").value || "").trim();
+        var password = $("totpOffPass111").value || "";
+        var providers = (FB.auth.currentUser.providerData || []).map(function(p){ return p.providerId; });
+        var hasPassword = providers.indexOf("password") >= 0;
+        var hasGoogle = providers.indexOf("google.com") >= 0;
+        /* ANY ONE proof — a typed code wins, then password, then (Google
+           accounts, both boxes blank) a fresh Google sign-in popup. Never
+           code+password both. A password typed on a Google-only account
+           is explained, not sent to a doomed credential check; a password
+           on an account that has one works even if Google is also linked
+           (reauth111 used to force the popup for those accounts). */
+        var proof = "";
+        if (/^\d{6}$/.test(codeRaw.replace(/\s/g, ""))) proof = "totp";
+        else if (codeRaw && validCode90(normalizeCode90(codeRaw))) proof = "recovery";
+        else if (codeRaw){ secSay111("totpMsg111", "That code doesn't look like a 6-digit authenticator code or a recovery code (XXXXX-XXXXX) — fix it, or clear the code box and use your password instead. 2FA stays ON."); return; }
+        else if (password){
+          if (!hasPassword){ secSay111("totpMsg111", "This account signs in with Google and has no Blox password, so a password can't turn 2FA off. Use an authenticator code or a recovery code above — or clear the password box and tap “Turn off 2FA” to verify with a fresh Google sign-in popup. 2FA stays ON."); return; }
+          proof = "password";
+        }
+        else if (hasGoogle) proof = "google";
+        else { secSay111("totpMsg111", "Prove it's you with ONE of these: a 6-digit authenticator code, a recovery code (XXXXX-XXXXX), or your account password. You don't need more than one. 2FA stays ON until then."); return; }
+        confirmAction("Turn off 2FA?",
+          "After this, signing in will no longer ask for an authenticator code — your " +
+            ((hasGoogle && !hasPassword) ? "Google sign-in" : "password") +
+            " alone will let you in. You can turn 2FA back on any time in Settings → Security." +
+            (proof === "recovery" ? " The recovery code you typed will be used up." : ""),
+          "Turn off 2FA", function(){ doTotpDisable113(proof, codeRaw, password, myUid); });
       });
     })();
     /* ---- sign-in gate ---- */
