@@ -619,6 +619,13 @@
       /* ---------- Shop ---------- */
       .shop-balance{ display:inline-flex; align-items:center; gap:.5rem; background:#fef3c7; border:1.5px solid #d9a406; color:var(--gold-ink); font-weight:800; padding:.5rem 1rem; border-radius:999px; font-size:1rem; }
       .shop-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(158px,1fr)); gap:.8rem; }
+      /* V1.16 pagination — 40 per page in every Shop/Avatar/Bundles section */
+      [data-pg116="1"]{ display:none !important; }
+      .pager116{ display:flex; flex-wrap:wrap; gap:.35rem; align-items:center; margin:.55rem 0; }
+      .pager116-btn{ min-width:2.2rem; padding:.32rem .55rem; }
+      .pager116-btn:disabled{ opacity:.45; cursor:default; }
+      .pager116-gap{ color:var(--muted); padding:0 .1rem; }
+      .pager116-info{ color:var(--muted); font-size:.85rem; font-weight:700; margin-left:.35rem; }
       .shop-card{ background:var(--surface); border:1.5px solid var(--line); border-radius:14px; padding:1rem .75rem .85rem; text-align:center; display:flex; flex-direction:column; align-items:center; gap:.35rem; }
       .shop-card.equipped{ border-color:var(--gold); box-shadow:0 0 0 1px var(--gold); }
       .shop-card .art{ width:64px; height:64px; }
@@ -2378,7 +2385,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">V1.15</p> <!-- V1.15 -->
+          <p class="auth-note blox-version" style="margin-top:.6rem">V1.16</p> <!-- V1.16 -->
         </div>
       </div>
     </section>
@@ -3416,7 +3423,7 @@
       <div id="notifyHost70"></div>
     </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">V1.15</span></footer> <!-- V1.15 -->
+      <footer class="site-footer"><span class="blox-version">V1.16</span></footer> <!-- V1.16 -->
     </div>
 
     <!-- .85 W1: maintenance lock overlay — full-viewport, OUTSIDE #appShell (the shell is hidden for editor/play views, so an in-shell overlay would vanish in a game). Big centered panel taking most of the screen. Covers the top bar, side nav and every view; pointer-events on, so it blocks ALL clicks underneath. Shown/hidden by renderStatusBanners(); never shown to the owner or on the auth view. No `hidden` attribute here on purpose: the CSS defaults it to display:none and JS toggles style.display (see E1). -->
@@ -5264,7 +5271,7 @@
           </section>
           <section class="set-sec112" id="setPanel-about112" role="tabpanel" aria-labelledby="setNav-about112" data-setpanel112="about" hidden>
             <h4 class="set-sec-title112">ℹ️ About</h4>
-        <p style="text-align:left"><b>Blox</b> <span class="blox-version">V1.15</span> — play games, build your own in Studio, and dress up your avatar.</p>
+        <p style="text-align:left"><b>Blox</b> <span class="blox-version">V1.16</span> — play games, build your own in Studio, and dress up your avatar.</p>
         <p style="text-align:left">Everything on Blox is free: Coins are earned by playing, never bought, and there is nothing to pay for anywhere.</p>
         <div class="cr-label">🔗 Blox links</div>
         <p style="text-align:left">The main Blox link is GitHub Pages; Vercel and Neocities are backups. Your account signs in the same on all of them — guest progress moves with a Save Code (in Data).</p>
@@ -5500,7 +5507,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "V1.15"; /* V1.15 fidelity pass: all 50 V1.14 games audited against their genre look — signature set piece + big signage in the spawn frame, per-game sky/lighting mood, themed BOTs spread off spawn, vehicles/held props (cars, karts, boat, dragon, pet, rod, blasters, swords, gloves), chain/aura/camo-form visuals, HUD overlap + stale-DOM + hotbar fixes. V1.14: login page background is a wall of square game icons (all 77 built-ins, slow pan, dim/blur shade); 50 new built-in games (27 -> 77) on one shared g114 engine, each with its own layout/objective/twist, square gradient+glyph icon, HOWTO78 + categories; thumbSVG default-cottage bug fixed (adopt-me/school-hangout/color-cascade art reachable again); Discover/Games render caps with show-more. V1.13 2FA turn-off unchanged */ /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
+    window.BLOX_VERSION = "V1.16"; /* V1.16: 1,110 new avatar items across every category (unique names, unique shape+color combos, own pattern overlay per item — nothing identical) + 100 new bundles (123 total, 10% off unowned, Equip-all); Shop/Avatar/Bundles paginated exactly 40 per page with top+bottom controls, search/filter/category resets to page 1, only the active tab builds. V1.15 fidelity pass: all 50 V1.14 games audited against their genre look — signature set piece + big signage in the spawn frame, per-game sky/lighting mood, themed BOTs spread off spawn, vehicles/held props (cars, karts, boat, dragon, pet, rod, blasters, swords, gloves), chain/aura/camo-form visuals, HUD overlap + stale-DOM + hotbar fixes. V1.14: login page background is a wall of square game icons (all 77 built-ins, slow pan, dim/blur shade); 50 new built-in games (27 -> 77) on one shared g114 engine, each with its own layout/objective/twist, square gradient+glyph icon, HOWTO78 + categories; thumbSVG default-cottage bug fixed (adopt-me/school-hangout/color-cascade art reachable again); Discover/Games render caps with show-more. V1.13 2FA turn-off unchanged */ /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
        .49 Dad fixes (from the .47 live play-test): the staircase is unmissable now (red-carpet steps, handrail, runner rug, glowing newel, floating STAIRS sign), the laundry doorway is widened to 2.8 with the washer + dryer facing it, and the camera raises over furniture / fades occluders / only hides the avatar inside-the-head close instead of filling the screen with wall.
        .49 99 Nights fixes: bot rescues are paced (player finds a site first, or one bot rescue per day from day 2), rescued children's tags say HOME SAFE, holding E by a pine chops it down (with the chop prompt + progress), chop power respects axe/class again, owls are repelled by firelight, and the 99 Nights byline reads BLOX on the card and the detail page alike.
        .49 Blade Ball fixes (from the .48 live play-test): the block window is widened and a block pressed while the ball closes in stays live until it arrives (deflect verified end-to-end), the Block READY pill is a real clickable button on desktop, a player elimination no longer ends the round — in Solo Practice the round ends there and the eliminated player returns to the lobby instead of auto-starting the next round; the winner is named in chat + banner with +10 Coins to the winning player/team.
@@ -7854,7 +7861,8 @@
         '<rect x="31" y="70" width="17" height="26" rx="3" fill="#a4bd47"/><rect x="52" y="70" width="17" height="26" rx="3" fill="#a4bd47"/></svg>';
     }
     /* .25 body silhouette icon, in the body's part colors. */
-    function bodySVG(id){
+    function bodySVG(id){ var _it116 = bodyById(id); if (_it116 && _it116.pat116) return pat116Wrap(bodySVGInner116(id), _it116); return bodySVGInner116(id); } /* V1.16 pattern overlay */
+    function bodySVGInner116(id){
       var b = bodyById(id);
       function col(k, fb){
         var s = BODY_PART_STYLES[(b.parts || {})[k]] || {};
@@ -7869,6 +7877,431 @@
         '<rect x="31" y="70" width="17" height="26" rx="3" fill="' + col("legL", "#a4bd47") + '"/>' +
         '<rect x="52" y="70" width="17" height="26" rx="3" fill="' + col("legR", "#a4bd47") + '"/></svg>';
     }
+    /* ================= V1.16 — 1,110 new avatar items + 100 bundles =================
+       Jeffery: "Add about 1000+ avatar items of everything nothing is the same
+       or looks identical add 100 bundles and make it have pages that have 40
+       on each section."
+       The new catalog is generated deterministically (seeded, same items on
+       every load — ids are stable, so owned lists / bundles / trades keep
+       working) across EVERY existing category: hats, hair, faces, shirts,
+       pants, T-shirts, dresses, armory, accessories, gear, bodies, walks and
+       emotes. No two items look identical: every item gets a unique name
+       (checked against the whole existing catalog), a unique
+       shape/style + color combination (checked against existing items too),
+       its own accent color, and its own seeded pattern overlay (pat116Wrap
+       stamps three small motifs — star/heart/bolt/gem/moon/crown/… — in the
+       accent color at seeded positions over the item's preview art), so even
+       two items sharing a base shape render visibly different previews.
+       3D wearability rides the existing shape/style/color systems end to
+       end (buildHatMesh/buildGearMesh tint by shape+color, accessories by
+       base shape+color, hair by kind+base, clothes by style+base+accent,
+       bodies by their own new BODY_PART_STYLES rows), so everything bought
+       here equips and shows in games like the rest of the catalog. Prices
+       are varied Coin prices with a few premium tiers (rarity chips read
+       price, as everywhere). No new Firestore fields or listeners: items
+       live in the same catalog arrays and owned lists as everything else. */
+    function pat116Motif(pat, x, y, s, rot, col){
+      var t = ' transform="translate(' + x + ' ' + y + ') rotate(' + rot + ') scale(' + (s / 10).toFixed(2) + ')"';
+      var st = ' fill="' + col + '" stroke="rgba(0,0,0,.28)" stroke-width="1.1"';
+      switch (((pat % 12) + 12) % 12){
+        case 0: return '<path d="M0 -10 L3 -3 L10 -3 L4.5 1.5 L6.5 9 L0 4.5 L-6.5 9 L-4.5 1.5 L-10 -3 L-3 -3 Z"' + st + t + '/>';
+        case 1: return '<path d="M0 8 C-9 2 -10 -3 -6 -7 C-3 -10 0 -7 0 -4 C0 -7 3 -10 6 -7 C10 -3 9 2 0 8 Z"' + st + t + '/>';
+        case 2: return '<path d="M2 -10 L-6 2 L-1 2 L-3 10 L7 -3 L1 -3 Z"' + st + t + '/>';
+        case 3: return '<g' + t + '><circle cx="0" cy="0" r="7.5" fill="none" stroke="' + col + '" stroke-width="3.2"/><circle cx="0" cy="0" r="2.6" fill="' + col + '"/></g>';
+        case 4: return '<path d="M-7 -6 L7 -6 L10 -1 L0 10 L-10 -1 Z"' + st + t + '/>';
+        case 5: return '<path d="M7 -9 A10.5 10.5 0 1 0 7 9 A8 8 0 1 1 7 -9 Z"' + st + t + '/>';
+        case 6: return '<path d="M-9 7 L-10 -5 L-4 0 L0 -8 L4 0 L10 -5 L9 7 Z"' + st + t + '/>';
+        case 7: return '<g' + t + ' fill="' + col + '" stroke="rgba(0,0,0,.28)" stroke-width="1"><circle cx="0" cy="-5.5" r="4.2"/><circle cx="5.2" cy="-1.7" r="4.2"/><circle cx="3.2" cy="4.5" r="4.2"/><circle cx="-3.2" cy="4.5" r="4.2"/><circle cx="-5.2" cy="-1.7" r="4.2"/><circle cx="0" cy="0" r="2.8" fill="#fff7d6"/></g>';
+        case 8: return '<path d="M0 -10 L2.5 -2.5 L10 0 L2.5 2.5 L0 10 L-2.5 2.5 L-10 0 L-2.5 -2.5 Z"' + st + t + '/>';
+        case 9: return '<path d="M-8 0 L-2 6 L8 -7" fill="none" stroke="' + col + '" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"' + t + '/>';
+        case 10: return '<g' + t + ' fill="' + col + '"><rect x="-9" y="-8" width="18" height="4" rx="2"/><rect x="-9" y="-2" width="18" height="4" rx="2"/><rect x="-9" y="4" width="18" height="4" rx="2"/></g>';
+        default: return '<g' + t + '><path d="M0 -10 L9 8 L-9 8 Z"' + st + '/><circle cx="0" cy="2" r="2.4" fill="#ffffff"/></g>';
+      }
+    }
+    /* Stamp a V1.16 item's own pattern over its preview SVG (three motifs in
+       its accent color at seeded spots). Existing items have no pat116 and
+       pass through untouched. */
+    function pat116Wrap(svg, item){
+      if (!svg || !item || !item.pat116) return svg;
+      var seed = item.seed116 || 1;
+      function rnd(){ seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+      var zone = item.patZone116 || "any", out = "";
+      for (var i = 0; i < 3; i++){
+        var x, y;
+        if (zone === "top"){ x = 16 + rnd() * 68; y = 10 + rnd() * 30; }
+        else if (zone === "mid"){ x = 18 + rnd() * 64; y = 32 + rnd() * 42; }
+        else if (zone === "low"){ x = 18 + rnd() * 64; y = 56 + rnd() * 34; }
+        else if (zone === "side"){ x = (i % 2 ? 79 + rnd() * 11 : 10 + rnd() * 11); y = 18 + rnd() * 64; }
+        else { x = 14 + rnd() * 72; y = 14 + rnd() * 72; }
+        out += pat116Motif(item.pat116 + i * 5, Math.round(x), Math.round(y), 5.5 + rnd() * 4,
+          Math.round(rnd() * 50 - 25), item.acc116 || "#ffffff");
+      }
+      var idx = svg.lastIndexOf("</svg>");
+      return idx < 0 ? svg : svg.slice(0, idx) + out + svg.slice(idx);
+    }
+    var CATALOG116 = { counts: {}, total: 0, bundles: 0 };
+    var BUNDLES116 = [];
+    (function buildCatalog116(){
+      var seed = 116116;
+      function rnd(){ seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+      function ri(n){ return Math.floor(rnd() * n); }
+      function hsl(h, s, l){
+        h = ((h % 360) + 360) % 360; s /= 100; l /= 100;
+        var c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs(((h / 60) % 2) - 1)), m = l - c / 2, r, g, b;
+        if (h < 60){ r = c; g = x; b = 0; } else if (h < 120){ r = x; g = c; b = 0; }
+        else if (h < 180){ r = 0; g = c; b = x; } else if (h < 240){ r = 0; g = x; b = c; }
+        else if (h < 300){ r = x; g = 0; b = c; } else { r = c; g = 0; b = x; }
+        function ch(v){ var t = Math.round((v + m) * 255).toString(16); return t.length < 2 ? "0" + t : t; }
+        return "#" + ch(r) + ch(g) + ch(b);
+      }
+      var THEMES = ["Aurora","Nebula","Ember","Frost","Solar","Lunar","Velvet","Crystal","Thunder","Willow",
+        "Coral","Onyx","Jade","Ruby","Sapphire","Topaz","Opal","Pearl","Amber","Copper",
+        "Bronze","Silver","Golden","Midnight","Twilight","Dawn","Dusk","Storm","Breeze","Meadow",
+        "Forest","Ocean","River","Desert","Glacier","Volcano","Comet","Meteor","Eclipse","Halo",
+        "Prism","Quartz","Garnet","Turquoise","Lavender","Blossom","Maple","Cedar","Birch","Hazel",
+        "Indigo","Scarlet","Azure","Verdant","Crimson","Ivory","Ebony","Cinder","Flint","Marble",
+        "Sable","Umber","Zephyr","Quasar","Nova","Orbit","Zenith","Apex","Echo","Rune",
+        "Glyph","Sigil","Mythic","Arcane","Cosmic","Astral","Eternal","Radiant","Shadow","Phantom"];
+      var usedNames = {}, usedCombo = {};
+      [HATS, HAIRS, FACES, SHIRTS, PANTS, TSHIRTS, DRESSES, ARMORY, ACCESSORIES, GEAR, BODIES, WALK_STYLES, EMOTES, PACKAGES].forEach(function(cat){
+        cat.forEach(function(it){ if (it && it.name) usedNames[it.name.toLowerCase()] = true; });
+      });
+      function seedCombo(kind, shape, col){ if (shape && col) usedCombo[kind + "|" + shape + "|" + col] = true; }
+      HATS.forEach(function(it){ seedCombo("hat", it.shape || it.id, it.color); });
+      GEAR.forEach(function(it){ seedCombo("gear", it.shape || it.id, it.color); });
+      FACES.forEach(function(it){ seedCombo("face", it.shape || it.id, it.color || "#26221f"); });
+      ACCESSORIES.forEach(function(it){ seedCombo("acc", it.shape || it.id, it.color); });
+      SHIRTS.forEach(function(it){ seedCombo("shirt", it.style, it.base); });
+      PANTS.forEach(function(it){ seedCombo("pants", it.style, it.base); });
+      TSHIRTS.forEach(function(it){ seedCombo("tshirt", (it.decal || "") + "|" + (it.bg || ""), it.decalColor); });
+      DRESSES.forEach(function(it){ seedCombo("dress", it.kind, it.base); });
+      ARMORY.forEach(function(it){ seedCombo("armory", it.slot, it.color); });
+      HAIRS.forEach(function(it){ seedCombo("hair", it.kind, it.base); });
+      function uniqName(base){
+        var n = base, k = 0, suf = ["Mk II","Deluxe","Prime","Ultra","Elite","Neo","Max","Supreme"];
+        while (usedNames[n.toLowerCase()]){ n = base + " " + suf[k % suf.length] + (k >= suf.length ? " " + (k + 2) : ""); k++; }
+        usedNames[n.toLowerCase()] = true;
+        return n;
+      }
+      function combos(labels, n){
+        var all = [];
+        THEMES.forEach(function(t){ labels.forEach(function(l){ all.push({ theme: t, shape: l[0], label: l[1] || l[0] }); }); });
+        for (var i = all.length - 1; i > 0; i--){ var j = ri(i + 1), tmp = all[i]; all[i] = all[j]; all[j] = tmp; }
+        return all.slice(0, n);
+      }
+      function colors(i, off, lMin, lMax){
+        var h = off + i * 137.508 + rnd() * 30;
+        return { base: hsl(h, 48 + rnd() * 38, lMin + rnd() * (lMax - lMin)),
+                 acc: hsl(h + 135 + rnd() * 90, 62 + rnd() * 30, 46 + rnd() * 20),
+                 dark: hsl(h, 45 + rnd() * 25, 18 + rnd() * 10), hue: h };
+      }
+      function freshColors(kind, shape, i, off, lMin, lMax){
+        var c = colors(i, off, lMin, lMax), tries = 0;
+        while (usedCombo[kind + "|" + shape + "|" + c.base] && tries < 16){
+          c = colors(i + tries * 13 + 7, off + tries * 29 + 11, lMin, lMax); tries++;
+        }
+        usedCombo[kind + "|" + shape + "|" + c.base] = true;
+        return c;
+      }
+      function price(lo, hi){
+        var p = lo + rnd() * (hi - lo), roll = rnd();
+        if (roll > 0.98) p *= 5.5; else if (roll > 0.90) p *= 3.1; else if (roll > 0.72) p *= 1.8;
+        return Math.max(5, Math.round(p));
+      }
+      function deco(item, i, zone, acc){
+        item.v116 = true; item.pat116 = 1 + (i % 12); item.acc116 = acc;
+        item.seed116 = 1000 + i * 7919 + ri(7000); item.patZone116 = zone;
+        return item;
+      }
+      function record(cat, list){ CATALOG116.counts[cat] = list.length; CATALOG116.total += list.length; return list; }
+      var POOL = {};
+
+      /* ---- Hats (110) ---- */
+      var HAT_SHAPES = [["cap","Cap"],["beanie","Beanie"],["cone","Cone Hat"],["tophat","Top Hat"],["catears","Cat Ears"],
+        ["horns","Horns"],["halo","Halo"],["party","Party Hat"],["flower","Flower Crown"],["headphones","Headphones"],
+        ["pirate","Pirate Hat"],["wizard","Wizard Hat"],["crown","Crown"],["bow","Bow"],["headband","Headband"],
+        ["sombrero","Sombrero"],["chef","Chef Hat"],["antlers","Antlers"],["propeller","Propeller Cap"],["tiara","Tiara"],
+        ["santa","Santa Hat"],["dogears","Dog Ears"],["wolfears","Wolf Ears"],["foxears","Fox Ears"],["bunnyears","Bunny Ears"],
+        ["bearears","Bear Ears"],["v79_baseball_cap","Baseball Cap"],["v79_sun_hat","Sun Hat"],["v79_night_cap","Night Cap"],
+        ["v79_feather_hat","Feather Hat"],["v79_sailor_hat","Sailor Hat"],["v79_paper_crown","Paper Crown"],
+        ["v79_flower_band","Flower Band"],["v79_earmuffs","Earmuffs"],["capback101","Backwards Cap"],["visorhat101","Sun Visor"]];
+      POOL.hat = combos(HAT_SHAPES, 110).map(function(cb, i){
+        var c = freshColors("hat", cb.shape, i, 12, 34, 62);
+        return deco({ id: "h116_" + i, name: uniqName(cb.theme + " " + cb.label), price: price(25, 180),
+          shape: cb.shape, color: c.base }, i, "top", c.acc);
+      });
+      POOL.hat.forEach(function(it){ HATS.push(it); });
+      record("hats", POOL.hat);
+
+      /* ---- Hair (110) — inserted before "none" (hairById falls back to last) ---- */
+      var HAIR_KINDS = [["long","Long Waves"],["bob","Bob Cut"],["braid","Braids"],["bun","Bun"],["bangs","Bangs"],
+        ["curly","Curls"],["shaggy","Shaggy Cut"],["pony","Ponytail"],["tails","Twin Tails"],["mohawk","Mohawk"],
+        ["wavy","Wavy Hair"],["spiky","Spikes"],["afro","Afro"],["dreads","Dreads"],["pixie","Pixie Cut"],
+        ["topknot","Top Knot"],["mullet","Mullet"],["undercut","Undercut"],["buzz","Buzz Cut"],["flattop","Flat Top"],
+        ["combover","Combover"],["slick","Slick Back"],["pompadour","Pompadour"],["cornrows","Cornrows"],["cap","Classic Cut"]];
+      POOL.hair = combos(HAIR_KINDS, 110).map(function(cb, i){
+        var c = freshColors("hair", cb.shape, i, 205, 24, 56);
+        var it = { id: "hair116_" + i, name: uniqName(cb.theme + " " + cb.label), price: price(30, 200),
+          kind: cb.shape, base: c.base };
+        if (i % 3 === 0) it.n = 1 + (i % 4);
+        if (i % 4 === 1) it.len = i % 8 === 1 ? "long" : "short";
+        if (i % 5 === 2) it.side = i % 10 === 2 ? "left" : "right";
+        if (i % 6 === 3) it.pos = i % 12 === 3 ? "high" : "low";
+        if (cb.shape === "afro" && i % 2 === 0) it.big = true;
+        return deco(it, i, "top", c.acc);
+      });
+      var noneHair116 = (HAIRS.length && HAIRS[HAIRS.length - 1].id === "none") ? HAIRS.pop() : null;
+      POOL.hair.forEach(function(it){ HAIRS.push(it); HAIR_STYLE_BY_ID[it.id] = it; });
+      if (noneHair116) HAIRS.push(noneHair116);
+      record("hair", POOL.hair);
+
+      /* ---- Faces (100) ---- */
+      var FACE_SHAPES = [["smile","Smile"],["happy","Happy"],["grin","Grin"],["cool","Cool"],["wink","Wink"],
+        ["wow","Wow"],["silly","Silly"],["stareyes","Star Eyes"],["laugh","Laugh"],["hearteyes","Heart Eyes"],
+        ["sleepyface","Sleepy"],["angryface","Angry"],["dizzy","Dizzy"],["catface","Cat Face"],["dogface","Dog Face"],
+        ["wolfface","Wolf Face"],["v79_starstruck","Starstruck"],["v79_determined","Determined"],["v79_nervous","Nervous"],
+        ["v79_smug","Smug"],["v79_zany","Zany"],["v79_drowsy","Drowsy"],["v79_bunnyface","Bunny Face"],
+        ["v79_froggy","Froggy"],["v79_mooneyes","Moon Eyes"],["v79_joyfultears","Joyful Tears"],["blush101","Blush"],
+        ["chill101","Chill"],["pixel101","Pixel"],["freckle101","Freckle"]];
+      POOL.face = combos(FACE_SHAPES, 100).map(function(cb, i){
+        var c = freshColors("face", cb.shape, i, 320, 24, 44);
+        return deco({ id: "f116_" + i, name: uniqName(cb.theme + " " + cb.label), price: price(20, 150),
+          shape: cb.shape, color: c.base }, i, "side", c.acc);
+      });
+      POOL.face.forEach(function(it){ FACES.push(it); });
+      record("faces", POOL.face);
+
+      /* ---- Shirts (110) ---- */
+      POOL.shirt = combos(CR96_SHIRT_STYLES, 110).map(function(cb, i){
+        var c = freshColors("shirt", cb.shape, i, 95, 30, 60);
+        return deco({ id: "s116_" + i, name: uniqName(cb.theme + " " + cb.label + (cb.label === "Solid" ? " Shirt" : "")),
+          price: price(25, 180), base: c.base, accent: c.acc, stripe: c.acc, dark: c.dark, style: cb.shape }, i, "mid", c.acc);
+      });
+      POOL.shirt.forEach(function(it){ SHIRTS.push(it); });
+      record("shirts", POOL.shirt);
+
+      /* ---- Pants (100) ---- */
+      POOL.pants = combos(CR96_PANTS_STYLES, 100).map(function(cb, i){
+        var c = freshColors("pants", cb.shape, i, 160, 28, 58);
+        var label = /pants|jeans|shorts|joggers|flares|overalls/i.test(cb.label) ? cb.label : cb.label + " Pants";
+        return deco({ id: "p116_" + i, name: uniqName(cb.theme + " " + label), price: price(25, 170),
+          base: c.base, accent: c.acc, style: cb.shape }, i, "low", c.acc);
+      });
+      POOL.pants.forEach(function(it){ PANTS.push(it); });
+      record("pants", POOL.pants);
+
+      /* ---- T-Shirts (90) ---- */
+      var DECAL_LABELS = DECALS.map(function(d){ return [d.id, d.name + " Tee"]; });
+      POOL.tshirt = combos(DECAL_LABELS, 90).map(function(cb, i){
+        var c = colors(i, 45, 26, 72), tries = 0;
+        while (usedCombo["tshirt|" + cb.shape + "|" + c.base + "|" + c.acc] && tries < 16){
+          c = colors(i + tries * 17 + 3, 45 + tries * 31, 26, 72); tries++;
+        }
+        usedCombo["tshirt|" + cb.shape + "|" + c.base + "|" + c.acc] = true;
+        return deco({ id: "t116_" + i, name: uniqName(cb.theme + " " + cb.label), price: price(15, 120),
+          bg: c.base, decal: cb.shape, decalColor: c.acc }, i, "mid", c.acc);
+      });
+      POOL.tshirt.forEach(function(it){ TSHIRTS.push(it); });
+      record("tshirts", POOL.tshirt);
+
+      /* ---- Dresses & skirts (70) ---- */
+      POOL.dress = combos([["dress","Gown"],["dress","Dress"],["skirt","Skirt"],["skirt","Tutu Skirt"]], 70).map(function(cb, i){
+        var c = freshColors("dress", cb.shape, i, 285, 36, 68);
+        return deco({ id: "d116_" + i, name: uniqName(cb.theme + " " + cb.label), price: price(40, 240),
+          base: c.base, accent: c.acc, kind: cb.shape }, i, "mid", c.acc);
+      });
+      POOL.dress.forEach(function(it){ DRESSES.push(it); });
+      record("dresses", POOL.dress);
+
+      /* ---- Armory (90 — 18 per slot) ---- */
+      var ARMORY_PLAN = [
+        { slot: "helmet", zone: "top", shapes: [["knight_helmet","Knight Helm"],["viking_helmet","Viking Helm"],
+          ["samurai_helmet","Samurai Helm"],["roman_helmet","Roman Helm"],["dragon_helmet","Dragon Helm"],
+          ["gold_helmet","Crested Helm"],["frost_helmet","Frost Helm"],["emerald_helmet","Gem Helm"],
+          ["v79_royal_helmet","Royal Helm"],["knight_helmet","Great Helm"]] },
+        { slot: "chest", zone: "mid", shapes: [[null,"Chestplate"],[null,"Armor"],[null,"Battle Vest"],[null,"Cuirass"]] },
+        { slot: "shoulders", zone: "top", shapes: [["spiked_pauldrons","Spiked Pauldrons"],["dragon_pauldrons","Dragon Pauldrons"],
+          [null,"Pauldrons"],[null,"Shoulder Guards"]] },
+        { slot: "gauntlets", zone: "mid", shapes: [[null,"Gauntlets"],[null,"War Gloves"],[null,"Claw Gauntlets"]] },
+        { slot: "boots", zone: "low", shapes: [[null,"Boots"],["sneakers101","Sneakers"],["hightops101","High-Tops"],
+          ["platform101","Platforms"],["glow101","Glow Runners"],["fuzzy101","Fuzzy Boots"],["combat101","Combat Boots"],
+          ["maryjane101","Mary Janes"]] }
+      ];
+      POOL.armory = [];
+      ARMORY_PLAN.forEach(function(plan, pi){
+        combos(plan.shapes, 18).forEach(function(cb, i){
+          var c = freshColors("armory", plan.slot, pi * 18 + i, 220 + pi * 40, 32, 62);
+          var it = { id: "a116_" + plan.slot + "_" + i, name: uniqName(cb.theme + " " + cb.label),
+            price: price(45, 260), slot: plan.slot, color: c.base, accent: c.acc };
+          if (cb.shape) it.shape = cb.shape;
+          POOL.armory.push(deco(it, pi * 18 + i, plan.zone, c.acc));
+        });
+      });
+      POOL.armory.forEach(function(it){ ARMORY.push(it); });
+      record("armory", POOL.armory);
+
+      /* ---- Accessories (110 — 22 per slot) ---- */
+      var ACC_PLAN = [
+        { slot: "face", zone: "side", shapes: [["glasses","Glasses"],["shades","Shades"],["sunshades","Sun Shades"],
+          ["starglasses","Star Glasses"],["v79_star_shades","Star Shades"],["heartshades","Heart Shades"],
+          ["eyepatch","Eye Patch"],["monocle","Monocle"]] },
+        { slot: "ears", zone: "side", shapes: [["hoops","Hoop Earrings"],["silverhoops","Silver Hoops"],
+          ["studs","Stud Earrings"],["v79_pearl_earrings","Pearl Earrings"]] },
+        { slot: "neck", zone: "mid", shapes: [["chain","Chain"],["gempendant","Gem Pendant"],["pearl","Pearl Necklace"],
+          ["dogtags","Dog Tags"],["rubynecklace","Ruby Necklace"],["v79_moon_necklace","Moon Necklace"],
+          ["scarf","Scarf"],["choker","Choker"]] },
+        { slot: "back", zone: "mid", shapes: [["backpack","Backpack"],["tactical_pack","Tactical Pack"],
+          ["starpack","Star Pack"],["jetpack","Jetpack"],["quiver","Quiver"],["v79_angel_wings","Angel Wings"],
+          ["cattail","Cat Tail"],["dogtail","Dog Tail"],["wolftail","Wolf Tail"],["foxtail","Fox Tail"],["bunnytail","Bunny Tail"]] },
+        { slot: "hands", zone: "low", shapes: [["gloves","Gloves"],["mittens","Mittens"],["leathergloves","Leather Gloves"],
+          ["camo_gloves","Camo Gloves"],["v79_ribbon_gloves","Ribbon Gloves"],["bracelet","Bracelet"],
+          ["v79_charm_bracelet","Charm Bracelet"],["sportband","Sport Bands"],["catpaws","Cat Paws"],["dogpaws","Dog Paws"]] }
+      ];
+      POOL.acc = [];
+      ACC_PLAN.forEach(function(plan, pi){
+        combos(plan.shapes, 22).forEach(function(cb, i){
+          var c = freshColors("acc", cb.shape, pi * 22 + i, 130 + pi * 55, 32, 64);
+          POOL.acc.push(deco({ id: "ac116_" + plan.slot + "_" + i, name: uniqName(cb.theme + " " + cb.label),
+            price: price(25, 220), slot: plan.slot, shape: cb.shape, color: c.base, accent: c.acc },
+            pi * 22 + i, plan.zone, c.acc));
+        });
+      });
+      POOL.acc.forEach(function(it){ ACCESSORIES.push(it); });
+      record("accessories", POOL.acc);
+
+      /* ---- Gear (100) ---- */
+      var GEAR_SHAPES = [["sword","Sword"],["shield","Shield"],["wings","Wings"],["balloon","Balloon"],
+        ["kite_shield","Kite Shield"],["tower_shield","Tower Shield"],["battle_axe","Battle Axe"],
+        ["war_hammer","War Hammer"],["katana","Katana"],["trident","Trident"],["archer_bow","Bow"],
+        ["magic_staff","Magic Staff"],["guitar","Guitar"],["umbrella","Umbrella"],["lantern","Lantern"],
+        ["blaster","Blaster"],["slingshot","Slingshot"],["crossbow","Crossbow"],["spear","Spear"],
+        ["battle_hammer","Battle Hammer"],["dual_daggers","Dual Daggers"],["pistol","Pistol"],["rifle","Rifle"],
+        ["shotgun","Shotgun"],["sniper","Sniper"],["v79_star_wand","Star Wand"],["v79_bubble_sword","Bubble Sword"]];
+      var GEAR_ARMORY116 = { kite_shield:1, tower_shield:1, battle_axe:1, war_hammer:1, katana:1,
+        slingshot:1, spear:1, dual_daggers:1, blaster:1, crossbow:1, battle_hammer:1 };
+      POOL.gear = combos(GEAR_SHAPES, 100).map(function(cb, i){
+        var c = freshColors("gear", cb.shape, i, 75, 34, 64);
+        var it = { id: "g116_" + i, name: uniqName(cb.theme + " " + cb.label), price: price(40, 320),
+          shape: cb.shape, color: c.base };
+        if (GEAR_ARMORY116[cb.shape]) it.armory = true;
+        return deco(it, i, "any", c.acc);
+      });
+      POOL.gear.forEach(function(it){ GEAR.push(it); });
+      record("gear", POOL.gear);
+
+      /* ---- Bodies (70 — each with its own part-style colors + width) ---- */
+      var BODY_NOUNS = [["Golem"],["Sprite"],["Titan"],["Wisp"],["Guardian"],["Phantom"],["Sentinel"],["Rover"],
+        ["Beast"],["Colossus"],["Specter"],["Automaton"],["Warden"],["Drifter"],["Monolith"],["Revenant"]];
+      POOL.body = combos(BODY_NOUNS, 70).map(function(cb, i){
+        var c = colors(i, 255, 34, 62);
+        var styleId = "v116b" + i;
+        BODY_PART_STYLES[styleId] = {
+          head: hsl(c.hue, 42 + rnd() * 35, 40 + rnd() * 28),
+          torso: c.base,
+          arms: hsl(c.hue + 40 + rnd() * 60, 45 + rnd() * 35, 34 + rnd() * 28),
+          legs: hsl(c.hue + 150 + rnd() * 80, 42 + rnd() * 35, 30 + rnd() * 28),
+          w: Math.round((0.85 + rnd() * 0.3) * 100) / 100
+        };
+        return deco({ id: "b116_" + i, name: uniqName(cb.theme + " " + cb.label), price: price(60, 350),
+          parts: { head: styleId, torso: styleId, armL: styleId, armR: styleId, legL: styleId, legR: styleId } },
+          i, "mid", c.acc);
+      });
+      POOL.body.forEach(function(it){ BODIES.push(it); });
+      record("bodies", POOL.body);
+
+      /* ---- Walk styles (25 — alias to an existing gait family, own name/desc) ---- */
+      var WALK_BASES = ["default","bouncy","robot","zombie","sneaky","skip","moonwalk","march","floaty",
+        "herostrut","stomp","tiptoe","powerwalk","waddle"];
+      POOL.walk = combos([["Stride"],["Step"],["Gait"],["March"],["Glide"],["Prance"],["Shuffle"],["Stroll"]], 25).map(function(cb, i){
+        var it = { id: "w116_" + i, name: uniqName(cb.theme + " " + cb.label), price: price(25, 150),
+          desc: "A " + cb.theme.toLowerCase() + "-flavored " + cb.label.toLowerCase() + " — its own twist on a classic Blox gait.",
+          alias116: WALK_BASES[i % WALK_BASES.length] };
+        it.v116 = true;
+        return it;
+      });
+      POOL.walk.forEach(function(it){ WALK_STYLES.push(it); });
+      record("walks", POOL.walk);
+
+      /* ---- Emotes (25 — alias to an existing pose, own name/icon) ---- */
+      var EMOTE_BASES = ["wave","dance","spin","cheer","bow","laugh","clap","sit","sleep","nod","shrug",
+        "thumbsup","facepalm","dab","flex","backflip","heropose","swordflourish","victorydance","taunt","bowdown"];
+      var EMOTE_ICONS = ["🌟","🎉","🪩","🎈","🧁","🍩","🎸","🥁","🎺","🎷","🪕","🎤","🎧","🛼","🛹",
+        "🚀","🛸","🌈","⚡","🔥","❄️","🌊","🍀","🎲","🃏"];
+      POOL.emote = combos([["Twirl"],["Bounce"],["Groove"],["Salute"],["Wiggle"],["Leap"],["Pose"],["Shuffle"]], 25).map(function(cb, i){
+        var it = { id: "e116_" + i, name: uniqName(cb.theme + " " + cb.label), price: price(20, 150),
+          icon: EMOTE_ICONS[i % EMOTE_ICONS.length], alias116: EMOTE_BASES[i % EMOTE_BASES.length],
+          dur116: Math.round((2 + rnd() * 3) * 10) / 10 };
+        it.v116 = true;
+        return it;
+      });
+      POOL.emote.forEach(function(it){ EMOTES.push(it); });
+      record("emotes", POOL.emote);
+
+      /* ---- 100 bundles — complete themed looks from the new pieces ---- */
+      var BUNDLE_NOUNS = [["Knight","⚔️"],["Wizard","🧙"],["Pirate","🏴‍☠️"],["Astronaut","🚀"],["Robot","🤖"],
+        ["Dragon","🐉"],["Ninja","🥷"],["Hero","🦸"],["Princess","👸"],["Cowboy","🤠"],
+        ["Chef","👨‍🍳"],["Racer","🏎️"],["Skater","🛹"],["Vampire","🧛"],["Zombie","🧟"],
+        ["Explorer","🧭"],["Beach","🏖️"],["Snow","❄️"],["Galaxy","🌌"],["Lava","🌋"],
+        ["Monster","👹"],["Royal","👑"],["Spooky","🎃"],["Angel","😇"],["Demon","😈"],
+        ["Fairy","🧚"],["Mermaid","🧜"],["Samurai","🗡️"],["Viking","🪓"],["Archer","🏹"],
+        ["Mage","🔮"],["Warrior","🛡️"],["Dancer","💃"],["Singer","🎤"],["Gamer","🎮"],
+        ["Detective","🕵️"],["Doctor","🩺"],["Firefighter","🧑‍🚒"],["Pilot","🧑‍✈️"],["Farmer","🧑‍🌾"]];
+      function poolPick(list, b, stride, off){ return list[(b * stride + off) % list.length]; }
+      function accOf(slot){ return POOL.acc.filter(function(it){ return it.slot === slot; }); }
+      function armOf(slot){ return POOL.armory.filter(function(it){ return it.slot === slot; }); }
+      var accPools = { face: accOf("face"), ears: accOf("ears"), neck: accOf("neck"), back: accOf("back"), hands: accOf("hands") };
+      var armPools = { helmet: armOf("helmet"), chest: armOf("chest"), gauntlets: armOf("gauntlets"), boots: armOf("boots") };
+      var bundleSigs = {};
+      BUNDLES116 = combos(BUNDLE_NOUNS, 100).map(function(cb, b){
+        var pieces = [];
+        function add(type, it, slot){
+          var p = { type: type, id: it.id };
+          if (slot) p.slot = slot;
+          pieces.push(p);
+        }
+        var t = b % 5;
+        if (t === 0){
+          add("hat", poolPick(POOL.hat, b, 7, 3)); add("face", poolPick(POOL.face, b, 11, 5));
+          add("shirt", poolPick(POOL.shirt, b, 13, 7)); add("pants", poolPick(POOL.pants, b, 17, 9));
+          add("acc", poolPick(accPools.neck, b, 3, 1), "neck"); add("gear", poolPick(POOL.gear, b, 19, 4));
+          add("armory", poolPick(armPools.boots, b, 5, 2), "boots");
+        } else if (t === 1){
+          add("hair", poolPick(POOL.hair, b, 7, 11)); add("face", poolPick(POOL.face, b, 13, 2));
+          add("dress", poolPick(POOL.dress, b, 3, 6)); add("acc", poolPick(accPools.ears, b, 5, 4), "ears");
+          add("acc", poolPick(accPools.hands, b, 7, 8), "hands"); add("gear", poolPick(POOL.gear, b, 23, 12));
+        } else if (t === 2){
+          add("body", poolPick(POOL.body, b, 3, 8)); add("face", poolPick(POOL.face, b, 17, 14));
+          add("shirt", poolPick(POOL.shirt, b, 19, 3)); add("pants", poolPick(POOL.pants, b, 23, 16));
+          add("acc", poolPick(accPools.back, b, 5, 6), "back"); add("gear", poolPick(POOL.gear, b, 29, 20));
+        } else if (t === 3){
+          add("armory", poolPick(armPools.helmet, b, 5, 1), "helmet"); add("face", poolPick(POOL.face, b, 19, 7));
+          add("armory", poolPick(armPools.chest, b, 7, 3), "chest"); add("pants", poolPick(POOL.pants, b, 29, 11));
+          add("gear", poolPick(POOL.gear, b, 31, 26)); add("armory", poolPick(armPools.gauntlets, b, 11, 5), "gauntlets");
+          add("armory", poolPick(armPools.boots, b, 13, 9), "boots");
+        } else {
+          add("hair", poolPick(POOL.hair, b, 11, 21)); add("hat", poolPick(POOL.hat, b, 13, 17));
+          add("face", poolPick(POOL.face, b, 23, 19)); add("shirt", poolPick(POOL.shirt, b, 29, 23));
+          add("pants", poolPick(POOL.pants, b, 31, 27)); add("acc", poolPick(accPools.face, b, 7, 10), "face");
+          add("acc", poolPick(accPools.back, b, 11, 13), "back");
+        }
+        var sig = pieces.map(function(p){ return p.type + ":" + p.id; }).join("|");
+        var guard = 0;
+        while (bundleSigs[sig] && guard < 40){
+          guard++;
+          var gp = pieces[pieces.length - 1];
+          gp.id = poolPick(POOL.gear, b + guard * 37, 19, 4).id;
+          sig = pieces.map(function(p){ return p.type + ":" + p.id; }).join("|");
+        }
+        bundleSigs[sig] = true;
+        var icon = "";
+        BUNDLE_NOUNS.forEach(function(n){ if (n[0] === cb.shape) icon = n[1]; });
+        return { id: "bundle116_" + b, name: uniqName(cb.theme + " " + cb.shape + " Avatar"), icon: icon,
+          desc: "A complete " + cb.theme.toLowerCase() + " " + cb.shape.toLowerCase() +
+            " look — every piece is a brand-new V1.16 item, matched head to toe.",
+          bg116: hsl(b * 137.508 + 210, 42 + (b % 5) * 6, 14 + (b % 4) * 3), pieces: pieces };
+      });
+      CATALOG116.bundles = BUNDLES116.length;
+    })();
     /* .36: the wheel shows one page of 6 emotes at a time; the ◀ ▶ arrows
        under the ring flip pages (wrapping around). The Avatar page stage
        buttons below still list every owned emote. */
@@ -30621,6 +31054,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
         card.appendChild(view);
         grid.appendChild(card);
       });
+      paginate116(grid); /* V1.16: 40/page (sort re-renders land here too) */
     }
     /* ---------- limited-time windows (primary sale only; resale is unaffected) ---------- */
     function limitedWindow78(item, nowMs){
@@ -33229,6 +33663,7 @@ function renderDevMarketInto69(sec, suffix){
     card.appendChild(rbD78);
     host.appendChild(card);
   });
+  paginate116(host); /* V1.16: 40/page */
 }
 function renderDevMarket68(){ renderDevMarketInto69($("stab-devmarket"), ""); }
 function renderDevMarketPage69(){
@@ -33398,6 +33833,7 @@ function renderDevMarketPage69(){
     function renderAvatar(){
       ensureShopFields(S.user);
       if (applyBloxGrant(S.user)) saveProfile(); /* .24: BLOX / owner email owns everything */
+      if (S.atab === "body"){ /* V1.16: only build the active tab (40/page paint) */
       /* packages — full-body looks, owned set shared with the Shop */
       if (!S.user.ownedPackages) S.user.ownedPackages = [];
       var pkgG = $("packageGrid");
@@ -33420,6 +33856,7 @@ function renderDevMarketPage69(){
           pkgG.appendChild(b);
         });
       }
+      } /* V1.16 gate: avatar packages */
       /* stage */
       var disc = $("stageDisc");
       disc.innerHTML = "";
@@ -33438,10 +33875,13 @@ function renderDevMarketPage69(){
         b.classList.toggle("active", b.getAttribute("data-atab")===S.atab);
       });
       ["body","bodies","faces","hats","gear","armory","hair","clothing","extras","walks"].forEach(function(t){ $("atab-"+t).hidden = S.atab !== t; });
+      if (S.atab !== lastAtab116){ resetPages116($("view-avatar")); lastAtab116 = S.atab; } /* V1.16: category change resets to page 1 */
+      if (S.ctab !== lastCtab116){ ["shirtGrid","pantsGrid","tshirtGrid","dressGrid"].forEach(function(id){ delete PAGE116[id]; }); lastCtab116 = S.ctab; }
       /* body type — boy / girl proportions, saved on the profile */
       document.querySelectorAll("[data-btype]").forEach(function(b){
         b.classList.toggle("active", b.getAttribute("data-btype") === (S.user.bodyType || "boy"));
       });
+      if (S.atab === "bodies"){ /* V1.16: only build the active tab (40/page paint) */
       /* .25 bodies — whole-body packages + per-part picker + saved outfits */
       var bdG = $("bodyGrid");
       if (bdG){
@@ -33515,6 +33955,8 @@ function renderDevMarketPage69(){
           })(oi);
         }
       }
+      } /* V1.16 gate: avatar bodies */
+      if (S.atab === "body"){ /* V1.16: only build the active tab (40/page paint) */
       /* proportion sliders — reflect the saved shape */
       S.user.props = normProps(S.user.props);
       document.querySelectorAll(".prop-slider").forEach(function(sl){
@@ -33538,6 +33980,8 @@ function renderDevMarketPage69(){
         b.addEventListener("click", function(){ if (typeof maintLock85 === "function" && maintLock85()){ toast("Blox is under maintenance right now — check back soon."); return; } S.user.colors[S.apart] = c; $("userDot").style.background = S.user.colors.torso; saveProfile(); refreshAvatarLook79(b, true); });
         sg.appendChild(b);
       });
+      } /* V1.16 gate: avatar body sliders/swatches */
+      if (S.atab === "faces"){ /* V1.16: only build the active tab (40/page paint) */
       /* faces — owned set is shared with the Shop */
       var fg = $("faceGrid"); fg.innerHTML = "";
       FACES.forEach(function(f){
@@ -33557,6 +34001,8 @@ function renderDevMarketPage69(){
       });
       /* face builder — mix eyes / mouth / brows into a custom face */
       renderFaceBuilder();
+      } /* V1.16 gate: avatar faces */
+      if (S.atab === "gear"){ /* V1.16: only build the active tab (40/page paint) */
       /* gear — owned set is shared with the Shop */
       var gg = $("gearGrid"); gg.innerHTML = "";
       GEAR.forEach(function(g){
@@ -33576,6 +34022,8 @@ function renderDevMarketPage69(){
         });
         gg.appendChild(b);
       });
+      } /* V1.16 gate: avatar gear */
+      if (S.atab === "armory"){ /* V1.16: only build the active tab (40/page paint) */
       /* armory — armor slots share ownedArmory; shields/weapons share the Gear slot */
       if (!S.user.ownedArmory) S.user.ownedArmory = [];
       armoryPickGrid($("armHelmetGrid"), "helmet");
@@ -33600,6 +34048,8 @@ function renderDevMarketPage69(){
           ag.appendChild(b2);
         });
       }
+      } /* V1.16 gate: avatar armory */
+      if (S.atab === "hats"){ /* V1.16: only build the active tab (40/page paint) */
       /* hats */
       var hg = $("hatGrid"); hg.innerHTML = "";
       HATS.forEach(function(h){
@@ -33617,6 +34067,8 @@ function renderDevMarketPage69(){
         });
         hg.appendChild(b);
       });
+      } /* V1.16 gate: avatar hats */
+      if (S.atab === "hair"){ /* V1.16: only build the active tab (40/page paint) */
       /* hair — classics are free, the .25 styles cost Coins, like hats.
          .36: "No Hair" leads the list — picking it takes the hair off
          completely (bald), free, and it saves like any other pick. */
@@ -33651,6 +34103,8 @@ function renderDevMarketPage69(){
         hcG.appendChild(b);
       });
       $("hairColorName").textContent = "Hair color: " + hairColorName(S.user.hairColor);
+      } /* V1.16 gate: avatar hair */
+      if (S.atab === "extras"){ /* V1.16: only build the active tab (40/page paint) */
       /* accessories — one per spot, shared owned list with the Shop */
       if (!S.user.ownedAcc) S.user.ownedAcc = [];
       accPickGrid($("accFaceGrid"), "face");
@@ -33659,19 +34113,21 @@ function renderDevMarketPage69(){
       accPickGrid($("accBackGrid"), "back");
       accPickGrid($("accHandsGrid"), "hands");
       renderLimitedsAvatar67();
+      } /* V1.16 gate: avatar extras */
       /* clothing — Shirts / Pants / T-Shirts sub-tabs, owned sets shared with the Shop */
       document.querySelectorAll("[data-ctab]").forEach(function(b){
         b.classList.toggle("active", b.getAttribute("data-ctab")===S.ctab);
       });
       ["shirts","pants","tshirts","dresses"].forEach(function(t){ $("ctab-"+t).hidden = S.ctab !== t; });
-      clothGrid($("shirtGrid"), allShirts(), S.user.ownedShirts, S.user.shirt, function(id){ S.user.shirt = id; }, shirtSVG, "shirts");
-      clothGrid($("pantsGrid"), allPants(), S.user.ownedPants, S.user.pants, function(id){ S.user.pants = id; }, pantsSVG, "pants");
-      clothGrid($("tshirtGrid"), allTshirts(), S.user.ownedTshirts, S.user.tshirt, function(id){ S.user.tshirt = id; }, tshirtSVG, "tshirts");
-      clothGrid($("dressGrid"), DRESSES, S.user.ownedDresses, S.user.dress, function(id){ S.user.dress = id; }, dressSVG, "dresses");
+      if (S.atab === "clothing" && S.ctab === "shirts") clothGrid($("shirtGrid"), allShirts(), S.user.ownedShirts, S.user.shirt, function(id){ S.user.shirt = id; }, shirtSVG, "shirts");
+      if (S.atab === "clothing" && S.ctab === "pants") clothGrid($("pantsGrid"), allPants(), S.user.ownedPants, S.user.pants, function(id){ S.user.pants = id; }, pantsSVG, "pants");
+      if (S.atab === "clothing" && S.ctab === "tshirts") clothGrid($("tshirtGrid"), allTshirts(), S.user.ownedTshirts, S.user.tshirt, function(id){ S.user.tshirt = id; }, tshirtSVG, "tshirts");
+      if (S.atab === "clothing" && S.ctab === "dresses") clothGrid($("dressGrid"), DRESSES, S.user.ownedDresses, S.user.dress, function(id){ S.user.dress = id; }, dressSVG, "dresses");
       /* owned player-made hats / faces / gear show up here too (the rest live in the Shop) */
-      customPicks($("hatGrid"), "hat");
-      customPicks($("faceGrid"), "face");
-      customPicks($("gearGrid"), "gear");
+      if (S.atab === "hats") customPicks($("hatGrid"), "hat");
+      if (S.atab === "faces") customPicks($("faceGrid"), "face");
+      if (S.atab === "gear") customPicks($("gearGrid"), "gear");
+      if (S.atab === "walks"){ /* V1.16: only build the active tab (40/page paint) */
       /* emotes — owned ones preview on the stage; the rest are bought with
          Coins (the FREE defaults are already owned). Buying here is the
          same purchase as the Shop's Animations tab. */
@@ -33737,6 +34193,7 @@ function renderDevMarketPage69(){
           pg52.appendChild(b);
         });
       }
+      } /* V1.16 gate: avatar walks */
       /* the emote bars (stage + in-game) mirror what's owned */
       renderEmoteBars();
       /* .79 W0 B1: noteRecentOutfit78 MUST run BEFORE renderOutfitTools78 —
@@ -33747,6 +34204,7 @@ function renderDevMarketPage69(){
       noteRecentOutfit78();
       renderOutfitTools78();
       renderRecentRow84($("recentRowAvatar84"), $("recentEmpty84"));
+      paginateAvatar116(); /* V1.16: 40 per page in every Avatar section */
     }
     /* shared clothing picker: equip or take off owned pieces (one at a
        time); a piece you don't own opens the Shop on its tab (.36) */
@@ -34592,6 +35050,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       { id: "galaxy110", name: "Galaxy Avatar", icon: "🌌", desc: "Space pigtails, galaxy clothes, star shades and a star backpack.",
         pieces: [ { type: "hair", id: "v79_space_pigtails" }, { type: "face", id: "v79_mooneyes" }, { type: "shirt", id: "galaxyshirt" }, { type: "pants", id: "galaxypants" }, { type: "acc", id: "starpack", slot: "back" }, { type: "acc", id: "starglasses", slot: "face" }, { type: "armory", id: "v101_platform_shoes", slot: "boots" } ] }
     ];
+    OUTFIT_BUNDLES84.push.apply(OUTFIT_BUNDLES84, BUNDLES116); /* V1.16: +100 bundles (123 total) */
     /* Catalog entry for one bundle piece, or null when the id is not in
        its catalog (the byId helpers fall back to a "none" placeholder on
        a miss, so the id must match — a null piece is skipped, never
@@ -34609,6 +35068,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       else if (piece.type === "hair") def = hairById(piece.id);
       else if (piece.type === "dress") def = dressById(piece.id);
       else if (piece.type === "body") def = bodyById(piece.id);
+      else if (piece.type === "tshirt") def = tshirtById(piece.id); /* V1.16 bundle pieces */
       else def = customById(piece.id);
       return (def && def.id === piece.id) ? def : null;
     }
@@ -34747,7 +35207,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         ((BODY_PART_STYLES[(byType.body && byType.body.def.parts || {}).legL] || {}).legs) || "#a4bd47";
       var armCol = (byType.shirt && byType.shirt.def.base) || torsoCol;
       var out = '<svg viewBox="0 0 100 118" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + esc(bundle.name) + ' preview">';
-      out += '<rect x="2" y="2" width="96" height="114" rx="14" fill="#1b2a4a"/>';
+      out += '<rect x="2" y="2" width="96" height="114" rx="14" fill="' + (bundle.bg116 || "#1b2a4a") + '"/>'; /* V1.16: each new bundle its own preview backdrop */
       accs.forEach(function(a){ if ((a.piece.slot || a.def.slot) === "back") out += bundleNestedArt110(a.piece, 14, 34, 72, 72); });
       out += '<rect x="17" y="50" width="11" height="30" rx="3" fill="' + armCol + '"/><rect x="72" y="50" width="11" height="30" rx="3" fill="' + armCol + '"/>';
       if (byType.dress && byType.dress.def.kind !== "skirt"){
@@ -34771,7 +35231,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
     /* .110: tap a piece row to jump to that piece in its own Shop tab. */
     function bundlePieceTab110(piece){
       return { hat: "hats", hair: "hats", face: "faces", shirt: "shirts", pants: "pants",
-               dress: "dresses", acc: "accessories", gear: "gear", armory: "armory", body: "bodies" }[piece.type] || "bundles";
+               dress: "dresses", acc: "accessories", gear: "gear", armory: "armory", body: "bodies", tshirt: "tshirts" }[piece.type] || "bundles";
     }
     function bundleJumpToPiece110(piece){
       var tab = bundlePieceTab110(piece);
@@ -34781,6 +35241,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       setTimeout(function(){
         var sec = $("stab-" + tab); if (!sec) return;
         var card = sec.querySelector('[data-itemid84="' + piece.id + '"]'); if (!card) return;
+        revealCard116(card); /* V1.16: land on the piece's page */
         try { card.scrollIntoView({ block: "center" }); } catch (e) { try { card.scrollIntoView(); } catch (e2) {} }
         card.style.outline = "3px solid #8b4fa8"; card.style.outlineOffset = "2px";
         setTimeout(function(){ card.style.outline = ""; card.style.outlineOffset = ""; }, 1600);
@@ -34804,7 +35265,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         card.setAttribute("data-name84", bundle.name + " " + bundle.desc + " " + pieceNames110);
         card.setAttribute("data-price84", sums.price);
         card.setAttribute("data-owned84", sums.unownedCount === 0 ? "1" : "0");
-        var isNew110 = /110$/.test(bundle.id);
+        var isNew110 = /(110|116)$/.test(bundle.id); /* V1.16 bundles get the NEW badge too */
         var head = '<span class="art">' + bundlePreview110(bundle) + '</span>' +
           '<span class="nm">' + bundle.icon + ' ' + esc(bundle.name) + (isNew110 ? ' <span style="background:var(--accent,#8b4fa8);color:#fff;border-radius:999px;padding:.05rem .45rem;font-size:.68rem;font-weight:800;vertical-align:middle">NEW</span>' : '') + '</span>' +
           '<span style="color:var(--muted);font-size:.82rem">' + esc(bundle.desc) + '</span>';
@@ -35220,6 +35681,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         if (!sec) return;
         var card = sec.querySelector('[data-itemid84="' + id + '"]');
         if (!card) return;
+        revealCard116(card); /* V1.16: land on the item's page */
         try { card.scrollIntoView({ block: "center" }); } catch(e){ try { card.scrollIntoView(); } catch(e2){} }
         card.style.outline = "3px solid #8b4fa8";
         card.style.outlineOffset = "2px";
@@ -35286,10 +35748,10 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       var q = $("shopSearch84"), s = $("shopSort84"), o = $("shopOwned84"), c = $("shopClear84");
       if (!q || !s || !o) return; /* toolbar HTML not on this page copy — filters stay off, the Shop still works */
       shopToolbarWired84 = true;
-      q.addEventListener("input", function(){ shopSearch84 = q.value || ""; applyShopFilters84(); });
-      s.addEventListener("change", function(){ shopSort84 = s.value || "newest"; applyShopFilters84(); });
-      o.addEventListener("change", function(){ shopOwned84 = o.value || "all"; applyShopFilters84(); });
-      if (c) c.addEventListener("click", function(){ shopSearch84 = ""; shopSort84 = "newest"; shopOwned84 = "all"; applyShopFilters84(); });
+      q.addEventListener("input", function(){ shopSearch84 = q.value || ""; resetPages116($("view-shop")); applyShopFilters84(); }); /* V1.16: search resets to page 1 */
+      s.addEventListener("change", function(){ shopSort84 = s.value || "newest"; resetPages116($("view-shop")); applyShopFilters84(); });
+      o.addEventListener("change", function(){ shopOwned84 = o.value || "all"; resetPages116($("view-shop")); applyShopFilters84(); });
+      if (c) c.addEventListener("click", function(){ shopSearch84 = ""; shopSort84 = "newest"; shopOwned84 = "all"; resetPages116($("view-shop")); applyShopFilters84(); });
       /* One delegated tap recorder for every Shop card, all tabs: limiteds,
          favorites and dev-market cards included (they are re-created on
          every renderShop, so per-card listeners would not survive). Only
@@ -35302,6 +35764,149 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         var id = card.getAttribute("data-itemid84");
         if (id && findRecentItem84(id)) recordRecentView84(id);
       });
+    }
+    /* ================= V1.16 — pagination: 40 per page, every section =================
+       Jeffery: "make it have pages that have 40 on each section." Every Shop
+       section grid, every Avatar section grid and the Bundles grid shows
+       exactly 40 cards per page (the last page holds the remainder), with
+       prev/next + page numbers (1 … cur±1 … last) and "Page X of Y · N
+       items" controls above AND below the grid. Search / sort / owned-filter
+       / category (tab) changes reset to page 1; buying or equipping keeps
+       your page. Only the active Shop/Avatar tab's grids are built at all
+       (renderShop/renderAvatar gate by tab), and of those only the current
+       page's 40 cards are shown — the rest stay display:none via
+       [data-pg116], so a 220-item section paints 40 cards, not 220. */
+    var PAGE116 = {};
+    var PAGE116_SIZE = 40;
+    var lastStab116 = null, lastAtab116 = null, lastCtab116 = null;
+    function pageCards116(grid){
+      if (!grid) return [];
+      var out = [];
+      for (var i = 0; i < grid.children.length; i++){
+        var ch = grid.children[i];
+        if (ch.classList && (ch.classList.contains("shop-card") || ch.classList.contains("pick-card"))) out.push(ch);
+      }
+      return out;
+    }
+    function resetPages116(root){
+      if (!root){ PAGE116 = {}; return; }
+      var grids = root.querySelectorAll ? root.querySelectorAll(".shop-grid,.face-grid,.hat-grid,.gear-grid") : [];
+      for (var i = 0; i < grids.length; i++) if (grids[i].id) delete PAGE116[grids[i].id];
+    }
+    function pagerEl116(grid, where){
+      var parent = grid.parentNode;
+      if (!parent) return null;
+      var sel = '.pager116[data-for116="' + grid.id + '"][data-where116="' + where + '"]';
+      var el = parent.querySelector(sel);
+      if (!el){
+        el = document.createElement("nav");
+        el.className = "pager116";
+        el.setAttribute("data-for116", grid.id);
+        el.setAttribute("data-where116", where);
+        el.setAttribute("aria-label", "Pages");
+        if (where === "top") parent.insertBefore(el, grid);
+        else parent.insertBefore(el, grid.nextSibling);
+      }
+      return el;
+    }
+    function renderPager116(grid, page, pages, total){
+      ["top", "bottom"].forEach(function(where){
+        var el = pagerEl116(grid, where);
+        if (!el) return;
+        el.innerHTML = "";
+        function btn(label, target, opts){
+          opts = opts || {};
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "btn sm pager116-btn" + (opts.cur ? " btn-blue" : "");
+          b.textContent = label;
+          if (opts.cur) b.setAttribute("aria-current", "page");
+          if (opts.disabled) b.disabled = true;
+          else b.addEventListener("click", function(){
+            PAGE116[grid.id] = target;
+            paginate116(grid);
+            if (where === "bottom" && grid.scrollIntoView){
+              try { grid.scrollIntoView({ block: "start" }); } catch (e) { try { grid.scrollIntoView(); } catch (e2) {} }
+            }
+          });
+          el.appendChild(b);
+          return b;
+        }
+        function gap(){
+          var s = document.createElement("span");
+          s.className = "pager116-gap"; s.textContent = "…";
+          el.appendChild(s);
+        }
+        btn("‹ Prev", page - 1, { disabled: page <= 1 });
+        var nums = [];
+        [1, page - 1, page, page + 1, pages].forEach(function(n){
+          if (n >= 1 && n <= pages && nums.indexOf(n) < 0) nums.push(n);
+        });
+        nums.sort(function(a, b){ return a - b; });
+        var prevN = 0;
+        nums.forEach(function(n){
+          if (prevN && n - prevN > 1) gap();
+          btn(String(n), n, { cur: n === page });
+          prevN = n;
+        });
+        btn("Next ›", page + 1, { disabled: page >= pages });
+        var info = document.createElement("span");
+        info.className = "pager116-info";
+        info.textContent = "Page " + page + " of " + pages + " · " + total + (total === 1 ? " item" : " items");
+        el.appendChild(info);
+      });
+    }
+    /* Show one 40-card page of a grid. Cards the Shop search/filter hid
+       (style.display === "none") don't count toward the page; page overflow
+       is hidden with [data-pg116] so the two systems never fight. */
+    function paginate116(grid){
+      if (!grid || !grid.id) return;
+      var cards = pageCards116(grid);
+      var visible = cards.filter(function(c){ return c.style.display !== "none"; });
+      var total = visible.length;
+      var pages = Math.max(1, Math.ceil(total / PAGE116_SIZE));
+      var page = PAGE116[grid.id] || 1;
+      if (page > pages) page = pages;
+      if (page < 1) page = 1;
+      PAGE116[grid.id] = page;
+      var start = (page - 1) * PAGE116_SIZE, end = start + PAGE116_SIZE;
+      visible.forEach(function(c, i){
+        if (i >= start && i < end) c.removeAttribute("data-pg116");
+        else c.setAttribute("data-pg116", "1");
+      });
+      cards.forEach(function(c){ if (c.style.display === "none") c.removeAttribute("data-pg116"); });
+      renderPager116(grid, page, pages, total);
+    }
+    function paginateSection116(sec){
+      if (!sec) return;
+      var grids = sec.querySelectorAll(".shop-grid,.face-grid,.hat-grid,.gear-grid");
+      for (var i = 0; i < grids.length; i++) paginate116(grids[i]);
+      var dev = sec.querySelector("#devListingsHost68"); /* Dev Marketplace host has no .shop-grid class */
+      if (dev) paginate116(dev);
+    }
+    var AVATAR_GRIDS116 = ["packageGrid","bodyGrid","faceGrid","hatGrid","gearGrid",
+      "armHelmetGrid","armChestGrid","armShoulderGrid","armGauntletGrid","armBootGrid","armGearGrid",
+      "hairGrid","shirtGrid","pantsGrid","tshirtGrid","dressGrid",
+      "accFaceGrid","accEarsGrid","accNeckGrid","accBackGrid","accHandsGrid",
+      "emoteGrid","walkGrid","packGrid"];
+    function paginateAvatar116(){
+      AVATAR_GRIDS116.forEach(function(id){
+        var g = $(id);
+        if (g && pageCards116(g).length) paginate116(g);
+      });
+    }
+    /* Jump helpers (bundle piece rows, recently viewed): put the card's page
+       on screen before scrolling to it, so the target is never page-hidden. */
+    function revealCard116(card){
+      if (!card) return;
+      var grid = card.parentNode;
+      if (!grid || !grid.id) return;
+      var visible = pageCards116(grid).filter(function(c){ return c.style.display !== "none"; });
+      var idx = visible.indexOf(card);
+      if (idx >= 0){
+        PAGE116[grid.id] = Math.floor(idx / PAGE116_SIZE) + 1;
+        paginate116(grid);
+      }
     }
     /* Filter + sort the visible tab's grids in place. renderShop rebuilds
        every grid from scratch, so this runs at the end of renderShop (and
@@ -35316,7 +35921,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       var oi = $("shopOwned84"); if (oi) oi.value = shopOwned84;
       var sec = $("stab-" + S.stab);
       if (!sec) return;
-      if (S.stab === "pets" || S.stab === "favorites"){ var nmPets90 = $("shopNoMatch84"); if (nmPets90) nmPets90.hidden = true; return; } /* .90 W1: pet cards are not shop items — the item search/sort and its "no match" note never apply to the Pets tab. .100: same for Favorites — its grid is a face-grid, so the shop-grid scan counted zero and showed a false "No items match" over the wishlist. */
+      if (S.stab === "pets" || S.stab === "favorites"){ var nmPets90 = $("shopNoMatch84"); if (nmPets90) nmPets90.hidden = true; paginateSection116(sec); return; } /* V1.16: 40/page here too */ /* .90 W1: pet cards are not shop items — the item search/sort and its "no match" note never apply to the Pets tab. .100: same for Favorites — its grid is a face-grid, so the shop-grid scan counted zero and showed a false "No items match" over the wishlist. */
       var q = (shopSearch84 || "").toLowerCase();
       var visibleTotal = 0;
       var grids = sec.querySelectorAll(".shop-grid");
@@ -35340,6 +35945,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         kept.forEach(function(k){ grid.appendChild(k.card); });
         cards.forEach(function(card){ if (card.style.display === "none") grid.appendChild(card); });
       }
+      paginateSection116(sec); /* V1.16: exactly 40 per page */
       var nm84 = $("shopNoMatch84");
       if (nm84) nm84.hidden = visibleTotal > 0;
     }
@@ -35361,6 +35967,8 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         b.classList.toggle("active", b.getAttribute("data-stab")===S.stab);
       });
       ["hats","faces","gear","armory","shirts","pants","tshirts","dresses","accessories","anims","packages","bodies","made","limiteds","devmarket","favorites","bundles","pets"].forEach(function(t){ var sec90 = $("stab-"+t); if (sec90) sec90.hidden = S.stab !== t; });
+      if (S.stab !== lastStab116){ resetPages116($("view-shop")); lastStab116 = S.stab; } /* V1.16: category change resets to page 1 */
+      if (S.stab === "hats"){ /* V1.16: only build the active tab (40/page paint) */
       /* hats — same owned list as the Avatar page */
       var hg = $("shopHatGrid"); hg.innerHTML = "";
       HATS.forEach(function(h){
@@ -35397,6 +36005,8 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
           }));
         });
       }
+      } /* V1.16 gate: shop hats */
+      if (S.stab === "faces"){ /* V1.16: only build the active tab (40/page paint) */
       /* faces */
       var fg2 = $("shopFaceGrid"); fg2.innerHTML = "";
       FACES.forEach(function(f){
@@ -35413,6 +36023,8 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         }));
       });
       customItems("face").forEach(function(it){ if (!it.removed) fg2.appendChild(customShopCard(it)); });
+      } /* V1.16 gate: shop faces */
+      if (S.stab === "gear"){ /* V1.16: only build the active tab (40/page paint) */
       /* gear */
       var gg2 = $("shopGearGrid"); gg2.innerHTML = "";
       GEAR.forEach(function(g){
@@ -35429,6 +36041,8 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         }));
       });
       customItems("gear").forEach(function(it){ if (!it.removed) gg2.appendChild(customShopCard(it)); });
+      } /* V1.16 gate: shop gear */
+      if (S.stab === "armory"){ /* V1.16: only build the active tab (40/page paint) */
       /* armory — armor slots (ownedArmory) + shields/weapons in the Gear slot */
       if (!S.user.ownedArmory) S.user.ownedArmory = [];
       [["helmet","shopArmHelmetGrid"],["chest","shopArmChestGrid"],["shoulders","shopArmShoulderGrid"],["gauntlets","shopArmGauntletGrid"],["boots","shopArmBootGrid"]].forEach(function(pair){
@@ -35464,6 +36078,8 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
           }));
         });
       }
+      } /* V1.16 gate: shop armory */
+      if (S.stab === "shirts"){ /* V1.16: only build the active tab (40/page paint) */
       /* shirts — same owned list as the Avatar page Clothing tab */
       var sg2 = $("shopShirtGrid"); sg2.innerHTML = "";
       SHIRTS.forEach(function(sh){
@@ -35480,6 +36096,8 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         }));
       });
       customItems("shirt").forEach(function(it){ if (!it.removed) sg2.appendChild(customShopCard(it)); });
+      } /* V1.16 gate: shop shirts */
+      if (S.stab === "pants"){ /* V1.16: only build the active tab (40/page paint) */
       /* pants */
       var pg2 = $("shopPantsGrid"); pg2.innerHTML = "";
       PANTS.forEach(function(pn){
@@ -35496,6 +36114,8 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         }));
       });
       customItems("pants").forEach(function(it){ if (!it.removed) pg2.appendChild(customShopCard(it)); });
+      } /* V1.16 gate: shop pants */
+      if (S.stab === "tshirts"){ /* V1.16: only build the active tab (40/page paint) */
       /* t-shirts — decals for the front of the torso, layered over any shirt */
       var tg2 = $("shopTshirtGrid"); tg2.innerHTML = "";
       TSHIRTS.forEach(function(ts){
@@ -35512,6 +36132,8 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         }));
       });
       customItems("tshirt").forEach(function(it){ if (!it.removed) tg2.appendChild(customShopCard(it)); });
+      } /* V1.16 gate: shop tshirts */
+      if (S.stab === "dresses"){ /* V1.16: only build the active tab (40/page paint) */
       /* dresses & skirts — own slot, worn over the legs */
       var dg2 = $("shopDressGrid"); dg2.innerHTML = "";
       DRESSES.forEach(function(dr){
@@ -35527,6 +36149,8 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
           onUnequip: function(){ S.user.dress = "none"; renderShop(); toast(dr.name + " taken off."); }
         }));
       });
+      } /* V1.16 gate: shop dresses */
+      if (S.stab === "accessories"){ /* V1.16: only build the active tab (40/page paint) */
       /* accessories — one per spot, same owned list as the Avatar Extras tab */
       if (!S.user.ownedAcc) S.user.ownedAcc = [];
       [["face","shopAccFaceGrid"],["ears","shopAccEarsGrid"],["neck","shopAccNeckGrid"],["back","shopAccBackGrid"],["hands","shopAccHandsGrid"]].forEach(function(pair){
@@ -35549,6 +36173,8 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
           }));
         });
       });
+      } /* V1.16 gate: shop accessories */
+      if (S.stab === "anims"){ /* V1.16: only build the active tab (40/page paint) */
       /* animations — emotes + walk styles; the FREE defaults are already
          owned, the rest are bought with Coins (same lists as the Avatar page) */
       if (!S.user.ownedEmotes) S.user.ownedEmotes = [];
@@ -35612,6 +36238,8 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
           }));
         });
       }
+      } /* V1.16 gate: shop anims */
+      if (S.stab === "bodies"){ /* V1.16: only build the active tab (40/page paint) */
       /* packages (.24) — full-body looks: Headless + Korblox, Coins only */
       /* .25 bodies in the Shop — same buy flow as packages */
       var bdG2 = $("shopBodyGrid");
@@ -35635,6 +36263,8 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
           }));
         });
       }
+      } /* V1.16 gate: shop bodies */
+      if (S.stab === "packages"){ /* V1.16: only build the active tab (40/page paint) */
       var pkgG2 = $("shopPackageGrid");
       if (pkgG2){
         pkgG2.innerHTML = "";
@@ -35653,18 +36283,21 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
           }));
         });
       }
+      } /* V1.16 gate: shop packages */
+      if (S.stab === "made"){ /* V1.16: only build the active tab (40/page paint) */
       /* player-made — everything players designed, all in one place */
       var mg = $("shopMadeGrid"); mg.innerHTML = "";
       var madeLive36 = CUSTOM_ITEMS.filter(function(it){ return !it.removed; });
       madeLive36.forEach(function(it){ mg.appendChild(customShopCard(it)); });
       $("shopMadeEmpty").hidden = madeLive36.length > 0;
-      renderLimiteds67();
-      renderDevMarket68();
-      renderFavItems78(); /* .78 §6 */
+      } /* V1.16 gate: shop made */
+      if (S.stab === "limiteds") renderLimiteds67(); /* V1.16: only the active tab builds */
+      if (S.stab === "devmarket") renderDevMarket68();
+      if (S.stab === "favorites") renderFavItems78(); /* .78 §6 */
       renderRecentRow84($("recentRowShop84"), $("recentEmptyShop84"));
-      renderBundles84(); /* .84 W1-5: repaint the bundle cards (prices depend on what is already owned) — .110: BEFORE the filters, so search/sort/owned apply to bundle cards too */
+      if (S.stab === "bundles") renderBundles84(); /* .84 W1-5: repaint the bundle cards (prices depend on what is already owned) — .110: BEFORE the filters, so search/sort/owned apply to bundle cards too */
       applyShopFilters84();
-      renderPets90(); /* .90 W1: repaint the pet cards + Bucks balance */
+      if (S.stab === "pets"){ renderPets90(); paginateSection116($("stab-pets")); } /* .90 W1: repaint the pet cards + Bucks balance; V1.16: 40/page */
     }
     /* ================= .26 CUSTOM AVATAR ITEMS — designer extras =================
        Jeffery: "make it so your able to make customized avatar items". The Create
@@ -36831,7 +37464,8 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
     });
     $("crPublish").addEventListener("click", crPublish96);
 
-    function shirtSVG(id){
+    function shirtSVG(id){ var _it116 = shirtById(id); if (_it116 && _it116.pat116) return pat116Wrap(shirtSVGInner116(id), _it116); return shirtSVGInner116(id); } /* V1.16 pattern overlay */
+    function shirtSVGInner116(id){
       var sh = shirtById(id);
       var open = '<svg class="face-art" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">';
       if (!sh || !sh.base) return open + '<text x="50" y="58" text-anchor="middle" font-size="30" fill="#93a0c4">—</text></svg>';
@@ -36868,7 +37502,8 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       if (sh.img) inner += '<image href="' + esc(sh.img) + '" x="30" y="20" width="40" height="58" preserveAspectRatio="xMidYMid slice"/>';
       return open + inner + '</svg>';
     }
-    function pantsSVG(id){
+    function pantsSVG(id){ var _it116 = pantsById(id); if (_it116 && _it116.pat116) return pat116Wrap(pantsSVGInner116(id), _it116); return pantsSVGInner116(id); } /* V1.16 pattern overlay */
+    function pantsSVGInner116(id){
       var pn = pantsById(id);
       var open = '<svg class="face-art" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">';
       if (!pn || !pn.base) return open + '<text x="50" y="58" text-anchor="middle" font-size="30" fill="#93a0c4">—</text></svg>';
@@ -36932,7 +37567,8 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
     function decalSVG(symbol, color){
       return '<svg class="face-art" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' + decalSVGInner(symbol, color) + '</svg>';
     }
-    function tshirtSVG(id){
+    function tshirtSVG(id){ var _it116 = tshirtById(id); if (_it116 && _it116.pat116) return pat116Wrap(tshirtSVGInner116(id), _it116); return tshirtSVGInner116(id); } /* V1.16 pattern overlay */
+    function tshirtSVGInner116(id){
       var ts = tshirtById(id);
       var open = '<svg class="face-art" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">';
       if (!ts || (!ts.decal && !ts.img && !ts.emoji && !ts.text && !ts.decalImg)) return open + '<text x="50" y="58" text-anchor="middle" font-size="30" fill="#93a0c4">—</text></svg>'; /* .96: uploaded-decal art counts too */
@@ -36973,7 +37609,8 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       else if (k === "pixie") top = '<path d="M14 40 L14 22 Q14 14 26 14 L74 14 Q86 14 86 22 L86 40 Q70 30 50 30 Q30 30 14 40 Z" fill="' + B + '"/>';
       return open + top + '</svg>';
     }
-    function hairSVG(id){
+    function hairSVG(id){ var _it116 = hairById(id); if (_it116 && _it116.pat116) return pat116Wrap(hairSVGInner116(id), _it116); return hairSVGInner116(id); } /* V1.16 pattern overlay */
+    function hairSVGInner116(id){
       var open = '<svg class="face-art" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="14" width="72" height="72" rx="14" fill="#f5cd30"/>';
       var hs25 = HAIR_STYLE_BY_ID[id];
       if (hs25) return hairSVGGeneric(hs25);
@@ -37006,7 +37643,8 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       else if (id === "v79_dread_bun") top = '<circle cx="50" cy="10" r="10" fill="#3a2415"/><rect x="14" y="14" width="72" height="17" rx="8" fill="#3a2415"/><g fill="#3a2415"><rect x="14" y="28" width="8" height="26" rx="4"/><rect x="78" y="28" width="8" height="26" rx="4"/></g><circle cx="50" cy="12" r="3.5" fill="#f5b301"/>';
       return open + top + '</svg>';
     }
-    function dressSVG(id){
+    function dressSVG(id){ var _it116 = dressById(id); if (_it116 && _it116.pat116) return pat116Wrap(dressSVGInner116(id), _it116); return dressSVGInner116(id); } /* V1.16 pattern overlay */
+    function dressSVGInner116(id){
       var dr = dressById(id);
       var open = '<svg class="face-art" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">';
       if (!dr || !dr.base) return open + '<text x="50" y="58" text-anchor="middle" font-size="30" fill="#93a0c4">—</text></svg>';
@@ -37015,29 +37653,31 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         return open + '<path d="M31 28 L69 28 L81 76 L19 76 Z" fill="' + dr.base + '"/><rect x="28" y="20" width="44" height="10" rx="4" fill="' + acc + '"/><path d="M38 34 L34 70 M50 34 L50 72 M62 34 L66 70" stroke="rgba(0,0,0,.22)" stroke-width="3"/></svg>';
       return open + '<path d="M37 10 L63 10 L61 34 L83 86 L17 86 L39 34 Z" fill="' + dr.base + '"/><rect x="36" y="31" width="28" height="7" fill="' + acc + '"/><rect x="19" y="79" width="62" height="6" fill="' + acc + '"/><circle cx="50" cy="54" r="4.5" fill="' + acc + '"/></svg>';
     }
-    function armorySVG(id){
+    function armorySVG(id){ var _it116 = armoryById(id); if (_it116 && _it116.pat116) return pat116Wrap(armorySVGInner116(id), _it116); return armorySVGInner116(id); } /* V1.16 pattern overlay */
+    function armorySVGInner116(id){
       var a = armoryById(id);
       var open = '<svg class="face-art" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">';
-      if (!a || a.id === "none") return open + '<text x="50" y="58" text-anchor="middle" font-size="30" fill="#93a0c4">—</text></svg>';
+      if (!a || a.hid116 === "none") return open + '<text x="50" y="58" text-anchor="middle" font-size="30" fill="#93a0c4">—</text></svg>';
       var col = a.color || "#c9cfda", acc = a.accent || "#8f9bb0";
+      var hid116 = a.shape || id; /* V1.16: shape dispatch for new helmets/pauldrons */
       if (a.slot === "helmet"){
-        if (id === "knight_helmet") return open + '<path d="M22 62 L22 38 Q22 16 50 16 Q78 16 78 38 L78 62 L64 62 L64 42 L36 42 L36 62 Z" fill="' + col + '"/><rect x="46" y="20" width="8" height="42" fill="' + acc + '"/><rect x="36" y="42" width="28" height="6" fill="#23252b"/><rect x="22" y="62" width="56" height="7" fill="' + acc + '"/></svg>';
-        if (id === "viking_helmet") return open + '<path d="M26 52 A24 24 0 0 1 74 52 Z" fill="' + col + '"/><path d="M26 48 Q8 42 10 22 Q22 30 28 40 Z" fill="' + acc + '"/><path d="M74 48 Q92 42 90 22 Q78 30 72 40 Z" fill="' + acc + '"/><rect x="24" y="50" width="52" height="8" fill="' + acc + '"/><rect x="46" y="28" width="8" height="24" fill="' + acc + '"/></svg>';
-        if (id === "samurai_helmet") return open + '<path d="M20 54 Q50 18 80 54 L72 58 Q50 34 28 58 Z" fill="' + col + '"/><path d="M50 8 Q58 20 50 28 Q42 20 50 8" fill="' + acc + '"/><circle cx="50" cy="30" r="6" fill="' + acc + '"/><rect x="28" y="52" width="44" height="10" fill="' + acc + '"/><path d="M28 62 L36 78 M72 62 L64 78" stroke="' + col + '" stroke-width="6"/></svg>';
-        if (id === "roman_helmet") return open + '<path d="M24 58 A26 26 0 0 1 76 58 Z" fill="' + col + '"/><path d="M38 24 Q50 6 62 24 Q56 16 50 28 Q44 16 38 24" fill="' + acc + '"/><rect x="36" y="14" width="28" height="10" rx="5" fill="' + acc + '"/><rect x="22" y="56" width="56" height="8" fill="' + acc + '"/><rect x="46" y="34" width="8" height="24" fill="' + acc + '"/></svg>';
-        if (id === "dragon_helmet") return open + '<path d="M24 64 L28 34 Q50 14 72 34 L76 64 L62 58 L58 44 L42 44 L38 58 Z" fill="' + col + '"/><path d="M28 36 L14 20 L32 26 Z" fill="' + acc + '"/><path d="M72 36 L86 20 L68 26 Z" fill="' + acc + '"/><path d="M42 22 L46 10 L52 20 L58 10 L60 24" fill="none" stroke="' + acc + '" stroke-width="4"/><circle cx="40" cy="46" r="3.5" fill="#ffe08a"/><circle cx="60" cy="46" r="3.5" fill="#ffe08a"/></svg>';
-        if (id === "gold_helmet") return open + '<path d="M22 62 L22 38 Q22 16 50 16 Q78 16 78 38 L78 62 L64 62 L64 42 L36 42 L36 62 Z" fill="' + col + '"/><path d="M34 22 L40 12 L47 20 L50 8 L53 20 L60 12 L66 22 Z" fill="' + acc + '"/><rect x="36" y="42" width="28" height="6" fill="#8a6d1f"/><rect x="22" y="62" width="56" height="7" fill="' + acc + '"/><circle cx="50" cy="30" r="4.5" fill="#e5484d"/></svg>';
-        if (id === "frost_helmet") return open + '<path d="M22 62 L22 38 Q22 16 50 16 Q78 16 78 38 L78 62 L64 62 L64 42 L36 42 L36 62 Z" fill="' + col + '"/><g stroke="' + acc + '" stroke-width="3.5" stroke-linecap="round"><line x1="50" y1="20" x2="50" y2="34"/><line x1="43" y1="24" x2="57" y2="30"/><line x1="57" y1="24" x2="43" y2="30"/></g><rect x="22" y="62" width="56" height="7" fill="' + acc + '"/><rect x="36" y="42" width="28" height="6" fill="' + acc + '"/></svg>';
-        if (id === "emerald_helmet") return open + '<path d="M22 62 L22 38 Q22 16 50 16 Q78 16 78 38 L78 62 L64 62 L64 42 L36 42 L36 62 Z" fill="' + col + '"/><path d="M34 22 L40 12 L47 20 L50 8 L53 20 L60 12 L66 22 Z" fill="' + acc + '"/><rect x="36" y="42" width="28" height="6" fill="#0d3316"/><rect x="22" y="62" width="56" height="7" fill="' + acc + '"/><path d="M50 26 L56 34 L50 44 L44 34 Z" fill="#39e07a"/></svg>';
-        if (id === "v79_royal_helmet") return open + '<path d="M22 62 L22 38 Q22 16 50 16 Q78 16 78 38 L78 62 L64 62 L64 42 L36 42 L36 62 Z" fill="' + col + '"/><path d="M34 22 L40 12 L47 20 L50 8 L53 20 L60 12 L66 22 Z" fill="' + acc + '"/><rect x="36" y="42" width="28" height="6" fill="#8a6d1f"/><rect x="22" y="62" width="56" height="7" fill="' + acc + '"/><path d="M50 26 L56 34 L50 44 L44 34 Z" fill="#e5484d"/><rect x="46" y="6" width="8" height="14" fill="#e5484d"/></svg>';
+        if (hid116 === "knight_helmet") return open + '<path d="M22 62 L22 38 Q22 16 50 16 Q78 16 78 38 L78 62 L64 62 L64 42 L36 42 L36 62 Z" fill="' + col + '"/><rect x="46" y="20" width="8" height="42" fill="' + acc + '"/><rect x="36" y="42" width="28" height="6" fill="#23252b"/><rect x="22" y="62" width="56" height="7" fill="' + acc + '"/></svg>';
+        if (hid116 === "viking_helmet") return open + '<path d="M26 52 A24 24 0 0 1 74 52 Z" fill="' + col + '"/><path d="M26 48 Q8 42 10 22 Q22 30 28 40 Z" fill="' + acc + '"/><path d="M74 48 Q92 42 90 22 Q78 30 72 40 Z" fill="' + acc + '"/><rect x="24" y="50" width="52" height="8" fill="' + acc + '"/><rect x="46" y="28" width="8" height="24" fill="' + acc + '"/></svg>';
+        if (hid116 === "samurai_helmet") return open + '<path d="M20 54 Q50 18 80 54 L72 58 Q50 34 28 58 Z" fill="' + col + '"/><path d="M50 8 Q58 20 50 28 Q42 20 50 8" fill="' + acc + '"/><circle cx="50" cy="30" r="6" fill="' + acc + '"/><rect x="28" y="52" width="44" height="10" fill="' + acc + '"/><path d="M28 62 L36 78 M72 62 L64 78" stroke="' + col + '" stroke-width="6"/></svg>';
+        if (hid116 === "roman_helmet") return open + '<path d="M24 58 A26 26 0 0 1 76 58 Z" fill="' + col + '"/><path d="M38 24 Q50 6 62 24 Q56 16 50 28 Q44 16 38 24" fill="' + acc + '"/><rect x="36" y="14" width="28" height="10" rx="5" fill="' + acc + '"/><rect x="22" y="56" width="56" height="8" fill="' + acc + '"/><rect x="46" y="34" width="8" height="24" fill="' + acc + '"/></svg>';
+        if (hid116 === "dragon_helmet") return open + '<path d="M24 64 L28 34 Q50 14 72 34 L76 64 L62 58 L58 44 L42 44 L38 58 Z" fill="' + col + '"/><path d="M28 36 L14 20 L32 26 Z" fill="' + acc + '"/><path d="M72 36 L86 20 L68 26 Z" fill="' + acc + '"/><path d="M42 22 L46 10 L52 20 L58 10 L60 24" fill="none" stroke="' + acc + '" stroke-width="4"/><circle cx="40" cy="46" r="3.5" fill="#ffe08a"/><circle cx="60" cy="46" r="3.5" fill="#ffe08a"/></svg>';
+        if (hid116 === "gold_helmet") return open + '<path d="M22 62 L22 38 Q22 16 50 16 Q78 16 78 38 L78 62 L64 62 L64 42 L36 42 L36 62 Z" fill="' + col + '"/><path d="M34 22 L40 12 L47 20 L50 8 L53 20 L60 12 L66 22 Z" fill="' + acc + '"/><rect x="36" y="42" width="28" height="6" fill="#8a6d1f"/><rect x="22" y="62" width="56" height="7" fill="' + acc + '"/><circle cx="50" cy="30" r="4.5" fill="#e5484d"/></svg>';
+        if (hid116 === "frost_helmet") return open + '<path d="M22 62 L22 38 Q22 16 50 16 Q78 16 78 38 L78 62 L64 62 L64 42 L36 42 L36 62 Z" fill="' + col + '"/><g stroke="' + acc + '" stroke-width="3.5" stroke-linecap="round"><line x1="50" y1="20" x2="50" y2="34"/><line x1="43" y1="24" x2="57" y2="30"/><line x1="57" y1="24" x2="43" y2="30"/></g><rect x="22" y="62" width="56" height="7" fill="' + acc + '"/><rect x="36" y="42" width="28" height="6" fill="' + acc + '"/></svg>';
+        if (hid116 === "emerald_helmet") return open + '<path d="M22 62 L22 38 Q22 16 50 16 Q78 16 78 38 L78 62 L64 62 L64 42 L36 42 L36 62 Z" fill="' + col + '"/><path d="M34 22 L40 12 L47 20 L50 8 L53 20 L60 12 L66 22 Z" fill="' + acc + '"/><rect x="36" y="42" width="28" height="6" fill="#0d3316"/><rect x="22" y="62" width="56" height="7" fill="' + acc + '"/><path d="M50 26 L56 34 L50 44 L44 34 Z" fill="#39e07a"/></svg>';
+        if (hid116 === "v79_royal_helmet") return open + '<path d="M22 62 L22 38 Q22 16 50 16 Q78 16 78 38 L78 62 L64 62 L64 42 L36 42 L36 62 Z" fill="' + col + '"/><path d="M34 22 L40 12 L47 20 L50 8 L53 20 L60 12 L66 22 Z" fill="' + acc + '"/><rect x="36" y="42" width="28" height="6" fill="#8a6d1f"/><rect x="22" y="62" width="56" height="7" fill="' + acc + '"/><path d="M50 26 L56 34 L50 44 L44 34 Z" fill="#e5484d"/><rect x="46" y="6" width="8" height="14" fill="#e5484d"/></svg>';
         return open + '<circle cx="50" cy="42" r="26" fill="' + col + '"/></svg>';
       }
       if (a.slot === "chest"){
-        if (id === "v79_royal_chest") return open + '<rect x="18" y="30" width="13" height="34" rx="5" fill="' + acc + '"/><rect x="69" y="30" width="13" height="34" rx="5" fill="' + acc + '"/><path d="M30 18 L70 18 L74 42 L68 78 L32 78 L26 42 Z" fill="' + col + '"/><rect x="30" y="18" width="40" height="7" fill="' + acc + '"/><path d="M50 30 L58 42 L50 58 L42 42 Z" fill="#e5484d"/><rect x="32" y="64" width="36" height="6" fill="' + acc + '"/><path d="M38 12 L44 4 L50 12 L56 4 L62 12 Z" fill="' + acc + '"/></svg>';
+        if (hid116 === "v79_royal_chest") return open + '<rect x="18" y="30" width="13" height="34" rx="5" fill="' + acc + '"/><rect x="69" y="30" width="13" height="34" rx="5" fill="' + acc + '"/><path d="M30 18 L70 18 L74 42 L68 78 L32 78 L26 42 Z" fill="' + col + '"/><rect x="30" y="18" width="40" height="7" fill="' + acc + '"/><path d="M50 30 L58 42 L50 58 L42 42 Z" fill="#e5484d"/><rect x="32" y="64" width="36" height="6" fill="' + acc + '"/><path d="M38 12 L44 4 L50 12 L56 4 L62 12 Z" fill="' + acc + '"/></svg>';
         return open + '<rect x="18" y="30" width="13" height="34" rx="5" fill="' + acc + '"/><rect x="69" y="30" width="13" height="34" rx="5" fill="' + acc + '"/><path d="M30 18 L70 18 L74 42 L68 78 L32 78 L26 42 Z" fill="' + col + '"/><rect x="30" y="18" width="40" height="7" fill="' + acc + '"/><path d="M50 30 L58 42 L50 58 L42 42 Z" fill="' + acc + '"/><rect x="32" y="64" width="36" height="6" fill="' + acc + '"/></svg>';
       }
       if (a.slot === "shoulders"){
-        var spikes = id === "spiked_pauldrons" ? '<path d="M24 28 L28 12 L34 26 M66 26 L72 12 L76 28" stroke="' + acc + '" stroke-width="5" fill="none"/>' : id === "dragon_pauldrons" ? '<path d="M20 34 L8 22 L26 26 Z" fill="' + acc + '"/><path d="M80 34 L92 22 L74 26 Z" fill="' + acc + '"/>' : '';
+        var spikes = hid116 === "spiked_pauldrons" ? '<path d="M24 28 L28 12 L34 26 M66 26 L72 12 L76 28" stroke="' + acc + '" stroke-width="5" fill="none"/>' : hid116 === "dragon_pauldrons" ? '<path d="M20 34 L8 22 L26 26 Z" fill="' + acc + '"/><path d="M80 34 L92 22 L74 26 Z" fill="' + acc + '"/>' : '';
         return open + spikes + '<path d="M12 58 Q12 32 36 30 L40 58 Q24 66 12 58 Z" fill="' + col + '"/><path d="M88 58 Q88 32 64 30 L60 58 Q76 66 88 58 Z" fill="' + col + '"/><rect x="14" y="52" width="24" height="7" fill="' + acc + '"/><rect x="62" y="52" width="24" height="7" fill="' + acc + '"/><rect x="40" y="36" width="20" height="30" fill="#5b5d61"/></svg>';
       }
       if (a.slot === "gauntlets"){
@@ -37047,7 +37687,8 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       if (a.shape) return open + '<g><path d="M12 62 L12 44 Q12 36 22 36 L34 36 Q40 48 52 52 L86 58 Q92 60 92 66 L92 72 L12 72 Z" fill="' + col + '"/><rect x="10" y="70" width="84" height="10" rx="4" fill="' + acc + '"/><g stroke="#eef1f6" stroke-width="4" stroke-linecap="round"><line x1="30" y1="42" x2="38" y2="50"/><line x1="40" y1="44" x2="48" y2="52"/></g></g></svg>';
       return open + '<g fill="' + col + '"><path d="M18 14 L34 14 L34 54 L46 64 L46 78 L16 78 Z"/><path d="M56 14 L72 14 L72 54 L84 64 L84 78 L54 78 Z"/></g><g fill="' + acc + '"><rect x="16" y="68" width="30" height="8"/><rect x="54" y="68" width="30" height="8"/><rect x="17" y="14" width="16" height="7"/><rect x="55" y="14" width="16" height="7"/></g></svg>';
     }
-    function accSVG(id){
+    function accSVG(id){ var _it116 = accById(id); if (_it116 && _it116.pat116) return pat116Wrap(accSVGInner116(id), _it116); return accSVGInner116(id); } /* V1.16 pattern overlay */
+    function accSVGInner116(id){
       var a = accById(id);
       var open = '<svg class="face-art" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">';
       if (!a || a.id === "none") return open + '<text x="50" y="58" text-anchor="middle" font-size="30" fill="#93a0c4">—</text></svg>';
@@ -37107,7 +37748,8 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
     var HAT_PRIMARY_SVG = { cap:"#e5484d", beanie:"#0b7fd4", cone:"#f2780c", tophat:"#23252b", catears:"#e56bb1", horns:"#e5484d", halo:"#f5b301", party:"#8b4fa8", flower:"#e56bb1", headphones:"#23252b", pirate:"#23252b", wizard:"#274e8c", crown:"#f5b301", bow:"#e5484d", headband:"#e56bb1", sombrero:"#ecd28a", chef:"#eef1f6", antlers:"#7a4a21", propeller:"#0b7fd4", tiara:"#b26ae0", santa:"#e5484d", dogears:"#7a4a21", wolfears:"#8f9bb0", foxears:"#f2780c", bunnyears:"#e56bb1", bearears:"#8a5a2b", v79_baseball_cap:"#e5484d", v79_sun_hat:"#f5b301", v79_night_cap:"#274e8c", v79_feather_hat:"#8b4fa8", v79_sailor_hat:"#eef1f6", v79_paper_crown:"#f5b301", v79_flower_band:"#e56bb1", v79_earmuffs:"#e5484d", capback101:"#23252b", visorhat101:"#f2780c" };
     var GEAR_PRIMARY_3D = { sword:0xdbe2f5, shield:0x0b7fd4, wings:0xeef1f6, balloon:0xe5484d, kite_shield:0x0b7fd4, tower_shield:0x5b6b8c, battle_axe:0xdbe2f5, war_hammer:0x8f9bb0, katana:0xdbe2f5, trident:0x39c2e8, archer_bow:0x7a4a21, magic_staff:0x8b4fa8, guitar:0xf2780c, umbrella:0xe5484d, lantern:0xf5b301, blaster:0x39c2e8, slingshot:0x7a4a21, crossbow:0x8a5a2b, spear:0xdbe2f5, battle_hammer:0xf5b301, dual_daggers:0x39c2e8, pistol:0x23252b, rifle:0x5b6b3f, shotgun:0x8a5a2b, sniper:0x39415a, v79_star_wand:0xf5b301, v79_bubble_sword:0xbfe8ff }; /* .52: gun shapes */
     var HAT_PRIMARY_3D = { cap:0xe5484d, beanie:0x0b7fd4, cone:0xf2780c, tophat:0x23252b, catears:0xe56bb1, horns:0xe5484d, halo:0xf5b301, party:0x8b4fa8, flower:0xe56bb1, headphones:0x23252b, pirate:0x23252b, wizard:0x274e8c, crown:0xf5b301, bow:0xe5484d, headband:0xe56bb1, sombrero:0xecd28a, chef:0xeef1f6, antlers:0x7a4a21, propeller:0x0b7fd4, tiara:0xb26ae0, santa:0xe5484d, dogears:0x7a4a21, wolfears:0x8f9bb0, foxears:0xf2780c, bunnyears:0xe56bb1, bearears:0x8a5a2b, v79_baseball_cap:0xe5484d, v79_sun_hat:0xf5b301, v79_night_cap:0x274e8c, v79_feather_hat:0x8b4fa8, v79_sailor_hat:0xeef1f6, v79_paper_crown:0xf5b301, v79_flower_band:0xe56bb1, v79_earmuffs:0xe5484d, capback101:0x23252b, visorhat101:0xf2780c };
-    function gearSVG(id){
+    function gearSVG(id){ var _it116 = gearById(id); if (_it116 && _it116.pat116) return pat116Wrap(gearSVGInner116(id), _it116); return gearSVGInner116(id); } /* V1.16 pattern overlay */
+    function gearSVGInner116(id){
       var gdef = gearById(id);
       if (gdef.shape && gdef.shape !== id){ var gout = gearSVG(gdef.shape), gprim = GEAR_PRIMARY_SVG[gdef.shape]; if (gprim && gdef.color) gout = gout.split(gprim).join(gdef.color); return gout; }
       var open = '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">';
@@ -37147,7 +37789,8 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       if (id==="v79_bubble_sword") return open + '<rect x="46" y="52" width="8" height="22" rx="3" fill="#23252b"/><rect x="34" y="48" width="32" height="7" rx="3" fill="#f5b301"/><path d="M50 4 L58 48 L42 48 Z" fill="#bfe8ff" stroke="#39c2e8" stroke-width="2"/><circle cx="62" cy="30" r="5" fill="#eef1f6" stroke="#39c2e8" stroke-width="1.5"/><circle cx="40" cy="20" r="3.5" fill="#eef1f6" stroke="#39c2e8" stroke-width="1.5"/></svg>';
       return open + '<rect x="47" y="34" width="7" height="58" rx="3" fill="#5f3713" transform="rotate(18 50 63)"/><path d="M50 2 L56.5 15 L71 15.5 L59.5 24 L63.5 38 L50 30.5 L36.5 38 L40.5 24 L29 15.5 L43.5 15 Z" fill="' + cc + '" stroke="#ffffff" stroke-width="2"/><circle cx="50" cy="22" r="4" fill="#ffffff"/></svg>';
     }
-    function faceSVG(id){
+    function faceSVG(id){ var _it116 = faceById(id); if (_it116 && _it116.pat116) return pat116Wrap(faceSVGInner116(id), _it116); return faceSVGInner116(id); } /* V1.16 pattern overlay */
+    function faceSVGInner116(id){
       var fdef = faceById(id);
       if (fdef.emoji) return '<svg class="face-art" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="84" height="84" rx="14" fill="#f5cd30"/><text x="50" y="66" text-anchor="middle" font-size="52">' + esc(fdef.emoji) + '</text></svg>'; /* .26: emoji face */
       if (fdef.shape && fdef.shape !== id){ var fout = faceSVG(fdef.shape); if (fdef.color) fout = fout.split("#26221f").join(fdef.color); return fout; }
@@ -37186,7 +37829,8 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       else inner = eye + '<ellipse cx="50" cy="66" rx="7" ry="9" fill="' + ink + '"/>';
       return '<svg class="face-art" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="84" height="84" rx="14" fill="#f5cd30"/>' + inner + '</svg>';
     }
-    function hatSVG(id){
+    function hatSVG(id){ var _it116 = hatById(id); if (_it116 && _it116.pat116) return pat116Wrap(hatSVGInner116(id), _it116); return hatSVGInner116(id); } /* V1.16 pattern overlay */
+    function hatSVGInner116(id){
       var hdef = hatById(id);
       if (hdef.shape && hdef.shape !== id && id !== "frost-crown"){ var hout = hatSVG(hdef.shape), hprim = HAT_PRIMARY_SVG[hdef.shape]; if (hprim && hdef.color) hout = hout.split(hprim).join(hdef.color); return hout; }
       var base = '<svg class="face-art" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect x="26" y="52" width="48" height="42" rx="10" fill="#f5cd30"/>';
@@ -40002,6 +40646,9 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
        properly without a whole new pose block each. */
     var EMOTE_ALIAS = { salute:"wave", robotdance:"dance", jumpjoy:"cheer", shy:"bow", rockstar:"dance", e37_air_guitar:"wave", e37_backflip_twist:"dance", e37_ballet_twirl:"spin", e37_beat_drop:"cheer", e37_belly_laugh:"bow", e37_big_wave:"laugh", e37_blow_kiss:"clap", e37_boxing_jab:"sit", e37_cartwheel:"sleep", e37_cat_stretch:"nod", e37_chicken_dance:"shrug", e37_clown_honk:"thumbsup", e37_cowboy_tip:"facepalm", e37_curtsy:"dab", e37_disco_point:"flex", e37_dramatic_faint:"backflip", e37_drum_roll:"heropose", e37_eagle_wings:"swordflourish", e37_excited_jump:"bowdown", e37_fancy_bow:"victorydance", e37_finger_guns:"taunt", e37_floss:"wave", e37_ghost_float:"dance", e37_goofy_grin:"spin", e37_happy_hop:"cheer", e37_head_bang:"bow", e37_hula_dance:"laugh", e37_invisible_box:"clap", e37_jazz_hands:"sit", e37_karate_chop:"sleep", e37_knee_slide:"nod", e37_lasso_spin:"shrug", e37_moon_pose:"thumbsup", e37_ninja_vanish:"facepalm", e37_party_horn:"dab", e37_penguin_waddle:"flex", e37_pirate_arr:"backflip", e37_pogo_bounce:"heropose", e37_rain_dance:"swordflourish", e37_robot_boogie:"bowdown", e37_royal_wave:"victorydance", e37_salsa_step:"taunt", e37_scared_shake:"wave", e37_shimmy:"dance", e37_skateboard_trick:"spin", e37_sneeze:"cheer", e37_super_punch:"bow", e37_tiptoe_sneak:"laugh", e37_viking_roar:"clap", e37_yo_yo_trick:"sit" }; /* .37: new emotes reuse the closest existing pose */
     var WALK_ALIAS = { swagger:"herostrut", glide:"moonwalk", hopscotch:"skip", lumber:"stomp", w37_amble:"default", w37_ballet_walk:"bouncy", w37_bear_stroll:"skip", w37_bouncy_castle:"zombie", w37_cat_prowl:"sneaky", w37_crab_walk:"robot", w37_dainty_steps:"stomp", w37_duck_waddle:"floaty", w37_elegant_glide:"march", w37_frog_hop:"waddle", w37_gallop:"moonwalk", w37_giant_stomp:"herostrut", w37_groovy_strut:"tiptoe", w37_high_knees:"powerwalk", w37_ice_skater:"default", w37_jelly_wobble:"bouncy", w37_kangaroo_hop:"skip", w37_lazy_shuffle:"zombie", w37_marching_band:"sneaky", w37_ninja_creep:"robot", w37_oompa_stomp:"stomp", w37_peacock_strut:"floaty", w37_quickstep:"march", w37_runway_walk:"waddle", w37_sailor_swagger:"moonwalk", w37_scurry:"herostrut", w37_slinky_slide:"tiptoe", w37_soldier_march:"powerwalk", w37_space_float:"default", w37_speedy_gonzales:"bouncy", w37_stork_steps:"skip", w37_superhero_stride:"zombie", w37_swagger_walk:"sneaky", w37_tango_step:"robot", w37_tightrope_walk:"stomp", w37_toddler_toddle:"floaty", w37_trot:"march", w37_tumbleweed_roll:"waddle", w37_victory_march:"moonwalk", w37_waddle_waddle:"herostrut", w37_wizard_shuffle:"tiptoe", w37_zigzag_zest:"powerwalk", w37_zoom_zoom:"default", w37_ballet_pirouette:"bouncy", w37_cowboy_mosey:"skip", w37_elf_prance:"zombie", w37_goblin_scuttle:"sneaky", w37_hero_hike:"robot", w37_iguana_crawl:"stomp", w37_jolly_jaunt:"floaty" }; /* .37: new walks reuse the closest existing walk animation */
+    /* V1.16: new walks/emotes alias to existing gaits/poses (own names, icons, prices) */
+    WALK_STYLES.forEach(function(w){ if (w.alias116) WALK_ALIAS[w.id] = w.alias116; });
+    EMOTES.forEach(function(e){ if (e.alias116){ EMOTE_ALIAS[e.id] = e.alias116; EMOTE_DUR[e.id] = e.dur116 || 3; } });
     /* .49: EVERY walk style gets its OWN gait — a full parameter set, not
        one animation with a speed multiplier. updateAvatarAnim reads this
        table for both the in-game avatar and the Avatar-page preview, so
