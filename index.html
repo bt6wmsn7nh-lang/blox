@@ -2069,6 +2069,11 @@
       .w3-search-bar{ display:flex; gap:.55rem; flex-wrap:wrap; }
       .w3-search-bar input{ flex:1 1 220px; min-width:0; padding:.65rem .95rem; border-radius:999px; min-height:2.8rem; }
       .w3-search-bar select{ padding:.65rem .8rem; border-radius:999px; min-height:2.8rem; }
+      /* .110 Discover fix: on phones the bar is a COLUMN, so the input's
+         220px flex-basis became its HEIGHT — a giant oval search box that
+         pushed every game off-screen ("Discover doesn't work"). In column
+         layout the basis must not size the input. Home search shares this. */
+      @media (max-width:700px){ .w3-search-bar input{ flex:0 0 auto; width:100%; height:2.8rem; } .w3-search-bar select, .w3-search-bar .btn{ flex:0 0 auto; width:100%; } }
       /* studio surfaces only — same layout, same order */
       .ed-top, .ed-side{ background:var(--surface); }
       .part-btns button, .mode-row button{ border-radius:12px; border:1.5px solid var(--line); background:var(--surface2);
@@ -2224,7 +2229,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">v2026-11-30.109</p> <!-- .106: version bump -->
+          <p class="auth-note blox-version" style="margin-top:.6rem">V1.10</p> <!-- .106: version bump -->
         </div>
       </div>
     </section>
@@ -3262,7 +3267,7 @@
       <div id="notifyHost70"></div>
     </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">v2026-11-30.109</span></footer> <!-- .106: version bump -->
+      <footer class="site-footer"><span class="blox-version">V1.10</span></footer> <!-- .106: version bump -->
     </div>
 
     <!-- .85 W1: maintenance lock overlay — full-viewport, OUTSIDE #appShell (the shell is hidden for editor/play views, so an in-shell overlay would vanish in a game). Big centered panel taking most of the screen. Covers the top bar, side nav and every view; pointer-events on, so it blocks ALL clicks underneath. Shown/hidden by renderStatusBanners(); never shown to the owner or on the auth view. No `hidden` attribute here on purpose: the CSS defaults it to display:none and JS toggles style.display (see E1). -->
@@ -5200,7 +5205,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "2026-11-30.109"; /* .106: version bump */ /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
+    window.BLOX_VERSION = "V1.10"; /* .106: version bump */ /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
        .49 Dad fixes (from the .47 live play-test): the staircase is unmissable now (red-carpet steps, handrail, runner rug, glowing newel, floating STAIRS sign), the laundry doorway is widened to 2.8 with the washer + dryer facing it, and the camera raises over furniture / fades occluders / only hides the avatar inside-the-head close instead of filling the screen with wall.
        .49 99 Nights fixes: bot rescues are paced (player finds a site first, or one bot rescue per day from day 2), rescued children's tags say HOME SAFE, holding E by a pine chops it down (with the chop prompt + progress), chop power respects axe/class again, owls are repelled by firelight, and the 99 Nights byline reads BLOX on the card and the detail page alike.
        .49 Blade Ball fixes (from the .48 live play-test): the block window is widened and a block pressed while the ball closes in stays live until it arrives (deflect verified end-to-end), the Block READY pill is a real clickable button on desktop, a player elimination no longer ends the round — in Solo Practice the round ends there and the eliminated player returns to the lobby instead of auto-starting the next round; the winner is named in chat + banner with +10 Coins to the winning player/team.
@@ -5463,7 +5468,8 @@
         try { apply(ent.docs, { stale: !!CAT108_STALE[name], cached: true }); } catch(e){}
       }
       var age = Date.now() - (ent.at || 0);
-      var want = opts.force || !ent.docs || age > ttlMs || (opts.staleMs && age > opts.staleMs);
+      var want = opts.force || !ent.docs || age > ttlMs || (opts.staleMs && age > opts.staleMs) ||
+        (ent.docs && ent.docs.length === 0 && age > 30000); /* .110: an empty result never sticks for the whole TTL — re-check after 30s */
       if (want && !opts.force && typeof P !== "undefined" && P && ent.docs) want = false; /* .108: catalog refresh suspends while playing — the saved copy paints, refresh waits for exit */
       if (!want) return Promise.resolve(ent.docs);
       if (ent.inflight) return ent.inflight;
@@ -15936,6 +15942,7 @@
           '<div id="discRecoWrap99" hidden><div class="section-head"><h2>Recommended for you</h2><p id="discRecoSub62"></p></div><div class="game-row" id="discRecoRow62"></div><p class="empty-note" id="discRecoEmpty62" hidden></p></div>' +
           '<div class="section-head"><h2>BLOX Originals</h2><p>Made for Blox — not a remake of another game</p></div><div class="game-row" id="discOriginalsRow78"></div><p class="empty-note" id="discOriginalsEmpty78" hidden>No Originals yet.</p>' +
           '<div class="section-head"><h2>Recently played</h2><p>Your last-played games, newest first</p></div><div class="game-row" id="discRecentRow62"></div><p class="empty-note" id="discRecentEmpty62" hidden>Nothing played yet — play a game and it will show up here.</p>' +
+          '<div id="discPlacesStatus110"></div>' +
           '<div class="section-head"><h2>Browse</h2><p id="discCount62"></p></div><div class="game-row" id="discResults62"></div><p class="empty-note" id="discEmpty62" hidden></p>' +
           '</div>';
         var inp = $("discSearch62");
@@ -15990,19 +15997,60 @@
       if (inp2 && inp2.value !== discQuery62) inp2.value = discQuery62;
       var sel2 = $("discSort62");
       if (sel2) sel2.value = discSort62;
-      var reco = recommended62(8);
-      fillRow62("discRecoRow62", reco.list, { limit: 8, emptyId: "discRecoEmpty62" });
+      /* .110: each Discover section is isolated — a failure in Recommended /
+         Recently played / Originals can never blank Browse (built-ins are
+         static and must always show, network or not). */
+      var reco = { list: [] };
+      try { reco = recommended62(8); } catch(e){}
+      try { fillRow62("discRecoRow62", reco.list, { limit: 8, emptyId: "discRecoEmpty62" }); } catch(e){}
       /* .99: the whole Recommended row (heading included) stays hidden
          until the player has real play history to base it on. */
       var rw99 = $("discRecoWrap99");
       if (rw99) rw99.hidden = !reco.list.length;
       var rs = $("discRecoSub62");
       if (rs) rs.textContent = "More like the games you've played recently";
-      fillRow62("discRecentRow62", recentlyPlayed62(), { limit: 8, emptyId: "discRecentEmpty62", lastPlayed104: true });
-      renderOriginals78(); /* .78 §7A: BLOX Originals row (Home + Discover hosts) */
+      try { fillRow62("discRecentRow62", recentlyPlayed62(), { limit: 8, emptyId: "discRecentEmpty62", lastPlayed104: true }); } catch(e){}
+      try { renderOriginals78(); } catch(e){} /* .78 §7A: BLOX Originals row (Home + Discover hosts) */
+      discPlacesStatus110();
       renderDiscResults62();
       loadPlatform77(false); /* .77 W2: per-card counts on Discover cards */
       loadRatingTotals78(false); /* .78 W1: rating totals for card spans */
+    }
+    /* .110: honest player-made-games state for Discover. Built-ins never
+       depend on this read; only the user-games portion can be loading /
+       failed, and only that portion gets the Retry. */
+    function discPlacesStatus110(){
+      var host = $("discPlacesStatus110");
+      if (!host) return;
+      host.innerHTML = "";
+      var ent = (typeof CAT108 !== "undefined") ? CAT108.places : null;
+      var failed = (typeof CAT108_FAILED !== "undefined" && CAT108_FAILED.places) || (typeof FB !== "undefined" && !FB.ok);
+      var loaded = !!(ent && ent.docs);
+      if (loaded && ent.docs.length > 0 && !failed) return; /* user games are in — no note needed */
+      var p = document.createElement("p");
+      p.className = "empty-note";
+      if (failed){
+        p.textContent = "Showing all the built-in games. Player-made games couldn't load just now (Blox may be busy) — ";
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "btn sm"; b.textContent = "Retry player-made games";
+        b.addEventListener("click", function(){
+          b.disabled = true; b.textContent = "Loading…";
+          loadPlaces108({ force: true }).then(function(){ if (active108("discover")) renderDiscover62(); });
+        });
+        p.appendChild(b);
+      } else if (!loaded){
+        p.textContent = "Loading player-made games… the built-in games below are ready to play.";
+      } else {
+        p.textContent = "No player-made games are published yet — every built-in game is below. ";
+        var b2 = document.createElement("button");
+        b2.type = "button"; b2.className = "btn sm"; b2.textContent = "Check again";
+        b2.addEventListener("click", function(){
+          b2.disabled = true; b2.textContent = "Loading…";
+          loadPlaces108({ force: true }).then(function(){ if (active108("discover")) renderDiscover62(); });
+        });
+        p.appendChild(b2);
+      }
+      host.appendChild(p);
     }
     function renderDiscResults62(){
       var row = $("discResults62");
@@ -16030,7 +16078,8 @@
       else list.sort(byLikes62);
       row.innerHTML = "";
       list.forEach(function(g){
-        row.appendChild(gameCard(g, (typeof g.build === "function") ? g.id : "user", { fav: true }));
+        try { row.appendChild(gameCard(g, (typeof g.build === "function") ? g.id : "user", { fav: true })); }
+        catch(e){ /* .110: one broken card never blanks Discover */ }
       });
       row.hidden = list.length === 0;
       var count = $("discCount62");
@@ -26210,7 +26259,11 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       "growagarden": ["Simulator", "Building"],
       "hush": ["Survival", "Horror", "Adventure"],
       "brookhaven-rp": ["Roleplay", "Sandbox", "Building"] /* .90 W3 */,
-      "adopt-me": ["Roleplay", "Simulator"] /* .90 W2 */
+      "adopt-me": ["Roleplay", "Simulator"], /* .90 W2 */
+      "pizza-place": ["Roleplay", "Simulator", "Tycoon"], /* .110: newest built-ins get real Discover categories */
+      "ragdoll": ["Sandbox", "Adventure", "Obby"],
+      "school-hangout": ["Roleplay", "Sandbox"],
+      "color-cascade": ["Adventure", "Mystery", "Survival"]
     };
     /* .62 W3: the 17 Discover categories. Popular / Trending /
        Recommended are meta-filters (a ranking, not a genre); the other 14
@@ -27751,7 +27804,8 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       row.innerHTML = "";
       var items = (list || []).slice(0, (opts && opts.limit) || 8);
       items.forEach(function(g){
-        row.appendChild(gameCard(g, (typeof g.build === "function") ? g.id : "user", { fav: true, lastPlayed104: !!(opts && opts.lastPlayed104) }));
+        try { row.appendChild(gameCard(g, (typeof g.build === "function") ? g.id : "user", { fav: true, lastPlayed104: !!(opts && opts.lastPlayed104) })); }
+        catch(e){ /* .110: one broken card never blanks a row */ }
       });
       row.hidden = items.length === 0;
       var empty = (opts && opts.emptyId) ? $(opts.emptyId) : null;
@@ -30210,6 +30264,9 @@ function openTradeComposer67(puid, pname){
         return u.ownedArmory;
       }
       if (type === "acc"){ if (!u.ownedAcc) u.ownedAcc = []; return u.ownedAcc; }
+      if (type === "hair"){ if (!u.ownedHairs) u.ownedHairs = []; return u.ownedHairs; } /* .110 bundle pieces */
+      if (type === "dress"){ if (!u.ownedDresses) u.ownedDresses = []; return u.ownedDresses; }
+      if (type === "body"){ if (!u.ownedBodies) u.ownedBodies = ["classic"]; return u.ownedBodies; }
       if (type === "decal"){ if (!u.ownedDecals) u.ownedDecals = []; return u.ownedDecals; } /* .27 */
       return type === "hat" ? u.owned : type === "face" ? u.ownedFaces : type === "gear" ? u.ownedGear :
              type === "shirt" ? u.ownedShirts : type === "pants" ? u.ownedPants : u.ownedTshirts;
@@ -30218,6 +30275,8 @@ function openTradeComposer67(puid, pname){
       if (type === "acc") return equippedAcc(u, (item && item.slot) || "face"); /* .26: accessories live in per-slot fields, not one slot */
       if (type === "helmet" || type === "chest" || type === "shoulders" || type === "gauntlets" || type === "boots") return equippedArmory(u, type);
       if (type === "decal") return ""; /* .27: decals aren't worn — they go on T-shirts and Studio parts */
+      if (type === "armory") return equippedArmory(u, (item && item.slot) || "helmet"); /* .110 bundle pieces */
+      if (type === "hair") return u.hair; if (type === "dress") return u.dress; if (type === "body") return u.body;
       return type === "hat" ? u.hat : type === "face" ? u.face : type === "gear" ? u.gear :
              type === "shirt" ? u.shirt : type === "pants" ? u.pants : u.tshirt;
     }
@@ -30231,6 +30290,10 @@ function openTradeComposer67(puid, pname){
       if (type === "decal") return; /* .27: decals aren't worn */
       if (type === "acc"){ var _sl = slot || (customById(id) || {}).slot || "face"; u[accField(_sl)] = id; return; } /* .26: accessories equip into their own slot field */
       if (type === "helmet" || type === "chest" || type === "shoulders" || type === "gauntlets" || type === "boots"){ u[armoryField(type)] = id; return; }
+      if (type === "armory"){ u[armoryField(slot || (armoryById(id) || {}).slot || "helmet")] = id; return; } /* .110 bundle pieces */
+      if (type === "hair"){ u.hair = id; return; }
+      if (type === "dress"){ u.dress = id; return; }
+      if (type === "body"){ u.body = id; u.bodyParts = Object.assign({}, bodyById(id).parts); return; }
       if (type === "hat") u.hat = id; else if (type === "face") u.face = id; else if (type === "gear") u.gear = id;
       else if (type === "shirt") u.shirt = id; else if (type === "pants") u.pants = id; else u.tshirt = id;
     }
@@ -30245,6 +30308,10 @@ function openTradeComposer67(puid, pname){
       if (item.type === "shirt") return shirtSVG(item.id);
       if (item.type === "pants") return pantsSVG(item.id);
       if (item.type === "acc") return accSVG(item.id); /* .26 */
+      if (item.type === "hair") return hairSVG(item.id); /* .110 bundle pieces */
+      if (item.type === "dress") return dressSVG(item.id);
+      if (item.type === "armory") return armorySVG(item.id);
+      if (item.type === "body") return bodySVG(item.id);
       if (item.type === "decal") return decalItemSVG(item); /* .27 */
       return tshirtSVG(item.id);
     }
@@ -32521,7 +32588,47 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
           { type: "shirt", id: "tealhoody" },
           { type: "pants", id: "whitepants" },
           { type: "acc", id: "mittens", slot: "hands" }
-        ] }
+        ] },
+      /* .110 — 18 new bundle AVATARS: complete looks (7 pieces each) built
+         from existing catalog pieces, incl. body / armory / gear / hair /
+         dress pieces (bundlePieceDef84 + ownedListFor + equipItem now
+         resolve those types end-to-end). Same 10%-off-unowned pricing. */
+      { id: "knight110", name: "Knight Avatar", icon: "⚔️", desc: "Full plate armor, sword and boots — ready to guard the plaza.",
+        pieces: [ { type: "armory", id: "knight_helmet", slot: "helmet" }, { type: "face", id: "v101_hero" }, { type: "shirt", id: "s37_jacket_silver" }, { type: "armory", id: "knight_chest", slot: "chest" }, { type: "pants", id: "p37_royal_silver" }, { type: "gear", id: "sword" }, { type: "armory", id: "knight_boots", slot: "boots" } ] },
+      { id: "ninja110", name: "Shadow Ninja Avatar", icon: "🥷", desc: "Bandana, shadow gear and a katana — silent and sneaky.",
+        pieces: [ { type: "hat", id: "bandana" }, { type: "face", id: "cool" }, { type: "shirt", id: "shadowjacket" }, { type: "pants", id: "shadowcamo" }, { type: "gear", id: "shadowkatana" }, { type: "acc", id: "gloves", slot: "hands" }, { type: "armory", id: "shadow_boots", slot: "boots" } ] },
+      { id: "pirate110", name: "Pirate Captain Avatar", icon: "🏴‍☠️", desc: "Pirate hat, eye patch and cutlass — captain of the whole server.",
+        pieces: [ { type: "hat", id: "pirate" }, { type: "face", id: "grin" }, { type: "shirt", id: "checkshirt" }, { type: "pants", id: "khaki" }, { type: "acc", id: "eyepatch", slot: "face" }, { type: "gear", id: "sword" }, { type: "armory", id: "roman_boots", slot: "boots" } ] },
+      { id: "astro110", name: "Astronaut Avatar", icon: "🚀", desc: "Cyber visor, white suit and a jetpack — straight to the moon.",
+        pieces: [ { type: "hair", id: "buzzfade" }, { type: "face", id: "wow" }, { type: "acc", id: "v101_cyber_visor", slot: "face" }, { type: "shirt", id: "whitejacket" }, { type: "pants", id: "whitepants" }, { type: "acc", id: "jetpack", slot: "back" }, { type: "armory", id: "v101_cloud_sneakers", slot: "boots" } ] },
+      { id: "robot110", name: "Robot Avatar", icon: "🤖", desc: "A whole robot body, pixel face, headphones and a blaster.",
+        pieces: [ { type: "body", id: "robot" }, { type: "face", id: "v101_pixel" }, { type: "shirt", id: "s37_jacket_silver" }, { type: "pants", id: "p37_camo_silver" }, { type: "acc", id: "v101_headphones", slot: "ears" }, { type: "gear", id: "blaster" }, { type: "armory", id: "steel_boots", slot: "boots" } ] },
+      { id: "dragon110", name: "Dragon Avatar", icon: "🐉", desc: "Dragon helm and gauntlets, ember cape and a flaming axe.",
+        pieces: [ { type: "armory", id: "dragon_helmet", slot: "helmet" }, { type: "face", id: "wolfface" }, { type: "shirt", id: "sunsetflame" }, { type: "pants", id: "lavatrack" }, { type: "acc", id: "a37_cape_ember", slot: "back" }, { type: "gear", id: "emberaxe" }, { type: "armory", id: "dragon_gauntlets", slot: "gauntlets" } ] },
+      { id: "wizard110", name: "Wizard Avatar", icon: "🧙", desc: "Crimson wizard hat, hero coat and a crystal staff full of magic.",
+        pieces: [ { type: "hat", id: "h37_wizard_crimson" }, { type: "face", id: "starryeyed" }, { type: "shirt", id: "v101_hero_coat" }, { type: "pants", id: "purplegalaxy" }, { type: "gear", id: "crystalstaff" }, { type: "acc", id: "v79_moon_necklace", slot: "neck" }, { type: "armory", id: "v101_platform_shoes", slot: "boots" } ] },
+      { id: "hero110", name: "Superhero Avatar", icon: "🦸", desc: "Red hero cape, retro jersey and high-tops — here to save the day.",
+        pieces: [ { type: "hair", id: "wildspikes" }, { type: "face", id: "v79_determined" }, { type: "shirt", id: "v101_retro_jersey" }, { type: "pants", id: "trackpants" }, { type: "acc", id: "v101_hero_cape", slot: "back" }, { type: "acc", id: "sportband", slot: "hands" }, { type: "armory", id: "v101_high_tops", slot: "boots" } ] },
+      { id: "zombie110", name: "Zombie Avatar", icon: "🧟", desc: "A whole zombie body, shaggy hair and combat boots. Brains!",
+        pieces: [ { type: "body", id: "zombie" }, { type: "hair", id: "shaggymullet" }, { type: "face", id: "dizzy" }, { type: "shirt", id: "v79_flannel" }, { type: "pants", id: "camo" }, { type: "acc", id: "dogtags", slot: "neck" }, { type: "armory", id: "v101_combat_boots", slot: "boots" } ] },
+      { id: "vampire110", name: "Vampire Avatar", icon: "🧛", desc: "Vampire body, tuxedo, silver cape and a gem choker.",
+        pieces: [ { type: "body", id: "vampire" }, { type: "hair", id: "slickback" }, { type: "face", id: "f37_grin_midnight" }, { type: "shirt", id: "tuxshirt" }, { type: "pants", id: "blackpants" }, { type: "acc", id: "a37_cape_silver", slot: "back" }, { type: "acc", id: "choker", slot: "neck" } ] },
+      { id: "cowboy110", name: "Cowboy Avatar", icon: "🤠", desc: "Cowboy hat, red flannel, jeans and a trusty slingshot.",
+        pieces: [ { type: "hat", id: "cowboy" }, { type: "face", id: "wink" }, { type: "shirt", id: "v101_red_flannel" }, { type: "pants", id: "jeans" }, { type: "acc", id: "leathergloves", slot: "hands" }, { type: "gear", id: "slingshot" }, { type: "armory", id: "roman_boots", slot: "boots" } ] },
+      { id: "chef110", name: "Chef Avatar", icon: "👨‍🍳", desc: "Chef hat, striped shirt, scarf and mittens — dinner is served.",
+        pieces: [ { type: "hat", id: "chef" }, { type: "face", id: "happy" }, { type: "shirt", id: "striped" }, { type: "pants", id: "plaidpants" }, { type: "acc", id: "scarf", slot: "neck" }, { type: "acc", id: "mittens", slot: "hands" }, { type: "armory", id: "v101_mary_janes", slot: "boots" } ] },
+      { id: "racer110", name: "Racer Avatar", icon: "🏎️", desc: "Backwards cap, sunset jersey, chrome shades and glow runners.",
+        pieces: [ { type: "hat", id: "v101_backwards_cap" }, { type: "face", id: "cool" }, { type: "shirt", id: "sunsetjersey" }, { type: "pants", id: "racerpants" }, { type: "acc", id: "v101_chrome_shades", slot: "face" }, { type: "acc", id: "gloves", slot: "hands" }, { type: "armory", id: "v101_glow_runners", slot: "boots" } ] },
+      { id: "skater110", name: "Skater Avatar", icon: "🛹", desc: "Messy layers, band tee, wide jeans and rainbow skate shoes.",
+        pieces: [ { type: "hair", id: "v101_cocoa_layers" }, { type: "face", id: "silly" }, { type: "shirt", id: "v101_band_tee" }, { type: "pants", id: "v101_wide_jeans" }, { type: "acc", id: "v101_padlock_chain", slot: "neck" }, { type: "acc", id: "bracelet", slot: "hands" }, { type: "armory", id: "v101_rainbow_skate", slot: "boots" } ] },
+      { id: "princess110", name: "Starlight Princess Avatar", icon: "👸", desc: "Tiara, starlight gown, pearls and a magic star wand.",
+        pieces: [ { type: "hat", id: "tiara" }, { type: "hair", id: "extralong" }, { type: "face", id: "hearteyes" }, { type: "dress", id: "stargown" }, { type: "acc", id: "pearl", slot: "neck" }, { type: "acc", id: "v79_pearl_earrings", slot: "ears" }, { type: "gear", id: "v79_star_wand" } ] },
+      { id: "monster110", name: "Monster Avatar", icon: "👹", desc: "A whole werewolf body, wolf ears and tail, and a battle axe.",
+        pieces: [ { type: "body", id: "werewolf" }, { type: "hat", id: "wolfears" }, { type: "face", id: "dogface" }, { type: "shirt", id: "s37_camo_forest" }, { type: "pants", id: "junglecamo" }, { type: "acc", id: "wolftail", slot: "back" }, { type: "gear", id: "battle_axe" } ] },
+      { id: "lava110", name: "Lava Avatar", icon: "🌋", desc: "Horns, lava hoodie and a crimson sword — too hot to handle.",
+        pieces: [ { type: "hat", id: "horns" }, { type: "face", id: "f37_angryface_ember" }, { type: "shirt", id: "lavahoodie" }, { type: "pants", id: "p37_track_crimson" }, { type: "acc", id: "a37_gloves_crimson", slot: "hands" }, { type: "gear", id: "g37_sword_crimson" }, { type: "armory", id: "dragon_boots", slot: "boots" } ] },
+      { id: "galaxy110", name: "Galaxy Avatar", icon: "🌌", desc: "Space pigtails, galaxy clothes, star shades and a star backpack.",
+        pieces: [ { type: "hair", id: "v79_space_pigtails" }, { type: "face", id: "v79_mooneyes" }, { type: "shirt", id: "galaxyshirt" }, { type: "pants", id: "galaxypants" }, { type: "acc", id: "starpack", slot: "back" }, { type: "acc", id: "starglasses", slot: "face" }, { type: "armory", id: "v101_platform_shoes", slot: "boots" } ] }
     ];
     /* Catalog entry for one bundle piece, or null when the id is not in
        its catalog (the byId helpers fall back to a "none" placeholder on
@@ -32535,6 +32642,11 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       else if (piece.type === "shirt") def = shirtById(piece.id);
       else if (piece.type === "pants") def = pantsById(piece.id);
       else if (piece.type === "acc") def = accById(piece.id);
+      else if (piece.type === "gear") def = gearById(piece.id); /* .110 bundle avatars */
+      else if (piece.type === "armory") def = armoryById(piece.id);
+      else if (piece.type === "hair") def = hairById(piece.id);
+      else if (piece.type === "dress") def = dressById(piece.id);
+      else if (piece.type === "body") def = bodyById(piece.id);
       else def = customById(piece.id);
       return (def && def.id === piece.id) ? def : null;
     }
@@ -32575,6 +32687,31 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
     }
     function equipBundle84(bundle){
       if (!S.user || !bundle) return;
+      if (typeof maintLock85 === "function" && maintLock85()){ toast("Blox is under maintenance right now — check back soon."); return; }
+      /* .110: Equip-all wears the WHOLE look — when every piece is owned,
+         slots the bundle doesn't use are cleared first (old cape / gear /
+         dress / body / package included), so the avatar matches the card.
+         Partial ownership keeps the old behavior: equip what's owned. */
+      if (bundleSums84(bundle, S.user).unownedCount === 0){
+        var has110 = {}, accSlots110 = {}, armSlots110 = {};
+        (bundle.pieces || []).forEach(function(piece){
+          has110[piece.type] = true;
+          if (piece.type === "acc") accSlots110[piece.slot || (bundlePieceDef84(piece) || {}).slot] = true;
+          if (piece.type === "armory") armSlots110[piece.slot || (bundlePieceDef84(piece) || {}).slot] = true;
+        });
+        var u110 = S.user;
+        if (!has110.hat) u110.hat = "none";
+        if (!has110.hair) u110.hair = "none";
+        if (!has110.shirt) u110.shirt = "none";
+        if (!has110.pants) u110.pants = "none";
+        if (!has110.dress) u110.dress = "none";
+        u110.tshirt = "none";
+        if (!has110.gear) u110.gear = "none";
+        if (!has110.body){ u110.body = "classic"; u110.bodyParts = Object.assign({}, bodyById("classic").parts); }
+        u110.package = "none";
+        ["face","ears","neck","back","hands"].forEach(function(sl){ if (!accSlots110[sl]) u110[accField(sl)] = "none"; });
+        ["helmet","chest","shoulders","gauntlets","boots"].forEach(function(sl){ if (!armSlots110[sl]) u110[armoryField(sl)] = "none"; });
+      }
       var n = 0;
       (bundle.pieces || []).forEach(function(piece){
         if (!bundleOwnsPiece84(piece, S.user)) return;
@@ -32609,7 +32746,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         sec.id = "stab-bundles"; sec.className = anchorSec.className;
         sec.hidden = true;
         var h = document.createElement("h3");
-        h.textContent = "Outfit bundles — a full look for 10% less than buying each piece. Pieces you already own are never charged twice.";
+        h.textContent = "Bundle avatars — a complete look for 10% less than buying each piece. Pieces you already own are never charged twice, and Equip-all wears the whole avatar in one tap. Tap a piece to see it in its own tab.";
         sec.appendChild(h);
         var g = document.createElement("div");
         g.id = "shopBundleGrid84"; g.className = "shop-grid";
@@ -32617,6 +32754,75 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         anchorSec.parentNode.insertBefore(sec, anchorSec.nextSibling);
       }
       BUNDLES_TAB_BUILT84 = true;
+    }
+    /* .110: composed avatar preview for a bundle card — blocky body in the
+       bundle's own shirt/pants/dress/body colors, with the real face, hat
+       or hair, helmet, cape/backpack, gear and boots art layered on.
+       (A live 3D thumbnail per card would mean 23 WebGL scenes in the
+       Shop grid; this SVG is built from the same piece art the cards
+       already use, so it always matches what Equip-all puts on.) */
+    function bundleNestedArt110(piece, x, y, w, h){
+      var art = "";
+      try { art = itemArt(piece); } catch (e) { return ""; }
+      if (!art || art.indexOf("<svg") !== 0) return "";
+      return art.replace("<svg ", '<svg x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" ');
+    }
+    function bundlePreview110(bundle){
+      var byType = {}, accs = [], arms = [];
+      (bundle.pieces || []).forEach(function(piece){
+        var def = bundlePieceDef84(piece); if (!def) return;
+        if (piece.type === "acc") accs.push({ piece: piece, def: def });
+        else if (piece.type === "armory") arms.push({ piece: piece, def: def });
+        else if (!byType[piece.type]) byType[piece.type] = { piece: piece, def: def };
+      });
+      function armSlot(slot){ for (var i = 0; i < arms.length; i++) if ((arms[i].piece.slot || arms[i].def.slot) === slot) return arms[i]; return null; }
+      var bodyStyle = byType.body ? (BODY_PART_STYLES[(byType.body.def.parts || {}).head] || {}) : {};
+      var headCol = bodyStyle.head || "#f5cd30";
+      var torsoCol = (armSlot("chest") && armSlot("chest").def.color) ||
+        (byType.dress && byType.dress.def.base) || (byType.shirt && byType.shirt.def.base) ||
+        ((BODY_PART_STYLES[(byType.body && byType.body.def.parts || {}).torso] || {}).torso) || "#0b7fd4";
+      var legCol = (byType.dress && byType.dress.def.base) || (byType.pants && byType.pants.def.base) ||
+        ((BODY_PART_STYLES[(byType.body && byType.body.def.parts || {}).legL] || {}).legs) || "#a4bd47";
+      var armCol = (byType.shirt && byType.shirt.def.base) || torsoCol;
+      var out = '<svg viewBox="0 0 100 118" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + esc(bundle.name) + ' preview">';
+      out += '<rect x="2" y="2" width="96" height="114" rx="14" fill="#1b2a4a"/>';
+      accs.forEach(function(a){ if ((a.piece.slot || a.def.slot) === "back") out += bundleNestedArt110(a.piece, 14, 34, 72, 72); });
+      out += '<rect x="17" y="50" width="11" height="30" rx="3" fill="' + armCol + '"/><rect x="72" y="50" width="11" height="30" rx="3" fill="' + armCol + '"/>';
+      if (byType.dress && byType.dress.def.kind !== "skirt"){
+        out += '<path d="M38 46 L62 46 L60 62 L78 102 L22 102 L40 62 Z" fill="' + torsoCol + '"/>';
+        out += '<rect x="36" y="100" width="12" height="12" rx="3" fill="' + headCol + '"/><rect x="52" y="100" width="12" height="12" rx="3" fill="' + headCol + '"/>';
+      } else {
+        out += '<rect x="29" y="46" width="42" height="34" rx="4" fill="' + torsoCol + '"/>';
+        out += '<rect x="30" y="80" width="18" height="32" rx="3" fill="' + legCol + '"/><rect x="52" y="80" width="18" height="32" rx="3" fill="' + legCol + '"/>';
+      }
+      if (armSlot("boots")) out += bundleNestedArt110(armSlot("boots").piece, 24, 88, 52, 30);
+      if (byType.gear) out += bundleNestedArt110(byType.gear.piece, 62, 52, 36, 36);
+      out += '<rect x="34" y="14" width="32" height="30" rx="6" fill="' + headCol + '"/>';
+      if (byType.hair) out += bundleNestedArt110(byType.hair.piece, 18, -20, 64, 64);
+      if (byType.hat) out += bundleNestedArt110(byType.hat.piece, 18, -20, 64, 64);
+      if (byType.face) out += bundleNestedArt110(byType.face.piece, 34, 13, 32, 32);
+      if (armSlot("helmet")) out += bundleNestedArt110(armSlot("helmet").piece, 22, -6, 56, 56);
+      accs.forEach(function(a){ if ((a.piece.slot || a.def.slot) === "face") out += bundleNestedArt110(a.piece, 30, 8, 40, 40); });
+      out += '</svg>';
+      return out;
+    }
+    /* .110: tap a piece row to jump to that piece in its own Shop tab. */
+    function bundlePieceTab110(piece){
+      return { hat: "hats", hair: "hats", face: "faces", shirt: "shirts", pants: "pants",
+               dress: "dresses", acc: "accessories", gear: "gear", armory: "armory", body: "bodies" }[piece.type] || "bundles";
+    }
+    function bundleJumpToPiece110(piece){
+      var tab = bundlePieceTab110(piece);
+      shopSearch84 = ""; shopSort84 = "newest"; shopOwned84 = "all"; /* never land on a filtered-out card */
+      S.stab = tab;
+      renderShop();
+      setTimeout(function(){
+        var sec = $("stab-" + tab); if (!sec) return;
+        var card = sec.querySelector('[data-itemid84="' + piece.id + '"]'); if (!card) return;
+        try { card.scrollIntoView({ block: "center" }); } catch (e) { try { card.scrollIntoView(); } catch (e2) {} }
+        card.style.outline = "3px solid #8b4fa8"; card.style.outlineOffset = "2px";
+        setTimeout(function(){ card.style.outline = ""; card.style.outlineOffset = ""; }, 1600);
+      }, 60);
     }
     function renderBundles84(){
       var grid = $("shopBundleGrid84");
@@ -32626,24 +32832,45 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         var sums = bundleSums84(bundle, S.user);
         var card = document.createElement("div");
         card.className = "shop-card" + (sums.unownedCount === 0 ? " equipped" : "");
-        var head = '<span class="art"><span style="font-size:2.3rem;line-height:1.1">' + bundle.icon + '</span></span>' +
-          '<span class="nm">' + esc(bundle.name) + '</span>' +
+        /* .110: search/sort/owned-filter data — name includes every piece
+           (searching "katana" finds the ninja), price is the real bundle
+           price for THIS player (0 once fully owned). No data-itemid84:
+           a bundle is not an inventory item / recently-viewed entry. */
+        var pieceNames110 = (bundle.pieces || []).map(function(piece){
+          var d = bundlePieceDef84(piece); return d ? d.name : "";
+        }).join(" ");
+        card.setAttribute("data-name84", bundle.name + " " + bundle.desc + " " + pieceNames110);
+        card.setAttribute("data-price84", sums.price);
+        card.setAttribute("data-owned84", sums.unownedCount === 0 ? "1" : "0");
+        var isNew110 = /110$/.test(bundle.id);
+        var head = '<span class="art">' + bundlePreview110(bundle) + '</span>' +
+          '<span class="nm">' + bundle.icon + ' ' + esc(bundle.name) + (isNew110 ? ' <span style="background:var(--accent,#8b4fa8);color:#fff;border-radius:999px;padding:.05rem .45rem;font-size:.68rem;font-weight:800;vertical-align:middle">NEW</span>' : '') + '</span>' +
           '<span style="color:var(--muted);font-size:.82rem">' + esc(bundle.desc) + '</span>';
-        var contents = '<div style="text-align:left;font-size:.82rem;line-height:1.5;width:100%">';
+        card.innerHTML = head;
+        var contents = document.createElement("div");
+        contents.style.cssText = "text-align:left;font-size:.82rem;line-height:1.5;width:100%";
         (bundle.pieces || []).forEach(function(piece){
           var def = bundlePieceDef84(piece);
           if (!def) return;
           var owned = bundleOwnsPiece84(piece, S.user);
           var art = "";
           try { art = itemArt(piece).replace("<svg ", "<svg width=\"30\" height=\"30\" "); } catch (e) { art = ""; }
-          contents += '<div style="display:flex;align-items:center;gap:.35rem"><span style="flex:0 0 auto;line-height:0">' + art + '</span><span style="flex:1">' + esc(def.name) + '</span><span style="color:var(--muted)">' + (owned ? "✓ Owned" : fmtCoins(def.price) + " 🪙") + '</span></div>';
+          var row = document.createElement("button");
+          row.type = "button";
+          row.title = "See " + def.name + " in the Shop";
+          row.style.cssText = "display:flex;align-items:center;gap:.35rem;width:100%;background:none;border:0;padding:.12rem .1rem;color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:.4rem";
+          row.innerHTML = '<span style="flex:0 0 auto;line-height:0">' + art + '</span><span style="flex:1">' + esc(def.name) + '</span><span style="color:var(--muted)">' + (owned ? "✓ Owned" : fmtCoins(def.price) + " 🪙") + '</span>';
+          row.addEventListener("click", function(){ bundleJumpToPiece110(piece); });
+          contents.appendChild(row);
         });
-        contents += "</div>";
-        var priceLine = sums.unownedCount === 0
+        card.appendChild(contents);
+        var priceLine = document.createElement("div");
+        priceLine.style.cssText = "display:flex;flex-direction:column;align-items:center;gap:.15rem";
+        priceLine.innerHTML = sums.unownedCount === 0
           ? '<span class="own-label">Owned — every piece is yours</span>'
           : '<span class="pr"><span class="coin-ico"></span><s style="opacity:.6">' + fmtCoins(sums.unownedSum) + '</s> ' + fmtCoins(sums.price) + ' Coins</span>' +
             '<span style="color:var(--green);font-size:.82rem;font-weight:700">Save ' + fmtCoins(sums.unownedSum - sums.price) + ' Coins · 10% off' + (sums.ownedCount ? ' · ' + sums.ownedCount + ' piece' + (sums.ownedCount === 1 ? '' : 's') + ' already owned, not charged' : '') + '</span>';
-        card.innerHTML = head + contents + priceLine;
+        card.appendChild(priceLine);
         if (sums.unownedCount === 0){
           var eb = document.createElement("button");
           eb.type = "button"; eb.className = "btn btn-blue sm"; eb.textContent = "👗 Equip all";
@@ -33079,7 +33306,9 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       if (price === null || isNaN(price)) price = Infinity;
       var name = card.getAttribute("data-name84") || (nm ? (nm.textContent || "") : "");
       var owned;
-      if (id) owned = isItemOwned84(id);
+      var ownedAttr84 = card.getAttribute("data-owned84"); /* .110: bundle cards */
+      if (ownedAttr84 !== null) owned = ownedAttr84 === "1";
+      else if (id) owned = isItemOwned84(id);
       else {
         owned = false;
         var labels = card.querySelectorAll(".own-label");
@@ -33471,8 +33700,8 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       renderDevMarket68();
       renderFavItems78(); /* .78 §6 */
       renderRecentRow84($("recentRowShop84"), $("recentEmptyShop84"));
+      renderBundles84(); /* .84 W1-5: repaint the bundle cards (prices depend on what is already owned) — .110: BEFORE the filters, so search/sort/owned apply to bundle cards too */
       applyShopFilters84();
-      renderBundles84(); /* .84 W1-5: repaint the bundle cards (prices depend on what is already owned) */
       renderPets90(); /* .90 W1: repaint the pet cards + Bucks balance */
     }
     /* ================= .26 CUSTOM AVATAR ITEMS — designer extras =================
@@ -39866,6 +40095,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         px: spawnPoint.x, py: spawnPoint.y, pz: spawnPoint.z, vy: 0, grounded:false,
         respawn: { x:spawnPoint.x, y:spawnPoint.y, z:spawnPoint.z },
         botHome: { x:spawnPoint.x, y:spawnPoint.y, z:spawnPoint.z },
+        spawnPoint: { x:spawnPoint.x, y:spawnPoint.y, z:spawnPoint.z }, /* .110: Rivals reads P.spawnPoint.y to place its bots — P never carried it, so opening Blox Rivals threw "reading 'y'" (pre-existing; .109's loading screen surfaced it honestly) */
         playerMesh: avatar,
         yaw: Math.PI, pitch: 0.32, faceYaw: Math.PI, camDist: 10.5, _camCand91: null, /* .91: camera-resolver incumbent for hysteresis — fresh P, no incumbent */
         arena: null, gunMesh: null, fpGun: null, arenaSpawns: null, egg: null, mm: null, disaster: null, tycoon: null, tower: null, bloxburg: null,
@@ -48315,6 +48545,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       P.parts = parts; P.colliders = colliders; P.coins = coins;
       P.respawn = { x:spawnPoint.x, y:spawnPoint.y, z:spawnPoint.z };
       P.botHome = { x:spawnPoint.x, y:spawnPoint.y, z:spawnPoint.z };
+      P.spawnPoint = { x:spawnPoint.x, y:spawnPoint.y, z:spawnPoint.z }; /* .110: keep in sync with respawn/botHome on map swaps */
     }
     function ndClearFx(){
       var D = P.disaster; if (!D) return;
@@ -58008,6 +58239,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       P.dynParts = dyn2;
       P.respawn = { x:spawnPoint.x, y:spawnPoint.y, z:spawnPoint.z };
       P.botHome = { x:spawnPoint.x, y:spawnPoint.y, z:spawnPoint.z };
+      P.spawnPoint = { x:spawnPoint.x, y:spawnPoint.y, z:spawnPoint.z }; /* .110: keep in sync with respawn/botHome on map swaps */
       T.path = TOWER_META.path; T.topY = TOWER_META.topY; T.baseY = TOWER_META.baseY;
     }
 
@@ -73171,7 +73403,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
     }
 
     /* ================= Boot ================= */
-    document.querySelectorAll(".blox-version").forEach(function(el){ el.textContent = "v" + (window.BLOX_VERSION || ""); });
+    document.querySelectorAll(".blox-version").forEach(function(el){ el.textContent = window.BLOX_VERSION || ""; }); /* .110: version string is V-prefixed from now on — no extra "v" */
     startStatusListeners();
     seedCustomItems();
     syncTopBar();
