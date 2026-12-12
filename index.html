@@ -2269,6 +2269,24 @@
       }
       body.reduce-motion78 .login-wall-track114{ animation:none; }
       /* ================= end V1.14 login icon wall ================= */
+      /* ================= V1.15 g114 HUD: no pile-up ================= */
+      #g114Status{ top:96px !important; font-size:14px !important; padding:7px 16px !important; }
+      #g114Msg{ top:138px; font-size:.98rem; padding:.55rem 1rem; max-width:min(460px,52vw); }
+      #g114Board{ top:138px; }
+      #g114Cross115{ position:absolute; left:50%; top:50%; width:26px; height:26px; transform:translate(-50%,-50%); z-index:6; pointer-events:none; }
+      #g114Cross115[hidden]{ display:none; }
+      #g114Cross115::before,#g114Cross115::after{ content:""; position:absolute; background:rgba(255,255,255,.95); box-shadow:0 0 4px rgba(0,0,0,.85); }
+      #g114Cross115::before{ left:50%; top:0; width:2.5px; height:100%; transform:translateX(-50%); }
+      #g114Cross115::after{ top:50%; left:0; height:2.5px; width:100%; transform:translateY(-50%); }
+      body.g114-on115 .chatbox{ width:min(262px,62vw); }
+      body.g114-on115 .chatlog{ max-height:96px; }
+      body.g114-on115 .chatline{ font-size:.76rem; }
+      @media (max-width:640px){
+        #g114Status{ top:88px !important; font-size:12.5px !important; }
+        #g114Msg{ top:126px; max-width:88vw; font-size:.88rem; }
+        #g114Board{ top:126px; }
+      }
+      /* ================= end V1.15 g114 HUD ================= */
     </style>
   </head>
   <body>
@@ -2360,7 +2378,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">V1.14</p> <!-- V1.14 -->
+          <p class="auth-note blox-version" style="margin-top:.6rem">V1.15</p> <!-- V1.15 -->
         </div>
       </div>
     </section>
@@ -3398,7 +3416,7 @@
       <div id="notifyHost70"></div>
     </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">V1.14</span></footer> <!-- V1.14 -->
+      <footer class="site-footer"><span class="blox-version">V1.15</span></footer> <!-- V1.15 -->
     </div>
 
     <!-- .85 W1: maintenance lock overlay — full-viewport, OUTSIDE #appShell (the shell is hidden for editor/play views, so an in-shell overlay would vanish in a game). Big centered panel taking most of the screen. Covers the top bar, side nav and every view; pointer-events on, so it blocks ALL clicks underneath. Shown/hidden by renderStatusBanners(); never shown to the owner or on the auth view. No `hidden` attribute here on purpose: the CSS defaults it to display:none and JS toggles style.display (see E1). -->
@@ -4107,6 +4125,7 @@
           </div>
         </div>
         <div id="g114Hud" hidden>
+          <div id="g114Cross115" hidden aria-hidden="true"></div>
           <div class="scoreboard" id="g114Board"></div>
           <div class="arena-msg" id="g114Msg" hidden></div>
           <div id="g114Status" style="position:fixed;top:54px;left:50%;transform:translateX(-50%);z-index:29;background:rgba(10,16,32,.88);border:1px solid #2b3a5c;border-radius:999px;padding:6px 14px;color:#fff;font-weight:700;font-size:13px;pointer-events:none;max-width:94vw;text-align:center"></div>
@@ -5245,7 +5264,7 @@
           </section>
           <section class="set-sec112" id="setPanel-about112" role="tabpanel" aria-labelledby="setNav-about112" data-setpanel112="about" hidden>
             <h4 class="set-sec-title112">ℹ️ About</h4>
-        <p style="text-align:left"><b>Blox</b> <span class="blox-version">V1.14</span> — play games, build your own in Studio, and dress up your avatar.</p>
+        <p style="text-align:left"><b>Blox</b> <span class="blox-version">V1.15</span> — play games, build your own in Studio, and dress up your avatar.</p>
         <p style="text-align:left">Everything on Blox is free: Coins are earned by playing, never bought, and there is nothing to pay for anywhere.</p>
         <div class="cr-label">🔗 Blox links</div>
         <p style="text-align:left">The main Blox link is GitHub Pages; Vercel and Neocities are backups. Your account signs in the same on all of them — guest progress moves with a Save Code (in Data).</p>
@@ -5481,7 +5500,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "V1.14"; /* V1.14: login page background is a wall of square game icons (all 77 built-ins, slow pan, dim/blur shade); 50 new built-in games (27 -> 77) on one shared g114 engine, each with its own layout/objective/twist, square gradient+glyph icon, HOWTO78 + categories; thumbSVG default-cottage bug fixed (adopt-me/school-hangout/color-cascade art reachable again); Discover/Games render caps with show-more. V1.13 2FA turn-off unchanged */ /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
+    window.BLOX_VERSION = "V1.15"; /* V1.15 fidelity pass: all 50 V1.14 games audited against their genre look — signature set piece + big signage in the spawn frame, per-game sky/lighting mood, themed BOTs spread off spawn, vehicles/held props (cars, karts, boat, dragon, pet, rod, blasters, swords, gloves), chain/aura/camo-form visuals, HUD overlap + stale-DOM + hotbar fixes. V1.14: login page background is a wall of square game icons (all 77 built-ins, slow pan, dim/blur shade); 50 new built-in games (27 -> 77) on one shared g114 engine, each with its own layout/objective/twist, square gradient+glyph icon, HOWTO78 + categories; thumbSVG default-cottage bug fixed (adopt-me/school-hangout/color-cascade art reachable again); Discover/Games render caps with show-more. V1.13 2FA turn-off unchanged */ /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
        .49 Dad fixes (from the .47 live play-test): the staircase is unmissable now (red-carpet steps, handrail, runner rug, glowing newel, floating STAIRS sign), the laundry doorway is widened to 2.8 with the washer + dryer facing it, and the camera raises over furniture / fades occluders / only hides the avatar inside-the-head close instead of filling the screen with wall.
        .49 99 Nights fixes: bot rescues are paced (player finds a site first, or one bot rescue per day from day 2), rescued children's tags say HOME SAFE, holding E by a pine chops it down (with the chop prompt + progress), chop power respects axe/class again, owls are repelled by firelight, and the 99 Nights byline reads BLOX on the card and the detail page alike.
        .49 Blade Ball fixes (from the .48 live play-test): the block window is widened and a block pressed while the ball closes in stays live until it arrives (deflect verified end-to-end), the Block READY pill is a real clickable button on desktop, a player elimination no longer ends the round — in Solo Practice the round ends there and the eliminated player returns to the lobby instead of auto-starting the next round; the winner is named in chat + banner with +10 Coins to the winning player/team.
@@ -15623,7 +15642,7 @@
       toast("🎒 Hands empty — nothing equipped.");
     }
     function hotbarSelect48(i){
-      if (typeof P !== "undefined" && P && P.ragdoll) return; /* .83 W0-R1: digits 1-5 select powers in Ragdoll — the gear hotbar must never equip here. Its on-screen buttons call this directly, bypassing the keydown guard that already has && !P.ragdoll, which is how digit 2 equipped the Battle Axe while also selecting Slice. */
+      if (typeof P !== "undefined" && P && (P.ragdoll || P.g114)) return; /* V1.15: digits are game inputs in g114 */ /* .83 W0-R1: digits 1-5 select powers in Ragdoll — the gear hotbar must never equip here. Its on-screen buttons call this directly, bypassing the keydown guard that already has && !P.ragdoll, which is how digit 2 equipped the Battle Axe while also selecting Slice. */
       if (!S.user) return;
       ensureShopFields(S.user);
       var gid = (S.user.hotbar48 || [])[i];
@@ -15639,7 +15658,7 @@
     function renderHotbar48(){
       var hb = $("hotbar48"); if (!hb) return;
       if (!P || !S.user){ hb.hidden = true; hb.innerHTML = ""; return; }
-      if (P.ragdoll){ hb.hidden = true; hb.innerHTML = ""; return; } /* .83 W0-R1: hide the gear hotbar inside Ragdoll — digits 1-5 are powers there, so the gear slots must not be on screen to tap. Outside Ragdoll the bar renders again exactly as before. */
+      if (P.ragdoll || P.g114){ hb.hidden = true; hb.innerHTML = ""; return; } /* V1.15: genre props replace the sword/pickaxe hotbar in the 50 new games. .83 W0-R1: hide the gear hotbar inside Ragdoll — digits 1-5 are powers there, so the gear slots must not be on screen to tap. Outside Ragdoll the bar renders again exactly as before. */
       ensureShopFields(S.user);
       hotbarEnsure48(curGearId());
       hb.hidden = false; hb.innerHTML = "";
@@ -55980,7 +55999,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         var walls = ["#f2e3c6","#f7c8dc","#a7d7f2","#d9f2c2","#f7e08a","#e8dcc3","#ffd9c2"];
         var roofs = ["#93272d","#e56bb1","#0b7fd4","#3f9e4d","#f2780c","#8b4fa8","#c0392b"];
         houses.forEach(function(hs, hi){ g114House(parts, hs[0], hs[1], 15, 13, walls[hi % 7], roofs[hi % 7]); });
-        var stSpots = [[-28,-19],[0,-23],[28,-19],[-32,13],[32,13],[-28,23],[28,23],[0,24]];
+        var stSpots = [[-14,-6],[0,-15],[14,-6],[-17,7],[17,7],[-14,20],[14,20],[0,19]]; /* V1.15: stations in the spawn frame, not across town */
         (p.st || []).forEach(function(s, si){ var sp = stSpots[si % stSpots.length]; station(s[0], s[1], sp[0], sp[1]); });
         meta.spots.houses = houses; meta.spots.center = [0, 0];
         for (i = 0; i < 14; i++){ x = -42 + rnd() * 84; z = -42 + rnd() * 84; if (Math.abs(x) > 8 && Math.abs(z) > 8) g114Tree(parts, x, z); }
@@ -56065,8 +56084,8 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         meta.dropSlots.forEach(function(ds){ g114Box(parts, ds[0], 2.4, ds[1], 4.4, 2.8, 4.4, "#39415a"); });
         (p.buys || []).forEach(function(b, bi){
           var bx = -16 + bi * 8;
-          meta.pads.push({ x: bx, z: 30, label: b[0], cost: b[1], idx: bi });
-          g114Ghost(parts, bx, 1.2, 30, 6, 0.4, 6, "#f5b301");
+          meta.pads.push({ x: bx, z: 13, label: b[0], cost: b[1], idx: bi }); /* V1.15: buy pads ahead of spawn, not behind */
+          g114Ghost(parts, bx, 1.2, 13, 6, 0.4, 6, "#22c55e");
         });
         g114House(parts, -32, -26, 13, 11, "#f2e3c6", def.c[1]);
         g114House(parts, 32, -26, 13, 11, "#a7d7f2", def.c[0]);
@@ -56084,7 +56103,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
           g114Box(parts, px, 1.15, pz, 10, 0.5, 10, "#5b3a26");
           meta.plots.push({ x: px, z: pz });
         }
-        station("💰", "Market Stand", 0, 26, "#f5b301");
+        station("💰", "Market Stand", 14, 17, "#f5b301"); /* V1.15: was on the spawn pad — "Nothing to sell" toast at spawn */
         g114House(parts, -28, 26, 13, 11, "#f2e3c6", "#3f9e4d");
         g114House(parts, 28, 26, 13, 11, "#f7c8dc", "#e56bb1");
         for (i = 0; i < 10; i++){ x = -34 + rnd() * 68; z = -34 + rnd() * 12; g114Tree(parts, x, z); }
@@ -56123,7 +56142,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         g114Box(parts, 26, 2.4, 20, 5, 3.4, 5, "#8f9bb0");
         parts.push(mkPart("cylinder", -14, 2.2, -2, { sx: 4.4, sy: 2.2, sz: 4.4, color: "#9aa3ad" }));
         g114Tree(parts, 14, 2, "#2c7a3a");
-        var stSpots2 = [[-22,-9],[22,-7],[0,-21],[-14,12],[14,14],[0,30]];
+        var stSpots2 = [[-13,1],[13,1],[0,-13],[-11,13],[11,13],[0,25]]; /* V1.15 closer */
         (p.st || []).forEach(function(s, si){ var sp = stSpots2[si % stSpots2.length]; station(s[0], s[1], sp[0], sp[1]); });
         if (def.ty === "fishing"){ station("🎣", "Dock Cast", 0, 38); station("🎣", "West Dock", -34, 18); station("🎣", "East Dock", 34, 18);
           g114Box(parts, -36, 1.5, 18, 10, 0.5, 7, "#8a5a2b"); g114Box(parts, 36, 1.5, 18, 10, 0.5, 7, "#8a5a2b"); }
@@ -56211,7 +56230,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         g114Box(parts, 0, 1.7, -24, 34, 1.4, 16, "#8a5a2b");
         g114Box(parts, 0, 5.5, -31, 34, 9, 1.4, def.c[0]);
         g114Ghost(parts, 0, 6.4, -30.1, 20, 4.4, 0.3, "#ffffff");
-        var stSpots4 = [[-24,-14],[24,-14],[-24,4],[24,4],[-24,20],[24,20],[0,14]];
+        var stSpots4 = [[-15,-8],[15,-8],[-17,5],[17,5],[-15,16],[15,16],[0,9]]; /* V1.15 closer */
         (p.st || []).forEach(function(s, si){ var sp = stSpots4[si % stSpots4.length]; station(s[0], s[1], sp[0], sp[1]); });
         meta.spots.tables = [[-16,8],[16,8],[-16,20],[16,20],[0,20]];
         meta.spots.tables.forEach(function(tb){
@@ -56271,7 +56290,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         parts.push(mkPart("cylinder", 0, 1.3, 0, { sx: 26, sy: 0.6, sz: 26, color: def.c[1] }));
         parts.push(mkPart("cylinder", 0, 3.4, -8, { sx: 6, sy: 4.4, sz: 6, color: def.c[0] }));
         parts.push(mkPart("sphere", 0, 7.6, -8, { sx: 4.6, sy: 4.6, sz: 4.6, color: def.c[1] }));
-        var stSpots5 = [[-22,-14],[22,-14],[-22,10],[22,10],[0,16]];
+        var stSpots5 = [[-15,-10],[15,-10],[-16,8],[16,8],[0,13]]; /* V1.15 closer */
         (p.st || []).forEach(function(s, si){ var sp = stSpots5[si % stSpots5.length]; station(s[0], s[1], sp[0], sp[1]); });
         [[-28,-24],[28,-24],[-28,24],[28,24]].forEach(function(pl3){ g114Tree(parts, pl3[0], pl3[1], def.c[0]); });
         g114Box(parts, 0, 2, -34, 72, 3, 1.6, def.c[0]);
@@ -56303,7 +56322,1732 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         meta.finish = { x: Math.cos(topA) * 9.7, y: 2.4 + 26 * 1.05, z: Math.sin(topA) * 9.7 - 2 };
         g114Box(parts, meta.finish.x, meta.finish.y - 0.5, meta.finish.z, 7, 1, 7, "#f5b301");
       }
+      g114Decor115(def, parts, meta); /* V1.15: signature set piece + signage + sky mood */
       return { parts: parts, meta: meta };
+    }
+    /* ================= V1.15 fidelity pass =================
+       Genre identity in the 3D scene, not just HUD text: every one of
+       the 50 games gets a signature set piece in the spawn frame,
+       big readable signage, a sky/lighting mood, themed BOTs spread
+       off the spawn point, and genre props/vehicles. Layout-time
+       props ride g114Decor115 (called from g114Layout); signs, sky,
+       accessories and animated bits ride g114InitDecor115 /
+       g114PostDecor115 / g114TickDecor115. Original names/art only. */
+    function g114Sign115(text, sub, x, y, z, w, bg, fg){
+      var c = document.createElement("canvas"); c.width = 640; c.height = 160;
+      var g = c.getContext("2d");
+      g.fillStyle = bg || "#101c38";
+      g.beginPath(); g.roundRect(6, 6, 628, 148, 26); g.fill();
+      g.lineWidth = 7; g.strokeStyle = "#ffffff"; g.stroke();
+      g.textAlign = "center"; g.fillStyle = fg || "#ffffff";
+      var fs = 62;
+      g.font = "900 " + fs + "px Rubik, sans-serif";
+      while (g.measureText(text).width > 590 && fs > 26){ fs -= 4; g.font = "900 " + fs + "px Rubik, sans-serif"; }
+      g.shadowColor = "rgba(0,0,0,.55)"; g.shadowBlur = 5; g.shadowOffsetY = 3;
+      g.fillText(text, 320, sub ? 78 : 102);
+      if (sub){
+        g.shadowBlur = 0; g.shadowOffsetY = 0;
+        var sf = 34; g.font = "800 " + sf + "px Rubik, sans-serif";
+        while (g.measureText(sub).width > 590 && sf > 18){ sf -= 3; g.font = "800 " + sf + "px Rubik, sans-serif"; }
+        g.fillStyle = "#ffe9a8"; g.fillText(sub, 320, 128);
+      }
+      var sp = new THREE.Sprite(new THREE.SpriteMaterial({
+        map: new THREE.CanvasTexture(c), transparent: true, depthTest: true }));
+      sp.scale.set((w || 16) * 0.62, (w || 16) * 0.62 / 4, 1); /* V1.15 readable, not screen-filling */
+      sp.position.set(x, y, z);
+      P.scene.add(sp);
+      return sp;
+    }
+    function g114MB115(parent, sx, sy, sz, color, x, y, z, emis){
+      var m = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz),
+        new THREE.MeshLambertMaterial({ color: color, emissive: emis || 0x111111 }));
+      m.position.set(x, y, z); parent.add(m); return m;
+    }
+    function g114MS115(parent, r, color, x, y, z, emis){
+      var m = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 12),
+        new THREE.MeshLambertMaterial({ color: color, emissive: emis || 0x222222 }));
+      m.position.set(x, y, z); parent.add(m); return m;
+    }
+    function g114MC115(parent, r, h, color, x, y, z, emis){
+      var m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 16),
+        new THREE.MeshLambertMaterial({ color: color, emissive: emis || 0x111111 }));
+      m.position.set(x, y, z); parent.add(m); return m;
+    }
+    function g114Cone115(parent, r, h, color, x, y, z, emis){
+      var m = new THREE.Mesh(new THREE.ConeGeometry(r, h, 14),
+        new THREE.MeshLambertMaterial({ color: color, emissive: emis || 0x111111 }));
+      m.position.set(x, y, z); parent.add(m); return m;
+    }
+    /* ---- layout-time set pieces (pure parts + sign/sky metadata) ---- */
+    function g114Decor115(def, parts, meta){
+      var signs = meta.signs115 = [];
+      var id = def.id, i, j;
+      function B(x, y, z, sx, sy, sz, c){ return g114Ghost(parts, x, y, z, sx, sy, sz, c); }
+      function S(x, y, z, sx, sy, sz, c){ return g114Box(parts, x, y, z, sx, sy, sz, c); }
+      function CY(x, y, z, d, h, c){ var p = mkPart("cylinder", x, y, z, { sx: d, sy: h, sz: d, color: c }); p.canCollide = false; parts.push(p); return p; }
+      function SP(x, y, z, d, c, sy){ var p = mkPart("sphere", x, y, z, { sx: d, sy: sy || d, sz: d, color: c }); p.canCollide = false; parts.push(p); return p; }
+      function TO(x, y, z, d, c){ var p = mkPart("torus", x, y, z, { sx: d, sy: 1.1, sz: d, color: c }); p.canCollide = false; parts.push(p); return p; }
+      function sign(t, sub, x, y, z, w, bg){ signs.push({ t: t, sub: sub || "", x: x, y: y, z: z, w: w || 16, bg: bg || def.c[0] }); }
+      function arch(x, z, w, h, c, t, sub){
+        S(x - w / 2, h / 2 + 1, z, 1.6, h, 1.6, c); S(x + w / 2, h / 2 + 1, z, 1.6, h, 1.6, c);
+        B(x, h + 1.6, z, w + 3, 1.6, 1.8, c);
+        sign(t, sub, x, h + 3.6, z, Math.min(20, w + 3), c);
+      }
+      function stall(x, z, c1, c2, t, sub){
+        B(x, 2, z, 9, 2, 3.4, "#8a5a2b");
+        S(x - 4.2, 3.6, z, 0.7, 5.2, 0.7, "#7a4a21"); S(x + 4.2, 3.6, z, 0.7, 5.2, 0.7, "#7a4a21");
+        for (var k = 0; k < 5; k++) B(x - 4 + k * 2, 6.4, z, 2, 0.5, 5, k % 2 ? c2 : c1);
+        sign(t, sub, x, 8.6, z, 13, c1);
+      }
+      function lamp(x, z, c){
+        S(x, 3.4, z, 0.55, 5.6, 0.55, "#39415a");
+        SP(x, 6.6, z, 1.5, c || "#fff7cc");
+      }
+      function carProp(x, z, c, rot){
+        var g = [B(x, 1.9, z, 2.6, 1, 5.2, c), B(x, 2.7, z - 0.3, 2.2, 0.9, 2.4, "#bfe6f5")];
+        [[-1.3, -1.7], [1.3, -1.7], [-1.3, 1.7], [1.3, 1.7]].forEach(function(w){
+          CY(x + w[0], 1.45, z + w[1], 1.1, 0.5, "#17181d");
+        });
+        if (rot) g.forEach(function(p){ p.rot = rot; });
+        return g;
+      }
+      function tower(x, z, w, h, c, win){
+        S(x, h / 2 + 1, z, w, h, w, c);
+        for (var wy = 4; wy < h; wy += 3.4)
+          for (var wx = -w / 2 + 1.6; wx < w / 2; wx += 2.6)
+            B(x + wx, wy, z + w / 2 + 0.1, 1.5, 1.9, 0.15, win || "#ffe9a8");
+      }
+      function torii(x, z, s, c){
+        S(x - 4.4 * s, 4.4 * s, z, 1.1 * s, 8.8 * s, 1.1 * s, c || "#c0392b");
+        S(x + 4.4 * s, 4.4 * s, z, 1.1 * s, 8.8 * s, 1.1 * s, c || "#c0392b");
+        B(x, 9.4 * s, z, 13 * s, 1.2 * s, 1.6 * s, c || "#c0392b");
+        B(x, 7.6 * s, z, 10.4 * s, 0.9 * s, 1.2 * s, c || "#c0392b");
+      }
+      function pine(x, z, s, c){
+        S(x, 2.4 * s, z, 0.9 * s, 3.6 * s, 0.9 * s, "#5b3a26");
+        CY(x, 5.4 * s, z, 4.6 * s, 3.4 * s, c || "#1e5631");
+        CY(x, 8 * s, z, 3.2 * s, 3 * s, c || "#1e5631");
+        CY(x, 10.4 * s, z, 1.9 * s, 2.6 * s, c || "#256b3d");
+      }
+      function stars(n, spread, hgt){
+        for (var k = 0; k < n; k++){
+          var a = k * 2.399, r = spread * (0.55 + (k % 7) / 12);
+          SP(Math.cos(a) * r, hgt + (k % 9) * 2.2, Math.sin(a) * r - 10, 0.55, "#ffffff");
+        }
+      }
+      meta.yaw115 = Math.PI;
+      switch (id){
+        case "pawtopia-pets": {
+          /* nursery + giant gumball egg machine in the spawn frame */
+          B(0, 8.6, -25.4, 17, 3.4, 0.6, "#f7c8dc");
+          sign("🐾 PAWTOPIA NURSERY", "adopt · feed · groom · play", 0, 11.6, -24, 24, "#e56bb1");
+          SP(0, 13.6, -25, 3.4, "#ffffff"); SP(-2.6, 12.4, -25, 1.8, "#ffffff"); SP(2.6, 12.4, -25, 1.8, "#ffffff");
+          CY(-10, 2.2, -3, 5.4, 2.6, "#e56bb1");
+          SP(-10, 7.6, -3, 7.6, "#bfe6f5");
+          var eggCols = ["#f7c8dc", "#a7d7f2", "#f7e08a", "#d9f2c2", "#e8ccff", "#ffd9c2"];
+          for (i = 0; i < 9; i++) SP(-12.2 + (i % 3) * 2.2, 5.6 + Math.floor(i / 3) * 2, -3 + ((i * 7) % 3 - 1) * 1.4, 1.9, eggCols[i % 6]);
+          CY(-10, 11.8, -3, 2.2, 1.4, "#f5b301");
+          sign("🥚 EGG MACHINE", "rare pets inside!", -10, 14.2, -3, 13, "#8b4fa8");
+          [[7, -4], [11.5, 1], [7, 6]].forEach(function(ns, ni){
+            CY(ns[0], 1.5, ns[1], 3.6, 0.9, "#c98d4e");
+            SP(ns[0], 3, ns[1], 2.3, eggCols[ni * 2], 2.9);
+            sign(["🥚 25", "🥚 80", "🥚 200"][ni], "", ns[0], 5.4, ns[1], 6, "#101c38");
+          });
+          arch(0, 4, 13, 6.4, "#e56bb1", "🐾 PAWTOPIA PETS", "your pet follows you!");
+          break;
+        }
+        case "sprout-and-sell": {
+          for (i = -3; i <= 3; i++){ S(i * 11, 2, 13.5, 0.6, 2, 0.6, "#a9743f"); }
+          B(0, 2.7, 13.5, 74, 0.45, 0.4, "#a9743f"); B(0, 1.8, 13.5, 74, 0.45, 0.4, "#a9743f");
+          arch(0, 13.5, 14, 6, "#3f9e4d", "🌱 YOUR FARM", "plant · water · harvest · sell");
+          stall(14, 17, "#e5484d", "#ffffff", "💰 SELL STUFF", "best prices here");
+          stall(-15, 17, "#3f9e4d", "#ffffff", "🌰 SEEDS", "carrot · melon · berry");
+          /* giant show crops by the gate */
+          SP(-7, 3.4, 9, 4.4, "#f2780c"); CY(-7, 6.2, 9, 0.7, 1.6, "#3f9e4d");
+          SP(8, 3, 9, 3.6, "#e5484d"); SP(8, 5.4, 9, 2, "#3f9e4d");
+          CY(20, 2.6, 6, 0.7, 3.2, "#9aa3ad"); SP(20, 4.6, 6, 2.4, "#bfe6f5");
+          sign("💧 SPRINKLER", "", 20, 7, 6, 8, "#0b7fd4");
+          break;
+        }
+        case "reel-legends-cove": {
+          meta.yaw115 = 0; meta.sky115 = { bg: "#7fd4f7", fog: "#a8e2f7", near: 70, far: 240 };
+          for (i = 0; i < 9; i++) B(0, 1.75, 24 + i * 2.6, 9, 0.45, 2.4, i % 2 ? "#a9743f" : "#8a5a2b");
+          [[-4.4, 26], [4.4, 26], [-4.4, 38], [4.4, 38]].forEach(function(pp){ S(pp[0], 2.4, pp[1], 0.8, 3.4, 0.8, "#7a4a21"); });
+          lamp(-5.4, 30); lamp(5.4, 34);
+          B(-7.5, 2.2, 24, 2.6, 2.4, 2.6, "#c98d4e"); B(-7.5, 4.4, 24, 2, 2, 2, "#a9743f");
+          CY(7.6, 2.2, 25, 2.2, 2.6, "#8a5a2b");
+          /* moored rowboat + lighthouse cove */
+          B(13, 1.3, 40, 4.4, 1.4, 9, "#c0392b"); B(13, 2.2, 40, 3.6, 0.6, 7.6, "#f2e3c6");
+          S(13, 5.4, 40, 0.5, 6.4, 0.5, "#7a4a21"); B(14.6, 6.4, 40, 3, 4.4, 0.3, "#ffffff");
+          CY(-24, 6, 58, 6.4, 12, "#ffffff"); CY(-24, 9.5, 58, 6.7, 2.6, "#e5484d"); CY(-24, 13.6, 58, 4.4, 2.4, "#39415a");
+          SP(-24, 15.4, 58, 2.6, "#fff7cc");
+          SP(26, 2.4, 52, 9, "#8f9bb0", 6); SP(-30, 2, 44, 8, "#7c8aa0", 5);
+          stall(-12, 20, "#0b7fd4", "#ffffff", "🐟 SELL FISH", "merchant · bestiary");
+          sign("🎣 REEL LEGENDS COVE", "cast from the dock — press E", 0, 10.5, 40, 22, "#0f4c81");
+          break;
+        }
+        case "aqua-world-tycoon": case "toy-factory-tycoon": case "splash-park-tycoon": case "coaster-kingdom": {
+          /* shared tycoon bones: conveyor to the collector, priced buy
+             pads with signs, entrance arch — themed per park below */
+          B(0, 1.32, 2, 5.4, 0.35, 34, "#39415a");
+          for (i = 0; i < 9; i++) B(0, 1.56, -13 + i * 3.8, 5.6, 0.16, 0.7, "#5b6b8c");
+          sign("💰 COLLECTOR", "droppers pay here", 0, 9.5, 15.5, 8.5, "#1e7a3c");
+          (meta.pads || []).forEach(function(pd){
+            B(pd.x, 1.34, pd.z, 6.4, 0.3, 6.4, "#22c55e");
+            sign("🛒 " + pd.label, pd.cost + " " + (def.p.cash || ""), pd.x, 5.6, pd.z, 10.5, "#14532d");
+          });
+          if (id === "aqua-world-tycoon"){
+            meta.sky115 = { bg: "#0a2e4a", fog: "#0a2e4a", near: 55, far: 200, amb: 0.62 };
+            B(0, 1.16, 0, 46, 0.14, 54, "#0f4c81");
+            [[-14, -8], [14, -8]].forEach(function(tk){
+              /* open-front tank so fish + coral actually show */
+              B(tk[0], 5.4, tk[1] - 3.4, 11, 8.4, 0.7, "#0f4c81");
+              [-5.2, 5.2].forEach(function(px){ B(tk[0] + px, 5.4, tk[1] + 3.3, 0.8, 8.4, 0.8, "#38bdf8"); });
+              B(tk[0], 9.5, tk[1] + 3.3, 11, 0.8, 0.8, "#38bdf8"); B(tk[0], 1.5, tk[1] + 3.3, 11, 0.8, 0.8, "#38bdf8");
+              B(tk[0], 1.5, tk[1], 11.6, 1, 7.6, "#0a2e4a");
+              SP(tk[0] - 3, 2.8, tk[1], 2.6, "#ff8fab"); SP(tk[0] + 3.4, 2.6, tk[1] + 1, 2.2, "#f2780c");
+              CY(tk[0] + 1, 3.4, tk[1] - 1.6, 1.1, 3.6, "#e56bb1");
+            });
+            sign("🐠 AQUA WORLD", "glass tanks · glow fish · coral", 0, 12.4, -20, 24, "#0f4c81");
+            arch(0, 23, 15, 6.6, "#38c6d9", "🎟️ TICKETS", "");
+          } else if (id === "toy-factory-tycoon"){
+            B(0, 1.16, 0, 46, 0.14, 54, "#f7e3ee");
+            B(-19, 6, -10, 1.4, 10, 26, "#f7c8dc"); B(19, 6, -10, 1.4, 10, 26, "#f7c8dc");
+            var rain = ["#e5484d", "#f2780c", "#f5b301", "#3f9e4d", "#0b7fd4", "#8b4fa8"];
+            for (i = 0; i < 6; i++) B(-6.5 + i * 2.6, 8.6 - Math.abs(i - 2.5) * 0.55, 2, 2.6, 1.5, 1.6, rain[i]);
+            S(-7.6, 4.4, 2, 1.2, 7.6, 1.2, "#f857a6"); S(7.6, 4.4, 2, 1.2, 7.6, 1.2, "#f857a6");
+            sign("🌈 PAINT IT!", "", 0, 11.6, 2, 12, "#f857a6");
+            [[-14, -14], [14, -14]].forEach(function(sh){
+              B(sh[0], 3.4, sh[1], 10, 0.6, 3, "#8a5a2b"); B(sh[0], 6, sh[1], 10, 0.6, 3, "#8a5a2b");
+              SP(sh[0] - 3, 4.9, sh[1], 2.4, "#c98d4e"); SP(sh[0], 4.9, sh[1], 2.4, "#ffffff"); SP(sh[0] + 3, 4.9, sh[1], 2.4, "#e8ccff");
+              SP(sh[0] - 2, 7.5, sh[1], 2.2, "#a7d7f2"); SP(sh[0] + 2.4, 7.5, sh[1], 2.2, "#f7c8dc");
+            });
+            sign("🧸 TOY FACTORY", "mold it · paint it · sell it", 0, 12.4, -20, 24, "#f857a6");
+          } else if (id === "splash-park-tycoon"){
+            meta.sky115 = { bg: "#8fe3ff", fog: "#bdefff", near: 75, far: 250 };
+            B(0, 1.16, 0, 46, 0.14, 54, "#f2e3c6");
+            B(-13, 1.5, 4, 17, 0.9, 20, "#2ec4e6");
+            B(-13, 1.1, 4, 18.4, 0.5, 21.4, "#ffffff");
+            S(-19, 7, -8, 2, 12, 2, "#e5484d"); S(-16, 7, -8, 2, 12, 2, "#f5b301");
+            B(-17.5, 13.4, -8, 7, 1.2, 7, "#8b4fa8");
+            for (i = 0; i < 6; i++) B(-17 + i * 1.15, 11.6 - i * 1.75, -6 + i * 1.9, 3.2, 0.7, 3.4, ["#e5484d", "#f5b301", "#8b4fa8"][i % 3]);
+            [[14, 8], [17, -2], [12, -10]].forEach(function(um){
+              S(um[0], 3.6, um[1], 0.5, 5.2, 0.5, "#ffffff");
+              CY(um[0], 6.6, um[1], 6.4, 0.7, "#e56bb1");
+              B(um[0] + 2.4, 1.7, um[1] + 1.6, 4.4, 0.5, 1.8, "#ffffff");
+            });
+            TO(-9, 2.3, 10, 3.4, "#f5b301"); TO(-16, 2.3, -1, 3.4, "#e56bb1");
+            SP(15, 3, 14, 2.6, "#ff9ecb"); CY(15, 1.9, 14, 3.6, 0.8, "#ff9ecb");
+            sign("🛝 SPLASH PARK", "slides · wave pool · lazy river", 0, 12.4, -20, 24, "#0b7fd4");
+          } else {
+            B(0, 1.16, 0, 46, 0.14, 54, "#d9c9a8");
+            B(0, 1.24, 8, 6, 0.12, 34, "#b8a888"); B(0, 1.24, -6, 40, 0.12, 6, "#b8a888");
+            arch(0, 22, 16, 7.4, "#e5484d", "🎢 COASTER KINGDOM", "★ ★ ★ theme park");
+            /* skyline coaster: lift hill + loop */
+            for (i = 0; i < 7; i++){ S(-20 + i * 2.4, 2 + i * 1.5, -18, 0.8, 2 + i * 3, 0.8, "#39415a"); B(-20 + i * 2.4, 3.4 + i * 3, -18, 3, 0.55, 1.6, "#e5484d"); }
+            TO(8, 8.6, -18, 13, "#e5484d");
+            S(2.4, 4, -18, 0.9, 7, 0.9, "#39415a"); S(13.6, 4, -18, 0.9, 7, 0.9, "#39415a");
+            B(15, 3.2, -6, 5, 3.4, 5, "#f5b301"); CY(15, 6.4, -6, 7, 0.8, "#e5484d");
+            sign("🎠 CAROUSEL — 40", "", 15, 9, -6, 11, "#8b4fa8");
+            stall(-15, 12, "#0b7fd4", "#ffffff", "🎟️ TICKETS", "");
+          }
+          break;
+        }
+        case "gravity-flip-obby": {
+          meta.yaw115 = 0; meta.sky115 = { bg: "#0b1030", fog: "#141b33", near: 60, far: 240, amb: 0.66 };
+          B(0, -6.4, 62, 170, 0.8, 220, "#ff5a1f");
+          stars(46, 95, 26);
+          (meta.course || []).forEach(function(cp, ci){
+            if (ci > 0 && ci % 2 === 0) B(cp.x, cp.y + 9.5, cp.z, 5.4, 0.9, 5.4, "#2c3a6e");
+            if (ci > 0 && ci % 6 === 0) sign("STAGE " + ci, "", cp.x, cp.y + 4.6, cp.z, 8, "#8b4fa8");
+          });
+          (meta.gravPads || []).forEach(function(gp){
+            sign("🌀 FLIP! ↑↓", "gravity pad", gp.x, gp.y + 5.2, gp.z, 10, "#8b4fa8");
+            SP(gp.x, gp.y + 2.6, gp.z, 1.7, "#b26ae0");
+          });
+          arch(0, 7, 12, 6.4, "#8b4fa8", "🌀 GRAVITY FLIP", "walk the ceiling!");
+          break;
+        }
+        case "chain-link-obby": {
+          meta.yaw115 = 0; meta.sky115 = { bg: "#87ceeb", fog: "#bde3f7", near: 80, far: 260 };
+          B(0, -6.2, 56, 180, 0.8, 210, "#2e8fd4");
+          (meta.course || []).forEach(function(cp, ci){
+            if (ci % 3 === 0){ CY(cp.x, cp.y - 2.6, cp.z, 8.6, 3.4, "#7ec850"); CY(cp.x, cp.y - 5.4, cp.z, 4.6, 3, "#8f9bb0"); }
+            if (ci > 0 && ci % 6 === 0){
+              S(cp.x + 2.6, cp.y + 2.4, cp.z, 0.4, 4.8, 0.4, "#ffffff");
+              B(cp.x + 3.8, cp.y + 4.2, cp.z, 2.4, 1.3, 0.25, "#22c55e");
+              sign("🚩 CHECKPOINT", "", cp.x, cp.y + 6.4, cp.z, 10, "#1e7a3c");
+            }
+          });
+          arch(0, 7, 12, 6.4, "#e56bb1", "⛓️ CHAINED TOGETHER", "stay close to your partner!");
+          break;
+        }
+        case "midnight-manor-escape": {
+          meta.sky115 = { bg: "#0d0a18", fog: "#0d0a18", near: 14, far: 66, amb: 0.52, sun: 0.3 };
+          B(0, 1.12, 20, 22, 0.14, 26, "#5b3a26");
+          for (i = 0; i < 6; i++) B(0, 1.2, 9 + i * 4.4, 22, 0.06, 0.5, "#3a2415");
+          /* numbered door + paintings + sconces on the wall ahead */
+          B(0, 4.4, 12.9, 5.4, 7, 0.5, "#4a2f1d"); B(0, 4.4, 13.2, 4.4, 6.2, 0.3, "#6b4423");
+          SP(1.7, 4.2, 13.5, 0.55, "#f5b301");
+          sign("🚪 0001", "find 4 keys to escape", 0, 9.4, 13, 11, "#241f31");
+          [[-8, "#8b4fa8"], [8, "#0f4c81"], [-16, "#93272d"], [16, "#1e5631"]].forEach(function(pt){
+            B(pt[0], 5.2, 12.8, 4.6, 5.6, 0.35, "#c9a227");
+            B(pt[0], 5.2, 13, 3.8, 4.8, 0.3, pt[1]);
+            SP(pt[0], 6.2, 13.2, 1.5, "#f2e3c6");
+          });
+          [[-12.5], [12.5]].forEach(function(sc){ SP(sc[0], 6.8, 13.4, 1.3, "#ffb03a"); S(sc[0], 5.6, 13.1, 0.4, 1.8, 0.4, "#39415a"); });
+          /* reception desk + bell + grandfather clock + closet */
+          B(-14, 2.4, 24, 10, 2.8, 3.4, "#4a2f1d"); B(-14, 4, 24, 10.6, 0.5, 4, "#6b4423");
+          SP(-14, 4.7, 24, 1.1, "#f5b301");
+          sign("🛎️ RECEPTION", "", -14, 7.6, 24, 10, "#241f31");
+          S(14, 5.4, 16, 3.2, 8.8, 2, "#4a2f1d"); CY(14, 8.6, 17.1, 2.2, 0.3, "#f2e3c6");
+          B(19, 4.4, 26, 5, 7.4, 2.6, "#3a2f4a");
+          sign("🚪 HIDE", "closet", 19, 9.2, 26, 7, "#241f31");
+          [[-23, -23], [0, -23], [23, -23], [-23, 0], [23, 0]].forEach(function(rm){
+            B(rm[0] - 4, 2.2, rm[1] + 4, 4.4, 2.4, 2.2, "#5b3a26");
+            B(rm[0] + 5, 4.6, rm[1] - 5, 3.6, 4.4, 0.3, "#93272d");
+          });
+          break;
+        }
+        case "freeze-tag-titans": {
+          meta.sky115 = { bg: "#cfeaff", fog: "#dff4ff", near: 70, far: 230 };
+          B(0, 1.12, 0, 66, 0.14, 66, "#eaf7ff");
+          for (i = 0; i < 7; i++) B(-27 + i * 9, 1.2, 0, 1.1, 0.08, 60, "#bfe6f5");
+          arch(0, -26, 18, 7, "#39c2e8", "🧊 FREEZE TAG", "tag titans · thaw teammates");
+          [[-24, -18], [24, -18], [-24, 14], [24, 14]].forEach(function(sn){
+            SP(sn[0], 2.2, sn[1], 3.2, "#ffffff"); SP(sn[0], 4.6, sn[1], 2.2, "#ffffff");
+            CY(sn[0], 6.2, sn[1], 1.7, 0.5, "#23252b"); SP(sn[0], 4.9, sn[1] + 1, 0.45, "#f2780c");
+          });
+          [[-28, 2], [28, 2], [-14, -28], [14, -28]].forEach(function(pp){ pine(pp[0], pp[1], 1.05, "#2c7a8c"); });
+          B(-16, 1.7, -6, 10, 1.2, 4.4, "#9fd4f2"); B(16, 1.7, 6, 10, 1.2, 4.4, "#9fd4f2");
+          break;
+        }
+        case "runway-royalty": {
+          B(0, 1.18, 2, 11, 0.22, 46, "#f7c8dc");
+          B(0, 1.3, 2, 8.6, 0.14, 46, "#e56bb1");
+          B(0, 1.18, -16, 26, 0.22, 9, "#f7c8dc");
+          for (i = 0; i < 9; i++){ SP(-5.2, 1.7, 20 - i * 5.2, 0.85, "#fff7cc"); SP(5.2, 1.7, 20 - i * 5.2, 0.85, "#fff7cc"); }
+          arch(0, -22, 17, 7.6, "#e56bb1", "👑 RUNWAY ROYALTY", "dress · walk · get voted");
+          [[-13, 12], [13, 12], [-13, 2], [13, 2], [-13, -8], [13, -8]].forEach(function(st2){
+            B(st2[0], 1.9, st2[1], 7, 1.6, 3.4, "#8b4fa8");
+            B(st2[0], 3.1, st2[1] + (st2[0] < 0 ? 1.4 : 1.4), 7, 1, 0.8, "#a18cd1");
+          });
+          [[-24, -14], [24, -14]].forEach(function(rk){
+            S(rk[0], 4.4, rk[1], 0.6, 6.8, 0.6, "#c9cfda");
+            B(rk[0], 7.6, rk[1], 9, 0.5, 0.6, "#c9cfda");
+            for (j = 0; j < 4; j++) B(rk[0] - 3.4 + j * 2.3, 5.4, rk[1], 1.9, 3.8, 0.5, ["#e5484d", "#0b7fd4", "#f5b301", "#3f9e4d"][j]);
+          });
+          [[-6, -27], [0, -28.5], [6, -27]].forEach(function(pd, pi){
+            CY(pd[0], 1.9 + (pi === 1 ? 0.9 : 0), pd[1], 4.6, 1.8 + (pi === 1 ? 1.8 : 0), ["#c0c8d4", "#f5b301", "#cd7f32"][pi]);
+            sign(String(pi === 1 ? 1 : pi === 0 ? 2 : 3), "", pd[0], 5.6 + (pi === 1 ? 1.6 : 0), pd[1], 4.5, "#101c38");
+          });
+          break;
+        }
+        case "maple-town-life": {
+          CY(0, 1.9, 0, 11, 1.6, "#c9cfda"); CY(0, 2.9, 0, 8.6, 0.7, "#39c2e8");
+          CY(0, 4.6, 0, 2, 3.4, "#c9cfda"); CY(0, 6.6, 0, 4.6, 0.6, "#39c2e8"); SP(0, 8, 0, 1.7, "#bfe6f5");
+          sign("🍁 MAPLE TOWN", "fountain plaza · jobs all around", 0, 11.4, -2, 19, "#3f9e4d");
+          var facades = [["🏦 BANK", -28, -20.5, "#0b7fd4"], ["🚔 POLICE", 0, -24.5, "#1b3a6e"], ["🏥 HOSPITAL +", 28, -20.5, "#e5484d"],
+            ["☕ COFFEE", -32, 11.5, "#8a5a2b"], ["🛒 GROCERY", 32, 11.5, "#3f9e4d"], ["🏫 SCHOOL", -28, 39.5, "#f5b301"]];
+          facades.forEach(function(fc){
+            sign(fc[0], "", fc[1], 10.6, fc[2], 13, fc[3]);
+            B(fc[1], 6.4, fc[2] + 0.6, 11, 0.6, 3.4, fc[3]);
+          });
+          carProp(-9, 18, "#e5484d"); carProp(10, -16, "#0b7fd4"); carProp(-18, -2, "#f5b301", 90);
+          [[-7, -12], [7, -12], [-7, 14], [7, 14]].forEach(function(lp){ lamp(lp[0], lp[1]); });
+          for (i = 0; i < 5; i++) B(-4 + i * 2, 1.14, 8, 1.2, 0.08, 4.4, "#ffffff");
+          break;
+        }
+        case "badge-and-bandits": {
+          /* bank north with columns + vault, prison west, police east */
+          B(0, 7.4, -26, 22, 12.8, 2, "#e8dcc3");
+          for (i = 0; i < 5; i++) CY(-8.8 + i * 4.4, 5.4, -23.6, 1.7, 8.8, "#ffffff");
+          B(0, 10.6, -23.6, 21, 1.6, 3, "#c9b18c");
+          sign("💲 BANK", "evidence vault inside", 0, 13.8, -24, 16, "#1e7a3c");
+          CY(0, 4.6, -24.6, 6.4, 1.2, "#f5b301"); CY(0, 4.6, -24.2, 4.6, 0.8, "#39415a");
+          for (i = 0; i < 4; i++) B(-7.5 + i * 5, 2.6, -21.5, 0.35, 0.35, 6, "#ff2b2b");
+          B(-30, 6.4, -6, 3, 10.8, 34, "#9aa3ad");
+          for (i = 0; i < 5; i++){
+            B(-28.2, 4.4, -19 + i * 6.5, 0.4, 5.4, 4.4, "#39415a");
+            for (j = 0; j < 4; j++) B(-28, 4.4, -20.4 + i * 6.5 + j * 0.95, 0.3, 5.4, 0.3, "#c9cfda");
+          }
+          sign("🔒 PRISON", "cell block A", -29, 13.4, -6, 14, "#39415a");
+          S(-24, 8, 12, 2.4, 14, 2.4, "#6b7280"); B(-24, 15.8, 12, 6, 1.4, 6, "#39415a");
+          B(30, 6.4, -4, 3, 10.8, 26, "#dbe2f5"); B(28.2, 8.6, -4, 0.5, 2.2, 26, "#0b3d91");
+          sign("🚔 POLICE", "patrol on duty", 29, 13.4, -4, 14, "#0b3d91");
+          carProp(20, 6, "#ffffff"); B(20, 3.35, 5.7, 1.9, 0.5, 1.4, "#e5484d"); B(20, 3.35, 6.9, 1.9, 0.5, 1.4, "#0b7fd4");
+          sign("🏚️ HIDEOUT", "bank evidence here", 0, 8.6, 24, 13, "#8a5a2b");
+          break;
+        }
+        case "dream-fort-defense": {
+          meta.sky115 = { bg: "#8fd0ff", fog: "#c4e6ff", near: 80, far: 260 };
+          meta.spawn115 = [0, 37];
+          CY(0, 0.2, 30, 30, 2.6, "#7ec850"); CY(0, -2.6, 30, 17, 3.4, "#8a5a2b"); CY(0, -5.6, 30, 8, 3, "#6b4a2f");
+          CY(0, 0.2, -34, 26, 2.6, "#7ec850"); CY(0, -2.8, -34, 14, 3.4, "#8a5a2b");
+          B(0, 1.5, -2, 6.4, 0.7, 58, "#e56bb1");
+          B(-20, 1.5, -2, 5, 0.7, 58, "#39c2e8"); B(20, 1.5, -2, 5, 0.7, 58, "#39c2e8");
+          for (i = 0; i < 8; i++){
+            var a3 = i / 8 * Math.PI * 2;
+            B(Math.cos(a3) * 8.6, 2.6, 30 + Math.sin(a3) * 8.6, 3.4, 3.2, 3.4, i % 2 ? "#f7c8dc" : "#ffffff");
+          }
+          sign("🛏️ YOUR BED", "defend it from nightmares!", 0, 9.6, 30, 16, "#e56bb1");
+          stall(-15, 24, "#8b4fa8", "#ffffff", "🛒 ITEM SHOP", "");
+          stall(15, 24, "#0b7fd4", "#ffffff", "⬆️ UPGRADES", "");
+          SP(-20, 3.4, -34, 3, "#39c2e8"); SP(20, 3.4, -34, 3, "#f5b301");
+          sign("💎 GENERATORS", "", 0, 8, -34, 13, "#39415a");
+          [[-30, 10], [30, 16], [-26, -24], [28, -18]].forEach(function(cl){
+            SP(cl[0], -3, cl[1], 9, "#ffffff", 4.4); SP(cl[0] + 5, -2.4, cl[1] + 2, 7, "#ffffff", 3.8);
+          });
+          break;
+        }
+        case "laser-league": {
+          meta.sky115 = { bg: "#0d1230", fog: "#0d1230", near: 55, far: 210, amb: 0.6 };
+          for (i = 0; i < 7; i++){
+            B(-30 + i * 10, 1.14, 0, 0.5, 0.08, 64, "#164e63");
+            B(0, 1.14, -30 + i * 10, 64, 0.08, 0.5, "#164e63");
+          }
+          (meta.spots.covers || []).forEach(function(cv, ci){
+            B(cv[0], 4.1, cv[1], ci % 2 ? 7.4 : 3.8, 0.5, ci % 2 ? 3.8 : 7.4, ci % 2 ? "#ff2ea6" : "#22d3ee");
+          });
+          B(0, 2.2, 0, 15, 2.4, 15, "#232c52"); B(0, 3.6, 0, 15.6, 0.5, 15.6, "#22d3ee");
+          sign("🔫 LASER LEAGUE", "F to fire · mirrors bounce shots", 0, 12.6, -30, 24, "#0d1230");
+          sign("🛡️ SHIELD ZONE", "", -24, 6.4, -24, 10, "#164e63");
+          sign("🛡️ SHIELD ZONE", "", 24, 6.4, -24, 10, "#164e63");
+          break;
+        }
+        case "glove-glory": {
+          B(0, 1.7, -2, 30, 1.4, 30, "#dbe2f5");
+          B(0, 2.46, -2, 13, 0.14, 13, "#e5484d");
+          sign("🥊 GLOVE GLORY", "time the gold zone!", 0, 12.8, -26, 22, "#93272d");
+          [[-14, -16, "#e5484d"], [14, -16, "#0b7fd4"], [-14, 12, "#0b7fd4"], [14, 12, "#e5484d"]].forEach(function(cp){
+            S(cp[0], 5.6, cp[1], 1.5, 8.4, 1.5, cp[2]);
+          });
+          [4.6, 6.4, 8.2].forEach(function(ry){
+            B(0, ry, -16, 29.6, 0.42, 0.42, "#ffffff"); B(0, ry, 12, 29.6, 0.42, 0.42, "#ffffff");
+            B(-14, ry, -2, 0.42, 0.42, 29.6, "#e5484d"); B(14, ry, -2, 0.42, 0.42, 29.6, "#0b7fd4");
+          });
+          [[-26, -2], [26, -2]].forEach(function(sd){
+            B(sd[0], 3.4, sd[1], 7, 4.6, 34, "#232c52");
+            for (i = 0; i < 10; i++) SP(sd[0], 6.6, -16 + i * 3.1, 1.7, ["#f7c8dc", "#a7d7f2", "#f7e08a", "#d9f2c2"][i % 4]);
+          });
+          break;
+        }
+        case "turbo-track-racers": case "kart-chaos-circuit": {
+          var kart = id === "kart-chaos-circuit";
+          meta.yaw115 = Math.PI / 2; meta.spawn115 = [-13, 24];
+          for (i = 0; i < 12; i++){
+            B(-33 + i * 6, 1.16, 17.6, 5.6, 0.18, 1.5, i % 2 ? "#ffffff" : "#e5484d");
+            B(-33 + i * 6, 1.16, 30.4, 5.6, 0.18, 1.5, i % 2 ? "#e5484d" : "#ffffff");
+            B(-33 + i * 6, 1.16, -30.4, 5.6, 0.18, 1.5, i % 2 ? "#ffffff" : "#e5484d");
+          }
+          var fin = mkPart("finish", 0, 1.18, 24, { sx: 3.4, sy: 0.22, sz: 12.4 }); fin.canCollide = false; fin.behavior = null; /* checker paint only — gates decide the race */ parts.push(fin);
+          S(0, 6.4, 16.6, 1.4, 10.8, 1.4, "#39415a"); S(0, 6.4, 31.4, 1.4, 10.8, 1.4, "#39415a");
+          B(0, 12.2, 24, 2, 1.8, 16.4, "#232c52");
+          SP(0, 10.4, 20.4, 1.5, "#e5484d"); SP(0, 10.4, 24, 1.5, "#f5b301"); SP(0, 10.4, 27.6, 1.5, "#22c55e");
+          sign(kart ? "🏎️ KART CHAOS" : "🏁 TURBO TRACK", kart ? "item boxes · bananas · boost!" : "3 laps · drift for nitro!", 0, 15.6, 24, 19, kart ? "#8b4fa8" : "#c0392b");
+          (meta.gates || []).forEach(function(gt, gi){
+            if (gi === 0) return;
+            var horiz = Math.abs(gt[1]) === 24;
+            B(gt[0], 8.6, gt[1], horiz ? 1.4 : 13, 1.3, horiz ? 13 : 1.4, "#f5b301");
+            sign("GATE " + (gi + 1), "", gt[0], 11.2, gt[1], 8, "#101c38");
+          });
+          [[-38, 30], [38, 30], [-38, -30], [38, -30], [0, 38]].forEach(function(ts){
+            CY(ts[0], 1.9, ts[1], 3.4, 1.6, "#23252b"); CY(ts[0], 3.4, ts[1], 3.4, 1.6, "#ffffff"); CY(ts[0], 4.9, ts[1], 3.4, 1.6, "#e5484d");
+          });
+          B(0, 4.4, 42, 44, 6.8, 6, "#5b6b8c");
+          for (i = 0; i < 14; i++) SP(-19 + i * 2.9, 8.6, 42, 1.8, ["#f7c8dc", "#a7d7f2", "#f7e08a", "#d9f2c2"][i % 4]);
+          sign("🏟️ GRANDSTAND", "", 0, 12.4, 42, 15, "#39415a");
+          if (kart){
+            [[15, 24], [-15, -24], [30, 0], [-30, 0]].forEach(function(bx){
+              B(bx[0], 1.2, bx[1], 5, 0.16, 5, "#f2780c");
+              sign("🎁", "", bx[0], 5.6, bx[1], 4.5, "#8b4fa8");
+            });
+            [[-22, 24], [22, -24]].forEach(function(bp){
+              B(bp[0], 1.18, bp[1], 7, 0.16, 9, "#22d3ee");
+              sign("⚡ BOOST", "", bp[0], 4.6, bp[1], 8, "#164e63");
+            });
+          }
+          break;
+        }
+        case "build-a-boat-voyage": {
+          meta.yaw115 = 0; meta.sky115 = { bg: "#8fe3ff", fog: "#c4efff", near: 80, far: 280 };
+          B(0, 1.9, 28, 16, 0.6, 14, "#c9a86a");
+          for (i = 0; i < 5; i++) B(-6.4 + i * 3.2, 2.26, 28, 0.4, 0.14, 14, "#8a5a2b");
+          [[-9, 24], [9, 24], [-9, 34], [9, 34]].forEach(function(pp){ S(pp[0], 3.4, pp[1], 0.9, 4.6, 0.9, "#7a4a21"); });
+          /* half-built hull waiting for parts */
+          B(10.5, 3, 31, 5.6, 1.8, 10, "#a9743f"); B(10.5, 4.2, 31, 4.6, 0.8, 8.6, "#c98d4e");
+          S(10.5, 7.4, 31, 0.55, 6.4, 0.55, "#7a4a21"); B(12.1, 8.6, 31, 3.2, 4.6, 0.3, "#ffffff");
+          sign("⛵ BUILD DOCK", "gather 8 parts, then press E", 0, 12.6, 31, 19, "#0f4c81");
+          [[-11, 28], [11, 28]].forEach(function(cr){
+            B(cr[0], 2.6, cr[1], 3.4, 3, 3.4, "#c98d4e"); B(cr[0], 5.4, cr[1], 2.6, 2.6, 2.6, "#a9743f");
+          });
+          sign("🏝️ TREASURE ISLAND", "sail here to win!", 0, 11, 66, 18, "#b8860b");
+          SP(0, 5.4, 70, 3.6, "#f5b301"); B(0, 3.6, 70, 4.4, 2.4, 3.4, "#8a5a2b");
+          for (i = 0; i < 6; i++) SP(-16 + i * 6.4, 1.15, 46 + (i % 2) * 7, 3.4, "#ffffff", 0.8);
+          break;
+        }
+        case "disaster-dash-island": {
+          meta.sky115 = { bg: "#5b6b8c", fog: "#7c8aa0", near: 60, far: 230, amb: 0.66 };
+          CY(0, 5, -52, 34, 10, "#6b4a2f"); CY(0, 12.5, -52, 22, 8, "#5b3a26"); CY(0, 19, -52, 11, 6, "#4a2f1d");
+          CY(0, 22.6, -52, 7.4, 1.6, "#ff5a1f");
+          SP(2, 26, -52, 6, "#9aa3ad", 4.4); SP(-3, 29.4, -52, 7.6, "#7c8aa0", 5);
+          sign("🌋 DISASTER DASH", "run to the right shelter!", 0, 15, -30, 20, "#93272d");
+          S(34, 9, 34, 4.4, 16, 4.4, "#39415a"); B(34, 18.4, 34, 9, 2.4, 9, "#232c52");
+          sign("👀 LOBBY TOWER", "", 34, 22.4, 34, 11, "#39415a");
+          var shelters = [["🏠 STONE HUT", -24, -14, "#8f9bb0"], ["⛰️ HIGH ROCK", 24, -14, "#6b7280"],
+            ["🌴 PALM GROVE", 0, 24, "#2c9e5f"], ["🕳️ CAVE", -24, 18, "#39415a"]];
+          shelters.forEach(function(sh){
+            CY(sh[1], 1.86, sh[2], 8.6, 0.3, sh[3]);
+            CY(sh[1], 8, sh[2], 1.1, 12, sh[3]);
+            sign(sh[0], "shelter", sh[1], 15.4, sh[2], 12, "#101c38");
+          });
+          SP(24, 4.4, -14, 7.6, "#8f9bb0", 6.4); SP(20.6, 3.2, -11, 5, "#7c8aa0", 4.6);
+          B(-24, 3.6, 18, 8, 5.4, 6, "#4a4a55"); B(-24, 3.2, 21.2, 4.4, 4.4, 0.5, "#0d0f16");
+          break;
+        }
+        case "crystal-tower-defense": {
+          meta.sky115 = { bg: "#1c1433", fog: "#2a2140", near: 55, far: 220, amb: 0.62 };
+          meta.spawn115 = [0, 37];
+          var path = [[0, -34], [0, -20], [-16, -12], [-16, 2], [14, 8], [14, 20], [0, 27]];
+          for (i = 0; i < path.length - 1; i++){
+            var steps = 7;
+            for (j = 0; j < steps; j++){
+              var px2 = path[i][0] + (path[i + 1][0] - path[i][0]) * j / steps;
+              var pz2 = path[i][1] + (path[i + 1][1] - path[i][1]) * j / steps;
+              B(px2, 1.18, pz2, 6.4, 0.16, 6.4, (i + j) % 2 ? "#4a5878" : "#39415a");
+            }
+          }
+          sign("💎 THE CRYSTAL", "protect it for 6 waves", 0, 13.6, 30, 17, "#164e63");
+          (meta.towerPads || []).forEach(function(tp){
+            CY(tp[0], 1.34, tp[1], 6.4, 0.3, "#8b4fa8");
+            sign("✨ BUILD", "25 shards · E", tp[0], 5.2, tp[1], 7.5, "#2a2140");
+          });
+          torii(0, -30, 1.15, "#8b4fa8");
+          [[-28, -8], [28, -8], [-28, 18], [28, 18]].forEach(function(ln){ lamp(ln[0], ln[1], "#ffb03a"); });
+          for (i = 0; i < 9; i++) SP(-30 + i * 7.5, 12 + (i % 3) * 3.4, -26 + (i % 4) * 13, 1.5, "#39c2e8");
+          stars(30, 90, 30);
+          break;
+        }
+        case "merge-monster-lab": {
+          B(0, 1.14, 0, 70, 0.14, 70, "#e6f4f1");
+          for (i = 0; i < 7; i++){ B(-30 + i * 10, 1.22, 0, 0.6, 0.06, 66, "#bfe6dd"); B(0, 1.22, -30 + i * 10, 66, 0.06, 0.6, "#bfe6dd"); }
+          B(0, 7.4, -30, 44, 12.8, 1.8, "#0f766e");
+          sign("🧪 MERGE LAB", "merge monsters · win 3 battles", 0, 15.6, -28, 23, "#0f766e");
+          [[-15, -20, "#3f9e4d"], [0, -21, "#39c2e8"], [15, -20, "#e56bb1"]].forEach(function(tb){
+            TO(tb[0], 9.6, tb[1], 6.6, "#67e8f9"); TO(tb[0], 2.4, tb[1], 6.6, "#67e8f9");
+            [-3.1, 3.1].forEach(function(px){ B(tb[0] + px, 5.6, tb[1], 0.55, 9.2, 0.55, "#155e75"); });
+            CY(tb[0], 1.6, tb[1], 7.2, 1.4, "#39415a"); CY(tb[0], 10.6, tb[1], 7.2, 1.2, "#39415a");
+            SP(tb[0], 5.4, tb[1], 3.6, tb[2]); SP(tb[0] - 0.8, 6.1, tb[1] + 1.6, 0.7, "#101c38"); SP(tb[0] + 0.8, 6.1, tb[1] + 1.6, 0.7, "#101c38");
+            for (j = 0; j < 4; j++) SP(tb[0] - 1.6 + j * 1.1, 2.8 + j * 1.7, tb[1] + 1.8, 0.65, "#ffffff");
+          });
+          [[-11, 8], [0, 10], [11, 8]].forEach(function(ep, ei){
+            CY(ep[0], 2, ep[1], 4.4, 2, "#c9cfda");
+            SP(ep[0], 4.4, ep[1], 2.8, ["#d9f2c2", "#a7d7f2", "#f5b301"][ei], 3.6);
+            sign(["🥚 10", "🥚 50", "🥚 150"][ei], "", ep[0], 7.6, ep[1], 6.5, "#101c38");
+          });
+          arch(0, -6, 15, 7, "#8b4fa8", "✨ MERGE MACHINE", "");
+          break;
+        }
+        case "tap-titan": {
+          CY(0, 2.2, 4, 11, 2.4, "#39415a");
+          CY(0, 4.2, 4, 8.6, 1.8, "#e5484d");
+          sign("👆 TAP!", "E or the TAP button", 0, 9.4, 4, 12, "#93272d");
+          /* titan statue behind the button */
+          S(-15, 6.4, -12, 5.4, 10.8, 4, "#8f9bb0"); SP(-15, 14, -12, 4.6, "#aab4c4");
+          SP(-16.2, 14.4, -9.9, 0.8, "#f5b301"); SP(-13.8, 14.4, -9.9, 0.8, "#f5b301");
+          S(-19.4, 8.4, -12, 2.6, 8.4, 2.6, "#8f9bb0"); S(-10.6, 8.4, -12, 2.6, 8.4, 2.6, "#8f9bb0");
+          sign("🗿 TAP TITAN", "outrun the lava!", -15, 19.4, -12, 15, "#39415a");
+          TO(15, 6.4, -8, 10.6, "#b26ae0");
+          sign("🌀 REBIRTH", "", 15, 13.6, -8, 10, "#5b2a86");
+          [[-11, 14], [11, 14]].forEach(function(ep){
+            CY(ep[0], 2, ep[1], 4, 2, "#c9cfda"); SP(ep[0], 4.2, ep[1], 2.6, "#f7e08a", 3.4);
+          });
+          B(0, 0.6, 30, 76, 1.1, 10, "#ff5a1f");
+          break;
+        }
+        case "aura-roll": {
+          meta.sky115 = { bg: "#7fb2e5", fog: "#a8cdf0", near: 75, far: 250 };
+          CY(0, 1.2, 0, 52, 0.5, "#a8e063");
+          CY(0, 2, 8, 9, 1.6, "#39415a");
+          TO(0, 8.6, 8, 11, "#f5b301");
+          SP(0, 8.6, 8, 2.6, "#ffffff");
+          sign("✨ AURA WHEEL", "press E to roll your aura", 0, 16.4, 8, 19, "#5b2a86");
+          var rar = [["Common", "#c9cfda"], ["Uncommon", "#39c2e8"], ["Rare", "#f2780c"], ["Epic", "#8b4fa8"], ["LEGENDARY", "#f5b301"]];
+          rar.forEach(function(rr, ri){
+            var rx = -24 + ri * 12;
+            S(rx, 3.4 + ri * 0.9, -16, 3.4, 4.8 + ri * 1.8, 3.4, rr[1]);
+            SP(rx, 7 + ri * 1.8, -16, 2.4, rr[1]);
+            sign(rr[0], "", rx, 10.6 + ri * 1.8, -16, 9, "#101c38");
+          });
+          break;
+        }
+        case "honey-hive-heroes": {
+          B(0, 8.4, -20, 30, 14.8, 2.4, "#f5b301");
+          for (i = 0; i < 5; i++) for (j = 0; j < 3; j++)
+            CY(-11 + i * 5.5, 4.6 + j * 4.4, -18.6, 4.4, 0.7, (i + j) % 3 ? "#e8a013" : "#8a5a2b");
+          sign("🍯 THE HIVE", "bring pollen home", 0, 18.4, -19, 19, "#b8860b");
+          var fields = [[-15, 2, "#e5484d"], [15, 2, "#39c2e8"], [0, -8, "#ffffff"], [-20, 14, "#f7c8dc"], [20, 14, "#f5b301"]];
+          fields.forEach(function(fd){
+            B(fd[0], 1.72, fd[1], 13, 0.24, 10, "#2c7a3a");
+            for (var k = 0; k < 16; k++){
+              var fx2 = fd[0] - 5.4 + (k % 4) * 3.6, fz2 = fd[1] - 3.6 + Math.floor(k / 4) * 2.4;
+              S(fx2, 2.3, fz2, 0.32, 1.1, 0.32, "#3f9e4d");
+              SP(fx2, 3.1, fz2, 1.25, fd[2]);
+            }
+          });
+          sign("🌸 FLOWER FIELDS", "press E to pollinate", 0, 8.6, 2, 16, "#1e7a3c");
+          SP(-7, 3.2, -13, 3.4, "#8a5a2b"); SP(-7, 6.2, -13, 2.6, "#a9743f");
+          sign("🐻 QUEST BEAR", "", -7, 9.6, -13, 10, "#5b3a26");
+          break;
+        }
+        case "bistro-boss": {
+          B(0, 1.14, 4, 52, 0.14, 52, "#f2e3c6");
+          for (i = 0; i < 6; i++) for (j = 0; j < 6; j++)
+            if ((i + j) % 2) B(-21 + i * 8.4, 1.24, -14 + j * 8.4, 8.4, 0.06, 8.4, "#39415a");
+          B(0, 7.4, -28, 54, 12.8, 1.8, "#93272d");
+          B(-26, 7.4, 0, 1.8, 12.8, 56, "#a83a40"); B(26, 7.4, 0, 1.8, 12.8, 56, "#a83a40");
+          sign("🍽️ BISTRO BOSS", "★ ★ ★ ★ ★ fine dining", 0, 15.8, -26, 23, "#93272d");
+          /* kitchen strip */
+          B(0, 2.6, -22, 40, 3.2, 4.4, "#c9cfda");
+          [[-15, "#23252b"], [-5, "#e5484d"], [5, "#9aa3ad"], [15, "#39c2e8"]].forEach(function(ap){
+            B(ap[0], 4.9, -22, 7, 1.6, 3.6, ap[1]);
+          });
+          for (i = 0; i < 5; i++){ CY(-16 + i * 8, 8.6, -20, 2.6, 1.2, "#f5b301"); S(-16 + i * 8, 10.4, -20, 0.4, 2.6, 0.4, "#39415a"); }
+          sign("👨‍🍳 KITCHEN", "follow the order ticket", 0, 12.6, -21, 15, "#39415a");
+          (meta.spots.tables || []).forEach(function(tb){
+            [[-3, 0], [3, 0], [0, -3], [0, 3]].forEach(function(ch){
+              B(tb[0] + ch[0], 1.9, tb[1] + ch[1], 1.7, 1.5, 1.7, "#8a5a2b");
+            });
+            CY(tb[0], 2.5, tb[1], 1.6, 0.5, "#ffffff");
+          });
+          break;
+        }
+        case "spirit-clash-arena": {
+          meta.sky115 = { bg: "#1a1230", fog: "#2a2140", near: 55, far: 220, amb: 0.62 };
+          B(0, 1.14, 0, 64, 0.14, 64, "#4a4a63");
+          for (i = 0; i < 6; i++){ B(-25 + i * 10, 1.22, 0, 0.7, 0.06, 62, "#5b5b7a"); B(0, 1.22, -25 + i * 10, 62, 0.06, 0.7, "#5b5b7a"); }
+          tower(-27, -27, 13, 21, "#2c3550", "#bfe6f5"); tower(27, -27, 13, 17, "#352c50", "#f7c8dc");
+          tower(-29, 8, 11, 14, "#2c3550", "#ffe9a8"); tower(29, 8, 11, 19, "#2c3550", "#bfe6f5");
+          sign("👻 SPIRIT CLASH", "F strike · Q swap spirit", 0, 14.6, -28, 22, "#5b2a86");
+          [[-13, -10], [13, -10]].forEach(function(dm){
+            S(dm[0], 3.4, dm[1], 0.8, 4.8, 0.8, "#8a5a2b");
+            B(dm[0], 5, dm[1], 4.4, 0.7, 0.7, "#8a5a2b");
+            SP(dm[0], 6.6, dm[1], 1.9, "#f2e3c6");
+            sign("🎯 DUMMY", "", dm[0], 9.4, dm[1], 8, "#39415a");
+          });
+          [[-18, 14], [18, 14], [-18, -20], [18, -20]].forEach(function(tr){ g114Tree(parts, tr[0], tr[1], "#5b2a86"); });
+          break;
+        }
+        case "fruit-power-seas": {
+          meta.sky115 = { bg: "#8fe3ff", fog: "#c4efff", near: 80, far: 280 };
+          stall(-13, -6, "#1e7a3c", "#ffffff", "🍍 FRUIT SHOP", "$ dealer · swap fruit");
+          CY(-13, 1.86, 0, 7.6, 0.3, "#22c55e");
+          stall(14, -8, "#f5b301", "#ffffff", "❓ QUESTS", "train mastery to 10");
+          CY(14, 1.86, -2, 7.6, 0.3, "#f5b301");
+          for (i = 0; i < 7; i++) B(0, 1.75, 26 + i * 2.6, 8, 0.45, 2.4, i % 2 ? "#a9743f" : "#8a5a2b");
+          B(10, 1.5, 40, 5, 1.6, 10, "#8a5a2b"); S(10, 6, 40, 0.55, 7.6, 0.55, "#7a4a21");
+          B(12, 7.2, 40.4, 3.8, 5, 0.3, "#ffffff");
+          sign("🍍 FRUIT POWER SEAS", "eat a fruit · master its power", 0, 13.6, -16, 23, "#0f4c81");
+          [[-24, 16], [24, 18], [-26, -14], [26, -16]].forEach(function(pl){ g114Palm(parts, pl[0], pl[1]); });
+          break;
+        }
+        case "blade-masters-duel": {
+          meta.sky115 = { bg: "#e8a06a", fog: "#f2c49b", near: 65, far: 240, amb: 0.7 };
+          B(0, 1.14, 0, 64, 0.14, 64, "#d9c39a");
+          CY(0, 1.3, 2, 26, 0.35, "#b8860b"); CY(0, 1.42, 2, 21, 0.3, "#e8dcc3");
+          torii(0, -24, 1.5);
+          sign("⚔️ BLADE MASTERS", "parry the red flash with E", 0, 17.6, -24, 22, "#93272d");
+          [[-17, -14], [17, -14], [-17, 12], [17, 12]].forEach(function(ln){
+            S(ln[0], 3.2, ln[1], 1.1, 4.4, 1.1, "#6b7280");
+            B(ln[0], 5.9, ln[1], 2.2, 1.7, 2.2, "#ffb03a");
+            B(ln[0], 7.1, ln[1], 2.9, 0.6, 2.9, "#39415a");
+          });
+          [[-24, -22], [24, -22]].forEach(function(bn){
+            S(bn[0], 7.4, bn[1], 0.6, 12.8, 0.6, "#5b3a26");
+            B(bn[0], 9.4, bn[1], 3.6, 8.4, 0.35, "#93272d");
+            SP(bn[0], 11, bn[1] + 0.3, 1.9, "#ffffff");
+          });
+          [[-27, 4], [27, 4]].forEach(function(ch){ g114Tree(parts, ch[0], ch[1], "#f7a8c4"); });
+          break;
+        }
+        case "super-striker-soccer": {
+          for (i = 0; i < 8; i++) if (i % 2) B(0, 1.1, -35 + i * 10, 76, 0.1, 10, "#35934a");
+          B(0, 1.18, 0, 64, 0.1, 1.1, "#ffffff");
+          CY(0, 1.18, 0, 19, 0.14, "#ffffff"); CY(0, 1.26, 0, 16.6, 0.14, "#3f9e4d");
+          B(-20, 1.18, -24, 1.1, 0.1, 16, "#ffffff"); B(20, 1.18, -24, 1.1, 0.1, 16, "#ffffff");
+          B(0, 1.18, -16.5, 41, 0.1, 1.1, "#ffffff");
+          B(-20, 1.18, 24, 1.1, 0.1, 16, "#ffffff"); B(20, 1.18, 24, 1.1, 0.1, 16, "#ffffff");
+          B(0, 1.18, 16.5, 41, 0.1, 1.1, "#ffffff");
+          [[-32], [32]].forEach(function(sx2){ B(sx2[0], 1.18, 0, 1.1, 0.1, 66, "#ffffff"); });
+          /* goal nets */
+          [-32, 32].forEach(function(gz){
+            for (i = 0; i < 5; i++) B(-8 + i * 4, 3.4, gz + (gz < 0 ? -2.6 : 2.6), 0.28, 5, 0.28, "#e8eef7");
+            for (i = 0; i < 3; i++) B(0, 1.9 + i * 1.8, gz + (gz < 0 ? -2.6 : 2.6), 16.4, 0.28, 0.28, "#e8eef7");
+          });
+          sign("⚽ SUPER STRIKER", "E pass · F shoot · 5 goals", 0, 13.6, -36, 22, "#1e7a3c");
+          [[-38, 0], [38, 0]].forEach(function(sd){
+            for (i = 0; i < 12; i++) SP(sd[0], 7.4, -26 + i * 4.7, 1.8, ["#e5484d", "#ffffff", "#0b7fd4", "#f5b301"][i % 4]);
+          });
+          break;
+        }
+        case "spike-stars": {
+          meta.spawn115 = [0, 18];
+          meta.sky115 = { bg: "#8fe3ff", fog: "#c4efff", near: 80, far: 280 };
+          B(0, 1.12, -16, 52, 0.16, 32, "#7fd4f7");
+          B(0, 1.12, 16, 52, 0.16, 32, "#f7e08a");
+          B(-26, 1.2, 0, 1.2, 0.1, 64, "#ffffff"); B(26, 1.2, 0, 1.2, 0.1, 64, "#ffffff");
+          B(0, 1.2, -9, 52, 0.1, 1, "#ffffff"); B(0, 1.2, 9, 52, 0.1, 1, "#ffffff");
+          /* net mesh */
+          for (i = 0; i < 13; i++) B(-16 + i * 2.66, 4.6, 0, 0.22, 2.8, 0.22, "#39415a");
+          for (i = 0; i < 4; i++) B(0, 3.5 + i * 0.85, 0, 32.4, 0.22, 0.22, "#39415a");
+          B(0, 6.2, 0, 32.8, 0.65, 0.5, "#ffffff");
+          S(-16.8, 4.4, 0, 1.1, 7.6, 1.1, "#e5484d"); S(16.8, 4.4, 0, 1.1, 7.6, 1.1, "#0b7fd4");
+          sign("🏐 SPIKE STARS", "get under the ring · spike with E", 0, 12.6, -30, 23, "#0f4c81");
+          B(0, 4.2, -36, 46, 6.4, 5, "#5b6b8c");
+          for (i = 0; i < 14; i++) SP(-20 + i * 3.1, 8.4, -36, 1.9, ["#f7c8dc", "#a7d7f2", "#f7e08a", "#ffffff"][i % 4]);
+          break;
+        }
+        case "camo-hideout": {
+          B(0, 1.14, 0, 62, 0.14, 62, "#9aa88f");
+          for (i = 0; i < 8; i++){
+            S(-28 + i * 8, 2.6, -20, 0.55, 3.2, 0.55, "#7a4a21");
+            S(-28 + i * 8, 2.6, 22, 0.55, 3.2, 0.55, "#7a4a21");
+          }
+          B(0, 3.4, -20, 58, 0.45, 0.4, "#a9743f"); B(0, 3.4, 22, 58, 0.45, 0.4, "#a9743f");
+          arch(0, -18, 15, 6.6, "#5b7a3a", "🪑 CAMO HIDEOUT", "hide as a prop · freeze!");
+          var zones = [[-16, -8, "#c98d4e"], [0, -10, "#8f9bb0"], [16, -8, "#3f9e4d"], [-16, 8, "#e56bb1"], [16, 8, "#39c2e8"]];
+          zones.forEach(function(zn){
+            B(zn[0], 1.26, zn[1], 15, 0.12, 13, zn[2]);
+            B(zn[0] - 4, 2.6, zn[1] - 2, 3.4, 3, 3.4, "#c98d4e");
+            B(zn[0] + 3.6, 2.2, zn[1] + 2.4, 2.6, 2.2, 2.6, "#a9743f");
+            CY(zn[0] + 4.4, 2.5, zn[1] - 3.4, 2.4, 3, "#5b6b8c");
+            B(zn[0] - 3.6, 2, zn[1] + 3.4, 2.2, 1.8, 2.2, "#8a5a2b");
+            SP(zn[0], 2.6, zn[1] + 0.6, 3.2, "#2c7a3a");
+          });
+          break;
+        }
+        case "breakout-bay": {
+          meta.sky115 = { bg: "#20242e", fog: "#20242e", near: 30, far: 130, amb: 0.6 };
+          B(0, 1.12, 20, 30, 0.14, 26, "#6b7280");
+          /* cell row on the wall ahead */
+          for (i = 0; i < 4; i++){
+            var cx3 = -16.5 + i * 11;
+            B(cx3, 4.6, 12.6, 9.4, 7.2, 0.5, "#4a4a55");
+            for (j = 0; j < 6; j++) B(cx3 - 3.6 + j * 1.45, 4.6, 13, 0.34, 7.2, 0.34, "#c9cfda");
+            B(cx3, 8.4, 13, 9.6, 0.6, 0.5, "#39415a");
+            sign("CELL " + (i + 1), "", cx3, 10.2, 12.6, 7, "#20242e");
+          }
+          sign("🔒 CELL BLOCK A", "grab 3 keycards · dodge patrols", 0, 14.2, 12, 21, "#39415a");
+          [[-23, -23], [23, -23], [0, 0]].forEach(function(tb){
+            B(tb[0], 2.2, tb[1], 9, 1.2, 3.4, "#c9cfda");
+            B(tb[0] - 3, 1.8, tb[1] + 3, 2, 1.4, 2, "#8f9bb0"); B(tb[0] + 3, 1.8, tb[1] + 3, 2, 1.4, 2, "#8f9bb0");
+          });
+          sign("🍽️ CAFETERIA", "", 0, 9.4, -8, 12, "#39415a");
+          sign("⛔ NO RUNNING", "", -24, 8.4, 24, 10, "#93272d");
+          S(26, 8, 26, 2.4, 14, 2.4, "#6b7280"); B(26, 15.8, 26, 6.4, 1.6, 6.4, "#39415a");
+          break;
+        }
+        case "zombie-night-watch": {
+          meta.sky115 = { bg: "#3a2a4a", fog: "#2b2135", near: 34, far: 170, amb: 0.58, sun: 0.42 };
+          meta.spawn115 = [11, 40];
+          SP(30, 30, -70, 7, "#f2ecd8");
+          /* barricaded cabin windows + supply piles + fence */
+          [[-4.4, 26.2], [4.4, 26.2]].forEach(function(wn){
+            B(wn[0], 3.6, wn[1], 3.4, 2.6, 0.4, "#ffe9a8");
+            B(wn[0], 4.3, wn[1] + 0.35, 4.2, 0.65, 0.35, "#a9743f");
+            B(wn[0], 3, wn[1] + 0.35, 4.2, 0.65, 0.35, "#8a5a2b");
+          });
+          sign("🏠 SAFE HOUSE", "scavenge by day · barricade by night", 0, 12.6, 27, 21, "#3a2a1a");
+          [[-13, 26], [13, 26], [-16, 14], [16, 14]].forEach(function(sp2){
+            B(sp2[0], 2.2, sp2[1], 3.4, 2.6, 3.4, "#c98d4e");
+            CY(sp2[0] + 3, 1.9, sp2[1], 1.6, 3.6, "#8a5a2b");
+          });
+          for (i = 0; i < 9; i++) S(-28 + i * 7, 2.8, 8, 0.6, 3.6, 0.6, "#5b3a26");
+          B(0, 3.8, 8, 58, 0.5, 0.45, "#7a4a21");
+          [[-30, -18], [-18, -26], [20, -24], [31, -12], [-33, 2], [33, 4]].forEach(function(pp){ pine(pp[0], pp[1], 1.25, "#1e3a2a"); });
+          sign("⚠️ THEY COME AT NIGHT", "", 0, 9.4, 6, 16, "#93272d");
+          break;
+        }
+        case "dragon-rider-isles": {
+          meta.sky115 = { bg: "#f7c8dc", fog: "#f2d7e8", near: 80, far: 280 };
+          CY(0, 0.4, 0, 76, 2.2, "#8fe3a8");
+          CY(0, -3.4, 0, 46, 4.4, "#8f9bb0"); CY(0, -7.4, 0, 22, 4, "#6b7a8c");
+          B(9, -3.4, 30, 5, 9.6, 0.7, "#7fd4f7");
+          [[-34, -24, 20], [34, -18, 16], [-30, 24, 14], [32, 28, 18]].forEach(function(isle){
+            CY(isle[0], 2.4, isle[1], isle[2], 2.2, "#a8e6b8");
+            CY(isle[0], -1.4, isle[1], isle[2] * 0.55, 4.4, "#8f9bb0");
+            g114Tree(parts, isle[0], isle[1], "#f7a8c4");
+          });
+          CY(9, 2.1, 13, 7.6, 1.1, "#c98d4e");
+          SP(9, 3.9, 13, 3.6, "#bfe6f5", 4.6);
+          SP(8.2, 4.8, 14.4, 0.9, "#8b4fa8"); SP(10, 3.6, 14.6, 0.8, "#e56bb1");
+          sign("🥚 DRAGON NEST", "care for your dragon to grow it", 9, 8.8, 13, 15, "#8b4fa8");
+          (meta.rings || []).forEach(function(rg){ TO(rg[0], rg[1], rg[2], 6.4, "#f5b301"); });
+          sign("🐲 DRAGON ISLES", "grow up · fly the sky rings", 0, 15.6, -18, 22, "#8b4fa8");
+          [[-16, 6], [18, -4], [-12, -16]].forEach(function(cr){
+            SP(cr[0], 3.4, cr[1], 2.6, "#e56bb1", 4.6); SP(cr[0] + 2.2, 2.8, cr[1] + 1, 1.9, "#39c2e8", 3.4);
+          });
+          break;
+        }
+        case "cozy-cat-cafe": {
+          B(0, 1.14, 4, 54, 0.14, 54, "#e8c39a");
+          CY(0, 1.26, 6, 30, 0.14, "#f7c8dc");
+          B(0, 7.4, -28, 56, 12.8, 1.8, "#fbe8f0");
+          B(-27, 7.4, 0, 1.8, 12.8, 58, "#f7d7e4"); B(27, 7.4, 0, 1.8, 12.8, 58, "#f7d7e4");
+          sign("🐱 COZY CAT CAFÉ", "☕ latte 5 · 🧁 cake 8 · 🐾 pets free", 0, 15.8, -26, 24, "#c24e86");
+          /* counter + pastry case + espresso machine */
+          B(0, 2.7, -20, 26, 3.4, 4.6, "#8a5a2b");
+          B(-6, 5.3, -20, 11, 2.2, 3.6, "#bfe6f5");
+          for (i = 0; i < 4; i++) SP(-9.6 + i * 2.5, 5, -19.4, 1.5, ["#f7c8dc", "#f5b301", "#c98d4e", "#e56bb1"][i]);
+          B(7, 5.4, -20, 6.4, 2.8, 3.6, "#39415a"); CY(7, 7.4, -20, 1.6, 1.4, "#c9cfda");
+          sign("☕ BREW COUNTER", "press E to brew", 0, 10.4, -19, 14, "#8a5a2b");
+          /* cat tree + string lights */
+          S(-20, 4.4, -8, 1.4, 7.6, 1.4, "#c98d4e");
+          CY(-20, 6.4, -8, 6.4, 0.8, "#f7c8dc"); CY(-20, 9.2, -8, 5.2, 0.8, "#f7c8dc");
+          SP(-20, 7.5, -8, 2.2, "#f2a65a", 1.5);
+          sign("🐾 CAT TREE", "", -20, 12.4, -8, 9, "#c24e86");
+          for (i = 0; i < 11; i++) SP(-24 + i * 4.8, 11.6 - Math.sin(i / 10 * Math.PI) * 1.6, 2, 0.95, ["#ffb03a", "#f7c8dc", "#bfe6f5"][i % 3]);
+          /* big café cats greeting you at the door */
+          [[-8.5, 5, "#f2a65a"], [8.5, 5, "#8f9bb0"]].forEach(function(ct){
+            SP(ct[0], 2.6, ct[1], 3.4, ct[2], 2.9); SP(ct[0], 4.9, ct[1], 2.5, ct[2]);
+            SP(ct[0] - 0.8, 6.2, ct[1], 0.85, ct[2]); SP(ct[0] + 0.8, 6.2, ct[1], 0.85, ct[2]);
+            SP(ct[0] - 0.5, 5.1, ct[1] + 1.15, 0.42, "#101c38"); SP(ct[0] + 0.5, 5.1, ct[1] + 1.15, 0.42, "#101c38");
+          });
+          sign("🐱 CATS!", "pet them for patience", 0, 8.6, 5, 12, "#c24e86");
+          (meta.spots.tables || []).forEach(function(tb){
+            CY(tb[0] + 3.4, 1.8, tb[1], 3, 0.7, "#f7c8dc");
+            B(tb[0] - 3.2, 1.9, tb[1], 1.8, 1.6, 1.8, "#c98d4e");
+          });
+          break;
+        }
+        case "mega-mart-manager": {
+          B(0, 1.14, 4, 58, 0.14, 58, "#e8eef7");
+          for (i = 0; i < 6; i++) B(-25 + i * 10, 1.22, 4, 0.7, 0.06, 56, "#c9d4e4");
+          B(0, 8.4, -28, 58, 14.8, 1.8, "#0b4f8c");
+          sign("🛒 MEGA MART", "open · stocked shelves sell themselves", 0, 17.6, -26, 24, "#0b4f8c");
+          var aisleNames = ["🍫 SNACKS", "🥤 DRINKS", "🍞 BAKERY", "🧀 DAIRY", "🍎 FRUIT", "🧸 TOYS"];
+          [[-24, -14], [24, -14], [-24, 4], [24, 4], [-24, 20], [24, 20]].forEach(function(sh, si){
+            B(sh[0], 3.6, sh[1], 11, 5.4, 3.2, "#5b6b8c");
+            for (j = 0; j < 3; j++){
+              B(sh[0], 2.4 + j * 1.9, sh[1] + 1.8, 10.6, 0.4, 0.5, "#c9cfda");
+              for (var k = 0; k < 6; k++)
+                B(sh[0] - 4.4 + k * 1.76, 3.2 + j * 1.9, sh[1] + 1.9, 1.45, 1.35, 0.7,
+                  ["#e5484d", "#f5b301", "#3f9e4d", "#0b7fd4", "#e56bb1", "#f2780c"][(k + si + j) % 6]);
+            }
+            sign(aisleNames[si], "", sh[0], 8.6, sh[1], 10, "#0b4f8c");
+          });
+          B(-13, 2.6, -20, 12, 3.2, 4.4, "#39415a");
+          B(-13, 4.9, -20, 3.4, 1.8, 2.6, "#232c52"); B(-13, 6.2, -19, 2.8, 1.4, 0.3, "#39c2e8");
+          sign("🧾 CHECKOUT", "", -13, 9.4, -20, 11, "#1e7a3c");
+          B(13, 4.6, -21, 14, 7.4, 3, "#bfe6f5");
+          for (i = 0; i < 4; i++) B(8.4 + i * 3.1, 4.6, -19.3, 0.5, 7, 0.4, "#ffffff");
+          sign("🧊 FRIDGES", "", 13, 10.4, -20, 10, "#164e63");
+          break;
+        }
+        case "deep-mine-mania": {
+          meta.sky115 = { bg: "#120d0a", fog: "#1c130c", near: 20, far: 95, amb: 0.74, sun: 0.5 };
+          var strata = ["#6b4a2f", "#5b3a26", "#4a3626", "#3a2a1e"];
+          strata.forEach(function(st3, si){ B(0, 2.4 + si * 2.1, 12.6, 34, 2.1, 0.6, st3); });
+          [[-9, 20], [9, 20], [-9, 4], [9, 4], [-9, -14], [9, -14]].forEach(function(tf){
+            S(tf[0], 4.4, tf[1], 1.3, 7.6, 1.3, "#7a4a21");
+          });
+          [[20], [4], [-14]].forEach(function(tz){ B(0, 8.6, tz[0], 19.4, 1.4, 1.4, "#8a5a2b"); });
+          B(-1.6, 1.24, 2, 0.55, 0.16, 52, "#c9cfda"); B(1.6, 1.24, 2, 0.55, 0.16, 52, "#c9cfda");
+          for (i = 0; i < 12; i++) B(0, 1.16, 24 - i * 4.2, 4.6, 0.14, 1.1, "#5b3a26");
+          B(6.5, 2.5, 16, 4.4, 2.2, 5.6, "#6b7280"); B(6.5, 3.9, 16, 3.6, 1, 4.6, "#39c2e8");
+          SP(5.6, 4.9, 15, 1.5, "#e56bb1", 2.4); SP(7.4, 4.9, 17, 1.5, "#39c2e8", 2.4);
+          sign("🛒 MINE CART", "crystals ride out here", 6.5, 8.2, 16, 11, "#39415a");
+          sign("⛏️ DEEP MINE", "hard hats required!", 0, 12.4, 10, 17, "#3a2a1e");
+          [[-8, "#39c2e8"], [-4.5, "#e56bb1"], [4.5, "#a8e063"], [8, "#f5b301"]].forEach(function(cr2){
+            SP(cr2[0], 4.6, 12.1, 1.7, cr2[1], 3.2); SP(cr2[0] + 1.3, 3.4, 12.1, 1.2, cr2[1], 2.2);
+          });
+          [[-14, 16], [14, 16], [-14, -4], [14, -4]].forEach(function(ln){
+            S(ln[0], 3.2, ln[1], 0.6, 4.6, 0.6, "#5b3a26");
+            B(ln[0], 6, ln[1], 1.7, 1.9, 1.7, "#ffb03a");
+          });
+          break;
+        }
+        case "timber-town": {
+          var treeSpots = [[-12, 2], [12, 2], [-18, 14], [18, 14], [-24, -6], [24, -6], [0, -18], [-8, -10], [8, -10], [0, 8]];
+          treeSpots.forEach(function(ts, ti){
+            if (ti % 3 === 0) pine(ts[0], ts[1], 1.25);
+            else if (ti % 3 === 1) g114Tree(parts, ts[0], ts[1], "#2c7a3a");
+            else { S(ts[0], 3.4, ts[1], 0.9, 5.6, 0.9, "#e8e8e8"); SP(ts[0], 8, ts[1], 5.2, "#a8e063"); }
+          });
+          [[-32, -16], [32, -16], [-34, 10], [34, 10], [-26, 28], [26, 28], [0, -32]].forEach(function(pp){ pine(pp[0], pp[1], 1.5); });
+          SP(0, 8.6, -18, 6.4, "#f5b301");
+          sign("🌟 GOLDEN TREE", "", 0, 13.6, -18, 12, "#b8860b");
+          /* sawmill north-west + log piles + truck */
+          B(-22, 4.4, -24, 15, 6.8, 11, "#a9743f");
+          B(-22, 8.6, -24, 16.6, 1.2, 12.6, "#5b3a26");
+          CY(-22, 4.4, -17.8, 5.6, 0.6, "#c9cfda");
+          sign("🪚 SAWMILL", "wood drop-off", -22, 12.4, -22, 14, "#5b3a26");
+          [[-10, -24], [14, -22]].forEach(function(lp){
+            CY(lp[0], 1.9, lp[1], 1.9, 7, "#c98d4e"); CY(lp[0] + 2, 1.9, lp[1], 1.9, 7, "#a9743f");
+            CY(lp[0] + 1, 3.4, lp[1], 1.9, 7, "#8a5a2b");
+          });
+          carProp(20, 24, "#3f9e4d");
+          B(20, 3.1, 26.8, 2.7, 1.5, 2.6, "#c98d4e");
+          arch(0, 14, 14, 6.4, "#5b3a26", "🌲 TIMBER TOWN", "chop · replant · regrow");
+          break;
+        }
+        case "hero-city-patrol": {
+          tower(-20, -18, 15, 30, "#39415a"); tower(20, -18, 15, 24, "#2c3550", "#bfe6f5");
+          tower(-22, 6, 13, 20, "#463a5e", "#f7c8dc"); tower(22, 6, 13, 34, "#39415a");
+          tower(0, -36, 17, 38, "#1b3a6e", "#ffe9a8");
+          SP(0, 41.6, -36, 4.4, "#f5b301");
+          sign("🦸 HERO HQ", "rescues all over the city", 0, 34, -30, 19, "#1b3a6e");
+          sign("🚔 POLICE", "", -20, 13.6, -9.5, 11, "#0b3d91");
+          sign("🏥 HOSPITAL +", "", 20, 13.6, -9.5, 12, "#93272d");
+          for (i = 0; i < 5; i++) B(-4 + i * 2, 1.14, 2, 1.2, 0.08, 5, "#ffffff");
+          B(0, 1.12, -8, 9, 0.08, 1, "#f5b301");
+          carProp(-9, -14, "#e5484d"); carProp(9, 12, "#0b7fd4"); carProp(-10, 22, "#f5b301");
+          [[-7, -4], [7, -4], [-7, 16], [7, 16]].forEach(function(lp){ lamp(lp[0], lp[1]); });
+          CY(0, 3.4, -24, 4.4, 4.8, "#c9cfda"); SP(0, 7.4, -24, 2.6, "#f5b301");
+          sign("⭐ HERO STATUE", "", 0, 11.4, -24, 12, "#39415a");
+          break;
+        }
+        case "shadow-ninja-academy": {
+          meta.sky115 = { bg: "#2a1e3f", fog: "#3a2a52", near: 34, far: 150, amb: 0.62, sun: 0.45 };
+          B(0, 1.14, 20, 24, 0.14, 26, "#c96a3a");
+          torii(0, 13, 1.35);
+          sign("🥷 SHADOW NINJA ACADEMY", "tag dummies · don't get spotted", 0, 14.2, 13, 20, "#5b1a1a");
+          [[-6, 16.5], [6, 16.5], [-11, 9], [11, 9]].forEach(function(dm){
+            S(dm[0], 3.2, dm[1], 0.8, 4.4, 0.8, "#c9a86a");
+            B(dm[0], 4.7, dm[1], 4.2, 0.7, 0.7, "#c9a86a");
+            SP(dm[0], 6.2, dm[1], 1.8, "#f2e3c6");
+            B(dm[0], 3.6, dm[1] + 0.5, 1.7, 2.2, 0.4, "#e5484d");
+          });
+          [[-11, 20], [11, 20], [-11, 8], [11, 8]].forEach(function(ln){
+            S(ln[0], 3.2, ln[1], 0.7, 4.6, 0.7, "#39415a");
+            B(ln[0], 6.1, ln[1], 1.9, 2.1, 1.9, "#ffb03a");
+            B(ln[0], 7.5, ln[1], 2.6, 0.6, 2.6, "#232c52");
+          });
+          [[-17, 24], [17, 24], [-19, 2], [19, 2]].forEach(function(ch){ g114Tree(parts, ch[0], ch[1], "#f7a8c4"); });
+          (meta.spots.rooms || []).slice(0, 8).forEach(function(rm){
+            S(rm[0], 3.2, rm[1], 0.8, 4.4, 0.8, "#c9a86a");
+            B(rm[0], 4.7, rm[1], 4.2, 0.7, 0.7, "#c9a86a");
+            SP(rm[0], 6.2, rm[1], 1.8, "#f2e3c6");
+          });
+          B(0, 9.6, -30, 30, 1.6, 10, "#39415a"); B(0, 11.2, -30, 22, 1.4, 7, "#2c3550");
+          break;
+        }
+        case "pirate-treasure-tide": {
+          meta.sky115 = { bg: "#8fe3ff", fog: "#c4efff", near: 80, far: 280 };
+          CY(0, 1.72, 0, 74, 0.35, "#ecd28a");
+          /* pirate ship offshore east */
+          B(34, 2.4, 6, 7, 3.4, 20, "#6b4423"); B(34, 4.6, 6, 6, 1.4, 17, "#8a5a2b");
+          S(34, 11, 2, 0.7, 14, 0.7, "#5b3a26"); S(34, 9.4, 11, 0.7, 11, 0.7, "#5b3a26");
+          B(34, 13, 2.6, 7.6, 6.4, 0.35, "#f2e3c6"); B(34, 11, 11.6, 6.4, 5, 0.35, "#e8dcc3");
+          B(34, 18.6, 2, 4.4, 2.6, 0.3, "#14161c"); SP(34, 18.6, 2.3, 1.5, "#ffffff");
+          sign("🏴‍☠️ PIRATE SHIP", "", 34, 22.6, 6, 14, "#14161c");
+          [[-30, 6], [30, 8], [-18, 26], [18, 28], [-32, -8], [32, -6], [-12, -22], [14, -20]].forEach(function(pl){ g114Palm(parts, pl[0], pl[1]); });
+          var lm = meta.spots.landmarks || {};
+          Object.keys(lm).forEach(function(k){
+            var sp3 = lm[k];
+            B(sp3[0], 1.95, sp3[1], 4.6, 0.18, 1.1, "#e5484d");
+            var xr = B(sp3[0], 1.95, sp3[1], 4.6, 0.18, 1.1, "#e5484d"); xr.rot = 90;
+          });
+          B(-30, 3, 10, 4.4, 2.6, 3.4, "#8a5a2b"); SP(-30, 5, 10, 2.8, "#f5b301");
+          sign("💰 TREASURE", "follow the riddle map", -30, 8.6, 10, 13, "#b8860b");
+          [[-8, 16], [9, 14], [-14, -4]].forEach(function(br){ CY(br[0], 2.6, br[1], 2.6, 3.2, "#a9743f"); });
+          sign("🏴‍☠️ PIRATE TREASURE TIDE", "dig at the red X", 0, 13.6, -14, 23, "#14161c");
+          break;
+        }
+        case "star-station-crew": {
+          meta.sky115 = { bg: "#05070f", fog: "#0a0f1e", near: 34, far: 180, amb: 0.8, sun: 0.55 };
+          stars(60, 105, 34);
+          B(0, 1.14, 20, 30, 0.14, 26, "#3a4666");
+          [[-9, 16], [9, 16], [-9, 26], [9, 26]].forEach(function(tb){
+            CY(tb[0], 2.1, tb[1], 5.4, 0.6, "#c9cfda");
+            CY(tb[0], 1.5, tb[1], 1, 1.4, "#5b6b8c");
+          });
+          CY(0, 2, 21, 6.4, 1.8, "#39415a"); CY(0, 3.3, 21, 3.4, 1, "#e5484d");
+          sign("🚨 EMERGENCY BUTTON", "cafeteria", 0, 7.6, 21, 15, "#93272d");
+          sign("🚀 STAR STATION", "repair 8 systems, crew!", 0, 11.4, 14, 19, "#1b3a6e");
+          var rooms = [["🔋 REACTOR", -23, -14], ["📡 COMMS", 0, -14], ["💨 AIR FILTERS", 23, -14],
+            ["🌡️ COOLANT", -14, 0], ["🛰️ DOCKING", 14, 0], ["💡 LIGHTS", -23, 14]];
+          rooms.forEach(function(rm){ sign(rm[0], "", rm[1], 9.4, rm[2], 11, "#1b3a6e"); });
+          [[-16, 12], [16, 12], [-16, 28], [16, 28]].forEach(function(cn){
+            B(cn[0], 2.8, cn[1], 4.6, 3.4, 2.2, "#2c3550");
+            B(cn[0], 4.4, cn[1] + (cn[1] > 20 ? -1.2 : 1.2), 3.8, 2, 0.3, "#39c2e8");
+          });
+          for (i = 0; i < 5; i++) CY(-20 + i * 10, 8.8, 33, 1.3, 1.3, "#5b6b8c");
+          break;
+        }
+        case "fashion-boutique-studio": {
+          B(0, 1.14, 4, 54, 0.14, 54, "#fbe8f0");
+          B(0, 1.26, 2, 9, 0.16, 44, "#e56bb1");
+          for (i = 0; i < 9; i++){ SP(-5, 1.7, 20 - i * 5, 0.85, "#fff7cc"); SP(5, 1.7, 20 - i * 5, 0.85, "#fff7cc"); }
+          B(0, 7.4, -28, 56, 12.8, 1.8, "#f7d7e4");
+          sign("👗 FASHION BOUTIQUE", "stock the trend · sell 10 outfits", 0, 15.8, -26, 24, "#c24e86");
+          [[-17, -12], [17, -12], [-17, 6], [17, 6]].forEach(function(rk){
+            S(rk[0] - 4.4, 4.2, rk[1], 0.6, 6.4, 0.6, "#c9cfda");
+            S(rk[0] + 4.4, 4.2, rk[1], 0.6, 6.4, 0.6, "#c9cfda");
+            B(rk[0], 7.4, rk[1], 9.6, 0.5, 0.6, "#c9cfda");
+            for (j = 0; j < 4; j++) B(rk[0] - 3.4 + j * 2.3, 5.2, rk[1], 1.9, 3.9, 0.5, ["#e5484d", "#0b7fd4", "#f5b301", "#8b4fa8"][j]);
+          });
+          [[-9, -18], [0, -19], [9, -18]].forEach(function(mn, mi){
+            CY(mn[0], 1.7, mn[1], 3.2, 1.2, "#c9cfda");
+            S(mn[0], 4.6, mn[1], 0.7, 4.6, 0.7, "#e8e8e8");
+            B(mn[0], 5.6, mn[1], 2.3, 3.2, 1.1, ["#e56bb1", "#39c2e8", "#f5b301"][mi]);
+            SP(mn[0], 8.2, mn[1], 1.7, "#f2e3c6");
+          });
+          B(-24, 6.4, -20, 7, 9.6, 0.6, "#bfe6f5");
+          for (i = 0; i < 5; i++){ SP(-27.8, 2.8 + i * 1.9, -19.5, 0.8, "#fff7cc"); SP(-20.2, 2.8 + i * 1.9, -19.5, 0.8, "#fff7cc"); }
+          sign("🪞 MIRROR", "", -24, 12.6, -20, 9, "#c24e86");
+          break;
+        }
+        case "trivia-buzzer-battle": {
+          meta.sky115 = { bg: "#160a2e", fog: "#241040", near: 55, far: 220, amb: 0.62 };
+          B(0, 1.14, 4, 56, 0.14, 56, "#2a1650");
+          B(0, 8.4, -28, 50, 14.8, 1.8, "#1b0f38");
+          B(0, 9.4, -26.8, 30, 9.6, 0.5, "#39c2e8");
+          sign("🧠 TRIVIA BUZZER BATTLE", "first to 100 points!", 0, 18.4, -26, 25, "#5b2a86");
+          var podCols = ["#e5484d", "#0b7fd4", "#f5b301", "#3f9e4d", "#e56bb1"];
+          for (i = 0; i < 5; i++){
+            var px3 = -18 + i * 9;
+            B(px3, 3.2, -12, 6.4, 4.4, 4.4, podCols[i]);
+            SP(px3, 6, -12, 2.5, "#ff2b2b", 1.7);
+            sign(String(i + 1), "", px3, 8.8, -12, 4.5, "#101c38");
+          }
+          B(0, 2.8, 2, 12, 3.4, 4.4, "#5b2a86");
+          sign("🎤 HOST", "", 0, 7.4, 2, 8, "#5b2a86");
+          [[-24, 14], [24, 14]].forEach(function(sd){
+            B(sd[0], 3.4, sd[1], 8, 4.6, 20, "#241040");
+            for (j = 0; j < 6; j++) SP(sd[0], 6.6, 6 + j * 3.2, 1.7, podCols[j % 5]);
+          });
+          break;
+        }
+        case "rhythm-beat-blocks": {
+          meta.sky115 = { bg: "#12081f", fog: "#1c0f30", near: 50, far: 210, amb: 0.6 };
+          B(0, 1.14, 2, 56, 0.14, 58, "#1c1030");
+          var laneCols = ["#e5484d", "#39c2e8", "#3f9e4d", "#f5b301"];
+          var laneArrows = ["◀", "▼", "▲", "▶"];
+          for (i = 0; i < 4; i++){
+            B(-10.5 + i * 7, 1.28, -4, 6.2, 0.16, 48, laneCols[i]);
+            sign(laneArrows[i], "", -10.5 + i * 7, 5.4, 16, 5.5, "#101c38");
+          }
+          B(0, 8.4, -28, 50, 14.8, 1.8, "#241040");
+          sign("🎵 RHYTHM BEAT BLOCKS", "hit E on the beat!", 0, 18.4, -26, 25, "#8b4fa8");
+          [[-21, -20], [21, -20]].forEach(function(spk){
+            B(spk[0], 6.4, spk[1], 8, 10.8, 6, "#23252b");
+            CY(spk[0], 8.6, spk[1] + 3.2, 5.4, 0.7, "#39415a");
+            CY(spk[0], 4.2, spk[1] + 3.2, 3.8, 0.7, "#5b6b8c");
+          });
+          for (i = 0; i < 9; i++) SP(-22 + i * 5.5, 13.6 - Math.sin(i / 8 * Math.PI) * 2, -24, 1.1, laneCols[i % 4]);
+          break;
+        }
+        case "sprite-snatch-bases": {
+          B(0, 1.2, 0, 13, 0.35, 78, "#c0392b");
+          for (i = 0; i < 13; i++) B(0, 1.44, -36 + i * 6, 13.4, 0.14, 1.1, "#93272d");
+          sign("🧚 SPRITE CONVEYOR", "snatch sprites · run them home", 0, 13.6, -30, 22, "#93272d");
+          (meta.bases || []).forEach(function(base, bi){
+            sign(bi === 0 ? "🏠 YOUR BASE" : "🧚 BOT BASE " + bi, bi === 0 ? "lock the gate with E" : "sprites inside!",
+              base.x, 10.6, base.z, 13, bi === 0 ? "#b8860b" : "#39415a");
+            for (j = 0; j < 3; j++) B(base.x - 4.4 + j * 4.4, 1.5, base.z + 3.4, 3.8, 0.3, 3.8, "#22c55e");
+            if (bi === 0){
+              for (j = 0; j < 6; j++) B(base.x - 6.5 + j * 2.6, 4.4, base.z - 8, 0.4, 6.4, 0.4, "#ff2b2b");
+              B(base.x, 7.8, base.z - 8, 15, 0.8, 0.6, "#39415a");
+              sign("🔒 LOCK GATE", "", base.x, 10.2, base.z - 8, 11, "#93272d");
+            }
+          });
+          break;
+        }
+        case "campfire-nights": {
+          meta.sky115 = { bg: "#10182e", fog: "#16203c", near: 26, far: 140, amb: 0.56, sun: 0.38 };
+          stars(40, 100, 36);
+          SP(-34, 32, -70, 6, "#f2ecd8");
+          CY(0, 1.86, 0, 17, 0.3, "#3a2a1a");
+          for (i = 0; i < 8; i++){
+            var a4 = i / 8 * Math.PI * 2;
+            var log = CY(Math.cos(a4) * 3.4, 2.2, Math.sin(a4) * 3.4, 1.15, 4.6, "#7a4a21");
+            log.rot = Math.round(a4 * 180 / Math.PI);
+          }
+          sign("🔥 CAMPFIRE", "keep it burning · survive 3 nights", 0, 11.6, -4, 19, "#7a2e0e");
+          [[-14, 8], [14, 10]].forEach(function(tn){
+            B(tn[0], 3.4, tn[1], 9, 5.6, 8, "#2c5a3a");
+            B(tn[0], 6.8, tn[1], 7, 1.6, 6, "#1e4630");
+            B(tn[0], 3, tn[1] + 4.2, 3.6, 4.4, 0.4, "#0d1a12");
+          });
+          B(11, 2.4, -6, 6.4, 1.8, 3.4, "#8a5a2b");
+          sign("🪓 CRAFTING BENCH", "", 11, 6.2, -6, 11, "#3a2a1a");
+          [[-30, -16], [-20, -26], [0, -32], [20, -26], [30, -14], [-34, 6], [34, 8], [-26, 26], [26, 28]].forEach(function(pp){
+            pine(pp[0], pp[1], 1.45, "#14291c");
+          });
+          break;
+        }
+        case "pixel-spirit-rpg": {
+          meta.sky115 = { bg: "#2a1e4a", fog: "#3a2a5e", near: 55, far: 220, amb: 0.66 };
+          CY(0, 1.24, 0, 34, 0.3, "#f5b301"); CY(0, 1.36, 0, 29, 0.3, "#5b2a86");
+          torii(0, -24, 1.45, "#8b4fa8");
+          sign("🕹️ PIXEL SPIRIT RPG", "fire · leaf · water — pick your spirit", 0, 17.6, -24, 23, "#5b2a86");
+          [[-18, -12], [18, -12], [-20, 12], [20, 12]].forEach(function(ch){ g114Tree(parts, ch[0], ch[1], "#f7a8c4"); });
+          [[-13, 6], [13, 6], [-13, -16], [13, -16]].forEach(function(ln){
+            S(ln[0], 3, ln[1], 1.1, 4.2, 1.1, "#6b7280");
+            B(ln[0], 5.6, ln[1], 2.1, 1.7, 2.1, "#ffb03a");
+          });
+          [[-8, -6, "#f2780c", "🔥 FIRE"], [0, -10, "#3f9e4d", "🌿 LEAF"], [8, -6, "#39c2e8", "💧 WATER"]].forEach(function(pd){
+            CY(pd[0], 2.2, pd[1], 5.4, 2.4, "#39415a");
+            sign(pd[3], "", pd[0], 8.8, pd[1], 8.5, "#101c38");
+          });
+          stars(26, 90, 30);
+          break;
+        }
+        default: {
+          sign(def.ic + " " + def.nm.toUpperCase(), def.goal, 0, 12, -18, 22, def.c[0]);
+          break;
+        }
+      }
+      return meta;
+    }
+    /* ---- init-time decor: signs, sky, accessories, vehicles, animation ---- */
+    function g114Vehicle115(parent, color, kart){
+      var g = new THREE.Group();
+      var w = kart ? 2.5 : 2.7, len = kart ? 3.9 : 5.2;
+      g114MB115(g, w, 0.75, len, color, 0, 0.62, 0);
+      g114MB115(g, w + 0.15, 0.4, len + 0.15, "#23252b", 0, 0.3, 0);
+      g114MB115(g, w * 0.42, 0.22, len * 0.92, "#ffffff", 0, 1.04, 0);
+      if (!kart){
+        g114MB115(g, w * 0.78, 0.72, 1.9, "#bfe6f5", 0, 1.28, -0.35);
+        g114MB115(g, w * 0.92, 0.24, 0.8, color, 0, 1.62, -len / 2 + 0.35);
+        g114MB115(g, 0.34, 0.62, 0.34, "#23252b", -w / 2 + 0.3, 1.24, -len / 2 + 0.35);
+        g114MB115(g, 0.34, 0.62, 0.34, "#23252b", w / 2 - 0.3, 1.24, -len / 2 + 0.35);
+      } else {
+        g114MB115(g, w * 0.8, 0.85, 0.5, "#23252b", 0, 1.05, -1.15);
+        var wheel = g114MC115(g, 0.52, 0.22, "#39415a", 0, 1.3, 0.75);
+        wheel.rotation.x = Math.PI / 2.6;
+      }
+      [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function(wp){
+        var wm = g114MC115(g, kart ? 0.56 : 0.62, 0.46, "#17181d",
+          wp[0] * (w / 2 + 0.08), kart ? 0.56 : 0.62, wp[1] * (len / 2 - 0.85));
+        wm.rotation.z = Math.PI / 2;
+        var hub = g114MC115(g, 0.3, 0.52, "#c7ccd4", wp[0] * (w / 2 + 0.08), kart ? 0.56 : 0.62, wp[1] * (len / 2 - 0.85));
+        hub.rotation.z = Math.PI / 2;
+      });
+      g114MB115(g, 0.46, 0.26, 0.12, "#ffe08a", -w / 2 + 0.45, 0.78, len / 2 + 0.04, 0x8a6d1f);
+      g114MB115(g, 0.46, 0.26, 0.12, "#ffe08a", w / 2 - 0.45, 0.78, len / 2 + 0.04, 0x8a6d1f);
+      g.position.set(0, -0.98, 0.15);
+      parent.add(g);
+      return g;
+    }
+    function g114Pet115(parent, dragon){
+      var g = new THREE.Group();
+      var bodyC = dragon ? "#8b4fa8" : "#f2a65a";
+      g114MS115(g, 0.62, bodyC, 0, 0.62, 0);
+      g114MS115(g, 0.46, bodyC, 0, 1.18, 0.42);
+      g114Cone115(g, 0.2, 0.52, dragon ? "#f5b301" : bodyC, -0.3, 1.66, 0.36);
+      g114Cone115(g, 0.2, 0.52, dragon ? "#f5b301" : bodyC, 0.3, 1.66, 0.36);
+      g114MS115(g, 0.1, "#101c38", -0.18, 1.28, 0.84);
+      g114MS115(g, 0.1, "#101c38", 0.18, 1.28, 0.84);
+      g114MS115(g, 0.13, dragon ? "#e56bb1" : "#23252b", 0, 1.08, 0.88);
+      var tail = g114MC115(g, 0.14, 1.1, bodyC, 0, 0.85, -0.85);
+      tail.rotation.x = 0.9;
+      if (dragon){
+        var wl = g114MB115(g, 1.9, 0.14, 1.15, "#e56bb1", -1.25, 1.25, -0.25); wl.rotation.z = 0.42;
+        var wr = g114MB115(g, 1.9, 0.14, 1.15, "#e56bb1", 1.25, 1.25, -0.25); wr.rotation.z = -0.42;
+        g114MS115(g, 0.42, "#f7e08a", 0, 0.55, 0.42);
+      } else {
+        g114MB115(g, 0.95, 0.3, 0.5, "#e5484d", 0, 0.98, 0.3);
+      }
+      parent.add(g);
+      return g;
+    }
+    function g114InitDecor115(){
+      var G = G114, def = G.def, meta = G.meta, id = def.id;
+      var D = G.decor115 = { tickers: [], signs: [] };
+      /* sky + lighting mood (fresh scene per launch, so no restore leak) */
+      var sky = meta.sky115;
+      if (sky && P.scene){
+        try {
+          if (P.scene.background && P.scene.background.set) P.scene.background.set(sky.bg);
+          if (P.scene.fog){
+            if (P.scene.fog.color && P.scene.fog.color.set) P.scene.fog.color.set(sky.fog || sky.bg);
+            if (sky.near) P.scene.fog.near = sky.near;
+            if (sky.far) P.scene.fog.far = sky.far;
+          }
+          P.scene.children.forEach(function(ch){
+            if (ch.isAmbientLight && sky.amb) ch.intensity = sky.amb;
+            if (ch.isDirectionalLight && sky.sun && !ch.userData.fill79) ch.intensity = sky.sun;
+          });
+        } catch(e){}
+      }
+      /* spawn facing the set piece */
+      if (meta.yaw115 != null){ P.yaw = meta.yaw115; P.faceYaw = meta.yaw115; }
+      if (meta.spawn115){
+        P.px = meta.spawn115[0]; P.pz = meta.spawn115[1];
+        P.spawnPoint.x = meta.spawn115[0]; P.spawnPoint.z = meta.spawn115[1];
+        P.respawn.x = meta.spawn115[0]; P.respawn.z = meta.spawn115[1];
+      }
+      (meta.signs115 || []).forEach(function(sg){
+        D.signs.push(g114Sign115(sg.t, sg.sub, sg.x, sg.y, sg.z, sg.w, sg.bg));
+      });
+      /* themed BOT outfits: vest + cap in genre colors */
+      var botLook = {
+        "pawtopia-pets": ["#f7c8dc", "#e56bb1"], "sprout-and-sell": ["#3f9e4d", "#f5b301"],
+        "reel-legends-cove": ["#0b7fd4", "#f5b301"], "badge-and-bandits": ["#0b3d91", "#0b3d91"],
+        "laser-league": ["#22d3ee", "#0d1230"], "glove-glory": ["#e5484d", "#ffffff"],
+        "turbo-track-racers": ["#e5484d", "#23252b"], "kart-chaos-circuit": ["#8b4fa8", "#f5b301"],
+        "freeze-tag-titans": ["#bfe6f5", "#39c2e8"], "runway-royalty": ["#e56bb1", "#f5b301"],
+        "blade-masters-duel": ["#39415a", "#93272d"], "spirit-clash-arena": ["#5b2a86", "#e56bb1"],
+        "super-striker-soccer": ["#e5484d", "#ffffff"], "spike-stars": ["#0b7fd4", "#f5b301"],
+        "breakout-bay": ["#f2780c", "#39415a"], "zombie-night-watch": ["#3a6073", "#23252b"],
+        "shadow-ninja-academy": ["#23252b", "#93272d"], "star-station-crew": ["#e8eef7", "#0b7fd4"],
+        "pirate-treasure-tide": ["#93272d", "#14161c"], "hero-city-patrol": ["#0b7fd4", "#f5b301"],
+        "cozy-cat-cafe": ["#f7c8dc", "#c24e86"], "bistro-boss": ["#ffffff", "#93272d"],
+        "mega-mart-manager": ["#0b4f8c", "#f5b301"], "fashion-boutique-studio": ["#e56bb1", "#ffffff"],
+        "trivia-buzzer-battle": ["#5b2a86", "#f5b301"], "campfire-nights": ["#2c5a3a", "#8a5a2b"],
+        "deep-mine-mania": ["#f5b301", "#f2780c"], "timber-town": ["#a83a40", "#5b3a26"],
+        "honey-hive-heroes": ["#f5b301", "#23252b"], "dragon-rider-isles": ["#8b4fa8", "#e56bb1"],
+        "maple-town-life": ["#3f9e4d", "#ffffff"], "camo-hideout": ["#5b7a3a", "#39415a"]
+      }[id];
+      G.bots.forEach(function(b, bi){
+        if (botLook){
+          var vest = g114MB115(b.eng.mesh, 1.14, 0.92, 0.72, botLook[0], 0, 1.28, 0);
+          vest.name = "g115vest";
+          var cap = g114MC115(b.eng.mesh, 0.52, 0.34, botLook[1], 0, 2.52, 0);
+          cap.name = "g115cap";
+        }
+      });
+      /* player genre prop + BOT props / vehicles */
+      var pm = P.playerMesh;
+      function held(build){ var g = new THREE.Group(); build(g); g.position.set(0.82, 1.05, 0.3); pm.add(g); return g; }
+      if (id === "turbo-track-racers" || id === "kart-chaos-circuit"){
+        var kart = id === "kart-chaos-circuit";
+        var carCols = ["#e5484d", "#0b7fd4", "#f5b301", "#3f9e4d", "#8b4fa8"];
+        D.playerCar = g114Vehicle115(pm, carCols[0], kart);
+        G.bots.forEach(function(b, bi){ g114Vehicle115(b.eng.mesh, carCols[(bi + 1) % 5], kart); });
+        var flames = [];
+        [-0.8, 0.8].forEach(function(fx){
+          var fl = g114Cone115(D.playerCar, 0.34, 1.7, "#39c2e8", fx, 0.55, -3.1, 0x116688);
+          fl.rotation.x = -Math.PI / 2; fl.visible = false; flames.push(fl);
+        });
+        D.tickers.push(function(dt, t){
+          var boost = G.x && G.x.boostT > 0;
+          flames.forEach(function(fl){ fl.visible = !!boost; fl.scale.setScalar(0.85 + Math.sin(t * 34) * 0.22); });
+        });
+      } else if (id === "glove-glory"){
+        [[-0.78, "#e5484d"], [0.78, "#e5484d"]].forEach(function(gl){ g114MS115(pm, 0.44, gl[1], gl[0], 0.92, 0.42); });
+        G.bots.forEach(function(b, bi){
+          if (bi === 0) [[-0.78, "#0b7fd4"], [0.78, "#0b7fd4"]].forEach(function(gl){ g114MS115(b.eng.mesh, 0.44, gl[1], gl[0], 0.92, 0.42); });
+        });
+      } else if (id === "blade-masters-duel"){
+        function sword(parent, bladeC){
+          var g = new THREE.Group();
+          g114MB115(g, 0.13, 0.85, 0.13, "#5b3a26", 0, 0, 0);
+          var bl = g114MB115(g, 0.2, 2.5, 0.07, bladeC, 0, 1.65, 0, 0x333333);
+          g.position.set(0.82, 1, 0.35); g.rotation.z = -0.5; g.rotation.x = 0.35;
+          parent.add(g); return bl;
+        }
+        sword(pm, "#e8eef7");
+        if (G.bots[0]) D.foeBlade = sword(G.bots[0].eng.mesh, "#e8eef7");
+        var hpBg = g114MB115(G.bots[0].eng.mesh, 2.2, 0.34, 0.12, "#101c38", 0, 3.35, 0);
+        D.foeHpBar = g114MB115(G.bots[0].eng.mesh, 2.05, 0.22, 0.14, "#22c55e", 0, 3.35, 0.02, 0x14532d);
+        D.tickers.push(function(){
+          if (D.foeBlade) D.foeBlade.material.color.set(G.x && G.x.state === "telegraph" ? "#ff2b2b" : "#e8eef7");
+          if (D.foeHpBar && G.x){
+            var frac = Math.max(0, Math.min(1, G.x.foeHp / (30 + G.x.foeIdx * 14)));
+            D.foeHpBar.scale.x = Math.max(0.02, frac);
+            D.foeHpBar.material.color.set(frac > 0.45 ? "#22c55e" : frac > 0.22 ? "#f5b301" : "#e5484d");
+          }
+        });
+      } else if (id === "laser-league"){
+        function blaster(parent, c){
+          var g = new THREE.Group();
+          g114MB115(g, 0.34, 0.44, 1.5, c, 0, 0, 0.35, 0x222222);
+          g114MC115(g, 0.17, 0.7, "#ffffff", 0, 0.08, 1.25, 0x555555).rotation.x = Math.PI / 2;
+          g.position.set(0.8, 1.12, 0.4); parent.add(g);
+        }
+        blaster(pm, "#22d3ee");
+        G.bots.forEach(function(b){ blaster(b.eng.mesh, "#ff2ea6"); });
+        var cross = document.getElementById("g114Cross115");
+        if (cross) cross.hidden = false;
+      } else if (id === "reel-legends-cove"){
+        held(function(g){
+          var rod = g114MC115(g, 0.06, 4.6, "#8a5a2b", 0, 1.4, 0.9); rod.rotation.x = 0.85;
+          var line = g114MC115(g, 0.025, 3.4, "#ffffff", 0, 0.9, 3.6);
+          g114MS115(g, 0.24, "#e5484d", 0, -0.75, 3.6);
+          g114MS115(g, 0.24, "#ffffff", 0, -0.95, 3.6);
+        });
+      } else if (id === "deep-mine-mania" || id === "timber-town"){
+        held(function(g){
+          var handle = g114MC115(g, 0.09, 2.2, "#8a5a2b", 0, 0.7, 0.2); handle.rotation.z = 0.5;
+          if (id === "deep-mine-mania"){
+            var pick = g114MB115(g, 1.7, 0.24, 0.24, "#9aa3ad", -0.5, 1.75, 0.2); pick.rotation.z = 0.5;
+          } else {
+            g114MB115(g, 0.85, 1, 0.18, "#c9cfda", -0.62, 1.6, 0.2);
+          }
+        });
+        if (id === "deep-mine-mania"){
+          g114MC115(pm, 0.55, 0.4, "#f5b301", 0, 2.55, 0);
+          g114MS115(pm, 0.24, "#fff7cc", 0, 2.55, 0.55, 0x8a6d1f);
+          /* glowing crystal clusters in the walls */
+          var cryCols = ["#39c2e8", "#b26ae0", "#e56bb1", "#39c2e8"];
+          [[-15, 18], [15, 14], [-15, 0], [15, -6], [-15, -18], [15, -20], [0, -26]].forEach(function(cc, ci){
+            var grp = new THREE.Group(); grp.position.set(cc[0], 1.1, cc[1]); P.scene.add(grp);
+            for (var k = 0; k < 4; k++){
+              var cone = g114Cone115(grp, 0.55 - k * 0.08, 2.6 - k * 0.4, cryCols[(ci + k) % 4],
+                (k % 2 ? 0.8 : -0.7), 1.2, (k > 1 ? 0.7 : -0.5), 0x333333);
+              cone.rotation.z = (k % 2 ? -0.35 : 0.35);
+            }
+          });
+        }
+      } else if (id === "hero-city-patrol"){
+        var cape = g114MB115(pm, 1.25, 1.9, 0.16, "#e5484d", 0, 1.25, -0.48);
+        cape.rotation.x = 0.16;
+        g114MS115(pm, 0.3, "#f5b301", 0, 1.55, 0.42, 0x6b4e00);
+        var beacon = g114MC115(P.scene, 1.5, 34, "#f5b301", 0, 18, 0, 0x6b4e00);
+        beacon.material.transparent = true; beacon.material.opacity = 0.32;
+        D.tickers.push(function(dt, t){
+          var rescue = null;
+          G.collect.forEach(function(cn){ if (cn.rescue && !cn.taken) rescue = cn; });
+          beacon.visible = !!rescue;
+          if (rescue){ beacon.position.x = rescue.x; beacon.position.z = rescue.z; }
+          beacon.material.opacity = 0.24 + Math.sin(t * 4) * 0.1;
+        });
+      } else if (id === "sprout-and-sell"){
+        held(function(g){
+          g114MC115(g, 0.5, 0.85, "#39c2e8", 0, 0.15, 0.3);
+          var spout = g114MC115(g, 0.13, 1.3, "#2e8fd4", 0, 0.35, 1); spout.rotation.x = 1.05;
+        });
+      } else if (id === "pirate-treasure-tide"){
+        held(function(g){
+          var handle = g114MC115(g, 0.09, 1.9, "#8a5a2b", 0, 0.6, 0.2); handle.rotation.z = 0.45;
+          g114MB115(g, 1, 0.75, 0.16, "#9aa3ad", -0.55, 1.45, 0.2);
+        });
+      } else if (id === "badge-and-bandits"){
+        g114MB115(pm, 1.14, 0.92, 0.72, "#23252b", 0, 1.28, 0);
+        g114MB115(pm, 1.16, 0.22, 0.74, "#ffffff", 0, 1.42, 0);
+        g114MB115(pm, 1.16, 0.22, 0.74, "#ffffff", 0, 1.05, 0);
+        if (G.bots[0]) g114MS115(G.bots[0].eng.mesh, 0.24, "#f5b301", -0.34, 1.58, 0.42, 0x6b4e00);
+      } else if (id === "midnight-manor-escape" || id === "campfire-nights"){
+        held(function(g){
+          g114MB115(g, 0.4, 0.55, 0.4, "#39415a", 0, 0.1, 0.35);
+          g114MS115(g, 0.3, "#ffb03a", 0, 0.62, 0.35, 0x8a4d00);
+        });
+      } else if (id === "breakout-bay"){
+        g114MB115(pm, 1.14, 0.92, 0.72, "#f2780c", 0, 1.28, 0);
+        G.bots.forEach(function(b, bi){
+          if (bi < 2) g114MB115(b.eng.mesh, 1.16, 0.94, 0.74, "#0b3d91", 0, 1.28, 0);
+        });
+      }
+      /* animated set pieces */
+      if (id === "pawtopia-pets" || id === "dragon-rider-isles"){
+        D.petGroup = g114Pet115(P.scene, id === "dragon-rider-isles");
+        D.tickers.push(function(dt, t){
+          var X = G.x;
+          if (X && X.pet){
+            X.pet.visible = false;
+            D.petGroup.position.set(X.pet.position.x + 1.9, X.pet.position.y - 1.05 + Math.abs(Math.sin(t * 6)) * 0.14, X.pet.position.z + 0.3); /* beside you, in frame */
+            D.petGroup.rotation.y = P.faceYaw;
+            var sc = ((id === "dragon-rider-isles" ? 0.85 : 0.8) + (X.petStage || 0) * 0.42) * 1.3;
+            D.petGroup.scale.setScalar(sc);
+          }
+        });
+      }
+      if (id === "aqua-world-tycoon"){
+        var fishes = [];
+        [[-14, -8], [14, -8]].forEach(function(tk, ti){
+          for (var k = 0; k < 4; k++){
+            var f = new THREE.Group();
+            var fc = ["#f2780c", "#e56bb1", "#f5b301", "#39c2e8"][(ti + k) % 4];
+            g114MS115(f, 0.55, fc, 0, 0, 0, 0x333333);
+            var tail2 = g114Cone115(f, 0.42, 0.8, fc, 0, 0, -0.85); tail2.rotation.x = -Math.PI / 2;
+            f.position.set(tk[0], 4.6 + k * 0.9, tk[1]);
+            P.scene.add(f);
+            fishes.push({ g: f, cx: tk[0], cz: tk[1], r: 2.6 + (k % 2), sp: 0.7 + k * 0.16, ph: k * 1.7, y: 4.4 + k * 1.05 });
+          }
+          for (var bb = 0; bb < 6; bb++)
+            g114MS115(P.scene, 0.24, "#e8f7ff", tk[0] - 3.6 + bb * 1.45, 2.6 + (bb % 3) * 1.8, tk[1] + 2.2, 0x335566);
+        });
+        D.tickers.push(function(dt, t){
+          fishes.forEach(function(f){
+            var a = t * f.sp + f.ph;
+            f.g.position.set(f.cx + Math.cos(a) * f.r, f.y + Math.sin(t * 2 + f.ph) * 0.35, f.cz + Math.sin(a) * f.r * 0.55);
+            f.g.rotation.y = -a;
+          });
+        });
+      }
+      if (id === "toy-factory-tycoon" || id === "splash-park-tycoon" || id === "coaster-kingdom" ||
+          id === "aqua-world-tycoon"){
+        var riders = [];
+        for (var k2 = 0; k2 < 3; k2++){
+          var rg = new THREE.Group();
+          if (id === "toy-factory-tycoon"){
+            g114MS115(rg, 0.72, ["#c98d4e", "#e56bb1", "#39c2e8"][k2], 0, 0.75, 0);
+            g114MS115(rg, 0.52, ["#c98d4e", "#e56bb1", "#39c2e8"][k2], 0, 1.65, 0);
+            g114MS115(rg, 0.26, "#f2e3c6", -0.42, 2.1, 0); g114MS115(rg, 0.26, "#f2e3c6", 0.42, 2.1, 0);
+          } else if (id === "splash-park-tycoon"){
+            g114MS115(rg, 0.62, "#f5b301", 0, 0.62, 0);
+            g114Cone115(rg, 0.34, 0.8, "#f2780c", 0, 0.72, 0.72).rotation.x = Math.PI / 2;
+          } else if (id === "aqua-world-tycoon"){
+            g114MS115(rg, 0.58, "#ffffff", 0, 0.58, 0, 0x444444);
+          } else {
+            g114MB115(rg, 1.7, 1.1, 2.4, ["#e5484d", "#0b7fd4", "#f5b301"][k2], 0, 0.6, 0);
+          }
+          P.scene.add(rg);
+          riders.push({ g: rg, off: k2 * 11 });
+        }
+        D.tickers.push(function(dt, t){
+          riders.forEach(function(r){
+            var zz = 17 - ((t * 3.4 + r.off) % 33);
+            r.g.position.set(0, 1.75 + Math.abs(Math.sin(t * 7 + r.off)) * 0.12, zz);
+            r.g.rotation.y = Math.PI;
+          });
+        });
+      }
+      if (id === "coaster-kingdom"){
+        var wheelG = new THREE.Group(); wheelG.position.set(24, 10.5, -16); P.scene.add(wheelG);
+        var rim = new THREE.Mesh(new THREE.TorusGeometry(8.4, 0.42, 10, 36),
+          new THREE.MeshLambertMaterial({ color: "#39c2e8", emissive: 0x113344 }));
+        wheelG.add(rim);
+        for (var sp4 = 0; sp4 < 6; sp4++){
+          var spoke = g114MB115(wheelG, 0.4, 16.4, 0.4, "#c9cfda", 0, 0, 0);
+          spoke.rotation.z = sp4 * Math.PI / 6;
+          var cabA = sp4 * Math.PI / 3;
+          g114MB115(wheelG, 2, 2, 2, ["#e5484d", "#f5b301", "#3f9e4d", "#e56bb1", "#0b7fd4", "#f2780c"][sp4],
+            Math.cos(cabA) * 8.4, Math.sin(cabA) * 8.4, 0);
+        }
+        var legA = g114MB115(P.scene, 0.9, 11, 0.9, "#39415a", 20.5, 5.5, -16); legA.rotation.z = 0.32;
+        var legB = g114MB115(P.scene, 0.9, 11, 0.9, "#39415a", 27.5, 5.5, -16); legB.rotation.z = -0.32;
+        g114Sign115("🎡 FERRIS WHEEL", "", 24, 21.6, -16, 13, "#0f4c81");
+        D.tickers.push(function(dt){ wheelG.rotation.z += dt * 0.22; });
+      }
+      if (id === "honey-hive-heroes"){
+        var bees = [];
+        for (var b2 = 0; b2 < 3; b2++){
+          var bg2 = new THREE.Group();
+          g114MS115(bg2, 0.42, "#f5b301", 0, 0, 0, 0x554400);
+          g114MB115(bg2, 0.88, 0.3, 0.5, "#23252b", 0, 0, 0);
+          var wing = g114MS115(bg2, 0.34, "#e8f7ff", 0, 0.48, 0); wing.scale.y = 0.35;
+          P.scene.add(bg2); bees.push(bg2);
+        }
+        D.tickers.push(function(dt, t){
+          var n = Math.min(3, 2 + (G.x && G.x.buddies ? 1 : 0));
+          bees.forEach(function(bee, bi){
+            bee.visible = bi < n;
+            var a = t * 2.6 + bi * 2.1;
+            bee.position.set(P.px + Math.cos(a) * 2.3, P.py + 2.6 + Math.sin(t * 5 + bi) * 0.35, P.pz + Math.sin(a) * 2.3);
+            bee.rotation.y = -a;
+          });
+        });
+      }
+      if (id === "chain-link-obby"){
+        var links = [];
+        for (var li = 0; li < 12; li++){
+          var link = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.11, 8, 16),
+            new THREE.MeshLambertMaterial({ color: "#9aa3ad", emissive: 0x222222 }));
+          P.scene.add(link); links.push(link);
+        }
+        D.tickers.push(function(dt, t){
+          var partner = G.bots[0];
+          if (!partner) return;
+          var ax = P.px, ay = P.py + 1.5, az = P.pz;
+          var bx = partner.eng.x, by = partner.eng.y + 1.5, bz = partner.eng.z;
+          var dist = Math.hypot(bx - ax, bz - az);
+          var sag = Math.max(0.25, 2.4 - dist * 0.16);
+          links.forEach(function(link, li2){
+            var f = li2 / (links.length - 1);
+            link.position.set(ax + (bx - ax) * f,
+              ay + (by - ay) * f - Math.sin(f * Math.PI) * sag,
+              az + (bz - az) * f);
+            link.rotation.y = Math.atan2(bx - ax, bz - az) + (li2 % 2 ? Math.PI / 2 : 0);
+            link.material.color.set(dist > 9 ? "#e5484d" : "#9aa3ad");
+          });
+        });
+      }
+      if (id === "aura-roll"){
+        var ring = new THREE.Mesh(new THREE.TorusGeometry(1.55, 0.17, 10, 36),
+          new THREE.MeshBasicMaterial({ color: "#c9cfda", transparent: true, opacity: 0.9 }));
+        ring.rotation.x = Math.PI / 2; P.scene.add(ring);
+        var orbs = [];
+        for (var oi = 0; oi < 6; oi++){
+          var orb = g114MS115(P.scene, 0.3, "#c9cfda", 0, 0, 0, 0x444444);
+          orbs.push(orb);
+        }
+        var beam = g114MC115(P.scene, 0.85, 9, "#c9cfda", 0, 0, 0, 0x333333);
+        beam.material.transparent = true; beam.material.opacity = 0.22;
+        D.auraTitle = null; D.auraName = "";
+        D.tickers.push(function(dt, t){
+          var X = G.x;
+          var col = (X && X.auraColor) || "#c9cfda";
+          var has = !!(X && X.auraColor);
+          ring.visible = has; beam.visible = has;
+          orbs.forEach(function(o){ o.visible = has; });
+          if (!has) return;
+          if (X.auraMesh) X.auraMesh.visible = false;
+          ring.position.set(P.px, P.py + 0.35 + Math.sin(t * 3) * 0.1, P.pz);
+          ring.material.color.set(col);
+          ring.rotation.z += dt * 1.6;
+          beam.position.set(P.px, P.py + 4.6, P.pz);
+          beam.material.color.set(col);
+          orbs.forEach(function(o, oi2){
+            var a = t * 2.8 + oi2 * Math.PI / 3;
+            o.position.set(P.px + Math.cos(a) * 1.7, P.py + 1.3 + Math.sin(t * 4 + oi2) * 0.45, P.pz + Math.sin(a) * 1.7);
+            o.material.color.set(col);
+          });
+          if (X.auraName && X.auraName !== D.auraName){
+            D.auraName = X.auraName;
+            if (D.auraTitle) P.scene.remove(D.auraTitle);
+            D.auraTitle = g114Sign115(X.auraName, X.auraRarity || "", P.px, P.py + 4.4, P.pz, 8.5, "#101c38");
+          }
+          if (D.auraTitle) D.auraTitle.position.set(P.px, P.py + 4.4, P.pz);
+        });
+      }
+      if (id === "spirit-clash-arena" || id === "fruit-power-seas"){
+        var ghost = new THREE.Group();
+        var gBody = g114MS115(ghost, 0.72, "#39c2e8", 0, 0, 0, 0x224455);
+        gBody.scale.y = 1.25;
+        g114Cone115(ghost, 0.55, 1.1, "#39c2e8", 0, -1.05, 0, 0x224455).rotation.x = Math.PI;
+        g114MS115(ghost, 0.13, "#101c38", -0.26, 0.18, 0.64);
+        g114MS115(ghost, 0.13, "#101c38", 0.26, 0.18, 0.64);
+        P.scene.add(ghost);
+        D.tickers.push(function(dt, t){
+          var X = G.x;
+          var src = X && X.aura;
+          ghost.visible = !!src;
+          if (!src) return;
+          src.visible = false;
+          ghost.position.set(P.px + Math.sin(t * 1.7) * 2.1, P.py + 2.5 + Math.sin(t * 3.4) * 0.3,
+            P.pz + Math.cos(t * 1.7) * 2.1);
+          var col = src.material && src.material.color ? src.material.color.getHex() : 0x39c2e8;
+          ghost.children.forEach(function(ch){
+            if (ch.material && ch.material.emissive && ch.geometry.type !== "SphereGeometry" || ch === gBody)
+              ch.material.color.setHex(col);
+          });
+          gBody.material.color.setHex(col);
+        });
+      }
+      if (id === "camo-hideout"){
+        var forms = [];
+        var chair = new THREE.Group();
+        g114MB115(chair, 1.7, 0.35, 1.7, "#8a5a2b", 0, 0.95, 0);
+        g114MB115(chair, 1.7, 1.9, 0.32, "#8a5a2b", 0, 1.95, -0.72);
+        [[-0.7, -0.7], [0.7, -0.7], [-0.7, 0.7], [0.7, 0.7]].forEach(function(lg){
+          g114MB115(chair, 0.3, 0.95, 0.3, "#6b4423", lg[0], 0.48, lg[1]);
+        });
+        var crate = new THREE.Group();
+        g114MB115(crate, 2.1, 2.1, 2.1, "#c98d4e", 0, 1.05, 0);
+        g114MB115(crate, 2.25, 0.4, 2.25, "#8a5a2b", 0, 1.05, 0);
+        var barrel = new THREE.Group();
+        g114MC115(barrel, 1, 2.3, "#5b6b8c", 0, 1.15, 0);
+        g114MC115(barrel, 1.06, 0.35, "#39415a", 0, 1.7, 0);
+        var bush = new THREE.Group();
+        g114MS115(bush, 1.35, "#2c7a3a", 0, 1.25, 0);
+        g114MS115(bush, 0.95, "#3f9e4d", 0.85, 0.95, 0.4);
+        g114MS115(bush, 0.85, "#256b3d", -0.85, 0.9, -0.3);
+        forms = [chair, crate, barrel, bush];
+        forms.forEach(function(f){ f.visible = false; P.scene.add(f); });
+        var seekerCone = null;
+        if (G.bots[0]){
+          seekerCone = g114Cone115(G.bots[0].eng.mesh, 1.7, 6.5, "#fff7cc", 0, 1.5, 3.6, 0x665522);
+          seekerCone.rotation.x = -Math.PI / 2;
+          seekerCone.material.transparent = true; seekerCone.material.opacity = 0.3;
+        }
+        D.tickers.push(function(){
+          var X = G.x;
+          var idx = X ? (X.prop || 0) % 4 : 0;
+          forms.forEach(function(f, fi){
+            f.visible = fi === idx;
+            if (f.visible) f.position.set(P.px, P.py, P.pz);
+          });
+          pm.children.forEach(function(ch){ ch.visible = false; });
+        });
+      }
+      if (id === "freeze-tag-titans"){
+        var cube = g114MB115(P.scene, 2.7, 3.6, 2.7, "#bfe6f5", 0, 0, 0, 0x224455);
+        cube.material.transparent = true; cube.material.opacity = 0.5;
+        D.tickers.push(function(){
+          var frozenBot = null;
+          G.bots.forEach(function(b){ if (b.frozen > 0) frozenBot = b; });
+          cube.visible = !!frozenBot;
+          if (frozenBot) cube.position.set(frozenBot.eng.x, frozenBot.eng.y + 1.1, frozenBot.eng.z);
+        });
+      }
+      if (id === "campfire-nights" || id === "zombie-night-watch"){
+        var flames = [];
+        if (id === "campfire-nights"){
+          [[0, 0, 1.5, "#ff7a2a"], [-0.8, 0.5, 1.05, "#ffb03a"], [0.8, -0.4, 1.15, "#ff5a1f"]].forEach(function(fl){
+            var cone = g114Cone115(P.scene, fl[2] * 0.62, fl[2] * 2.3, fl[3], fl[0], 2.6 + fl[2], fl[1], 0x662200);
+            cone.material.transparent = true; cone.material.opacity = 0.88;
+            flames.push(cone);
+          });
+          /* the deer at the treeline */
+          var deer = new THREE.Group(); deer.position.set(-19, 1.1, -24); P.scene.add(deer);
+          g114MB115(deer, 1.7, 2.6, 3.6, "#14161c", 0, 3.4, 0);
+          [[-0.6, -1.3], [0.6, -1.3], [-0.6, 1.3], [0.6, 1.3]].forEach(function(lg){
+            g114MB115(deer, 0.42, 3.4, 0.42, "#14161c", lg[0], 1.7, lg[1]);
+          });
+          var neck = g114MB115(deer, 0.85, 2.8, 0.85, "#14161c", 0, 5.8, 1.9); neck.rotation.x = 0.35;
+          g114MB115(deer, 1.15, 1.5, 1.9, "#14161c", 0, 7.5, 2.5);
+          [[-0.75], [0.75]].forEach(function(an){
+            var ant = g114MC115(deer, 0.11, 2.6, "#14161c", an[0], 9.3, 2.2);
+            ant.rotation.z = an[0] > 0 ? -0.55 : 0.55;
+            var ant2 = g114MC115(deer, 0.09, 1.7, "#14161c", an[0] * 1.7, 9.9, 2.2);
+            ant2.rotation.z = an[0] > 0 ? -1 : 1;
+          });
+          g114MS115(deer, 0.17, "#ffffff", -0.36, 7.7, 3.42, 0x888888);
+          g114MS115(deer, 0.17, "#ffffff", 0.36, 7.7, 3.42, 0x888888);
+          D.tickers.push(function(dt, t){
+            flames.forEach(function(fl, fi){
+              fl.scale.set(1 + Math.sin(t * 9 + fi * 2) * 0.14, 1 + Math.sin(t * 11 + fi) * 0.2, 1);
+            });
+            deer.rotation.y = Math.atan2(P.px + 19, P.pz + 24);
+          });
+        } else {
+          [[-26, -14], [24, -18], [-30, 2]].forEach(function(zp){
+            var zg = new THREE.Group(); zg.position.set(zp[0], 1.1, zp[1]); P.scene.add(zg);
+            g114MB115(zg, 1.15, 1.5, 0.7, "#3a6073", 0, 1.55, 0);
+            g114MS115(zg, 0.52, "#7fae8f", 0, 2.75, 0);
+            g114MS115(zg, 0.11, "#ff2b2b", -0.2, 2.85, 0.48, 0x660000);
+            g114MS115(zg, 0.11, "#ff2b2b", 0.2, 2.85, 0.48, 0x660000);
+            var armL = g114MB115(zg, 0.36, 1.5, 0.36, "#7fae8f", -0.75, 1.8, 0.75); armL.rotation.x = -1.35;
+            var armR = g114MB115(zg, 0.36, 1.5, 0.36, "#7fae8f", 0.75, 1.8, 0.75); armR.rotation.x = -1.35;
+          });
+        }
+      }
+      if (id === "sprite-snatch-bases"){
+        var marchers = [];
+        var sprCols = ["#a8e063", "#39c2e8", "#e56bb1", "#f5b301", "#8b4fa8", "#f2780c"];
+        for (var mi = 0; mi < 6; mi++){
+          var sg2 = new THREE.Group();
+          g114MS115(sg2, 0.85, sprCols[mi], 0, 1.5, 0, 0x333333);
+          g114MS115(sg2, 0.14, "#101c38", -0.3, 1.7, 0.76);
+          g114MS115(sg2, 0.14, "#101c38", 0.3, 1.7, 0.76);
+          g114Cone115(sg2, 0.4, 0.9, sprCols[mi], 0, 2.65, 0, 0x333333);
+          P.scene.add(sg2);
+          var tag = g114Sign115("🧚 Sprite", "$" + (5 + mi * 7) + "/s · " + (20 + mi * 35) + " coins", 0, 5, 0, 7.5, "#101c38");
+          marchers.push({ g: sg2, tag: tag, off: mi * 12.5 });
+        }
+        D.tickers.push(function(dt, t){
+          marchers.forEach(function(m){
+            var zz = 34 - ((t * 2.6 + m.off) % 72);
+            m.g.position.set(Math.sin(t * 3 + m.off) * 1.6, 1.5 + Math.abs(Math.sin(t * 6 + m.off)) * 0.35, zz);
+            m.g.rotation.y = Math.PI;
+            m.tag.position.set(m.g.position.x, 6.4, zz);
+          });
+        });
+      }
+      if (id === "build-a-boat-voyage"){
+        var boat = new THREE.Group();
+        g114MB115(boat, 4.6, 1.5, 8.6, "#a9743f", 0, 0.4, 0);
+        g114MB115(boat, 3.8, 0.7, 7.4, "#c98d4e", 0, 1.35, 0);
+        g114MC115(boat, 0.22, 6.4, "#7a4a21", 0, 4.2, 0.4);
+        g114MB115(boat, 3.9, 4.4, 0.22, "#ffffff", 0, 4.9, 0.75);
+        g114MB115(boat, 1.7, 1.1, 0.16, "#e5484d", 0.95, 7.6, 0.45);
+        boat.visible = false;
+        P.scene.add(boat);
+        D.tickers.push(function(dt, t){
+          var built = !!(G.x && G.x.built);
+          boat.visible = built;
+          if (built){
+            boat.position.set(P.px, P.py - 0.7 + Math.sin(t * 2.4) * 0.16, P.pz);
+            boat.rotation.y = P.faceYaw;
+            boat.rotation.z = Math.sin(t * 1.8) * 0.045;
+          }
+        });
+      }
+      if (id === "runway-royalty"){
+        var outfit = new THREE.Group(); pm.add(outfit);
+        var hatMesh = g114MC115(outfit, 0.56, 0.62, "#f5b301", 0, 2.62, 0, 0x554400);
+        var shadeMesh = g114MB115(outfit, 0.95, 0.3, 0.24, "#14161c", 0, 2.18, 0.52);
+        var gownMesh = g114Cone115(outfit, 0.95, 1.9, "#e56bb1", 0, 0.95, 0);
+        D.tickers.push(function(){
+          var picks = (G.x && G.x.picks) || [-1, -1, -1];
+          hatMesh.visible = picks[0] >= 0;
+          hatMesh.material.color.set(["#f5b301", "#e5484d", "#39c2e8"][Math.max(0, picks[0])] || "#f5b301");
+          shadeMesh.visible = picks[0] === 0;
+          gownMesh.visible = picks[1] >= 0;
+          gownMesh.material.color.set(["#e56bb1", "#39415a", "#0b7fd4"][Math.max(0, picks[1])] || "#e56bb1");
+        });
+      }
+      if (id === "pixel-spirit-rpg"){
+        [[-8, -6, "#f2780c"], [0, -10, "#3f9e4d"], [8, -6, "#39c2e8"]].forEach(function(pd, pi){
+          var sg3 = new THREE.Group(); sg3.position.set(pd[0], 4.6, pd[1]); P.scene.add(sg3);
+          var bd = g114MS115(sg3, 1.05, pd[2], 0, 0, 0, 0x333333); bd.scale.y = 1.3;
+          g114Cone115(sg3, 0.62, 1.5, pd[2], 0, 1.65, 0, 0x333333);
+          g114MS115(sg3, 0.17, "#101c38", -0.36, 0.25, 0.94);
+          g114MS115(sg3, 0.17, "#101c38", 0.36, 0.25, 0.94);
+          D.tickers.push(function(dt, t){
+            sg3.position.y = 4.6 + Math.sin(t * 2.6 + pi * 2.1) * 0.4;
+            sg3.rotation.y = Math.sin(t * 1.4 + pi) * 0.5;
+          });
+        });
+      }
+      if (id === "super-striker-soccer" || id === "spike-stars"){
+        D.tickers.push(function(){
+          var X = G.x;
+          if (X && X.ball && X.ball.mesh && !X.ball.mesh.userData.g115spots){
+            X.ball.mesh.userData.g115spots = true;
+            var cols = id === "super-striker-soccer" ? ["#14161c", "#14161c", "#14161c", "#14161c"] :
+              ["#f5b301", "#0b7fd4", "#e5484d", "#ffffff"];
+            cols.forEach(function(cc, ci){
+              var a = ci * Math.PI / 2 + 0.6;
+              g114MS115(X.ball.mesh, 0.34, cc, Math.cos(a) * 0.72, Math.sin(a * 2) * 0.4, Math.sin(a) * 0.72);
+            });
+          }
+        });
+      }
+      if (id === "tap-titan"){
+        var lastPts = 0;
+        D.tickers.push(function(dt, t){
+          var pts = G.x ? Math.floor(G.x.points) : 0;
+          if (pts !== lastPts) lastPts = pts;
+        });
+      }
+    }
+    /* after setupType (and each round reset): spread BOTs off the spawn
+       point and seat/place genre BOTs where the genre expects them */
+    function g114PostDecor115(){
+      var G = G114, def = G.def, id = def.id;
+      var sx = P.spawnPoint.x, sz = P.spawnPoint.z;
+      var ring = [[-13, -9], [13, -11], [-16, 5], [16, 7]];
+      G.bots.forEach(function(b, bi){
+        if (b.role === "wander" || b.role === "idle" || b.role === "prey"){
+          var spot = ring[bi % ring.length];
+          b.eng.x = sx + spot[0]; b.eng.z = sz + spot[1];
+          b.tx = b.eng.x; b.tz = b.eng.z;
+          if (b.eng.mesh){ b.eng.mesh.position.x = b.eng.x; b.eng.mesh.position.z = b.eng.z; }
+        }
+      });
+      if (id === "freeze-tag-titans" && G.bots[3]){
+        var fb = G.bots[3];
+        fb.frozen = 14; fb.eng.x = -7; fb.eng.z = 8; fb.tx = -7; fb.tz = 8;
+        fb.eng.mesh.traverse(function(o){ if (o.material && o.material.emissive) o.material.emissive.setHex(0x226688); });
+      }
+      if (id === "runway-royalty" || id === "trivia-buzzer-battle"){
+        G.bots.forEach(function(b, bi){
+          b.role = "idle";
+          if (id === "runway-royalty"){
+            b.eng.x = bi % 2 ? 13 : -13; b.eng.z = 10 - Math.floor(bi / 2) * 10;
+          } else {
+            b.eng.x = -18 + bi * 9; b.eng.z = -16.5;
+          }
+          b.tx = b.eng.x; b.tz = b.eng.z;
+        });
+      }
+      if (id === "glove-glory" && G.bots[0]){ G.bots[0].eng.x = 0; G.bots[0].eng.z = -8; }
+      if (id === "blade-masters-duel" && G.bots[0]){ G.bots[0].eng.x = 0; G.bots[0].eng.z = -6; }
+      if (id === "spirit-clash-arena" && G.bots[0]){ G.bots[0].eng.x = 0; G.bots[0].eng.z = -4; }
+      if (def.lay === "course" && G.meta.course){
+        G.bots.forEach(function(b, bi){
+          if (b.role === "ghost"){
+            var cp = G.meta.course[Math.min(2 + bi * 2, G.meta.course.length - 1)];
+            b.eng.x = cp.x + (bi - 1.5) * 1.8; b.eng.z = cp.z; b.eng.y = cp.y + 0.1;
+            if (G.x && G.x.botProg) G.x.botProg[bi] = 0.6 + bi * 0.8;
+          } else if (b.role === "idle"){
+            b.eng.x = -9 + bi * 6; b.eng.z = -7; b.eng.y = P.spawnPoint.y;
+          }
+        });
+      }
+    }
+    function g114TickDecor115(dt){
+      var G = G114;
+      if (!G || !G.decor115) return;
+      var t = P ? P.time : 0;
+      G.decor115.tickers.forEach(function(fn){
+        try { fn(dt, t); } catch(e){}
+      });
     }
     function buildG114World(def){ return g114Layout(def).parts; }
     /* ---- session / HUD / panel ---- */
@@ -56454,6 +58198,13 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         G114.stations.push(st);
         try { addBloxLabel(s.icon + " " + s.label, "", s.x, 4.6, s.z); } catch(e){}
       });
+      /* V1.15: never inherit the previous game's board/panel/status */
+      ["g114Board", "g114Panel", "g114Status", "g114Prompt", "g114Msg"].forEach(function(eid){
+        var el = document.getElementById(eid);
+        if (el){ el.innerHTML = ""; el.textContent = ""; el.hidden = true; }
+      });
+      var cross0 = document.getElementById("g114Cross115"); if (cross0) cross0.hidden = true;
+      try { document.body.classList.add("g114-on115"); } catch(e){}
       var hud = document.getElementById("g114Hud");
       if (hud && !hud._g114bound){
         hud._g114bound = true;
@@ -56465,17 +58216,27 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
           if (btn.blur) btn.blur();
         });
       }
+      g114InitDecor115(); /* V1.15: signs/sky/props before sceneBase so resets keep them */
       G114.sceneBase = scene.children.slice();
       G114.baseStations = G114.stations.length;
       g114Panel("", "", []);
       if (!P.test) gameStat(def.id, "rounds", 1);
       g114SetupType();
+      g114PostDecor115(); /* V1.15: spread BOTs off spawn, genre placements */
       g114Board();
       g114Status();
-      g114Msg(def.ic + " " + def.goal, 4);
+      g114Msg(def.ic + " " + def.goal, 3);
     }
     function cleanupG114(){
-      try { var hud = document.getElementById("g114Hud"); if (hud) hud.hidden = true; } catch(e){}
+      try {
+        var hud = document.getElementById("g114Hud"); if (hud) hud.hidden = true;
+        ["g114Board", "g114Panel", "g114Status", "g114Prompt", "g114Msg"].forEach(function(eid){
+          var el = document.getElementById(eid);
+          if (el){ el.innerHTML = ""; el.textContent = ""; el.hidden = true; }
+        });
+        var cross = document.getElementById("g114Cross115"); if (cross) cross.hidden = true;
+        document.body.classList.remove("g114-on115");
+      } catch(e){}
       if (P) P.g114 = null;
       G114 = null;
     }
@@ -56507,13 +58268,19 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       if (G114.baseStations != null) G114.stations.length = G114.baseStations;
       G114.timing = null;
       g114Panel("", "", []);
+      ["g114Board", "g114Status", "g114Prompt"].forEach(function(eid){
+        var el = document.getElementById(eid);
+        if (el){ el.innerHTML = ""; el.textContent = ""; }
+      });
+      if (G114.meta && G114.meta.yaw115 != null){ P.yaw = G114.meta.yaw115; P.faceYaw = G114.meta.yaw115; }
       P.px = P.spawnPoint.x; P.py = P.spawnPoint.y; P.pz = P.spawnPoint.z; P.vy = 0;
       P.respawn = { x: P.spawnPoint.x, y: P.spawnPoint.y, z: P.spawnPoint.z };
       $("winBanner").hidden = true;
       if (!P.test) gameStat(def.id, "rounds", 1);
       g114SetupType();
+      g114PostDecor115();
       g114Board(); g114Status();
-      g114Msg("🔄 Round " + G114.round + " — " + def.goal, 3.5);
+      g114Msg("🔄 Round " + G114.round + " — " + def.goal, 3);
       chatSys("🔄 New round of " + def.nm + "!");
     }
     /* ---- login icon wall: square icons of every built-in game ---- */
@@ -56568,7 +58335,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       }
     }
     function g114NearestStation(maxD){
-      var best = null, bd = maxD || 3.6;
+      var best = null, bd = Math.max(maxD || 3.6, 5.2); /* V1.15: prompt range == interact range, forgiving */
       G114.stations.forEach(function(st){
         var d = Math.hypot(P.px - st.x, P.pz - st.z);
         if (d < bd){ bd = d; best = st; }
@@ -56600,6 +58367,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
     function updateG114(dt){
       if (!G114 || !P) return;
       var G = G114, def = G.def;
+      g114TickDecor115(dt); /* V1.15 animated set pieces */
       if (G.phase === "ended"){
         G.phaseT -= dt;
         G.bots.forEach(function(b){ g114BotWander(b, dt); });
@@ -56749,6 +58517,15 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
           break;
         case "garden":
           X.plots = G.meta.plots.map(function(pl){ return { x: pl.x, z: pl.z, state: "empty", crop: null, t: 0, mut: 1, mesh: null }; });
+          /* V1.15: starter crops at three growth stages so it reads as a garden */
+          [[8, 0, "ripe"], [9, 2, "growing"], [10, 3, "seeded"]].forEach(function(pre){
+            var pl2 = X.plots[pre[0]];
+            if (!pl2) return;
+            pl2.crop = p.crops[pre[1]]; pl2.state = pre[2];
+            pl2.t = pre[2] === "growing" ? pl2.crop[1] * 0.55 : 0;
+            pl2.mesh = g114OrbMesh(pl2.x, 2.5, pl2.z, pre[2] === "seeded" ? "#3f9e4d" : pl2.crop[3], 1.05);
+            if (pre[2] === "growing") pl2.mesh.scale.setScalar(0.85);
+          });
           X.inventory = 0; X.weather = "☀️ Sunny"; X.weatherT = 26; X.priceMult = 1; X.priceT = 40;
           G.cash = 20;
           break;
@@ -56874,7 +58651,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
             g114AddStation("🎭", "Costume Rack", rk[0], rk[1], "#8b4fa8");
           });
           X.bags = [];
-          [[-14,-14],[14,-14],[-20,16],[20,16],[0,-32],[-36,0],[36,0],[0,8],[-8,-24],[8,28]].forEach(function(bg){
+          [[-14,-14],[14,-14],[-20,16],[20,16],[0,-32],[-36,0],[36,0],[11,-3],[-8,-24],[8,28]] /* V1.15: no bag on the spawn pad */.forEach(function(bg){
             var cn6 = g114SpawnCollect(bg[0], 2.4, bg[1], "#f5b301", "evidence", 0.85);
             cn6.bag = true; X.bags.push(cn6);
           });
@@ -57046,17 +58823,17 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
               cn5.sprite = true; cn5.manual = true; cn5.base = bi; X.sprites.push(cn5);
             }
           });
-          g114AddStation("🔒", "Lock Gate", G.meta.bases[0].x, G.meta.bases[0].z + 9, "#f5b301");
+          g114AddStation("🔒", "Lock Gate", G.meta.bases[0].x, G.meta.bases[0].z - 9, "#f5b301"); /* V1.15: gate faces the conveyor */
           break;
         case "nodes":
           X.got = 0; X.carry = 0; X.buddies = 0; X.eventT = 30;
           var nodeSpots = def.lay === "rooms" ? G.meta.spots.rooms :
-            [[-24,6],[24,8],[-18,26],[18,28],[-30,-8],[30,-6],[0,-24],[-12,-14],[12,-14],[0,12]];
+            [[-12,2],[12,2],[-18,14],[18,14],[-24,-6],[24,-6],[0,-18],[-8,-10],[8,-10],[0,8]]; /* V1.15: first node in the spawn frame */
           X.nodes = nodeSpots.map(function(ns){
             var st = g114AddStation(p.node, p.nodeLabel, ns[0], ns[1], def.c[0]);
             return { st: st, ready: true, t: 0, golden: false };
           });
-          if (p.home && def.lay !== "rooms") g114AddStation("🏠", p.home, 0, 30, "#f5b301");
+          if (p.home && def.lay !== "rooms") g114AddStation("🏠", p.home, 0, def.id === "honey-hive-heroes" ? -13 : def.id === "timber-town" ? -24 : 30, "#f5b301"); /* V1.15: home ahead of spawn */
           if (def.id === "honey-hive-heroes"){
             G.bots.forEach(function(b, bi){ b.role = bi === 0 ? "wasp" : "wander"; b.state = "wait"; b.t = 24; });
           }
@@ -57200,9 +58977,12 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
     var G114_MON = ["🟢 Blob", "🐸 Hopper", "🦇 Flapper", "🐙 Tentacle", "🦖 Chomper", "🐲 Dragon", "👑 Legend"];
     function g114MergePanel(note){
       var G = G114, X = G.x;
+      var rarityCols = ["", "#3f9e4d", "#39c2e8", "#8b4fa8", "#e56bb1", "#f2780c", "#f5b301"];
       var cells = X.grid.map(function(lv, i){
         var label = lv === 0 ? "·" : G114_MON[Math.min(lv, 6)] + " Lv" + lv;
-        return '<button class="btn ' + (X.selected === i ? "btn-green" : "btn-blue") + ' sm" type="button" data-g114btn="' + i + '">' + esc(label) + '</button>';
+        var style = lv ? ' style="background:' + rarityCols[Math.min(lv, 6)] + ';color:#101c38;font-weight:800' +
+          (X.selected === i ? ';outline:3px solid #fff' : '') + '"' : '';
+        return '<button class="btn sm" type="button" data-g114btn="' + i + '"' + style + '>' + esc(label) + '</button>';
       }).join("");
       G.panelFns = X.grid.map(function(lv, i){ return function(){ g114MergeTap(i); }; });
       G.panelFns.push(function(){
@@ -57266,7 +59046,10 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
     function g114RollPanel(note){
       var X = G114.x;
       var coll = Object.keys(X.collection).map(function(k){ return k + " ×" + X.collection[k]; }).join(" · ") || "none yet";
-      g114Panel("✨ Aura Roll", esc(note || "") + "<br>🍀 Luck meter: " + Math.round(X.luck) + "% (100% = guaranteed Legendary)<br>Collection: " + esc(coll),
+      var strip = G114_AURAS.map(function(a){
+        return '<span style="display:inline-block;padding:2px 8px;border-radius:999px;margin:2px;background:' + a.color + ';color:#101c38;font-weight:800;font-size:11px">' + esc(a.rarity) + '</span>';
+      }).join("");
+      g114Panel("✨ Aura Roll", esc(note || "") + "<br>" + strip + "<br>🍀 Luck meter: " + Math.round(X.luck) + "% (100% = guaranteed Legendary)<br>Collection: " + esc(coll),
         [{ label: "🎲 Roll! (E)", fn: function(){ g114DoRoll(); } }]);
     }
     function g114DoRoll(){
@@ -57282,6 +59065,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         if (aura.rarity !== "LEGENDARY") X.luck = Math.min(100, X.luck + 9);
       }
       X.collection[aura.name] = (X.collection[aura.name] || 0) + 1;
+      X.auraColor = aura.color; X.auraName = aura.name; X.auraRarity = aura.rarity; /* V1.15: worn aura ring/orbs/title */
       if (aura.score > X.best){ X.best = aura.score; G.score = aura.score; }
       if (X.auraMesh) P.scene.remove(X.auraMesh);
       X.auraMesh = g114OrbMesh(P.px, 3.8, P.pz, aura.color, 0.7);
@@ -57307,6 +59091,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
     function g114DoTap(){
       var X = G114.x;
       X.points += X.tapPower;
+      if (!X.tapMsgT || P.time - X.tapMsgT > 1.4){ X.tapMsgT = P.time; g114Msg("👆 +" + X.tapPower + " speed!", 0.9); }
       sfx(520 + Math.random() * 160, 0.06, "triangle", 0.04);
       g114ClickerPanel();
     }
@@ -57348,7 +59133,8 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
     function g114TriviaPanel(note){
       var G = G114, X = G.x;
       var buttons = X.order.map(function(oi, bi){
-        return { label: (bi + 1) + ". " + X.q.a[oi], fn: function(){ g114TriviaAnswer(bi); } };
+        return { label: (bi + 1) + ". " + X.q.a[oi], cls: ["btn-red", "btn-blue", "btn-gold", "btn-green"][bi] || "btn-blue",
+          fn: function(){ g114TriviaAnswer(bi); } };
       });
       g114Panel("🧠 Trivia Buzzer Battle — you: " + G.score + " / " + G.def.p.target,
         (note ? esc(note) + "<br>" : "") + "<b>" + esc(X.q.q) + "</b><br>⏱ " + Math.ceil(X.qT) + "s" +
@@ -57374,12 +59160,20 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
     }
     function g114RhythmPanel(){
       var X = G114.x;
+      var laneCols = ["#e5484d", "#39c2e8", "#3f9e4d", "#f5b301"];
+      var laneArrows = ["◀", "▼", "▲", "▶"];
+      var lanes = laneCols.map(function(cc, li){
+        return '<div style="position:relative;height:30px;background:rgba(255,255,255,.06);border-bottom:2px solid ' + cc + ';overflow:hidden">' +
+          '<span style="position:absolute;left:79%;top:3px;font-size:18px;color:' + cc + '">' + laneArrows[li] + '</span>' +
+          '<div class="g114Lane115" data-lane="' + li + '" style="position:absolute;inset:0"></div></div>';
+      }).join("");
       g114Panel("🎵 Rhythm Beat Blocks",
-        "Hit <b>E</b> when a note crosses the line! Notes hit: " + X.hit + " / " + G114.def.p.target +
+        "Hit <b>E</b> when a note crosses its arrow! Notes hit: " + X.hit + " / " + G114.def.p.target +
         " · Combo: ×" + (1 + Math.floor(X.combo / 5)) +
-        '<div id="g114BeatTrack" style="position:relative;height:34px;background:#1b2440;border-radius:9px;margin-top:8px;overflow:hidden">' +
-        '<div style="position:absolute;top:0;bottom:0;left:78%;width:6%;background:#22c55e;opacity:.7"></div></div>',
+        '<div id="g114BeatTrack" style="background:#1b2440;border-radius:9px;margin-top:8px;overflow:hidden">' + lanes + '</div>',
         [{ label: "🎵 HIT! (E)", cls: "btn-green", fn: function(){ g114RhythmHit(); } }]);
+      /* re-attach live notes to the fresh lanes */
+      X.notes.forEach(function(nt){ if (nt.el && nt.el.parentNode) nt.el.parentNode.removeChild(nt.el); nt.el = null; });
     }
     function g114RhythmHit(){
       var G = G114, X = G.x;
@@ -57764,6 +59558,10 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
           return;
         }
         g114Panel("🎣 Caught a " + fish[0] + "!", "Worth " + fish[1] + " · Bucket: " + G.score + " / " + p.target + " fish.", []);
+        try {
+          var pan115 = document.getElementById("g114Panel");
+          if (pan115) pan115.style.borderColor = fish[1] >= 100 ? "#f5b301" : fish[1] >= 25 ? "#8b4fa8" : fish[1] >= 10 ? "#39c2e8" : "#2b3a5c";
+        } catch(e){}
       });
     }
     function g114TickTycoon(dt){
@@ -58019,6 +59817,8 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
     function g114TickDressup(dt){
       var X = G114.x;
       X.roundT -= dt;
+      G114.statusText = "👑 " + (X.twisted ? X.dress.twist : X.dress.theme) + " · ⏱ " +
+        Math.max(0, Math.ceil(X.roundT)) + "s · crowns " + X.crowns + " / " + G114.def.p.target;
       if (!X.twisted && X.roundT <= 13){
         X.twisted = true;
         g114Msg("⚡ THEME TWIST: " + X.dress.twist + " — swap your look!", 3.5);
@@ -58089,15 +59889,17 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       X.spawnT -= dt;
       if (X.spawnT <= 0 && X.hit + X.notes.length < G.def.p.target + 6){
         X.spawnT = 0.85 + Math.random() * 0.5;
-        var track = document.getElementById("g114BeatTrack");
+        var lane = Math.floor(Math.random() * 4);
+        var track = document.querySelector('.g114Lane115[data-lane="' + lane + '"]');
         var el = null;
         if (track){
           el = document.createElement("div");
-          el.textContent = "🎵";
-          el.style.cssText = "position:absolute;top:2px;font-size:24px;left:0%";
+          el.textContent = ["◀", "▼", "▲", "▶"][lane];
+          el.style.cssText = "position:absolute;top:1px;font-size:23px;font-weight:900;left:0%;color:" +
+            ["#e5484d", "#39c2e8", "#3f9e4d", "#f5b301"][lane];
           track.appendChild(el);
         }
-        X.notes.push({ pos: 0, el: el, hit: false });
+        X.notes.push({ pos: 0, el: el, hit: false, lane: lane });
       }
       for (var i = X.notes.length - 1; i >= 0; i--){
         var nt = X.notes[i];
@@ -58173,6 +59975,16 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         " · ❤️ " + G.hearts;
     }
     function g114TickObby(dt){
+      /* V1.15: falling off puts you back on the course, not in the void */
+      if (P.py < -2.5 && G114.meta && G114.meta.course && G114.meta.course.length){
+        var Xf = G114.x || {};
+        var ci = 0;
+        G114.meta.course.forEach(function(cq, cj){ if (P.pz >= cq.z - 2) ci = cj; });
+        var cp = G114.meta.course[ci];
+        P.px = cp.x; P.py = cp.y + 1.2; P.pz = cp.z; P.vy = 0;
+        if (Xf.partner){ Xf.partner.mesh.position.x = cp.x - 3; Xf.partner.mesh.position.z = cp.z; }
+        if (!Xf.fallMsgT || P.time - Xf.fallMsgT > 4){ Xf.fallMsgT = P.time; g114Msg("💦 Back on the course!", 1.4); }
+      }
       var G = G114, X = G.x, p = G.def.p, meta = G.meta;
       var fin = meta.finish;
       var total = meta.course.length - 1;
@@ -58203,9 +60015,12 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
             P.pz += (partner.eng.z - P.pz) * Math.min(1, dt * 2.2);
             if (!X.chainMsg || P.time - X.chainMsg > 4){ X.chainMsg = P.time; g114Msg("⛓️ The chain yanks you back — wait for " + partner.eng.def.name + " (BOT)!", 2); }
           }
-          G.statusText = "⛓️ Course " + G.score + "% · partner " + Math.round(d) + " studs away";
+          G.statusText = "⛓️ Course " + G.score + "% · height " + Math.max(0, Math.round(P.py)) + "m · partner " + Math.round(d) + " studs" + (d > 9 ? " · ⚠️ CHAIN TAUT" : "");
         }
       }
+      if (p.twist === "gravity")
+        G.statusText = "🌀 Course " + G.score + "% · gravity " + (P.grounded ? "▼ DOWN" : "▲ FLOATING") +
+          " · height " + Math.max(0, Math.round(P.py)) + " studs";
       if (def114Board(G)){
         G.bots.forEach(function(b, bi){
           if (b.role !== "ghost") return;
@@ -58320,7 +60135,8 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         }
       }
       G.statusText = "⭐ Banked " + X.banked + " / " + p.target + " · carrying " + X.carrying +
-        " · 🔥 heat " + Math.round(X.heat) + "%" + (X.disguised > 0 ? " · 🎭 disguised" : "");
+        " · " + "⭐".repeat(Math.min(5, Math.ceil(X.heat / 20))) + " heat " + Math.round(X.heat) + "%" +
+        (X.disguised > 0 ? " · 🎭 disguised" : "");
     }
     function g114TickTag(dt){
       var G = G114;
@@ -58422,6 +60238,17 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
             }
           });
         }
+        /* V1.15 visible beam tracer */
+        try {
+          var beamLen = hit ? 30 : 22;
+          var beam = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, beamLen, 8),
+            new THREE.MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.9 }));
+          beam.position.set(P.px + fx * beamLen / 2, P.py + 1.6, P.pz + fz * beamLen / 2);
+          beam.rotation.z = Math.PI / 2;
+          beam.rotation.y = -Math.atan2(fz, fx);
+          P.scene.add(beam);
+          setTimeout(function(){ try { P.scene.remove(beam); } catch(e){} }, 140);
+        } catch(e){}
         if (hit){
           g114AddScore(1);
           sfx(1100, 0.14, "triangle", 0.06, 1600);
@@ -58498,7 +60325,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         }
       }
       G.statusText = "👻 Battles " + X.foeIdx + " / " + G.def.p.target + " · Combo ×" + X.combo +
-        " · ❤️ " + G.hearts + (X.swapT > 0 ? " · ⚡ SWAP BOOST" : "");
+        " · ❤️ " + G.hearts + " · [F] Strike [Q] Swap" + (X.swapT > 0 ? " · ⚡ SWAP BOOST" : "");
     }
     function g114TickRace(dt){
       var G = G114, X = G.x, p = G.def.p;
@@ -58585,10 +60412,12 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
             }
           }
         }
-        b.score = (b.lap - 1) * gates.length + b.gate;
+        b.score = (b.lap - 1) * gates.length + Math.max(0, b.gate - 1); /* V1.15: gate index is not gates passed */
       });
       if (G.phase !== "play") return;
-      G.statusText = "🏁 Lap " + Math.min(X.lap, p.laps) + " / " + p.laps + " · Gate " + (X.gate + 1) + " / " + gates.length +
+      var myProg = (X.lap - 1) * gates.length + G.score;
+      var pos115 = 1 + G.bots.filter(function(b){ return b.score > myProg; }).length;
+      G.statusText = "🏁 " + ["1st", "2nd", "3rd", "4th", "5th"][pos115 - 1] + " · Lap " + Math.min(X.lap, p.laps) + " / " + p.laps + " · Gate " + (X.gate + 1) + " / " + gates.length +
         (p.drift ? " · 🔥 Nitro " + Math.round(X.nitro) + "% (F)" : "") +
         (p.items ? " · Item: " + (X.item || "none — hit a pink box") : "");
     }
@@ -58862,7 +60691,8 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       G.statusText = phaseLabel + " · 👾 " + (G.foes.length + X.spawnLeft) + " left" +
         (isCF ? " · 🔥 fuel " + Math.round(X.fuel) + "% · 🪵 " + X.wood :
          isNW ? " · 🏠 cabin " + Math.max(0, X.targetHp) + "% · 🪵 " + X.planks :
-         isTD ? " · 💎 crystal " + Math.max(0, X.targetHp) + "% · 🔷 " + Math.floor(G.cash) + " shards" :
+         isTD ? " · 💎 crystal " + Math.max(0, X.targetHp) + "% · 🔷 " + Math.floor(G.cash) + " shards · next tower " +
+           (X.towerTypes ? X.towerTypes[X.nextTower % 3].name + " (25)" : "") :
          " · 🛏️ bed " + Math.max(0, X.targetHp) + "%");
     }
     function g114DamageFoe(foe, dmg, towerType){
@@ -59238,7 +61068,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
           }
         }
       }
-      G.statusText = "🧚 Sprites " + G.score + " / " + G.def.p.target +
+      G.statusText = "💵 $" + (G.score * 25) + " · 🧚 Sprites " + G.score + " / " + G.def.p.target +
         (X.carrying ? " · carrying one home!" : "") +
         (X.lockT > 0 ? " · 🔒 locked " + Math.ceil(X.lockT) + "s" : "");
     }
@@ -59332,7 +61162,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         if (G.score >= p.target) g114Win("⛏️ Deep Mine Mania!", "Fifteen crystals — richest miner in town!");
       }
       if (G.def.id === "honey-hive-heroes")
-        G.statusText = "🌸 Flowers " + G.score + " / " + p.target + " · carrying " + X.carry + " pollen · 🐝 buddies " + X.buddies;
+        G.statusText = "🌸 Pollen " + X.carry + " · 🍯 Honey " + G.score + " / " + p.target + " · 🐝 buddies " + X.buddies;
       else G.statusText = p.node + " " + G.score + " / " + p.target + " " + p.unit;
     }
     function buildPizzaPlace(){
