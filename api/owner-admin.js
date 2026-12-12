@@ -5,9 +5,9 @@
  *
  * What this is: the server side of the owner-only Admin Menu for Jeffery's
  * own Blox platform (Firebase project "blox-b273c"). A web page can never
- * safely hold a Firebase service-account key, so the three account actions
- * that need admin rights (set a password, disable/enable, delete a login)
- * happen here instead, on Vercel's server.
+ * safely hold a Firebase service-account key, so the account actions
+ * that need admin rights (set a password, disable/enable, delete a login,
+ * and login-as) happen here instead, on Vercel's server.
  *
  * How it stays safe:
  *   1. The service-account key exists ONLY in the Vercel environment
@@ -24,17 +24,32 @@
  *      misclick (or a stolen session) cannot lock Jeffery out of Blox.
  *   5. Passwords are only ever *set*. Firebase stores one-way hashes; no
  *      API, and nothing in this file, can read a password back. Hashes,
- *      salts, tokens and the key are never returned or logged.
+ *      salts and the key are never returned or logged.
+ *   6. Login-as mints a short-lived (10 minute) Firebase custom token for
+ *      the target account, signed here with the service-account key. The
+ *      token is returned ONLY in the authenticated owner response (over
+ *      HTTPS, Cache-Control: no-store, never in a URL, never logged), and
+ *      the page exchanges it immediately via signInWithCustomToken. That
+ *      exchange is a plain REST call, not a redirect or popup, so it works
+ *      the same from the Google Sites embed as from the Blox site. Every
+ *      successful login-as also writes a best-effort audit record
+ *      (owner uid, target uid, action, timestamp — never the token) to the
+ *      Firestore "ownerAudit" collection; an audit failure never blocks
+ *      or fakes the login. Login-as has its own tighter rate cap.
  *
  * Zero dependencies: Node's built-in crypto + the global fetch (Node 18+,
  * which is what Vercel runs). No package.json change is needed; dropping
  * this file at api/owner-admin.js in the Vercel project is enough.
  *
  * Google APIs used (least privilege):
- *   - OAuth2 scope: https://www.googleapis.com/auth/identitytoolkit ONLY.
- *     Google's Identity Platform REST reference lists that scope (or the
- *     much broader cloud-platform) for projects.accounts:lookup, :update
- *     and :delete, so cloud-platform is deliberately NOT requested.
+ *   - OAuth2 scope: https://www.googleapis.com/auth/identitytoolkit for the
+ *     account actions. Google's Identity Platform REST reference lists
+ *     that scope (or the much broader cloud-platform) for
+ *     projects.accounts:lookup, :update and :delete, so cloud-platform is
+ *     deliberately NOT requested.
+ *   - One extra scope, https://www.googleapis.com/auth/datastore, is
+ *     requested ONLY for the login-as audit write to Firestore (a separate
+ *     access token, minted only on that action). Nothing else uses it.
  *   - POST https://identitytoolkit.googleapis.com/v1/projects/blox-b273c/accounts:lookup
  *         { localId: [uid] }                       -> { users: [...] }
  *   - POST .../accounts:update
@@ -56,11 +71,18 @@
  *                                                  // email (any case, trimmed)
  *                                                  // or the target's uid
  *     { action: "setDisabled",    uid, disabled: true|false }
+ *     { action: "loginAs",        uid }
  *   Success: 200 { ok: true, action, uid }
+ *            loginAs adds customToken (exchange via signInWithCustomToken;
+ *            expires 10 minutes after issue — use it immediately, never
+ *            store it). Logging into the owner account itself is allowed
+ *            (harmless: it is the same account the caller already proved).
+ *            A disabled target is refused with ACCOUNT_DISABLED — enable
+ *            the account first, because custom-token sign-in would fail.
  *   Failure:     { ok: false, error, message } with error one of
  *     NOT_SET_UP 503 · UNAUTHORIZED 401 · FORBIDDEN 403 · VALIDATION 400 ·
  *     CONFIRM_MISMATCH 400 · OWNER_PROTECTED 400 · NOT_FOUND 404 ·
- *     METHOD 405 · RATE_LIMITED 429 · UPSTREAM 502
+ *     ACCOUNT_DISABLED 403 · METHOD 405 · RATE_LIMITED 429 · UPSTREAM 502
  *
  * Honest limits:
  *   - This endpoint only exists on the Vercel deployment. When Blox is
@@ -104,6 +126,17 @@ const TOKEN_URL = "https://oauth2.googleapis.com/token";
 const IDENTITY_BASE =
   "https://identitytoolkit.googleapis.com/v1/projects/" + PROJECT_ID + "/accounts";
 const OAUTH_SCOPE = "https://www.googleapis.com/auth/identitytoolkit";
+// Login-as audit write only (Firestore REST, service-account bearer).
+const AUDIT_SCOPE = "https://www.googleapis.com/auth/datastore";
+const FIRESTORE_AUDIT_URL =
+  "https://firestore.googleapis.com/v1/projects/" + PROJECT_ID +
+  "/databases/(default)/documents/ownerAudit";
+// Firebase custom-token audience (Identity Toolkit) and lifetime. Firebase
+// allows up to 3600s; 600s is plenty for the page to exchange it at once
+// and shrinks the window if a token ever leaks.
+const CUSTOM_TOKEN_AUD =
+  "https://identitytoolkit.googleapis.com/google.identity.identitytoolkit.v1.IdentityToolkit";
+const CUSTOM_TOKEN_TTL_SECONDS = 600;
 // CORS allow-list: the two Blox web origins, the Google Sites parent page,
 // plus the two spellings of "this page was opened from a local file" for
 // the Blox Launcher / PC app playing a downloaded copy (Electron loadFile).
@@ -218,10 +251,10 @@ function publicKeyFromPem(pem) {
   return crypto.createPublicKey(pem); // plain public-key PEM (also used by tests)
 }
 
-async function fetchWithTimeout(fetchImpl, url, options) {
+async function fetchWithTimeout(fetchImpl, url, options, timeoutMs) {
   const opts = Object.assign({}, options || {});
   if (typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function") {
-    opts.signal = AbortSignal.timeout(FETCH_TIMEOUT_MS);
+    opts.signal = AbortSignal.timeout(timeoutMs || FETCH_TIMEOUT_MS);
   }
   return fetchImpl(url, opts);
 }
@@ -327,11 +360,14 @@ function createHandler(deps) {
   const now = deps.now || (() => Date.now());
   const rateLimitMax = deps.rateLimitMax || 30;
   const rateLimitWindowMs = deps.rateLimitWindowMs || 60 * 1000;
+  // Login-as mints a session for another account, so it gets a tighter
+  // cap than the general admin limit (still per warm instance).
+  const loginAsRateLimitMax = deps.loginAsRateLimitMax || 10;
 
   // Per-instance caches. `deps.certificates` (a kid -> PEM map) is a test
   // seam only; production always fetches Google's published certificates.
   let certCache = deps.certificates ? { certs: deps.certificates, expiresAt: Infinity } : null;
-  let accessTokenCache = null; // { token, expiresAt, fingerprint }
+  const accessTokenCache = new Map(); // scope -> { token, expiresAt, fingerprint }
   const rateBuckets = new Map(); // key -> [timestamps]
 
   async function getCertificates(forceRefresh) {
@@ -384,17 +420,19 @@ function createHandler(deps) {
     }
   }
 
-  async function getAccessToken(serviceAccount) {
+  async function getAccessToken(serviceAccount, scope) {
+    scope = scope || OAUTH_SCOPE;
     const fingerprint = crypto
       .createHash("sha256")
       .update(serviceAccount.clientEmail + "\n" + serviceAccount.privateKey)
       .digest("hex");
+    const cached = accessTokenCache.get(scope);
     if (
-      accessTokenCache &&
-      accessTokenCache.fingerprint === fingerprint &&
-      accessTokenCache.expiresAt > now() + 60 * 1000
+      cached &&
+      cached.fingerprint === fingerprint &&
+      cached.expiresAt > now() + 60 * 1000
     ) {
-      return accessTokenCache.token;
+      return cached.token;
     }
     const issuedAt = Math.floor(now() / 1000);
     const header = { alg: "RS256", typ: "JWT" };
@@ -403,7 +441,7 @@ function createHandler(deps) {
       iss: serviceAccount.clientEmail,
       sub: serviceAccount.clientEmail,
       aud: TOKEN_URL,
-      scope: OAUTH_SCOPE,
+      scope,
       iat: issuedAt,
       exp: issuedAt + 3600,
     };
@@ -442,7 +480,7 @@ function createHandler(deps) {
       );
     }
     const ttlSeconds = typeof data.expires_in === "number" && data.expires_in > 0 ? data.expires_in : 3600;
-    accessTokenCache = { token: data.access_token, expiresAt: now() + ttlSeconds * 1000, fingerprint };
+    accessTokenCache.set(scope, { token: data.access_token, expiresAt: now() + ttlSeconds * 1000, fingerprint });
     return data.access_token;
   }
 
@@ -475,10 +513,65 @@ function createHandler(deps) {
     throw upstream();
   }
 
-  function checkRateLimit(key) {
+  // Firebase custom token for login-as, minted zero-dependency exactly as
+  // the Admin SDK does: an RS256 JWT signed with the service-account key,
+  // iss/sub = the service account, the Identity Toolkit audience, and the
+  // target uid. The page exchanges it via signInWithCustomToken (a REST
+  // call — no redirect/popup, so the Google Sites embed works too).
+  function mintCustomToken(serviceAccount, uid) {
+    const issuedAt = Math.floor(now() / 1000);
+    const header = { alg: "RS256", typ: "JWT" };
+    if (serviceAccount.privateKeyId) header.kid = serviceAccount.privateKeyId;
+    const claims = {
+      iss: serviceAccount.clientEmail,
+      sub: serviceAccount.clientEmail,
+      aud: CUSTOM_TOKEN_AUD,
+      iat: issuedAt,
+      exp: issuedAt + CUSTOM_TOKEN_TTL_SECONDS,
+      uid,
+    };
+    const unsigned = base64urlJson(header) + "." + base64urlJson(claims);
+    try {
+      const signature = crypto.sign("RSA-SHA256", Buffer.from(unsigned, "utf8"), serviceAccount.privateKey);
+      return unsigned + "." + signature.toString("base64url");
+    } catch (_) {
+      throw notSetUp();
+    }
+  }
+
+  // Best-effort audit trail for login-as: one Firestore document per
+  // successful mint (owner uid, target uid, action, timestamp — NEVER the
+  // token), written with a datastore-scoped service-account token, which
+  // bypasses client security rules; no client can read the collection
+  // unless rules someday allow it. Any failure here (scope refused,
+  // Firestore busy, timeout) is swallowed: it must not block the login,
+  // and the login result never claims the audit landed.
+  async function writeLoginAsAudit(serviceAccount, targetUid) {
+    try {
+      const accessToken = await getAccessToken(serviceAccount, AUDIT_SCOPE);
+      await fetchWithTimeout(fetchImpl, FIRESTORE_AUDIT_URL, {
+        method: "POST",
+        headers: {
+          Authorization: "Bearer " + accessToken,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          fields: {
+            action: { stringValue: "loginAs" },
+            ownerUid: { stringValue: OWNER_UID },
+            targetUid: { stringValue: targetUid },
+            at: { timestampValue: new Date(now()).toISOString() },
+          },
+        }),
+      }, 3000);
+    } catch (_) { /* best-effort only; see above */ }
+  }
+
+  function checkRateLimit(key, max) {
+    const limit = max || rateLimitMax;
     const at = now();
     const recent = (rateBuckets.get(key) || []).filter((t) => at - t < rateLimitWindowMs);
-    if (recent.length >= rateLimitMax) {
+    if (recent.length >= limit) {
       rateBuckets.set(key, recent);
       throw new ApiError(429, "RATE_LIMITED", "Too many admin requests in a minute. Wait a moment and try again.");
     }
@@ -523,8 +616,9 @@ function createHandler(deps) {
 
   function validateRequest(body) {
     const action = body.action;
-    if (action !== "changePassword" && action !== "deleteAccount" && action !== "setDisabled") {
-      throw validation("Unknown action. Use changePassword, deleteAccount, or setDisabled.");
+    if (action !== "changePassword" && action !== "deleteAccount" &&
+        action !== "setDisabled" && action !== "loginAs") {
+      throw validation("Unknown action. Use changePassword, deleteAccount, setDisabled, or loginAs.");
     }
     const uid = body.uid;
     if (typeof uid !== "string" || !/^[A-Za-z0-9_-]{1,128}$/.test(uid)) {
@@ -538,6 +632,12 @@ function createHandler(deps) {
       // has been verified as the owner, and locking Jeffery out of fixing
       // his own account would be the worse failure.
       return { action, uid, password: body.password };
+    }
+    if (action === "loginAs") {
+      // Logging into the owner account itself is allowed: the caller has
+      // already proved they ARE the owner, so the minted session grants
+      // nothing new. (Delete/disable of the owner stay refused below.)
+      return { action, uid };
     }
     if (uid === OWNER_UID) {
       throw new ApiError(
@@ -566,6 +666,22 @@ function createHandler(deps) {
     const users = Array.isArray(found.users) ? found.users : [];
     const target = users.find((u) => u && u.localId === request.uid);
     if (!target) throw new ApiError(404, "NOT_FOUND", "That Blox account does not exist any more.");
+
+    if (request.action === "loginAs") {
+      // A custom token for a disabled account mints fine but the sign-in
+      // exchange then fails — refuse here with the real reason instead of
+      // handing the page a token that cannot work.
+      if (target.disabled === true) {
+        throw new ApiError(
+          403,
+          "ACCOUNT_DISABLED",
+          "That Blox account is disabled, so logging into it would fail. Enable it first, then use login-as."
+        );
+      }
+      const customToken = mintCustomToken(serviceAccount, request.uid);
+      await writeLoginAsAudit(serviceAccount, request.uid);
+      return { ok: true, action: request.action, uid: request.uid, customToken };
+    }
 
     const validSince = String(Math.floor(now() / 1000));
     if (request.action === "changePassword") {
@@ -646,6 +762,9 @@ function createHandler(deps) {
       }
 
       const request = validateRequest(await readBody(req));
+      if (request.action === "loginAs") {
+        checkRateLimit("loginAs:" + callerUid, loginAsRateLimitMax);
+      }
       return send(200, await perform(serviceAccount, request));
     } catch (err) {
       if (err instanceof ApiError) {
@@ -668,4 +787,7 @@ module.exports._test = {
   OWNER_UID,
   PROJECT_ID,
   OAUTH_SCOPE,
+  AUDIT_SCOPE,
+  CUSTOM_TOKEN_AUD,
+  CUSTOM_TOKEN_TTL_SECONDS,
 };
