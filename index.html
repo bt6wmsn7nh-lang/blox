@@ -2385,7 +2385,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">V1.17</p> <!-- V1.17 -->
+          <p class="auth-note blox-version" style="margin-top:.6rem">V1.18</p> <!-- V1.18 -->
         </div>
       </div>
     </section>
@@ -2776,7 +2776,12 @@
                   <button type="button" data-btype="boy">Boy</button>
                   <button type="button" data-btype="girl">Girl</button>
                 </div>
-                <p style="color:var(--muted);margin:.1rem 0 .9rem;font-size:.92rem;line-height:1.55">The girl body is slimmer through the torso and arms, with narrower shoulders and slightly longer legs — same blocky Blox style. It's saved to your profile, and other players see it in games too.</p>
+                <h3 class="sub-head">Animation style</h3>
+                <div class="part-btns" id="rigTypeBtns" role="group" aria-label="Animation style">
+                  <button type="button" data-rig118="r6">R6 · Classic</button>
+                  <button type="button" data-rig118="r15">R15 · Joints</button>
+                </div>
+                <p style="color:var(--muted);margin:.1rem 0 .9rem;font-size:.92rem;line-height:1.55">Everyone is built like a classic blocky character now — square torso, block arms and legs, round cylinder head. The girl body keeps the same classic shape, just slightly slimmer. <b>R6</b> is the stiff classic style: six solid blocks that scissor as you walk. <b>R15</b> adds real joints — elbows, knees and a waist that bend when you walk, run, jump, climb and swim. It's saved to your profile, and other players see it in games too.</p>
                 <h3 class="sub-head">Body proportions</h3>
                 <p style="color:var(--muted);margin:.1rem 0 .6rem;font-size:.92rem;line-height:1.55">Slide to reshape your body — big head, long legs, wide torso, whatever's you. Your clothes, armor, hats and gear resize to fit, and everyone sees your shape in games.</p>
                 <div id="propSliders">
@@ -3423,7 +3428,7 @@
       <div id="notifyHost70"></div>
     </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">V1.17</span></footer> <!-- V1.17 -->
+      <footer class="site-footer"><span class="blox-version">V1.18</span></footer> <!-- V1.18 -->
     </div>
 
     <!-- .85 W1: maintenance lock overlay — full-viewport, OUTSIDE #appShell (the shell is hidden for editor/play views, so an in-shell overlay would vanish in a game). Big centered panel taking most of the screen. Covers the top bar, side nav and every view; pointer-events on, so it blocks ALL clicks underneath. Shown/hidden by renderStatusBanners(); never shown to the owner or on the auth view. No `hidden` attribute here on purpose: the CSS defaults it to display:none and JS toggles style.display (see E1). -->
@@ -5271,7 +5276,7 @@
           </section>
           <section class="set-sec112" id="setPanel-about112" role="tabpanel" aria-labelledby="setNav-about112" data-setpanel112="about" hidden>
             <h4 class="set-sec-title112">ℹ️ About</h4>
-        <p style="text-align:left"><b>Blox</b> <span class="blox-version">V1.17</span> — play games, build your own in Studio, and dress up your avatar.</p>
+        <p style="text-align:left"><b>Blox</b> <span class="blox-version">V1.18</span> — play games, build your own in Studio, and dress up your avatar.</p>
         <p style="text-align:left">Everything on Blox is free: Coins are earned by playing, never bought, and there is nothing to pay for anywhere.</p>
         <div class="cr-label">🔗 Blox links</div>
         <p style="text-align:left">The main Blox link is GitHub Pages; Vercel and Neocities are backups. Your account signs in the same on all of them — guest progress moves with a Save Code (in Data).</p>
@@ -5507,7 +5512,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "V1.17"; /* V1.17: all 50 V1.14 games get real drawn 200x200 SVG scene icons (the 27 older built-ins already had drawn scenes), so no game icon is an emoji; the missing-scene fallback is drawn too. V1.16: 1,110 new avatar items across every category (unique names, unique shape+color combos, own pattern overlay per item — nothing identical) + 100 new bundles (123 total, 10% off unowned, Equip-all); Shop/Avatar/Bundles paginated exactly 40 per page with top+bottom controls, search/filter/category resets to page 1, only the active tab builds. V1.15 fidelity pass: all 50 V1.14 games audited against their genre look — signature set piece + big signage in the spawn frame, per-game sky/lighting mood, themed BOTs spread off spawn, vehicles/held props (cars, karts, boat, dragon, pet, rod, blasters, swords, gloves), chain/aura/camo-form visuals, HUD overlap + stale-DOM + hotbar fixes. V1.14: login page background is a wall of square game icons (all 77 built-ins, slow pan, dim/blur shade); 50 new built-in games (27 -> 77) on one shared g114 engine, each with its own layout/objective/twist, square gradient+glyph icon, HOWTO78 + categories; thumbSVG default-cottage bug fixed (adopt-me/school-hangout/color-cascade art reachable again); Discover/Games render caps with show-more. V1.13 2FA turn-off unchanged */ /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
+    window.BLOX_VERSION = "V1.18"; /* V1.18: characters rebuilt classic-blocky (original implementation) — straight square blocks 1:2:2, bevelled cylinder head with a front face decal, flush arms, legs touching, total height unchanged at ~2.42 studs; R6 (6 rigid blocks) / R15 (waist, elbows, wrists, knees, ankles) toggle on the Avatar page, stored in the existing bodyType field so outfits and other players see the rig; classic idle/walk/run/jump/fall/climb/swim feel on the same gait+pack engine, R15 joints procedural from the gait phase; every hat, hair, helmet, shirt sleeve, pants waistband, dress, armor piece, accessory, gear grip and in-game weapon refitted to the new body; Avatar stage FOV 35 with the character filling the preview, nameplates with health under the name, and Shop/bundle/icon characters redrawn in the same proportions. V1.17: all 50 V1.14 games get real drawn 200x200 SVG scene icons (the 27 older built-ins already had drawn scenes), so no game icon is an emoji; the missing-scene fallback is drawn too. V1.16: 1,110 new avatar items across every category (unique names, unique shape+color combos, own pattern overlay per item — nothing identical) + 100 new bundles (123 total, 10% off unowned, Equip-all); Shop/Avatar/Bundles paginated exactly 40 per page with top+bottom controls, search/filter/category resets to page 1, only the active tab builds. V1.15 fidelity pass: all 50 V1.14 games audited against their genre look — signature set piece + big signage in the spawn frame, per-game sky/lighting mood, themed BOTs spread off spawn, vehicles/held props (cars, karts, boat, dragon, pet, rod, blasters, swords, gloves), chain/aura/camo-form visuals, HUD overlap + stale-DOM + hotbar fixes. V1.14: login page background is a wall of square game icons (all 77 built-ins, slow pan, dim/blur shade); 50 new built-in games (27 -> 77) on one shared g114 engine, each with its own layout/objective/twist, square gradient+glyph icon, HOWTO78 + categories; thumbSVG default-cottage bug fixed (adopt-me/school-hangout/color-cascade art reachable again); Discover/Games render caps with show-more. V1.13 2FA turn-off unchanged */ /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
        .49 Dad fixes (from the .47 live play-test): the staircase is unmissable now (red-carpet steps, handrail, runner rug, glowing newel, floating STAIRS sign), the laundry doorway is widened to 2.8 with the washer + dryer facing it, and the camera raises over furniture / fades occluders / only hides the avatar inside-the-head close instead of filling the screen with wall.
        .49 99 Nights fixes: bot rescues are paced (player finds a site first, or one bot rescue per day from day 2), rescued children's tags say HOME SAFE, holding E by a pine chops it down (with the chop prompt + progress), chop power respects axe/class again, owls are repelled by firelight, and the 99 Nights byline reads BLOX on the card and the detail page alike.
        .49 Blade Ball fixes (from the .48 live play-test): the block window is widened and a block pressed while the ball closes in stays live until it arrives (deflect verified end-to-end), the Block READY pill is a real clickable button on desktop, a player elimination no longer ends the round — in Solo Practice the round ends there and the eliminated player returns to the lobby instead of auto-starting the next round; the winner is named in chat + banner with +10 Coins to the winning player/team.
@@ -7618,7 +7623,7 @@
         bodyPartOptions(u, slot).forEach(function(o){ if (o.style === st && !o.locked) okSt = true; });
         out.bodyParts[slot] = okSt ? st : ((bodyById(out.body).parts || {})[slot] || "classic");
       });
-      out.bodyType = snap.bodyType === "girl" ? "girl" : "boy";
+      out.bodyType = normBodyType118(snap.bodyType); /* V1.18: outfits keep the R6/R15 rig */
       /* colors are free — keep any saved hex, fill gaps with the classics */
       var cIn = (snap.colors && typeof snap.colors === "object") ? snap.colors : {};
       var cDef = { head:"#f5cd30", torso:"#0b7fd4", arms:"#f5cd30", legs:"#a4bd47" };
@@ -7835,30 +7840,61 @@
       { id:"headless", name:"Headless Head", price:2000000, desc:"The legendary invisible head. No head, no face — but your hair and hats still float where your head was." }
     ];
     function packageById(id){ for (var i=0;i<PACKAGES.length;i++) if (PACKAGES[i].id===id) return PACKAGES[i]; return { id:"none", name:"No Package", price:0, desc:"" }; }
+    /* V1.18: the classic blocky silhouette for 2D previews — cylinder head
+       (flat top ellipse), square torso, flush block arms with fingertips at
+       the hips, legs touching at the centerline, head:torso:legs 1:2:2,
+       one flat color per part with a soft side shade. 100x100 box. */
+    function classicSVG118(c, opts){
+      opts = opts || {};
+      var sh = ' fill="rgba(0,0,0,.14)"/>';
+      var out = '<ellipse cx="50" cy="96.5" rx="25" ry="3" fill="rgba(0,0,0,.25)"/>';
+      if (!opts.noLegs) out +=
+        '<rect x="32" y="61" width="17.6" height="34" rx="2" fill="' + c.legL + '"/>' +
+        '<rect x="50.4" y="61" width="17.6" height="34" rx="2" fill="' + c.legR + '"/>' +
+        '<rect x="45.6" y="61" width="4" height="34"' + sh + '<rect x="64" y="61" width="4" height="34"' + sh;
+      out +=
+        '<rect x="15.5" y="26" width="16.5" height="35" rx="2" fill="' + c.armL + '"/>' +
+        '<rect x="68" y="26" width="16.5" height="35" rx="2" fill="' + c.armR + '"/>' +
+        '<rect x="32" y="26" width="36" height="35" rx="2" fill="' + c.torso + '"/>' +
+        '<rect x="28" y="26" width="4" height="35"' + sh +
+        '<rect x="80.5" y="26" width="4" height="35"' + sh +
+        '<rect x="63" y="26" width="5" height="35"' + sh;
+      if (opts.torsoArt) out += opts.torsoArt;
+      if (!opts.noHead) out +=
+        '<rect x="39" y="8.5" width="22" height="18.5" rx="3" fill="' + c.head + '"/>' +
+        '<ellipse cx="50" cy="8.5" rx="11" ry="3.2" fill="' + c.head + '"/>' +
+        '<ellipse cx="50" cy="8.5" rx="11" ry="3.2" fill="rgba(255,255,255,.22)"/>' +
+        '<rect x="57" y="10" width="4" height="17"' + sh +
+        (opts.faceArt != null ? opts.faceArt
+          : '<circle cx="46" cy="16.5" r="1.8" fill="#26221f"/><circle cx="54" cy="16.5" r="1.8" fill="#26221f"/>' +
+            '<path d="M46 20.5 Q50 23.5 54 20.5" stroke="#26221f" stroke-width="1.8" fill="none" stroke-linecap="round"/>');
+      return out;
+    }
     function packageSVG(id){
-      var head = '<rect x="35" y="6" width="30" height="28" rx="6" fill="#f5cd30"/><circle cx="43" cy="18" r="2.4" fill="#26221f"/><circle cx="57" cy="18" r="2.4" fill="#26221f"/><path d="M43 26 Q50 31 57 26" stroke="#26221f" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
-      var arms = '<rect x="17" y="38" width="10" height="28" rx="3" fill="#f5cd30"/><rect x="73" y="38" width="10" height="28" rx="3" fill="#f5cd30"/>';
+      var open = '<svg class="face-art" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">';
       if (id === "headless"){
-        return '<svg class="face-art" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
-          '<ellipse cx="50" cy="20" rx="17" ry="15" fill="none" stroke="#93a0c4" stroke-width="2.5" stroke-dasharray="5 4"/>' + arms +
-          '<rect x="30" y="38" width="40" height="30" rx="3" fill="#0b7fd4"/>' +
-          '<rect x="31" y="70" width="17" height="26" rx="3" fill="#a4bd47"/><rect x="52" y="70" width="17" height="26" rx="3" fill="#a4bd47"/></svg>';
+        return open +
+          '<ellipse cx="50" cy="17" rx="12" ry="10.5" fill="none" stroke="#93a0c4" stroke-width="2.5" stroke-dasharray="5 4"/>' +
+          classicSVG118({ head:"#f5cd30", torso:"#0b7fd4", armL:"#f5cd30", armR:"#f5cd30", legL:"#a4bd47", legR:"#a4bd47" }, { noHead:true }) + '</svg>';
       }
       if (id === "korblox"){
-        var khead = '<path d="M30 34 L18 8 L34 20 L40 6 L46 22 L54 6 L60 22 L66 6 L70 20 L82 8 L70 34 Z" fill="#17181c"/><path d="M18 8 L24 2 L28 12 Z" fill="#19d3ff"/><path d="M82 8 L76 2 L72 12 Z" fill="#19d3ff"/>' +
-          '<rect x="35" y="6" width="30" height="28" rx="6" fill="#1b1c21"/><ellipse cx="43" cy="18" rx="4.5" ry="5.5" fill="#19d3ff"/><ellipse cx="57" cy="18" rx="4.5" ry="5.5" fill="#19d3ff"/><path d="M48 26 L50 22 L52 26 L50 30 Z" fill="#19d3ff"/><path d="M43 30 Q50 34 57 30" stroke="#e8e8e8" stroke-width="2" fill="none"/>' +
-          '<rect x="32" y="4" width="36" height="7" rx="3" fill="#7a2436"/><rect x="46" y="0" width="8" height="10" fill="#e8e8e8"/>';
-        return '<svg class="face-art" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' + khead + arms +
-          '<rect x="30" y="38" width="40" height="30" rx="3" fill="#9aa3b0"/>' +
-          '<rect x="35" y="44" width="30" height="3.6" fill="#e8e8e8"/><rect x="35" y="52" width="30" height="3.6" fill="#e8e8e8"/><rect x="35" y="60" width="30" height="3.6" fill="#e8e8e8"/>' +
-          '<path d="M50 44 L56 50 L50 58 L44 50 Z" fill="#19d3ff" stroke="#0a5a70" stroke-width="1.5"/>' +
+        return open +
+          '<path d="M41 12 Q30 8 26 1 Q36 2 43 7 Z" fill="#17181c"/><path d="M59 12 Q70 8 74 1 Q64 2 57 7 Z" fill="#17181c"/>' +
+          '<path d="M26 1 L30 0 L31 5 Z" fill="#19d3ff"/><path d="M74 1 L70 0 L69 5 Z" fill="#19d3ff"/>' +
+          classicSVG118({ head:"#1b1c21", torso:"#9aa3b0", armL:"#3a3f4a", armR:"#3a3f4a", legL:"#1b1c21", legR:"#1b1c21" }, {
+            noLegs:true,
+            torsoArt: '<rect x="37" y="33" width="26" height="3.4" fill="#e8e8e8"/><rect x="37" y="41" width="26" height="3.4" fill="#e8e8e8"/><rect x="37" y="49" width="26" height="3.4" fill="#e8e8e8"/>' +
+              '<path d="M50 34 L56 41 L50 50 L44 41 Z" fill="#19d3ff" stroke="#0a5a70" stroke-width="1.5"/>' +
+              '<path d="M18 61 L20 68 L23 61 L26 68 L29 61 Z" fill="#19d3ff"/><path d="M71 61 L74 68 L77 61 L80 68 L82 61 Z" fill="#19d3ff"/>',
+            faceArt: '<rect x="37.5" y="4.5" width="25" height="5.5" rx="2.5" fill="#7a2436"/><rect x="47" y="2" width="6" height="8" fill="#e8e8e8"/>' +
+              '<ellipse cx="45.5" cy="16.5" rx="3" ry="3.8" fill="#19d3ff"/><ellipse cx="54.5" cy="16.5" rx="3" ry="3.8" fill="#19d3ff"/>' +
+              '<path d="M48.5 21 L50 18.5 L51.5 21 L50 23.5 Z" fill="#19d3ff"/><path d="M45.5 24.5 Q50 27 54.5 24.5" stroke="#e8e8e8" stroke-width="1.6" fill="none"/>'
+          }) +
           /* .36: no legs on the Deathspeaker — it floats, with a cyan hover glow where the legs would be */
-          '<path d="M38 74 Q42 82 38 90 M50 76 Q54 84 50 92 M62 74 Q66 82 62 90" stroke="#19d3ff" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.8"/>' +
-          '<ellipse cx="50" cy="95" rx="20" ry="3.5" fill="#19d3ff" opacity="0.35"/></svg>';
+          '<path d="M40 70 Q43 78 40 86 M50 72 Q53 80 50 88 M60 70 Q63 78 60 86" stroke="#19d3ff" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.8"/>' +
+          '<ellipse cx="50" cy="93" rx="19" ry="3.5" fill="#19d3ff" opacity="0.35"/></svg>';
       }
-      return '<svg class="face-art" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' + head + arms +
-        '<rect x="30" y="38" width="40" height="30" rx="3" fill="#0b7fd4"/>' +
-        '<rect x="31" y="70" width="17" height="26" rx="3" fill="#a4bd47"/><rect x="52" y="70" width="17" height="26" rx="3" fill="#a4bd47"/></svg>';
+      return open + classicSVG118({ head:"#f5cd30", torso:"#0b7fd4", armL:"#f5cd30", armR:"#f5cd30", legL:"#a4bd47", legR:"#a4bd47" }) + '</svg>';
     }
     /* .25 body silhouette icon, in the body's part colors. */
     function bodySVG(id){ var _it116 = bodyById(id); if (_it116 && _it116.pat116) return pat116Wrap(bodySVGInner116(id), _it116); return bodySVGInner116(id); } /* V1.16 pattern overlay */
@@ -7869,13 +7905,10 @@
         var key = k === "head" ? "head" : k === "torso" ? "torso" : (k === "armL" || k === "armR") ? "arms" : "legs";
         return s[key] || fb;
       }
-      return '<svg class="face-art" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="14" width="72" height="72" rx="14" fill="#1b2a4a"/>' +
-        '<rect x="35" y="8" width="30" height="26" rx="6" fill="' + col("head", "#f5cd30") + '"/>' +
-        '<rect x="17" y="38" width="10" height="28" rx="3" fill="' + col("armL", "#f5cd30") + '"/>' +
-        '<rect x="73" y="38" width="10" height="28" rx="3" fill="' + col("armR", "#f5cd30") + '"/>' +
-        '<rect x="30" y="38" width="40" height="30" rx="3" fill="' + col("torso", "#0b7fd4") + '"/>' +
-        '<rect x="31" y="70" width="17" height="26" rx="3" fill="' + col("legL", "#a4bd47") + '"/>' +
-        '<rect x="52" y="70" width="17" height="26" rx="3" fill="' + col("legR", "#a4bd47") + '"/></svg>';
+      return '<svg class="face-art" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="3" width="88" height="94" rx="14" fill="#1b2a4a"/>' +
+        classicSVG118({ head: col("head", "#f5cd30"), torso: col("torso", "#0b7fd4"),
+          armL: col("armL", "#f5cd30"), armR: col("armR", "#f5cd30"),
+          legL: col("legL", "#a4bd47"), legR: col("legR", "#a4bd47") }, { faceArt: "" }) + '</svg>';
     }
     /* ================= V1.16 — 1,110 new avatar items + 100 bundles =================
        Jeffery: "Add about 1000+ avatar items of everything nothing is the same
@@ -11870,7 +11903,7 @@
           try { mesh = buildAvatarMesh(def); } catch(e){ mesh = null; }
           if (mesh && scene && typeof scene.add === "function"){ try { scene.add(mesh); } catch(e){} }
           try { label = labelSprite(def.name, "SQUAD"); } catch(e){ label = null; }
-          if (mesh && label){ try { label.position.y = 2.85; mesh.add(label); } catch(e){} }
+          if (mesh && label){ try { label.position.y = 3.05; mesh.add(label); } catch(e){} }
           var ang = (i / SQUAD71.length) * Math.PI * 2;
           var m = { name: def.name, def: def, mesh: mesh, label: label,
             x: spawn.x + Math.cos(ang) * 3, z: spawn.z + Math.sin(ang) * 3, y: spawn.y || 0,
@@ -13073,21 +13106,21 @@
             var earMat = new THREE.MeshLambertMaterial({ color: 0xd8d8d8 });
             [-0.18, 0.18].forEach(function(ex){
               var ear = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.42, 6), earMat);
-              ear.position.set(ex, 2.28, 0); inner.add(ear);
+              ear.position.set(ex, 2.52, 0); inner.add(ear);
             });
             var eyeMat = new THREE.MeshBasicMaterial({ color: 0xff2a2a });
             [-0.11, 0.11].forEach(function(ex){
               var eye = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 8), eyeMat);
-              eye.position.set(ex, 2.0, 0.32); inner.add(eye);
+              eye.position.set(ex, 2.22, 0.29); inner.add(eye);
             });
           } else if (type === "runner"){
-            var band = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.09, 0.68), new THREE.MeshLambertMaterial({ color: 0xff7a00 }));
-            band.position.set(0, 2.08, 0); inner.add(band);
+            var band = new THREE.Mesh(new THREE.CylinderGeometry(0.305, 0.305, 0.1, 20), new THREE.MeshLambertMaterial({ color: 0xff7a00 }));
+            band.position.set(0, 2.34, 0); inner.add(band);
           } else if (type === "riot"){
             var shield = new THREE.Mesh(new THREE.BoxGeometry(1.05, 1.45, 0.12), new THREE.MeshLambertMaterial({ color: 0x2c3e55 }));
-            shield.position.set(0, 1.15, 0.42); inner.add(shield);
-            var helm = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.12, 0.7), new THREE.MeshLambertMaterial({ color: 0x14181f }));
-            helm.position.set(0, 2.3, 0); inner.add(helm);
+            shield.position.set(0, 1.3, 0.42); inner.add(shield);
+            var helm = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.36, 0.16, 20), new THREE.MeshLambertMaterial({ color: 0x14181f }));
+            helm.position.set(0, 2.42, 0); inner.add(helm);
           }
         } catch(e){}
       }
@@ -13098,12 +13131,15 @@
           var m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshLambertMaterial({ color: color }));
           m.position.set(x, y, z); g.add(m); return m;
         }
-        box(0.55, 0.55, 0.55, def.colors.head, 0, 1.62, 0);
-        box(0.9, 0.85, 0.5, def.colors.torso, 0, 1.0, 0);
-        box(0.28, 0.8, 0.28, def.colors.arms, -0.6, 1.0, 0);
-        box(0.28, 0.8, 0.28, def.colors.arms, 0.6, 1.0, 0);
-        box(0.32, 0.75, 0.32, def.colors.legs, -0.2, 0.35, 0);
-        box(0.32, 0.75, 0.32, def.colors.legs, 0.2, 0.35, 0);
+        /* V1.18: even the primitive fallback is classic-blocky */
+        var ph118 = new THREE.Mesh(new THREE.CylinderGeometry(0.29, 0.29, 0.52, 20),
+          new THREE.MeshLambertMaterial({ color: def.colors.head }));
+        ph118.position.set(0, 2.16, 0); g.add(ph118);
+        box(0.96, 0.96, 0.48, def.colors.torso, 0, 1.44, 0);
+        box(0.46, 0.96, 0.46, def.colors.arms, -0.715, 1.44, 0);
+        box(0.46, 0.96, 0.46, def.colors.arms, 0.715, 1.44, 0);
+        box(0.47, 0.96, 0.46, def.colors.legs, -0.24, 0.48, 0);
+        box(0.47, 0.96, 0.46, def.colors.legs, 0.24, 0.48, 0);
         return g;
       }
       /* Returns { mesh: wrapper Group, inner: avatar/primitive group, avatar: bool }.
@@ -13129,7 +13165,7 @@
         var label = null;
         try {
           label = labelSprite(def.label, "INFECTED", true);
-          label.position.y = 2.9;
+          label.position.y = 3.05;
           wrapper.add(label);
         } catch(e){ label = null; }
         return { mesh: wrapper, inner: inner, label: label, avatar: avatar };
@@ -16385,7 +16421,7 @@
         if (typeof _c105.hat !== "string") _c105.hat = "";
         if (typeof _c105.shirt !== "string") _c105.shirt = "";
         if (typeof _c105.pants !== "string") _c105.pants = "";
-        if (_c105.bodyType !== "girl") _c105.bodyType = "boy";
+        _c105.bodyType = normBodyType118(_c105.bodyType); /* V1.18: designed characters keep their rig */
         if (typeof _c105.scale !== "number" || _c105.scale < 0.8 || _c105.scale > 1.3) _c105.scale = 1;
       }
       if (!Array.isArray(p.npcs105)) p.npcs105 = [];
@@ -31764,7 +31800,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       disc.innerHTML = "";
       if (window.THREE) makeAvatarStage(disc, def, false);
       $("botName").textContent = def.name;
-      $("botLook").textContent = "Wearing: " + (def.bodyType === "girl" ? "Girl body · " : "") + (def.hair ? hairById(def.hair).name + " · " : "") + hatById(def.hat).name + " · " + faceById(def.face).name + " face";
+      $("botLook").textContent = "Wearing: " + (normBodyType118(def.bodyType).indexOf("girl") === 0 ? "Girl body · " : "") + (def.hair ? hairById(def.hair).name + " · " : "") + hatById(def.hat).name + " · " + faceById(def.face).name + " face";
       $("botGames").textContent = "Published games: none — practice bots don't publish games.";
       var botMade = CUSTOM_ITEMS.filter(function(it){ return it.creatorUid === "bot_" + def.name || it.creator === def.name; });
       $("botMade").textContent = "Cosmetics made: " + (botMade.length ? botMade.map(function(it){ return it.name; }).join(", ") : "none yet.");
@@ -32027,7 +32063,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
     function botInventoryNode32(def, cat36){
       var host = document.createElement("div");
       var rows = [];
-      if (def.bodyType) rows.push({ label: "Body", name: def.bodyType === "girl" ? "Girl body" : "Boy body" });
+      if (def.bodyType) rows.push({ label: "Body", name: normBodyType118(def.bodyType).indexOf("girl") === 0 ? "Girl body" : "Boy body" });
       if (def.hair) rows.push({ label: "Hair", name: hairById(def.hair).name });
       if (def.hat) rows.push({ label: "Hat", name: hatById(def.hat).name });
       if (def.face) rows.push({ label: "Face", name: faceById(def.face).name });
@@ -32578,14 +32614,11 @@ function openTradeComposer67(puid, pname){
 
     /* ================= Avatar ================= */
     var stageRenderer = null;
-    /* .50: the walk preview defaults ON — the .49 stage opened IDLE
-       (STAGE_WALK = false) and nothing turned it on, so the Avatar page
-       showed the equipped gait's idle breathing only (bob ±0.022, arms
-       ±0.09 rad — sub-pixel at the stage framing, so 13 s of pixel
-       sampling read the preview as exactly frozen) while the .49 notes
-       claimed it "plays the selected style's gait". The toggle below
-       still stops it; equipping a walk still restarts it walking. */
-    var STAGE_WALK = true;
+    /* V1.18 fix: the Avatar stage opens in a calm, front-facing idle —
+       feet planted and arms hanging. Walking is an explicit preview
+       (the Walk preview toggle, or choosing a walk style / animation
+       pack); Run and Jump remain their own pose previews. */
+    var STAGE_WALK = false;
     /* .78 §2: stage drag-rotate + auto-rotate. STAGE_YAW78 is the player's
        own spin offset for the Avatar-page stage — it lives OUTSIDE
        makeAvatarStage so it survives the stage rebuild renderAvatar does
@@ -32598,13 +32631,13 @@ function openTradeComposer67(puid, pname){
        distance from W2-4 (5.4 for a default avatar); STAGE_ZOOM_OFF79 is
        the user's zoom offset on top of it. Effective distance is always
        clamped to 3.2–8 studs, default 5.4. */
-    var STAGE_ZOOM_MIN79 = 3.2, STAGE_ZOOM_MAX79 = 8, STAGE_ZOOM_DEF79 = 5.4;
-    var STAGE_FIT79 = 5.4, STAGE_ZOOM_OFF79 = 0, STAGE_CAM79 = null;
+    var STAGE_ZOOM_MIN79 = 3.0, STAGE_ZOOM_MAX79 = 8, STAGE_ZOOM_DEF79 = 4.8; /* V1.18: FOV 35, character fills ~80% of the preview */
+    var STAGE_FIT79 = 4.8, STAGE_ZOOM_OFF79 = 0, STAGE_CAM79 = null;
     function stageEffDist79(){ return Math.min(STAGE_ZOOM_MAX79, Math.max(STAGE_ZOOM_MIN79, STAGE_FIT79 + STAGE_ZOOM_OFF79)); }
     function stageClampOff79(off){ return Math.min(STAGE_ZOOM_MAX79 - STAGE_FIT79, Math.max(STAGE_ZOOM_MIN79 - STAGE_FIT79, off)); }
     function applyStageZoom79(){
       STAGE_ZOOM_OFF79 = stageClampOff79(STAGE_ZOOM_OFF79);
-      if (STAGE_CAM79){ STAGE_CAM79.position.set(0, 2.0, stageEffDist79()); STAGE_CAM79.lookAt(0, 1.15, 0); }
+      if (STAGE_CAM79){ STAGE_CAM79.position.set(0, 1.85, stageEffDist79()); STAGE_CAM79.lookAt(0, 1.2, 0); }
       var zl = $("stageZoomLabel79"); if (zl) zl.textContent = Math.round(stageEffDist79() * 10) / 10 + " studs";
     }
     /* .79 W2-2: stage poses — Idle / Wave / Dance / Hero. Poses reuse the
@@ -32641,7 +32674,7 @@ function openTradeComposer67(puid, pname){
     function wearingText(u){
       var faceName = u.face === "custom" ? "Custom" : faceById(u.face).name;
       var hairName = hairById(u.hair).name + (u.hairColor ? " (" + hairColorName(u.hairColor).toLowerCase() + ")" : "");
-      var base = (u.bodyType === "girl" ? "Girl body · " : "") + (u.package && u.package !== "none" ? packageById(u.package).name + " package · " : "") + hairName + " · " + hatById(u.hat).name + " · " + faceName + " face · " +
+      var base = (normBodyType118(u.bodyType).indexOf("girl") === 0 ? "Girl body · " : "") + (/-r15$/.test(normBodyType118(u.bodyType)) ? "R15 · " : "R6 · ") + (u.package && u.package !== "none" ? packageById(u.package).name + " package · " : "") + hairName + " · " + hatById(u.hat).name + " · " + faceName + " face · " +
         shirtById(u.shirt).name + " · " + tshirtById(u.tshirt || "none").name + " · " + pantsById(u.pants).name +
         (u.dress && u.dress !== "none" ? " · " + dressById(u.dress).name : "") + " · " + gearById(u.gear).name + " · " + walkById(u.walkStyle).name + " walk";
       var armor = [];
@@ -33886,8 +33919,12 @@ function renderDevMarketPage69(){
       if (S.atab !== lastAtab116){ resetPages116($("view-avatar")); lastAtab116 = S.atab; } /* V1.16: category change resets to page 1 */
       if (S.ctab !== lastCtab116){ ["shirtGrid","pantsGrid","tshirtGrid","dressGrid"].forEach(function(id){ delete PAGE116[id]; }); lastCtab116 = S.ctab; }
       /* body type — boy / girl proportions, saved on the profile */
+      var btSync118 = normBodyType118(S.user.bodyType); /* V1.18 compound bodyType */
       document.querySelectorAll("[data-btype]").forEach(function(b){
-        b.classList.toggle("active", b.getAttribute("data-btype") === (S.user.bodyType || "boy"));
+        b.classList.toggle("active", btSync118.indexOf(b.getAttribute("data-btype")) === 0);
+      });
+      document.querySelectorAll("[data-rig118]").forEach(function(b){
+        b.classList.toggle("active", (b.getAttribute("data-rig118") === "r15") === /-r15$/.test(btSync118));
       });
       if (S.atab === "bodies"){ /* V1.16: only build the active tab (40/page paint) */
       /* .25 bodies — whole-body packages + per-part picker + saved outfits */
@@ -34377,10 +34414,26 @@ function renderDevMarketPage69(){
     document.querySelectorAll("[data-btype]").forEach(function(b){
       b.addEventListener("click", function(){
         if (!S.user) return;
-        S.user.bodyType = b.getAttribute("data-btype");
+        /* V1.18: keep the chosen rig when switching boy/girl */
+        S.user.bodyType = b.getAttribute("data-btype") + (/-r15$/.test(normBodyType118(S.user.bodyType)) ? "-r15" : "");
         saveProfile();
         renderAvatar();
-        toast(S.user.bodyType === "girl" ? "Girl body equipped — everyone sees it in games." : "Boy body equipped.");
+        toast(S.user.bodyType.indexOf("girl") === 0 ? "Girl body equipped — everyone sees it in games." : "Boy body equipped.");
+      });
+    });
+    /* V1.18: R6 / R15 toggle — stored in the existing bodyType field only
+       ("boy", "girl", "boy-r15", "girl-r15"), so it saves, rides outfits and
+       shows to other players with no new profile fields */
+    document.querySelectorAll("[data-rig118]").forEach(function(b){
+      b.addEventListener("click", function(){
+        if (!S.user) return;
+        var base118 = normBodyType118(S.user.bodyType).indexOf("girl") === 0 ? "girl" : "boy";
+        S.user.bodyType = base118 + (b.getAttribute("data-rig118") === "r15" ? "-r15" : "");
+        saveProfile();
+        renderAvatar();
+        toast(b.getAttribute("data-rig118") === "r15"
+          ? "R15 equipped — elbows, knees and a waist that bend. Everyone sees it in games."
+          : "R6 equipped — the stiff classic blocks.");
       });
     });
     document.querySelectorAll("[data-ctab]").forEach(function(b){
@@ -35191,11 +35244,16 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
        (A live 3D thumbnail per card would mean 23 WebGL scenes in the
        Shop grid; this SVG is built from the same piece art the cards
        already use, so it always matches what Equip-all puts on.) */
-    function bundleNestedArt110(piece, x, y, w, h){
+    function bundleNestedArt110(piece, x, y, w, h, strip118){
       var art = "";
       try { art = itemArt(piece); } catch (e) { return ""; }
       if (!art || art.indexOf("<svg") !== 0) return "";
-      return art.replace("<svg ", '<svg x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" ');
+      /* V1.18: hair/hat/face card art carries its own yellow head square —
+         strip it when layering onto the classic cylinder head */
+      if (strip118) art = art.replace(/<rect[^>]*fill="#f5cd30"[^>]*\/>/g, "");
+      /* V1.18: inline size too — card CSS (.art svg{width:100%}) would
+         otherwise stretch every nested layer over the whole preview */
+      return art.replace("<svg ", '<svg x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" style="width:' + w + 'px;height:' + h + 'px" ');
     }
     function bundlePreview110(bundle){
       var byType = {}, accs = [], arms = [];
@@ -35216,23 +35274,34 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       var armCol = (byType.shirt && byType.shirt.def.base) || torsoCol;
       var out = '<svg viewBox="0 0 100 118" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + esc(bundle.name) + ' preview">';
       out += '<rect x="2" y="2" width="96" height="114" rx="14" fill="' + (bundle.bg116 || "#1b2a4a") + '"/>'; /* V1.16: each new bundle its own preview backdrop */
-      accs.forEach(function(a){ if ((a.piece.slot || a.def.slot) === "back") out += bundleNestedArt110(a.piece, 14, 34, 72, 72); });
-      out += '<rect x="17" y="50" width="11" height="30" rx="3" fill="' + armCol + '"/><rect x="72" y="50" width="11" height="30" rx="3" fill="' + armCol + '"/>';
+      accs.forEach(function(a){ if ((a.piece.slot || a.def.slot) === "back") out += bundleNestedArt110(a.piece, 12, 32, 76, 76); });
+      /* V1.18 classic proportions: cylinder head, square torso, flush block
+         arms (fingertips at the hips), legs touching, 1:2:2 — the real face,
+         hair, hat, helmet, gear and boots art layered on at the new anchors */
+      var sh118 = ' fill="rgba(0,0,0,.14)"/>';
+      out += '<ellipse cx="50" cy="113.5" rx="24" ry="3" fill="rgba(0,0,0,.25)"/>';
+      out += '<rect x="17" y="44" width="16" height="34" rx="2" fill="' + armCol + '"/><rect x="67" y="44" width="16" height="34" rx="2" fill="' + armCol + '"/>';
       if (byType.dress && byType.dress.def.kind !== "skirt"){
-        out += '<path d="M38 46 L62 46 L60 62 L78 102 L22 102 L40 62 Z" fill="' + torsoCol + '"/>';
-        out += '<rect x="36" y="100" width="12" height="12" rx="3" fill="' + headCol + '"/><rect x="52" y="100" width="12" height="12" rx="3" fill="' + headCol + '"/>';
+        out += '<path d="M35 44 L65 44 L62 63 L79 104 L21 104 L38 63 Z" fill="' + torsoCol + '"/>';
+        out += '<rect x="36" y="102" width="11" height="10" rx="2" fill="' + headCol + '"/><rect x="53" y="102" width="11" height="10" rx="2" fill="' + headCol + '"/>';
       } else {
-        out += '<rect x="29" y="46" width="42" height="34" rx="4" fill="' + torsoCol + '"/>';
-        out += '<rect x="30" y="80" width="18" height="32" rx="3" fill="' + legCol + '"/><rect x="52" y="80" width="18" height="32" rx="3" fill="' + legCol + '"/>';
+        out += '<rect x="33" y="78" width="16.6" height="34" rx="2" fill="' + legCol + '"/><rect x="50.4" y="78" width="16.6" height="34" rx="2" fill="' + legCol + '"/>';
+        out += '<rect x="33" y="44" width="34" height="34" rx="2" fill="' + torsoCol + '"/>';
+        out += '<rect x="62.5" y="44" width="4.5" height="34"' + sh118 + '<rect x="45.8" y="78" width="3.8" height="34"' + sh118 + '<rect x="63.2" y="78" width="3.8" height="34"' + sh118;
       }
-      if (armSlot("boots")) out += bundleNestedArt110(armSlot("boots").piece, 24, 88, 52, 30);
-      if (byType.gear) out += bundleNestedArt110(byType.gear.piece, 62, 52, 36, 36);
-      out += '<rect x="34" y="14" width="32" height="30" rx="6" fill="' + headCol + '"/>';
-      if (byType.hair) out += bundleNestedArt110(byType.hair.piece, 18, -20, 64, 64);
-      if (byType.hat) out += bundleNestedArt110(byType.hat.piece, 18, -20, 64, 64);
-      if (byType.face) out += bundleNestedArt110(byType.face.piece, 34, 13, 32, 32);
-      if (armSlot("helmet")) out += bundleNestedArt110(armSlot("helmet").piece, 22, -6, 56, 56);
-      accs.forEach(function(a){ if ((a.piece.slot || a.def.slot) === "face") out += bundleNestedArt110(a.piece, 30, 8, 40, 40); });
+      out += '<rect x="29.2" y="44" width="3.8" height="34"' + sh118 + '<rect x="79.2" y="44" width="3.8" height="34"' + sh118;
+      if (armSlot("boots")) out += bundleNestedArt110(armSlot("boots").piece, 27, 92, 46, 24);
+      if (byType.gear) out += bundleNestedArt110(byType.gear.piece, 63, 47, 35, 35);
+      out += '<rect x="39" y="26.5" width="22" height="18.5" rx="3" fill="' + headCol + '"/>' +
+        '<ellipse cx="50" cy="26.5" rx="11" ry="3.2" fill="' + headCol + '"/>' +
+        '<ellipse cx="50" cy="26.5" rx="11" ry="3.2" fill="rgba(255,255,255,.22)"/>' +
+        '<rect x="57" y="28" width="4" height="17"' + sh118;
+      if (byType.face) out += bundleNestedArt110(byType.face.piece, 35.5, 21.5, 29, 29, true);
+      else out += '<circle cx="46" cy="34" r="1.8" fill="#26221f"/><circle cx="54" cy="34" r="1.8" fill="#26221f"/><path d="M46 38 Q50 41 54 38" stroke="#26221f" stroke-width="1.8" fill="none" stroke-linecap="round"/>';
+      if (byType.hair) out += bundleNestedArt110(byType.hair.piece, 32, 19, 36, 36, true);
+      if (byType.hat) out += bundleNestedArt110(byType.hat.piece, 25, 3, 50, 50, true);
+      if (armSlot("helmet")) out += bundleNestedArt110(armSlot("helmet").piece, 27, 14.5, 46, 46, true);
+      accs.forEach(function(a){ if ((a.piece.slot || a.def.slot) === "face") out += bundleNestedArt110(a.piece, 32, 16.5, 36, 36, true); });
       out += '</svg>';
       return out;
     }
@@ -38699,6 +38768,106 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       blobShadowTex79 = new THREE.CanvasTexture(c);
       return blobShadowTex79;
     }
+    /* ================= V1.18 — classic blocky characters =================
+       Original implementation of the classic blocky avatar look: straight
+       square blocks (no taper, no joint spheres), a short bevelled cylinder
+       head, head:torso:legs visible height 1:2:2, arms flush against the
+       torso with fingertips at the hips, legs touching at the centerline.
+       Total height stays ~2.42 studs, so physics, camera, labels and every
+       game keep working. Two rigs share the silhouette: R6 (6 rigid blocks)
+       and R15 (the same blocks segmented at waist / elbows / wrists / knees /
+       ankles with subtle seams). The rig rides the EXISTING bodyType field
+       as a compound value ("boy", "girl", "boy-r15", "girl-r15") — no new
+       profile/Firestore fields, and outfits + multiplayer looks carry it
+       for free. Unknown or old values degrade to boy R6. */
+    function normBodyType118(v){
+      return (v === "girl" || v === "boy-r15" || v === "girl-r15") ? v : "boy";
+    }
+    var _bevelCache118 = {};
+    function bevelGeo118(w, h, d){
+      var key = w.toFixed(3) + "," + h.toFixed(3) + "," + d.toFixed(3);
+      if (_bevelCache118[key]) return _bevelCache118[key];
+      var b = Math.min(0.018, w * 0.14, h * 0.14, d * 0.14);
+      var geo;
+      if (b < 0.004 || !THREE.ExtrudeGeometry){ geo = new THREE.BoxGeometry(w, h, d); }
+      else {
+        /* a straight block with a tiny chamfer on every edge — smooth
+           plastic, still unmistakably a block (never rounded-soft) */
+        var x = -w / 2 + b, y = -h / 2 + b, W = w - 2 * b, H = h - 2 * b, r = b;
+        var sh = new THREE.Shape();
+        sh.moveTo(x + r, y);
+        sh.lineTo(x + W - r, y); sh.quadraticCurveTo(x + W, y, x + W, y + r);
+        sh.lineTo(x + W, y + H - r); sh.quadraticCurveTo(x + W, y + H, x + W - r, y + H);
+        sh.lineTo(x + r, y + H); sh.quadraticCurveTo(x, y + H, x, y + H - r);
+        sh.lineTo(x, y + r); sh.quadraticCurveTo(x, y, x + r, y);
+        geo = new THREE.ExtrudeGeometry(sh, { depth: d - 2 * b, bevelEnabled: true,
+          bevelThickness: b, bevelSize: b, bevelSegments: 1, curveSegments: 2 });
+        geo.translate(0, 0, -(d - 2 * b) / 2);
+      }
+      _bevelCache118[key] = geo;
+      return geo;
+    }
+    function block118(w, h, d, mat, x, y, z){
+      var m = new THREE.Mesh(bevelGeo118(w, h, d),
+        (mat && mat.isMaterial) ? mat : new THREE.MeshLambertMaterial({ color: mat }));
+      m.position.set(x || 0, y || 0, z || 0);
+      return m;
+    }
+    /* the classic head: a short cylinder with bevelled top/bottom rims and
+       flat caps, lathed from one profile (radius .29, height .52) */
+    function headGeo118(){
+      if (headGeo118._g) return headGeo118._g;
+      var r = 0.29, h = 0.52, b = 0.05;
+      var pts = [ new THREE.Vector2(0, -h / 2), new THREE.Vector2(r - b, -h / 2),
+        new THREE.Vector2(r, -h / 2 + b), new THREE.Vector2(r, h / 2 - b),
+        new THREE.Vector2(r - b, h / 2), new THREE.Vector2(0, h / 2) ];
+      headGeo118._g = new THREE.LatheGeometry(pts, 28);
+      return headGeo118._g;
+    }
+    /* show only the [f0,f1] vertical slice of a clothing texture (fractions
+       from the BOTTOM) by remapping one geometry's UVs — the texture itself
+       is shared, so an uploaded picture that loads late still updates every
+       R15 segment at once */
+    function sliceUV118(geo, f0, f1){
+      if (f0 == null || (f0 === 0 && f1 === 1)) return geo;
+      var uv = geo.attributes && geo.attributes.uv;
+      if (uv) for (var i = 0; i < uv.count; i++) uv.setY(i, f0 + uv.getY(i) * (f1 - f0));
+      return geo;
+    }
+    /* V1.18 fix — keep every broad hair fringe, hat crown/brim and helmet
+       brow piece above the face. The cylinder head runs from -.26 to +.26
+       in head-pivot space and the default eyes top out near +.08, so the
+       brow line is +.13 (75% of the head height, comfortably above the
+       requested ~68%). Items were authored in old avatar coordinates;
+       anchorY is the authored height that lands on the head pivot. Only
+       broad pieces that overlap the central face, reach the front and
+       cross that line are refitted: unrotated pieces are shortened from
+       the bottom with their top kept in place, while angled fringes are
+       lifted as a whole so their shape survives. Side panels, back hair,
+       tails, ear cups and narrow nose guards are deliberately untouched,
+       so long hair and helmets keep their silhouettes. */
+    function fitHeadItem118(group, anchorY){
+      if (!group || !window.THREE) return group;
+      var brow118 = anchorY + 0.13;
+      group.updateMatrixWorld(true);
+      group.children.slice().forEach(function(mesh){
+        if (!mesh || !mesh.isMesh || !mesh.geometry) return;
+        var box118 = new THREE.Box3().setFromObject(mesh);
+        if (!box118 || box118.isEmpty()) return;
+        if (box118.min.y >= brow118 || box118.max.y <= brow118) return;
+        if (box118.max.z < 0.18) return;
+        if (box118.min.x > 0.24 || box118.max.x < -0.24) return;
+        if (box118.max.x - box118.min.x < 0.18) return;
+        if (Math.abs(mesh.rotation.x) > 0.001 || Math.abs(mesh.rotation.z) > 0.001){
+          mesh.position.y += brow118 - box118.min.y;
+          return;
+        }
+        var f118 = (box118.max.y - brow118) / (box118.max.y - box118.min.y);
+        mesh.position.y = box118.max.y - (box118.max.y - mesh.position.y) * f118;
+        mesh.scale.y *= f118;
+      });
+      return group;
+    }
     function buildAvatarMesh(look){
       look = look || {};
       var grp = new THREE.Group();
@@ -38711,10 +38880,12 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         : ((look.skinTone && typeof look.skinTone === "object") ? look.skinTone : {});
       var c = { head: cSrc40.head || "#f5cd30", torso: cSrc40.torso || "#0b7fd4",
                 arms: cSrc40.arms || "#f5cd30", legs: cSrc40.legs || "#a4bd47" };
-      /* Body type: the girl body is slimmer through the torso and arms, with
-         narrower shoulders and slightly longer, slimmer legs — same blocky
-         Blox proportions otherwise, so every animation and part still fits. */
-      var girl = look.bodyType === "girl";
+      /* V1.18 body type + rig, from the one compound bodyType field. The
+         girl body keeps the exact classic ratios — only a slightly slimmer
+         torso and arms, still straight blocks (never tapered/fashion). */
+      var bt118 = normBodyType118(look.bodyType);
+      var girl = bt118.indexOf("girl") === 0;
+      var r15 = /-r15$/.test(bt118);
       /* .25 Bodies: per-part styles (head / torso / arms / legs), mixed and
          matched from the bodies the player owns. Classic = the player's own
          chosen body colors; every other style brings its own colors. */
@@ -38745,126 +38916,232 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       var kbArmL = korblox || BP.armL === "korblox";
       var kbArmR = korblox || BP.armR === "korblox";
       var kbLegs = korblox || BP.legL === "korblox" || BP.legR === "korblox";
-      var legHBase = girl ? 0.88 : 0.8, legWBase = girl ? 0.36 : 0.42;
-      var legH = legHBase * P.legLen;
-      var legW = legWBase * P.legThick, legD = (girl ? 0.46 : 0.5) * P.legThick;
-      var legX = (girl ? 0.21 : 0.24) + (legW - legWBase) / 2;
-      var dy = legH - legHBase; /* how far the upper body rides up on longer legs */
-      var torsoW = (girl ? 0.84 : 1.0) * P.torsoW, torsoD = girl ? 0.48 : 0.55;
-      var torsoH = 0.85 * P.torsoH, torsoY = 0.795 + dy + torsoH / 2;
-      var armW = (girl ? 0.27 : 0.34) * P.armThick, armD = (girl ? 0.4 : 0.45) * P.armThick;
-      var armX = torsoW / 2 + armW / 2 + 0.01;
-      var armY = 1.54 + dy + (torsoH - 0.85);
-      var headY = 1.96 + dy + (torsoH - 0.85);
+      /* V1.18 classic proportions (default boy, studs): legs .47w x .96h x
+         .46d touching at the centerline with outer edges flush to the torso;
+         torso .96 x .96 x .48 (square front); arms .46 x .96 x .46 flush
+         against the torso sides, tops flush with the torso top, fingertips
+         level with the hips (total width ~1.89); cylinder head r.29 h.52
+         overlapping the torso top by .02, top at 2.42, no visible neck, no
+         separate hands/feet in R6. The proportion sliders scale these same
+         numbers, so a reshaped body keeps its whole outfit fitting. */
+      var legH = 0.96 * P.legLen;
+      var legW = (girl ? 0.43 : 0.47) * P.legThick, legD = (girl ? 0.43 : 0.46) * P.legThick;
+      var legX = (girl ? 0.22 : 0.24) + (legW - (girl ? 0.43 : 0.47)) / 2;
+      var dy = legH - 0.96; /* how far the upper body rides up on longer legs */
+      var torsoW = (girl ? 0.88 : 0.96) * P.torsoW, torsoD = girl ? 0.45 : 0.48;
+      var torsoH = 0.96 * P.torsoH, torsoY = legH + torsoH / 2;
+      var armW = (girl ? 0.40 : 0.46) * P.armThick, armD = (girl ? 0.41 : 0.46) * P.armThick;
+      var armX = torsoW / 2 + armW / 2 + 0.005;
+      var armH = torsoH; /* arm top flush with the torso top, fingertips at the hips */
+      var armY = legH + torsoH - 0.06; /* shoulder pivot, .06 under the arm top */
+      var headY = legH + torsoH + 0.24; /* cylinder centre: .02 overlap, top 2.42 */
+      var SEG118 = {}; /* R15 segment pivots + attachment anchors, by slot */
       var pantsDef = pantsById(look.pants || "none");
       var pantsTex = (pantsDef && pantsDef.base) ? pantsTexture(pantsDef, c.head) : null;
-      function legMesh(x, sty){
+      function legMesh(x, sty, key118){
         var stLeg = BODY_PART_STYLES[sty] || BODY_PART_STYLES.classic;
         var legColor = stLeg.legs || c.legs;
         var pantsFront101 = !!(pantsTex && sty === "classic" && frontOnly101(pantsDef, "pants"));
-        var mat = (pantsTex && sty === "classic" && !pantsFront101) ? new THREE.MeshLambertMaterial({ map: pantsTex })
+        var textured118 = !!(pantsTex && sty === "classic" && !pantsFront101);
+        var mat = textured118 ? new THREE.MeshLambertMaterial({ map: pantsTex })
           : (pantsFront101 ? new THREE.MeshLambertMaterial({ color: pantsDef.base })
           : new THREE.MeshLambertMaterial({ color: legColor })); /* missing legs key -> player's own color */
-        /* .52: tapered legs (thigh wider than ankle) — textured legs keep
-           the flat box, because the pants texture maps to it. */
-        var m = (pantsTex && sty === "classic")
-          ? new THREE.Mesh(new THREE.BoxGeometry(legW, legH, legD), mat)
-          : taperMesh52(legW, legH, legD, legColor, x, legH, 0, 1, 0.82, mat);
-        m.position.set(x, legH, 0);
-        m.geometry.translate(0, -legH/2, 0);
-        /* .52: a visible knee joint at the limb midpoint + a rounded foot
-           cap, parented to the leg so they swing with it. */
-        joint52(m, -legH / 2, Math.max(0.09, legW * 0.42), shade52(legColor, 0.8));
-        joint52(m, -legH + 0.07, Math.max(0.09, legW * 0.46), shade52(legColor, 0.92), 0.5, 1.3);
-        if (pantsFront101){
-          /* .101: the design/image once per leg, front only, swinging with the leg */
-          var ppl101 = new THREE.Mesh(new THREE.PlaneGeometry(legW, legH),
-            new THREE.MeshLambertMaterial({ map: pantsTex }));
-          ppl101.position.set(0, -legH / 2, legD / 2 + 0.006);
-          m.add(ppl101);
+        var leg = new THREE.Group();
+        leg.position.set(x, legH, 0); /* hip pivot */
+        var meshes118 = [];
+        /* one straight block segment; clothing is a zero-volume wrap (the
+           pants texture / front design rides the block itself, sliced per
+           segment so shorts, cuffs and shoes land where they always did) */
+        function addSeg118(parent, h, cy, f0, f1, dep, zo){
+          var m = textured118
+            ? new THREE.Mesh(sliceUV118(new THREE.BoxGeometry(legW, h, dep || legD), f0, f1), mat)
+            : block118(legW, h, dep || legD, mat, 0, 0, 0);
+          m.position.set(0, cy, zo || 0);
+          parent.add(m); meshes118.push(m);
+          if (pantsFront101){
+            /* .101: the design/image once per leg, front only, swinging with the leg */
+            var pl = new THREE.Mesh(sliceUV118(new THREE.PlaneGeometry(legW, h), f0, f1),
+              new THREE.MeshLambertMaterial({ map: pantsTex }));
+            pl.position.set(0, cy, (dep || legD) / 2 + 0.006 + (zo || 0));
+            parent.add(pl);
+          }
+          return m;
         }
-        return m;
+        var seg = { meshes: meshes118, knee: null, ankle: null, attach: null };
+        if (!r15){
+          addSeg118(leg, legH, -legH / 2, 0, 1); /* R6: one rigid block, no joint spheres */
+          seg.attach = new THREE.Group(); leg.add(seg.attach);
+        } else {
+          /* R15: UpperLeg / LowerLeg / Foot, .02 seams, same silhouette */
+          var uH = legH * 0.4375, seam = legH * 0.0208, lH = legH * 0.375;
+          var fH = legH - uH - lH - 2 * seam;
+          addSeg118(leg, uH, -uH / 2, 1 - uH / legH, 1);
+          seg.knee = new THREE.Group(); seg.knee.position.y = -(uH + seam); leg.add(seg.knee);
+          addSeg118(seg.knee, lH, -lH / 2, (fH + seam) / legH, (fH + seam + lH) / legH);
+          seg.ankle = new THREE.Group(); seg.ankle.position.y = -(lH + seam); seg.knee.add(seg.ankle);
+          addSeg118(seg.ankle, fH, -fH / 2, 0, fH / legH, legD + 0.02, 0.01);
+          /* boots/shoes anchor: hip coordinates at rest, bends with the knee */
+          seg.attach = new THREE.Group(); seg.attach.position.y = uH + seam; seg.knee.add(seg.attach);
+        }
+        SEG118[key118] = seg;
+        return leg;
       }
       /* .36: Korblox has NO legs at all — no leg meshes, no feet; the body
          simply ends at the torso and the avatar hovers above the ground.
          Whichever leg parts are picked stay hidden while Korblox is worn.
          .46: the same float now comes from the Korblox LEG part alone —
          pick it with any torso and the avatar floats with that torso. */
-      var legL = kbLegs ? null : legMesh(-legX, BP.legL);
-      var legR = kbLegs ? null : legMesh( legX, BP.legR);
+      var legL = kbLegs ? null : legMesh(-legX, BP.legL, "legL");
+      var legR = kbLegs ? null : legMesh( legX, BP.legR, "legR");
       var shirtDef = shirtById(look.shirt || "none");
-      var torso;
-      if (kbTorso){
-        /* .36: a picked torso part style recolors the Deathspeaker plate —
-           Classic keeps the silver plate (.25); .46: the Korblox torso
-           part on its own is the silver plate too */
-        torso = box(torsoW,torsoH,torsoD, BP.torso === "classic" ? 0x9aa3b0 : (BST("torso").torso || 0x9aa3b0), 0, torsoY, 0);
-      } else if (shirtDef && shirtDef.base){
-        if (frontOnly101(shirtDef, "shirt")){
-          /* .101: plain sides/back, design once on the front (+Z). The tee
-             plane sits further out (+0.013) so T-shirts still layer on top,
-             and a dress bodice still covers the whole thing. */
-          torso = new THREE.Mesh(new THREE.BoxGeometry(torsoW, torsoH, torsoD),
-            new THREE.MeshLambertMaterial({ color: shirtDef.base }));
-          torso.position.set(0, torsoY, 0);
-          var spl101 = new THREE.Mesh(new THREE.PlaneGeometry(torsoW, torsoH),
-            new THREE.MeshLambertMaterial({ map: shirtTexture(shirtDef) }));
-          spl101.position.set(0, 0, torsoD / 2 + 0.006);
-          torso.add(spl101);
-        } else {
-          torso = new THREE.Mesh(new THREE.BoxGeometry(torsoW, torsoH, torsoD),
-            new THREE.MeshLambertMaterial({ map: shirtTexture(shirtDef) }));
-          torso.position.set(0, torsoY, 0);
+      /* V1.18 torso: one square block in R6; LowerTorso + UpperTorso with a
+         waist seam in R15 (the waist pivot is the animator's waist channel).
+         A shirt wraps the block at zero volume (texture, or plain sides with
+         the design once on the front — .101), sliced per segment in R15.
+         Pants add their waistband around the hips, over a shirt hem. */
+      var torso = new THREE.Group();
+      torso.position.set(0, torsoY, 0);
+      (function buildTorso118(){
+        var shirt118 = !kbTorso && shirtDef && shirtDef.base;
+        var front118 = !!(shirt118 && frontOnly101(shirtDef, "shirt"));
+        var tex118 = shirt118 ? shirtTexture(shirtDef) : null;
+        var mat = kbTorso
+          ? new THREE.MeshLambertMaterial({ color: BP.torso === "classic" ? 0x9aa3b0 : (BST("torso").torso || 0x9aa3b0) }) /* .36/.46 Deathspeaker plate */
+          : (shirt118 && !front118) ? new THREE.MeshLambertMaterial({ map: tex118 })
+          : new THREE.MeshLambertMaterial({ color: front118 ? shirtDef.base
+              : (BP.torso === "classic" ? c.torso : BST("torso").torso) });
+        var meshes118 = [];
+        function addSeg118(parent, h, cy, f0, f1){
+          var m = (shirt118 && !front118)
+            ? new THREE.Mesh(sliceUV118(new THREE.BoxGeometry(torsoW, h, torsoD), f0, f1), mat)
+            : block118(torsoW, h, torsoD, mat, 0, 0, 0);
+          m.position.set(0, cy, 0);
+          parent.add(m); meshes118.push(m);
+          if (front118){
+            /* .101: design once on the front (+Z); the tee plane sits further
+               out (+0.013) so T-shirts still layer on top */
+            var pl = new THREE.Mesh(sliceUV118(new THREE.PlaneGeometry(torsoW, h), f0, f1),
+              new THREE.MeshLambertMaterial({ map: tex118 }));
+            pl.position.set(0, cy, torsoD / 2 + 0.006);
+            parent.add(pl);
+          }
+          return m;
         }
-      } else {
-        /* .52: a slightly tapered torso — shoulders wide, waist narrower —
-           still blocky Blox, just less of a slab. Shirts keep the flat box
-           (the shirt texture maps to it); Korblox keeps its plate. */
-        torso = taperMesh52(torsoW, torsoH, torsoD, BP.torso === "classic" ? c.torso : BST("torso").torso, 0, torsoY, 0, 1, 0.86);
+        var seg = { meshes: meshes118, waist: null, upper: null, lower: null };
+        if (!r15){
+          seg.upper = addSeg118(torso, torsoH, 0, 0, 1);
+        } else {
+          var loH = torsoH * 0.3646, seam = torsoH * 0.026, upH = torsoH - loH - seam;
+          seg.lower = addSeg118(torso, loH, -torsoH / 2 + loH / 2, 0, loH / torsoH);
+          seg.waist = new THREE.Group();
+          seg.waist.position.y = -torsoH / 2 + loH + seam;
+          torso.add(seg.waist);
+          seg.upper = addSeg118(seg.waist, upH, upH / 2, (loH + seam) / torsoH, 1);
+        }
+        if (!kbTorso && pantsDef && pantsDef.base && BP.torso === "classic"){
+          /* pants waistband at the hip line (legs carry the rest of the pants) */
+          var wb = block118(torsoW + 0.018, 0.13, torsoD + 0.018,
+            new THREE.MeshLambertMaterial({ color: pantsDef.base }), 0, -torsoH / 2 + 0.065, 0);
+          torso.add(wb);
+          var wbTop = new THREE.Mesh(new THREE.BoxGeometry(torsoW + 0.022, 0.035, torsoD + 0.022),
+            new THREE.MeshLambertMaterial({ color: shade52(pantsDef.base, 0.72) }));
+          wbTop.position.set(0, -torsoH / 2 + 0.132, 0);
+          torso.add(wbTop);
+        }
+        SEG118.torso = seg;
+      })();
+      /* V1.18 arms: one rigid block in R6; UpperArm / LowerArm / Hand in R15.
+         A shirt paints its sleeves on (short for tees, long for hoodies,
+         jackets and coats) as a slight shell, segmented at the R15 joints,
+         with the accent cuff at the sleeve end. Gear, gauntlets and gloves
+         ride an attachment anchor that keeps shoulder coordinates at rest
+         and bends with the elbow in R15. */
+      var LONG_SLEEVE118 = { hoodie:1, jacket:1, royal:1, tux:1, flannel:1, varsity:1, rainbowhoodie:1,
+        puffer101:1, cardigan101:1, tech101:1, coat101:1, snowman101:1, vest:0 };
+      function armMesh118(side, slot){
+        var sty = BP[slot];
+        var col118 = sty === "classic" ? c.arms : BST(slot).arms;
+        var w = armW * (BST(slot).w || 1), d = armD;
+        var arm = new THREE.Group();
+        arm.position.set(side * armX, armY, 0);
+        arm.scale.y = P.armLen;
+        var mat = new THREE.MeshLambertMaterial({ color: col118 });
+        var kb118 = slot === "armL" ? kbArmL : kbArmR;
+        var sleeve118 = (!kb118 && shirtDef && shirtDef.base && sty === "classic")
+          ? armH * (LONG_SLEEVE118[shirtDef.style] ? 0.80 : 0.44) : 0;
+        var meshes118 = [];
+        /* localTopY: this segment's top in its parent; topDist: its distance
+           down from the arm top (drives the sleeve overlap) */
+        function addSeg118(parent, localTopY, topDist, h){
+          var m = block118(w, h, d, mat, 0, localTopY - h / 2, 0);
+          parent.add(m); meshes118.push(m);
+          if (sleeve118 > topDist){
+            var s1 = Math.min(topDist + h, sleeve118), sh = s1 - topDist;
+            var shell = block118(w + 0.02, sh, d + 0.02,
+              new THREE.MeshLambertMaterial({ color: shirtDef.base }), 0, localTopY - sh / 2, 0);
+            parent.add(shell);
+            if (sleeve118 <= topDist + h + 0.001){
+              var cuff = new THREE.Mesh(new THREE.BoxGeometry(w + 0.026, 0.055, d + 0.026),
+                new THREE.MeshLambertMaterial({ color: shirtDef.accent || shade52(shirtDef.base, 0.75) }));
+              cuff.position.set(0, localTopY - sh + 0.028, 0);
+              parent.add(cuff);
+            }
+          }
+          return m;
+        }
+        var seg = { meshes: meshes118, elbow: null, wrist: null, attach: null, mat: mat };
+        if (!r15){
+          addSeg118(arm, 0.06, 0, armH);
+          seg.attach = new THREE.Group(); arm.add(seg.attach);
+        } else {
+          var uH = armH * 0.4167, seam = armH * 0.0208, lH = armH * 0.375;
+          var hH = armH - uH - lH - 2 * seam;
+          addSeg118(arm, 0.06, 0, uH);
+          seg.elbow = new THREE.Group(); seg.elbow.position.y = 0.06 - uH - seam; arm.add(seg.elbow);
+          addSeg118(seg.elbow, 0, uH + seam, lH);
+          seg.wrist = new THREE.Group(); seg.wrist.position.y = -(lH + seam); seg.elbow.add(seg.wrist);
+          addSeg118(seg.wrist, 0, uH + lH + 2 * seam, hH);
+          seg.attach = new THREE.Group(); seg.attach.position.y = -(0.06 - uH - seam); seg.elbow.add(seg.attach);
+        }
+        SEG118[slot] = seg;
+        return arm;
       }
-      var armL = taperMesh52(armW * (BST("armL").w || 1), 0.8, armD, BP.armL === "classic" ? c.arms : BST("armL").arms, -armX, armY, 0, 1, 0.78);
-      var armR = taperMesh52(armW * (BST("armR").w || 1), 0.8, armD, BP.armR === "classic" ? c.arms : BST("armR").arms, armX, armY, 0, 1, 0.78);
-      armL.geometry.translate(0,-0.32,0); armL.position.y = armY;
-      armR.geometry.translate(0,-0.32,0); armR.position.y = armY;
-      armL.scale.y = P.armLen; armR.scale.y = P.armLen;
-      /* .52: visible elbow joints + rounded hands, parented to the arms
-         so they swing with them (joint52 counter-scales the arm's own
-         scale, so the spheres stay round at any arm thickness/length). */
-      joint52(armL, -0.40, armW * 0.42, shade52(BP.armL === "classic" ? c.arms : BST("armL").arms, 0.8));
-      joint52(armR, -0.40, armW * 0.42, shade52(BP.armR === "classic" ? c.arms : BST("armR").arms, 0.8));
-      joint52(armL, -0.76, armW * 0.42, shade52(BP.armL === "classic" ? c.arms : BST("armL").arms, 0.92), 1.15, 0.9);
-      joint52(armR, -0.76, armW * 0.42, shade52(BP.armR === "classic" ? c.arms : BST("armR").arms, 0.92), 1.15, 0.9);
+      var armL = armMesh118(-1, "armL");
+      var armR = armMesh118(1, "armR");
       if (kbArmL || kbArmR){
         /* .25: dark gray arms, black hands with cyan claw tips, spiked gray
            pauldrons with cyan tips, cyan claw spikes on the forearms.
            .46: each arm renders its Deathspeaker pieces on its own — a
-           Korblox left arm with a normal right arm works. */
-        [armL, armR].forEach(function(arm, ai){
+           Korblox left arm with a normal right arm works. V1.18: refitted
+           to the flush block arms; hands/claws ride the attachment anchor,
+           so they bend with the R15 elbow. */
+        ["armL", "armR"].forEach(function(slot, ai){
           if (!(ai === 0 ? kbArmL : kbArmR)) return;
           /* .36: a picked arm part style keeps its own color on the
              Deathspeaker arm — only Classic arms take the dark gray */
-          if ((ai === 0 ? BP.armL : BP.armR) === "classic") arm.material.color.setHex(0x3a3f4a);
-          var hand = new THREE.Mesh(new THREE.BoxGeometry(armW * 0.9, 0.16, armD * 0.95),
-            new THREE.MeshLambertMaterial({ color: 0x17181c }));
-          hand.position.set(0, -0.78, 0); arm.add(hand);
-          [-0.09, 0, 0.09].forEach(function(dx){
-            var claw = new THREE.Mesh(new THREE.ConeGeometry(0.035, 0.14, 6),
+          if (BP[slot] === "classic") SEG118[slot].mat.color.setHex(0x3a3f4a);
+          var at = SEG118[slot].attach;
+          var hand = block118(armW * 0.94, 0.18, armD * 0.98,
+            new THREE.MeshLambertMaterial({ color: 0x17181c }), 0, 0.06 - armH + 0.09, 0);
+          at.add(hand);
+          [-0.12, 0, 0.12].forEach(function(dx){
+            var claw = new THREE.Mesh(new THREE.ConeGeometry(0.04, 0.16, 6),
               new THREE.MeshLambertMaterial({ color: 0x19d3ff, emissive: 0x0a5a70 }));
-            claw.position.set(dx, -0.92, 0.02); claw.rotation.x = Math.PI; arm.add(claw);
+            claw.position.set(dx, 0.06 - armH - 0.06, 0.02); claw.rotation.x = Math.PI; at.add(claw);
           });
           var spike = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.2, 6),
             new THREE.MeshLambertMaterial({ color: 0x19d3ff, emissive: 0x0a5a70 }));
-          spike.position.set(ai === 0 ? -0.12 : 0.12, -0.45, armD / 2 + 0.04);
-          spike.rotation.x = Math.PI / 2 - 0.5; arm.add(spike);
+          spike.position.set(ai === 0 ? -0.14 : 0.14, -0.5, armD / 2 + 0.04);
+          spike.rotation.x = Math.PI / 2 - 0.5; at.add(spike);
         });
         [-armX, armX].forEach(function(px, ai){
           if (!(ai === 0 ? kbArmL : kbArmR)) return;
-          var pau = new THREE.Mesh(new THREE.SphereGeometry(0.26, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2),
+          var pau = new THREE.Mesh(new THREE.SphereGeometry(0.3, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2),
             new THREE.MeshLambertMaterial({ color: 0x9aa3b0 }));
-          pau.position.set(px, armY + 0.32, 0); grp.add(pau);
+          pau.position.set(px, armY + 0.02, 0); grp.add(pau);
           var ptip = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.24, 8),
             new THREE.MeshLambertMaterial({ color: 0x19d3ff, emissive: 0x0a5a70 }));
-          ptip.position.set(px, armY + 0.62, 0); grp.add(ptip);
+          ptip.position.set(px, armY + 0.4, 0); grp.add(ptip);
         });
       }
       /* Head, face, hair, hat and helmet ride in one pivot at the head's
@@ -38875,53 +39152,42 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       headPivot.scale.setScalar(P.head);
       var head = null, face = null;
       if (!headless){
-        head = box(0.66 * (BST("head").w || 1),0.62,0.62, kbHead ? (BP.head === "classic" ? 0x1b1c21 : (BST("head").head || 0x1b1c21)) : (BP.head === "classic" ? c.head : BST("head").head), 0, 0, 0); /* .36: a picked head part style recolors the Deathspeaker head too; .46: the Korblox head part alone is the dark skull */
+        /* V1.18: the classic short bevelled cylinder (flat matte plastic,
+           one flat color), .60x the torso width, no neck, no crown cap */
+        head = new THREE.Mesh(headGeo118(), new THREE.MeshLambertMaterial({
+          color: kbHead ? (BP.head === "classic" ? 0x1b1c21 : (BST("head").head || 0x1b1c21))
+                        : (BP.head === "classic" ? c.head : BST("head").head) })); /* .36: a picked head part style recolors the Deathspeaker head too; .46: the Korblox head part alone is the dark skull */
+        head.scale.x = (BST("head").w || 1);
         if (kbHead){
           /* .25: skull face — dark head, glowing cyan eyes and cyan nose slits,
-             no normal face plane at all */
+             no normal face plane at all (V1.18: on the cylinder front) */
           headPivot.add(head);
           var eyeMat = new THREE.MeshBasicMaterial({ color: 0x19d3ff });
-          [-0.14, 0.14].forEach(function(ex){
-            var eye = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 8), eyeMat);
-            eye.position.set(ex, 0.06, 0.3); eye.scale.set(1, 1.25, 0.4); headPivot.add(eye);
+          [-0.11, 0.11].forEach(function(ex){
+            var eye = new THREE.Mesh(new THREE.SphereGeometry(0.07, 10, 8), eyeMat);
+            eye.position.set(ex, 0.05, 0.27); eye.scale.set(1, 1.25, 0.4); headPivot.add(eye);
           });
-          [-0.03, 0.03].forEach(function(nx){
-            var nose = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.09, 0.02), eyeMat);
-            nose.position.set(nx, -0.08, 0.315); headPivot.add(nose);
+          [-0.025, 0.025].forEach(function(nx){
+            var nose = new THREE.Mesh(new THREE.BoxGeometry(0.028, 0.08, 0.02), eyeMat);
+            nose.position.set(nx, -0.07, 0.295); headPivot.add(nose);
           });
-          var teeth = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.03, 0.02),
+          var teeth = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.03, 0.02),
             new THREE.MeshBasicMaterial({ color: 0xe8e8e8 }));
-          teeth.position.set(0, -0.2, 0.315); headPivot.add(teeth);
+          teeth.position.set(0, -0.17, 0.29); headPivot.add(teeth);
         } else {
           var faceDef = faceById(look.face);
           var faceTex = (look.face === "custom" && look.faceParts) ? customFaceTexture(look.faceParts)
             : faceDef.emoji ? emojiFaceTexture(faceDef.emoji) /* .26: emoji face */
             : faceTexture(faceDef.shape || look.face, faceDef.color);
-          face = new THREE.Mesh(new THREE.PlaneGeometry(0.6,0.56),
+          /* V1.18: front-only flat decal on the cylinder front. The shared
+             face art puts the eyes at ~60% of the head height spaced ~1/3 of
+             the head width and the mouth at ~37%, the whole face inside the
+             middle ~55% of the head — and blink (a scale squash) still works
+             for every built-in, emoji and custom face. */
+          face = new THREE.Mesh(new THREE.PlaneGeometry(0.54, 0.48),
             new THREE.MeshBasicMaterial({ map: faceTex, transparent:true }));
-          face.position.set(0,0,0.315);
+          face.position.set(0, 0, 0.30);
           headPivot.add(head, face);
-        }
-        /* .79 W1-5: rounded skull top — a slightly flattened sphere cap in
-           the head's own color, parented to headPivot so it scales with
-           P.head and rides the head bob/tilt. The cap is an ellipsoid:
-           x-radius = the head half-width (0.33 x the head part-style width
-           factor), z-radius = the head half-depth (0.31), so its base ring
-           sits flush inside the head box on all four sides and nothing
-           pokes through the box faces. It rounds the crown; the head box's
-           top corners remain by design (no centred sphere can cover a box
-           corner without bulging the sides). Skipped for the Korblox skull
-           (horns + helmet slab already crown it — the cap tip would poke
-           0.03 through the helmet top slab) and for headless (no head at
-           all: this whole block only runs when !headless). Face plane
-           untouched. Fit-checked vs rosecrown, catears, wizard, beanie,
-           tophat — see W1-10 probe (capFit: all PASS). */
-        if (!kbHead){
-          var cap79 = new THREE.Mesh(new THREE.SphereGeometry(0.33, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2),
-            new THREE.MeshLambertMaterial({ color: head.material.color.getHex() }));
-          cap79.scale.set((BST("head").w || 1), 0.55, 0.31 / 0.33);
-          cap79.position.y = 0.28;
-          headPivot.add(cap79);
         }
       }
       if (legL && legR) grp.add(legL, legR); /* .36: Korblox floats — no legs are added at all */
@@ -38960,37 +39226,37 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
           [-1, 1].forEach(function(sd){
             var horn = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.55, 10),
               new THREE.MeshLambertMaterial({ color: 0x17181c }));
-            horn.position.set(sd * 0.3, 0.48, 0); horn.rotation.z = -sd * 0.55; headPivot.add(horn);
+            horn.position.set(sd * 0.27, 0.42, 0); horn.rotation.z = -sd * 0.55; headPivot.add(horn);
             var htip = new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.18, 8),
               new THREE.MeshLambertMaterial({ color: 0x19d3ff, emissive: 0x0a5a70 }));
-            htip.position.set(sd * 0.55, 0.68, 0); htip.rotation.z = -sd * 0.55; headPivot.add(htip);
+            htip.position.set(sd * 0.52, 0.62, 0); htip.rotation.z = -sd * 0.55; headPivot.add(htip);
           });
           /* maroon/dark-purple helmet: hood band + white trim around the face
              opening + a white stripe on top */
           var helmMat = new THREE.MeshLambertMaterial({ color: 0x5b2340 });
-          var helmTop = new THREE.Mesh(new THREE.BoxGeometry(0.74, 0.14, 0.7), helmMat);
-          helmTop.position.set(0, 0.36, 0); headPivot.add(helmTop);
+          var helmTop = new THREE.Mesh(new THREE.BoxGeometry(0.64, 0.13, 0.64), helmMat);
+          helmTop.position.set(0, 0.30, 0); headPivot.add(helmTop);
           var helmStripe = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.06, 0.66),
             new THREE.MeshLambertMaterial({ color: 0xe8e8e8 }));
-          helmStripe.position.set(0, 0.44, 0); headPivot.add(helmStripe);
+          helmStripe.position.set(0, 0.39, 0); headPivot.add(helmStripe);
           var trimMat = new THREE.MeshLambertMaterial({ color: 0xe8e8e8 });
-          var trimT = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.06, 0.06), trimMat);
-          trimT.position.set(0, 0.3, 0.32); headPivot.add(trimT);
-          var trimB = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.06, 0.06), trimMat);
-          trimB.position.set(0, -0.3, 0.32); headPivot.add(trimB);
-          [-0.34, 0.34].forEach(function(tx2){
-            var trimS = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.62, 0.06), trimMat);
-            trimS.position.set(tx2, 0, 0.32); headPivot.add(trimS);
+          var trimT = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.05, 0.05), trimMat);
+          trimT.position.set(0, 0.25, 0.29); headPivot.add(trimT);
+          var trimB = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.05, 0.05), trimMat);
+          trimB.position.set(0, -0.25, 0.29); headPivot.add(trimB);
+          [-0.23, 0.23].forEach(function(tx2){
+            var trimS = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.5, 0.05), trimMat);
+            trimS.position.set(tx2, 0, 0.27); headPivot.add(trimS);
           });
         }
         /* dark-purple hooded cape with white trim, over the shoulders —
            .46: the hood belongs to the TORSO piece (this block only runs
            for a Korblox torso); the horns + helmet above belong to the head */
         var hoodTrimMat = new THREE.MeshLambertMaterial({ color: 0xe8e8e8 });
-        var hood = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.2, 0.72),
+        var hood = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.2, 0.62),
           new THREE.MeshLambertMaterial({ color: 0x3a2358 }));
         hood.position.set(0, torsoY + torsoH / 2 - 0.02, 0); grp.add(hood);
-        var hoodTrim = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.05, 0.74), hoodTrimMat);
+        var hoodTrim = new THREE.Mesh(new THREE.BoxGeometry(1.02, 0.05, 0.64), hoodTrimMat);
         hoodTrim.position.set(0, torsoY + torsoH / 2 - 0.13, 0); grp.add(hoodTrim);
         /* tattered maroon cape hanging behind, pointed/tattered bottom edge */
         var capeMat = new THREE.MeshLambertMaterial({ color: 0x7a2436 });
@@ -39023,8 +39289,8 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
             });
           }
           if (BP.head === "mummy"){
-            var wrap = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.1, 0.64), new THREE.MeshLambertMaterial({ color: 0xe8dcc3 }));
-            wrap.position.set(0, 0.28, 0); headPivot.add(wrap);
+            var wrap = new THREE.Mesh(new THREE.CylinderGeometry(0.305, 0.305, 0.1, 20), new THREE.MeshLambertMaterial({ color: 0xe8dcc3 }));
+            wrap.position.set(0, 0.2, 0); headPivot.add(wrap);
           }
         }
         if (!kbTorso){
@@ -39056,9 +39322,9 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         if (BP.armL === "werewolf" || BP.armR === "werewolf"){
           [armL, armR].forEach(function(arm, ai){
             if ((ai === 0 && BP.armL !== "werewolf") || (ai === 1 && BP.armR !== "werewolf")) return;
-            [-0.09, 0, 0.09].forEach(function(dx){
+            [-0.12, 0, 0.12].forEach(function(dx){
               var claw = new THREE.Mesh(new THREE.ConeGeometry(0.035, 0.13, 6), new THREE.MeshLambertMaterial({ color: 0x2e2a26 }));
-              claw.position.set(dx, -0.9, 0.02); claw.rotation.x = Math.PI; arm.add(claw);
+              claw.position.set(dx, 0.06 - armH - 0.04, 0.02); claw.rotation.x = Math.PI; SEG118[ai === 0 ? "armL" : "armR"].attach.add(claw);
             });
           });
         }
@@ -39066,9 +39332,9 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       /* T-Shirt: a flat decal patch on the torso front (over a shirt) */
       var tsDef = tshirtById(look.tshirt || "none");
       if (!kbTorso && tsDef && (tsDef.decal || tsDef.img || tsDef.emoji || tsDef.text || tsDef.decalImg)){ /* .101: custom emoji/text/image tees render in 3D, not just the shop */
-        var tee = new THREE.Mesh(new THREE.PlaneGeometry(0.68, 0.68),
+        var tee = new THREE.Mesh(new THREE.PlaneGeometry(0.66, 0.66),
           new THREE.MeshLambertMaterial({ map: tshirtTexture(tsDef), transparent:true }));
-        tee.position.set(0, torsoY + 0.02, torsoD/2 + 0.013);
+        tee.position.set(0, torsoY + 0.06, torsoD/2 + 0.013); /* V1.18: the tee print is a front square on the square torso */
         tee.scale.set(P.torsoW, P.torsoH, 1);
         grp.add(tee);
       }
@@ -39079,10 +39345,10 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       if (dressDef && dressDef.base){
         var dMat = new THREE.MeshLambertMaterial({ color: dressDef.base });
         var dAcc = new THREE.MeshLambertMaterial({ color: dressDef.accent || dressDef.base });
-        var waistY = 0.795 + dy + 0.255; /* the waist rides on top of the legs */
+        var waistY = legH + torsoH * 0.22; /* V1.18: the waist sits at the new hip line */
         if (dressDef.kind === "dress"){
-          var bodice = new THREE.Mesh(new THREE.BoxGeometry(torsoW + 0.07, 0.66 * P.torsoH, torsoD + 0.07), dMat);
-          bodice.position.set(0, torsoY + 0.12 * P.torsoH, 0); grp.add(bodice);
+          var bodice = new THREE.Mesh(new THREE.BoxGeometry(torsoW + 0.06, torsoH * 0.8, torsoD + 0.06), dMat);
+          bodice.position.set(0, torsoY + torsoH * 0.1, 0); grp.add(bodice);
           var flare = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.82, 0.8, 8), dMat);
           flare.rotation.y = Math.PI/8; flare.position.set(0, waistY - 0.39, 0); flare.scale.x = flare.scale.z = P.torsoW; grp.add(flare);
           var hem = new THREE.Mesh(new THREE.CylinderGeometry(0.83, 0.85, 0.09, 8), dAcc);
@@ -39097,8 +39363,19 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       /* .25: avatar height/size — one uniform scale from the feet, so a
          taller or shorter avatar still stands on the ground. */
       grp.scale.setScalar(Math.max(0.85, Math.min(1.15, (look.avatarHeight || 1))));
+      /* V1.18: the userData contract is preserved (armL/armR/legL/legR are
+         the shoulder/hip pivots the animator always drove, head/torso/
+         faceMesh/headPivot as before) and extended with the R15 segment
+         pivots and the attachment anchors. */
       grp.userData = { legL:legL, legR:legR, armL:armL, armR:armR, head:head, torso:torso, faceMesh:face, legLen: legH, armX: armX,
-        legThickF: P.legThick, armThickF: P.armThick, headPivot: headPivot };
+        legThickF: P.legThick, armThickF: P.armThick, headPivot: headPivot,
+        rig118: r15 ? "r15" : "r6", bodyType118: bt118, torsoY118: torsoY, torsoH118: torsoH, armH118: armH,
+        elbowL: SEG118.armL.elbow, elbowR: SEG118.armR.elbow, wristL: SEG118.armL.wrist, wristR: SEG118.armR.wrist,
+        kneeL: SEG118.legL ? SEG118.legL.knee : null, kneeR: SEG118.legR ? SEG118.legR.knee : null,
+        ankleL: SEG118.legL ? SEG118.legL.ankle : null, ankleR: SEG118.legR ? SEG118.legR.ankle : null,
+        waist118: SEG118.torso.waist, upperTorso118: SEG118.torso.upper, lowerTorso118: SEG118.torso.lower,
+        armAttachL: SEG118.armL.attach, armAttachR: SEG118.armR.attach,
+        legAttachL: SEG118.legL ? SEG118.legL.attach : null, legAttachR: SEG118.legR ? SEG118.legR.attach : null };
       /* .79 W1-1: blob shadow disc — a flat 1.6-stud circle parented to the
          avatar group (so it hides with the group in first-person, and rides
          along when gear is swapped), unlit, depthWrite off. Its local Y is
@@ -39114,13 +39391,27 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       /* .25: hair and hats float at the head spot even when Headless is on —
          only the head itself, the face, the helmet and face/ear accessories
          stay hidden. */
-      var hair = buildHairMesh(look.hair, look.hairColor);
-      if (hair){ hair.position.y = -1.96; headPivot.add(hair); } /* .79 W1-10: anchor the hair to the HEAD, not to fixed world height — hair part coordinates are authored with the head centre at y=1.96, so -1.96 keeps them at headY + (partY - 1.96). At default props headY IS 1.96, so this is byte-identical there; only the legLen/torsoH extremes move (by up to 0.37). */
+      /* V1.18 item fitting. Hair / hats / helmets were authored around the
+         old box head (centre 1.96, top 2.27 + cap); the cylinder head is
+         narrower with its top at 2.42, so each head item is pulled in
+         slightly (x/z) and re-anchored: hair fringe stays above the eyes,
+         a hat brim overlaps the head by ~.07 and never floats, helmet
+         shells wrap the cylinder, and hair+hat stacking still works.
+         Everything rides headPivot, so the head-size slider scales it all
+         together and Headless keeps its floating hair/hat. */
+      var hair = fitHeadItem118(buildHairMesh(look.hair, look.hairColor), 1.98);
+      if (hair){ hair.position.y = -1.98; /* V1.18 fix: cap on top, fringe bottom at/above 75% of head height */ hair.scale.x = hair.scale.z = 0.86; headPivot.add(hair); }
       var hatDef = hatById(look.hat);
-      var hat = buildHatMesh(hatDef.shape || look.hat, hatDef.color);
-      if (hat){ hat.position.y = -1.96; headPivot.add(hat); } /* .79 W1-10: same head-anchor fix as the hair (see Anchor A). */
+      var hat = fitHeadItem118(buildHatMesh(hatDef.shape || look.hat, hatDef.color), 2.08);
+      if (hat){ hat.position.y = -2.08; hat.scale.x = hat.scale.z = 0.90; headPivot.add(hat); }
+      /* gear / gauntlets / boots / gloves get the attachment anchors in
+         place of the limb pivots: identical coordinates at rest, and in
+         R15 they bend with the elbow/knee instead of floating off the limb */
+      var udAt118 = Object.assign({}, grp.userData, {
+        armL: SEG118.armL.attach, armR: SEG118.armR.attach,
+        legL: SEG118.legL ? SEG118.legL.attach : null, legR: SEG118.legR ? SEG118.legR.attach : null });
       var gearDef = gearById(look.gear || "none");
-      var gear = buildGearMesh(gearDef.shape || (look.gear || "none"), grp.userData, gearDef.color);
+      var gear = buildGearMesh(gearDef.shape || (look.gear || "none"), udAt118, gearDef.color);
       if (gear) grp.add(gear);
       /* Armory — chest / shoulders sit on the body, helmet on the head,
          gauntlets parent to the arms and boots to the legs so they move along.
@@ -39128,20 +39419,24 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       var chestMesh = buildChestMesh(look.chest || "none");
       if (chestMesh){
         var chestPivot = new THREE.Group();
-        chestPivot.position.set(0, 0.795 + dy, 0);
-        chestPivot.scale.set(P.torsoW, P.torsoH, 1);
-        chestMesh.position.y = -0.795;
+        chestPivot.position.set(0, legH, 0);
+        chestPivot.scale.set(torsoW / 0.96, P.torsoH, torsoD / 0.48);
+        chestMesh.position.y = -0.96;
         chestPivot.add(chestMesh); grp.add(chestPivot);
       }
       var shoulderMesh = buildShoulderMesh(look.shoulders || "none", armX);
-      if (shoulderMesh){ shoulderMesh.position.y = dy + (torsoH - 0.85); grp.add(shoulderMesh); }
-      var helmetMesh = headless ? null : buildHelmetMesh(look.helmet || "none");
-      if (helmetMesh){ helmetMesh.position.y = -1.96; headPivot.add(helmetMesh); } /* .79 W1-10: same head-anchor fix as the hair (see Anchor A). */
-      buildGauntletMeshes(look.gauntlets || "none", grp.userData);
-      buildBootMeshes(look.boots || "none", grp.userData);
-      /* Accessories — glasses & earrings ride the head pivot, gloves parent
-         to the arms, necklace & backpack hang off the (possibly reshaped) torso */
-      buildAccessoryMeshes(look, { pivot: headPivot, armL: armL, armR: armR, grp: grp,
+      if (shoulderMesh){ shoulderMesh.position.y = dy + (torsoH - 0.96); grp.add(shoulderMesh); }
+      var helmetMesh = headless ? null : fitHeadItem118(buildHelmetMesh(look.helmet || "none"), 2.06);
+      if (helmetMesh){ helmetMesh.position.y = -2.06; helmetMesh.scale.x = helmetMesh.scale.z = 0.90; headPivot.add(helmetMesh); }
+      buildGauntletMeshes(look.gauntlets || "none", udAt118);
+      buildBootMeshes(look.boots || "none", udAt118);
+      /* Accessories — glasses & earrings ride a head wrapper pulled in to
+         the cylinder (nothing floats off the narrower head), gloves parent
+         to the arm anchors, necklace & backpack hang off the torso */
+      var headAcc118 = new THREE.Group();
+      headAcc118.scale.set(0.88, 1, 0.93); headAcc118.position.y = 0.02;
+      headPivot.add(headAcc118);
+      buildAccessoryMeshes(look, { pivot: headAcc118, armL: SEG118.armL.attach, armR: SEG118.armR.attach, grp: grp,
         torsoY: torsoY, torsoH: torsoH, torsoD: torsoD, armThickF: P.armThick });
       return grp;
     }
@@ -39394,27 +39689,27 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       }
       var hv = accById(look.accHands || "none");
       var hvId = hv.shape || hv.id;
-      var _hvScratch = renderScratchAcc(hv, R.armL, -0.55);
-      if (renderScratchAcc(hv, R.armR, -0.55)) _hvScratch = true; /* .31: a hands-slot scratch accessory renders on both arms, like gloves */
+      var _hvScratch = renderScratchAcc(hv, R.armL, -0.68);
+      if (renderScratchAcc(hv, R.armR, -0.68)) _hvScratch = true; /* .31: a hands-slot scratch accessory renders on both arms, like gloves */
       if (_hvScratch){ /* rendered above */ } else if (hvId === "gloves" || hvId === "mittens" || hvId === "leathergloves" || hvId === "camo_gloves" || hvId === "v79_ribbon_gloves"){
         [R.armL, R.armR].forEach(function(arm){
-          var gm = M(new THREE.BoxGeometry(0.42, hvId === "mittens" ? 0.36 : 0.3, 0.52), hv.color, 0, -0.66, 0, arm);
+          var gm = M(new THREE.BoxGeometry(0.5, hvId === "mittens" ? 0.38 : 0.32, 0.5), hv.color, 0, -0.76, 0, arm); /* V1.18: over the block hand */
           gm.scale.x = gm.scale.z = R.armThickF || 1;
-          if (hvId === "mittens"){ var cuff = M(new THREE.BoxGeometry(0.44, 0.09, 0.54), "#eef1f6", 0, -0.5, 0, arm); cuff.scale.x = cuff.scale.z = R.armThickF || 1; }
+          if (hvId === "mittens"){ var cuff = M(new THREE.BoxGeometry(0.52, 0.09, 0.52), "#eef1f6", 0, -0.6, 0, arm); cuff.scale.x = cuff.scale.z = R.armThickF || 1; }
           if (hvId === "v79_ribbon_gloves"){
             /* .79: pale ribbon bow on the back of each glove + cuff band */
             var rb79a = M(new THREE.ConeGeometry(0.08, 0.18, 4), hv.accent || "#f7c6dd", -0.1, -0.56, 0.27, arm); rb79a.rotation.z = Math.PI / 2 - 0.25; rb79a.rotation.y = Math.PI / 4;
             var rb79b = M(new THREE.ConeGeometry(0.08, 0.18, 4), hv.accent || "#f7c6dd", 0.1, -0.56, 0.27, arm); rb79b.rotation.z = -Math.PI / 2 + 0.25; rb79b.rotation.y = Math.PI / 4;
             M(new THREE.SphereGeometry(0.045, 8, 8), "#e56bb1", 0, -0.56, 0.28, arm);
-            var rc79 = M(new THREE.BoxGeometry(0.44, 0.09, 0.54), hv.accent || "#f7c6dd", 0, -0.5, 0, arm); rc79.scale.x = rc79.scale.z = R.armThickF || 1;
+            var rc79 = M(new THREE.BoxGeometry(0.52, 0.09, 0.52), hv.accent || "#f7c6dd", 0, -0.62, 0, arm); rc79.scale.x = rc79.scale.z = R.armThickF || 1;
           }
         });
       } else if (hvId === "bracelet" || hvId === "v79_charm_bracelet"){
         [R.armL, R.armR].forEach(function(arm){
-          var brc = M(new THREE.TorusGeometry(0.14, 0.032, 8, 20), hv.color, 0, -0.52, 0, arm, 0x443300);
+          var brc = M(new THREE.TorusGeometry(0.25, 0.032, 8, 20), hv.color, 0, -0.64, 0, arm, 0x443300); /* V1.18: around the block wrist */
           brc.rotation.x = Math.PI / 2;
           brc.scale.set(R.armThickF || 1, R.armThickF || 1, 1);
-          M(new THREE.SphereGeometry(0.04, 8, 8), "#ffe08a", 0, -0.52, 0.15, arm, 0x443300);
+          M(new THREE.SphereGeometry(0.04, 8, 8), "#ffe08a", 0, -0.64, 0.26, arm, 0x443300);
           if (hvId === "v79_charm_bracelet"){
             /* .79: three dangling charms — red heart, blue star, gold moon */
             M(new THREE.SphereGeometry(0.035, 8, 8), hv.accent || "#e5484d", 0, -0.62, 0.15, arm, 0x330000);
@@ -39424,7 +39719,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         });
       } else if (hvId === "sportband"){
         [R.armL, R.armR].forEach(function(arm){
-          var bd = M(new THREE.TorusGeometry(0.15, 0.05, 8, 20), hv.color, 0, -0.45, 0, arm);
+          var bd = M(new THREE.TorusGeometry(0.25, 0.05, 8, 20), hv.color, 0, -0.56, 0, arm);
           bd.rotation.x = Math.PI / 2;
           bd.scale.set(R.armThickF || 1, R.armThickF || 1, 1);
         });
@@ -39432,12 +39727,12 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         /* .36: a round furry paw over each hand, with little toe beans
            riding on the front of the fist */
         [R.armL, R.armR].forEach(function(arm){
-          var pw = M(new THREE.SphereGeometry(0.21, 12, 10), hv.color, 0, -0.68, 0, arm);
+          var pw = M(new THREE.SphereGeometry(0.25, 12, 10), hv.color, 0, -0.8, 0, arm);
           pw.scale.set(R.armThickF || 1, 1.05, R.armThickF || 1);
           [-0.09, 0, 0.09].forEach(function(dx){
-            M(new THREE.SphereGeometry(0.045, 8, 8), hv.accent || "#e56bb1", dx, -0.6, 0.17, arm);
+            M(new THREE.SphereGeometry(0.045, 8, 8), hv.accent || "#e56bb1", dx, -0.72, 0.21, arm);
           });
-          M(new THREE.SphereGeometry(0.06, 8, 8), hv.accent || "#e56bb1", 0, -0.74, 0.18, arm);
+          M(new THREE.SphereGeometry(0.06, 8, 8), hv.accent || "#e56bb1", 0, -0.86, 0.22, arm);
         });
       }
     }
@@ -39457,12 +39752,12 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         M(new THREE.BoxGeometry(0.13, 0.6, 0.62), col, 0.32, 2.0, 0);
         M(new THREE.BoxGeometry(0.7, 0.15, 0.08), col, 0, 2.2, 0.34);
         M(new THREE.BoxGeometry(0.7, 0.16, 0.08), col, 0, 1.76, 0.34);
-        M(new THREE.BoxGeometry(0.09, 0.3, 0.06), acc, 0, 1.98, 0.36);
-        M(new THREE.BoxGeometry(0.4, 0.07, 0.06), "#23252b", 0, 2.06, 0.36);
+        M(new THREE.BoxGeometry(0.08, 0.14, 0.06), acc, 0, 2.12, 0.36); /* V1.18 fix: short nose guard, mouth stays clear */
+        M(new THREE.BoxGeometry(0.4, 0.06, 0.06), "#23252b", 0, 2.23, 0.37); /* V1.18 fix: visor detail sits on the brow band, not over the eyes */
       } else if (id === "viking_helmet"){
         M(new THREE.SphereGeometry(0.44, 18, 10, 0, Math.PI*2, 0, Math.PI/2), col, 0, 2.24, 0);
         M(new THREE.CylinderGeometry(0.45, 0.45, 0.13, 18), acc, 0, 2.24, 0);
-        M(new THREE.BoxGeometry(0.09, 0.34, 0.09), acc, 0, 2.02, 0.34);
+        M(new THREE.BoxGeometry(0.08, 0.18, 0.09), acc, 0, 2.11, 0.34); /* V1.18 fix: nose guard ends above the mouth */
         var vh1 = M(new THREE.ConeGeometry(0.11, 0.46, 10), acc, -0.44, 2.42, 0); vh1.rotation.z = 0.85;
         var vh2 = M(new THREE.ConeGeometry(0.11, 0.46, 10), acc, 0.44, 2.42, 0); vh2.rotation.z = -0.85;
       } else if (id === "samurai_helmet"){
@@ -39475,7 +39770,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         M(new THREE.SphereGeometry(0.44, 18, 10, 0, Math.PI*2, 0, Math.PI/2), col, 0, 2.24, 0);
         M(new THREE.CylinderGeometry(0.45, 0.47, 0.14, 18), col, 0, 2.22, 0);
         M(new THREE.BoxGeometry(0.16, 0.3, 0.62), acc, 0, 2.52, 0, 0x330000);
-        M(new THREE.BoxGeometry(0.09, 0.36, 0.09), "#c78d00", 0, 2.0, 0.36);
+        M(new THREE.BoxGeometry(0.08, 0.18, 0.09), "#c78d00", 0, 2.11, 0.36); /* V1.18 fix: nose guard ends above the mouth */
         M(new THREE.BoxGeometry(0.5, 0.28, 0.06), col, 0, 1.88, -0.36);
       } else if (id === "dragon_helmet"){
         /* open-front dragon helm: crown, back and jaw pieces, face stays visible */
@@ -39544,7 +39839,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         M(new THREE.BoxGeometry(0.13, 0.6, 0.62), col, 0.32, 2.0, 0);
         M(new THREE.BoxGeometry(0.7, 0.15, 0.08), col, 0, 2.2, 0.34);
         M(new THREE.BoxGeometry(0.7, 0.16, 0.08), col, 0, 1.76, 0.34);
-        M(new THREE.BoxGeometry(0.09, 0.3, 0.06), acc, 0, 1.98, 0.36);
+        M(new THREE.BoxGeometry(0.08, 0.14, 0.06), acc, 0, 2.12, 0.36); /* V1.18 fix: short nose guard, mouth stays clear */
       }
       return g.children.length ? g : null;
     }
@@ -39555,15 +39850,16 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         var m = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color:color, emissive: em||0x000000 }));
         m.position.set(x,y,z); g.add(m); return m;
       };
-      M(new THREE.BoxGeometry(1.1, 0.92, 0.64), col, 0, 1.22, 0);
-      M(new THREE.BoxGeometry(1.12, 0.12, 0.66), acc, 0, 1.64, 0);
-      M(new THREE.BoxGeometry(1.12, 0.12, 0.66), acc, 0, 0.84, 0);
-      M(new THREE.BoxGeometry(0.2, 0.26, 0.05), acc, 0, 1.3, 0.33, 0x222222);
-      if (id === "dragon_armor"){ M(new THREE.ConeGeometry(0.07, 0.2, 6), acc, -0.3, 1.74, -0.1); M(new THREE.ConeGeometry(0.07, 0.24, 6), acc, 0, 1.76, -0.1); M(new THREE.ConeGeometry(0.07, 0.2, 6), acc, 0.3, 1.74, -0.1); }
-      if (id === "samurai_armor"){ M(new THREE.BoxGeometry(1.11, 0.09, 0.65), "#23252b", 0, 1.42, 0); M(new THREE.BoxGeometry(1.11, 0.09, 0.65), "#23252b", 0, 1.08, 0); }
-      if (id === "royal_armor"){ M(new THREE.SphereGeometry(0.07, 8, 8), "#e5484d", 0, 1.3, 0.35, 0x330000); }
-      if (id === "frost_armor"){ var fa2 = M(new THREE.OctahedronGeometry(0.1), "#ffffff", 0, 1.3, 0.35, 0x224455); fa2.scale.y = 1.5; M(new THREE.ConeGeometry(0.06, 0.18, 6), acc, -0.28, 0.78, 0); M(new THREE.ConeGeometry(0.06, 0.18, 6), acc, 0.28, 0.78, 0); }
-      if (id === "v79_royal_chest"){ var rc79 = M(new THREE.OctahedronGeometry(0.09), "#e5484d", 0, 1.3, 0.35, 0x330000); rc79.scale.y = 1.5; M(new THREE.BoxGeometry(1.11, 0.09, 0.65), acc, 0, 1.48, 0); M(new THREE.ConeGeometry(0.06, 0.2, 6), acc, -0.3, 1.74, -0.1); M(new THREE.ConeGeometry(0.06, 0.2, 6), acc, 0.3, 1.74, -0.1); }
+      /* V1.18: sized to the square .96 x .96 x .48 torso as a slight shell */
+      M(new THREE.BoxGeometry(1.05, 1.0, 0.57), col, 0, 1.44, 0);
+      M(new THREE.BoxGeometry(1.07, 0.12, 0.59), acc, 0, 1.9, 0);
+      M(new THREE.BoxGeometry(1.07, 0.12, 0.59), acc, 0, 0.99, 0);
+      M(new THREE.BoxGeometry(0.2, 0.26, 0.05), acc, 0, 1.52, 0.3, 0x222222);
+      if (id === "dragon_armor"){ M(new THREE.ConeGeometry(0.07, 0.2, 6), acc, -0.3, 2.0, -0.1); M(new THREE.ConeGeometry(0.07, 0.24, 6), acc, 0, 2.02, -0.1); M(new THREE.ConeGeometry(0.07, 0.2, 6), acc, 0.3, 2.0, -0.1); }
+      if (id === "samurai_armor"){ M(new THREE.BoxGeometry(1.06, 0.09, 0.58), "#23252b", 0, 1.64, 0); M(new THREE.BoxGeometry(1.06, 0.09, 0.58), "#23252b", 0, 1.26, 0); }
+      if (id === "royal_armor"){ M(new THREE.SphereGeometry(0.07, 8, 8), "#e5484d", 0, 1.52, 0.32, 0x330000); }
+      if (id === "frost_armor"){ var fa2 = M(new THREE.OctahedronGeometry(0.1), "#ffffff", 0, 1.52, 0.32, 0x224455); fa2.scale.y = 1.5; M(new THREE.ConeGeometry(0.06, 0.18, 6), acc, -0.28, 0.94, 0); M(new THREE.ConeGeometry(0.06, 0.18, 6), acc, 0.28, 0.94, 0); }
+      if (id === "v79_royal_chest"){ var rc79 = M(new THREE.OctahedronGeometry(0.09), "#e5484d", 0, 1.52, 0.32, 0x330000); rc79.scale.y = 1.5; M(new THREE.BoxGeometry(1.06, 0.09, 0.58), acc, 0, 1.7, 0); M(new THREE.ConeGeometry(0.06, 0.2, 6), acc, -0.3, 2.0, -0.1); M(new THREE.ConeGeometry(0.06, 0.2, 6), acc, 0.3, 2.0, -0.1); }
       return g;
     }
     function buildShoulderMesh(id, armX){
@@ -39575,10 +39871,10 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         m.position.set(x,y,z); g.add(m); return m;
       };
       [-sx, sx].forEach(function(x){
-        M(new THREE.SphereGeometry(0.3, 14, 10, 0, Math.PI*2, 0, Math.PI/2), col, x, 1.58, 0);
-        M(new THREE.CylinderGeometry(0.31, 0.33, 0.1, 14), acc, x, 1.58, 0);
-        if (id === "spiked_pauldrons") M(new THREE.ConeGeometry(0.09, 0.3, 8), acc, x, 1.92, 0);
-        if (id === "dragon_pauldrons"){ var dp = M(new THREE.ConeGeometry(0.09, 0.32, 8), acc, x + (x < 0 ? -0.18 : 0.18), 1.8, 0); dp.rotation.z = x < 0 ? 0.7 : -0.7; }
+        M(new THREE.SphereGeometry(0.31, 14, 10, 0, Math.PI*2, 0, Math.PI/2), col, x, 1.88, 0); /* V1.18: on the flush arm top */
+        M(new THREE.CylinderGeometry(0.32, 0.34, 0.1, 14), acc, x, 1.88, 0);
+        if (id === "spiked_pauldrons") M(new THREE.ConeGeometry(0.09, 0.3, 8), acc, x, 2.24, 0);
+        if (id === "dragon_pauldrons"){ var dp = M(new THREE.ConeGeometry(0.09, 0.32, 8), acc, x + (x < 0 ? -0.18 : 0.18), 2.1, 0); dp.rotation.z = x < 0 ? 0.7 : -0.7; }
       });
       return g;
     }
@@ -39587,14 +39883,14 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       var a = armoryById(id), col = a.color || "#c9cfda", acc = a.accent || "#8f9bb0";
       var tf = ud.armThickF || 1; /* gauntlets grow with the arm-thickness slider */
       [ud.armL, ud.armR].forEach(function(arm){
-        var m = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.34, 0.5), new THREE.MeshLambertMaterial({ color: col }));
-        m.position.set(0, -0.68, 0); m.scale.x = m.scale.z = tf; arm.add(m);
-        var trim = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.09, 0.52), new THREE.MeshLambertMaterial({ color: acc }));
-        trim.position.set(0, -0.54, 0); trim.scale.x = trim.scale.z = tf; arm.add(trim);
+        var m = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.36, 0.52), new THREE.MeshLambertMaterial({ color: col }));
+        m.position.set(0, -0.74, 0); m.scale.x = m.scale.z = tf; arm.add(m); /* V1.18: lower arm + hand */
+        var trim = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.09, 0.54), new THREE.MeshLambertMaterial({ color: acc }));
+        trim.position.set(0, -0.58, 0); trim.scale.x = trim.scale.z = tf; arm.add(trim);
         if (id === "dragon_gauntlets"){
           [-0.12, 0, 0.12].forEach(function(dx){
             var claw = new THREE.Mesh(new THREE.ConeGeometry(0.04, 0.16, 6), new THREE.MeshLambertMaterial({ color: acc }));
-            claw.position.set(dx, -0.9, 0.08); claw.rotation.x = Math.PI; arm.add(claw);
+            claw.position.set(dx, -0.98, 0.08); claw.rotation.x = Math.PI; arm.add(claw);
           });
         }
       });
@@ -39668,6 +39964,9 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         var cc = color;
         if (tint && prim != null && new THREE.Color(color).getHex() === prim) cc = tint;
         var m = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color:cc, emissive: em||0x000000 }));
+        /* V1.18: hand gear was authored against the old thin tapered arm —
+           push arm-parented pieces forward so grips sit in the block hand */
+        if (ud && (parent === ud.armR || parent === ud.armL)) z += 0.09;
         m.position.set(x,y,z); (parent || g).add(m); return m;
       }
       if (id === "sword" && ud && ud.armR){
@@ -39679,24 +39978,24 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       }
       if (id === "shield" && ud && ud.armL){
         var sh = M(new THREE.CylinderGeometry(0.42,0.42,0.09,20), "#0b7fd4", 0,-0.55,0, 0, ud.armL);
-        sh.rotation.x = Math.PI/2; sh.position.set(-0.22,-0.5,0);
+        sh.rotation.x = Math.PI/2; sh.position.set(-0.22,-0.55,0.25);
         var shIn = M(new THREE.CylinderGeometry(0.28,0.28,0.1,20), "#39c2e8", 0,0,0, 0, ud.armL);
-        shIn.rotation.x = Math.PI/2; shIn.position.set(-0.22,-0.5,-0.01);
+        shIn.rotation.x = Math.PI/2; shIn.position.set(-0.22,-0.55,0.24);
         return null;
       }
       if (id === "kite_shield" && ud && ud.armL){
-        var ks = M(new THREE.BoxGeometry(0.62, 0.85, 0.08), "#0b7fd4", -0.24, -0.52, 0, 0, ud.armL);
-        var ksIn = M(new THREE.BoxGeometry(0.44, 0.62, 0.09), "#c9cfda", -0.24, -0.46, -0.01, 0, ud.armL);
-        var ksGem = M(new THREE.BoxGeometry(0.16, 0.2, 0.1), "#f5b301", -0.24, -0.46, -0.02, 0x443300, ud.armL);
-        var ksTip = M(new THREE.ConeGeometry(0.31, 0.34, 4), "#0b7fd4", -0.24, -1.08, 0, 0, ud.armL);
+        var ks = M(new THREE.BoxGeometry(0.62, 0.85, 0.08), "#0b7fd4", -0.24, -0.52, 0.16, 0, ud.armL);
+        var ksIn = M(new THREE.BoxGeometry(0.44, 0.62, 0.09), "#c9cfda", -0.24, -0.46, 0.15, 0, ud.armL);
+        var ksGem = M(new THREE.BoxGeometry(0.16, 0.2, 0.1), "#f5b301", -0.24, -0.46, 0.14, 0x443300, ud.armL);
+        var ksTip = M(new THREE.ConeGeometry(0.31, 0.34, 4), "#0b7fd4", -0.24, -1.08, 0.16, 0, ud.armL);
         ksTip.rotation.x = Math.PI; ksTip.rotation.y = Math.PI/4;
         return null;
       }
       if (id === "tower_shield" && ud && ud.armL){
-        M(new THREE.BoxGeometry(0.68, 1.15, 0.09), "#5b6b8c", -0.26, -0.55, 0, 0, ud.armL);
-        M(new THREE.BoxGeometry(0.52, 0.95, 0.1), "#8f9bb0", -0.26, -0.55, -0.01, 0, ud.armL);
-        M(new THREE.BoxGeometry(0.1, 0.8, 0.11), "#f5b301", -0.26, -0.55, -0.02, 0x443300, ud.armL);
-        M(new THREE.BoxGeometry(0.36, 0.1, 0.11), "#f5b301", -0.26, -0.55, -0.02, 0x443300, ud.armL);
+        M(new THREE.BoxGeometry(0.68, 1.15, 0.09), "#5b6b8c", -0.26, -0.55, 0.16, 0, ud.armL);
+        M(new THREE.BoxGeometry(0.52, 0.95, 0.1), "#8f9bb0", -0.26, -0.55, 0.15, 0, ud.armL);
+        M(new THREE.BoxGeometry(0.1, 0.8, 0.11), "#f5b301", -0.26, -0.55, 0.14, 0x443300, ud.armL);
+        M(new THREE.BoxGeometry(0.36, 0.1, 0.11), "#f5b301", -0.26, -0.55, 0.14, 0x443300, ud.armL);
         return null;
       }
       if (id === "battle_axe" && ud && ud.armR){
@@ -39746,7 +40045,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       }
       if (id === "guitar" && ud){
         /* slung across the back */
-        var gt = new THREE.Group(); gt.position.set(0, 1.3, -0.42); gt.rotation.z = 0.5; gt.rotation.x = 0.15; g.add(gt);
+        var gt = new THREE.Group(); gt.position.set(0, 1.45, -0.38); gt.rotation.z = 0.5; gt.rotation.x = 0.15; g.add(gt);
         M(new THREE.SphereGeometry(0.3, 12, 10), "#f2780c", 0, -0.15, 0, 0, gt).scale.set(1, 1.15, 0.45);
         M(new THREE.SphereGeometry(0.22, 12, 10), "#f2780c", 0, 0.14, 0, 0, gt).scale.set(1, 1.1, 0.45);
         M(new THREE.CylinderGeometry(0.09, 0.09, 0.03, 12), "#26221f", 0, -0.08, 0.13, 0, gt).rotation.x = Math.PI / 2;
@@ -39770,7 +40069,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       }
       /* .23 weapons — in-hand meshes */
       if (id === "blaster" && ud && ud.armR){
-        var bl = new THREE.Group(); bl.position.set(0, -0.78, 0.16); bl.rotation.x = -0.25; ud.armR.add(bl);
+        var bl = new THREE.Group(); bl.position.set(0, -0.78, 0.25); bl.rotation.x = -0.25; ud.armR.add(bl);
         M(new THREE.BoxGeometry(0.15, 0.2, 0.58), "#39415a", 0, 0, 0.1, 0, bl);
         M(new THREE.BoxGeometry(0.08, 0.08, 0.3), "#23252b", 0, 0.03, 0.48, 0, bl);
         M(new THREE.BoxGeometry(0.16, 0.06, 0.34), "#39c2e8", 0, 0, 0.14, 0x0b3542, bl);
@@ -39780,7 +40079,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       }
       /* .52 guns, in hand — distinct lengths/proportions per gun */
       if (id === "pistol" && ud && ud.armR){
-        var pg52 = new THREE.Group(); pg52.position.set(0, -0.78, 0.16); pg52.rotation.x = -0.25; ud.armR.add(pg52);
+        var pg52 = new THREE.Group(); pg52.position.set(0, -0.78, 0.25); pg52.rotation.x = -0.25; ud.armR.add(pg52);
         M(new THREE.BoxGeometry(0.14, 0.16, 0.34), "#23252b", 0, 0, 0.05, 0, pg52);
         M(new THREE.BoxGeometry(0.07, 0.07, 0.24), "#5b5d61", 0, 0.02, 0.3, 0, pg52);
         M(new THREE.BoxGeometry(0.1, 0.24, 0.12), "#23252b", 0, -0.2, -0.08, 0, pg52);
@@ -39788,7 +40087,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         return null;
       }
       if (id === "rifle" && ud && ud.armR){
-        var rg52 = new THREE.Group(); rg52.position.set(0, -0.78, 0.16); rg52.rotation.x = -0.25; ud.armR.add(rg52);
+        var rg52 = new THREE.Group(); rg52.position.set(0, -0.78, 0.25); rg52.rotation.x = -0.25; ud.armR.add(rg52);
         M(new THREE.BoxGeometry(0.13, 0.16, 0.95), "#5b6b3f", 0, 0, 0.1, 0, rg52);
         M(new THREE.BoxGeometry(0.06, 0.06, 0.45), "#23252b", 0, 0.02, 0.72, 0, rg52);
         M(new THREE.BoxGeometry(0.12, 0.2, 0.3), "#5f3713", 0, -0.02, -0.5, 0, rg52);
@@ -39797,7 +40096,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         return null;
       }
       if (id === "shotgun" && ud && ud.armR){
-        var sg52 = new THREE.Group(); sg52.position.set(0, -0.78, 0.16); sg52.rotation.x = -0.25; ud.armR.add(sg52);
+        var sg52 = new THREE.Group(); sg52.position.set(0, -0.78, 0.25); sg52.rotation.x = -0.25; ud.armR.add(sg52);
         M(new THREE.BoxGeometry(0.15, 0.17, 0.9), "#8a5a2b", 0, 0, 0.05, 0, sg52);
         M(new THREE.BoxGeometry(0.06, 0.06, 0.62), "#5b5d61", -0.045, 0.03, 0.62, 0, sg52);
         M(new THREE.BoxGeometry(0.06, 0.06, 0.62), "#5b5d61", 0.045, 0.03, 0.62, 0, sg52);
@@ -39806,7 +40105,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         return null;
       }
       if (id === "sniper" && ud && ud.armR){
-        var sn52 = new THREE.Group(); sn52.position.set(0, -0.78, 0.16); sn52.rotation.x = -0.25; ud.armR.add(sn52);
+        var sn52 = new THREE.Group(); sn52.position.set(0, -0.78, 0.25); sn52.rotation.x = -0.25; ud.armR.add(sn52);
         M(new THREE.BoxGeometry(0.12, 0.14, 1.15), "#39415a", 0, 0, 0.1, 0, sn52);
         M(new THREE.BoxGeometry(0.05, 0.05, 0.6), "#23252b", 0, 0.01, 0.9, 0, sn52);
         M(new THREE.CylinderGeometry(0.07, 0.07, 0.34, 10), "#17181c", 0, 0.12, 0.15, 0, sn52).rotation.x = Math.PI / 2;
@@ -39815,7 +40114,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         return null;
       }
       if (id === "slingshot" && ud && ud.armR){
-        var sg = new THREE.Group(); sg.position.set(0, -0.8, 0.14); ud.armR.add(sg);
+        var sg = new THREE.Group(); sg.position.set(0, -0.82, 0.23); ud.armR.add(sg);
         M(new THREE.BoxGeometry(0.08, 0.3, 0.08), "#7a4a21", 0, -0.08, 0, 0, sg);
         var pr1 = M(new THREE.BoxGeometry(0.07, 0.34, 0.07), "#7a4a21", -0.13, 0.2, 0, 0, sg); pr1.rotation.z = 0.35;
         var pr2 = M(new THREE.BoxGeometry(0.07, 0.34, 0.07), "#7a4a21", 0.13, 0.2, 0, 0, sg); pr2.rotation.z = -0.35;
@@ -39824,7 +40123,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         return null;
       }
       if (id === "crossbow" && ud && ud.armR){
-        var cb = new THREE.Group(); cb.position.set(0, -0.78, 0.2); cb.rotation.x = -0.15; ud.armR.add(cb);
+        var cb = new THREE.Group(); cb.position.set(0, -0.8, 0.27); cb.rotation.x = -0.15; ud.armR.add(cb);
         M(new THREE.BoxGeometry(0.09, 0.11, 0.85), "#8a5a2b", 0, 0, 0.1, 0, cb);
         var limb = M(new THREE.TorusGeometry(0.42, 0.04, 8, 20, Math.PI), "#5f3713", 0, 0.02, 0.42, 0, cb);
         limb.rotation.y = Math.PI / 2; limb.rotation.z = 0;
@@ -39884,13 +40183,13 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
           shape.quadraticCurveTo(0.6*side,-0.05,0.85*side,-0.3);
           shape.quadraticCurveTo(0.45*side,-0.35,0,-0.45); shape.lineTo(0,0);
           var wing = new THREE.Mesh(new THREE.ShapeGeometry(shape), wmat);
-          wing.position.set(0.08*side, 1.55, -0.32);
+          wing.position.set(0.08*side, 1.72, -0.27); /* V1.18: on the new back */
           g.add(wing);
         });
       } else if (id === "balloon"){
         M(new THREE.SphereGeometry(0.34,16,12), "#e5484d", 0.95, 3.15, -0.15, 0x330000);
         var lineMat = new THREE.LineBasicMaterial({ color:0xcccccc });
-        var lineGeo = new THREE.BufferGeometry().setFromPoints([ new THREE.Vector3(0.68,0.82,0), new THREE.Vector3(0.95,2.82,-0.15) ]);
+        var lineGeo = new THREE.BufferGeometry().setFromPoints([ new THREE.Vector3(0.72,1.02,0.1), new THREE.Vector3(0.95,2.82,-0.15) ]);
         g.add(new THREE.Line(lineGeo, lineMat));
       } else if (id === "sword"){
         M(new THREE.BoxGeometry(0.13,0.72,0.04), "#dbe2f5", 0.85, 1.15, 0.2, 0x222222);
@@ -40213,18 +40512,22 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         m.position.set(x,y,z); g.add(m); return m;
       };
       if (id === "bacon"){
-        /* the classic: brown cap of hair with darker bacon strips, fringe + sides + back */
+        /* the classic: brown cap of hair with darker bacon strips, fringe + sides + back.
+           V1.18 fix: sized just over the .58-wide cylinder head (not a box
+           swallowing it); the lowest fringe edge lands at +.13 in head-pivot
+           space — 75% of the head height and clear of the eyes — while the
+           sides and back still fall lower. */
         var base = "#7c4a1e", dark = "#5f3713";
-        M(new THREE.BoxGeometry(0.74, 0.17, 0.7), base, 0, 2.31, 0);
-        M(new THREE.BoxGeometry(0.1, 0.15, 0.62), dark, -0.2, 2.3, 0);
-        M(new THREE.BoxGeometry(0.1, 0.15, 0.62), dark, 0.05, 2.3, 0);
-        M(new THREE.BoxGeometry(0.1, 0.15, 0.62), dark, 0.28, 2.3, 0);
-        M(new THREE.BoxGeometry(0.74, 0.52, 0.15), base, 0, 2.06, -0.29);       /* back panel */
-        M(new THREE.BoxGeometry(0.13, 0.42, 0.56), base, -0.32, 2.1, 0);        /* left side */
-        M(new THREE.BoxGeometry(0.13, 0.42, 0.56), base,  0.32, 2.1, 0);        /* right side */
-        M(new THREE.BoxGeometry(0.2, 0.17, 0.1), base, -0.23, 2.19, 0.3);       /* fringe */
-        M(new THREE.BoxGeometry(0.2, 0.2, 0.1), base, 0, 2.17, 0.3);
-        M(new THREE.BoxGeometry(0.2, 0.17, 0.1), base, 0.23, 2.19, 0.3);
+        M(new THREE.BoxGeometry(0.71, 0.16, 0.67), base, 0, 2.305, 0);
+        M(new THREE.BoxGeometry(0.09, 0.14, 0.59), dark, -0.19, 2.3, 0);
+        M(new THREE.BoxGeometry(0.09, 0.14, 0.59), dark, 0.05, 2.3, 0);
+        M(new THREE.BoxGeometry(0.09, 0.14, 0.59), dark, 0.26, 2.3, 0);
+        M(new THREE.BoxGeometry(0.71, 0.5, 0.14), base, 0, 2.06, -0.28);        /* back panel */
+        M(new THREE.BoxGeometry(0.12, 0.4, 0.53), base, -0.305, 2.1, 0);        /* left side */
+        M(new THREE.BoxGeometry(0.12, 0.4, 0.53), base,  0.305, 2.1, 0);        /* right side */
+        M(new THREE.BoxGeometry(0.19, 0.14, 0.09), base, -0.22, 2.2, 0.3);       /* fringe */
+        M(new THREE.BoxGeometry(0.19, 0.16, 0.09), base, 0, 2.19, 0.3);
+        M(new THREE.BoxGeometry(0.19, 0.14, 0.09), base, 0.22, 2.2, 0.3);
         M(new THREE.BoxGeometry(0.6, 0.1, 0.06), dark, 0, 2.12, -0.37);         /* strip on the back */
         M(new THREE.BoxGeometry(0.6, 0.1, 0.06), dark, 0, 1.92, -0.37);
       } else if (id === "spiky"){
@@ -40783,8 +41086,9 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
     function getAnim(grp){
       var ud = grp.userData;
       if (!ud.anim) ud.anim = { phase:0, t:0, emote:null, emoteT:0,
-        armLX:0, armLZ:0.06, armRX:0, armRZ:-0.06, legLX:0, legLZ:0, legRX:0, legRZ:0,
+        armLX:0, armLZ:-0.05, armRX:0, armRZ:0.05, legLX:0, legLZ:0, legRX:0, legRZ:0,
         bob:0, lean:0, tilt:0, spinYaw:0, headTilt:0, headYaw:0, lie:0, headPitch:0, headDip:0,
+        elbowL:0, elbowR:0, kneeL:0, kneeR:0, wristL:0, wristR:0, ankleL:0, ankleR:0, waistX:0, waistY:0, /* V1.18 R15 channels (stay 0 in R6) */
         idleVar:null, idleVarT:0, idleVarDur:0, idleNext:3.5, zzz:null,
         blinkNext: 2 + Math.random() * 4, blinkT: 0, prevState: null, transT: 0, limpT: 0 }; /* .82 W3: timed limp (set by limpAvatar) — counts down in updateAvatarAnim */
       return ud.anim;
@@ -41303,7 +41607,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       else if (state === "run") a.phase += dt * G49.stepRate * 1.55 * (P52.stepMul || 1);
       else if (state === "climb" || state === "swim") a.phase += dt * 6 * (P52.stepMul || 1);
       /* --- target pose --- */
-      var T = { armLX:0, armLZ:0.06, armRX:0, armRZ:-0.06, legLX:0, legLZ:0, legRX:0, legRZ:0, bob:0, lean:0, tilt:0, spinYaw:0, headTilt:0, headYaw:0, lie:0, headPitch:0, headDip:0 };
+      var T = { armLX:0, armLZ:-0.05, armRX:0, armRZ:0.05, legLX:0, legLZ:0, legRX:0, legRZ:0, bob:0, lean:0, tilt:0, spinYaw:0, headTilt:0, headYaw:0, lie:0, headPitch:0, headDip:0, elbowL:0, elbowR:0, kneeL:0, kneeR:0, wristL:0, wristR:0, ankleL:0, ankleR:0, waistX:0, waistY:0 }; /* V1.18: arms hang at a slight OUTWARD angle (left z-, right z+); R15 channels ride along */
       var ph = a.phase, t = a.t;
       if (state === "dead"){
         /* .37: collapse — flat on the ground, arms splayed; the fade in
@@ -41322,9 +41626,11 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         T.bob = Math.abs(Math.sin(t * 2.3)) * 0.06; T.tilt = ltm * 0.12; T.headTilt = lfl * 0.15;
       } else if (state === "idle"){
         var br = Math.sin(t*1.9);
-        T.armLX = br*0.09; T.armRX = -br*0.09;
-        T.armLZ = 0.07 + br*0.015; T.armRZ = -0.07 + br*0.015;
-        T.bob = br*0.022; T.tilt = Math.sin(t*0.9)*0.018; T.headTilt = Math.sin(t*0.7)*0.04;
+        /* V1.18 classic idle: near-static, a gentle bob, block arms hanging
+           with a slight outward angle (packs still reshape it below) */
+        T.armLX = br*0.05; T.armRX = -br*0.05;
+        T.armLZ = -0.06 - br*0.01; T.armRZ = 0.06 - br*0.01;
+        T.bob = br*0.016; T.tilt = Math.sin(t*0.9)*0.012; T.headTilt = Math.sin(t*0.7)*0.03;
         /* Idle variations: every so often, a subtle Look Around or a big
            Stretch, so standing still doesn't feel frozen. They only run
            in the idle state, so they never fight an emote or a walk. */
@@ -41345,7 +41651,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         } else if (a.idleVar === "stretch"){
           var se = Math.sin(Math.PI * Math.min(1, a.idleVarT / a.idleVarDur)); /* smooth up, hold, down */
           T.armLX = -2.65 * se; T.armRX = -2.65 * se;
-          T.armLZ = 0.07 + 0.3 * se; T.armRZ = -0.07 - 0.3 * se;
+          T.armLZ = -0.06 - 0.3 * se; T.armRZ = 0.06 + 0.3 * se;
           T.lean = -0.09 * se; T.bob += 0.035 * se;
         }
         /* .52: the pack's idle — every pack breathes / stands differently,
@@ -41353,9 +41659,9 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         T.bob = T.bob * (P52.idleBob || 1) + (P52.idleBobAdd || 0);
         T.armLX *= (P52.idleArm || 1); T.armRX *= (P52.idleArm || 1);
         T.lean += (P52.idleLean || 0);
-        if (P52.idleArmF){ T.armLX = -P52.idleArmF; T.armRX = -P52.idleArmF; T.armLZ = 0.12; T.armRZ = -0.12; }
+        if (P52.idleArmF){ T.armLX = -P52.idleArmF; T.armRX = -P52.idleArmF; T.armLZ = -0.12; T.armRZ = 0.12; }
         T.tilt += Math.sin(t * 1.9) * (P52.idleSway || 0); /* slow side rock at rest — Bubbly sways, Robot stands dead still */
-        T.armLZ += (P52.idleArmZ || 0); T.armRZ -= (P52.idleArmZ || 0); /* arms held out at rest — Stylish, hand-on-hip */
+        T.armLZ -= (P52.idleArmZ || 0); T.armRZ += (P52.idleArmZ || 0); /* arms held out at rest — Stylish, hand-on-hip */
         T.headTilt += (P52.idleHead || 0); /* head carried at an angle at rest — Zombie lolls, Stylish looks down its nose */
         if (P52.idleTick) T.headYaw = Math.round(Math.sin(t * 1.4) * 2) / 2 * 0.4; /* robot: the head ticks in steps */
         /* .54: PERSISTENT crouch — a crouch gait (Sneaky) crouches whenever
@@ -41375,7 +41681,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
           var bend54 = Math.acos(Math.max(-1, Math.min(1, 1 + drop54 / (ud.legLen || 0.8)))) * 0.5;
           T.legLX += bend54; T.legRX += bend54;
           T.armLX -= G49.armBase * 0.5; T.armRX -= G49.armBase * 0.5;
-          T.armLZ += G49.armZ * 0.5; T.armRZ -= G49.armZ * 0.5;
+          T.armLZ -= G49.armZ * 0.5; T.armRZ += G49.armZ * 0.5;
         }
       } else if (state === "walk" || state === "run"){
         /* .49: ONE gait engine for walk and run, driven entirely by the
@@ -41414,7 +41720,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
           var sa49 = G49.armRate ? Math.sin(ph * G49.armRate) : s49;
           T.armLX = -sa49 * as49 - ab49; T.armRX = sa49 * as49 - ab49;
         }
-        T.armLZ = az49; T.armRZ = -az49;
+        T.armLZ = -az49; T.armRZ = az49; /* V1.18: outward, so flush block arms clear the torso as they scissor */
         if (G49.hover) T.bob = bb49 + Math.sin(ph) * G49.bob * (run49 ? 1.5 : 1);
         else if (G49.slide) T.bob = bb49 + Math.sin(ph * 0.5) * G49.bob;
         else if (G49.bobDip) T.bob = bb49 - Math.abs(Math.cos(ph)) * G49.bob * (run49 ? 1.5 : 1);
@@ -41425,9 +41731,9 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
           var hopF49 = cyc49 > Math.PI ? Math.sin(cyc49 - Math.PI) : 0;
           T.bob += hopF49 * G49.hop * (run49 ? 1.4 : 1);
           T.legLX -= hopF49 * 0.3; T.legRX -= hopF49 * 0.3;
-          T.armLZ += hopF49 * 0.2; T.armRZ -= hopF49 * 0.2;
+          T.armLZ -= hopF49 * 0.2; T.armRZ += hopF49 * 0.2;
         }
-        T.lean = G49.lean + (run49 ? G49.lean * 0.4 + 0.13 : 0) + lean55; /* .55: the walk/run-only lean deepening (see P1) — walk leans 0.66 vs idle 0.48, so the crouch reads while moving */
+        T.lean = G49.lean + (run49 ? G49.lean * 0.4 + 0.07 : 0) + lean55; /* V1.18: a classic run lean (~10 degrees on Default), not a hunch */ /* .55: the walk/run-only lean deepening (see P1) — walk leans 0.66 vs idle 0.48, so the crouch reads while moving */
         T.tilt = Math.sin(ph * (G49.swayRate || 1)) * G49.sway;
         T.headTilt = G49.head + (G49.headSway ? s49 * G49.headSway : 0);
         /* .52: the pack reshapes the gait — every pack walks (and runs)
@@ -41446,9 +41752,9 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         if (P52.armsForward){
           var fw52 = Math.sin(ph * 0.5);
           T.armLX = -1.48 + fw52 * 0.08; T.armRX = -1.48 - fw52 * 0.08;
-          T.armLZ = 0.12; T.armRZ = -0.12;
+          T.armLZ = -0.12; T.armRZ = 0.12;
         }
-        if (P52.armsLocked){ T.armLX = 0; T.armRX = 0; T.armLZ = 0.02; T.armRZ = -0.02; }
+        if (P52.armsLocked){ T.armLX = 0; T.armRX = 0; T.armLZ = -0.02; T.armRZ = 0.02; }
         /* .53: knees forward on a crouch gait (Sneaky). The .52 gait only
            dropped the whole group (bobBase -0.24), so the feet sank ~0.25
            under the floor and the measured height never changed — a
@@ -41493,45 +41799,69 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
           T.legLZ = -0.18; T.legRZ = 0.18;
         }
       } else if (state === "jump"){
-        T.legLX = 0.6; T.legRX = -0.3; T.legLZ = 0.05; T.legRZ = -0.05;
-        T.armLX = -2.55; T.armRX = -2.55; T.armLZ = 0.35; T.armRZ = -0.35;
-        T.lean = -0.06;
+        /* V1.18: a beat of crouch anticipation as the jump starts (the
+           state-change blend window), then arms thrown up and out with the
+           legs split — the classic blocky jump. R6 stays rigid; R15 tucks
+           its knees and elbows in the R15 pass below. */
+        if (a.transT > 0.18 && !P52.jumpArms){
+          T.legLX = 0.35; T.legRX = 0.2; T.armLX = 0.55; T.armRX = 0.55;
+          T.armLZ = -0.12; T.armRZ = 0.12; T.lean = 0.2; T.bob = -0.07;
+        } else {
+          T.legLX = 0.55; T.legRX = -0.35; T.legLZ = -0.06; T.legRZ = 0.06;
+          T.armLX = -2.7; T.armRX = -2.7; T.armLZ = -0.38; T.armRZ = 0.38;
+          T.lean = -0.05;
+        }
         /* .52: the pack's jump — arms/legs per pack (Robot jumps stiff,
            Cartoony throws its arms wide, Ninja tucks). */
         if (P52.jumpArms != null){ T.armLX = -P52.jumpArms; T.armRX = -P52.jumpArms; }
         if (P52.jumpLegs != null){ T.legLX = P52.jumpLegs; T.legRX = -P52.jumpLegs; }
         T.lean += (P52.leanAdd || 0) * 0.5;
       } else if (state === "fall"){
-        T.legLX = 0.38; T.legRX = -0.38; T.legLZ = 0.2; T.legRZ = -0.2;
-        T.armLX = -0.7; T.armRX = -0.7; T.armLZ = 1.05; T.armRZ = -1.05;
-        T.lean = 0.05;
+        /* V1.18: arms out and up with a slight flap, legs split */
+        var flap118 = Math.sin(t * 10) * 0.14;
+        T.legLX = 0.4; T.legRX = -0.4; T.legLZ = -0.16; T.legRZ = 0.16;
+        T.armLX = -0.55; T.armRX = -0.55;
+        T.armLZ = -1.05 - flap118; T.armRZ = 1.05 + flap118;
+        T.lean = 0.06;
         if (P52.fallArms != null){ T.armLX = -P52.fallArms; T.armRX = -P52.fallArms; }
         if (P52.fallLegs != null){ T.legLX = P52.fallLegs; T.legRX = -P52.fallLegs; }
         T.lean += (P52.leanAdd || 0) * 0.5;
       } else if (state === "climb"){
         /* .52: climbing — arms reach up one at a time, knees drive up,
-           body close to the wall. The pack scales the reach and the rate. */
+           body close to the wall. The pack scales the reach and the rate.
+           V1.18: alternating overhead reaches with a body sway. */
         var cl52 = Math.sin(ph);
-        T.armLX = -2.6 + Math.max(0, cl52) * 0.9 * (P52.armMul || 1);
-        T.armRX = -2.6 + Math.max(0, -cl52) * 0.9 * (P52.armMul || 1);
-        T.armLZ = 0.25; T.armRZ = -0.25;
-        T.legLX = 0.55 + Math.max(0, -cl52) * 0.6 * (P52.legMul || 1);
-        T.legRX = 0.55 + Math.max(0, cl52) * 0.6 * (P52.legMul || 1);
-        T.lean = 0.14 + (P52.leanAdd || 0) * 0.5;
+        T.armLX = -2.85 + Math.max(0, cl52) * 1.0 * (P52.armMul || 1);
+        T.armRX = -2.85 + Math.max(0, -cl52) * 1.0 * (P52.armMul || 1);
+        T.armLZ = -0.22; T.armRZ = 0.22;
+        T.legLX = -0.35 - Math.max(0, -cl52) * 0.65 * (P52.legMul || 1);
+        T.legRX = -0.35 - Math.max(0, cl52) * 0.65 * (P52.legMul || 1);
+        T.lean = 0.12 + (P52.leanAdd || 0) * 0.5;
+        T.tilt = cl52 * 0.06;
         T.bob = Math.abs(Math.cos(ph)) * 0.03 * (P52.bobMul || 1) + (P52.bobAdd || 0);
-        T.headTilt = -0.12;
+        T.headTilt = -0.1;
       } else if (state === "swim"){
-        /* .52: swimming — big alternating paddle strokes and a flutter
-           kick, body leaning forward. The pack scales the strokes. */
+        /* V1.18: moving = a near-horizontal front crawl (big alternating
+           strokes, flutter kick); still = treading water upright with
+           sculling arms. The pack scales the strokes. */
         var sw52 = Math.sin(ph);
-        T.armLX = -1.3 + sw52 * 0.95 * (P52.armMul || 1);
-        T.armRX = -1.3 - sw52 * 0.95 * (P52.armMul || 1);
-        T.armLZ = 0.5; T.armRZ = -0.5;
-        T.legLX = sw52 * 0.45 * (P52.legMul || 1);
-        T.legRX = -sw52 * 0.45 * (P52.legMul || 1);
-        T.lean = 0.38 + (P52.leanAdd || 0) * 0.5;
-        T.bob = Math.sin(ph * 0.5) * 0.07 * (P52.bobMul || 1) + (P52.bobAdd || 0);
-        T.headTilt = -0.18;
+        if (ctx.moving){
+          T.lie = -0.42; /* pitch the whole body toward horizontal, face down-forward */
+          T.armLX = -2.2 + sw52 * 1.5 * (P52.armMul || 1);
+          T.armRX = -2.2 - sw52 * 1.5 * (P52.armMul || 1);
+          T.armLZ = -0.3; T.armRZ = 0.3;
+          T.legLX = sw52 * 0.4 * (P52.legMul || 1);
+          T.legRX = -sw52 * 0.4 * (P52.legMul || 1);
+          T.bob = 0.35 + Math.sin(ph * 0.5) * 0.05 * (P52.bobMul || 1);
+          T.headTilt = Math.sin(ph) * 0.1;
+        } else {
+          T.armLX = -0.7 + sw52 * 0.25; T.armRX = -0.7 - sw52 * 0.25;
+          T.armLZ = -0.85 - Math.cos(ph) * 0.15; T.armRZ = 0.85 + Math.cos(ph) * 0.15;
+          T.legLX = sw52 * 0.35; T.legRX = -sw52 * 0.35;
+          T.legLZ = -0.15; T.legRZ = 0.15;
+          T.bob = Math.sin(ph * 0.5) * 0.06 * (P52.bobMul || 1) + (P52.bobAdd || 0);
+          T.lean = 0.08;
+        }
       } else if (state === "wave"){
         var w = Math.sin(a.emoteT*11);
         T.armRX = -2.85; T.armRZ = -0.25 + w*0.5;
@@ -41581,7 +41911,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       } else if (state === "sit"){
         /* sits down on the ground, legs straight out front */
         T.legLX = -1.5; T.legRX = -1.5; T.legLZ = 0.04; T.legRZ = -0.04;
-        T.bob = -0.82;
+        T.bob = -0.90; /* V1.18: hips are .96 up now */
         T.armLX = -0.55 + Math.sin(t * 1.9) * 0.05; T.armRX = -0.55 - Math.sin(t * 1.9) * 0.05;
         T.armLZ = 0.12; T.armRZ = -0.12;
         T.lean = 0.06; T.headTilt = Math.sin(t * 0.8) * 0.05;
@@ -41723,10 +42053,102 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         T.armLX = -3.0; T.armLZ = 0.22; T.armRX = -3.0; T.armRZ = -0.22;
         T.bob += 0.04; T.headTilt = -0.12;
       }
+      /* V1.18 run: a brief airborne lift at the top of each stride */
+      if (state === "run" && !G49.crouch && !G49.hover)
+        T.bob += Math.pow(Math.abs(Math.cos(ph)), 3) * 0.055 * (P52.bobMul || 1);
+      /* V1.18 R15 joints: elbow / knee / wrist / ankle / waist channels,
+         procedural from the gait phase and the state, eased with everything
+         else so nothing snaps. R6 never enters here — six rigid blocks,
+         stiff classic scissor. Sign conventions match the limb pivots:
+         elbows bend forward (x-), knees bend back (x+). */
+      if (ud.rig118 === "r15"){
+        var stiff118 = !!(G49.armsLocked || P52.armsLocked);
+        if (state === "walk" || state === "run"){
+          var run118 = state === "run";
+          var swL118 = Math.max(0, -Math.cos(ph)), swR118 = Math.max(0, Math.cos(ph)); /* swing-through per leg */
+          var kAmp118 = stiff118 ? 0.1 : (run118 ? 0.9 : 0.5) + (G49.kneeBend || 0) * 0.5;
+          T.kneeL = 0.06 + Math.pow(swL118, 1.2) * kAmp118;
+          T.kneeR = 0.06 + Math.pow(swR118, 1.2) * kAmp118;
+          if (G49.crouch){ T.kneeL += 0.35; T.kneeR += 0.35; }
+          if (stiff118){ T.elbowL = 0; T.elbowR = 0; }
+          else if (G49.armsForward || P52.armsForward){ T.elbowL = -0.15; T.elbowR = -0.15; }
+          else if (run118){ /* elbows held bent, pumping */
+            T.elbowL = -(0.82 + Math.max(0, Math.sin(ph)) * 0.28);
+            T.elbowR = -(0.82 + Math.max(0, -Math.sin(ph)) * 0.28);
+          } else {
+            T.elbowL = -(0.16 + Math.max(0, Math.sin(ph)) * 0.3);
+            T.elbowR = -(0.16 + Math.max(0, -Math.sin(ph)) * 0.3);
+          }
+          T.waistY = Math.sin(ph) * (run118 ? 0.1 : 0.07) * (stiff118 ? 0.3 : 1);
+          T.waistX = T.lean * 0.3;
+        } else if (state === "idle"){
+          T.elbowL = -0.14; T.elbowR = -0.14; T.kneeL = 0.03; T.kneeR = 0.03;
+          if (G49.crouch){ T.kneeL = 0.4; T.kneeR = 0.4; T.elbowL = -0.4; T.elbowR = -0.4; }
+          if (stiff118){ T.elbowL = 0; T.elbowR = 0; T.kneeL = 0; T.kneeR = 0; }
+          T.waistX = T.lean * 0.3;
+        } else if (state === "jump"){
+          T.elbowL = -0.3; T.elbowR = -0.3; T.kneeL = 0.75; T.kneeR = 0.4; T.waistX = T.lean * 0.3;
+        } else if (state === "fall"){
+          T.elbowL = -0.25 - Math.sin(t * 10) * 0.12; T.elbowR = T.elbowL;
+          T.kneeL = 0.45; T.kneeR = 0.6;
+        } else if (state === "climb"){
+          var cl118 = Math.sin(ph);
+          T.elbowL = -(0.25 + Math.max(0, cl118) * 0.85);
+          T.elbowR = -(0.25 + Math.max(0, -cl118) * 0.85);
+          T.kneeL = 0.35 + Math.max(0, -cl118) * 0.8;
+          T.kneeR = 0.35 + Math.max(0, cl118) * 0.8;
+          T.waistY = cl118 * 0.08;
+        } else if (state === "swim"){
+          var sw118 = Math.sin(ph);
+          if (ctx.moving){
+            T.elbowL = -(0.3 + Math.max(0, sw118) * 0.7);
+            T.elbowR = -(0.3 + Math.max(0, -sw118) * 0.7);
+            T.kneeL = 0.15 + Math.max(0, -sw118) * 0.35;
+            T.kneeR = 0.15 + Math.max(0, sw118) * 0.35;
+            T.waistY = sw118 * 0.07;
+          } else {
+            T.elbowL = -0.5; T.elbowR = -0.5;
+            T.kneeL = 0.3 + Math.max(0, sw118) * 0.4;
+            T.kneeR = 0.3 + Math.max(0, -sw118) * 0.4;
+          }
+        } else if (state === "sit" || state === "sleep" || state === "dead"){
+          T.elbowL = -0.2; T.elbowR = -0.2; T.kneeL = 0.05; T.kneeR = 0.05;
+        } else {
+          /* emotes + one-shots: joints follow how far the pose throws the
+             limbs, so every existing emote gains elbows and knees */
+          T.elbowL = -Math.min(0.85, 0.1 + Math.abs(T.armLX) * 0.24);
+          T.elbowR = -Math.min(0.85, 0.1 + Math.abs(T.armRX) * 0.24);
+          T.kneeL = Math.min(0.9, Math.abs(T.legLX) * 0.55 + Math.max(0, T.bob) * 0.4);
+          T.kneeR = Math.min(0.9, Math.abs(T.legRX) * 0.55 + Math.max(0, T.bob) * 0.4);
+          T.waistX = T.lean * 0.35;
+          T.waistY = (T.armLX - T.armRX) * 0.05;
+        }
+        if (ctx.carry){ T.elbowL = -0.15; T.elbowR = -0.15; } /* arms straight up under the prize */
+        T.wristL = T.elbowL * 0.25; T.wristR = T.elbowR * 0.25;
+        T.ankleL = -T.kneeL * 0.38; T.ankleR = -T.kneeR * 0.38; /* feet stay flatter than the shins */
+      }
+      /* V1.18 fix — Avatar stage default: a genuinely calm idle. This is
+         stage-only (ctx.calmIdle118) and only while no Walk/Run/Jump, pose
+         or emote preview is active, so in-game idle variations, packs,
+         crouch gaits and every preview keep their existing motion. Feet
+         stay planted (no bob or leg swing), arms hang with only a faint
+         breathing sway, and the head stays front-facing. */
+      if (ctx.calmIdle118 && state === "idle"){
+        a.idleVar = null; a.idleVarT = 0;
+        var br118 = Math.sin(t * 1.9);
+        T.armLX = br118 * 0.025; T.armRX = -br118 * 0.025;
+        T.armLZ = -0.06; T.armRZ = 0.06;
+        T.legLX = 0; T.legLZ = 0; T.legRX = 0; T.legRZ = 0;
+        T.bob = 0; T.lean = 0; T.tilt = 0; T.spinYaw = 0;
+        T.headTilt = 0; T.headYaw = 0; T.lie = 0; T.headPitch = 0; T.headDip = 0;
+        T.elbowL = T.elbowR = ud.rig118 === "r15" ? -0.08 : 0;
+        T.kneeL = 0; T.kneeR = 0; T.wristL = T.elbowL * 0.25; T.wristR = T.elbowR * 0.25;
+        T.ankleL = 0; T.ankleR = 0; T.waistX = 0; T.waistY = 0;
+      }
       /* --- ease current pose toward target (smooth, no snapping) --- */
       var k = 1 - Math.exp(-dt * (a.transT > 0 ? 6 : (a.emote || !ctx.grounded ? 14 : 11)));
       var kBob = 1 - Math.exp(-dt * (a.transT > 0 ? 8 : 16));
-      ["armLX","armLZ","armRX","armRZ","legLX","legLZ","legRX","legRZ","lean","tilt","headTilt","headYaw","lie","headPitch","headDip"].forEach(function(key){
+      ["armLX","armLZ","armRX","armRZ","legLX","legLZ","legRX","legRZ","lean","tilt","headTilt","headYaw","lie","headPitch","headDip","elbowL","elbowR","kneeL","kneeR","wristL","wristR","ankleL","ankleR","waistX","waistY"].forEach(function(key){
         a[key] += (T[key] - a[key]) * k;
       });
       a.bob += (T.bob - a.bob) * kBob;
@@ -41739,7 +42161,9 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
          Skipped automatically when there is no face plane (headless,
          Korblox skull). The squash is about the plane centre, so the eyes
          close while the mouth barely moves. */
-      if (ud.faceMesh){
+      if (ctx.calmIdle118 && state === "idle" && ud.faceMesh){
+        ud.faceMesh.scale.y = 1; a.blinkT = 0; /* V1.18 fix: eyes stay readable on the calm stage */
+      } else if (ud.faceMesh){
         if (a.blinkNext == null) a.blinkNext = 2 + Math.random() * 4;
         if (a.blinkT > 0){
           a.blinkT -= dt;
@@ -41756,6 +42180,16 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       if (ud.legL){ ud.legL.rotation.x = a.legLX; ud.legL.rotation.z = a.legLZ; }
       if (ud.legR){ ud.legR.rotation.x = a.legRX; ud.legR.rotation.z = a.legRZ; }
       if (ud.torso){ ud.torso.rotation.x = a.lean; ud.torso.rotation.z = a.tilt; }
+      /* V1.18 R15 segments (all null in R6, so R6 stays rigid) */
+      if (ud.elbowL) ud.elbowL.rotation.x = a.elbowL || 0;
+      if (ud.elbowR) ud.elbowR.rotation.x = a.elbowR || 0;
+      if (ud.wristL) ud.wristL.rotation.x = a.wristL || 0;
+      if (ud.wristR) ud.wristR.rotation.x = a.wristR || 0;
+      if (ud.kneeL) ud.kneeL.rotation.x = a.kneeL || 0;
+      if (ud.kneeR) ud.kneeR.rotation.x = a.kneeR || 0;
+      if (ud.ankleL) ud.ankleL.rotation.x = a.ankleL || 0;
+      if (ud.ankleR) ud.ankleR.rotation.x = a.ankleR || 0;
+      if (ud.waist118){ ud.waist118.rotation.x = a.waistX || 0; ud.waist118.rotation.y = a.waistY || 0; }
       if (ud.head){ ud.head.rotation.z = a.headTilt; }
       if (ud.faceMesh){ ud.faceMesh.rotation.z = a.headTilt; }
       if (ud.headPivot) ud.headPivot.rotation.y = a.headYaw; /* Look Around: the whole head (hair + hat too) turns */
@@ -41783,7 +42217,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
           var gy79 = (a.groundY79 == null ? (ctx.baseY || 0) : a.groundY79);
           var sc79 = (grp.scale && grp.scale.x) || 1;
           sh79.position.y = (gy79 + 0.02 - grp.position.y) / sc79;
-          sh79.visible = a.lie < 0.3;
+          sh79.visible = Math.abs(a.lie) < 0.3; /* V1.18: also while swimming near-horizontal */
         }
       }
       /* .53: crouch gaits (Sneaky) shorten the legs by the same amount the
@@ -41804,7 +42238,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       if ((state === "walk" || state === "run") && G49.crouch){
         var drop53 = ((state === "run" && G49.bobBase < 0) ? G49.bobBase * 0.5 : G49.bobBase) + (P52.bobAdd || 0) + (deep55 || 0); /* .55: the legs shorten by the deepened walk/run drop too (see P1), so the feet stay planted under the deeper walk crouch */
         targetScale53 = Math.max(0.45, Math.min(1, 1 + drop53 / (ud.legLen || 0.8))); /* .56: legScale floor 0.5 -> 0.45 for the walk/run crouch only (see P1/P2) — the deeper drop needs it, and the feet stay planted at exactly the floor */
-      } else if (state === "idle" && G49.crouch){
+      } else if (state === "idle" && G49.crouch && !ctx.calmIdle118){ /* V1.18 fix: calm stage legs stay full length */
         /* .54: the idle crouch (C1) drops the group by the gait's bobBase
            plus the pack's idleBobAdd — the legs shorten by the same total
            so the feet stay planted, exactly as the walk/run branch does
@@ -41816,6 +42250,16 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       a.legScale += (targetScale53 - a.legScale) * (1 - Math.exp(-dt * 16));
       if (ud.legL) ud.legL.scale.y = a.legScale;
       if (ud.legR) ud.legR.scale.y = a.legScale;
+      /* V1.18: the boot/shoe anchor counter-scales the crouch shortening
+         (and rides back up by the drop), so boots stay planted at their
+         real shape instead of squashing flat with the legs */
+      [ud.legAttachL, ud.legAttachR].forEach(function(at118){
+        if (!at118) return;
+        if (at118.userData.baseY118 == null) at118.userData.baseY118 = at118.position.y;
+        var ls118 = a.legScale || 1;
+        at118.scale.y = 1 / ls118;
+        at118.position.y = at118.userData.baseY118 + (1 - ls118) * (ud.legLen || 0.96) / ls118;
+      });
       return state;
     }
 
@@ -41846,6 +42290,10 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       var rim79 = new THREE.DirectionalLight(0xdfe8ff, 0.35); rim79.position.set(-1.2, 6, -4.5); scene.add(rim79);
       var disc = new THREE.Mesh(new THREE.CylinderGeometry(1.7,1.85,0.28,36), new THREE.MeshLambertMaterial({ color:(isMain ? stageBg79().disc : "#eef1f6") }));
       disc.position.y = -0.14; scene.add(disc);
+      /* V1.18: soft contact shadow on the disc, under the feet baseline */
+      var sh118 = new THREE.Mesh(new THREE.CircleGeometry(1.05, 24),
+        new THREE.MeshBasicMaterial({ map: getBlobShadowTex79(), transparent: true, opacity: 0.3, depthWrite: false }));
+      sh118.rotation.x = -Math.PI / 2; sh118.position.y = 0.012; sh118.renderOrder = 1; scene.add(sh118);
       var av = buildAvatarMesh(look); av.position.y = 0; scene.add(av);
       av.userData.onStage79 = true; /* .79 W1-1: no blob shadow on the stage (it already has a disc); this also covers the static profile-circle snapshots, which are built through makeAvatarStage. */
       /* .79 W2-4: auto-fit framing — measure the whole avatar INCLUDING
@@ -41859,11 +42307,14 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       if (isMain && typeof STAGE_FIT79 !== "undefined"){
         try {
           var bb79 = new THREE.Box3().setFromObject(av);
-          var halfH79 = Math.max(bb79.max.y - 1.15, 1.15 - Math.min(0, bb79.min.y));
+          var halfH79 = Math.max(bb79.max.y - 1.2, 1.2 - Math.min(0, bb79.min.y));
           var halfW79 = Math.max(Math.abs(bb79.min.x), Math.abs(bb79.max.x));
-          var req79 = Math.max(halfH79, halfW79) * 1.12 / Math.tan(19 * Math.PI / 180);
-          STAGE_FIT79 = Math.min(8, Math.max(5.4, req79));
-        } catch(e){ STAGE_FIT79 = 5.4; }
+          /* V1.18: FOV 35 — a plain character stands ~80% of the preview
+             height on its feet baseline; tall hats / wide wings still pull
+             the camera back just enough to fit */
+          var req79 = Math.max(halfH79, halfW79) * 1.1 / Math.tan(17.5 * Math.PI / 180);
+          STAGE_FIT79 = Math.min(8, Math.max(4.8, req79));
+        } catch(e){ STAGE_FIT79 = 4.8; }
       }
       if (isMain){
         STAGE_AV = av;
@@ -41920,7 +42371,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         cvs78.addEventListener("pointerup", stageDragEnd78);
         cvs78.addEventListener("pointercancel", stageDragEnd78);
       }
-      var cam = new THREE.PerspectiveCamera(38, 1, 0.1, 100); cam.position.set(0, 2.0, isMain ? (typeof stageEffDist79 === "function" ? stageEffDist79() : 5.4) : 5.4); cam.lookAt(0,1.15,0);
+      var cam = new THREE.PerspectiveCamera(35, 1, 0.1, 100); cam.position.set(0, 1.85, isMain ? (typeof stageEffDist79 === "function" ? stageEffDist79() : 4.8) : 4.9); cam.lookAt(0,1.2,0); /* V1.18: classic character framing, discs included */
       if (isMain){ STAGE_CAM79 = cam; if (typeof applyStageZoom79 === "function") applyStageZoom79(); }
       if (!isMain){
         /* .42: list/profile circles are STATIC snapshots — one frame, then
@@ -41991,7 +42442,10 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
           }
         }
         updateAvatarAnim(av, dt, { moving: isMain ? (pose99 === "run" ? true : pose99 === "jump" ? false : STAGE_WALK) : false, sprint: pose99 === "run", grounded: grounded99, vy: jumpVy99,
-          baseYaw: STAGE_YAW78 + ((STAGE_SPIN78 || REDUCE_MOTION78) ? 0 : Math.sin(t*0.6)*0.55), baseY: jumpY99, inGame:false,
+          /* V1.18 fix: front-facing by default — yaw changes only when the
+             user drags the stage or turns on auto-rotate (both preserved). */
+          baseYaw: STAGE_YAW78, baseY: jumpY99, inGame:false,
+          calmIdle118: !!(isMain && pose99 === "idle" && !STAGE_WALK),
           /* .49: the main (Avatar page) stage previews the CURRENTLY
              selected walk style's real gait from GAITS49 — the same
              table the in-game avatar uses — read live from the profile
@@ -42698,7 +43152,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       /* bots — .55 W1: Blade Ball Solo Practice spawns NO bots at all. The old code built all four here, unconditionally, before initBladeBall ran — initBladeBall only gates B.entrants, so the four bot meshes stood in the practice world, the playLoop chat timer spoke through them, and the pause menu listed them, while every practice guard downstream (all of which check B.practice / entrants) saw nothing wrong. The mode is already picked on the game page (BLADE_SEL48) before Play is pressed, so it is known here. Classic/team modes spawn exactly as before. */
       var bots = (game.mode === "hush" || (game.mode === "bladeball" && typeof BLADE_SEL48 !== "undefined" && BLADE_SEL48.mode === "solo")) ? [] : BOT_DEFS.map(function(def, i){ /* .71 W2: HUSH spawns NO generic practice bots — its squad lives in P.hush71.squad (spawnSquad71). */
         var m = buildAvatarMesh(def); scene.add(m);
-        var label = labelSprite(def.name, "BOT"); label.position.y = 2.85; m.add(label);
+        var label = labelSprite(def.name, "BOT"); label.position.y = 3.05; m.add(label);
         var ang = i / BOT_DEFS.length * Math.PI * 2;
         var b = { def:def, mesh:m, x: spawnPoint.x + Math.cos(ang)*7, z: spawnPoint.z + Math.sin(ang)*7, y: spawnPoint.y,
                   tx:0, tz:0, wait: Math.random()*2, bubble:null, bubbleT:0, phase: Math.random()*7 };
@@ -43443,7 +43897,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       ["face", "hair", "hairColor", "hat", "shirt", "pants"].forEach(function(k){
         if (typeof char[k] === "string" && char[k]) look[k] = char[k];
       });
-      if (char.bodyType === "boy" || char.bodyType === "girl") look.bodyType = char.bodyType;
+      if (char.bodyType) look.bodyType = normBodyType118(char.bodyType); /* V1.18 */
       return look;
     }
     function engPlayerLook105(game){
@@ -43482,7 +43936,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         m.position.set(n.x, n.y, n.z);
         P.scene.add(m);
         var lab = labelSprite(n.name || "Character", "");
-        lab.position.y = 2.85; m.add(lab);
+        lab.position.y = 3.05; m.add(lab);
         P.engNpcs.push({ npc: n, mesh: m, greetT: 0 });
       });
       if (e.startMsg) chatSys("💬 " + e.startMsg);
@@ -44798,7 +45252,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       for (i = 0; i < RAGDOLL_DUMMY_DEFS82.length; i++){
         var def = RAGDOLL_DUMMY_DEFS82[i];
         var m82 = buildAvatarMesh(def); P.scene.add(m82);
-        var label82 = labelSprite(def.name, "DUMMY"); label82.position.y = 2.85; m82.add(label82);
+        var label82 = labelSprite(def.name, "DUMMY"); label82.position.y = 3.05; m82.add(label82);
         var pen = RAGDOLL_PEN_HOMES82[i];
         var d = { def:def, mesh:m82, x:pen[0], z:pen[1], y:(bots[0] && bots[0].y) || 1,
                   tx:pen[0], tz:pen[1], wait: Math.random() * 2, bubble:null, bubbleT:0, phase: Math.random() * 7 };
@@ -45615,7 +46069,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         var mesh;
         try { mesh = buildAvatarMesh(look); } catch(e){ return; }
         var label = labelSprite(d.username || "player", isOwnerUid(puid) ? "✓ OWNER" : null);
-        label.position.y = 2.85; mesh.add(label);
+        label.position.y = 3.05; mesh.add(label);
         mesh.position.set(+d.x || 0, +d.y || 0, +d.z || 0);
         P.scene.add(mesh);
         rec = MP.players[puid] = { mesh: mesh, name: d.username || "player",
@@ -47502,7 +47956,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       };
       P.arenaSpawns = [ {x:0,z:24}, {x:-22,z:22}, {x:22,z:-22}, {x:-24,z:0}, {x:24,z:0}, {x:0,z:-24} ];
       P.gunMesh = makeBlaster(gunColor);
-      P.gunMesh.position.set(-0.74, 1.02, 0.32);
+      P.gunMesh.position.set(-0.73, 1.05, 0.3);
       avatar.add(P.gunMesh);
       initArenaTargets52(scene); /* .52: four shootable target boards (50 HP, respawn in 5s) */
       /* first-person viewmodel gun, parented to the camera */
@@ -47514,8 +47968,8 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       P.cam.add(P.fpGun);
       bots.forEach(function(b){
         b.hp = 100; b.score = 0; b.dead = false; b.deadT = 0; b.shootCd = 1.2 + Math.random() * 2;
-        var gun = makeBlaster("#23252b"); gun.position.set(-0.74, 1.02, 0.32); b.mesh.add(gun);
-        b.bar = makeHealthBar(); b.bar.position.y = 3.32; b.mesh.add(b.bar);
+        var gun = makeBlaster("#23252b"); gun.position.set(-0.73, 1.05, 0.3); b.mesh.add(gun);
+        b.bar = makeHealthBar(); b.bar.position.y = 2.72; b.mesh.add(b.bar);
         updateHealthBar(b);
         pickBotTarget(b, { x:0, z:0 }); /* wander the arena, not the spawn corner */
       });
@@ -47858,20 +48312,20 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       P.gunMesh = null;
       P.bots.forEach(function(b){ if (b.weaponMesh){ b.mesh.remove(b.weaponMesh); b.weaponMesh = null; } });
       if (!M.dead && M.role === "murderer"){
-        var k = makeKnife(); k.position.set(-0.74, 1.02, 0.32); k.rotation.x = -0.5;
+        var k = makeKnife(); k.position.set(-0.73, 1.05, 0.3); k.rotation.x = -0.5;
         P.playerMesh.add(k); P.mmWeaponMesh = k;
       } else if (!M.dead && M.role === "sheriff"){
-        var g = makeBlaster("#2f6fd6"); g.position.set(-0.74, 1.02, 0.32);
+        var g = makeBlaster("#2f6fd6"); g.position.set(-0.73, 1.05, 0.3);
         P.playerMesh.add(g); P.mmWeaponMesh = g; P.gunMesh = g;
       }
       P.bots.forEach(function(b){
         if (b.dead) return;
         if (b.mmRole === "murderer"){
-          var bk = makeKnife(); bk.position.set(-0.74, 1.02, 0.32); bk.rotation.x = -0.5;
+          var bk = makeKnife(); bk.position.set(-0.73, 1.05, 0.3); bk.rotation.x = -0.5;
           bk.visible = !!M.murdererRevealed; /* the knife only shows once the murderer has struck */
           b.mesh.add(bk); b.weaponMesh = bk;
         } else if (b.mmRole === "sheriff"){
-          var bg = makeBlaster("#2f6fd6"); bg.position.set(-0.74, 1.02, 0.32);
+          var bg = makeBlaster("#2f6fd6"); bg.position.set(-0.73, 1.05, 0.3);
           b.mesh.add(bg); b.weaponMesh = bg;
         }
       });
@@ -50881,9 +51335,9 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         if (o.isMesh) o.material = new THREE.MeshLambertMaterial({ color: 0x14151d });
       });
       var eyeMat = new THREE.MeshBasicMaterial({ color: 0xff2b2b });
-      [-0.21, 0.21].forEach(function(ex){
-        var eye = new THREE.Mesh(new THREE.SphereGeometry(0.075, 8, 8), eyeMat);
-        eye.position.set(ex, 2.58, 0.42);
+      [-0.11, 0.11].forEach(function(ex){
+        var eye = new THREE.Mesh(new THREE.SphereGeometry(0.07, 8, 8), eyeMat);
+        eye.position.set(ex, 2.22, 0.29); /* V1.18: on the cylinder head front */
         monsterMesh.add(eye);
       });
       var mg = new THREE.PointLight(0xe5484d, 0.7, 8);
@@ -51132,7 +51586,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       bots.forEach(function(b, i){
         b.ndHp = 100; b.dead = false; b.ndTx = b.x; b.ndTz = b.z; b.ndSkill = 0.75 + Math.random() * 0.45;
         b.sideT = 0; b.sideDir = 1; b.stuck = 0; b.wait = Math.random();
-        var bar = makeHealthBar(); bar.position.y = 3.32; b.mesh.add(bar); b.bar = bar; updateHealthBar(b);
+        var bar = makeHealthBar(); bar.position.y = 2.72; b.mesh.add(bar); b.bar = bar; updateHealthBar(b);
       });
       ndSetupRound(true);
       renderNDBoard(); updateNDHud();
@@ -51751,17 +52205,17 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       var suitTorsoY = (ud.torso && ud.torso.position) ? ud.torso.position.y : 1.22;
       var suitHeadY = (ud.headPivot && ud.headPivot.position) ? ud.headPivot.position.y : 1.96;
       var suitHeadS = (ud.headPivot && ud.headPivot.scale) ? ud.headPivot.scale.x : 1;
-      g.cape = B(0.95, 1.3, 0.1, "#e5484d", 0, suitTorsoY - 0.1, -0.37);
-      g.mask = B(0.7, 0.22, 0.68, "#23252b", 0, suitHeadY + 0.06, 0);
+      g.cape = B(0.95, 1.3, 0.1, "#e5484d", 0, suitTorsoY - 0.1, -0.31);
+      g.mask = B(0.62, 0.2, 0.62, "#23252b", 0, suitHeadY + 0.05, 0); /* V1.18: around the cylinder head */
       g.mask.scale.set(suitHeadS, 1, suitHeadS);
-      g.emblem = B(0.42, 0.42, 0.06, "#f5b301", 0, suitTorsoY + 0.08, 0.32, 0x7a5a00);
+      g.emblem = B(0.42, 0.42, 0.06, "#f5b301", 0, suitTorsoY + 0.08, 0.27, 0x7a5a00);
       function boot(leg){
         var m = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.3, 0.56), new THREE.MeshLambertMaterial({ color:"#e5484d" }));
         m.position.set(0, -(ud.legLen || 0.8) + 0.15, 0.03); m.visible = false;
         if (leg) leg.add(m); else avatar.add(m);
         return m;
       }
-      g.bootL = boot(ud.legL); g.bootR = boot(ud.legR);
+      g.bootL = boot(ud.legAttachL || ud.legL); g.bootR = boot(ud.legAttachR || ud.legR); /* V1.18: bends with the knee */
       return g;
     }
     function initTycoon(scene, avatar, bots){
@@ -52265,7 +52719,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         if (bi2 <= bots.length){ eng = bots[bi2-1]; mesh = eng.mesh; }
         else {
           mesh = buildAvatarMesh(def); scene.add(mesh);
-          var lab = labelSprite(def.name, "BOT"); lab.position.y = 2.85; mesh.add(lab);
+          var lab = labelSprite(def.name, "BOT"); lab.position.y = 3.05; mesh.add(lab);
         }
         var L = layout[bi2];
         var o = { def: def, mesh: mesh, eng: eng, base: bi2,
@@ -55569,10 +56023,10 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       if (id === "coffee"){ box(0, 0, 0, 0.42, 0.55, 0.42, "#ffffff"); box(0, 0.32, 0, 0.46, 0.12, 0.46, def.color); }
       else if (id === "phone"){ box(0, 0, 0, 0.4, 0.75, 0.1, def.color); box(0, 0, 0.07, 0.32, 0.62, 0.04, "#39c2e8"); }
       else if (id === "book"){ box(0, 0, 0, 0.65, 0.85, 0.16, def.color); box(0, 0, 0.1, 0.55, 0.72, 0.05, "#ffffff"); }
-      else if (id === "bookbag"){ box(0, 0, -0.15, 0.95, 1.25, 0.55, def.color); box(0, 0.25, -0.48, 0.65, 0.6, 0.14, "#f5b301"); g.position.set(0, 1.55, -0.55); }
+      else if (id === "bookbag"){ box(0, 0, -0.15, 0.95, 1.25, 0.55, def.color); box(0, 0.25, -0.48, 0.65, 0.6, 0.14, "#f5b301"); g.position.set(0, 1.5, -0.48); }
       else if (id === "pizza"){ box(0, 0, 0, 0.7, 0.12, 0.9, def.color); box(0, 0.1, 0.1, 0.2, 0.08, 0.2, "#c0392b"); box(0.15, 0.1, -0.2, 0.2, 0.08, 0.2, "#c0392b"); }
       else if (id === "teddy"){ box(0, 0, 0, 0.7, 0.85, 0.5, def.color); box(0, 0.7, 0, 0.6, 0.55, 0.5, def.color); box(-0.32, 1.05, 0, 0.24, 0.24, 0.2, def.color); box(0.32, 1.05, 0, 0.24, 0.24, 0.2, def.color); }
-      if (id !== "bookbag") g.position.set(0.95, 1.15, 0.35);
+      if (id !== "bookbag") g.position.set(0.88, 1.12, 0.35); /* V1.18: at the block hand */
       if (P.playerMesh) P.playerMesh.add(g);
       BH.propMesh = g;
       BH.propUsed = true;
@@ -56624,18 +57078,25 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         '<rect x="' + (x + w - 21) + '" y="' + (y - h + 12) + '" width="13" height="13" fill="#ffe08a" stroke="#5b3a1e" stroke-width="2"/>';
     }
     function char117(x, y, s, shirt, pants, hat){
+      /* V1.18: classic blocky icon character — cylinder head, square torso,
+         flush block arms with shirt sleeves, legs touching, 1:2:2 */
       var u = s / 64;
       var g = '<g>' +
-        '<rect x="' + (x - 11 * u) + '" y="' + (y - 26 * u) + '" width="' + (9 * u) + '" height="' + (26 * u) + '" fill="' + pants + '"/>' +
-        '<rect x="' + (x + 2 * u) + '" y="' + (y - 26 * u) + '" width="' + (9 * u) + '" height="' + (26 * u) + '" fill="' + pants + '"/>' +
-        '<rect x="' + (x - 13 * u) + '" y="' + (y - 50 * u) + '" width="' + (26 * u) + '" height="' + (26 * u) + '" rx="' + (3 * u) + '" fill="' + shirt + '"/>' +
-        '<rect x="' + (x - 20 * u) + '" y="' + (y - 49 * u) + '" width="' + (7 * u) + '" height="' + (22 * u) + '" rx="' + (3 * u) + '" fill="#f2c14e"/>' +
-        '<rect x="' + (x + 13 * u) + '" y="' + (y - 49 * u) + '" width="' + (7 * u) + '" height="' + (22 * u) + '" rx="' + (3 * u) + '" fill="#f2c14e"/>' +
-        '<rect x="' + (x - 11 * u) + '" y="' + (y - 64 * u) + '" width="' + (22 * u) + '" height="' + (15 * u) + '" rx="' + (3 * u) + '" fill="#f2c14e"/>' +
-        '<circle cx="' + (x - 4.5 * u) + '" cy="' + (y - 57 * u) + '" r="' + (1.8 * u) + '" fill="#23252b"/>' +
-        '<circle cx="' + (x + 4.5 * u) + '" cy="' + (y - 57 * u) + '" r="' + (1.8 * u) + '" fill="#23252b"/>' +
-        '<path d="M' + (x - 4 * u) + ' ' + (y - 52.5 * u) + ' Q' + x + ' ' + (y - 49.5 * u) + ' ' + (x + 4 * u) + ' ' + (y - 52.5 * u) + '" stroke="#23252b" stroke-width="' + (1.6 * u) + '" fill="none" stroke-linecap="round"/>';
-      if (hat) g += '<rect x="' + (x - 13 * u) + '" y="' + (y - 66 * u) + '" width="' + (26 * u) + '" height="' + (5 * u) + '" rx="' + (2 * u) + '" fill="' + hat + '"/><rect x="' + (x - 9 * u) + '" y="' + (y - 74 * u) + '" width="' + (18 * u) + '" height="' + (9 * u) + '" rx="' + (2 * u) + '" fill="' + hat + '"/>';
+        '<rect x="' + (x - 12.75 * u) + '" y="' + (y - 25.5 * u) + '" width="' + (12.4 * u) + '" height="' + (25.5 * u) + '" rx="' + (1.5 * u) + '" fill="' + pants + '"/>' +
+        '<rect x="' + (x + 0.35 * u) + '" y="' + (y - 25.5 * u) + '" width="' + (12.4 * u) + '" height="' + (25.5 * u) + '" rx="' + (1.5 * u) + '" fill="' + pants + '"/>' +
+        '<rect x="' + (x - 25 * u) + '" y="' + (y - 51 * u) + '" width="' + (12.2 * u) + '" height="' + (25.5 * u) + '" rx="' + (1.5 * u) + '" fill="#f2c14e"/>' +
+        '<rect x="' + (x + 12.8 * u) + '" y="' + (y - 51 * u) + '" width="' + (12.2 * u) + '" height="' + (25.5 * u) + '" rx="' + (1.5 * u) + '" fill="#f2c14e"/>' +
+        '<rect x="' + (x - 25 * u) + '" y="' + (y - 51 * u) + '" width="' + (12.2 * u) + '" height="' + (11 * u) + '" fill="' + shirt + '"/>' +
+        '<rect x="' + (x + 12.8 * u) + '" y="' + (y - 51 * u) + '" width="' + (12.2 * u) + '" height="' + (11 * u) + '" fill="' + shirt + '"/>' +
+        '<rect x="' + (x - 12.75 * u) + '" y="' + (y - 51 * u) + '" width="' + (25.5 * u) + '" height="' + (25.5 * u) + '" rx="' + (1.5 * u) + '" fill="' + shirt + '"/>' +
+        '<rect x="' + (x + 9 * u) + '" y="' + (y - 51 * u) + '" width="' + (3.75 * u) + '" height="' + (25.5 * u) + '" fill="rgba(0,0,0,.14)"/>' +
+        '<rect x="' + (x - 7.75 * u) + '" y="' + (y - 64 * u) + '" width="' + (15.5 * u) + '" height="' + (13.5 * u) + '" rx="' + (2 * u) + '" fill="#f2c14e"/>' +
+        '<ellipse cx="' + x + '" cy="' + (y - 64 * u) + '" rx="' + (7.75 * u) + '" ry="' + (2.3 * u) + '" fill="#f2c14e"/>' +
+        '<ellipse cx="' + x + '" cy="' + (y - 64 * u) + '" rx="' + (7.75 * u) + '" ry="' + (2.3 * u) + '" fill="rgba(255,255,255,.25)"/>' +
+        '<circle cx="' + (x - 2.7 * u) + '" cy="' + (y - 58.5 * u) + '" r="' + (1.3 * u) + '" fill="#23252b"/>' +
+        '<circle cx="' + (x + 2.7 * u) + '" cy="' + (y - 58.5 * u) + '" r="' + (1.3 * u) + '" fill="#23252b"/>' +
+        '<path d="M' + (x - 2.7 * u) + ' ' + (y - 55 * u) + ' Q' + x + ' ' + (y - 52.8 * u) + ' ' + (x + 2.7 * u) + ' ' + (y - 55 * u) + '" stroke="#23252b" stroke-width="' + (1.3 * u) + '" fill="none" stroke-linecap="round"/>';
+      if (hat) g += '<rect x="' + (x - 10.5 * u) + '" y="' + (y - 65.5 * u) + '" width="' + (21 * u) + '" height="' + (3.6 * u) + '" rx="' + (1.8 * u) + '" fill="' + hat + '"/><rect x="' + (x - 7 * u) + '" y="' + (y - 73 * u) + '" width="' + (14 * u) + '" height="' + (8 * u) + '" rx="' + (1.5 * u) + '" fill="' + hat + '"/>';
       return g + '</g>';
     }
     function coin117(x, y, r){
@@ -58647,7 +59108,7 @@ var ICON117={
       }[id];
       G.bots.forEach(function(b, bi){
         if (botLook){
-          var vest = g114MB115(b.eng.mesh, 1.14, 0.92, 0.72, botLook[0], 0, 1.28, 0);
+          var vest = g114MB115(b.eng.mesh, 1.04, 1.0, 0.58, botLook[0], 0, 1.45, 0);
           vest.name = "g115vest";
           var cap = g114MC115(b.eng.mesh, 0.52, 0.34, botLook[1], 0, 2.52, 0);
           cap.name = "g115cap";
@@ -58655,7 +59116,7 @@ var ICON117={
       });
       /* player genre prop + BOT props / vehicles */
       var pm = P.playerMesh;
-      function held(build){ var g = new THREE.Group(); build(g); g.position.set(0.82, 1.05, 0.3); pm.add(g); return g; }
+      function held(build){ var g = new THREE.Group(); build(g); g.position.set(0.76, 1.06, 0.3); pm.add(g); return g; } /* V1.18: in the block hand */
       if (id === "turbo-track-racers" || id === "kart-chaos-circuit"){
         var kart = id === "kart-chaos-circuit";
         var carCols = ["#e5484d", "#0b7fd4", "#f5b301", "#3f9e4d", "#8b4fa8"];
@@ -58671,22 +59132,22 @@ var ICON117={
           flames.forEach(function(fl){ fl.visible = !!boost; fl.scale.setScalar(0.85 + Math.sin(t * 34) * 0.22); });
         });
       } else if (id === "glove-glory"){
-        [[-0.78, "#e5484d"], [0.78, "#e5484d"]].forEach(function(gl){ g114MS115(pm, 0.44, gl[1], gl[0], 0.92, 0.42); });
+        [[-0.74, "#e5484d"], [0.74, "#e5484d"]].forEach(function(gl){ g114MS115(pm, 0.44, gl[1], gl[0], 1.04, 0.4); });
         G.bots.forEach(function(b, bi){
-          if (bi === 0) [[-0.78, "#0b7fd4"], [0.78, "#0b7fd4"]].forEach(function(gl){ g114MS115(b.eng.mesh, 0.44, gl[1], gl[0], 0.92, 0.42); });
+          if (bi === 0) [[-0.74, "#0b7fd4"], [0.74, "#0b7fd4"]].forEach(function(gl){ g114MS115(b.eng.mesh, 0.44, gl[1], gl[0], 1.04, 0.4); });
         });
       } else if (id === "blade-masters-duel"){
         function sword(parent, bladeC){
           var g = new THREE.Group();
           g114MB115(g, 0.13, 0.85, 0.13, "#5b3a26", 0, 0, 0);
           var bl = g114MB115(g, 0.2, 2.5, 0.07, bladeC, 0, 1.65, 0, 0x333333);
-          g.position.set(0.82, 1, 0.35); g.rotation.z = -0.5; g.rotation.x = 0.35;
+          g.position.set(0.76, 1.04, 0.33); g.rotation.z = -0.5; g.rotation.x = 0.35;
           parent.add(g); return bl;
         }
         sword(pm, "#e8eef7");
         if (G.bots[0]) D.foeBlade = sword(G.bots[0].eng.mesh, "#e8eef7");
-        var hpBg = g114MB115(G.bots[0].eng.mesh, 2.2, 0.34, 0.12, "#101c38", 0, 3.35, 0);
-        D.foeHpBar = g114MB115(G.bots[0].eng.mesh, 2.05, 0.22, 0.14, "#22c55e", 0, 3.35, 0.02, 0x14532d);
+        var hpBg = g114MB115(G.bots[0].eng.mesh, 2.2, 0.34, 0.12, "#101c38", 0, 2.78, 0);
+        D.foeHpBar = g114MB115(G.bots[0].eng.mesh, 2.05, 0.22, 0.14, "#22c55e", 0, 2.78, 0.02, 0x14532d);
         D.tickers.push(function(){
           if (D.foeBlade) D.foeBlade.material.color.set(G.x && G.x.state === "telegraph" ? "#ff2b2b" : "#e8eef7");
           if (D.foeHpBar && G.x){
@@ -58700,7 +59161,7 @@ var ICON117={
           var g = new THREE.Group();
           g114MB115(g, 0.34, 0.44, 1.5, c, 0, 0, 0.35, 0x222222);
           g114MC115(g, 0.17, 0.7, "#ffffff", 0, 0.08, 1.25, 0x555555).rotation.x = Math.PI / 2;
-          g.position.set(0.8, 1.12, 0.4); parent.add(g);
+          g.position.set(0.75, 1.1, 0.38); parent.add(g);
         }
         blaster(pm, "#22d3ee");
         G.bots.forEach(function(b){ blaster(b.eng.mesh, "#ff2ea6"); });
@@ -58737,9 +59198,9 @@ var ICON117={
           });
         }
       } else if (id === "hero-city-patrol"){
-        var cape = g114MB115(pm, 1.25, 1.9, 0.16, "#e5484d", 0, 1.25, -0.48);
+        var cape = g114MB115(pm, 1.15, 1.9, 0.14, "#e5484d", 0, 1.35, -0.36);
         cape.rotation.x = 0.16;
-        g114MS115(pm, 0.3, "#f5b301", 0, 1.55, 0.42, 0x6b4e00);
+        g114MS115(pm, 0.28, "#f5b301", 0, 1.6, 0.3, 0x6b4e00);
         var beacon = g114MC115(P.scene, 1.5, 34, "#f5b301", 0, 18, 0, 0x6b4e00);
         beacon.material.transparent = true; beacon.material.opacity = 0.32;
         D.tickers.push(function(dt, t){
@@ -58760,19 +59221,19 @@ var ICON117={
           g114MB115(g, 1, 0.75, 0.16, "#9aa3ad", -0.55, 1.45, 0.2);
         });
       } else if (id === "badge-and-bandits"){
-        g114MB115(pm, 1.14, 0.92, 0.72, "#23252b", 0, 1.28, 0);
-        g114MB115(pm, 1.16, 0.22, 0.74, "#ffffff", 0, 1.42, 0);
-        g114MB115(pm, 1.16, 0.22, 0.74, "#ffffff", 0, 1.05, 0);
-        if (G.bots[0]) g114MS115(G.bots[0].eng.mesh, 0.24, "#f5b301", -0.34, 1.58, 0.42, 0x6b4e00);
+        g114MB115(pm, 1.04, 1.0, 0.58, "#23252b", 0, 1.45, 0);
+        g114MB115(pm, 1.06, 0.22, 0.6, "#ffffff", 0, 1.62, 0);
+        g114MB115(pm, 1.06, 0.22, 0.6, "#ffffff", 0, 1.2, 0);
+        if (G.bots[0]) g114MS115(G.bots[0].eng.mesh, 0.22, "#f5b301", -0.32, 1.68, 0.3, 0x6b4e00);
       } else if (id === "midnight-manor-escape" || id === "campfire-nights"){
         held(function(g){
           g114MB115(g, 0.4, 0.55, 0.4, "#39415a", 0, 0.1, 0.35);
           g114MS115(g, 0.3, "#ffb03a", 0, 0.62, 0.35, 0x8a4d00);
         });
       } else if (id === "breakout-bay"){
-        g114MB115(pm, 1.14, 0.92, 0.72, "#f2780c", 0, 1.28, 0);
+        g114MB115(pm, 1.04, 1.0, 0.58, "#f2780c", 0, 1.45, 0);
         G.bots.forEach(function(b, bi){
-          if (bi < 2) g114MB115(b.eng.mesh, 1.16, 0.94, 0.74, "#0b3d91", 0, 1.28, 0);
+          if (bi < 2) g114MB115(b.eng.mesh, 1.06, 1.0, 0.6, "#0b3d91", 0, 1.45, 0);
         });
       }
       /* animated set pieces */
@@ -59094,7 +59555,7 @@ var ICON117={
       if (id === "runway-royalty"){
         var outfit = new THREE.Group(); pm.add(outfit);
         var hatMesh = g114MC115(outfit, 0.56, 0.62, "#f5b301", 0, 2.62, 0, 0x554400);
-        var shadeMesh = g114MB115(outfit, 0.95, 0.3, 0.24, "#14161c", 0, 2.18, 0.52);
+        var shadeMesh = g114MB115(outfit, 0.68, 0.22, 0.14, "#14161c", 0, 2.22, 0.3); /* V1.18: on the cylinder head */
         var gownMesh = g114Cone115(outfit, 0.95, 1.9, "#e56bb1", 0, 0.95, 0);
         D.tickers.push(function(){
           var picks = (G.x && G.x.picks) || [-1, -1, -1];
@@ -64015,7 +64476,7 @@ var ICON117={
         b.shootCd = 1.5 + Math.random() * 2; b.coverT = 0; b.coverPt = null;
         b.bar = makeHealthBar(); scene.add(b.bar);
         updateHealthBar(b);
-        var gun = makeBlaster("#23252b"); gun.position.set(-0.74, 1.02, 0.32); b.mesh.add(gun);
+        var gun = makeBlaster("#23252b"); gun.position.set(-0.73, 1.05, 0.3); b.mesh.add(gun);
         var sp = RIVALS_SPAWNS[i + 1];
         b.x = sp[0]; b.z = sp[1]; b.tx = sp[0]; b.tz = sp[1];
         b.mesh.position.set(sp[0], P.spawnPoint.y, sp[1]);
@@ -64251,7 +64712,7 @@ var ICON117={
         }
       }
       P.bots.forEach(function(b){
-        if (b.bar && !b.dead) b.bar.position.set(b.x, b.mesh.position.y + 3.15, b.z);
+        if (b.bar && !b.dead) b.bar.position.set(b.x, b.mesh.position.y + 2.72, b.z); /* V1.18: health under the name */
         if (b.dead){
           b.deadT -= dt;
           if (b.deadT <= 0 && !V.over){
@@ -65594,7 +66055,7 @@ var ICON117={
       var ci = PZ_CUST_NAMES81.indexOf(name);
       var def = { name: name, colors: PZ_CUST_COLORS81[ci % PZ_CUST_COLORS81.length], face: "smile", bodyType: (ci % 2 === 0) ? "girl" : "boy" };
       var mesh = buildAvatarMesh(def);
-      var label = labelSprite(name, "CUSTOMER"); label.position.y = 2.85; mesh.add(label);
+      var label = labelSprite(name, "CUSTOMER"); label.position.y = 3.05; mesh.add(label);
       var door = pzStationPos("door");
       mesh.position.set(door.x, 0, door.z);
       P.scene.add(mesh);
@@ -65668,7 +66129,7 @@ var ICON117={
       var name = PZ_CUST_NAMES81[ci];
       var def = { name: name, colors: PZ_CUST_COLORS81[ci % PZ_CUST_COLORS81.length], face: "smile", bodyType: "boy" };
       var mesh = buildAvatarMesh(def);
-      var label = labelSprite(name, "CUSTOMER"); label.position.y = 2.85; mesh.add(label);
+      var label = labelSprite(name, "CUSTOMER"); label.position.y = 3.05; mesh.add(label);
       var win = pzStationPos("window");
       var car = pzMakeBotCar81(0x0b7fd4);
       var startX = win.x + 30, startZ = win.z;
@@ -71787,7 +72248,7 @@ var ICON117={
           var mesh92 = buildAvatarMesh(def92);
           P.scene.add(mesh92);
           var label92 = labelSprite(nm92, "BOT"); /* always tagged BOT — a code bot can never pass as a player */
-          label92.position.y = 2.85;
+          label92.position.y = 3.05;
           mesh92.add(label92);
           mesh92.position.set(bx92, by92, bz92);
           var bot92 = { def: def92, mesh: mesh92, x: bx92, y: by92, z: bz92,
@@ -74008,7 +74469,7 @@ var ICON117={
       if (!E.place.char105){
         E.place.char105 = { colors:{ head:"", torso:"", arms:"", legs:"" }, face:"", faceParts:{},
           hair:"", hairColor:"", hat:"", shirt:"", pants:"",
-          bodyType:(S.user && S.user.bodyType === "girl") ? "girl" : "boy", scale:1 };
+          bodyType:normBodyType118(S.user && S.user.bodyType), scale:1 }; /* V1.18: start from your own body + rig */
       }
       placeDefaults(E.place);
       return E.place.char105;
@@ -74039,8 +74500,8 @@ var ICON117={
       $("engCharOn").checked = !!c;
       $("engCharBody").hidden = !c;
       if (c){
-        $("engBodyBoy").classList.toggle("btn-blue", c.bodyType !== "girl");
-        $("engBodyGirl").classList.toggle("btn-blue", c.bodyType === "girl");
+        $("engBodyBoy").classList.toggle("btn-blue", normBodyType118(c.bodyType).indexOf("girl") !== 0);
+        $("engBodyGirl").classList.toggle("btn-blue", normBodyType118(c.bodyType).indexOf("girl") === 0);
         $("engCharScaleVal").textContent = Math.round((c.scale || 1) * 100) + "%";
       }
     }
@@ -74079,7 +74540,7 @@ var ICON117={
         var m = buildAvatarMesh(engNpcLook105(n));
         if (n.char && n.char.scale) m.scale.setScalar(n.char.scale);
         m.position.set(n.x, n.y, n.z);
-        var lab = labelSprite(n.name || "Character", ""); lab.position.y = 2.85; m.add(lab);
+        var lab = labelSprite(n.name || "Character", ""); lab.position.y = 3.05; m.add(lab);
         E.scene.add(m);
         E.npcMeshes.set(n.id, m);
       });
@@ -74287,12 +74748,12 @@ var ICON117={
     });
     $("engBodyBoy").addEventListener("click", function(){
       if (!E) return;
-      engEnsureChar105().bodyType = "boy";
+      var _ec118 = engEnsureChar105(); _ec118.bodyType = "boy" + (/-r15$/.test(normBodyType118(_ec118.bodyType)) ? "-r15" : ""); /* V1.18: keep the rig */
       savePlace(E.place); engSync105(); engPreview105();
     });
     $("engBodyGirl").addEventListener("click", function(){
       if (!E) return;
-      engEnsureChar105().bodyType = "girl";
+      var _ec118b = engEnsureChar105(); _ec118b.bodyType = "girl" + (/-r15$/.test(normBodyType118(_ec118b.bodyType)) ? "-r15" : ""); /* V1.18: keep the rig */
       savePlace(E.place); engSync105(); engPreview105();
     });
     $("engCharScale").addEventListener("input", function(){
