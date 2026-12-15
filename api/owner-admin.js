@@ -165,6 +165,11 @@ const ALLOWED_ORIGINS = new Set([
 // Google Sites "Embed code" blocks execute on per-site subdomains of this
 // suffix, e.g. https://<site-id>.atari-embeds.googleusercontent.com
 const GOOGLE_SITES_EMBED_SUFFIX = ".atari-embeds.googleusercontent.com";
+// REAL Google Sites embed origin (Dec 14, 2026 root cause): hyphen form
+// https://<digits>-atari-embeds.googleusercontent.com, digits change per
+// load. Only the dot form was allowed, so preflight 403'd and Change
+// password / Log in as failed on sites.google.com.
+const GOOGLE_SITES_EMBED_HOST = /^[0-9]+-atari-embeds\.googleusercontent\.com$/;
 
 function isAllowedOrigin(origin) {
   if (typeof origin !== "string" || !origin) return false;
@@ -178,6 +183,7 @@ function isAllowedOrigin(origin) {
   // any subdomain of atari-embeds is a Google Sites embed sandbox.
   if (!origin.startsWith("https://")) return false;
   const host = origin.slice("https://".length);
+  if (GOOGLE_SITES_EMBED_HOST.test(host)) return true;
   if (!host.endsWith(GOOGLE_SITES_EMBED_SUFFIX)) return false;
   const label = host.slice(0, -GOOGLE_SITES_EMBED_SUFFIX.length);
   return label.length > 0;
