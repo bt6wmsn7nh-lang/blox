@@ -1742,6 +1742,7 @@
       .adm102-pill.ok{ background:rgba(22,163,74,.15); color:var(--green); }
       .adm102-pill.bad{ background:rgba(229,72,77,.15); color:var(--red); }
       .adm102-pill.warn{ background:var(--gold-tint); color:var(--gold-ink); }
+      .adm102-pill.admin127{ background:rgba(124,58,237,.18); color:#a78bfa; } /* V1.27 */
       /* owner-backend dialogs (.103) — sit above the Admin panel
          (#adminModal is z 500 since .85; .109 lifts these above it so
          Change password / Log in as / Unban all are actually clickable) */
@@ -2395,6 +2396,8 @@
       /* V1.20 part 3: owner shield, custom creator, game tabs/store, private lobbies */
       .badge-owner{ display:inline-flex; align-items:center; gap:.18em; background:linear-gradient(180deg,#ffe08a,#f5b301); color:#231a00; font-size:.6em; font-weight:900; letter-spacing:.07em; padding:.12em .42em .12em .24em; border:1px solid #a87300; border-radius:999px; vertical-align:.18em; margin-left:.32rem; white-space:nowrap; line-height:1; }
       .badge-owner svg{ width:1.35em; height:1.35em; flex:none; display:block; }
+      .badge-admin127{ display:inline-flex; align-items:center; gap:.18em; background:linear-gradient(180deg,#8b5cf6,#6d28d9); color:#fff; font-size:.6em; font-weight:900; letter-spacing:.07em; padding:.12em .42em .12em .24em; border:1px solid #4c1d95; border-radius:999px; vertical-align:.18em; margin-left:.32rem; white-space:nowrap; line-height:1; } /* V1.27 limited admin */
+      .badge-admin127 svg{ width:1.35em; height:1.35em; flex:none; display:block; }
       .tabs120{ display:grid; grid-template-columns:repeat(4,1fr); gap:.45rem; margin:1.1rem 0 .4rem; }
       .tabs120 button{ min-height:3rem; border:1.5px solid var(--line); border-radius:13px; background:var(--surface); color:var(--ink); font:inherit; font-weight:850; padding:.55rem .35rem; cursor:pointer; }
       .tabs120 button.active{ background:var(--accent); border-color:var(--accent); color:#fff; }
@@ -2539,6 +2542,16 @@
       .hub-art123 svg{ width:100%; height:100%; }
       .hub-stage123{ max-width:300px; margin:.6rem auto; }
       .easy-bar123{ margin-bottom:1rem; }
+      /* V1.27 one avatar creator */
+      .u127-steps{ display:grid; grid-template-columns:repeat(3,1fr); gap:.45rem; margin:0 0 1rem; }
+      .u127-steps button{ min-height:3.2rem; border:1.5px solid var(--line); background:var(--surface); color:var(--ink); border-radius:13px; font:inherit; font-weight:850; cursor:pointer; padding:.45rem; }
+      .u127-steps button.active{ border-color:var(--accent); background:var(--accent); color:#fff; }
+      .u127-grid .hub-card123{ min-height:118px; }
+      .u127-on{ border-color:var(--accent) !important; box-shadow:inset 0 0 0 1.5px var(--accent); }
+      .u127-nav{ margin-top:1.1rem; }
+      .u127-nav .btn{ min-height:3.2rem; font-weight:850; flex:1 1 auto; }
+      #creator127 .cr-label{ margin:.9rem 0 .4rem; }
+      @media (max-width:560px){ .u127-steps button{ font-size:.92rem; padding:.35rem .2rem; } }
       .easy-big123{ width:min(240px,80vw); height:min(240px,80vw); margin:0 auto; display:grid; place-items:center; }
       .easy-big123 svg{ width:100%; height:100%; }
       @media (max-width:700px){
@@ -2624,6 +2637,7 @@
         .adm102-pill, .party-chat-line78 .pc-time, .g119-mod, .g119-barrow,
         .g119-bar.big span, .expl100-ty, .badge-pub{ font-size:11.5px; }
         .badge-owner{ font-size:max(11px, .6em); letter-spacing:.02em; }
+        .badge-admin127{ font-size:max(11px, .6em); letter-spacing:.02em; }
         .card-stats121, .card-price121{ font-size:.8rem; }
         #hush69-root .sub, #hush69-root .badge, #hush69-root .slot{ font-size:11.5px; }
 
@@ -3265,7 +3279,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">V1.26</p> <!-- V1.26 -->
+          <p class="auth-note blox-version" style="margin-top:.6rem">V1.27</p> <!-- V1.27 -->
         </div>
       </div>
     </section>
@@ -3588,7 +3602,7 @@
               <div class="stage-disc" id="stageDisc"></div>
               <div class="who" id="stageName">—</div>
               <div class="wearing" id="stageWearing">—</div>
-              <button class="btn btn-blue" id="btnCreateItemAvatar" type="button" style="margin-top:.7rem">🎨 Design your own</button>
+              <button class="btn btn-blue" id="btnCreateItemAvatar" type="button" style="margin-top:.7rem">✨ Avatar Creator</button>
               <div class="stage-emotes" aria-label="Emotes">
                 <span id="stageEmoteBtns" style="display:contents"></span>
                 <button class="btn sm" type="button" data-stage-pose="idle">🧍 Idle</button>
@@ -3696,7 +3710,7 @@
                 </div>
                 <div class="face-grid" id="bodyPartGrid"></div>
                 <h3 class="sub-head">Heads</h3>
-                <p style="color:var(--muted);margin:.1rem 0 .9rem;font-size:.92rem;line-height:1.55">Player-made heads you own. Make your own with Hair, heads &amp; faces, or buy one in the Shop.</p>
+                <p style="color:var(--muted);margin:.1rem 0 .9rem;font-size:.92rem;line-height:1.55">Player-made heads you own. Make your own in the ✨ Avatar Creator (pick Head), or buy one in the Shop.</p>
                 <div class="face-grid" id="headGrid120"></div>
                 <h3 class="sub-head">Saved outfits</h3>
                 <p style="color:var(--muted);margin:.1rem 0 .9rem;font-size:.92rem;line-height:1.55">Save up to 5 full outfits — body, parts, hair, clothes, everything — and switch between them with one tap. Outfits save to your profile.</p>
@@ -3797,11 +3811,11 @@
           <div class="section-head" style="margin-top:.2rem">
             <h2>Shop</h2>
             <span style="display:inline-flex;gap:.5rem;align-items:center;flex-wrap:wrap">
-              <button class="btn btn-blue" id="btnCreateItem" type="button">🎨 Design clothes</button>
+              <button class="btn btn-blue" id="btnCreateItem" type="button">✨ Avatar Creator</button>
               <span class="shop-balance"><span class="coin-ico"></span><span id="shopCoinCount">0</span>&nbsp;Coins</span>
             </span>
           </div>
-          <p style="color:var(--muted);margin:0 0 1.1rem;line-height:1.55">Everything here is bought with Coins you earn by playing — grab a coin in a game for +5, beat a game for +10. No real money, ever. You can also design your own clothes and cosmetics with the Design clothes button — when someone buys one, you earn 70% of the price.</p>
+          <p style="color:var(--muted);margin:0 0 1.1rem;line-height:1.55">Everything here is bought with Coins you earn by playing — grab a coin in a game for +5, beat a game for +10. No real money, ever. You can also design your own hair, heads, faces, clothes, gear and bundles with the ✨ Avatar Creator button — when someone buys one, you earn 70% of the price.</p>
           <div class="shop-tools84" style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:0 0 .8rem">
             <input type="search" id="shopSearch84" placeholder="Search the Shop…" aria-label="Search the Shop" style="flex:1 1 12rem;min-width:10rem;padding:.5rem .6rem;border:1px solid var(--line);border-radius:.5rem;background:var(--surface);color:var(--ink)">
             <select id="shopSort84" aria-label="Sort Shop items" style="padding:.5rem .4rem;border:1px solid var(--line);border-radius:.5rem;background:var(--surface);color:var(--ink)">
@@ -3896,9 +3910,9 @@
             <div class="shop-grid" id="shopBodyGrid"></div>
           </div>
           <div id="stab-made" hidden>
-            <p style="color:var(--muted);margin:0 0 1rem;line-height:1.55">Clothes and cosmetics designed by players, sold for Coins. The creator earns 70% of every sale — the rest is a shop fee. Make your own with the Design clothes button above.</p>
+            <p style="color:var(--muted);margin:0 0 1rem;line-height:1.55">Clothes and cosmetics designed by players, sold for Coins. The creator earns 70% of every sale — the rest is a shop fee. Make your own with the ✨ Avatar Creator button above.</p>
             <div class="shop-grid" id="shopMadeGrid"></div>
-            <p class="empty-note" id="shopMadeEmpty" hidden>Nothing player-made yet — be the first! Hit <b>🎨 Design clothes</b> above and design something.</p>
+            <p class="empty-note" id="shopMadeEmpty" hidden>Nothing player-made yet — be the first! Hit <b>✨ Avatar Creator</b> above, pick what you're making, and design something.</p>
           </div>
         </section>
 
@@ -3984,7 +3998,7 @@
                 <div id="profCreations"></div>
                 <h3 class="sub-head">Your sales</h3>
                 <div id="profSales"></div>
-                <button class="btn btn-blue" id="btnCreateItemProfile" type="button" style="margin-top:1rem">🎨 Design an item</button>
+                <button class="btn btn-blue" id="btnCreateItemProfile" type="button" style="margin-top:1rem">✨ Avatar Creator</button>
               </div>
               <div class="panel" id="profAccountPanel" style="margin-bottom:1.2rem">
                 <h3 class="sub-head" style="margin-top:0">Account</h3>
@@ -4286,7 +4300,7 @@
           <p><button class="btn btn-blue sm" type="button" data-nav62="studio">Open Studio</button></p>
           <h3>🎨 Sell clothes &amp; cosmetics</h3>
           <p style="line-height:1.6">Design a shirt, hat, face or accessory and put it on sale in the Shop for a <b>25-Coin upload fee</b> (not refundable). Every time another player buys it, you keep <b>70% of the price</b> — the rest is the shop fee. Your sales and earnings show up above and on your profile.</p>
-          <p><button class="btn btn-blue sm" type="button" id="creatorDesign100">🎨 Design clothes</button> <button class="btn sm" type="button" data-nav62="shop">See the Shop</button></p>
+          <p><button class="btn btn-blue sm" type="button" id="creatorDesign100">✨ Avatar Creator</button> <button class="btn sm" type="button" data-nav62="shop">See the Shop</button></p>
           <h3>🧩 Sell scripts &amp; models</h3>
           <p style="line-height:1.6">The Dev Marketplace is where creators sell ready-made scripts and saved models to other builders, also for Coins, also at a 70% creator cut. List something from your Studio toolbox or script list.</p>
           <p><button class="btn btn-blue sm" type="button" data-nav62="devmarket69">Open Dev Marketplace</button></p>
@@ -4316,7 +4330,7 @@
       <div id="notifyHost70"></div>
     </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">V1.26</span></footer> <!-- V1.26 -->
+      <footer class="site-footer"><span class="blox-version">V1.27</span></footer> <!-- V1.27 -->
     </div>
 
     <!-- .85 W1: maintenance lock overlay — full-viewport, OUTSIDE #appShell (the shell is hidden for editor/play views, so an in-shell overlay would vanish in a game). Big centered panel taking most of the screen. Covers the top bar, side nav and every view; pointer-events on, so it blocks ALL clicks underneath. Shown/hidden by renderStatusBanners(); never shown to the owner or on the auth view. No `hidden` attribute here on purpose: the CSS defaults it to display:none and JS toggles style.display (see E1). -->
@@ -5629,13 +5643,13 @@
       </div>
     </div>
 
-    <!-- ======================= ADMIN (owner only, .102 organized) ======================= -->
+    <!-- ======================= ADMIN (owner = everything; V1.27 granted admins = limited moderation panel, .102 organized) ======================= -->
     <div class="bot-modal" id="adminModal" hidden>
       <div class="bot-card creator-card adm102-card">
         <button class="btn sm bot-close" id="adminClose" type="button" aria-label="Close admin panel">✕</button>
         <div class="adm102-head">
-          <h3>🛡️ Owner Admin Panel</h3>
-          <p>Owner-only tools for Blox — this panel only shows for the owner account. Changes write straight to the live site data, so Coins, bans, maintenance and announcements take effect for everyone.</p>
+          <h3 id="admTitle127">🛡️ Owner Admin Panel</h3>
+          <p id="admSub127">Owner-only tools for Blox — this panel only shows for the owner account. Changes write straight to the live site data, so Coins, bans, maintenance and announcements take effect for everyone.</p>
         </div>
         <div class="adm102-tabs" role="tablist" aria-label="Admin sections">
           <button class="adm102-tab" type="button" role="tab" id="admTab-overview" data-adm-tab="overview" aria-controls="admPanel-overview" aria-selected="true">📊 Overview</button>
@@ -5660,7 +5674,7 @@
             <p class="prof-note" id="admModCounts88" style="margin:0 0 .6rem;text-align:left">Open reports: — · Actioned: — · Dismissed: —</p>
             <div class="adm102-actions"><button class="btn btn-blue sm" type="button" data-adm-goto="reports">Open Reports &amp; Moderation</button></div>
           </div>
-          <div class="adm102-sec">
+          <div class="adm102-sec" id="admSecLog127">
             <h4>📜 Recent admin activity</h4>
             <p class="prof-note" style="margin:0 0 .5rem;text-align:left">Every Admin action — Coins, bans, removals, site switches, report decisions — is recorded here, newest first (latest 50). Only the owner can read this log.</p>
             <div id="admLogs78"><p class="prof-note" style="margin:0;text-align:left">Loading…</p></div>
@@ -5671,8 +5685,8 @@
         <section class="adm102-panel" role="tabpanel" id="admPanel-accounts" aria-labelledby="admTab-accounts" hidden>
           <div class="adm102-sec">
             <h4>👥 Player accounts</h4>
-            <p class="prof-note" style="margin:0 0 .6rem;text-align:left"><b>Log in as</b> signs you in as that player through the private owner backend — your owner session is replaced, a banner reminds you whose account you're in, and you log out and sign back in as yourself afterwards. <b>Change password</b> sets a player's new password yourself, through the same backend. <b>Send password reset email</b> is different — it emails a reset link to the account's own email and the player picks their new password. Current passwords can't be viewed anywhere. <b>Disable login</b> locks a sign-in without deleting it; <b>Delete account</b> permanently removes the login (their game data may remain). The panel can't see whether a login is currently disabled, so both Disable and Enable are offered. Reset emails only work for accounts with a real inbox; a game-only address (for example lucy@blox.game) can never receive one. Tap an account to open its profile.</p>
-            <div class="field"><label for="admUserSearch70">Search by username, email, or account ID</label><input id="admUserSearch70" type="text" maxlength="254" placeholder="Username, email, or UID, then Enter…" /></div>
+            <p class="prof-note" id="admAcctIntro127" style="margin:0 0 .6rem;text-align:left"><b>Log in as</b> signs you in as that player through the private owner backend — your owner session is replaced, a banner reminds you whose account you're in, and you log out and sign back in as yourself afterwards. <b>Change password</b> sets a player's new password yourself, through the same backend. <b>Send password reset email</b> is different — it emails a reset link to the account's own email and the player picks their new password. Current passwords can't be viewed anywhere. <b>Disable login</b> locks a sign-in without deleting it; <b>Delete account</b> permanently removes the login (their game data may remain). The panel can't see whether a login is currently disabled, so both Disable and Enable are offered. Reset emails only work for accounts with a real inbox; a game-only address (for example lucy@blox.game) can never receive one. Tap an account to open its profile.</p>
+            <div class="field"><label for="admUserSearch70" id="admUserSearchLabel127">Search by username, email, or account ID</label><input id="admUserSearch70" type="text" maxlength="254" placeholder="Username, email, or UID, then Enter…" /></div>
             <div class="adm102-actions" style="margin-bottom:.5rem">
               <button class="btn sm" id="admUserClear70" type="button">Show all players</button>
             </div>
@@ -5680,7 +5694,12 @@
             <div id="admUserList70"><p class="prof-note" style="margin:0;text-align:left">Loading…</p></div>
             <div style="margin-top:.5rem"><button class="btn sm" id="admUserMore70" type="button" hidden>Load more players</button></div>
           </div>
-          <div class="adm102-sec">
+          <div class="adm102-sec" id="admSecAdmins127" hidden>
+            <h4>🛡️ Admins</h4>
+            <p class="prof-note" style="margin:0 0 .6rem;text-align:left">People you gave Admin to. They get a <b>limited</b> panel — reports, banning regular players, removing regular players' games/items/banners, featured picks and site stats, plus a purple ADMIN badge. They <b>can't</b> change passwords, delete or disable accounts, log in as anyone, see recovery or private emails, give Coins, turn on maintenance, unban everyone, give Admin to anyone else, or touch your account or another admin's. Give or remove Admin with the buttons on a player's card above. If that says the database refused, the V1.27 rules haven't been published yet — nothing was changed.</p>
+            <div id="admAdminList127"><p class="prof-note" style="margin:0;text-align:left">Loading…</p></div>
+          </div>
+          <div class="adm102-sec" id="admSecCoins127">
             <h4>💰 Coins</h4>
             <p class="prof-note" style="margin:0 0 .6rem;text-align:left">Give Coins to a player, or set their balance to an exact amount.</p>
             <div class="field"><label for="admCoinUser">Player username</label><input id="admCoinUser" type="text" maxlength="24" placeholder="e.g. maya_fan99" /></div>
@@ -5692,7 +5711,7 @@
           </div>
           <div class="adm102-sec">
             <h4>🚫 Ban / unban</h4>
-            <p class="prof-note" style="margin:0 0 .6rem;text-align:left">A ban flags the account in Blox: the player can't play games or use the site while it's on, and unbanning lifts it. It does not delete or lock their Firebase sign-in account — use <b>Disable login</b> or <b>Delete account</b> on their account card above for that. <b>Unban all</b> lifts every Blox ban at once (permanent + timed) — it does not enable disabled logins.</p>
+            <p class="prof-note" id="admBanNote127" style="margin:0 0 .6rem;text-align:left">A ban flags the account in Blox: the player can't play games or use the site while it's on, and unbanning lifts it. It does not delete or lock their Firebase sign-in account — use <b>Disable login</b> or <b>Delete account</b> on their account card above for that. <b>Unban all</b> lifts every Blox ban at once (permanent + timed) — it does not enable disabled logins.</p>
             <div class="field"><label for="admBanUser">Player username</label><input id="admBanUser" type="text" maxlength="24" placeholder="e.g. maya_fan99" /></div>
             <div class="adm102-actions">
               <button class="btn btn-red sm" id="admBan" type="button">Ban player</button>
@@ -5729,12 +5748,12 @@
           </div>
           <div class="adm102-sec">
             <h4>🖼️ Profile banners</h4>
-            <p class="prof-note" style="margin:0 0 .6rem;text-align:left">Every player with an uploaded profile banner, newest first. Remove takes the banner off (they can upload a new one); Remove + block also turns their banner uploads off until you unblock them. There is no automatic picture filter — this list plus player reports is the moderation. A blocked player with no banner can be unblocked from their Accounts row.</p>
+            <p class="prof-note" id="admBannerNote127" style="margin:0 0 .6rem;text-align:left">Every player with an uploaded profile banner, newest first. Remove takes the banner off (they can upload a new one); Remove + block also turns their banner uploads off until you unblock them. There is no automatic picture filter — this list plus player reports is the moderation. A blocked player with no banner can be unblocked from their Accounts row.</p>
             <div id="admBannerList119"><p class="prof-note" style="margin:0;text-align:left">Loading…</p></div>
-            <div class="cr-label">Site-default banner</div>
-            <p class="prof-note" style="margin:0 0 .6rem;text-align:left">Shown on profiles that have no uploaded banner and no gradient background. A player's own banner or gradient always wins.</p>
+            <div class="cr-label" id="admDefaultBannerLabel127">Site-default banner</div>
+            <p class="prof-note" id="admDefaultBannerNote127" style="margin:0 0 .6rem;text-align:left">Shown on profiles that have no uploaded banner and no gradient background. A player's own banner or gradient always wins.</p>
             <div class="banner-prev119" id="admBannerDefaultPrev119" style="max-width:420px"><img alt="" hidden /><span class="banner-empty119">No site-default banner</span></div>
-            <div class="banner-actions119">
+            <div class="banner-actions119" id="admDefaultBannerActions127">
               <label class="btn btn-blue sm" for="admBannerDefaultFile119">🖼️ Upload default banner</label>
               <input id="admBannerDefaultFile119" type="file" accept="image/png,image/jpeg,image/webp" hidden />
               <button class="btn sm" id="admBannerDefaultClear119" type="button" hidden>Clear default</button>
@@ -5745,12 +5764,12 @@
             <p class="prof-note" style="margin:0 0 .6rem;text-align:left">1-hour bans from removals and report actions. They lift themselves when the hour is up.</p>
             <div id="admBanList"><p class="prof-note" style="margin:0;text-align:left">Loading…</p></div>
           </div>
-          <div class="adm102-sec">
+          <div class="adm102-sec" id="admSecForums127">
             <h4>💬 Forum threads</h4>
             <p class="prof-note" style="margin:0 0 .6rem;text-align:left">Recent forum threads, newest first. Delete removes the thread and all its replies (up to 500 per delete — a bigger thread needs a repeat delete). Lock hides the reply box. Deleting someone else's thread also sends them the removal notice and a 1-hour ban, exactly like removing a game or item.</p>
             <div id="admForumList87"><p class="prof-note" style="margin:0;text-align:left">Loading…</p></div>
           </div>
-          <div class="adm102-sec">
+          <div class="adm102-sec" id="admSecVerif127">
             <h4>✓ Creator verification</h4>
             <p class="prof-note" style="margin:0 0 .6rem;text-align:left">Creators who meet all five criteria (1 published game, 100 plays, 10 followers, 4.0★ average, good standing) can apply. The checklist is a guide — you still make the final call (quality judgment, e.g. stolen content, is yours, never the checklist's). Approving sets the blue ✓ on their profile.</p>
             <div class="cr-label">Applications</div>
@@ -5773,7 +5792,7 @@
             </div>
             <p class="prof-note" style="margin:0;text-align:left">Your picks lead the homepage Featured row for everyone, in the order listed; the most-liked games fill the rest of the row. Saving writes one site-status document — if the database rules refuse it, the panel says so plainly and nothing changes.</p>
           </div>
-          <div class="adm102-sec">
+          <div class="adm102-sec" id="admSecJams127">
             <h4>🎮 Game Jams</h4>
             <p class="prof-note" style="margin:0 0 .6rem;text-align:left">Community game jams — build a game on a theme, submit it while the jam is open, and players vote for the winner. No entry fee; the prize is paid in Coins by Blox. Only the owner creates jams. Jams are one-off and dated — the status (upcoming / open / voting / closed) is derived from the dates, never stored.</p>
             <div class="field"><label for="admJamTitle87">Jam title</label><input id="admJamTitle87" type="text" maxlength="60" placeholder="e.g. Spooky Builds" /></div>
@@ -5838,7 +5857,7 @@
             <h4>🧭 Where everything lives</h4>
             <ul>
               <li><b>Overview</b> — site stats, report counts, and the recent admin activity log.</li>
-              <li><b>Accounts</b> — search players, log in as a player, change passwords, disable / enable / delete logins, reset emails, Coins, and ban / unban.</li>
+              <li><b>Accounts</b> — search players, log in as a player, change passwords, disable / enable / delete logins, reset emails, give or remove limited Admin, Coins, and ban / unban.</li>
               <li><b>Recovery</b> — recovery-code requests from locked-out players.</li>
               <li><b>Reports &amp; Moderation</b> — report queue, removing games/items, timed bans, forum threads, and creator verification.</li>
               <li><b>Games &amp; Featured</b> — your featured picks and Game Jams.</li>
@@ -6236,7 +6255,7 @@
           </section>
           <section class="set-sec112" id="setPanel-about112" role="tabpanel" aria-labelledby="setNav-about112" data-setpanel112="about" hidden>
             <h4 class="set-sec-title112">ℹ️ About</h4>
-        <p style="text-align:left"><b>Blox</b> <span class="blox-version">V1.26</span> — play games, build your own in Studio, and dress up your avatar.</p>
+        <p style="text-align:left"><b>Blox</b> <span class="blox-version">V1.27</span> — play games, build your own in Studio, and dress up your avatar.</p>
         <p style="text-align:left">Everything on Blox is free: Coins are earned by playing, never bought, and there is nothing to pay for anywhere.</p>
         <div class="cr-label">🔗 Blox links</div>
         <p style="text-align:left">The main Blox link is GitHub Pages; Vercel and Neocities are backups. Your account signs in the same on all of them — guest progress moves with a Save Code (in Data).</p>
@@ -6472,7 +6491,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "V1.26"; /* V1.26: Crystal Dragon avatar accuracy from Jeffery's four photos (front/back/both sides) — the back piece is a huge black dragon-head scythe worn diagonally (horned dragon head over one shoulder, long curved spiky blade down that side, chain-wrapped shaft across the back, spiky claw mace at the opposite hip; no wings, no tail), messy black hair fully covering the face with one big white star with a dark centre, black-and-white crystal shard crown fanning at the sides and back of the head, two skeleton hands gripping the neck, black sparkle wing-emblem shirt (plain back, tan hands), chain necklace with pendant, baggy sparkle pants with back-leg emblems and black shoes on white soles. Same item ids and prices, bundle still 562 Coins after the 10% discount, Equip-all unchanged; controller support, movement math, fees, gating and saving unchanged. V1.25: controller compatible — full Gamepad API (Xbox / PlayStation / generic, standard mapping, Bluetooth + USB): spatial focus navigation with a visible ring in menus, Studio and panels (stick/D-pad, A select, B back, bumpers switch tabs, triggers/right stick scroll), games on the exact keyboard paths (analog left stick into the joyVec seam, right-stick camera in the shared pitch band, A jump, X interact, Y menu/emotes, LB/RB hotbar, LT aim/block, RT action/attack, L3 sprint, R3 reset camera, View map/scores, Menu pause; D-pad answers 1-4 in trivia; cars RT/LT + stick steering), PlayStation shape / Xbox letter prompts, Settings controller tester with deadzone + camera/move sensitivity + invert Y + vibration (device-saved, guest-safe). Movement math, prices, fees, Coin caps, gating, phone sizing and saving unchanged. V1.24: phone sizing for 320/360/390/430 portrait and short landscape (one-row top bar, safe-area tab bar, 44px tap targets, 16px fields so iOS never zooms, no UI text under 11px, two-column small-phone grids, scrollable bottom sheets, Studio canvas on screen with scrolling tool bands, Brookhaven rail/minimap/hotbar and every game HUD clear of the touch controls, compact landscape HUD) plus the Crystal Dragon bundle and its items. Desktop, features, prices, fees, gating, movement and saving unchanged. V1.23: Brookhaven RP overhaul (icon rail, walk-in fire/cafe/cinema/motel + richer interiors, plots with 5 house styles, door lock, secret safe + hidden room, house cam, 6 spawnable vehicles, 33 grouped jobs with uniforms, in-game avatar editor, bio, phone, props hotbar 1-6, pet, animations, BOT townspeople, day/night + clock, minimap; save extended additively) and making stuff extremely easy (big-button Create hub: one-tap game templates, make-like-this item presets, bundle and gamepass wizards, duplicate your own items, materials/auto-fit/undo-redo/checklist in the custom creator, item details with try-on + make like this). Original designs only; fees, prices, 70% and Coin caps unchanged. V1.22: owner backend calls report the real failure (network/CORS, unreadable response with HTTP status, or sign-in-token refresh), show the setup dialog only for NOT_SET_UP, and retry once with a force-refreshed sign-in token on UNAUTHORIZED. V1.21: no two games similar — every one of the 1000 catalog games gets a unique rule set (pressure/win-fail, movement/tool, BOT behaviour, economy, special event, HUD, session length + its named variant actually wired), its own map (29 silhouette families, landmark centerpiece, 200 skies, shuffled shaped zones, unique name/desc; ids unchanged), and its own drawn scene icon (40 subjects x 4 variants, 6 compositions, theme scenery; no emoji, no text, cached by id; 77 hand-drawn icons untouched). Game cards decluttered Roblox-style (square icon, name, byline, one stats line; overflow menu). 1077 total, Discover 40/page. V1.20 part 3: gold shield owner badge everywhere (blue verified unchanged); Custom Creator hair/heads/drawn+uploaded faces/scratch hats+gear, edit/off-sale, free or 5-500 Coins, 70% creator; custom gamepasses (12, p_ ids, icon upload, perk+strength, 70% via sales), About/Servers/Store/Private Servers tabs, in-game Shop; free private invite-only Firebase lobbies with codes, #/join links and owner controls (rules must be published to turn them on). V1.20 part 2: one-click Play everywhere, grouped sidebar + one label set (Shop/Studio/Groups), 5-tab phone bar, 44px coarse targets, top search suggestions, hash routing + real back; homepage featured carousel, quick tiles, daily card up top, daily-sampled genre rows from the 1000 catalog (lazy cards), empty rows hidden; Studio adjustable everything (rotation/tilt/pos/size sliders+numbers, reflectance, behavior + value, text, light, locked), UI font/size/radius/opacity/align/border/uploaded image, world120 sky/fog/time/light/gravity/walk/jump in test+play. V1.20: 1000 new games (40 mechanics x 25 themes, seeded maps/skies/zones, drawn icons, real bonus-rule hooks, HUD kit), Discover/Games paginated 40 per page with search index + collection progress + mechanic/theme filters. V1.19: every game its own map (50 g114 games leave the 13 shared templates behind — distinct zones/props/paths/skies/signage, rebuilt course paths, anchors untouched; 27 older games dressed + zoned), shared HUD kit (objective card + 3-step chain, genre bars, minimap, objective arrow, event banner, combo pill, tycoon shop card, carry slots) + entertainment (random events, powerups, streaks, hidden stars, zone toasts, round modifiers, boss-wave callouts); profile banners (upload, 3:1 crop, saves, own/public/player card, site default) + owner-only Admin Profile banners section (list/remove/block/unblock). Characters stay V1.17 style. V1.17: all 50 V1.14 games get real drawn 200x200 SVG scene icons (the 27 older built-ins already had drawn scenes), so no game icon is an emoji; the missing-scene fallback is drawn too. V1.16: 1,110 new avatar items across every category (unique names, unique shape+color combos, own pattern overlay per item — nothing identical) + 100 new bundles (123 total, 10% off unowned, Equip-all); Shop/Avatar/Bundles paginated exactly 40 per page with top+bottom controls, search/filter/category resets to page 1, only the active tab builds. V1.15 fidelity pass: all 50 V1.14 games audited against their genre look — signature set piece + big signage in the spawn frame, per-game sky/lighting mood, themed BOTs spread off spawn, vehicles/held props (cars, karts, boat, dragon, pet, rod, blasters, swords, gloves), chain/aura/camo-form visuals, HUD overlap + stale-DOM + hotbar fixes. V1.14: login page background is a wall of square game icons (all 77 built-ins, slow pan, dim/blur shade); 50 new built-in games (27 -> 77) on one shared g114 engine, each with its own layout/objective/twist, square gradient+glyph icon, HOWTO78 + categories; thumbSVG default-cottage bug fixed (adopt-me/school-hangout/color-cascade art reachable again); Discover/Games render caps with show-more. V1.13 2FA turn-off unchanged */ /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
+    window.BLOX_VERSION = "V1.27"; /* V1.27: grantable limited Admin — the owner can Give Admin / Remove Admin on any account (Admins list + audit log, purple ADMIN shield on profiles/cards/chat/nameplates). Roles live in their own adminRoles127 collection (owner-write only in the V1.27 Firestore rules draft, never a profile field a player could write themselves; profileDocData untouched). Limited admins get a moderation panel only: site stats + report counts, basic player list (no emails/Coins), ban/unban + 1-hour timed bans for regular players, the report queue, removing regular players' games/items/banners, timed-ban list and featured picks — never passwords, delete/disable, Log in as, recovery/private emails, Coins, maintenance/announcements/default banner, jams/forums/verification, unban-all, dismiss-all, the activity log, or giving admin, and never the owner or another admin as a target. Every owner action is hidden AND handler-guarded; the rules draft enforces the same split server-side and must be published once before grants/admin writes work (until then the panel says so plainly). No mute/warn system exists in Blox, so none was faked. ONE AVATAR CREATOR: all avatar creating (hair, heads, drawn faces, hats, gear, shirts, pants, T-shirts, accessories, decals, bundles, make-like-this presets, materials/colors/sliders, duplicate/edit your own, saved draft) is one step-by-step screen (Pick -> Style -> Publish) with the live avatar preview the whole time; it drives the real CR120/CR state and the real publishCreator120/crPublish96, so the 25-Coin fee, prices and 70% are unchanged, and every Design/Hair-heads-faces/My-items/hub item+bundle/make-like-this entry lands there. Movement, prices, fees, Coin caps, gating, phone sizing, controller and saving unchanged. V1.26: Crystal Dragon avatar accuracy from Jeffery's four photos (front/back/both sides) — the back piece is a huge black dragon-head scythe worn diagonally (horned dragon head over one shoulder, long curved spiky blade down that side, chain-wrapped shaft across the back, spiky claw mace at the opposite hip; no wings, no tail), messy black hair fully covering the face with one big white star with a dark centre, black-and-white crystal shard crown fanning at the sides and back of the head, two skeleton hands gripping the neck, black sparkle wing-emblem shirt (plain back, tan hands), chain necklace with pendant, baggy sparkle pants with back-leg emblems and black shoes on white soles. Same item ids and prices, bundle still 562 Coins after the 10% discount, Equip-all unchanged; controller support, movement math, fees, gating and saving unchanged. V1.25: controller compatible — full Gamepad API (Xbox / PlayStation / generic, standard mapping, Bluetooth + USB): spatial focus navigation with a visible ring in menus, Studio and panels (stick/D-pad, A select, B back, bumpers switch tabs, triggers/right stick scroll), games on the exact keyboard paths (analog left stick into the joyVec seam, right-stick camera in the shared pitch band, A jump, X interact, Y menu/emotes, LB/RB hotbar, LT aim/block, RT action/attack, L3 sprint, R3 reset camera, View map/scores, Menu pause; D-pad answers 1-4 in trivia; cars RT/LT + stick steering), PlayStation shape / Xbox letter prompts, Settings controller tester with deadzone + camera/move sensitivity + invert Y + vibration (device-saved, guest-safe). Movement math, prices, fees, Coin caps, gating, phone sizing and saving unchanged. V1.24: phone sizing for 320/360/390/430 portrait and short landscape (one-row top bar, safe-area tab bar, 44px tap targets, 16px fields so iOS never zooms, no UI text under 11px, two-column small-phone grids, scrollable bottom sheets, Studio canvas on screen with scrolling tool bands, Brookhaven rail/minimap/hotbar and every game HUD clear of the touch controls, compact landscape HUD) plus the Crystal Dragon bundle and its items. Desktop, features, prices, fees, gating, movement and saving unchanged. V1.23: Brookhaven RP overhaul (icon rail, walk-in fire/cafe/cinema/motel + richer interiors, plots with 5 house styles, door lock, secret safe + hidden room, house cam, 6 spawnable vehicles, 33 grouped jobs with uniforms, in-game avatar editor, bio, phone, props hotbar 1-6, pet, animations, BOT townspeople, day/night + clock, minimap; save extended additively) and making stuff extremely easy (big-button Create hub: one-tap game templates, make-like-this item presets, bundle and gamepass wizards, duplicate your own items, materials/auto-fit/undo-redo/checklist in the custom creator, item details with try-on + make like this). Original designs only; fees, prices, 70% and Coin caps unchanged. V1.22: owner backend calls report the real failure (network/CORS, unreadable response with HTTP status, or sign-in-token refresh), show the setup dialog only for NOT_SET_UP, and retry once with a force-refreshed sign-in token on UNAUTHORIZED. V1.21: no two games similar — every one of the 1000 catalog games gets a unique rule set (pressure/win-fail, movement/tool, BOT behaviour, economy, special event, HUD, session length + its named variant actually wired), its own map (29 silhouette families, landmark centerpiece, 200 skies, shuffled shaped zones, unique name/desc; ids unchanged), and its own drawn scene icon (40 subjects x 4 variants, 6 compositions, theme scenery; no emoji, no text, cached by id; 77 hand-drawn icons untouched). Game cards decluttered Roblox-style (square icon, name, byline, one stats line; overflow menu). 1077 total, Discover 40/page. V1.20 part 3: gold shield owner badge everywhere (blue verified unchanged); Custom Creator hair/heads/drawn+uploaded faces/scratch hats+gear, edit/off-sale, free or 5-500 Coins, 70% creator; custom gamepasses (12, p_ ids, icon upload, perk+strength, 70% via sales), About/Servers/Store/Private Servers tabs, in-game Shop; free private invite-only Firebase lobbies with codes, #/join links and owner controls (rules must be published to turn them on). V1.20 part 2: one-click Play everywhere, grouped sidebar + one label set (Shop/Studio/Groups), 5-tab phone bar, 44px coarse targets, top search suggestions, hash routing + real back; homepage featured carousel, quick tiles, daily card up top, daily-sampled genre rows from the 1000 catalog (lazy cards), empty rows hidden; Studio adjustable everything (rotation/tilt/pos/size sliders+numbers, reflectance, behavior + value, text, light, locked), UI font/size/radius/opacity/align/border/uploaded image, world120 sky/fog/time/light/gravity/walk/jump in test+play. V1.20: 1000 new games (40 mechanics x 25 themes, seeded maps/skies/zones, drawn icons, real bonus-rule hooks, HUD kit), Discover/Games paginated 40 per page with search index + collection progress + mechanic/theme filters. V1.19: every game its own map (50 g114 games leave the 13 shared templates behind — distinct zones/props/paths/skies/signage, rebuilt course paths, anchors untouched; 27 older games dressed + zoned), shared HUD kit (objective card + 3-step chain, genre bars, minimap, objective arrow, event banner, combo pill, tycoon shop card, carry slots) + entertainment (random events, powerups, streaks, hidden stars, zone toasts, round modifiers, boss-wave callouts); profile banners (upload, 3:1 crop, saves, own/public/player card, site default) + owner-only Admin Profile banners section (list/remove/block/unblock). Characters stay V1.17 style. V1.17: all 50 V1.14 games get real drawn 200x200 SVG scene icons (the 27 older built-ins already had drawn scenes), so no game icon is an emoji; the missing-scene fallback is drawn too. V1.16: 1,110 new avatar items across every category (unique names, unique shape+color combos, own pattern overlay per item — nothing identical) + 100 new bundles (123 total, 10% off unowned, Equip-all); Shop/Avatar/Bundles paginated exactly 40 per page with top+bottom controls, search/filter/category resets to page 1, only the active tab builds. V1.15 fidelity pass: all 50 V1.14 games audited against their genre look — signature set piece + big signage in the spawn frame, per-game sky/lighting mood, themed BOTs spread off spawn, vehicles/held props (cars, karts, boat, dragon, pet, rod, blasters, swords, gloves), chain/aura/camo-form visuals, HUD overlap + stale-DOM + hotbar fixes. V1.14: login page background is a wall of square game icons (all 77 built-ins, slow pan, dim/blur shade); 50 new built-in games (27 -> 77) on one shared g114 engine, each with its own layout/objective/twist, square gradient+glyph icon, HOWTO78 + categories; thumbSVG default-cottage bug fixed (adopt-me/school-hangout/color-cascade art reachable again); Discover/Games render caps with show-more. V1.13 2FA turn-off unchanged */ /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
        .49 Dad fixes (from the .47 live play-test): the staircase is unmissable now (red-carpet steps, handrail, runner rug, glowing newel, floating STAIRS sign), the laundry doorway is widened to 2.8 with the washer + dryer facing it, and the camera raises over furniture / fades occluders / only hides the avatar inside-the-head close instead of filling the screen with wall.
        .49 99 Nights fixes: bot rescues are paced (player finds a site first, or one bot rescue per day from day 2), rescued children's tags say HOME SAFE, holding E by a pine chops it down (with the chop prompt + progress), chop power respects axe/class again, owls are repelled by firelight, and the 99 Nights byline reads BLOX on the card and the detail page alike.
        .49 Blade Ball fixes (from the .48 live play-test): the block window is widened and a block pressed while the ball closes in stays live until it arrives (deflect verified end-to-end), the Block READY pill is a real clickable button on desktop, a player elimination no longer ends the round — in Solo Practice the round ends there and the eliminated player returns to the lobby instead of auto-starting the next round; the winner is named in chat + banner with +10 Coins to the winning player/team.
@@ -7030,6 +7049,94 @@
       if (isOwnerUid(uid_)) return ownerNameNow || name || "";
       return name || "";
     }
+    /* ================= V1.27 GRANTABLE LIMITED ADMIN =================
+       The owner (OWNER_UID, gold shield) keeps the full panel. People the
+       owner grants Admin to get a LIMITED moderation panel — somewhat like
+       admin, never most of the owner's stuff.
+       STORAGE / SECURITY (honest): a role is NEVER a profile field. Under
+       the live rules a player may update their own profile (only the
+       adminFieldsUnchanged() ban/verified fields are fenced), so a profile
+       `role` would be self-grantable by a modified client. Roles live in
+       their own `adminRoles127/{uid}` docs — { uid, username, role:"admin",
+       grantedBy, grantedByName, grantedAtMs } — which the V1.27 rules
+       draft makes public-read (the badge is public) and OWNER-WRITE ONLY.
+       profileDocData is untouched and carries no role and no private field.
+       The same draft enforces the whole split server-side (isAdmin127() via
+       exists() on that doc): an admin profile write may touch ban/banner-
+       removal fields only, on a regular player only; reports status,
+       regular players' places/items, featured100 and their own adminLogs
+       entry — everything else stays owner-only in the rules, so a modified
+       client gains nothing the panel hides. UNTIL JEFFERY PUBLISHES THAT
+       DRAFT the collection does not exist in the rules: the listener is
+       refused (state "denied"), nobody is an admin, Give Admin is refused
+       and the panel says so plainly — never a fake grant. The cache below
+       is only ever filled from Firestore (live listener + a fresh read when
+       the panel opens), never from local storage or the UI; every handler
+       re-checks it, and the rules are the real enforcement.
+       LIMITED ADMIN CAN: site stats + report counts, basic player list (no
+       emails, no Coins), ban/unban + 1-hour timed bans for regular players,
+       the report queue (dismiss / remove / 1h ban), removing regular
+       players' games, items and banners, the timed-ban list, featured
+       picks. CANNOT: passwords (change or reset email), delete/disable/
+       enable logins, Log in as, recovery queue, private emails, Coins,
+       maintenance, announcements, site-default banner, banner blocks,
+       jams, forum delete/lock, creator verification, unban-all,
+       dismiss-all, the activity log, giving/removing Admin — and never the
+       owner or another admin as a target. Blox has no mute/warn system, so
+       none was invented here. Maintenance still locks admins out too. */
+    var ADMIN_ROLES127 = {}; /* uid -> role doc, from Firestore only */
+    var ADMIN_ROLES_STATE127 = "unknown"; /* unknown | ok | denied | error */
+    function isAdminUid127(uid_){ return !!uid_ && !isOwnerUid(uid_) && !!ADMIN_ROLES127[String(uid_)]; }
+    function admRole127(){
+      var u = (typeof S !== "undefined" && S) ? S.user : null;
+      if (!u || u.guest || !u.uid) return null; /* guests and signed-out browsers never hold a role */
+      if (isOwnerUid(u.uid)) return "owner";
+      if (isAdminUid127(u.uid)) return "admin";
+      return null;
+    }
+    function admIsOwner127(){ return admRole127() === "owner"; }
+    /* a limited admin may never act on the owner or another admin (themself
+       included); the owner keeps every target they had before V1.27 */
+    function admProtected127(uid_){ return isOwnerUid(uid_) || isAdminUid127(uid_); }
+    function admCanModerate127(uid_){
+      var r = admRole127();
+      if (r === "owner") return true;
+      if (r === "admin") return !!uid_ && !admProtected127(uid_);
+      return false;
+    }
+    function adminShield127(){
+      return '<span class="badge-admin127" title="Blox Admin" aria-label="Blox Admin">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2 20 5v6.2c0 5-3.2 8.7-8 10.6C7.2 19.9 4 16.2 4 11.2V5Z" fill="#7c3aed" stroke="#4c1d95" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 4.6 17.8 6.7v4.5c0 3.7-2.2 6.5-5.8 8.1-3.6-1.6-5.8-4.4-5.8-8.1V6.7Z" fill="#a78bfa"/><path d="m8.2 11.8 2.5 2.5 5-5.4" fill="none" stroke="#2e1065" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>ADMIN</span>';
+    }
+    function admSetRoles127(snap){
+      var next = {};
+      ((snap && snap.docs) || []).forEach(function(d){
+        var x = (d.data && d.data()) || {};
+        if (x.role !== "admin" || isOwnerUid(d.id)) return; /* the owner is the owner, never a granted admin */
+        next[d.id] = { uid: d.id, username: typeof x.username === "string" ? x.username : "",
+          grantedBy: x.grantedBy || "", grantedByName: x.grantedByName || "", grantedAtMs: x.grantedAtMs || 0 };
+      });
+      ADMIN_ROLES127 = next;
+      ADMIN_ROLES_STATE127 = "ok";
+      if (typeof syncTopBar === "function") syncTopBar(); /* Admin button + own badge follow the server data */
+      var m = document.getElementById("adminModal");
+      if (m && !m.hidden){
+        if (!admRole127()){ m.hidden = true; toast("Your Admin access was removed."); return; } /* revoked mid-panel: close it */
+        if (typeof admApplyRole127 === "function") admApplyRole127();
+        if (typeof renderAdmAdmins127 === "function") renderAdmAdmins127();
+      }
+    }
+    function admRefreshRoles127(){
+      /* one fresh server read when the panel opens, on top of the live
+         listener — the role a handler checks is database data, not UI */
+      if (typeof FB === "undefined" || !FB.ok) return Promise.resolve(false);
+      return FB.db.collection("adminRoles127").limit(100).get().then(function(snap){
+        admSetRoles127(snap); return true;
+      }).catch(function(e){
+        ADMIN_ROLES_STATE127 = (e && e.code === "permission-denied") ? "denied" : "error";
+        return false;
+      });
+    }
     function verifiedBadge87(uid_){
       /* .87 W3: synchronous lookup only — badgesHTML is called inside string
          building, so it can never await a fetch. Own doc via S.user, anyone
@@ -7043,8 +7150,9 @@
     }
     function badgesHTML(name, uid_){
       if (isOwner(name, uid_)) return ' <span class="badge-verify" title="Verified">✓</span>' + ownerShield120(); /* V1.20: gold shield */
-      if (verifiedBadge87(uid_)) return ' <span class="badge-verify" title="Verified creator">✓</span>';
-      return "";
+      var b127 = verifiedBadge87(uid_) ? ' <span class="badge-verify" title="Verified creator">✓</span>' : "";
+      if (isAdminUid127(uid_)) b127 += adminShield127(); /* V1.27: UID only — a name-only row never earns the ADMIN shield */
+      return b127;
     }
     function nameHTML(name, uid_){ return esc(displayName(name, uid_)) + badgesHTML(name, uid_); }
     /* A game's byline: built-in games belong to the owner, so they show
@@ -21709,9 +21817,10 @@ function g121IconSVG(def){
       }
       /* .77 P17: never show the login card before auth resolves — the card starts hidden (authCard77) and is only revealed here, i.e. on a real show("auth") after boot/auth has settled. The loading note (authLoading77) covers the server-forced profile read instead. */
       if (view === "auth"){ var al77 = $("authLoading77"); if (al77) al77.hidden = true; var ac77 = $("authCard77"); if (ac77) ac77.hidden = false; if (typeof buildLoginWall114 === "function") buildLoginWall114(); } /* V1.14: square game-icon wall behind the login card, built once */
-      /* .101: the owner Admin menu is owner-tag only — any other account
-         (guest, player, moderator) navigating to it lands on Home instead */
-      if (view === "admin" && !(S.user && isOwnerUid(S.user.uid))) view = "home";
+      /* .101: the Admin menu is role-tag only — any other account (guest
+         or regular player) navigating to it lands on Home instead.
+         V1.27: the owner, or an admin the owner granted (limited panel). */
+      if (view === "admin" && !admRole127()) view = "home";
       VIEWS.forEach(function(v){ var el = $("view-"+v); if (el) el.classList.toggle("active", v===view); });
       var vEl101 = $("view-" + view);
       if (vEl101 && view !== "play" && view !== "editor"){ vEl101.classList.remove("view-in101"); void vEl101.offsetWidth; vEl101.classList.add("view-in101"); } /* .101 view fade/slide */
@@ -22607,6 +22716,7 @@ function g121IconSVG(def){
       if (changed87) saveProfile();
     }
     function admLoadJams87(){
+      if (!admIsOwner127()) return; /* V1.27: jams pay Coins — the owner's */
       var host = $("admJamList87"); if (!host) return;
       if (!FB.ok){ host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">Offline — jams couldn\'t load.</p>'; return; }
       host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">Loading…</p>';
@@ -22649,6 +22759,7 @@ function g121IconSVG(def){
     }
     function admDeleteJam87(jamId){
       JAM_CONFIRM87 = null;
+      if (!admIsOwner127()){ admSay("Only the owner account can do this.", true); return; } /* V1.27 */
       if (!FB.ok){ admSay("Online data couldn't load — check your connection.", true); return; }
       admSay("Working…");
       get108(function(){ return FB.db.collection("gameJams87").doc(jamId).collection("entries").limit(100); }).then(function(snap){
@@ -23003,6 +23114,7 @@ function g121IconSVG(def){
       });
     }
     function admLoadForums87(){
+      if (!admIsOwner127()) return; /* V1.27: forum delete/lock stays the owner's */
       var host = $("admForumList87"); if (!host) return;
       if (!FB.ok){ host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">Offline — threads couldn\'t load.</p>'; return; }
       host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">Loading…</p>';
@@ -23047,6 +23159,7 @@ function g121IconSVG(def){
       }).catch(function(){ host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">Couldn\'t load threads.</p>'; });
     }
     function admToggleLock87(threadId, locked){
+      if (!admIsOwner127()){ admSay("Only the owner account can do this.", true); return; } /* V1.27 */
       if (!FB.ok){ admSay("Online data couldn't load — check your connection.", true); return; }
       FB.db.collection("forumThreads87").doc(threadId).update({ locked: !!locked }).then(function(){
         admSay(locked ? "✓ Thread locked — no new replies." : "✓ Thread unlocked.");
@@ -23071,6 +23184,7 @@ function g121IconSVG(def){
          1-hour timed ban for someone else's thread (admPunish36 — the
          same punish as a removed game or item). Shared by the Admin
          forums list and the report row's Remove action. */
+      if (!admIsOwner127()){ if (done) done(false); return; } /* V1.27 */
       if (!FB.ok){ if (done) done(false); return; }
       var threadRef = FB.db.collection("forumThreads87").doc(threadId);
       threadRef.get().then(function(doc){
@@ -23105,6 +23219,7 @@ function g121IconSVG(def){
       var parts = String(compositeId || "").split("/");
       if (parts.length !== 2){ if (done) done(false); return; }
       var threadId = parts[0], replyId = parts[1];
+      if (!admIsOwner127()){ if (done) done(false); return; } /* V1.27 */
       if (!FB.ok){ if (done) done(false); return; }
       var replyRef = FB.db.collection("forumThreads87").doc(threadId).collection("replies").doc(replyId);
       replyRef.get().then(function(doc){
@@ -23291,6 +23406,7 @@ function deriveVerifNotif87(){
   }
 }
 function admLoadVerif87(){
+  if (!admIsOwner127()) return; /* V1.27: verification is the owner's call */
   var host = $("admVerifList87"); if (!host) return;
   if (!FB.ok){ host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">Offline — applications couldn\'t load.</p>'; return; }
   host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">Loading…</p>';
@@ -23334,6 +23450,7 @@ function admLoadVerif87(){
   }).catch(function(){ host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">Couldn\'t load applications.</p>'; });
 }
 function admLoadVerifDone87(){
+  if (!admIsOwner127()) return; /* V1.27 */
   var host = $("admVerifDone87"); if (!host) return;
   if (!FB.ok){ host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">Offline.</p>'; return; }
   FB.db.collection("profiles").where("verified87", "==", true).limit(20).get().then(function(snap){
@@ -23354,6 +23471,7 @@ function admLoadVerifDone87(){
   }).catch(function(){ host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">Couldn\'t load verified creators.</p>'; });
 }
 function admVerifDecide87(uid, approve){
+  if (!admIsOwner127()){ admSay("Only the owner account can do this.", true); return; } /* V1.27 */
   if (!FB.ok){ admSay("Online data couldn't load — check your connection.", true); return; }
   admSay("Working…");
   var now = Date.now();
@@ -23385,6 +23503,7 @@ function admVerifDecide87(uid, approve){
   }
 }
 function admVerifRevoke87(uid, name){
+  if (!admIsOwner127()){ admSay("Only the owner account can do this.", true); return; } /* V1.27 */
   if (!FB.ok){ admSay("Online data couldn't load — check your connection.", true); return; }
   admSay("Working…");
   FB.db.collection("profiles").doc(uid).update({ verified87: false, verifNotified87: false }).then(function(){
@@ -26800,7 +26919,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       if (loBtn68){ var loLab68 = loBtn68.querySelector(".side-label"); if (loLab68) loLab68.textContent = loTxt68; else loBtn68.textContent = loTxt68; loBtn68.hidden = false; /* .91: Log Out is back everywhere, installed/standalone PWA included (reverses .89 hiding); guests keep "Switch account / Sign In" too */ }
       syncGuestBanner();
       if (typeof syncLoginAsBanner109 === "function") syncLoginAsBanner109(); /* .109: login-as banner follows sign-in/out */
-      var admBtn = $("btnAdmin"); if (admBtn) admBtn.hidden = !(logged && isOwnerUid(S.user.uid));
+      var admBtn = $("btnAdmin"); if (admBtn) admBtn.hidden = !admRole127(); /* V1.27: owner or granted admin, from the server role docs */
       if (logged){
         var nm91 = (typeof S.user.name === "string" && S.user.name) ? S.user.name : "player"; /* .91: guard name/colors shapes */
         $("greetName").innerHTML = nameHTML(nm91, S.user.uid);
@@ -42864,7 +42983,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       }
       return "";
     }
-    function crPublish96(){
+    function crPublish96(onDone127){
       if (CR.publishing96) return;
       var err = $("crErr");
       crApplyDrawings96();
@@ -42910,11 +43029,11 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         $("createDisc").innerHTML = "";
         toast("Published! −25 Coins (non-refundable). Your " + it.name + " is in the Shop — you earn 70% (" + Math.floor(price * 0.7) + " Coins) every time it sells.");
         S.stab = it.type === "shirt" ? "shirts" : it.type === "pants" ? "pants" : it.type === "tshirt" ? "tshirts" : it.type === "acc" ? "accessories" : it.type === "decal" ? "made" : it.type + "s";
-        show("shop", true);
+        show("shop", true); if (onDone127) onDone127(true);
       }).catch(function(){
         CR.publishing96 = false;
         renderCrControls96();
-        err.textContent = "Couldn't publish — you haven't been charged. Check your connection and tap Publish to try again.";
+        err.textContent = "Couldn't publish — you haven't been charged. Check your connection and tap Publish to try again."; if (onDone127) onDone127(false, err.textContent);
       });
     }
     function openCreator(){
@@ -42940,7 +43059,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       $("createModal").hidden = true;
       $("createDisc").innerHTML = "";
       DRAFT_ITEM = null;
-      if (hadDraft) toast("Draft saved on this device — tap Design clothes to keep going.");
+      if (hadDraft) toast("Draft saved on this device — tap Avatar Creator to keep going.");
     }
     function refreshCreator(){ renderCrControls96(); refreshCrPreview96(true); }
     $("createClose").addEventListener("click", closeCreator);
@@ -42948,9 +43067,9 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
     document.addEventListener("keydown", function(e){
       if (e.key === "Escape" && !$("createModal").hidden) closeCreator();
     });
-    $("btnCreateItem").addEventListener("click", openCreator);
-    $("btnCreateItemAvatar").addEventListener("click", openCreator);
-    $("btnCreateItemProfile").addEventListener("click", openCreator);
+    $("btnCreateItem").addEventListener("click", function(){ openCreator127(); }); /* V1.27 one creator */
+    $("btnCreateItemAvatar").addEventListener("click", function(){ openCreator127(); }); /* V1.27 one creator */
+    $("btnCreateItemProfile").addEventListener("click", function(){ openCreator127(); }); /* V1.27 one creator */
     document.querySelectorAll("[data-ctype]").forEach(function(b){
       b.addEventListener("click", function(){
         crSetType96(b.getAttribute("data-ctype"));
@@ -48484,7 +48603,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         g.fillStyle = "#f5b301"; g.fill(); g.strokeStyle = "#7a5200"; g.lineWidth = 2; g.stroke();
         g.beginPath(); g.moveTo(88,58); g.lineTo(93,63); g.lineTo(101,53); g.strokeStyle = "#6b4700"; g.lineWidth = 3; g.stroke();
         g.font = "900 20px Rubik, sans-serif"; g.fillStyle = "#ffe08a"; g.textAlign = "left"; g.fillText("OWNER", 112, 65); g.textAlign = "center";
-      } else if (sub){ g.font = "800 20px Rubik, sans-serif"; g.fillStyle = sub.indexOf("VIP") >= 0 ? "#ffe08a" : "#bcd2ff"; g.fillText(sub, 128, 64); }
+      } else if (sub){ g.font = "800 20px Rubik, sans-serif"; g.fillStyle = sub === "ADMIN" ? "#c4b5fd" : (sub.indexOf("VIP") >= 0 ? "#ffe08a" : "#bcd2ff"); g.fillText(sub, 128, 64); } /* V1.27 purple admin nameplate */
       var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map:new THREE.CanvasTexture(c), transparent:true, depthTest:false }));
       /* .58 W3: fixed=true -> constant screen size. A normal sprite is
          world-size, so at 1.5 studs it is 45% of viewport height and
@@ -51887,7 +52006,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         if (!look.colors) look.colors = { head:"#f5cd30", torso:"#0b7fd4", arms:"#f5cd30", legs:"#a4bd47" };
         var mesh;
         try { mesh = buildAvatarMesh(look); } catch(e){ return; }
-        var label = labelSprite(d.username || "player", isOwnerUid(puid) ? "✓ OWNER" : (look.vip120 ? "★ VIP" : null)); /* V1.20 shield / VIP */
+        var label = labelSprite(d.username || "player", isOwnerUid(puid) ? "✓ OWNER" : (isAdminUid127(puid) ? "ADMIN" : (look.vip120 ? "★ VIP" : null))); /* V1.20 shield / VIP; V1.27 admin */
         label.position.y = 2.85; mesh.add(label);
         mesh.position.set(+d.x || 0, +d.y || 0, +d.z || 0);
         P.scene.add(mesh);
@@ -66481,7 +66600,7 @@ var ICON117={
     var ADM_BANNERS119 = { rows: [], lastDoc: null, hasMore: false };
     function admBannerOwner119(){ return !!(S.user && isOwnerUid(S.user.uid)); }
     function admLoadBanners119(more){
-      if (!admBannerOwner119()) return;
+      if (!admRole127()) return; /* V1.27 */
       var host = $("admBannerList119");
       if (!host) return;
       admPaintDefaultBanner119();
@@ -66511,7 +66630,7 @@ var ICON117={
     }
     function renderAdmBanners119(){
       var host = $("admBannerList119");
-      if (!host || !admBannerOwner119()) return;
+      if (!host || !admRole127()) return; /* V1.27 */
       host.innerHTML = "";
       if (!ADM_BANNERS119.rows.length){
         host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">Nobody has a profile banner yet.</p>';
@@ -66535,7 +66654,7 @@ var ICON117={
         meta.className = "adm-banner-meta119";
         meta.innerHTML = "<b>" + nameHTML(r.name, r.uid) + "</b>" +
           (r.blocked ? ' <span class="adm102-pill bad">Uploads blocked</span>' : "") +
-          "<br>UID " + esc(r.uid) +
+          (admIsOwner127() ? "<br>UID " + esc(r.uid) : "") + /* V1.27 */
           (r.at ? " · updated " + esc(fmtAgo86(r.at)) : "") +
           " · " + Math.round((r.img || "").length / 1024) + " KB";
         row.appendChild(meta);
@@ -66544,25 +66663,32 @@ var ICON117={
         function btn(label, cls, fn){
           var b = document.createElement("button");
           b.type = "button"; b.className = "btn sm" + (cls ? " " + cls : ""); b.textContent = label;
-          b.addEventListener("click", function(){ if (admBannerOwner119()) fn(); });
+          b.addEventListener("click", function(){ if (admRole127()) fn(); }); /* V1.27 */
           bar.appendChild(b);
         }
         btn("👤 View profile", "btn-blue", function(){ openPublicProfile32(r.uid, r.name, null); });
-        btn("🖼️ Remove banner", "btn-red", function(){ admBannerWrite119(r, "remove"); });
-        if (r.blocked) btn("✓ Unblock uploads", "btn-green", function(){ admBannerWrite119(r, "unblock"); });
-        else btn("🚫 Remove + block uploads", "btn-red", function(){ admBannerWrite119(r, "block"); });
+        if (admIsOwner127() || admCanModerate127(r.uid))
+          btn("🖼️ Remove banner", "btn-red", function(){ admBannerWrite119(r, "remove"); });
+        if (admIsOwner127()){ /* V1.27: blocking uploads is the owner's */
+          if (r.blocked) btn("✓ Unblock uploads", "btn-green", function(){ admBannerWrite119(r, "unblock"); });
+          else btn("🚫 Remove + block uploads", "btn-red", function(){ admBannerWrite119(r, "block"); });
+        }
         row.appendChild(bar);
         host.appendChild(row);
       });
       if (ADM_BANNERS119.hasMore){
         var more = document.createElement("button");
         more.type = "button"; more.className = "btn sm"; more.textContent = "Load more banners";
-        more.addEventListener("click", function(){ if (admBannerOwner119()) admLoadBanners119(true); });
+        more.addEventListener("click", function(){ if (admRole127()) admLoadBanners119(true); }); /* V1.27 */
         host.appendChild(more);
       }
     }
     function admBannerWrite119(r, kind){
-      if (!admBannerOwner119() || !r) return;
+      if (!admRole127() || !r) return; /* V1.27 */
+      if (!admIsOwner127() && (kind !== "remove" || !admCanModerate127(r.uid))){
+        admSay("Admins can remove a regular player's banner only — blocking uploads, the site-default banner, and the owner or another admin are owner-only. Nothing was changed.", true);
+        return;
+      }
       if (!FB.ok){ admSay("Online data couldn't load — check your connection.", true); return; }
       var titles = {
         remove: ["Remove this banner?",
@@ -66577,7 +66703,8 @@ var ICON117={
       };
       var t = titles[kind];
       confirmAction(t[0], t[1], t[2], function(){
-        if (!admBannerOwner119()) return;
+        if (!admRole127()) return; /* V1.27: re-checked inside the confirm too */
+        if (!admIsOwner127() && (kind !== "remove" || !admCanModerate127(r.uid))) return;
         var payload = kind === "unblock"
           ? { bannerBlocked119: false }
           : { profileBanner119: "", bannerUpdatedAt119: Date.now() };
@@ -87681,7 +87808,7 @@ var ICON117={
         var d = document.createElement("div");
         d.className = "party-chat-line78";
         var t = tsToMillis(m.createdAt);
-        d.innerHTML = '<span class="pc-name">' + esc(m.senderUsername || "player") + '</span>: ' + esc(filterChat78(m.text)) +
+        d.innerHTML = '<span class="pc-name">' + nameHTML(m.senderUsername || "player", m.senderUid) + '</span>: ' + esc(filterChat78(m.text)) + /* V1.27: badges in lobby chat too */
           (t ? '<span class="pc-time">' + esc(fmtChatTime(t)) + '</span>' : ''); /* §11: render-side mask, like DMs */
         box.appendChild(d);
         shown++;
@@ -89580,6 +89707,15 @@ var ICON117={
         FEATURED100 = ids;
         if (changed && $("view-home") && $("view-home").classList.contains("active") && S.user) renderHome();
       }, function(){});
+      /* V1.27: granted-admin roles, live. Public-read in the V1.27 rules
+         (the purple badge is public), owner-write only. Before those rules
+         are published the read is refused: state "denied", no admins, the
+         owner panel works exactly as before and says why grants refuse. */
+      sub108("status:adminRoles127", function(){ return FB.db.collection("adminRoles127").limit(100); }, function(snap){
+        admSetRoles127(snap);
+      }, function(e){
+        ADMIN_ROLES_STATE127 = (e && e.code === "permission-denied") ? "denied" : "error";
+      });
     }
 
     /* ================= Admin panel (owner only) =================
@@ -89610,7 +89746,7 @@ var ICON117={
        in v1 (a failed log write is invisible by design). Read is
        owner-only per the drafted rules. */
     function admLog78(action, targetUid, targetName, targetType, note, targetId){
-      if (!FB.ok || !S.user || !isOwnerUid(S.user.uid)) return;
+      if (!FB.ok || !S.user || !admRole127()) return; /* V1.27: granted admins are audited too; reading the log stays owner-only */
       var note78 = String(note || "").slice(0, 200);
       FB.db.collection("adminLogs").add({
         adminUid: S.user.uid, adminName: S.user.name || "",
@@ -89620,6 +89756,7 @@ var ICON117={
       }).catch(function(){});
     }
     function admLoadLogs78(){
+      if (!admIsOwner127()) return; /* V1.27: the activity log is the owner's */
       var host = $("admLogs78"); if (!host) return;
       if (!FB.ok){ host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">Offline — the admin log couldn\'t load.</p>'; return; }
       host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">Loading…</p>';
@@ -89727,6 +89864,7 @@ var ICON117={
       });
     }
     function admVerifyCode111(req, doc, prof){
+        if (!admIsOwner127()) return Promise.resolve(null); /* V1.27 */
         return FB.db.collection("recovery90").doc(doc.id).get().then(function(rdoc){
           if (!rdoc.exists){ admRecSay90(req._id, "❌ " + req.username + " has no recovery codes on file — this code can't match. Deny, or help them another way."); return null; }
           var d = rdoc.data() || {};
@@ -89779,6 +89917,7 @@ var ICON117={
       });
     }
     function admDenyRecovery90(req){
+      if (!admIsOwner127()) return; /* V1.27 */
       confirmAction("Deny this recovery request?",
         "The request from “" + req.username + "” will be marked denied and deleted, including the code they typed. Their codes stay as they are.",
         "Deny and delete", function(){
@@ -89792,6 +89931,7 @@ var ICON117={
         });
     }
     function admDeleteRecovery90(req){
+      if (!admIsOwner127()) return; /* V1.27 */
       confirmAction("Delete this recovery request?",
         "For spam/junk only — no decision is recorded for “" + req.username + "” beyond the admin log. The typed code is deleted with it.",
         "Delete", function(){
@@ -89804,6 +89944,7 @@ var ICON117={
         });
     }
     function renderAdmRecovery90(){
+      if (!admIsOwner127()) return; /* V1.27: recovery + private emails are the owner's */
       var host = $("admRecovery90"); if (!host) return;
       if (!ADMREC90.rows.length){
         host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">No recovery requests waiting. 🎉</p>';
@@ -89844,20 +89985,131 @@ var ICON117={
         host.appendChild(row);
       });
     }
+    /* ---- V1.27: which panel this role gets ---- */
+    var ADM127_ORIG = null;
+    function admApplyRole127(){
+      var role = admRole127();
+      if (!role) return false;
+      var owner = role === "owner";
+      if (!ADM127_ORIG){
+        ADM127_ORIG = {};
+        ["admTitle127","admSub127","admAcctIntro127","admBanNote127","admBannerNote127","admUserSearchLabel127"].forEach(function(id){
+          var el = $(id); ADM127_ORIG[id] = el ? el.innerHTML : "";
+        });
+        var si = $("admUserSearch70"); ADM127_ORIG.searchPh = si ? si.placeholder : "";
+      }
+      /* owner-only tabs and sections never render for a limited admin */
+      ["admTab-recovery","admTab-announce","admTab-owner",
+       "admSecLog127","admSecCoins127","admSecAdmins127","admSecForums127","admSecVerif127","admSecJams127",
+       "admDefaultBannerLabel127","admDefaultBannerNote127","admBannerDefaultPrev119","admDefaultBannerActions127",
+       "admUnbanAll109"].forEach(function(id){
+        var el = $(id); if (el) el.hidden = !owner;
+      });
+      function set127(id, adminHtml){
+        var el = $(id); if (el) el.innerHTML = owner ? ADM127_ORIG[id] : adminHtml;
+      }
+      set127("admTitle127", "🛡️ Admin Panel");
+      set127("admSub127", "Moderation tools for Blox — the owner gave your account Admin. You can handle reports, ban regular players, remove regular players' games, items and banners, and pick featured games. Passwords, accounts, Coins, site switches and giving Admin stay with the owner. Everything you do here is written to the owner's activity log.");
+      set127("admAcctIntro127", "The basic player list — username and ban status only. Emails, Coins, passwords and account controls are owner-only. <b>Ban 1h</b> timed-bans a regular player (it lifts itself); the owner and other admins can't be banned. Tap a player to open their profile.");
+      set127("admBanNote127", "A ban flags the account in Blox: the player can't play games or use the site while it's on, and unbanning lifts it. Admins can ban and unban regular players only — never the owner or another admin. Unbanning everyone at once is owner-only.");
+      set127("admBannerNote127", "Every player with an uploaded profile banner, newest first. Remove takes a regular player's banner off (they can upload a new one). Blocking uploads and the site-default banner are owner-only, and the owner and other admins keep their banners.");
+      set127("admUserSearchLabel127", "Search by username");
+      var si2 = $("admUserSearch70");
+      if (si2) si2.placeholder = owner ? ADM127_ORIG.searchPh : "Username, then Enter…";
+      return true;
+    }
+    function renderAdmAdmins127(){
+      var host = $("admAdminList127");
+      if (!host || !admIsOwner127()) return;
+      if (ADMIN_ROLES_STATE127 === "denied"){
+        host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">⚠️ Admin roles aren\'t turned on yet — the database refused to read them (permission). The V1.27 Firestore rules have to be published once before anyone can be given Admin. Your own panel works as normal.</p>';
+        return;
+      }
+      var list = Object.keys(ADMIN_ROLES127).map(function(k){ return ADMIN_ROLES127[k]; });
+      list.sort(function(a, b){ return (a.grantedAtMs || 0) - (b.grantedAtMs || 0); });
+      if (!list.length){
+        host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">' +
+          (ADMIN_ROLES_STATE127 === "ok" ? "Nobody has Admin yet — use <b>Give Admin</b> on a player's card above." : "Loading…") + '</p>';
+        return;
+      }
+      host.innerHTML = "";
+      list.forEach(function(r){
+        var row = document.createElement("div");
+        row.style.cssText = "display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;padding:.45rem 0;border-bottom:1px solid var(--line)";
+        var info = document.createElement("div");
+        info.style.cssText = "flex:1;min-width:180px;text-align:left;line-height:1.45";
+        info.innerHTML = "<b>" + nameHTML(r.username || "player", r.uid) + "</b>" +
+          (r.grantedAtMs ? ' <span style="color:var(--muted)">· admin since ' + esc(new Date(r.grantedAtMs).toLocaleDateString()) + "</span>" : "") +
+          '<br><span style="color:var(--muted)">UID <span class="uid102">' + esc(r.uid) + "</span></span>";
+        row.appendChild(info);
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "btn btn-red sm"; b.textContent = "Remove Admin";
+        b.addEventListener("click", function(){ admSetAdmin127({ uid: r.uid, name: r.username || "player" }, false); });
+        row.appendChild(b);
+        host.appendChild(row);
+      });
+    }
+    /* V1.27: Give / Remove Admin — owner only, checked here, again inside
+       the confirm, and by the rules (adminRoles127 is owner-write only, so
+       an admin or a modified client can never grant anyone, themselves
+       included). A refused write says so and changes nothing. */
+    function admSetAdmin127(e, grant){
+      if (!admIsOwner127()){ admSay("Only the owner account can give or remove Admin.", true); return; }
+      if (!e || !e.uid) return;
+      if (isOwnerUid(e.uid)){ admSay("That's your own account — you're the owner, not a granted admin.", true); return; }
+      if (!FB.ok){ admSay("Online data couldn't load — check your connection.", true); return; }
+      var name = e.name || "player";
+      confirmAction(grant ? "Give Admin to " + name + "?" : "Remove Admin from " + name + "?",
+        grant
+          ? name + " gets a limited Admin panel: reports, banning regular players, removing regular players' games, items and banners, featured picks, site stats, and a purple ADMIN badge. They can't change passwords, delete or disable accounts, log in as anyone, see recovery or private emails, give Coins, turn on maintenance, unban everyone, give Admin to anyone else, or touch your account or another admin's. Everything they do is written to your activity log, and you can remove Admin any time."
+          : name + " loses the Admin panel and the purple ADMIN badge right away. Their account, games and Coins are untouched.",
+        grant ? "Give Admin" : "Remove Admin",
+        function(){
+          if (!admIsOwner127()){ admSay("Only the owner account can give or remove Admin. Nothing was changed.", true); return; }
+          admSay("Working…");
+          var ref = FB.db.collection("adminRoles127").doc(e.uid);
+          var write = grant
+            ? ref.set({ uid: e.uid, username: name, role: "admin",
+                grantedBy: S.user.uid, grantedByName: S.user.name || "", grantedAtMs: Date.now() })
+            : ref.delete();
+          write.then(function(){
+            if (grant) ADMIN_ROLES127[e.uid] = { uid: e.uid, username: name, grantedBy: S.user.uid, grantedByName: S.user.name || "", grantedAtMs: Date.now() };
+            else delete ADMIN_ROLES127[e.uid];
+            ADMIN_ROLES_STATE127 = "ok";
+            admLog78(grant ? "admin.grant" : "admin.remove", e.uid, name, "user",
+              grant ? "Gave limited Admin" : "Removed limited Admin", e.uid);
+            admSay(grant ? "✓ " + name + " is an Admin now — limited panel, purple ADMIN badge." : "✓ " + name + " is no longer an Admin.");
+            renderAdmAdmins127();
+            if (typeof renderAdmUsers70 === "function") renderAdmUsers70();
+            if (typeof syncTopBar === "function") syncTopBar();
+          }).catch(function(err){
+            admSay((err && err.code === "permission-denied")
+              ? "⚠️ The database refused that (permission) — Admin roles aren't turned on yet. The V1.27 Firestore rules have to be published once before anyone can be given Admin. Nothing was changed."
+              : "⚠️ Couldn't do that (" + ((err && err.code) || "error") + ") — check your connection. Nothing was changed.", true);
+          });
+        });
+    }
     function openAdmin(){
-      if (!S.user || !isOwnerUid(S.user.uid)) return;
+      if (!admRole127()) return; /* V1.27: owner, or an admin the owner granted */
       admSay("");
+      admApplyRole127();
+      /* fresh server read of the roles on every open: a revoke since the
+         last listener snapshot closes the panel instead of trusting it */
+      admRefreshRoles127().then(function(){
+        var m127 = $("adminModal");
+        if (m127 && !m127.hidden && !admRole127()){ m127.hidden = true; toast("Your Admin access was removed."); }
+      });
       if (typeof admShowTab102 === "function") admShowTab102("overview"); /* .102: organized panel opens on Overview */
       $("adminModal").hidden = false;
       $("admMaintState").textContent = "Loading…";
       $("admAnnState").textContent = "Loading…";
       if (!FB.ok){ admSay("Online data couldn't load — check your connection.", true); return; }
-      FB.db.collection("status").doc("maintenance").get().then(function(doc){
+      if (admIsOwner127()) FB.db.collection("status").doc("maintenance").get().then(function(doc){
         var d = doc.exists ? doc.data() : {};
         $("admMaintState").textContent = d.active ? "Maintenance is ON" + (d.message ? " — “" + d.message + "”" : "") : "Maintenance is OFF";
         if (d.message && !$("admMaintMsg").value) $("admMaintMsg").value = d.message;
       }).catch(function(){ $("admMaintState").textContent = "Couldn't load the current state."; });
-      FB.db.collection("status").doc("announcement").get().then(function(doc){
+      if (admIsOwner127()) FB.db.collection("status").doc("announcement").get().then(function(doc){
         var d = doc.exists ? doc.data() : {};
         $("admAnnState").textContent = d.message ? "Announcement showing: “" + d.message + "”" : "No announcement showing.";
         if (d.message && !$("admAnnMsg").value) $("admAnnMsg").value = d.message;
@@ -89870,12 +90122,17 @@ var ICON117={
       admLoadStats70();
       if (typeof renderAdmFeatured100 === "function") renderAdmFeatured100(); /* .100 */
       admLoadReports70();
-      admLoadJams87(); /* .87 W1: the Admin jams list refreshes on every open too */
-      admLoadForums87(); /* .87 W2: the Admin forums section refreshes on every open too */
-      admLoadVerif87(); /* .87 W3: the Admin verification section refreshes on every open too */
+      if (admIsOwner127()){
+        admLoadJams87(); /* .87 W1: the Admin jams list refreshes on every open too */
+        admLoadForums87(); /* .87 W2: the Admin forums section refreshes on every open too */
+        admLoadVerif87(); /* .87 W3: the Admin verification section refreshes on every open too */
+      }
       bindAdminBanners119(); admLoadBanners119(false); /* V1.19 profile banners */
-      admLoadLogs78(); /* .78 §11: the admin action log refreshes on every open too */
-      admLoadRecovery90(); /* .90 W5: recovery request queue refreshes on every open too */
+      if (admIsOwner127()){
+        admLoadLogs78(); /* .78 §11: the admin action log refreshes on every open too */
+        admLoadRecovery90(); /* .90 W5: recovery request queue refreshes on every open too */
+        renderAdmAdmins127(); /* V1.27 */
+      }
       var us70 = $("admUserSearch70"); if (us70) us70.value = "";
       admResetUsers70("browse", "");
     }
@@ -89884,6 +90141,7 @@ var ICON117={
     $("adminClose").addEventListener("click", closeAdmin);
     $("adminModal").addEventListener("click", function(e){ if (e.target === $("adminModal")) closeAdmin(); });
     function admCoinAction(setExact){
+      if (!admIsOwner127()){ admSay("Only the owner account can do this.", true); return; } /* V1.27 */
       var name = $("admCoinUser").value.trim();
       var amt = parseInt($("admCoinAmt").value, 10);
       if (!FB.ok){ admSay("Online data couldn't load — check your connection.", true); return; }
@@ -89903,12 +90161,14 @@ var ICON117={
     $("admGive").addEventListener("click", function(){ admCoinAction(false); });
     $("admSet").addEventListener("click", function(){ admCoinAction(true); });
     function admBanAction(ban){
+      if (!admRole127()) return; /* V1.27 */
       var name = $("admBanUser").value.trim();
       if (!FB.ok){ admSay("Online data couldn't load — check your connection.", true); return; }
       if (name.length < 3){ admSay("Enter the player's username first.", true); return; }
       admSay("Working…");
       admFindProfile(name).then(function(doc){
         if (!doc){ admSay("No player named “" + name + "” — check the spelling.", true); return null; }
+        if (!admCanModerate127(doc.id)){ admSay("Admins can't ban or unban the owner or another admin. Nothing was changed.", true); return null; } /* V1.27 */
         return doc.ref.update({ banned: !!ban, bannedAt: fbTs(), bannedBy: S.user ? S.user.name : "" }).then(function(){
           admSay(ban ? "✓ " + name + " is banned — they can't play until you unban them." : "✓ " + name + " is unbanned and can play again.");
           admLog78(ban ? "user.ban" : "user.unban", doc.id, name, "user", ban ? "Permanent ban" : "Ban lifted"); /* .78 §11 */
@@ -90092,6 +90352,7 @@ var ICON117={
     }
     $("admUnbanAll109").addEventListener("click", admUnbanAll109);
     function admMaintAction(on){
+      if (!admIsOwner127()){ admSay("Only the owner account can do this.", true); return; } /* V1.27 */
       if (!FB.ok){ admSay("Online data couldn't load — check your connection.", true); return; }
       var msg = $("admMaintMsg").value.trim();
       admSay("Working…");
@@ -90106,6 +90367,7 @@ var ICON117={
     $("admMaintOn").addEventListener("click", function(){ admMaintAction(true); });
     $("admMaintOff").addEventListener("click", function(){ admMaintAction(false); });
     function admAnnAction(clear){
+      if (!admIsOwner127()){ admSay("Only the owner account can do this.", true); return; } /* V1.27 */
       if (!FB.ok){ admSay("Online data couldn't load — check your connection.", true); return; }
       var msg = clear ? "" : $("admAnnMsg").value.trim();
       if (!clear && !msg){ admSay("Write the announcement first — or use Clear to take the current one down.", true); return; }
@@ -90193,6 +90455,7 @@ var ICON117={
     var admConfirm36 = null; /* { kind, id } — the row waiting on its Confirm tap */
     function admPunish36(creatorUid, kind, name){
       if (!creatorUid || isOwnerUid(creatorUid) || (typeof isBotUid === "function" && isBotUid(creatorUid))) return Promise.resolve(false);
+      if (!admCanModerate127(creatorUid)) return Promise.resolve(false); /* V1.27: no role, or an admin aiming at the owner/another admin */
       var until = Date.now() + 60 * 60 * 1000; /* exactly 1 hour from the removal */
       return FB.db.collection("profiles").doc(creatorUid).update({
         bannedUntil: until,
@@ -90204,7 +90467,8 @@ var ICON117={
       var title = obj.name || "Untitled";
       var byline = kind === "game" ? (obj.author || "player") : (obj.creator || "player");
       var cuid = kind === "game" ? (obj.ownerUid || "") : (obj.creatorUid || "");
-      var mine = !!cuid && isOwnerUid(cuid);
+      var mine = !!cuid && !!S.user && cuid === S.user.uid; /* V1.27: was isOwnerUid — same for the owner, right for an admin's own content */
+      var mayRemove127 = admIsOwner127() || mine || admCanModerate127(cuid);
       var row = document.createElement("div");
       row.style.cssText = "display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;padding:.45rem 0;border-bottom:1px solid var(--line)";
       var info = document.createElement("div");
@@ -90214,7 +90478,12 @@ var ICON117={
         (mine ? ' <span class="made-tag">YOURS</span>' : "");
       row.appendChild(info);
       var confirming = admConfirm36 && admConfirm36.kind === kind && admConfirm36.id === obj.id;
-      if (!confirming){
+      if (!mayRemove127){
+        var prot127 = document.createElement("span");
+        prot127.className = "adm102-acct-note";
+        prot127.textContent = admProtected127(cuid) ? "Owner/admin content — only the owner can remove this." : "Only the owner can remove this.";
+        row.appendChild(prot127);
+      } else if (!confirming){
         var rb = document.createElement("button");
         rb.type = "button"; rb.className = "btn btn-red sm"; rb.textContent = "Remove";
         rb.addEventListener("click", function(){ admConfirm36 = { kind: kind, id: obj.id }; renderAdminMod36(); });
@@ -90238,7 +90507,7 @@ var ICON117={
       return row;
     }
     function renderAdminMod36(){
-      if (!S.user || !isOwnerUid(S.user.uid)) return;
+      if (!admRole127()) return; /* V1.27 */
       var q = (($("admModSearch") || {}).value || "").trim().toLowerCase();
       function match(name, by){ return !q || ((name || "") + " " + (by || "")).toLowerCase().indexOf(q) >= 0; }
       var gl = $("admGameList");
@@ -90257,6 +90526,7 @@ var ICON117={
       }
     }
     function admLoadTimedBans36(){
+      if (!admRole127()) return; /* V1.27 */
       var host = $("admBanList"); if (!host) return;
       if (!FB.ok){ host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">Offline — timed bans couldn\'t load.</p>'; return; }
       FB.db.collection("profiles").where("bannedUntil", ">", Date.now()).get().then(function(snap){
@@ -90275,9 +90545,14 @@ var ICON117={
     }
     function admRemoveGame36(place){
       admConfirm36 = null;
+      if (!admRole127()) return Promise.resolve(false); /* V1.27 */
+      if (!admIsOwner127() && !(S.user && place.ownerUid === S.user.uid) && !admCanModerate127(place.ownerUid || "")){
+        admSay("Admins can remove regular players' games only — never the owner's or another admin's. Nothing was removed.", true);
+        renderAdminMod36(); return Promise.resolve(false);
+      }
       if (!FB.ok){ admSay("Online data couldn't load — check your connection.", true); renderAdminMod36(); return Promise.resolve(false); }
       admSay("Working…");
-      var mine = isOwnerUid(place.ownerUid || "");
+      var mine = !!S.user && (place.ownerUid || "") === S.user.uid; /* V1.27 */
       /* .78 §11: returns a promise of true/false (removal landed or not)
          so the report queue can mark a report actioned only on success;
          exactly ONE adminLogs entry per removal (the punish is part of
@@ -90306,9 +90581,14 @@ var ICON117={
     }
     function admRemoveItem36(it){
       admConfirm36 = null;
+      if (!admRole127()) return Promise.resolve(false); /* V1.27 */
+      if (!admIsOwner127() && !(S.user && it.creatorUid === S.user.uid) && !admCanModerate127(it.creatorUid || "")){
+        admSay("Admins can remove regular players' items only — never the owner's or another admin's. Nothing was removed.", true);
+        renderAdminMod36(); return Promise.resolve(false);
+      }
       if (!FB.ok){ admSay("Online data couldn't load — check your connection.", true); renderAdminMod36(); return Promise.resolve(false); }
       admSay("Working…");
-      var mine = isOwnerUid(it.creatorUid || "");
+      var mine = !!S.user && (it.creatorUid || "") === S.user.uid; /* V1.27 */
       /* .78 §11: same promise-of-true/false contract as admRemoveGame36,
          and exactly one adminLogs entry per removal. */
       return FB.db.collection("createdItems").doc(it.id).update({ removed: true, removedAt: fbTs(), removedBy: S.user ? S.user.name : "" }).then(function(){
@@ -90362,6 +90642,7 @@ var ICON117={
     var ADM70_PAGE = 50;
     var ADM70_MAXROWS = 200;
     function admLoadStats70(){
+      if (!admRole127()) return; /* V1.27 */
       var host = $("admStats70"); if (!host) return;
       if (!FB.ok){ host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">Offline — site stats need a connection.</p>'; return; }
       host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">Counting…</p>';
@@ -90389,6 +90670,7 @@ var ICON117={
       } catch(e){ return "unknown time"; }
     }
     function admLoadReports70(){
+      if (!admRole127()) return; /* V1.27 */
       var host = $("admReports70"); if (!host) return;
       if (!FB.ok){ host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">Offline — reports couldn\'t load.</p>'; return; }
       host.innerHTML = '<p class="prof-note" style="margin:0;text-align:left">Loading…</p>';
@@ -90442,7 +90724,7 @@ var ICON117={
       disBtn79.disabled = (openCount79 === 0);
       disBtn79.addEventListener("click", function(){ admDismissAllReports79(); });
       disBar79.appendChild(disBtn79);
-      host.appendChild(disBar79);
+      if (admIsOwner127()) host.appendChild(disBar79); /* V1.27: dismissing the whole queue at once is the owner's */
       var shown = ADM70.reports.filter(function(r){
         var st = r.data.status || "open";
         if (ADM70.reportFilter !== "all" && st !== ADM70.reportFilter) return false;
@@ -90473,6 +90755,13 @@ var ICON117={
         (d.actionNote ? "<br><span style=\"color:var(--muted)\">Action: " + esc(d.actionNote) + (d.actionedBy ? " — by " + esc(d.actionedBy) : "") + "</span>" : "");
       row.appendChild(info);
       if (status !== "open") return row; /* handled reports are read-only rows */
+      if (!admIsOwner127() && d.targetUid && admProtected127(d.targetUid)){ /* V1.27 */
+        var ownNote127 = document.createElement("div");
+        ownNote127.className = "adm102-acct-note";
+        ownNote127.textContent = "About the owner or an admin — the owner handles this one.";
+        row.appendChild(ownNote127);
+        return row;
+      }
       var btnBar = document.createElement("div");
       function mkBtn(label, cls, fn){
         var b = document.createElement("button");
@@ -90509,10 +90798,11 @@ var ICON117={
       /* action buttons — shown only when the §4 report carries the ids
          that make the action possible (targetId / targetUid); a
          name-only report is dismiss-only, exactly as designed */
-      if ((d.targetKind === "game" || d.targetKind === "item") && d.targetId){
+      if ((d.targetKind === "game" || d.targetKind === "item") && d.targetId &&
+          (admIsOwner127() || admCanModerate127(d.targetUid || ""))){ /* V1.27 */
         mkBtn("Remove content", "btn-red", function(){ ADM70.confirmReportAct = { id: id, act: "remove" }; ADM70.confirmReport = null; renderAdmReports70(); });
       }
-      if (d.targetUid && !isOwnerUid(d.targetUid)){
+      if (d.targetUid && !isOwnerUid(d.targetUid) && admCanModerate127(d.targetUid)){
         mkBtn("Ban user (1h)", "btn-red", function(){ ADM70.confirmReportAct = { id: id, act: "ban" }; ADM70.confirmReport = null; renderAdmReports70(); });
       }
       mkBtn("Dismiss report", "", function(){ ADM70.confirmReport = id; ADM70.confirmReportAct = null; renderAdmReports70(); });
@@ -90526,6 +90816,11 @@ var ICON117={
        and the panel says so plainly). Logs report.dismiss /
        report.actioned on success. */
     function admMarkReport78(id, d, status, note){
+      if (!admRole127()) return Promise.resolve(false); /* V1.27 */
+      if (!admIsOwner127() && d && d.targetUid && admProtected127(d.targetUid)){
+        admSay("Reports about the owner or an admin are the owner's to decide. Nothing was changed.", true);
+        return Promise.resolve(false);
+      }
       return FB.db.collection("reports").doc(id).update({
         status: status, actionedAt: fbTs(), actionedBy: S.user ? S.user.name : "", actionNote: note
       }).then(function(){
@@ -90585,6 +90880,7 @@ var ICON117={
        sentence. The snapshot is {id, data} pairs taken before the
        confirm, so the per-report reloads mid-batch cannot disturb it. */
     function admDismissAllConfirmed79(list79){
+      if (!admIsOwner127()) return; /* V1.27 */
       var total79 = list79.length, done79 = 0;
       function stopped79(){
         if (done79 === 0){ admLoadReports70(); return; }
@@ -90612,8 +90908,13 @@ var ICON117={
        The report is marked actioned only when the action really landed. */
     function admActionReport78(id, act){
       ADM70.confirmReportAct = null;
+      if (!admRole127()) return; /* V1.27 */
       var d = admReportData78(id);
       if (!d){ admLoadReports70(); return; }
+      if (!admIsOwner127() && !admCanModerate127(d.targetUid || "")){
+        admSay("Admins can act on reports about regular players only — never the owner or another admin. Nothing was changed.", true);
+        renderAdmReports70(); return;
+      }
       if (!FB.ok){ admSay("Online data couldn't load — check your connection.", true); return; }
       admSay("Working…");
       if (act === "ban"){
@@ -90684,7 +90985,8 @@ var ICON117={
       docs.forEach(function(d){
         var dd = d.data() || {};
         if (ADM70.users.some(function(x){ return x.uid === d.id; })) return;
-        ADM70.users.push({ uid: d.id, name: dd.username || "player", email: dd.email || "", coins: dd.coins || 0, banned: !!dd.banned, bannedUntil: dd.bannedUntil || 0, modRemoval: (dd.modRemoval && typeof dd.modRemoval === "object") ? dd.modRemoval : null, recoveryEmail88: (typeof dd.recoveryEmail88 === "string" ? dd.recoveryEmail88 : ""), parentEmail88: (typeof dd.parentEmail88 === "string" ? dd.parentEmail88 : ""), lastSeen98: (typeof tsToMillis === "function" ? tsToMillis(dd.lastSeen) : 0), legacyEmails98: ("email" in dd) || ("recoveryEmail88" in dd) || ("parentEmail88" in dd), privChecked98: false, hasBanner119: !!dd.profileBanner119, bannerBlocked119: dd.bannerBlocked119 === true }); /* V1.19 booleans only, never the image */ /* .98: legacy email fields flag the row for the privatize button; accountPrivate98 overlay below prefers private values */
+        var own127 = admIsOwner127(); /* V1.27: emails/Coins/last-seen are the owner's — a limited admin's list never carries them */
+        ADM70.users.push({ uid: d.id, name: dd.username || "player", email: own127 ? (dd.email || "") : "", coins: own127 ? (dd.coins || 0) : 0, banned: !!dd.banned, bannedUntil: dd.bannedUntil || 0, modRemoval: (dd.modRemoval && typeof dd.modRemoval === "object") ? dd.modRemoval : null, recoveryEmail88: (own127 && typeof dd.recoveryEmail88 === "string") ? dd.recoveryEmail88 : "", parentEmail88: (own127 && typeof dd.parentEmail88 === "string") ? dd.parentEmail88 : "", lastSeen98: (own127 && typeof tsToMillis === "function") ? tsToMillis(dd.lastSeen) : 0, legacyEmails98: own127 && (("email" in dd) || ("recoveryEmail88" in dd) || ("parentEmail88" in dd)), privChecked98: false, hasBanner119: !!dd.profileBanner119, bannerBlocked119: dd.bannerBlocked119 === true }); /* V1.19 booleans only, never the image */ /* .98: legacy email fields flag the row for the privatize button; accountPrivate98 overlay below prefers private values */
       });
       if (docs.length) ADM70.lastDoc = docs[docs.length - 1];
       ADM70.hasMore = docs.length === ADM70_PAGE;
@@ -90775,6 +91077,7 @@ var ICON117={
       }).catch(function(){ if (still98()) return legacyEmail98(); return null; });
     }
     function admLoadUsers70(refresh){
+      if (!admRole127()) return; /* V1.27 */
       if (!FB.ok) return;
       if (ADM70.loading) return;
       if (ADM70.lookupKind98) return; /* .98: email/UID lookup is single-result, no paging */
@@ -91249,6 +91552,8 @@ var ICON117={
       var timed = (e.bannedUntil || 0) > Date.now();
       var pill = isOwnerUid(e.uid)
         ? '<span class="adm102-pill warn">Owner</span>'
+        : isAdminUid127(e.uid)
+          ? '<span class="adm102-pill admin127">Admin</span>' /* V1.27 */
         : e.banned
           ? '<span class="adm102-pill bad">Banned</span>'
           : timed
@@ -91273,7 +91578,7 @@ var ICON117={
       row.innerHTML = '<div class="adm102-acct-head">' +
         '<span class="avatar-dot" style="background:#5b6b8c">' + esc((e.name || "?").charAt(0).toUpperCase()) + '</span>' +
         '<span class="fname">' + nameHTML(e.name, e.uid) + '</span>' + pill +
-        '<span class="adm102-acct-coins">' + fmtCoins(e.coins || 0) + ' Coins</span></div>' + meta;
+        (admIsOwner127() ? '<span class="adm102-acct-coins">' + fmtCoins(e.coins || 0) + ' Coins</span>' : '') + '</div>' + meta; /* V1.27 */
       row.addEventListener("click", function(){ openPublicProfile32(e.uid, e.name, null); });
       var bar = document.createElement("div");
       bar.className = "adm102-acct-actions";
@@ -91333,11 +91638,15 @@ var ICON117={
             mk103("Disable login", "", function(){ admSetDisabled103(e, true); });
             mk103("Enable login", "", function(){ admSetDisabled103(e, false); });
             mk103("Delete account", "btn-red", function(){ admDeleteAccount103(e); });
+            if (isAdminUid127(e.uid)) mk103("🛡️ Remove Admin", "btn-red", function(){ admSetAdmin127(e, false); }); /* V1.27 */
+            else mk103("🛡️ Give Admin", "", function(){ admSetAdmin127(e, true); });
           }
         }
         /* the owner can never ban themselves; bots never appear here — the
-           list is real `profiles` docs only, and bots live in page defs */
-        if (!isOwnerUid(e.uid)){
+           list is real `profiles` docs only, and bots live in page defs.
+           V1.27: a limited admin gets no ban button on the owner or
+           another admin either (admTimedBan70 re-checks). */
+        if (!isOwnerUid(e.uid) && admCanModerate127(e.uid)){
           if (timed){
             var lb = document.createElement("button");
             lb.type = "button"; lb.className = "btn sm"; lb.textContent = "Lift timed ban";
@@ -91357,6 +91666,12 @@ var ICON117={
           pb98.addEventListener("click", function(ev){ ev.stopPropagation(); admPrivatize98(e); });
           bar.appendChild(pb98);
         }
+        if (!admIsOwner127() && e.hasBanner119 && admCanModerate127(e.uid)){ /* V1.27 */
+          var bn127 = document.createElement("button");
+          bn127.type = "button"; bn127.className = "btn btn-red sm"; bn127.textContent = "🖼️ Remove banner";
+          bn127.addEventListener("click", function(ev){ ev.stopPropagation(); admBannerWrite119({ uid: e.uid, name: e.name }, "remove"); });
+          bar.appendChild(bn127);
+        }
         var vb = document.createElement("button");
         vb.type = "button"; vb.className = "btn sm"; vb.textContent = "View profile";
         vb.addEventListener("click", function(ev){ ev.stopPropagation(); openPublicProfile32(e.uid, e.name, null); });
@@ -91374,8 +91689,10 @@ var ICON117={
     }
     function admTimedBan70(e, ban){
       ADM70.confirmUid = null;
+      if (!admRole127()) return Promise.resolve(false); /* V1.27 */
       if (!FB.ok){ admSay("Online data couldn't load — check your connection.", true); return Promise.resolve(false); }
-      if (isOwnerUid(e.uid)){ admSay("That's your own account — the owner can't be timed-banned.", true); return Promise.resolve(false); }
+      if (isOwnerUid(e.uid)){ admSay(admIsOwner127() ? "That's your own account — the owner can't be timed-banned." : "Admins can't ban the owner. Nothing was changed.", true); return Promise.resolve(false); }
+      if (!admCanModerate127(e.uid)){ admSay("Admins can't ban or unban another admin. Nothing was changed.", true); return Promise.resolve(false); } /* V1.27 */
       admSay("Working…");
       var ref = FB.db.collection("profiles").doc(e.uid);
       var upd = ban
@@ -91400,7 +91717,7 @@ var ICON117={
     }
     function renderAdmUsers70(){
       var host = $("admUserList70");
-      if (!host || !S.user) return;
+      if (!host || !S.user || !admRole127()) return; /* V1.27 */
       if (!ADM70.wired){
         ADM70.wired = true;
         var f70 = $("admUserSearch70");
@@ -91408,7 +91725,7 @@ var ICON117={
           if (ev.key !== "Enter") return;
           ev.preventDefault();
           var q = f70.value.trim();
-          if (q.indexOf("@") >= 0 || /^[A-Za-z0-9]{20,}$/.test(q)){ admLookup98(q); return; } /* .98: email or UID */
+          if (admIsOwner127() && (q.indexOf("@") >= 0 || /^[A-Za-z0-9]{20,}$/.test(q))){ admLookup98(q); return; } /* .98: email or UID; V1.27 owner only */
           if (q.length < 2){ var n = $("admUserNote70"); if (n) n.textContent = "Type at least 2 characters of a username, or a full email / account ID."; return; }
           admResetUsers70("search", q);
         });
@@ -92312,11 +92629,12 @@ var ICON117={
     /* ---------- Creator Hub help: Design clothes shortcut ---------- */
     var creatorDesign100El = $("creatorDesign100");
     if (creatorDesign100El) creatorDesign100El.addEventListener("click", function(){
-      if (typeof openCreator === "function") openCreator();
+      if (typeof openCreator127 === "function") openCreator127(); /* V1.27 */
     });
 
     /* ---------- Admin: featured picks ---------- */
     function renderAdmFeatured100(){
+      if (!admRole127()) return; /* V1.27 */
       var host = $("admFeatList100"), pick = $("admFeatPick100"), state = $("admFeatState100");
       if (!host || !pick) return;
       if (ADM_FEAT_DRAFT100 === null) ADM_FEAT_DRAFT100 = (FEATURED100 || []).slice();
@@ -92374,6 +92692,7 @@ var ICON117={
     }
     var admFeatAdd100El = $("admFeatAdd100");
     if (admFeatAdd100El) admFeatAdd100El.addEventListener("click", function(){
+      if (!admRole127()) return; /* V1.27 */
       var pick = $("admFeatPick100");
       if (!pick || !pick.value) return;
       if (ADM_FEAT_DRAFT100 === null) ADM_FEAT_DRAFT100 = (FEATURED100 || []).slice();
@@ -92385,7 +92704,7 @@ var ICON117={
     });
     var admFeatSave100El = $("admFeatSave100");
     if (admFeatSave100El) admFeatSave100El.addEventListener("click", function(){
-      if (!S.user || !isOwnerUid(S.user.uid)) return;
+      if (!admRole127()) return; /* V1.27: featured picks are shared with granted admins (rules: status/featured100 only) */
       if (!FB.ok){ admSay("Online data couldn't load — check your connection.", true); return; }
       var ids = (ADM_FEAT_DRAFT100 || []).slice(0, 8);
       admSay("Working…");
@@ -93032,6 +93351,7 @@ var ICON117={
        so non-owners never reach this code's UI at all. */
     var ADM_TAB102 = "overview";
     function admShowTab102(name, focusTab){
+      if (!admIsOwner127() && ["recovery", "announce", "owner"].indexOf(name) >= 0) name = "overview"; /* V1.27 */
       var tabs = document.querySelectorAll("[data-adm-tab]");
       var found = false;
       tabs.forEach(function(t){ if (t.getAttribute("data-adm-tab") === name) found = true; });
@@ -94081,9 +94401,9 @@ var ICON117={
       $("creator120").hidden = false; renderCreator120();
     }
     function closeCreator120(){ if ($("creator120")) $("creator120").hidden = true; if ($("creator120Stage")) $("creator120Stage").innerHTML = ""; DRAFT_ITEM = null; }
-    function publishCreator120(){
+    function publishCreator120(onDone127){
       var s = CR120, err = $("creator120Err");
-      function fail(m){ if (err) err.textContent = m; toast(m); }
+      function fail(m){ if (err) err.textContent = m; toast(m); if (onDone127) onDone127(false, m); }
       if (!S.user || S.user.guest) return fail("Sign in to publish custom items so other players can buy them.");
       if (!FB.ok || !FB.db) return fail("Blox is offline right now. Nothing was charged.");
       if (typeof maintLock85 === "function" && maintLock85()) return fail("Blox is under maintenance right now.");
@@ -94107,7 +94427,7 @@ var ICON117={
         if (!s.editingId) equipItem(S.user, it.type, it.id, it.slot);
         saveProfile(); updateCoins(); closeCreator120();
         toast(s.editingId ? "Item updated." : "Published! Your " + it.name + " is in the Shop" + (it.offSale ? " (off sale until you turn it back on)." : "."));
-        S.stab = "made"; show("shop", true);
+        S.stab = "made"; show("shop", true); if (onDone127) onDone127(true);
       }).catch(function(){ fail("That did not save, and you were not charged. Check your connection and try again."); });
     }
     function openMyItems120(){
@@ -94141,20 +94461,8 @@ var ICON117={
       body.appendChild(btn120("＋ New custom item", "btn btn-gold", function(){ openCreator120("hair"); }));
     }
     function injectCreatorButtons120(){
-      [["btnCreateItem","shop"],["btnCreateItemAvatar","avatar"],["btnCreateItemProfile","profile"]].forEach(function(pair){
-        var old = $(pair[0]); if (!old || $("creator120Btn-" + pair[1])) return;
-        var b = btn120("✨ Hair, heads & faces", "btn btn-gold", function(){ openCreator120("hair"); });
-        b.id = "creator120Btn-" + pair[1]; old.parentNode.insertBefore(b, old.nextSibling);
-        var mine = btn120("My items", "btn", openMyItems120); mine.id = "creator120Mine-" + pair[1];
-        b.parentNode.insertBefore(mine, b.nextSibling);
-      });
-      var typeBtns = $("crTypeBtns");
-      if (typeBtns && !$("creator120FromDesigner")){
-        var b2 = btn120("✨ Hair, heads, drawn faces & scratch hats/gear", "btn btn-gold", function(){
-          if ($("createModal")) $("createModal").hidden = true; openCreator120("hair");
-        });
-        b2.id = "creator120FromDesigner"; typeBtns.parentNode.insertBefore(b2, typeBtns.nextSibling);
-      }
+      /* V1.27: no separate "Hair, heads & faces" / "My items" buttons any
+         more — the Avatar Creator button next to them has all of it. */
     }
 
     /* ----- separated game-page tabs + real presence ----- */
@@ -95518,46 +95826,19 @@ var ICON117={
     ];
     function easyIs120(type){ return ["hair","head","face","hat","gear"].indexOf(type) >= 0; }
     function easyOpenPreset123(type, preset){
-      closeHub123();
-      if (easyIs120(type)){
-        openCreator120(type);
-        if (!CR120) return;
-        var d = JSON.parse(JSON.stringify(preset[2] || {}));
-        Object.assign(CR120, d);
-        if (d.parts){ CR120.mode = "scratch"; CR120.parts = sanitizeAccParts(d.parts); }
-        CR120.name = preset[0]; CR120.price = preset[1];
-        EASY_HIST123 = { undo:[], redo:[] };
-        renderCreator120();
-      } else {
-        openCreator();
-        crLoadDesign96(JSON.parse(JSON.stringify(preset[2])));
-        $("crName").value = preset[0]; CR.nameDirty96 = true;
-        $("crPrice").value = preset[1];
-        CR.step96 = 2; CR.touched96 = true;
-        renderCrControls96(); refreshCrPreview96(true);
+      /* V1.27: presets land in the one Avatar Creator */
+      openCreator127(type);
+      if ($("creator127") && !$("creator127").hidden){
+        uPreset127(type, preset); U127.step = 2; renderCreator127();
+        toast("✨ " + preset[0] + " is ready — change the colors, then publish. That's it!");
       }
-      toast("✨ " + preset[0] + " is ready — change the colors, then publish. That's it!");
     }
     function easyDuplicate123(it){
+      /* V1.27: duplicates land in the one Avatar Creator */
       if (!it) return;
-      closeHub123();
-      var copy = JSON.parse(JSON.stringify(it));
-      delete copy.id; delete copy.creatorUid; delete copy.sales; delete copy.removed;
-      copy.name = (String(it.name || "My Item").replace(/ Copy$/, "") + " Copy").slice(0, 24);
-      if (easyIs120(it.type)){
-        openCreator120(it.type, copy);
-        if (CR120){ CR120.editingId = ""; CR120.original = null; CR120.name = copy.name; renderCreator120(); }
-      } else if (CR_TYPES96.indexOf(it.type) >= 0){
-        openCreator();
-        crLoadDesign96(copy);
-        $("crName").value = copy.name; CR.nameDirty96 = true;
-        $("crPrice").value = it.price || 25;
-        CR.step96 = 2; CR.touched96 = true;
-        renderCrControls96(); refreshCrPreview96(true);
-      } else { toast("That kind of item can't be copied in the designer."); return; }
-      toast("📋 Copy made — tweak it and publish it as a new item (the usual 25-Coin fee).");
+      openCreator127();
+      if ($("creator127") && !$("creator127").hidden) uDuplicate127(it);
     }
-    /* ---- Studio game templates ---- */
     function easyGameParts123(kind){
       var parts = [];
       function B(x, y, z, sx, sy, sz, c){ parts.push(mkPart("block", x, y, z, { sx:sx, sy:sy, sz:sz, color:c })); }
@@ -95683,8 +95964,8 @@ var ICON117={
       if (screen === "home"){
         var g = el120("div", "hub-grid123");
         g.appendChild(hubCard123("🎮", "Make a Game", "Obby, town, race track… built in 1 tap", function(){ HUB123.screen = "game"; renderHub123(); }, "hub-big123"));
-        g.appendChild(hubCard123("👕", "Make an Item", "Hair, hats, clothes, gear — start from a preset", function(){ HUB123.screen = "item"; renderHub123(); }, "hub-big123"));
-        g.appendChild(hubCard123("👗", "Make a Bundle", "Your pieces as one outfit, one tap to wear", function(){ HUB123.screen = "bundle"; HUB123.bundle = null; renderHub123(); }, "hub-big123"));
+        g.appendChild(hubCard123("✨", "Avatar Creator", "Hair, hats, faces, clothes, gear, bundles — all in one screen", function(){ openCreator127(); }, "hub-big123")); /* V1.27 */
+        g.appendChild(hubCard123("👗", "Make a Bundle", "Your pieces as one outfit, one tap to wear", function(){ openCreator127("bundle"); }, "hub-big123")); /* V1.27 */
         g.appendChild(hubCard123("🎟️", "Make a Gamepass", "VIP, speed, 2x coins for your game", function(){ HUB123.screen = "pass"; renderHub123(); }, "hub-big123"));
         body.appendChild(g);
         var mine = CUSTOM_ITEMS.filter(function(it){ return S.user && it.creatorUid === S.user.uid && !it.removed; });
@@ -95699,7 +95980,7 @@ var ICON117={
             c.appendChild(el120("p", "", it.type + " · " + (it.price ? it.price + " Coins" : "Free")));
             var r = el120("div", "row120");
             r.appendChild(btn120("📋 Duplicate", "btn btn-gold sm", function(){ easyDuplicate123(it); }));
-            if (easyIs120(it.type)) r.appendChild(btn120("Edit", "btn sm", function(){ closeHub123(); openCreator120(it.type, it); }));
+            r.appendChild(btn120("Edit", "btn sm", function(){ openCreator127(); U127.type = it.type; U127.editing = true; CR120 = creatorState120(it.type, it); U127.step = 2; renderCreator127(); })); /* V1.27 */
             c.appendChild(r); g2.appendChild(c);
           });
           body.appendChild(g2);
@@ -96015,7 +96296,7 @@ var ICON117={
       if (r.custom){
         /* somebody else's design stays theirs: same kind, same color family */
         var list = EASY_PRESETS123[r.type] || [];
-        if (!list.length){ openHub123("item"); return; }
+        if (!list.length){ openCreator127(r.type); return; } /* V1.27 */
         var pr = JSON.parse(JSON.stringify(list[0]));
         if (it.color && pr[2].color) pr[2].color = it.color;
         if (it.base && pr[2].base) pr[2].base = it.base;
@@ -96031,19 +96312,20 @@ var ICON117={
         var kind = it.kind || (hairKinds120().indexOf(r.id) >= 0 ? r.id : "shaggy");
         easyOpenPreset123("hair", ["My " + String(it.name || "Hair").slice(0, 18), 40, { kind:kind, len:it.len || "normal", color:it.base || "#3a2a1c" }]);
       } else if (r.type === "hat" || r.type === "gear"){
-        closeHub123(); openCreator120(r.type);
+        openCreator127(r.type); /* V1.27 */
         if (CR120){
           CR120.mode = "classic"; CR120.shape = crShapeKey96(r.type, it.shape || r.id);
           CR120.color = it.color || "#8b4fa8"; CR120.name = ("My " + String(it.name || "Item")).slice(0, 24);
-          CR120.price = Math.max(5, it.price || 40); renderCreator120();
+          CR120.price = Math.max(5, it.price || 40); renderCreator127();
         }
       } else if (r.type === "face"){
-        closeHub123(); openCreator();
-        crLoadDesign96({ type:"face", shape:it.shape || r.id, color:it.color || "#26221f" });
-        $("crName").value = ("My " + String(it.name || "Face")).slice(0, 24); CR.nameDirty96 = true;
-        $("crPrice").value = Math.max(5, it.price || 30); CR.step96 = 2; CR.touched96 = true;
-        renderCrControls96(); refreshCrPreview96(true);
-      } else openHub123("item");
+        openCreator127("face"); /* V1.27 */
+        if (CR120){
+          CR120.emoji = it.emoji || "😀"; CR120.img = "";
+          CR120.name = ("My " + String(it.name || "Face")).slice(0, 24);
+          CR120.price = Math.max(5, it.price || 30); renderCreator127();
+        }
+      } else openCreator127();
     }
     function easyDetail123(){
       if (typeof ITEM_DETAIL84 === "undefined" || !ITEM_DETAIL84) return;
@@ -96081,6 +96363,601 @@ var ICON117={
         host.appendChild(btn120("✨ Make like this", "btn btn-gold sm", function(){ easyMakeLike123(r); }));
       if (r.custom && r.item && r.item.creatorUid === S.user.uid)
         host.appendChild(btn120("📋 Duplicate mine", "btn sm", function(){ closeItemDetail84(); easyDuplicate123(r.item); }));
+    }
+    /* ================= V1.27 ONE AVATAR CREATOR =================
+       Jeffery: "Make it so with the avatar creating its all combined of
+       the easy a simple stuff like that." Everything avatar-shaped used
+       to live in three places — the .96 clothes designer (shirts, pants,
+       T-shirts, accessories, decals), the V1.20 custom creator (hair,
+       heads, drawn faces, scratch hats/gear) and the V1.23 hub screens
+       (presets, bundle, duplicate). This is the one screen in front of
+       all of it: 1 Pick (every type, a bundle, copy or edit one of
+       yours, continue a saved draft) -> 2 Style (make-like-this presets,
+       materials, colors, sliders, drawing/uploads, live preview on your
+       avatar the whole time) -> 3 Publish (name, price, fee, 70%).
+       It is a front door, not a third engine: the state is the real
+       CR120 / CR state and publishing calls the real publishCreator120 /
+       crPublish96, so fees (25 Coins, charged only after the write),
+       prices (120 types free or 5-500, clothes 5-500), 70%, item shapes
+       and Firestore fields are exactly what they were. Bundles save
+       through the same outfit-preset path as the hub wizard. The hub
+       keeps games and gamepasses; its item and bundle cards land here. */
+    var U127 = { step:1, type:"hair", bundle:null, bundleName:"", partSel:0, editing:false, yaw:0, timer:null };
+    var U_TYPES127 = [
+      ["hair","💇","Hair","Styles, length, any color"],
+      ["hat","🎩","Hat","Presets or build from parts"],
+      ["face","😀","Face","Emoji, draw it, or a picture"],
+      ["head","🧑","Head","Classic, robot, alien…"],
+      ["shirt","👕","Shirt","Hoodies, jerseys, galaxy…"],
+      ["pants","👖","Pants","Jeans, camo, track…"],
+      ["tshirt","🖼️","T-Shirt","A picture on your chest"],
+      ["gear","⚔️","Gear","Swords, wands, blasters"],
+      ["acc","🕶️","Accessory","Shades, backpacks, gloves"],
+      ["decal","🎨","Decal","A picture for tees & Studio"],
+      ["bundle","👗","Bundle","Your pieces as one outfit"]
+    ];
+    var U_MATERIALS127 = [["Gold",["#f5b301","#ffd34d","#b8860b"]],["Ice",["#39c2e8","#bfe6f5","#ffffff"]],
+      ["Neon",["#39ff88","#e56bb1","#39c2e8"]],["Galaxy",["#171c3a","#8b4fa8","#e56bb1"]],
+      ["Fire",["#23252b","#f2780c","#e5484d"]],["Candy",["#f2a7c3","#ffffff","#e56bb1"]],
+      ["Royal",["#5b2a86","#f5b301","#ffffff"]],["Forest",["#1f6b2a","#3f9e4d","#7a4a21"]]];
+    function uIs120127(){ return U127.editing || easyIs120(U127.type); }
+    function uName127(){
+      if (U127.type === "bundle") return U127.bundleName || "My Bundle";
+      return uIs120127() ? (CR120 && CR120.name) || "My Item" : ($("crName").value.trim() || crAutoName96());
+    }
+    function uPrice127(){
+      return uIs120127() ? Number(CR120 && CR120.price) : Number($("crPrice").value);
+    }
+    function uChanged127(){
+      if (!uIs120127() && U127.type !== "bundle"){ CR.touched96 = true; crSaveDraftSoon96(); }
+      clearTimeout(U127.timer);
+      U127.timer = setTimeout(uPreview127, 120);
+    }
+    function uPreview127(){
+      var host = $("creator127Stage"); if (!host || !S.user) return;
+      var look = Object.assign({}, S.user, { colors:Object.assign({}, S.user.colors || {}), bodyParts:Object.assign({}, S.user.bodyParts || {}) });
+      try {
+        if (U127.type === "bundle"){
+          if (!U127.bundle) U127.bundle = snapshotAvatar(S.user);
+          applyOutfit(look, sanitizeOutfit78(S.user, U127.bundle) || U127.bundle);
+          DRAFT_ITEM = null;
+        } else if (uIs120127()){
+          DRAFT_ITEM = creatorItem120(); registerCustomHair120(DRAFT_ITEM);
+          equipItem(look, CR120.type, DRAFT_ITEM.id, DRAFT_ITEM.slot);
+        } else {
+          crNormalize96(); DRAFT_ITEM = draftItem();
+          equipItem(look, CR.type, "u_draft", CR.accSlot);
+        }
+      } catch(e){}
+      /* release the old preview's WebGL context — sliders re-render a lot */
+      var old127 = host.querySelector("canvas");
+      if (old127){ try { var gl127 = old127.getContext("webgl2") || old127.getContext("webgl");
+        var lose127 = gl127 && gl127.getExtension("WEBGL_lose_context"); if (lose127) lose127.loseContext(); } catch(e){} }
+      host.innerHTML = "";
+      if (window.THREE) makeAvatarStage(host, look, false, U127.yaw);
+      else if (DRAFT_ITEM) host.innerHTML = itemArt(DRAFT_ITEM);
+      else { try { host.innerHTML = itemArt(Object.assign({ type:"shirt" }, shirtById(look.shirt))); } catch(e){ host.textContent = "👗"; } }
+      var cap = $("creator127Caption");
+      if (cap) cap.textContent = uName127() + (U127.type === "bundle" ? " · bundle" :
+        " · " + (uPrice127() ? uPrice127() + " Coins" : "Free") + (U127.editing ? " · editing yours" : ""));
+    }
+    function uPreset127(type, pr){
+      var d = JSON.parse(JSON.stringify(pr[2] || {}));
+      if (easyIs120(type)){
+        if (!CR120 || CR120.type !== type || U127.editing) CR120 = creatorState120(type);
+        U127.editing = false;
+        Object.assign(CR120, d);
+        if (d.parts){ CR120.mode = "scratch"; CR120.parts = sanitizeAccParts(d.parts); }
+        if (type === "face" && d.emoji) CR120.img = "";
+        CR120.name = pr[0]; CR120.price = pr[1];
+      } else {
+        crLoadDesign96(d);
+        $("crName").value = pr[0]; CR.nameDirty96 = true; $("crPrice").value = pr[1];
+        CR.touched96 = true;
+      }
+      U127.partSel = 0;
+    }
+    function uInitType127(type){
+      U127.type = type; U127.editing = false; U127.partSel = 0;
+      if (type === "bundle"){ U127.bundle = snapshotAvatar(S.user); U127.bundleName = ""; return; }
+      if (easyIs120(type)){
+        CR120 = creatorState120(type);
+        var list = EASY_PRESETS123[type] || [];
+        if (list.length) uPreset127(type, list[0]);
+      } else {
+        var recents = CR.recentColors96;
+        CR = crDefaults96(); CR.recentColors96 = recents;
+        crSetType96(type);
+        var list2 = EASY_PRESETS123[type] || [];
+        if (list2.length) uPreset127(type, list2[0]);
+        else if (type === "decal"){
+          CR.decalImg = crEmojiToImg96("⭐"); CR.decalMode96 = "emoji";
+          $("crName").value = "Star Decal"; CR.nameDirty96 = true; $("crPrice").value = 25;
+        }
+        CR.touched96 = true;
+      }
+    }
+    function uColor127(label, get, set){
+      var wrap = el120("div", "wide120");
+      wrap.appendChild(el120("div", "cr-label", label));
+      var row = el120("div", "swatches");
+      BODY_COLORS.slice(0, 20).forEach(function(c){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "swatch" + (get() === c ? " sel" : "");
+        b.style.background = c; b.setAttribute("aria-label", label + " " + (CR_COLOR_NAMES96[c] || c));
+        b.addEventListener("click", function(){ set(c); renderCreator127(); });
+        row.appendChild(b);
+      });
+      var inp = input120("color", crHex96(get()) ? get() : "#8b4fa8");
+      inp.setAttribute("aria-label", label + " — any color");
+      inp.addEventListener("input", function(){ set(inp.value); uChanged127(); });
+      row.appendChild(inp);
+      wrap.appendChild(row);
+      return wrap;
+    }
+    function uSelect127(label, options, value, fn){
+      var s = select120(options, value);
+      s.addEventListener("change", function(){ fn(s.value); });
+      return field120(label, s);
+    }
+    function uUpload127(label, fn){
+      var i = input120("file", "", { accept:"image/*" });
+      i.addEventListener("change", function(){
+        readUploadImage(i, function(url){ var ok = img120(url); if (!ok){ toast("That image is still too large after shrinking."); return; } fn(ok); },
+          function(m){ toast(m || "That image could not be read."); });
+      });
+      return field120(label, i);
+    }
+    /* one part at a time, big sliders — same parts, same caps */
+    function uParts127(host, parts, setParts){
+      host.appendChild(el120("h4", "", "Parts (" + parts.length + " of 12)"));
+      var row = el120("div", "row120");
+      parts.forEach(function(p, i){
+        row.appendChild(btn120("Part " + (i + 1), "btn sm" + (i === U127.partSel ? " btn-blue" : ""), function(){ U127.partSel = i; renderCreator127(); }));
+      });
+      if (parts.length < 12) row.appendChild(btn120("＋ Add part", "btn sm", function(){
+        parts.push({ shape:"box", x:0, y:.25, z:0, sx:.3, sy:.3, sz:.3, color:"#39c2e8", rx:0, ry:0, rz:0 });
+        U127.partSel = parts.length - 1; renderCreator127();
+      }));
+      if (parts.length && parts.length < 12) row.appendChild(btn120("📋 Duplicate part", "btn sm", function(){
+        var p = JSON.parse(JSON.stringify(parts[U127.partSel] || parts[0]));
+        p.x = Math.max(-1, Math.min(1, p.x + 0.18)); parts.push(p);
+        U127.partSel = parts.length - 1; renderCreator127();
+      }));
+      row.appendChild(btn120("🎯 Auto-fit", "btn sm", function(){
+        if (parts.length){
+          var cx = parts.reduce(function(n, p){ return n + p.x; }, 0) / parts.length;
+          parts.forEach(function(p){ p.x = Math.max(-1, Math.min(1, p.x - cx)); p.y = Math.max(-0.6, Math.min(0.95, p.y)); });
+          setParts(sanitizeAccParts(parts));
+        }
+        renderCreator127(); toast("🎯 Centered and sized to your avatar.");
+      }));
+      host.appendChild(row);
+      var p = parts[U127.partSel];
+      if (!p){ host.appendChild(el120("p", "note120", "Add a part to start building.")); return; }
+      var fields = el120("div", "fields120");
+      fields.appendChild(uSelect127("Shape", ["box","sphere","cylinder","wedge","torus"], p.shape, function(v){ p.shape = v; uPreview127(); }));
+      var col = input120("color", hex120(p.color, "#8b4fa8"));
+      col.addEventListener("input", function(){ p.color = col.value; uChanged127(); });
+      fields.appendChild(field120("Part color", col));
+      host.appendChild(fields);
+      var sliders = el120("div", "sliders120");
+      [["x","Left / right",-1,1,.05],["y","Up / down",-1,1,.05],["z","Front / back",-1,1,.05],
+       ["sx","Width",.05,1,.05],["sy","Height",.05,1,.05],["sz","Depth",.05,1,.05],
+       ["rx","Tilt",-180,180,5],["ry","Turn",-180,180,5],["rz","Lean",-180,180,5]].forEach(function(spec){
+        var r = input120("range", p[spec[0]], { min:spec[2], max:spec[3], step:spec[4] });
+        r.addEventListener("input", function(){ p[spec[0]] = Number(r.value); uChanged127(); });
+        sliders.appendChild(field120(spec[1], r));
+      });
+      host.appendChild(sliders);
+      host.appendChild(btn120("Remove this part", "btn btn-red sm", function(){
+        parts.splice(U127.partSel, 1); U127.partSel = 0; renderCreator127();
+      }));
+    }
+    function uDraw127(host, getImg, setImg, bg){
+      var state = U127.draw || (U127.draw = { color:"#26221f", brush:12, eraser:false });
+      var fields = el120("div", "fields120");
+      var dc = input120("color", state.color);
+      dc.addEventListener("input", function(){ state.color = dc.value; state.eraser = false; });
+      var brush = input120("range", state.brush, { min:3, max:34, step:1 });
+      brush.addEventListener("input", function(){ state.brush = Number(brush.value); });
+      fields.appendChild(field120("Drawing color", dc)); fields.appendChild(field120("Brush size", brush));
+      host.appendChild(fields);
+      var canvas = document.createElement("canvas");
+      canvas.width = canvas.height = 256; canvas.className = "draw120";
+      if (bg) canvas.style.background = bg;
+      canvas.setAttribute("aria-label", "Draw your design");
+      var g = canvas.getContext("2d");
+      var cur = getImg();
+      if (cur){ var im = new Image(); im.onload = function(){ g.clearRect(0,0,256,256); g.drawImage(im,0,0,256,256); }; im.src = cur; }
+      var drawing = false, last = null;
+      function point(e){ var r = canvas.getBoundingClientRect(); return { x:(e.clientX-r.left)*256/r.width, y:(e.clientY-r.top)*256/r.height }; }
+      canvas.addEventListener("pointerdown", function(e){ drawing = true; last = point(e); canvas.setPointerCapture(e.pointerId); });
+      canvas.addEventListener("pointermove", function(e){
+        if (!drawing) return; var p = point(e);
+        g.globalCompositeOperation = state.eraser ? "destination-out" : "source-over";
+        g.strokeStyle = state.color; g.lineWidth = state.brush; g.lineCap = "round"; g.lineJoin = "round";
+        g.beginPath(); g.moveTo(last.x,last.y); g.lineTo(p.x,p.y); g.stroke(); last = p;
+      });
+      function stop(){ if (!drawing) return; drawing = false; setImg(canvas.toDataURL("image/png")); uPreview127(); }
+      canvas.addEventListener("pointerup", stop); canvas.addEventListener("pointercancel", stop);
+      host.appendChild(canvas);
+      var tools = el120("div", "row120");
+      tools.appendChild(btn120(state.eraser ? "✏️ Draw" : "🧽 Eraser", "btn sm", function(){ state.eraser = !state.eraser; renderCreator127(); }));
+      tools.appendChild(btn120("Clear drawing", "btn btn-red sm", function(){ setImg(""); renderCreator127(); }));
+      host.appendChild(tools);
+    }
+    function uMaterial127(m){
+      if (U127.type === "bundle") return;
+      if (uIs120127()){
+        CR120.color = m[0];
+        (CR120.parts || []).forEach(function(p, i){ p.color = m[i % m.length]; });
+      } else if (CR.type === "shirt" || CR.type === "pants"){ CR.base = m[0]; CR.accent = m[1]; CR.clothImg = null; }
+      else if (CR.type === "tshirt"){ CR.bg = m[0]; CR.decalColor = m[1]; }
+      else if (CR.type === "acc"){
+        CR.accColor = m[0];
+        (CR.accParts || []).forEach(function(p, i){ p.color = m[i % m.length]; });
+      } else CR.color = m[0];
+      renderCreator127();
+    }
+    function uStep1_127(body){
+      body.appendChild(el120("h4", "", "Step 1 — what are you making?"));
+      var draft = (typeof crReadDraft96 === "function") ? crReadDraft96() : null;
+      if (draft && draft.cr && CR_TYPES96.indexOf(draft.cr.type) >= 0 && !easyIs120(draft.cr.type)){
+        var drow = el120("div", "row120");
+        drow.appendChild(btn120("▶️ Continue your saved draft" + (draft.name ? " — “" + draft.name + "”" : ""), "btn btn-blue", function(){
+          crApplyDraft96(draft); U127.type = CR.type; U127.editing = false; U127.step = 2; renderCreator127();
+        }));
+        body.appendChild(drow);
+      }
+      var g = el120("div", "hub-grid123 u127-grid");
+      U_TYPES127.forEach(function(t){
+        var n = (EASY_PRESETS123[t[0]] || []).length;
+        g.appendChild(hubCard123(t[1], t[2], t[3] + (n ? " · " + n + " presets" : ""), function(){
+          uInitType127(t[0]); U127.step = 2; renderCreator127();
+        }, U127.type === t[0] ? "u127-on" : ""));
+      });
+      body.appendChild(g);
+      var mine = CUSTOM_ITEMS.filter(function(it){ return S.user && it.creatorUid === S.user.uid && !it.removed; });
+      body.appendChild(el120("h4", "", "Copy or edit one of yours"));
+      if (!mine.length) body.appendChild(el120("p", "note120", "Nothing published yet — make your first thing above, then you can copy or edit it right here."));
+      else {
+        var g2 = el120("div", "hub-grid123");
+        mine.slice(0, 12).forEach(function(it){
+          var c = el120("article", "card120");
+          c.innerHTML = '<div style="width:80px;height:80px">' + itemArt(it) + '</div>';
+          c.appendChild(el120("h4", "", it.name));
+          c.appendChild(el120("p", "", it.type + " · " + (it.price ? it.price + " Coins" : "Free") + (it.offSale ? " · Off sale" : "")));
+          var r = el120("div", "row120");
+          r.appendChild(btn120("📋 Duplicate", "btn btn-gold sm", function(){ uDuplicate127(it); }));
+          r.appendChild(btn120("Edit", "btn sm", function(){
+            U127.type = it.type; U127.editing = true; U127.partSel = 0;
+            CR120 = creatorState120(it.type, it); U127.step = 2; renderCreator127();
+          }));
+          c.appendChild(r); g2.appendChild(c);
+        });
+        body.appendChild(g2);
+      }
+    }
+    function uDuplicate127(it){
+      if (!it) return;
+      var copy = JSON.parse(JSON.stringify(it));
+      delete copy.id; delete copy.creatorUid; delete copy.sales; delete copy.removed; delete copy.offSale;
+      copy.name = (String(it.name || "My Item").replace(/ Copy$/, "") + " Copy").slice(0, 24);
+      U127.type = it.type; U127.editing = false; U127.partSel = 0;
+      if (easyIs120(it.type)){
+        CR120 = creatorState120(it.type, copy);
+        CR120.editingId = ""; CR120.original = null; CR120.name = copy.name;
+        CR120.price = it.price == null ? 25 : it.price;
+      } else if (CR_TYPES96.indexOf(it.type) >= 0){
+        var recents = CR.recentColors96; CR = crDefaults96(); CR.recentColors96 = recents;
+        crLoadDesign96(copy);
+        $("crName").value = copy.name; CR.nameDirty96 = true;
+        $("crPrice").value = Math.max(5, it.price || 25); CR.touched96 = true;
+      } else { toast("That kind of item can't be copied here."); return; }
+      U127.step = 2; renderCreator127();
+      toast("📋 Copy made — tweak it and publish it as a new item (the usual 25-Coin fee).");
+    }
+    function uBundleFields127(body){
+      if (!U127.bundle) U127.bundle = snapshotAvatar(S.user);
+      var snap = U127.bundle;
+      body.appendChild(el120("p", "note120", "Pick a piece for each slot — the preview is you wearing it. Only pieces you own can go in, and it wears in 1 tap from your Avatar outfits."));
+      var fields = el120("div", "fields120");
+      [["hair","Hair", S.user.ownedHairs, function(id){ return hairById(id).name; }],
+       ["hat","Hat", S.user.owned, function(id){ return hatById(id).name; }],
+       ["shirt","Shirt", S.user.ownedShirts, function(id){ return shirtById(id).name; }],
+       ["pants","Pants", S.user.ownedPants, function(id){ return pantsById(id).name; }],
+       ["face","Face", S.user.ownedFaces, function(id){ return faceById(id).name; }],
+       ["gear","Gear", S.user.ownedGear, function(id){ return gearById(id).name; }]].forEach(function(spec){
+        var ids = ["none"].concat((spec[2] || []).filter(function(id){ return id && id !== "none"; }));
+        if (spec[0] === "face") ids[0] = "smile";
+        if (spec[0] === "hair" && ids.indexOf(snap.hair) < 0) ids.push(snap.hair);
+        fields.appendChild(uSelect127(spec[1], ids.map(function(id){
+          var nm = id;
+          try { nm = id === "none" ? "None" : (spec[3](id) || id); } catch(e){}
+          return [id, nm];
+        }), snap[spec[0]] || ids[0], function(v){ snap[spec[0]] = v; uPreview127(); }));
+      });
+      body.appendChild(fields);
+      body.appendChild(btn120("🎲 Surprise me", "btn", function(){
+        [["shirt", S.user.ownedShirts],["pants", S.user.ownedPants],["hat", S.user.owned]].forEach(function(s){
+          var l = (s[1] || []).filter(function(id){ return id && id !== "none"; });
+          if (l.length) snap[s[0]] = l[Math.floor(Math.random() * l.length)];
+        });
+        renderCreator127();
+      }));
+    }
+    function uStep2_127(body){
+      var type = U127.type;
+      var label = (U_TYPES127.filter(function(t){ return t[0] === type; })[0] || [])[2] || "Item";
+      body.appendChild(el120("h4", "", "Step 2 — style your " + label.toLowerCase()));
+      if (type === "bundle"){ uBundleFields127(body); return; }
+      if (U127.editing && !easyIs120(type)){
+        body.appendChild(el120("p", "note120", "This item's design stays as it is — step 3 changes its name, price and sale status. Duplicate it in step 1 to restyle a copy."));
+        return;
+      }
+      var presets = EASY_PRESETS123[type] || [];
+      if (presets.length && !U127.editing){
+        body.appendChild(el120("div", "cr-label", "✨ Make like this"));
+        var prow = el120("div", "row120");
+        presets.forEach(function(pr){
+          prow.appendChild(btn120(pr[0], "btn sm", function(){ uPreset127(type, pr); renderCreator127(); }));
+        });
+        prow.appendChild(btn120("🎲 Surprise me", "btn sm", function(){
+          uPreset127(type, presets[Math.floor(Math.random() * presets.length)]);
+          uMaterial127(U_MATERIALS127[Math.floor(Math.random() * U_MATERIALS127.length)][1]);
+        }));
+        body.appendChild(prow);
+      }
+      if (type !== "face" && type !== "decal"){
+        body.appendChild(el120("div", "cr-label", "Materials — recolor the whole thing"));
+        var mrow = el120("div", "row120");
+        U_MATERIALS127.forEach(function(m){
+          var b = btn120(m[0], "btn sm", function(){ uMaterial127(m[1]); });
+          b.style.borderColor = m[1][0];
+          mrow.appendChild(b);
+        });
+        body.appendChild(mrow);
+      }
+      var fields = el120("div", "fields120");
+      if (uIs120127()){
+        var s = CR120;
+        if (type === "hair"){
+          fields.appendChild(uSelect127("Hair style", hairKinds120().map(function(k){ return [k, k.replace(/^./, function(c){ return c.toUpperCase(); })]; }), s.kind, function(v){ s.kind = v; uPreview127(); }));
+          fields.appendChild(uSelect127("Length", [["short","Short"],["normal","Normal"],["long","Long"]], s.len, function(v){ s.len = v; uPreview127(); }));
+          body.appendChild(fields);
+          body.appendChild(uColor127("Hair color", function(){ return s.color; }, function(c){ s.color = c; }));
+        } else if (type === "head"){
+          fields.appendChild(uSelect127("Head shape", headShapes120().map(function(k){ return [k, k.replace(/^./, function(c){ return c.toUpperCase(); })]; }), s.shape, function(v){ s.shape = v; uPreview127(); }));
+          fields.appendChild(uUpload127("Optional front image", function(url){ s.img = url; renderCreator127(); }));
+          body.appendChild(fields);
+          body.appendChild(uColor127("Head color", function(){ return s.color; }, function(c){ s.color = c; }));
+          if (s.img) body.appendChild(btn120("Remove head image", "btn sm", function(){ s.img = ""; renderCreator127(); }));
+        } else if (type === "face"){
+          body.appendChild(el120("div", "cr-label", "Emoji faces"));
+          var erow = el120("div", "row120");
+          CR_EMOJIS.forEach(function(e){
+            erow.appendChild(btn120(e, "btn sm" + (s.emoji === e && !s.img ? " btn-blue" : ""), function(){ s.emoji = e; s.img = ""; renderCreator127(); }));
+          });
+          body.appendChild(erow);
+          fields.appendChild(uUpload127("Or upload a face image", function(url){ s.img = url; s.emoji = ""; renderCreator127(); }));
+          body.appendChild(fields);
+          body.appendChild(el120("h4", "", "Or draw it"));
+          uDraw127(body, function(){ return s.img; }, function(url){ s.img = url; if (url) s.emoji = ""; });
+        } else if (type === "hat" || type === "gear"){
+          fields.appendChild(uSelect127("How to make it", [["scratch","Build from parts"],["classic","Classic shape"]], s.mode, function(v){ s.mode = v; renderCreator127(); }));
+          if (s.mode === "classic"){
+            var catalog = type === "hat" ? HATS : GEAR, seen = {}, opts = [];
+            catalog.forEach(function(x){ var key = x.shape || x.id; if (key !== "none" && !seen[key]){ seen[key] = true; opts.push([key, x.name]); } });
+            fields.appendChild(uSelect127("Shape", opts, s.shape, function(v){ s.shape = v; uPreview127(); }));
+            body.appendChild(fields);
+            body.appendChild(uColor127("Color", function(){ return s.color; }, function(c){ s.color = c; }));
+          } else {
+            body.appendChild(fields);
+            uParts127(body, s.parts, function(ps){ s.parts = ps; });
+          }
+        }
+      } else if (type === "shirt" || type === "pants"){
+        fields.appendChild(uSelect127("Style", crStyles96(type), CR.pattern, function(v){
+          CR.pattern = v; CR.patternByType96[type] = v; CR.clothImg = null; renderCreator127();
+        }));
+        fields.appendChild(uUpload127("Or use your own picture", function(url){ CR.clothImg = url; renderCreator127(); }));
+        body.appendChild(fields);
+        body.appendChild(uColor127("Base color", function(){ return CR.base; }, function(c){ CR.base = c; CR.clothImg = null; }));
+        body.appendChild(uColor127("Accent color", function(){ return CR.accent; }, function(c){ CR.accent = c; }));
+        if (CR.clothImg) body.appendChild(btn120("Remove picture", "btn sm", function(){ CR.clothImg = null; renderCreator127(); }));
+      } else if (type === "tshirt"){
+        fields.appendChild(uSelect127("Picture", [["decal","Symbol"],["emoji","Emoji"],["text","Words"],["upload","Your picture"]], CR.artKind === "draw" ? "upload" : CR.artKind, function(v){
+          CR.artKind = v; if (v === "emoji" && !CR.emoji) CR.emoji = "⭐"; renderCreator127();
+        }));
+        if (CR.artKind === "decal") fields.appendChild(uSelect127("Symbol", DECALS.map(function(d){ return [d.id, d.name]; }), CR.decal, function(v){ CR.decal = v; CR.teeDecalImg96 = null; uPreview127(); }));
+        if (CR.artKind === "text"){
+          var tx = input120("text", $("crText") ? $("crText").value : "", { maxlength:18, placeholder:"Words on the tee" });
+          tx.addEventListener("input", function(){ $("crText").value = tx.value; uChanged127(); });
+          fields.appendChild(field120("Words", tx));
+        }
+        if (CR.artKind === "upload" || CR.artKind === "draw") fields.appendChild(uUpload127("Your picture", function(url){ CR.img = url; CR.artKind = "upload"; renderCreator127(); }));
+        body.appendChild(fields);
+        if (CR.artKind === "emoji"){
+          var erow2 = el120("div", "row120");
+          CR_EMOJIS.forEach(function(e){
+            erow2.appendChild(btn120(e, "btn sm" + (CR.emoji === e ? " btn-blue" : ""), function(){ CR.emoji = e; renderCreator127(); }));
+          });
+          body.appendChild(erow2);
+        }
+        body.appendChild(uColor127("Shirt color", function(){ return CR.bg; }, function(c){ CR.bg = c; }));
+        if (CR.artKind === "decal") body.appendChild(uColor127("Symbol color", function(){ return CR.decalColor; }, function(c){ CR.decalColor = c; }));
+      } else if (type === "acc"){
+        fields.appendChild(uSelect127("Where it goes", [["face","Face"],["ears","Ears"],["neck","Neck"],["back","Back"],["hands","Hands"]], CR.accSlot, function(v){
+          CR.accSlot = v; crNormalize96(); renderCreator127();
+        }));
+        fields.appendChild(uSelect127("How to make it", [["base","Ready-made shape"],["scratch","Build from parts"]], CR.accMode, function(v){
+          CR.accMode = v;
+          if (v === "scratch" && !CR.accParts.length) CR.accParts = [defaultAccPart("box")];
+          renderCreator127();
+        }));
+        if (CR.accMode === "base"){
+          fields.appendChild(uSelect127("Shape", crAccShapes96(CR.accSlot).map(function(a){ return [a.id, a.name]; }), CR.accShape, function(v){ CR.accShape = v; uPreview127(); }));
+          body.appendChild(fields);
+          body.appendChild(uColor127("Color", function(){ return CR.accColor; }, function(c){ CR.accColor = c; }));
+        } else {
+          body.appendChild(fields);
+          uParts127(body, CR.accParts, function(ps){ CR.accParts = ps; });
+        }
+      } else if (type === "decal"){
+        body.appendChild(el120("div", "cr-label", "Start from an emoji"));
+        var erow3 = el120("div", "row120");
+        CR_EMOJIS.forEach(function(e){
+          erow3.appendChild(btn120(e, "btn sm", function(){ CR.decalImg = crEmojiToImg96(e); CR.decalMode96 = "emoji"; renderCreator127(); }));
+        });
+        body.appendChild(erow3);
+        fields.appendChild(uUpload127("Or upload a picture", function(url){ CR.decalImg = url; CR.decalMode96 = "upload"; renderCreator127(); }));
+        body.appendChild(fields);
+        body.appendChild(el120("h4", "", "Or draw it"));
+        uDraw127(body, function(){ return CR.decalImg; }, function(url){ CR.decalImg = url || null; CR.decalMode96 = "draw"; }, "#ffffff");
+      }
+    }
+    function uStep3_127(body){
+      body.appendChild(el120("h4", "", U127.type === "bundle" ? "Step 3 — name it and save" : "Step 3 — name, price, publish"));
+      var fields = el120("div", "fields120");
+      var name = input120("text", U127.type === "bundle" ? U127.bundleName : uName127(), { maxlength:24, placeholder:"Name it" });
+      name.addEventListener("input", function(){
+        if (U127.type === "bundle") U127.bundleName = name.value;
+        else if (uIs120127()) CR120.name = name.value;
+        else { $("crName").value = name.value; CR.nameDirty96 = true; }
+        uChanged127();
+      });
+      fields.appendChild(field120("Name", name));
+      if (U127.type !== "bundle"){
+        var price = input120("number", uPrice127(), { min:uIs120127() ? 0 : 5, max:500, step:1 });
+        price.id = "creator127Price";
+        price.addEventListener("input", function(){
+          if (uIs120127()) CR120.price = Number(price.value);
+          else $("crPrice").value = price.value;
+          uChanged127(); uFee127();
+        });
+        fields.appendChild(field120(uIs120127() ? "Price — 0 free, or 5–500 Coins" : "Price — 5–500 Coins", price));
+      }
+      body.appendChild(fields);
+      if (U127.type !== "bundle"){
+        var prow = el120("div", "row120");
+        (uIs120127() ? [0, 25, 50, 100, 250] : [25, 50, 100, 250]).forEach(function(p){
+          prow.appendChild(btn120(p ? p + " Coins" : "Free", "btn sm", function(){
+            if (uIs120127()) CR120.price = p; else $("crPrice").value = p;
+            renderCreator127();
+          }));
+        });
+        body.appendChild(prow);
+      }
+      if (uIs120127() && U127.type !== "bundle"){
+        var off = input120("checkbox"); off.checked = !!CR120.offSale; off.style.width = "auto";
+        off.addEventListener("change", function(){ CR120.offSale = off.checked; uPreview127(); });
+        body.appendChild(field120("Off sale (hide from new buyers)", off));
+      }
+      var fee = el120("p", "note120", ""); fee.id = "creator127Fee"; body.appendChild(fee);
+      var err = el120("p", "err120", ""); err.id = "creator127Err"; body.appendChild(err);
+      uFee127();
+    }
+    function uFee127(){
+      var fee = $("creator127Fee"); if (!fee) return;
+      if (U127.type === "bundle"){
+        fee.textContent = "Bundles are free to save — it goes in your Avatar outfits and wears in 1 tap. You can keep 5.";
+        return;
+      }
+      var p = uPrice127();
+      fee.textContent = U127.editing
+        ? "Editing is free. People who already own this keep it, even off sale. You earn 70%" + (p ? " (" + Math.floor(p * 0.7) + " Coins)" : "") + " of paid sales."
+        : "Publishing costs the usual 25 Coins, charged only after it saves (you have " + fmtCoins(S.user.coins || 0) + "). " +
+          (p ? "You earn 70% — " + Math.floor(p * 0.7) + " Coins — every time it sells." : "Free items earn nothing, but everyone can wear yours.");
+    }
+    function uPublish127(){
+      var err = $("creator127Err");
+      function fail(m){ if (err) err.textContent = m; toast(m); }
+      if (U127.type === "bundle"){
+        var name = cleanText120(U127.bundleName, 24);
+        if (name.length < 3) return fail("Give your bundle a name first.");
+        if (!Array.isArray(S.user.outfitPresets78)) S.user.outfitPresets78 = [];
+        var clean = sanitizeOutfit78(S.user, U127.bundle);
+        if (!clean) return fail("That bundle could not be read.");
+        var at = S.user.outfitPresets78.findIndex(function(p){ return p.name === name; });
+        if (at < 0 && S.user.outfitPresets78.length >= 5) return fail("You have 5 bundles saved — delete one on the Avatar page, or reuse a name to replace it.");
+        if (at >= 0) S.user.outfitPresets78[at] = { name:name, outfit:clean };
+        else S.user.outfitPresets78.push({ name:name, outfit:clean });
+        saveProfile();
+        closeCreator127();
+        toast("👗 " + name + " saved! Wear it in 1 tap on the Avatar page.");
+        show("avatar");
+        return;
+      }
+      if (uIs120127()){
+        publishCreator120(function(ok, m){ if (ok) closeCreator127(); else if (m && err) err.textContent = m; });
+        return;
+      }
+      var verr = crValidate96($("crName").value.trim(), Number($("crPrice").value));
+      if (verr) return fail(verr);
+      if (crGuest96()) return fail("Sign in to publish — your design is saved on this device.");
+      if (!FB.ok) return fail("You're offline — your design is saved, publish when you're back. You haven't been charged.");
+      if ((S.user.coins || 0) < 25) return fail("Publishing costs 25 Coins and you have " + fmtCoins(S.user.coins) + " — play games to earn more (+5 per coin, +10 per win).");
+      crPublish96(function(ok, m){ if (ok) closeCreator127(); else if (m && err) err.textContent = m; });
+    }
+    function renderCreator127(){
+      var body = $("creator127Body"); if (!body) return;
+      body.innerHTML = "";
+      var steps = el120("div", "u127-steps");
+      [[1,"1 · Pick"],[2,"2 · Style"],[3,"3 · " + (U127.type === "bundle" ? "Save" : "Publish")]].forEach(function(s){
+        var b = btn120(s[1], U127.step === s[0] ? "active" : "", function(){ U127.step = s[0]; renderCreator127(); });
+        steps.appendChild(b);
+      });
+      body.appendChild(steps);
+      if (U127.step === 1) uStep1_127(body);
+      else if (U127.step === 2) uStep2_127(body);
+      else uStep3_127(body);
+      var nav = el120("div", "row120 u127-nav");
+      if (U127.step > 1) nav.appendChild(btn120("← Back", "btn", function(){ U127.step--; renderCreator127(); }));
+      if (U127.step === 2) nav.appendChild(btn120(U127.type === "bundle" ? "Name it →" : "Name + price →", "btn btn-gold", function(){ U127.step = 3; renderCreator127(); }));
+      if (U127.step === 3) nav.appendChild(btn120(
+        U127.type === "bundle" ? "👗 Save bundle" : U127.editing ? "Save changes" : "✨ Publish — 25 Coins",
+        "btn btn-gold", uPublish127));
+      body.appendChild(nav);
+      uPreview127();
+      var card = document.querySelector("#creator127 .modal120-card");
+      if (card && U127._scrolled !== U127.step + ":" + U127.type){ card.scrollTop = 0; U127._scrolled = U127.step + ":" + U127.type; }
+    }
+    function ensureCreator127(){
+      if ($("creator127")) return;
+      var modal = el120("div", "modal120"); modal.id = "creator127"; modal.hidden = true;
+      modal.innerHTML = '<div class="modal120-card" role="dialog" aria-modal="true" aria-labelledby="creator127Title">' +
+        '<div class="modal120-head"><div><h3 id="creator127Title">✨ Avatar Creator</h3>' +
+        '<p class="note120">Hair, hats, faces, heads, clothes, gear, accessories, decals and bundles — all in one place, on your avatar the whole time.</p></div>' +
+        '<button class="btn sm" id="creator127Close" type="button">✕ Close</button></div>' +
+        '<div class="creator120-layout"><div class="creator120-preview"><div class="creator120-stage" id="creator127Stage"></div>' +
+        '<p class="note120" id="creator127Caption"></p><div class="row120" id="creator127Yaw"></div></div>' +
+        '<div id="creator127Body"></div></div></div>';
+      document.body.appendChild(modal);
+      $("creator127Close").addEventListener("click", closeCreator127);
+      modal.addEventListener("click", function(e){ if (e.target === modal) closeCreator127(); });
+      var yaw = $("creator127Yaw");
+      [["Front", 0], ["Back", Math.PI]].forEach(function(y){
+        yaw.appendChild(btn120(y[0], "btn sm", function(){ U127.yaw = y[1]; uPreview127(); }));
+      });
+    }
+    function openCreator127(type, step){
+      if (!S.user){ toast("Sign in first — then creating is a few taps."); return; }
+      ensureCreator127();
+      closeHub123();
+      if ($("createModal")) $("createModal").hidden = true;
+      if ($("creator120")) $("creator120").hidden = true;
+      if (type){ uInitType127(type); U127.step = step || 2; }
+      else if (!U127._opened){ uInitType127("hair"); U127.step = 1; }
+      else U127.step = step || 1;
+      U127._opened = true; U127._scrolled = "";
+      $("creator127").hidden = false;
+      renderCreator127();
+    }
+    function closeCreator127(){
+      if ($("creator127")) $("creator127").hidden = true;
+      if ($("creator127Stage")) $("creator127Stage").innerHTML = "";
+      DRAFT_ITEM = null;
     }
     (function wireEasy123(){
       var oldRender120 = renderCreator120;
