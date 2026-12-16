@@ -2498,6 +2498,56 @@
         .card121 .card-body{ padding:.5rem .6rem .6rem; }
         .card121 .card-body h3{ font-size:.9rem; }
       }
+
+      /* V1.23 Brookhaven rail / minimap / hotbar + Create hub */
+      #bhHud90 .dad-jobs{ max-height:min(68dvh,640px); overflow:auto; width:min(430px,86vw); }
+      .bh-rail123{ position:absolute; left:calc(.55rem + env(safe-area-inset-left,0px)); top:50%; transform:translateY(-50%); z-index:34; display:flex; flex-direction:column; gap:.35rem; }
+      .bh-rail123 button{ width:58px; min-height:52px; border:1px solid rgba(255,255,255,.28); border-radius:14px; background:rgba(10,15,30,.84); color:#fff; font:inherit; font-size:1.25rem; font-weight:850; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0; padding:.2rem 0; }
+      .bh-rail123 button small{ font-size:.56rem; letter-spacing:.02em; }
+      .bh-rail123 button:hover{ background:rgba(11,127,212,.9); }
+      .bh-mapwrap123{ position:absolute; left:calc(4.6rem + env(safe-area-inset-left,0px)); bottom:calc(.7rem + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); z-index:30; text-align:center; }
+      #bhMap123{ width:132px; height:132px; border:2px solid rgba(255,255,255,.5); border-radius:14px; display:block; }
+      #bhClock123{ display:inline-block; margin-top:.25rem; background:rgba(10,15,30,.84); color:#fff; border-radius:999px; padding:.15rem .6rem; font-weight:850; font-size:.82rem; }
+      .bh-hotbar123{ position:absolute; left:50%; transform:translateX(-50%); bottom:calc(.7rem + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); z-index:33; display:flex; gap:.35rem; }
+      .bh-hotbar123 button{ position:relative; width:52px; height:52px; border:1.5px solid rgba(255,255,255,.35); border-radius:13px; background:rgba(10,15,30,.82); color:#fff; font-size:1.35rem; cursor:pointer; }
+      .bh-hotbar123 button small{ position:absolute; top:1px; left:5px; font-size:.62rem; font-weight:900; opacity:.85; }
+      .bh-hotbar123 button.on{ border-color:#f5b301; background:rgba(122,82,0,.9); }
+      .bh-grid123{ display:grid; grid-template-columns:repeat(auto-fill,minmax(118px,1fr)); gap:.5rem; margin:.4rem 0 .7rem; }
+      .bh-card123{ background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18); border-radius:14px; padding:.55rem; display:flex; flex-direction:column; gap:.25rem; align-items:flex-start; color:#fff; }
+      .bh-card123 small{ opacity:.8; }
+      .bh-big123{ font-size:1.7rem; line-height:1.1; }
+      .bh-btns123{ display:flex; gap:.45rem; flex-wrap:wrap; margin:.5rem 0; }
+      .bh-note123{ opacity:.85; line-height:1.5; margin:.4rem 0; }
+      .bh-sw123{ display:flex; gap:.4rem; flex-wrap:wrap; margin:.3rem 0 .6rem; }
+      .bh-sw123 button{ width:38px; height:38px; border-radius:11px; border:2px solid rgba(255,255,255,.45); cursor:pointer; padding:0; }
+      .bh-sw123 button.on{ border-color:#f5b301; box-shadow:0 0 0 2px #f5b301; }
+      .bh-field123{ display:block; font-weight:800; margin:.6rem 0; color:#fff; }
+      .bh-field123 input{ display:block; width:100%; min-height:46px; margin-top:.25rem; padding:.55rem .7rem; border-radius:11px; border:1.5px solid rgba(255,255,255,.35); background:rgba(255,255,255,.94); color:#141824; font:inherit; box-sizing:border-box; }
+      .bh-phone123{ background:rgba(16,22,42,.95); border:2px solid rgba(255,255,255,.3); border-radius:24px; padding:.9rem; color:#fff; }
+      .bh-phone-top123{ display:flex; justify-content:space-between; gap:.6rem; font-weight:900; font-size:1.05rem; }
+      .bh-apps123{ display:grid; grid-template-columns:repeat(4,1fr); gap:.55rem; margin:.8rem 0; }
+      .bh-apps123 button{ border:0; border-radius:16px; background:rgba(255,255,255,.12); color:#fff; font:inherit; font-weight:800; font-size:.78rem; min-height:66px; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.15rem; }
+      .bh-apps123 button span{ font-size:1.6rem; }
+      .hub-grid123{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr)); gap:.8rem; margin:.7rem 0 1rem; }
+      .hub-card123{ text-align:left; border:1.5px solid var(--line); background:var(--surface); color:var(--ink); border-radius:18px; padding:1rem; font:inherit; cursor:pointer; display:flex; flex-direction:column; gap:.3rem; min-height:128px; }
+      .hub-card123:hover{ border-color:var(--accent); }
+      .hub-card123 b{ font-size:1.08rem; }
+      .hub-card123 small{ color:var(--muted); line-height:1.45; }
+      .hub-big123{ min-height:150px; }
+      .hub-ico123{ font-size:2.2rem; line-height:1.1; }
+      .hub-art123{ display:block; width:84px; height:84px; }
+      .hub-art123 svg{ width:100%; height:100%; }
+      .hub-stage123{ max-width:300px; margin:.6rem auto; }
+      .easy-bar123{ margin-bottom:1rem; }
+      .easy-big123{ width:min(240px,80vw); height:min(240px,80vw); margin:0 auto; display:grid; place-items:center; }
+      .easy-big123 svg{ width:100%; height:100%; }
+      @media (max-width:700px){
+        .bh-rail123 button{ width:48px; min-height:46px; font-size:1.1rem; border-radius:12px; }
+        #bhMap123{ width:92px; height:92px; }
+        .bh-mapwrap123{ left:calc(3.9rem + env(safe-area-inset-left,0px)); bottom:calc(4.6rem + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
+        .bh-hotbar123 button{ width:46px; height:46px; }
+        #bhHud90 .dad-jobs{ width:min(360px,82vw); }
+      }
     </style>
   </head>
   <body>
@@ -2589,7 +2639,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">V1.22</p> <!-- V1.22 -->
+          <p class="auth-note blox-version" style="margin-top:.6rem">V1.23</p> <!-- V1.23 -->
         </div>
       </div>
     </section>
@@ -3640,7 +3690,7 @@
       <div id="notifyHost70"></div>
     </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">V1.22</span></footer> <!-- V1.22 -->
+      <footer class="site-footer"><span class="blox-version">V1.23</span></footer> <!-- V1.23 -->
     </div>
 
     <!-- .85 W1: maintenance lock overlay — full-viewport, OUTSIDE #appShell (the shell is hidden for editor/play views, so an in-shell overlay would vanish in a game). Big centered panel taking most of the screen. Covers the top bar, side nav and every view; pointer-events on, so it blocks ALL clicks underneath. Shown/hidden by renderStatusBanners(); never shown to the owner or on the auth view. No `hidden` attribute here on purpose: the CSS defaults it to display:none and JS toggles style.display (see E1). -->
@@ -4559,14 +4609,25 @@
             </div>
             <div class="egg-btns">
               <button class="btn btn-green sm" type="button" data-bhtab="jobs">💼 Jobs</button>
-              <button class="btn sm" type="button" data-bhtab="decorate">🛋️ Decorate</button>
-              <button class="btn sm" type="button" data-bhtab="house">🏠 House</button>
-              <button class="btn sm" type="button" data-bhtab="role">🎭 Role + Props</button>
-              <button class="btn sm" type="button" data-bhtab="car">🚗 Spawn Car</button>
+              <button class="btn sm" type="button" data-bhtab="houses">🏠 House</button>
+              <button class="btn sm" type="button" data-bhtab="phone">📱 Phone</button>
             </div>
             <div class="dad-prompt" id="bhPrompt90" hidden></div>
             <div class="dad-jobs" id="bhPanel90" hidden></div>
           </div>
+          <!-- V1.23: Brookhaven icon rail, minimap + clock, props hotbar -->
+          <nav class="bh-rail123" aria-label="Brookhaven menu">
+            <button type="button" data-bhtab="avatar">😀<small>Avatar</small></button>
+            <button type="button" data-bhtab="props">🎒<small>Props</small></button>
+            <button type="button" data-bhtab="anim">🕺<small>Dance</small></button>
+            <button type="button" data-bhtab="vehicles">🚗<small>Cars</small></button>
+            <button type="button" data-bhtab="houses">🏠<small>Houses</small></button>
+            <button type="button" data-bhtab="bio">🪪<small>Bio</small></button>
+            <button type="button" data-bhtab="jobs">💼<small>Jobs</small></button>
+            <button type="button" data-bhtab="phone">📱<small>Phone</small></button>
+          </nav>
+          <div class="bh-mapwrap123"><canvas id="bhMap123" width="264" height="264" aria-label="Brookhaven minimap"></canvas><span id="bhClock123">☀️ 10:00 AM</span></div>
+          <div class="bh-hotbar123" id="bhHotbar123" aria-label="Props hotbar, keys 1 to 6"></div>
         </div>
         <!-- .104: School Hangout HUD + E prompt (mirrors bhHud90, no panel) -->
         <div id="scHud104" hidden>
@@ -5520,7 +5581,7 @@
           </section>
           <section class="set-sec112" id="setPanel-about112" role="tabpanel" aria-labelledby="setNav-about112" data-setpanel112="about" hidden>
             <h4 class="set-sec-title112">ℹ️ About</h4>
-        <p style="text-align:left"><b>Blox</b> <span class="blox-version">V1.22</span> — play games, build your own in Studio, and dress up your avatar.</p>
+        <p style="text-align:left"><b>Blox</b> <span class="blox-version">V1.23</span> — play games, build your own in Studio, and dress up your avatar.</p>
         <p style="text-align:left">Everything on Blox is free: Coins are earned by playing, never bought, and there is nothing to pay for anywhere.</p>
         <div class="cr-label">🔗 Blox links</div>
         <p style="text-align:left">The main Blox link is GitHub Pages; Vercel and Neocities are backups. Your account signs in the same on all of them — guest progress moves with a Save Code (in Data).</p>
@@ -5756,7 +5817,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "V1.22"; /* V1.22: owner backend calls report the real failure (network/CORS, unreadable response with HTTP status, or sign-in-token refresh), show the setup dialog only for NOT_SET_UP, and retry once with a force-refreshed sign-in token on UNAUTHORIZED. V1.21: no two games similar — every one of the 1000 catalog games gets a unique rule set (pressure/win-fail, movement/tool, BOT behaviour, economy, special event, HUD, session length + its named variant actually wired), its own map (29 silhouette families, landmark centerpiece, 200 skies, shuffled shaped zones, unique name/desc; ids unchanged), and its own drawn scene icon (40 subjects x 4 variants, 6 compositions, theme scenery; no emoji, no text, cached by id; 77 hand-drawn icons untouched). Game cards decluttered Roblox-style (square icon, name, byline, one stats line; overflow menu). 1077 total, Discover 40/page. V1.20 part 3: gold shield owner badge everywhere (blue verified unchanged); Custom Creator hair/heads/drawn+uploaded faces/scratch hats+gear, edit/off-sale, free or 5-500 Coins, 70% creator; custom gamepasses (12, p_ ids, icon upload, perk+strength, 70% via sales), About/Servers/Store/Private Servers tabs, in-game Shop; free private invite-only Firebase lobbies with codes, #/join links and owner controls (rules must be published to turn them on). V1.20 part 2: one-click Play everywhere, grouped sidebar + one label set (Shop/Studio/Groups), 5-tab phone bar, 44px coarse targets, top search suggestions, hash routing + real back; homepage featured carousel, quick tiles, daily card up top, daily-sampled genre rows from the 1000 catalog (lazy cards), empty rows hidden; Studio adjustable everything (rotation/tilt/pos/size sliders+numbers, reflectance, behavior + value, text, light, locked), UI font/size/radius/opacity/align/border/uploaded image, world120 sky/fog/time/light/gravity/walk/jump in test+play. V1.20: 1000 new games (40 mechanics x 25 themes, seeded maps/skies/zones, drawn icons, real bonus-rule hooks, HUD kit), Discover/Games paginated 40 per page with search index + collection progress + mechanic/theme filters. V1.19: every game its own map (50 g114 games leave the 13 shared templates behind — distinct zones/props/paths/skies/signage, rebuilt course paths, anchors untouched; 27 older games dressed + zoned), shared HUD kit (objective card + 3-step chain, genre bars, minimap, objective arrow, event banner, combo pill, tycoon shop card, carry slots) + entertainment (random events, powerups, streaks, hidden stars, zone toasts, round modifiers, boss-wave callouts); profile banners (upload, 3:1 crop, saves, own/public/player card, site default) + owner-only Admin Profile banners section (list/remove/block/unblock). Characters stay V1.17 style. V1.17: all 50 V1.14 games get real drawn 200x200 SVG scene icons (the 27 older built-ins already had drawn scenes), so no game icon is an emoji; the missing-scene fallback is drawn too. V1.16: 1,110 new avatar items across every category (unique names, unique shape+color combos, own pattern overlay per item — nothing identical) + 100 new bundles (123 total, 10% off unowned, Equip-all); Shop/Avatar/Bundles paginated exactly 40 per page with top+bottom controls, search/filter/category resets to page 1, only the active tab builds. V1.15 fidelity pass: all 50 V1.14 games audited against their genre look — signature set piece + big signage in the spawn frame, per-game sky/lighting mood, themed BOTs spread off spawn, vehicles/held props (cars, karts, boat, dragon, pet, rod, blasters, swords, gloves), chain/aura/camo-form visuals, HUD overlap + stale-DOM + hotbar fixes. V1.14: login page background is a wall of square game icons (all 77 built-ins, slow pan, dim/blur shade); 50 new built-in games (27 -> 77) on one shared g114 engine, each with its own layout/objective/twist, square gradient+glyph icon, HOWTO78 + categories; thumbSVG default-cottage bug fixed (adopt-me/school-hangout/color-cascade art reachable again); Discover/Games render caps with show-more. V1.13 2FA turn-off unchanged */ /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
+    window.BLOX_VERSION = "V1.23"; /* V1.23: Brookhaven RP overhaul (icon rail, walk-in fire/cafe/cinema/motel + richer interiors, plots with 5 house styles, door lock, secret safe + hidden room, house cam, 6 spawnable vehicles, 33 grouped jobs with uniforms, in-game avatar editor, bio, phone, props hotbar 1-6, pet, animations, BOT townspeople, day/night + clock, minimap; save extended additively) and making stuff extremely easy (big-button Create hub: one-tap game templates, make-like-this item presets, bundle and gamepass wizards, duplicate your own items, materials/auto-fit/undo-redo/checklist in the custom creator, item details with try-on + make like this). Original designs only; fees, prices, 70% and Coin caps unchanged. V1.22: owner backend calls report the real failure (network/CORS, unreadable response with HTTP status, or sign-in-token refresh), show the setup dialog only for NOT_SET_UP, and retry once with a force-refreshed sign-in token on UNAUTHORIZED. V1.21: no two games similar — every one of the 1000 catalog games gets a unique rule set (pressure/win-fail, movement/tool, BOT behaviour, economy, special event, HUD, session length + its named variant actually wired), its own map (29 silhouette families, landmark centerpiece, 200 skies, shuffled shaped zones, unique name/desc; ids unchanged), and its own drawn scene icon (40 subjects x 4 variants, 6 compositions, theme scenery; no emoji, no text, cached by id; 77 hand-drawn icons untouched). Game cards decluttered Roblox-style (square icon, name, byline, one stats line; overflow menu). 1077 total, Discover 40/page. V1.20 part 3: gold shield owner badge everywhere (blue verified unchanged); Custom Creator hair/heads/drawn+uploaded faces/scratch hats+gear, edit/off-sale, free or 5-500 Coins, 70% creator; custom gamepasses (12, p_ ids, icon upload, perk+strength, 70% via sales), About/Servers/Store/Private Servers tabs, in-game Shop; free private invite-only Firebase lobbies with codes, #/join links and owner controls (rules must be published to turn them on). V1.20 part 2: one-click Play everywhere, grouped sidebar + one label set (Shop/Studio/Groups), 5-tab phone bar, 44px coarse targets, top search suggestions, hash routing + real back; homepage featured carousel, quick tiles, daily card up top, daily-sampled genre rows from the 1000 catalog (lazy cards), empty rows hidden; Studio adjustable everything (rotation/tilt/pos/size sliders+numbers, reflectance, behavior + value, text, light, locked), UI font/size/radius/opacity/align/border/uploaded image, world120 sky/fog/time/light/gravity/walk/jump in test+play. V1.20: 1000 new games (40 mechanics x 25 themes, seeded maps/skies/zones, drawn icons, real bonus-rule hooks, HUD kit), Discover/Games paginated 40 per page with search index + collection progress + mechanic/theme filters. V1.19: every game its own map (50 g114 games leave the 13 shared templates behind — distinct zones/props/paths/skies/signage, rebuilt course paths, anchors untouched; 27 older games dressed + zoned), shared HUD kit (objective card + 3-step chain, genre bars, minimap, objective arrow, event banner, combo pill, tycoon shop card, carry slots) + entertainment (random events, powerups, streaks, hidden stars, zone toasts, round modifiers, boss-wave callouts); profile banners (upload, 3:1 crop, saves, own/public/player card, site default) + owner-only Admin Profile banners section (list/remove/block/unblock). Characters stay V1.17 style. V1.17: all 50 V1.14 games get real drawn 200x200 SVG scene icons (the 27 older built-ins already had drawn scenes), so no game icon is an emoji; the missing-scene fallback is drawn too. V1.16: 1,110 new avatar items across every category (unique names, unique shape+color combos, own pattern overlay per item — nothing identical) + 100 new bundles (123 total, 10% off unowned, Equip-all); Shop/Avatar/Bundles paginated exactly 40 per page with top+bottom controls, search/filter/category resets to page 1, only the active tab builds. V1.15 fidelity pass: all 50 V1.14 games audited against their genre look — signature set piece + big signage in the spawn frame, per-game sky/lighting mood, themed BOTs spread off spawn, vehicles/held props (cars, karts, boat, dragon, pet, rod, blasters, swords, gloves), chain/aura/camo-form visuals, HUD overlap + stale-DOM + hotbar fixes. V1.14: login page background is a wall of square game icons (all 77 built-ins, slow pan, dim/blur shade); 50 new built-in games (27 -> 77) on one shared g114 engine, each with its own layout/objective/twist, square gradient+glyph icon, HOWTO78 + categories; thumbSVG default-cottage bug fixed (adopt-me/school-hangout/color-cascade art reachable again); Discover/Games render caps with show-more. V1.13 2FA turn-off unchanged */ /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
        .49 Dad fixes (from the .47 live play-test): the staircase is unmissable now (red-carpet steps, handrail, runner rug, glowing newel, floating STAIRS sign), the laundry doorway is widened to 2.8 with the washer + dryer facing it, and the camera raises over furniture / fades occluders / only hides the avatar inside-the-head close instead of filling the screen with wall.
        .49 99 Nights fixes: bot rescues are paced (player finds a site first, or one bot rescue per day from day 2), rescued children's tags say HOME SAFE, holding E by a pine chops it down (with the chop prompt + progress), chop power respects axe/class again, owls are repelled by firelight, and the 99 Nights byline reads BLOX on the card and the detail page alike.
        .49 Blade Ball fixes (from the .48 live play-test): the block window is widened and a block pressed while the ball closes in stays live until it arrives (deflect verified end-to-end), the Block READY pill is a real clickable button on desktop, a player elimination no longer ends the round — in Solo Practice the round ends there and the eliminated player returns to the lobby instead of auto-starting the next round; the winner is named in chat + banner with +10 Coins to the winning player/team.
@@ -15141,7 +15202,7 @@ function g121IconSVG(def){
       { id:"pizza-place", name:"Work at a Pizza Place", author:"BLOX", createdAt: Date.UTC(2026,11,4), updatedAt: Date.UTC(2026,11,4), build:buildPizzaPlace, plays:0, likes:0, goal:"Work all six jobs and buy the Pizza Palace!", mode:"pizza", musicTheme:"upbeat", desc:"The Roblox classic by Dued1 (2007/2008), Blox style! Team up at the Pizza Place: take orders at the counter, cook pizzas at the topping stations and ovens, box them up, and deliver them to houses 1–12 all over town to earn Tips. Restock supplies at the depot, drive the scooter, car or supplier truck, and spend your Tips on house upgrades — from your starter home all the way up to the Pizza Palace — plus furniture, gear and vehicles. Party on Party Island, poke around The Dump, and work your way to Employee of the Day. Buy the Pizza Palace to win +10 Coins!" },
       { id:"ragdoll", name:"Ragdoll", author:"BLOX", createdAt: Date.UTC(2026,11,4), updatedAt: Date.UTC(2026,11,4), build:buildRagdoll, plays:0, likes:0, goal:"Go limp, launch ragdolls, and master all three modes!", mode:"ragdoll", musicTheme:"upbeat", desc:"Go limp and tumble through three ways to play in one game! In Sandbox, flop around the yard, bonk toy dummies, smash crates and launch yourself off pads. In Powers, unlock five silly abilities — Launch, Slice, Smash, Super Jump and Gravity Flip — and rack up Points by tossing dummies into traps. In Hangout, chill at the plaza, emote with the bots and climb the 10-stage obby to win +10 Coins!" },
       { id:"adopt-me", name:"Adopt Me", author:"BLOX", createdAt: Date.UTC(2026,11,8), updatedAt: Date.UTC(2026,11,8), build:buildAdoptMe90, plays:0, likes:0, goal:"Raise a pet to Full Grown!", mode:"adoptme", musicTheme:"calm", desc:"The pet-adoption classic, Blox style! Adopt a free starter pet at the Adoption Center, then care for it around town — feed it at the food stands, take it to School, the Hospital and the Playground, and tuck it in at your claimed house. Every care task pays Bucks and ages your pet from Newborn to Full Grown. Spend Bucks on eggs at the Nursery (Cracked, Pet and Royal — the odds are printed right on the panel), hatch them with care tasks or instantly, and grow your pet family. Your pets follow you in every Blox game, and real pet trading lives in Trading in the main menu. Raise any pet to Full Grown to win +10 Coins!" }, /* .90 W2: Adopt Me joins as the 24th built-in game */
-      { id:"brookhaven-rp", name:"Brookhaven RP", author:"BLOX", createdAt: Date.UTC(2026,11,8), updatedAt: Date.UTC(2026,11,8), build:buildBrookhaven90, plays:0, likes:0, goal:"Claim a house, work jobs, roleplay — finish 5 job tasks to win!", mode:"brookhaven", musicTheme:"calm", desc:"The roleplay classic, Blox style! Move into Brookhaven: claim one of 6 houses on the south street for free (the sign shows your name), decorate it with furniture bought with in-game cash, and live your virtual life. Work 5 jobs — Pizza Delivery, Doctor, Police, Teacher and Mechanic — follow the gold marker to each task and earn a paycheck every time. Drive the town cars or spawn your own in your favourite colour, pick a role (Doctor, Police Officer, Mayor, Student…) and a prop, grab a snack at the grocery store, check your balance at the bank, and hang out with the bot neighbours as they roleplay around town. Finish 5 job tasks to beat Brookhaven RP for +10 Coins. Your house, furniture, cash, job and role are saved to your profile!" } /* .90 W3: Brookhaven RP joins as the 25th built-in game */,
+      { id:"brookhaven-rp", name:"Brookhaven RP", author:"BLOX", createdAt: Date.UTC(2026,11,8), updatedAt: Date.UTC(2026,11,8), build:buildBrookhaven90, plays:0, likes:0, goal:"Claim a plot, build your house, work jobs, roleplay — finish 5 job tasks to win!", mode:"brookhaven", musicTheme:"calm", desc:"The roleplay town, Blox style — now with everything! Use the icon rail on the left: Avatar, Props, Dance, Cars, Houses, Bio, Jobs and your Phone. Claim a vacant plot free and pick a cottage, modern house, mansion, cabin or castle, recolor the walls, roof and wallpaper, add whole rooms in one tap, lock the door, stash cash in the secret safe, open the hidden room and watch it all on the house cam. Walk into the school, hospital, police station, fire station, bank, grocery store, cafe, cinema, motel and pizza place. Work 33 jobs — firefighter, mayor, barista, streamer, bus driver and more — with the uniform and tool to match. Spawn a sedan, pickup, bike, bus, police car or fire truck, set your roleplay name and bio, bring a pet, and roleplay with the BOT neighbours through day and night. Finish 5 job tasks to beat Brookhaven RP for +10 Coins. Your house, style, furniture, safe, cash, job, bio and pet are saved!" } /* .90 W3: Brookhaven RP joins as the 25th built-in game */,
       { id:"school-hangout", name:"School Hangout", author:"BLOX", createdAt: Date.UTC(2026,11,11), updatedAt: Date.UTC(2026,11,11), build:buildSchoolHangout104, plays:0, likes:0, goal:"Finish 5 school tasks to beat School Hangout!", mode:"school", musicTheme:"calm", desc:"The school classic, Blox style! Hang out at Blox High: sit at a desk in class, stash your stuff in the lockers, eat lunch in the cafeteria, shoot hoops in the gym, and play on the swings and slide in the playground — then ride the big yellow school bus home. Finish 5 school tasks — collect library books, ring the bell, eat lunch, score a basket and ride the bus — to beat School Hangout for +10 Coins, and grab the coins scattered around school for +5 each! Race the practice bots up the tasks board while you work!" } /* .104: School Hangout joins as the 26th built-in game */,
       { id:"color-cascade", name:"Color Cascade", author:"BLOX", createdAt: Date.UTC(2026,11,11), updatedAt: Date.UTC(2026,11,11), build:buildColorCascade105, plays:0, likes:0, goal:"Answer right to climb — first to the top beats the lava!", mode:"quiz", musicTheme:"calm", desc:"The quiz climb! Answer multiple-choice questions to climb 2 blocks at a time up a 20-block tower while lava rises from below — wrong answers leave you stuck. Race the bots up the live leaderboard, or climb solo. First to the top wins +10 Coins — touch the lava and the round is over!" } /* .105: Color Cascade joins as the 27th built-in game */
     ];
@@ -31066,7 +31127,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       "pizza-place": "Pick a job in the Jobs tab — Cashier takes orders at the counter (E), Cook adds toppings then bakes in the ovens (E), Boxer boxes finished pizzas (E), Delivery drives a boxed pizza to its numbered house (E at the door), Supplier hauls supply boxes from the depot, Manager awards bonuses. Press E within 3.5 studs at every station. Tips buy house upgrades, furniture, gear and vehicles. Buy the Pizza Palace to win.",
       "ragdoll": "Press R (or the Go Limp button) to flop limp — while limp you cannot walk, so press R again to get back up after a short get-up. Digits 1–5 pick a power, Q fires it; buy powers at the shrine in the Powers arena with Points. Launch pads bounce you sky-high, hammers knock you flying, and pits send you back to spawn. In Hangout, climb all 10 obby stages to win +10 Coins. Dummies are bots — hit them all you like, they get back up!",
       "adopt-me": "Adopt a free starter pet at the Adoption Center (pink building, north), then press E at stations around town to do care tasks with your equipped pet: Feed at the food stands, School, Hospital checkup, Playground, and Sleep in a house you claim on the south street (E at its door). Tasks pay Bucks, restore your pet's needs and age it up. Buy eggs at the Nursery — odds are printed on the panel — and hatch them with care tasks or instantly for 50 Bucks. Raise a pet to Full Grown to win +10 Coins. Trade pets with real players in Trading in the main menu.", /* .90 W2 */
-      "brookhaven-rp": "Claim a free house on the south street (E at a For Sale sign — the sign shows your name), then decorate it from the Decorate tab with furniture bought with cash. Pick a job in the Jobs tab (or E at the Job Board / a workplace) and follow the gold marker: deliver pizzas, treat patients, patrol checkpoints, collect school books, or fix broken cars — every finished task pays cash, and 5 tasks beat the game. Press E by any parked car to drive, spawn your own car from the Spawn Car tab, and pick a role + prop to roleplay with the bot neighbours.", /* .90 W3 */
+      "brookhaven-rp": "Tap the icons on the left: Avatar, Props (keys 1-6), Dance, Cars, Houses, Bio, Jobs, Phone. Claim a free plot, pick a house style, lock the door and find the hidden room. Take any of 33 jobs here or press E at the workplace and follow the gold marker — 5 tasks beat the game. Spawn a car, bus or fire truck and press E to drive. The minimap and clock are bottom-left; the Phone switches day and night.", /* .90 W3 */
       "color-cascade": "Answer the question with keys 1-4 or by tapping an answer — right climbs you 2 blocks, wrong leaves you stuck while the lava rises. First to the top of the 20-block tower wins +10 Coins. Touch the lava and the round is over. Solo mode climbs without the bots.", /* .105 W1 */
     };
     G114_DEFS.forEach(function(d){ HOWTO78[d.id] = d.how; }); /* V1.14 how-tos */
@@ -46694,7 +46755,8 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       if (e.code === "KeyE" && !P.paused && !e.repeat && P.adoptme) P.adoptme.actTap = true; /* .90 W2: Adopt Me E-tap latch — updateAdoptMe90 consumes it (same pattern) */
       if ((e.code === "KeyQ" || e.code === "Space") && !P.paused && !e.repeat && P.blade) bladeAbility(); /* .48: Q / Space fires your Blade Ball ability */
       if (/^Digit[1-4]$/.test(e.code) && !P.paused && !e.repeat && P.quiz) quizAnswer105(parseInt(e.code.slice(5), 10) - 1); /* .105 W1: Color Cascade answers 1-4 */
-      if (/^Digit[1-4]$/.test(e.code) && !P.paused && !e.repeat && !P.hush71 && !P.ragdoll && !P.quiz && !P.g114) hotbarSelect48(parseInt(e.code.slice(5), 10) - 1); /* V1.14: digits answer trivia in g114 */ /* .48: hotbar keys 1-4. .82 W3: && !P.ragdoll so digits select powers in ragdoll mode instead of hotbar slots. */
+      if (/^Digit[1-4]$/.test(e.code) && !P.paused && !e.repeat && !P.hush71 && !P.ragdoll && !P.quiz && !P.g114 && !P.brookhaven) hotbarSelect48(parseInt(e.code.slice(5), 10) - 1); /* V1.14: digits answer trivia in g114 */ /* .48: hotbar keys 1-4. .82 W3: && !P.ragdoll so digits select powers in ragdoll mode instead of hotbar slots. */
+      if (/^Digit[1-6]$/.test(e.code) && !P.paused && !e.repeat && P.brookhaven && typeof bhAction123 === "function"){ var _bp123 = BH_PROPS90[parseInt(e.code.slice(5), 10) - 1]; if (_bp123) bhAction123("prop", P.brookhaven.propId123 === _bp123.id ? "" : _bp123.id); } /* V1.23 Brookhaven props hotbar */
       if (["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space"].indexOf(e.code) >= 0) e.preventDefault();
     });
     document.addEventListener("keyup", function(e){ keys[e.code] = false; });
@@ -51385,6 +51447,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
            and the fade, only a truly inside-the-head camera hides it */
         if (player && camPt46.dist < 0.45) player.visible = false; /* .58: was 0.8 — a user-requested close zoom (cd 0.7-2.5, delivered unblocked by the resolver) hid the avatar even though the lens sits ~0.4 studs OUTSIDE the head box (head half-depth 0.31; dist is from the lookAt point, 0.26 below the head centre, so 0.45 here is ~0.52 from the head centre). Only a genuinely inside-the-head lens (dist < 0.45) hides the avatar now; the cd <= 0.55 first-person branch still hides it by design. */
       }
+      if (P.brookhaven && typeof bhCam123 === "function") bhCam123(); /* V1.23 house camera */
       P.renderer.render(P.scene, P.cam);
       clearPlayErr40(); /* .53: the frame ran clean — a stale error banner drops 5 game-seconds after the last error, so a recovered error never sits on screen for the rest of the run, while a recurring error keeps showing. */
       } catch(frameErr40) {
@@ -59382,11 +59445,12 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
           rot: (f.rot === 90 || f.rot === 180 || f.rot === 270) ? f.rot : 0,
           placed: f.placed !== false };
       });
-      if (typeof b.job !== "string" || ["delivery","doctor","police","teacher","mechanic"].indexOf(b.job) < 0) b.job = "";
+      if (typeof b.job !== "string" || ["delivery","doctor","police","teacher","mechanic","firefighter","nurse","mayor","banker","mail","babysitter","housekeeper","petsitter","tutor","parent","clerk","barista","chef","cashier","baker","artist","musician","dancer","photographer","streamer","usher","farmer","ranger","builder","busdriver","cleaner","security","lifeguard"].indexOf(b.job) < 0) b.job = "";
       if (typeof b.role !== "string" || !b.role) b.role = "Citizen";
       b.role = b.role.slice(0, 24);
       if (typeof b.tasksDone !== "number" || !isFinite(b.tasksDone) || b.tasksDone < 0) b.tasksDone = 0;
       b.tasksDone = Math.floor(b.tasksDone);
+      if (typeof bhSanitize123 === "function") bhSanitize123(b); /* V1.23 additive fields */
       return b;
     }
     function brookhavenState90(){
@@ -59415,6 +59479,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       if (!uBh.house && gBh.house) uBh.house = gBh.house;
       if (!uBh.job && gBh.job) uBh.job = gBh.job;
       if ((!uBh.role || uBh.role === "Citizen") && gBh.role) uBh.role = gBh.role;
+      if (typeof bhMerge123 === "function") bhMerge123(uBh, gBh); /* V1.23: safe keeps the best side */
       return uBh;
     }
     function buildBrookhaven90(){
@@ -59520,7 +59585,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         parts.push(mkPart("pillar", l[0], 3.2, l[1], { sx:0.45, sy:4.4, sz:0.45, color:"#39415a" }));
         parts.push(mkPart("ball", l[0], 5.7, l[1], { sx:1.1, sy:1.1, sz:1.1, color:"#ffe89a" }));
       });
-      [[16,10],[-16,-12],[16,-24],[-16,30],[24,-32],[-24,-32],[52,8],[-52,-20]].forEach(function(t){ bbTreeP(parts, t[0], t[1]); });
+      [[16,10],[-16,-8],[16,-8],[-16,30],[48,-36],[-48,-36],[52,8],[-76,6]].forEach(function(t){ bbTreeP(parts, t[0], t[1]); });
       /* ---- parked drivable cars (the .80 car system: type "car" parts
          register themselves in startPlay; walk up and press E) ---- */
       var car90;
@@ -59535,6 +59600,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       [[0,20],[-22,14],[38,22],[7,10],[-60,-50],[-36,-50],[12,-50],[60,-50],[0,-20],[0,38],[-44,44],[44,-44]].forEach(function(cp){
         parts.push(mkPart("coin", cp[0], 1.9, cp[1]));
       });
+      if (typeof bhTown123 === "function") bhTown123(parts); /* V1.23: sidewalks, crosswalks, fire/cafe/cinema/motel, richer interiors */
       return parts;
     }
     /* ================= School Hangout (.104) =================
@@ -59743,6 +59809,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       bhRefreshSigns90(); bhRebuildFurniture90(); bhCheckBadges90(); bhRefreshHud90();
       toast("🏠 House " + h.n + " is yours, " + (S.user ? S.user.name : "friend") + "!" + (placed ? " Your " + placed + " stored furniture piece" + (placed === 1 ? "" : "s") + " moved in with you." : " Walk in the front door and decorate from the 🛋️ Decorate tab."));
       chatSys("🏠 " + (S.user ? S.user.name : "Someone") + " claimed House " + h.n + " in Brookhaven!");
+      bhOpenPanel90("houses"); /* V1.23: pick your house style right away */
     }
     function bhUnclaimHouse90(){
       if (bhLocked90()) return;
@@ -59763,6 +59830,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       st.job = id;
       bhSave90(false);
       bhStartTask90();
+      if (typeof bhJobLook123 === "function") bhJobLook123(job); /* V1.23 uniform + tool + overhead job */
       toast(job.icon + " You're now working as: " + job.name + " — follow the gold marker!");
       bhRefreshHud90(); bhRenderPanel90();
     }
@@ -59806,7 +59874,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
           { x:-30, z:-37.5, action:"stand", time:3, label:"Fix the broken pink car (west road)" }
         ];
       }
-      return [];
+      return (typeof bhTaskSteps123 === "function") ? bhTaskSteps123(jobId) : []; /* V1.23 the other 28 jobs */
     }
     function bhStartTask90(){
       if (!BH) return;
@@ -60033,6 +60101,10 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       if (!pan || !BH || !BH.panelOpen) return;
       var st = brookhavenState90();
       var h = "";
+      if (typeof bhPanel123 === "function"){ /* V1.23 rail panels */
+        var h123 = bhPanel123(BH.tab, st);
+        if (h123 !== null){ pan.innerHTML = h123; bhWirePanel123(pan); return; }
+      }
       if (BH.tab === "jobs"){
         h += '<div class="egg-sec">💼 Jobs — finish a task, get a paycheck. 5 tasks beats Brookhaven RP (+10 Coins)!</div>';
         BH_JOBS90.forEach(function(job){
@@ -60169,6 +60241,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
         return b;
       });
       bhWireHud90();
+      if (typeof bhInit123 === "function") bhInit123(); /* V1.23 rail state, stations, BOT roles, house look */
       if (st.job) bhStartTask90();
       bhRefreshHud90();
       bhCheckBadges90();
@@ -60249,8 +60322,10 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       }
       B.hudT += dt;
       if (B.hudT >= 0.5){ B.hudT = 0; bhRefreshHud90(); }
+      if (typeof bhTick123 === "function") bhTick123(dt); /* V1.23 clock, minimap, pet, house look */
     }
     function cleanupBrookhaven90(){
+      if (typeof bhCleanup123 === "function") bhCleanup123(); /* V1.23 */
       try { var pan = document.getElementById("bhPanel90"); if (pan) pan.hidden = true;
             var hud = document.getElementById("bhHud90"); if (hud) hud.hidden = true;
             var pr = document.getElementById("bhPrompt90"); if (pr) pr.hidden = true; } catch(e){}
@@ -92728,6 +92803,1409 @@ var ICON117={
       document.addEventListener("keydown", function(e){
         if (SHOP120_OPEN && e.code === "Escape"){ e.preventDefault(); e.stopImmediatePropagation(); closePlayShop120(); }
       }, true);
+    })();
+    /* ================= V1.23 Brookhaven RP overhaul =================
+       Original Blox town, rebuilt around the things players actually do in
+       a roleplay town: a left icon rail (Avatar / Props / Animations /
+       Vehicles / Houses / Bio / Jobs / Phone), walk-in buildings with real
+       interiors, claimable plots with house styles, a door lock, secret
+       safe + hidden room and a house camera, spawnable vehicles, 30+
+       grouped jobs with uniforms and task loops, a phone, props hotbar,
+       a pet, day/night and a minimap. Cash stays Brookhaven-only; Coins
+       still come only from map coins and the one-time 5-task win. Bots
+       stay labelled BOT. Saves extend brookhaven90 additively. */
+    function bhSanitize123(b){
+      function pick(v, list, def){ return list.indexOf(v) >= 0 ? v : def; }
+      function hex(v, def){ return (typeof v === "string" && /^#[0-9a-fA-F]{6}$/.test(v)) ? v : def; }
+      b.houseStyle123 = pick(b.houseStyle123, ["cottage","modern","mansion","cabin","castle"], "cottage");
+      b.wall123 = hex(b.wall123, "");
+      b.roof123 = hex(b.roof123, "");
+      b.wallpaper123 = hex(b.wallpaper123, "#f2e3c6");
+      b.doorLocked123 = b.doorLocked123 === true;
+      b.hiddenOpen123 = b.hiddenOpen123 === true;
+      b.safe123 = (typeof b.safe123 === "number" && isFinite(b.safe123) && b.safe123 > 0) ? Math.min(1000000, Math.floor(b.safe123)) : 0;
+      b.bioName123 = (typeof b.bioName123 === "string" ? b.bioName123 : "").replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, 20);
+      b.bioAge123 = (typeof b.bioAge123 === "number" && isFinite(b.bioAge123)) ? Math.max(0, Math.min(99, Math.floor(b.bioAge123))) : 0;
+      b.bioText123 = (typeof b.bioText123 === "string" ? b.bioText123 : "").replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, 60);
+      b.pet123 = pick(b.pet123, ["", "dog", "cat", "bunny"], "");
+      b.vehicle123 = pick(b.vehicle123, ["sedan","pickup","bike","bus","police","fire"], "sedan");
+      b.vehicleColor123 = hex(b.vehicleColor123, "#e5484d");
+      b.livery123 = hex(b.livery123, "#ffffff");
+      return b;
+    }
+    function bhMerge123(uBh, gBh){
+      /* safe cash keeps the best side (never added); looks/bio fill blanks */
+      uBh.safe123 = Math.max(uBh.safe123 || 0, gBh.safe123 || 0);
+      if (!uBh.bioName123 && gBh.bioName123){ uBh.bioName123 = gBh.bioName123; uBh.bioAge123 = gBh.bioAge123; uBh.bioText123 = gBh.bioText123; }
+      if (!uBh.pet123 && gBh.pet123) uBh.pet123 = gBh.pet123;
+      return uBh;
+    }
+    /* ---- 33 jobs, grouped. station = where you press E to take the job;
+       spot = where the work happens; verb = the task. The 5 original jobs
+       keep their hand-built task steps. ---- */
+    (function bhJobs123(){
+      var extra = { delivery:["Shop",60,-50,"#c0392b","pizza"], doctor:["Service",-36,-50,"#ffffff","book"],
+        police:["Service",-12,-50,"#1d3a6e","phone"], teacher:["Service",-60,-50,"#0b7fd4","book"],
+        mechanic:["Outside",30,37,"#39415a","phone"] };
+      BH_JOBS90.forEach(function(j){ var e = extra[j.id]; if (e){ j.group = e[0]; j.station = [e[1], e[2]]; j.uniform = e[3]; j.tool = e[4]; } });
+      [
+        ["firefighter","Firefighter","🚒",70,"Service","Fire Station",-62,-10,-62,-24,"Check the fire truck and gear","#c0392b","phone"],
+        ["nurse","Nurse","💉",55,"Service","Hospital",-31,-50,-36,-58,"Restock the hospital beds","#39c2e8","book"],
+        ["mayor","Mayor","🎩",75,"Service","Town square",7,8,-22,20,"Hold a town meeting by the fountain","#23252b","phone"],
+        ["banker","Banker","🏦",65,"Service","Bank",12,-50,12,-59,"Count the vault money","#8f7a3a","book"],
+        ["mail","Mail Carrier","✉️",55,"Service","Job Board",10,11,-12,50,"Deliver the mail to the houses","#0b7fd4","bookbag"],
+        ["babysitter","Babysitter","🧸",50,"Family","Playground",38,14,38,24,"Watch the kids at the playground","#e56bb1","teddy"],
+        ["housekeeper","Housekeeper","🧹",50,"Family","Motel",62,-10,62,-22,"Clean a motel room","#8f9bb0","coffee"],
+        ["petsitter","Pet Sitter","🐶",50,"Family","Park",-22,12,-30,26,"Walk a pet around the park","#3f9e4d","teddy"],
+        ["tutor","Tutor","📚",55,"Family","School",-55,-50,-60,-59,"Help with homework in the classroom","#8b4fa8","book"],
+        ["parent","Parent","🏠",45,"Family","Houses",0,50,12,54,"Cook dinner and tidy the house","#f2780c","coffee"],
+        ["clerk","Grocery Clerk","🛒",50,"Shop","Grocery Store",36,-50,36,-61,"Stock the grocery shelves","#3f9e4d","bookbag"],
+        ["barista","Barista","☕",55,"Shop","Cafe",-32,-11,-32,-24,"Make coffees at the cafe counter","#7a4a21","coffee"],
+        ["chef","Chef","👨‍🍳",65,"Shop","Pizza Place",55,-50,56,-61,"Bake pizzas in the oven","#ffffff","pizza"],
+        ["cashier","Cashier","💵",50,"Shop","Grocery Store",41,-50,36,-56,"Work the grocery till","#0b7fd4","phone"],
+        ["baker","Baker","🧁",55,"Shop","Cafe",-27,-11,-36,-24,"Bake cakes for the cafe","#f2a7c3","coffee"],
+        ["artist","Artist","🎨",60,"Arts","Park",-16,12,-22,26,"Paint the fountain","#8b4fa8","book"],
+        ["musician","Musician","🎸",60,"Arts","Town square",3,18,0,24,"Play a song in the square","#23252b","phone"],
+        ["dancer","Dancer","💃",55,"Arts","Cinema",32,-11,32,-20,"Rehearse on the cinema stage","#e56bb1","phone"],
+        ["photographer","Photographer","📷",60,"Arts","Park",-28,12,-38,30,"Take photos of the park","#39415a","phone"],
+        ["streamer","Streamer","🎮",65,"Arts","Houses",-12,50,-12,56,"Stream from your gaming desk","#8b4fa8","phone"],
+        ["usher","Cinema Usher","🎬",50,"Arts","Cinema",37,-11,28,-24,"Check tickets at the cinema","#c0392b","book"],
+        ["farmer","Farmer","🌻",55,"Outside","Park",-44,30,-50,20,"Water the park flowers","#3f9e4d","bookbag"],
+        ["ranger","Park Ranger","🌳",55,"Outside","Park",-44,10,-52,26,"Patrol the park trees","#2c5d24","phone"],
+        ["builder","Builder","🔨",70,"Outside","Houses",25,50,37,54,"Fix up a house on the south street","#f2780c","phone"],
+        ["busdriver","Bus Driver","🚌",65,"Outside","Main street",6,-8,0,36,"Drive the town route (spawn a bus!)","#f5b301","phone"],
+        ["cleaner","Town Cleaner","🧽",45,"Outside","Main street",-6,-8,0,-36,"Sweep the main street","#39c2e8","coffee"],
+        ["security","Security Guard","🛡️",60,"Outside","Bank",17,-50,12,-44,"Guard the bank entrance","#23252b","phone"],
+        ["lifeguard","Lifeguard","🏊",55,"Outside","Fountain",-22,28,-22,20,"Watch the fountain","#e5484d","phone"]
+      ].forEach(function(r){
+        if (bhJobById90(r[0])) return;
+        BH_JOBS90.push({ id:r[0], name:r[1], icon:r[2], pay:r[3], group:r[4], place:r[5],
+          station:[r[6], r[7]], spot:[r[8], r[9]], verb:r[10], uniform:r[11], tool:r[12],
+          desc:r[10] + " — then collect your paycheck." });
+      });
+    })();
+    function bhTaskSteps123(jobId){
+      var j = bhJobById90(jobId);
+      if (!j || !j.spot) return [];
+      return [
+        { x:j.station[0], z:j.station[1], action:"tap", label:"Start your " + j.name + " shift at the " + j.place },
+        { x:j.spot[0], z:j.spot[1], action:"stand", time:3, label:j.verb },
+        { x:j.station[0], z:j.station[1], action:"tap", label:"Collect your paycheck" }
+      ];
+    }
+    var BH_PLACES123 = [
+      { id:"fire", name:"🚒 Fire Station", sub:"Firefighter job — truck, pole + lockers", x:-62, z:-22 },
+      { id:"cafe", name:"☕ Cafe", sub:"Barista + baker jobs, tables inside", x:-32, z:-22 },
+      { id:"cinema", name:"🎬 Cinema", sub:"Big screen, seats, usher job", x:32, z:-22 },
+      { id:"motel", name:"🛏️ Motel", sub:"Rooms to roleplay in — housekeeper job", x:62, z:-22 }
+    ];
+    function bhTown123(parts){
+      function B(x, y, z, sx, sy, sz, color, solid){
+        var p = mkPart("block", x, y, z, { sx:sx, sy:sy, sz:sz, color:color });
+        if (!solid) p.canCollide = false;
+        parts.push(p); return p;
+      }
+      function C(type, x, y, z, sx, sy, sz, color){
+        var p = mkPart(type, x, y, z, { sx:sx, sy:sy, sz:sz, color:color }); parts.push(p); return p;
+      }
+      /* sidewalks along every road + crosswalks at the junctions */
+      [-6.2, 6.2].forEach(function(x){ B(x, 1.05, 0, 2.4, 0.1, 170, "#c9cfda"); });
+      [0, -44, 44].forEach(function(z){ [-6.2, 6.2].forEach(function(o){ B(0, 1.05, z + o, 170, 0.1, 2.4, "#c9cfda"); }); });
+      [0, -44, 44].forEach(function(z){
+        for (var i = -3; i <= 3; i++){
+          B(i * 1.4, 1.09, z - 7.5, 0.8, 0.05, 2.6, "#ffffff");
+          B(i * 1.4, 1.09, z + 7.5, 0.8, 0.05, 2.6, "#ffffff");
+          B(-7.5, 1.09, z + i * 1.4, 2.6, 0.05, 0.8, "#ffffff");
+          B(7.5, 1.09, z + i * 1.4, 2.6, 0.05, 0.8, "#ffffff");
+        }
+        /* traffic light on the corner */
+        C("pillar", 8, 3, z - 8, 0.35, 4, 0.35, "#39415a");
+        B(8, 5.4, z - 8, 0.8, 1.8, 0.8, "#23252b", true);
+        C("ball", 8, 5.9, z - 7.5, 0.45, 0.45, 0.45, "#e5484d");
+        C("ball", 8, 5.4, z - 7.5, 0.45, 0.45, 0.45, "#f5b301");
+        C("ball", 8, 4.9, z - 7.5, 0.45, 0.45, 0.45, "#3f9e4d");
+      });
+      /* street name signs + lamp posts down the main street */
+      [[8,-40],[8,4],[8,40],[-8,-4]].forEach(function(s){
+        C("pillar", s[0], 2.4, s[1], 0.3, 2.8, 0.3, "#8f9bb0");
+        B(s[0], 3.9, s[1], 3.4, 0.7, 0.2, "#2c5d24", true);
+      });
+      /* ---- fire station / cafe / cinema / motel (walk-in) ---- */
+      bbHouseP(parts, -62, -22, 24, 18, 5, "#f2c6c6", "#c0392b", "z+", 7);
+      B(-62, 6.2, -12.6, 15, 1.7, 0.5, "#c0392b", true);
+      B(-62, 1.06, -9, 12, 0.08, 7, "#8f9bb0"); /* apron */
+      var ft = mkPart("car", -68, 2.4, -7, { sx:3, sy:2.8, sz:8, color:"#c0392b", rot:0 }); ft.carKind = "truck"; parts.push(ft);
+      C("pillar", -55, 3.4, -27, 0.35, 4.6, 0.35, "#f5b301"); /* fire pole */
+      [-58,-55.5,-53].forEach(function(x){ B(x, 2.4, -29.5, 2, 2.6, 1, "#c0392b", true); });
+      B(-55, 1.6, -18, 6, 1.2, 2, "#8f5c2a", true);
+      bbHouseP(parts, -32, -22, 20, 16, 4.4, "#f2e3c6", "#7a4a21", "z+", 4);
+      B(-32, 5.8, -13.6, 12, 1.6, 0.5, "#7a4a21", true);
+      B(-32, 1.7, -26, 12, 1.4, 2, "#7a4a21", true); /* counter */
+      B(-36, 2.8, -27, 3, 1, 1.4, "#39415a", true); /* coffee machine */
+      [[-38,-18],[-32,-18],[-26,-18],[-35,-15],[-29,-15]].forEach(function(t){
+        C("cylinder", t[0], 1.7, t[1], 2.2, 0.25, 2.2, "#ffffff");
+        C("pillar", t[0], 1.3, t[1], 0.3, 0.9, 0.3, "#8f9bb0");
+        B(t[0] - 1.8, 1.5, t[1], 1.1, 0.9, 1.1, "#e56bb1", true);
+        B(t[0] + 1.8, 1.5, t[1], 1.1, 0.9, 1.1, "#39c2e8", true);
+      });
+      bbHouseP(parts, 32, -22, 22, 18, 5.4, "#39415a", "#23252b", "z+", 5);
+      B(32, 6.6, -12.6, 14, 1.8, 0.5, "#f5b301", true);
+      B(32, 3.6, -29.8, 15, 3.6, 0.4, "#bfe6f5"); /* screen */
+      B(32, 3.6, -30.2, 16.5, 4.2, 0.3, "#17181d");
+      [-25,-21.5,-18].forEach(function(z, r){
+        for (var i = 0; i < 5; i++){
+          B(25.5 + i * 3.2, 1.5 + r * 0.35, z, 2.2, 0.8, 1.6, "#c0392b", true);
+          B(25.5 + i * 3.2, 2.1 + r * 0.35, z + 0.8, 2.2, 1.2, 0.35, "#8c2b21", true);
+        }
+      });
+      B(24, 1.7, -15, 4, 1.4, 2, "#f5b301", true); /* popcorn */
+      bbHouseP(parts, 62, -22, 24, 16, 4.6, "#a7d7f2", "#0b7fd4", "z+", 4);
+      B(62, 6, -13.6, 13, 1.7, 0.5, "#0b7fd4", true);
+      B(54, 3.1, -24, 0.5, 3.8, 10, "#a7d7f2", true);
+      B(70, 3.1, -24, 0.5, 3.8, 10, "#a7d7f2", true);
+      B(62, 1.7, -27, 7, 1.4, 2, "#39415a", true); /* reception */
+      [[52,-24,"#0b7fd4"],[72,-24,"#e56bb1"]].forEach(function(r){
+        B(r[0], 1.5, r[1], 3, 0.8, 4.6, "#ffffff", true);
+        B(r[0], 1.95, r[1] + 0.5, 2.8, 0.3, 3.2, r[2]);
+        B(r[0], 1.6, -17, 3.4, 1.1, 0.8, "#23252b", true); /* TV stand */
+        B(r[0], 2.8, -17, 3.6, 1.9, 0.3, "#39c2e8");
+      });
+      /* ---- richer interiors for the original six ---- */
+      B(-60, 3.6, -68.5, 10, 2.4, 0.35, "#2c5d24"); /* chalkboard */
+      [-68,-65.5,-63, -57,-54.5,-52].forEach(function(x, i){ B(x, 2.4, -55.4, 2, 2.6, 0.8, ["#e5484d","#0b7fd4","#f5b301"][i % 3], true); }); /* lockers */
+      B(-68, 1.24, -62, 3.4, 0.06, 9, "#c98f4a"); /* gym corner */
+      C("pillar", -68, 3, -66, 0.35, 3.6, 0.35, "#39415a");
+      B(-68, 4.6, -65.6, 2.6, 1.8, 0.25, "#ffffff");
+      C("torus", -68, 4.2, -65, 1.2, 0.3, 1.2, "#e5484d");
+      B(-29, 1.7, -66, 2.6, 1, 5, "#c9cfda", true); /* operating table */
+      C("pillar", -29, 3.6, -66, 0.3, 2.4, 0.3, "#8f9bb0");
+      C("cylinder", -29, 4.6, -66, 2.4, 0.35, 2.4, "#ffe89a"); /* operating light */
+      [-44,-41].forEach(function(x){ B(x, 2.2, -56, 2.2, 2.2, 1.2, "#dbe2f5", true); });
+      for (var bar2 = 0; bar2 < 6; bar2++) C("pillar", -8 + bar2 * 1.1, 2.6, -64, 0.22, 3.2, 0.22, "#8f9bb0"); /* second cell */
+      B(-5.2, 1.35, -66.5, 4.6, 0.7, 2, "#5b6b8c", true);
+      B(-12, 3.8, -68.5, 7, 2, 0.35, "#1d3a6e"); /* wanted board */
+      [[7,-66],[17,-66],[7,-63],[17,-63]].forEach(function(g){ B(g[0], 1.6, g[1], 2.4, 0.9, 1.4, "#f5b301", true); }); /* gold */
+      B(18, 1.7, -56, 2, 1.6, 1.2, "#39415a", true); /* ATM */
+      B(18, 2.3, -55.3, 1.4, 0.9, 0.15, "#39c2e8");
+      [28, 44].forEach(function(x){ B(x, 2.4, -63, 1.6, 2.8, 9, "#bfe6f5", true); }); /* freezers */
+      [[56,-58],[64,-58]].forEach(function(t){ C("cylinder", t[0], 1.7, t[1], 2.6, 0.25, 2.6, "#e8dcc3"); C("pillar", t[0], 1.3, t[1], 0.3, 0.9, 0.3, "#8f9bb0"); });
+      /* bus stop + post box + hydrants + flower beds */
+      B(9, 1.4, -14, 1.4, 0.35, 6, "#7a4a21", true);
+      B(9.8, 4.2, -14, 2.6, 0.3, 7, "#0b7fd4", true);
+      [-17,-11].forEach(function(z){ C("pillar", 9.8, 2.6, z, 0.3, 3.2, 0.3, "#39415a"); });
+      B(-9, 1.8, 10, 1.4, 1.7, 1.4, "#c0392b", true);
+      [[8,32],[-8,-32],[8,-52],[-8,52]].forEach(function(h){ C("cylinder", h[0], 1.6, h[1], 0.7, 1.2, 0.7, "#e5484d"); });
+      [[-16,34],[16,34],[-16,-34],[16,-34]].forEach(function(f){
+        B(f[0], 1.2, f[1], 7, 0.35, 3, "#5b3a1a");
+        for (var i = 0; i < 5; i++) C("ball", f[0] - 2.6 + i * 1.3, 1.8, f[1], 0.8, 0.8, 0.8, ["#e56bb1","#f5b301","#e5484d","#8b4fa8","#ffffff"][i]);
+      });
+      return parts;
+    }
+    /* ---- house look: style, colors, wallpaper, door, safe, hidden room ---- */
+    function bhHouseKey123(st){
+      return [st.house, st.houseStyle123, st.wall123, st.roof123, st.wallpaper123, st.doorLocked123, st.hiddenOpen123].join("|");
+    }
+    function bhRebuildHouse123(){
+      if (!BH || !P || !P.scene) return;
+      (BH.houseMeshes123 || []).forEach(function(m){ P.scene.remove(m); });
+      BH.houseMeshes123 = [];
+      var st = brookhavenState90(), h = bhHouseById90(st.house);
+      BH.houseKey123 = bhHouseKey123(st);
+      if (!h) return;
+      var g = new THREE.Group();
+      function box(x, y, z, sx, sy, sz, color){
+        var m = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), new THREE.MeshLambertMaterial({ color:color }));
+        m.position.set(x, y, z); g.add(m); return m;
+      }
+      function cyl(x, y, z, r, hh, color){
+        var m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, hh, 14), new THREE.MeshLambertMaterial({ color:color }));
+        m.position.set(x, y, z); g.add(m); return m;
+      }
+      var wall = st.wall123 || h.wall, roof = st.roof123 || h.roof, style = st.houseStyle123;
+      if (st.wall123){
+        box(h.x - 8.15, 3, h.z, 0.25, 3.6, 12, wall); box(h.x + 8.15, 3, h.z, 0.25, 3.6, 12, wall);
+        box(h.x, 3, h.z + 6.15, 16, 3.6, 0.25, wall);
+        box(h.x - 4.8, 3, h.z - 6.15, 6.4, 3.6, 0.25, wall); box(h.x + 4.8, 3, h.z - 6.15, 6.4, 3.6, 0.25, wall);
+      }
+      box(h.x, 3, h.z + 5.55, 15, 3.4, 0.15, st.wallpaper123); /* wallpaper, inside back wall */
+      if (style === "cottage"){
+        box(h.x, 5.7, h.z, 13, 0.8, 9, roof); box(h.x, 6.5, h.z, 9, 0.8, 6, roof); box(h.x, 7.2, h.z, 5, 0.7, 3.4, roof);
+        box(h.x + 5.5, 7, h.z + 2, 1.4, 2.6, 1.4, "#8c4a3a");
+        box(h.x, 4.4, h.z - 7.6, 7, 0.4, 3.4, roof);
+        [-3.2, 3.2].forEach(function(o){ cyl(h.x + o, 2.7, h.z - 8.8, 0.22, 3.4, "#ffffff"); });
+      } else if (style === "modern"){
+        box(h.x, 5.5, h.z, 17.5, 0.5, 13.5, roof);
+        box(h.x - 4.8, 3.1, h.z - 6.35, 5.6, 2.8, 0.2, "#39c2e8"); box(h.x + 4.8, 3.1, h.z - 6.35, 5.6, 2.8, 0.2, "#39c2e8");
+        box(h.x + 8.6, 2.6, h.z - 2, 1.2, 5.2, 6, "#39415a"); /* garage block */
+        box(h.x, 6.3, h.z + 2, 7, 1.2, 5, "#dbe2f5");
+      } else if (style === "mansion"){
+        box(h.x, 5.9, h.z, 14, 0.9, 10, roof); box(h.x, 7, h.z, 8, 1.4, 6, wall); box(h.x, 8.1, h.z, 9, 0.7, 7, roof);
+        [-6,-2.4,2.4,6].forEach(function(o){ cyl(h.x + o, 3, h.z - 7.4, 0.4, 4.2, "#ffffff"); });
+        box(h.x, 5.3, h.z - 7.4, 14.5, 0.5, 2.6, "#ffffff");
+        cyl(h.x - 7.5, 1.8, h.z - 9, 1.4, 1.4, "#c9cfda");
+      } else if (style === "cabin"){
+        box(h.x, 5.8, h.z, 13.5, 0.9, 9.5, "#5b3a1a"); box(h.x, 6.7, h.z, 8.5, 0.9, 6, "#5b3a1a");
+        for (var i = 0; i < 5; i++){ box(h.x, 1.7 + i * 0.75, h.z + 6.3, 16.4, 0.55, 0.3, i % 2 ? "#7a4a21" : "#8f5c2a"); }
+        box(h.x - 5.5, 7, h.z + 2, 1.6, 2.8, 1.6, "#6b7280");
+        box(h.x, 1.25, h.z - 8, 9, 0.35, 3.6, "#8f5c2a");
+      } else { /* castle */
+        [[-7.5,-5.5],[7.5,-5.5],[-7.5,5.5],[7.5,5.5]].forEach(function(t){
+          cyl(h.x + t[0], 4.4, h.z + t[1], 1.9, 7.4, "#9aa3b2");
+          var cone = new THREE.Mesh(new THREE.ConeGeometry(2.3, 2.6, 14), new THREE.MeshLambertMaterial({ color:roof }));
+          cone.position.set(h.x + t[0], 9.3, h.z + t[1]); g.add(cone);
+        });
+        box(h.x, 5.6, h.z, 15, 0.8, 11, "#9aa3b2");
+        for (var c = -6; c <= 6; c += 2) box(h.x + c, 6.5, h.z - 5.5, 1.2, 1.1, 0.7, "#9aa3b2");
+        box(h.x, 8.6, h.z, 0.18, 3.4, 0.18, "#39415a"); box(h.x + 1.1, 9.6, h.z, 2.2, 1.2, 0.12, roof);
+      }
+      if (st.roof123 && style !== "cabin") box(h.x, 5.22, h.z, 18.2, 0.35, 14.2, roof);
+      /* front door (owner always walks through; the lock is for everyone else) */
+      box(h.x + (st.doorLocked123 ? 0 : 1.7), 2.7, h.z - 6, 2.8, 3.2, 0.25, st.doorLocked123 ? "#39415a" : "#7a4a21");
+      var knob = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 8), new THREE.MeshLambertMaterial({ color:"#f5b301" }));
+      knob.position.set(h.x + 1.1, 2.7, h.z - 6.3); g.add(knob);
+      /* secret safe in the back corner */
+      box(h.x - 6.6, 2, h.z + 4.4, 2, 1.8, 1.4, "#23252b");
+      cyl(h.x - 6.6, 2, h.z + 3.6, 0.55, 0.25, "#f5b301").rotation.x = Math.PI / 2;
+      /* hidden room behind the house — a hedge until you open it */
+      if (st.hiddenOpen123){
+        box(h.x, 1.15, h.z + 9.4, 8, 0.25, 4.6, "#39415a");
+        box(h.x, 3, h.z + 11.5, 8, 3.6, 0.4, "#23252b");
+        box(h.x - 4, 3, h.z + 9.4, 0.4, 3.6, 4.6, "#23252b"); box(h.x + 4, 3, h.z + 9.4, 0.4, 3.6, 4.6, "#23252b");
+        box(h.x, 5, h.z + 9.4, 8.6, 0.4, 5.2, "#17181d");
+        box(h.x - 2.4, 1.7, h.z + 10.4, 2.4, 1, 1.2, "#f5b301");
+        box(h.x + 2.4, 2.2, h.z + 10.6, 3, 2, 0.3, "#39c2e8");
+      } else {
+        box(h.x, 2.2, h.z + 9.4, 8.6, 2.4, 5, "#2c5d24");
+      }
+      P.scene.add(g);
+      BH.houseMeshes123.push(g);
+    }
+    /* ---- look / bio label / pet ---- */
+    function bhRebuildLook123(){
+      if (!BH || !P || !P.playerMesh || !S.user) return;
+      var look = Object.assign({}, S.user, { colors:Object.assign({}, S.user.colors || {}), bodyParts:Object.assign({}, S.user.bodyParts || {}) });
+      if (BH.look123){
+        if (BH.look123.torso){ look.colors.torso = BH.look123.torso; look.shirt = "none"; look.tshirt = "none"; }
+        if (BH.look123.legs){ look.colors.legs = BH.look123.legs; look.pants = "none"; }
+        if (BH.look123.head){ look.colors.head = BH.look123.head; look.colors.arms = BH.look123.head; }
+      }
+      var old = P.playerMesh, pos = old.position.clone(), rotY = old.rotation.y;
+      P.scene.remove(old);
+      var av = buildAvatarMesh(look);
+      av.position.copy(pos); av.rotation.y = rotY;
+      P.scene.add(av); P.playerMesh = av;
+      if (P.myBubble){ av.add(P.myBubble); P.myBubble.position.y = 3.6; }
+      BH.bioLabel123 = null;
+      bhBioLabel123(true);
+      if (BH.propId123) { var p = BH.propId123; BH.propMesh = null; bhSetProp90(p); }
+    }
+    function bhBioLabel123(force){
+      if (!BH || !P || !P.playerMesh) return;
+      var st = brookhavenState90(), job = bhJobById90(st.job);
+      var name = st.bioName123 || (S.user ? S.user.name : "");
+      var sub = (job ? job.icon + " " + job.name : (st.role || "Citizen")) + (st.bioAge123 ? " · " + st.bioAge123 : "");
+      var key = name + "|" + sub;
+      if (!force && BH.bioKey123 === key && BH.bioLabel123) return;
+      BH.bioKey123 = key;
+      if (BH.bioLabel123 && BH.bioLabel123.parent) BH.bioLabel123.parent.remove(BH.bioLabel123);
+      BH.bioLabel123 = labelSprite(name, sub);
+      BH.bioLabel123.position.y = 3.15;
+      P.playerMesh.add(BH.bioLabel123);
+    }
+    function bhJobLook123(job){
+      if (!BH || !job) return;
+      BH.look123 = Object.assign({}, BH.look123 || {}, { torso:job.uniform || "#0b7fd4" });
+      BH.propId123 = job.tool || BH.propId123;
+      bhRebuildLook123();
+      bhBioLabel123(true);
+    }
+    function bhPetMesh123(kind){
+      var g = new THREE.Group();
+      var c = kind === "cat" ? "#f2780c" : kind === "bunny" ? "#f2f2f2" : "#a06a35";
+      function box(x, y, z, sx, sy, sz, color){
+        var m = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), new THREE.MeshLambertMaterial({ color:color || c }));
+        m.position.set(x, y, z); g.add(m);
+      }
+      box(0, 0.55, 0, 0.7, 0.6, 1.1);
+      box(0, 0.95, 0.75, 0.65, 0.6, 0.6);
+      box(0, 0.82, 1.12, 0.3, 0.22, 0.22, "#23252b");
+      if (kind === "bunny"){ box(-0.18, 1.65, 0.7, 0.16, 0.85, 0.16); box(0.18, 1.65, 0.7, 0.16, 0.85, 0.16); }
+      else if (kind === "cat"){ box(-0.22, 1.38, 0.7, 0.2, 0.3, 0.14); box(0.22, 1.38, 0.7, 0.2, 0.3, 0.14); box(0, 1, -0.75, 0.14, 0.9, 0.14); }
+      else { box(-0.38, 1.05, 0.7, 0.16, 0.55, 0.3, "#7a4a21"); box(0.38, 1.05, 0.7, 0.16, 0.55, 0.3, "#7a4a21"); box(0, 0.9, -0.7, 0.16, 0.16, 0.6); }
+      [[-0.25,0.4],[0.25,0.4],[-0.25,-0.4],[0.25,-0.4]].forEach(function(l){ box(l[0], 0.18, l[1], 0.18, 0.38, 0.18); });
+      return g;
+    }
+    /* ---- vehicles ---- */
+    var BH_VEHICLES123 = [
+      { id:"sedan", name:"Sedan", icon:"🚗", sx:2.2, sy:1.6, sz:4.4, kind:"car" },
+      { id:"pickup", name:"Pickup Truck", icon:"🛻", sx:2.4, sy:1.9, sz:5.4, kind:"truck" },
+      { id:"bike", name:"Bike", icon:"🏍️", sx:1, sy:1.2, sz:2.8, kind:"race" },
+      { id:"bus", name:"School Bus", icon:"🚌", sx:3, sy:2.6, sz:9, kind:"truck" },
+      { id:"police", name:"Police Car", icon:"🚓", sx:2.2, sy:1.6, sz:4.6, kind:"race" },
+      { id:"fire", name:"Fire Truck", icon:"🚒", sx:3, sy:2.8, sz:8, kind:"truck" }
+    ];
+    function bhSpawnVehicle123(){
+      if (!BH || !P || !P.scene) return;
+      if (P.studioDriving){ toast("🚗 Get out of your current vehicle first (E)."); return; }
+      var st = brookhavenState90();
+      var v = BH_VEHICLES123.filter(function(x){ return x.id === st.vehicle123; })[0] || BH_VEHICLES123[0];
+      var color = v.id === "bus" ? "#f5b301" : v.id === "fire" ? "#c0392b" : v.id === "police" ? "#23252b" : st.vehicleColor123;
+      if (BH.spawnedCar){
+        P.scene.remove(BH.spawnedCar.mesh);
+        P.studioCars = P.studioCars.filter(function(c){ return c !== BH.spawnedCar; });
+        BH.spawnedCar = null;
+      }
+      var part = mkPart("car", P.px + 5, 1 + v.sy / 2, P.pz, { sx:v.sx, sy:v.sy, sz:v.sz, color:color, rot:90 });
+      part.carKind = v.kind;
+      var mesh = partMesh(part);
+      function box(x, y, z, sx, sy, sz, col){
+        var m = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), new THREE.MeshLambertMaterial({ color:col }));
+        m.position.set(x, y, z); mesh.add(m);
+      }
+      box(0, -0.1, 0, v.sx + 0.12, 0.32, v.sz * 0.92, st.livery123); /* livery stripe */
+      if (v.id === "police"){ box(-0.5, v.sy / 2 + 0.55, 0, 0.8, 0.3, 0.6, "#e5484d"); box(0.5, v.sy / 2 + 0.55, 0, 0.8, 0.3, 0.6, "#0b7fd4"); box(0, 0.25, 0, v.sx + 0.14, 0.7, 1.8, "#ffffff"); }
+      if (v.id === "fire"){ box(0, v.sy / 2 + 0.7, -0.6, 0.9, 0.25, 6.4, "#c9cfda"); box(0, v.sy / 2 + 0.35, 2.8, 1.6, 0.35, 0.7, "#e5484d"); }
+      if (v.id === "bus"){ for (var i = 0; i < 5; i++){ box(-v.sx / 2 - 0.05, 0.55, -3.2 + i * 1.6, 0.1, 0.9, 1.2, "#bfe6f5"); box(v.sx / 2 + 0.05, 0.55, -3.2 + i * 1.6, 0.1, 0.9, 1.2, "#bfe6f5"); } }
+      if (v.id === "pickup") box(0, 0.35, -1.7, v.sx - 0.3, 0.7, 2.2, "#39415a");
+      if (v.id === "bike"){ box(0, 0.75, 0.9, 1.1, 0.14, 0.14, "#23252b"); box(0, 0.55, -0.3, 0.6, 0.2, 1.1, "#23252b"); }
+      P.scene.add(mesh);
+      var car = { part:part, mesh:mesh, x:part.x, z:part.z, y:1, a:Math.PI / 2, speed:0, kind:v.kind };
+      P.studioCars.push(car);
+      BH.spawnedCar = car;
+      try { studioCarUnwedge82(car); } catch(e){}
+      toast(v.icon + " Your " + v.name + " is next to you — press E to drive!");
+      bhRenderPanel90();
+    }
+    /* ---- panels ---- */
+    function bhSwatches123(attr, current, colors){
+      return '<div class="bh-sw123">' + (colors || BH_CAR_COLORS90.concat(["#f2e3c6","#7a4a21","#39c2e8","#2c5d24"])).map(function(c){
+        return '<button type="button" data-123="' + attr + '" data-v="' + c + '" aria-label="' + c + '" style="background:' + c + '"' + (current === c ? ' class="on"' : "") + '></button>';
+      }).join("") + '</div>';
+    }
+    function bhClockText123(){
+      var h = BH && BH.hour123 != null ? BH.hour123 : 10;
+      var hh = Math.floor(h) % 24, mm = Math.floor((h % 1) * 60);
+      var ap = hh >= 12 ? "PM" : "AM", h12 = hh % 12 || 12;
+      return h12 + ":" + (mm < 10 ? "0" : "") + mm + " " + ap;
+    }
+    function bhPanel123(tab, st){
+      var h = "";
+      if (tab === "jobs"){
+        h += '<div class="egg-sec">💼 Jobs (' + BH_JOBS90.length + ') — take one here or press E at the workplace. You get the uniform + tool, and every task pays cash. 5 tasks beats Brookhaven RP (+10 Coins)!</div>';
+        ["Service","Family","Shop","Arts","Outside"].forEach(function(gr){
+          h += '<div class="egg-sec">' + gr + '</div><div class="bh-grid123">';
+          BH_JOBS90.filter(function(j){ return (j.group || "Service") === gr; }).forEach(function(j){
+            h += '<div class="bh-card123"><div class="bh-big123">' + j.icon + '</div><b>' + esc(j.name) + '</b><small>💵 ' + j.pay + ' · ' + esc(j.place) + '</small>' +
+              (st.job === j.id ? '<button class="btn sm" type="button" disabled>Working</button>'
+                               : '<button class="btn btn-green sm" type="button" data-bhjob="' + j.id + '">Take Job</button>') + '</div>';
+          });
+          h += '</div>';
+        });
+        h += '<div class="egg-sec">Tasks done: ' + st.tasksDone + ' · Cash: 💵 ' + st.cash + '</div>';
+        return h;
+      }
+      if (tab === "houses" || tab === "house"){
+        var my = bhHouseById90(st.house);
+        if (!my){
+          h += '<div class="egg-sec">🏠 Vacant plots — claim one free, then pick your house style!</div><div class="bh-grid123">';
+          BH_HOUSES90.forEach(function(hh){
+            h += '<div class="bh-card123"><div class="bh-big123">🏠</div><b>Plot ' + hh.n + '</b><small>South street</small><button class="btn btn-green sm" type="button" data-bhclaim="' + hh.id + '">Claim</button></div>';
+          });
+          return h + '</div>';
+        }
+        h += '<div class="egg-sec">🏠 House ' + my.n + ' — ' + esc(S.user ? S.user.name : "") + ' · Cash 💵 ' + st.cash + ' · Safe 💵 ' + st.safe123 + '</div>';
+        h += '<div class="egg-sec">House style</div><div class="bh-grid123">';
+        [["cottage","🏡","Cottage"],["modern","🏢","Modern"],["mansion","🏛️","Mansion"],["cabin","🛖","Cabin"],["castle","🏰","Castle"]].forEach(function(s){
+          h += '<div class="bh-card123"><div class="bh-big123">' + s[1] + '</div><b>' + s[2] + '</b><button class="btn sm' + (st.houseStyle123 === s[0] ? " btn-green" : "") + '" type="button" data-123="style" data-v="' + s[0] + '">' + (st.houseStyle123 === s[0] ? "Yours" : "Build it") + '</button></div>';
+        });
+        h += '</div><div class="egg-sec">Wall color</div>' + bhSwatches123("wall", st.wall123);
+        h += '<div class="egg-sec">Roof color</div>' + bhSwatches123("roof", st.roof123);
+        h += '<div class="egg-sec">Wallpaper (inside)</div>' + bhSwatches123("wallpaper", st.wallpaper123);
+        h += '<div class="egg-sec">Room presets — one tap, paid in cash</div><div class="bh-grid123">';
+        [["cozy","🛋️","Cozy Living"],["bedroom","🛏️","Bedroom"],["kitchen","🍳","Kitchen"],["gamer","🎮","Gamer Room"]].forEach(function(s){
+          h += '<div class="bh-card123"><div class="bh-big123">' + s[1] + '</div><b>' + s[2] + '</b><small>💵 ' + bhPresetPrice123(s[0]) + '</small><button class="btn btn-green sm" type="button" data-123="preset" data-v="' + s[0] + '">Add room</button></div>';
+        });
+        h += '</div><div class="egg-sec">House controls</div><div class="bh-btns123">' +
+          '<button class="btn sm" type="button" data-123="lock">' + (st.doorLocked123 ? "🔒 Door locked — unlock" : "🔓 Lock the door") + '</button>' +
+          '<button class="btn sm" type="button" data-123="hidden">' + (st.hiddenOpen123 ? "🕵️ Hide the secret room" : "🕵️ Open the hidden room") + '</button>' +
+          '<button class="btn sm" type="button" data-123="cam">' + (BH.cam123 ? "📷 House cam off" : "📷 House cam") + '</button>' +
+          '<button class="btn sm" type="button" data-123="gohome">🏠 Go home</button>' +
+          '<button class="btn sm" type="button" data-123="deposit">🔐 Put 💵100 in safe</button>' +
+          '<button class="btn sm" type="button" data-123="withdraw">🔐 Take 💵100 out</button>' +
+          '<button class="btn sm" type="button" data-bhtab="decorate">🛋️ Furniture</button>' +
+          '<button class="btn sm" type="button" data-bhunclaim="1">Move out</button></div>' +
+          '<p class="bh-note123">The lock keeps everyone else out — you can always walk in. The safe is in the back corner, and the hidden room is behind the hedge out back.</p>';
+        return h;
+      }
+      if (tab === "vehicles" || tab === "car"){
+        h += '<div class="egg-sec">🚗 Vehicles — pick one, pick colors, spawn it next to you</div><div class="bh-grid123">';
+        BH_VEHICLES123.forEach(function(v){
+          h += '<div class="bh-card123"><div class="bh-big123">' + v.icon + '</div><b>' + v.name + '</b><button class="btn sm' + (st.vehicle123 === v.id ? " btn-green" : "") + '" type="button" data-123="vehicle" data-v="' + v.id + '">' + (st.vehicle123 === v.id ? "Picked" : "Pick") + '</button></div>';
+        });
+        h += '</div><div class="egg-sec">Color (bus, police and fire keep their real colors)</div>' + bhSwatches123("vcolor", st.vehicleColor123);
+        h += '<div class="egg-sec">Stripe / livery</div>' + bhSwatches123("livery", st.livery123);
+        h += '<div class="bh-btns123"><button class="btn btn-green" type="button" data-123="spawn">Spawn my vehicle</button>' +
+             '<button class="btn sm" type="button" data-123="despawn">Put it away</button></div>' +
+             '<p class="bh-note123">Walk up and press E to drive. Parked town cars and the fire truck work too.</p>';
+        return h;
+      }
+      if (tab === "avatar"){
+        h += '<div class="egg-sec">😀 Avatar editor — changes your look in Brookhaven only</div>';
+        h += '<div class="egg-sec">Top</div>' + bhSwatches123("torso", BH.look123 && BH.look123.torso);
+        h += '<div class="egg-sec">Bottoms</div>' + bhSwatches123("legs", BH.look123 && BH.look123.legs);
+        h += '<div class="egg-sec">Skin</div>' + bhSwatches123("head", BH.look123 && BH.look123.head, ["#f5cd30","#f2c894","#c68642","#8d5524","#5c3a21","#e8e8e8","#a7e8b0","#bfe6f5"]);
+        h += '<div class="egg-sec">Outfits</div><div class="bh-grid123">';
+        [["doctor","🩺","Doctor","#ffffff","#39c2e8"],["police","🚓","Police","#1d3a6e","#23252b"],["chef","👨‍🍳","Chef","#ffffff","#39415a"],["school","🎒","Student","#e5484d","#0b7fd4"],["mayor","🎩","Mayor","#23252b","#23252b"],["party","🎉","Party","#e56bb1","#8b4fa8"]].forEach(function(o){
+          h += '<div class="bh-card123"><div class="bh-big123">' + o[1] + '</div><b>' + o[2] + '</b><button class="btn btn-green sm" type="button" data-123="outfit" data-v="' + o[3] + "|" + o[4] + '">Wear</button></div>';
+        });
+        h += '</div><div class="bh-btns123"><button class="btn sm" type="button" data-123="lookreset">Back to my real avatar</button></div>';
+        return h;
+      }
+      if (tab === "props"){
+        h += '<div class="egg-sec">🎒 Props — tap one, or press 1–6 any time</div><div class="bh-grid123">';
+        BH_PROPS90.forEach(function(p, i){
+          h += '<div class="bh-card123"><div class="bh-big123">' + p.icon + '</div><b>' + esc(p.name) + '</b><small>Key ' + (i + 1) + '</small><button class="btn btn-green sm" type="button" data-123="prop" data-v="' + p.id + '">Hold</button></div>';
+        });
+        h += '</div><div class="bh-btns123"><button class="btn sm" type="button" data-123="prop" data-v="">Put it away</button></div>';
+        h += '<div class="egg-sec">🎭 Role</div><div class="bh-btns123">' + BH_ROLES90.map(function(r){
+          return '<button class="btn sm' + (st.role === r ? " btn-green" : "") + '" type="button" data-bhrole="' + esc(r) + '">' + esc(r) + '</button>';
+        }).join("") + '</div>';
+        return h;
+      }
+      if (tab === "anim"){
+        h += '<div class="egg-sec">🕺 Animations</div><div class="bh-grid123">';
+        [["sit","🪑","Sit"],["sleep","😴","Sleep"],["wave","👋","Wave"],["dance","💃","Dance"],["cheer","🎉","Cheer"],["clap","👏","Clap"],["laugh","😂","Laugh"],["bow","🙇","Bow"],["spin","🌀","Spin"]].forEach(function(a){
+          h += '<div class="bh-card123"><div class="bh-big123">' + a[1] + '</div><b>' + a[2] + '</b><button class="btn btn-green sm" type="button" data-123="emote" data-v="' + a[0] + '">Do it</button></div>';
+        });
+        h += '</div><div class="egg-sec">🐶 Pet that follows you</div><div class="bh-grid123">';
+        [["dog","🐶","Dog"],["cat","🐱","Cat"],["bunny","🐰","Bunny"],["","🚫","No pet"]].forEach(function(a){
+          h += '<div class="bh-card123"><div class="bh-big123">' + a[1] + '</div><b>' + a[2] + '</b><button class="btn sm' + (st.pet123 === a[0] ? " btn-green" : "") + '" type="button" data-123="pet" data-v="' + a[0] + '">' + (st.pet123 === a[0] ? "With you" : "Pick") + '</button></div>';
+        });
+        return h + '</div>';
+      }
+      if (tab === "bio"){
+        h += '<div class="egg-sec">🪪 Your Brookhaven bio — shows over your head</div>' +
+          '<label class="bh-field123">Roleplay name<input id="bhBioName123" type="text" maxlength="20" value="' + esc(st.bioName123) + '" placeholder="' + esc(S.user ? S.user.name : "Name") + '"></label>' +
+          '<label class="bh-field123">Roleplay age (0 = hide)<input id="bhBioAge123" type="number" min="0" max="99" value="' + st.bioAge123 + '"></label>' +
+          '<label class="bh-field123">About me<input id="bhBioText123" type="text" maxlength="60" value="' + esc(st.bioText123) + '" placeholder="Mayor of Brookhaven, pizza fan…"></label>' +
+          '<div class="bh-btns123"><button class="btn btn-green" type="button" data-123="biosave">Save bio</button></div>' +
+          (st.bioText123 ? '<p class="bh-note123">“' + esc(st.bioText123) + '”</p>' : "");
+        return h;
+      }
+      if (tab === "phone"){
+        var job = bhJobById90(st.job), my2 = bhHouseById90(st.house);
+        h += '<div class="bh-phone123"><div class="bh-phone-top123"><b>' + bhClockText123() + '</b><span>Brookhaven · ' + (BH.hour123 >= 19 || BH.hour123 < 6 ? "🌙 Night" : "☀️ Day") + '</span></div>' +
+          '<p class="bh-note123">💵 ' + st.cash + ' cash · ' + (job ? job.icon + " " + esc(job.name) : "No job yet") + ' · ' + (my2 ? "House " + my2.n : "No house yet") + '</p><div class="bh-apps123">' +
+          [["jobs","💼","Jobs"],["houses","🏠","House"],["vehicles","🚗","Car"],["avatar","😀","Avatar"],["props","🎒","Props"],["anim","🕺","Dance"],["bio","🪪","Bio"],["decorate","🛋️","Decor"]].map(function(a){
+            return '<button type="button" data-bhtab="' + a[0] + '"><span>' + a[1] + '</span>' + a[2] + '</button>';
+          }).join("") + '</div>' +
+          '<div class="bh-btns123"><button class="btn sm" type="button" data-123="bank">🏦 Bank: 💵 ' + st.cash + ' + safe 💵 ' + st.safe123 + '</button>' +
+          '<button class="btn sm" type="button" data-123="daynight">' + (BH.timeMode123 === "day" ? "☀️ Always day" : BH.timeMode123 === "night" ? "🌙 Always night" : "🕐 Day/night cycle") + '</button>' +
+          '<button class="btn sm" type="button" data-123="taxi">🚕 Taxi home</button></div>' +
+          '<p class="bh-note123">Messages are in the chat box — the BOT neighbours roleplay back.</p></div>';
+        return h;
+      }
+      return null;
+    }
+    var BH_PRESETS123 = {
+      cozy:["couch","tv","rug","lamp","plant"],
+      bedroom:["bed","lamp","rug","bookshelf"],
+      kitchen:["fridge","stove","table","chair","chair"],
+      gamer:["desk","chair","tv","lamp","couch"]
+    };
+    function bhPresetPrice123(id){
+      return (BH_PRESETS123[id] || []).reduce(function(n, k){ var d = bhFurnByKind90(k); return n + (d ? d.price : 0); }, 0);
+    }
+    function bhAction123(act, v){
+      var st = brookhavenState90();
+      function save(){ bhSave90(false); bhRenderPanel90(); bhRefreshHud90(); }
+      if (act === "style"){ st.houseStyle123 = v; toast("🏠 Your house is now a " + v + "!"); save(); }
+      else if (act === "wall"){ st.wall123 = v; save(); }
+      else if (act === "roof"){ st.roof123 = v; save(); }
+      else if (act === "wallpaper"){ st.wallpaper123 = v; save(); }
+      else if (act === "lock"){ st.doorLocked123 = !st.doorLocked123; toast(st.doorLocked123 ? "🔒 Door locked. You can still walk in." : "🔓 Door unlocked."); save(); }
+      else if (act === "hidden"){ st.hiddenOpen123 = !st.hiddenOpen123; toast(st.hiddenOpen123 ? "🕵️ The hedge slides away — secret room out back!" : "🕵️ Secret room hidden again."); save(); }
+      else if (act === "cam"){ BH.cam123 = !BH.cam123; toast(BH.cam123 ? "📷 House cam — tap House cam off to go back." : "📷 House cam off."); bhRenderPanel90(); }
+      else if (act === "gohome" || act === "taxi"){
+        var my = bhHouseById90(st.house);
+        if (!my){ toast("🏠 Claim a plot first — Houses on the left rail."); return; }
+        if (P.studioDriving){ toast("🚗 Get out of your vehicle first (E)."); return; }
+        P.px = my.x; P.pz = my.z - 10; P.py = 1.2; P.vy = 0; toast("🏠 Home sweet home.");
+      }
+      else if (act === "deposit"){
+        if (st.cash < 100){ toast("🔐 You need 💵100 cash to put in the safe."); return; }
+        st.cash -= 100; st.safe123 += 100; toast("🔐 💵100 locked in your safe (💵" + st.safe123 + ")."); save();
+      }
+      else if (act === "withdraw"){
+        if (st.safe123 < 100){ toast("🔐 Your safe has 💵" + st.safe123 + " in it."); return; }
+        st.safe123 -= 100; st.cash += 100; toast("🔐 💵100 out of the safe."); save();
+      }
+      else if (act === "preset"){
+        var kinds = BH_PRESETS123[v] || [], price = bhPresetPrice123(v);
+        if (!st.house){ toast("🏠 Claim a plot first."); return; }
+        if (st.cash < price){ toast("🛋️ That room costs 💵" + price + " — you have 💵" + st.cash + ". Work a job!"); return; }
+        if (st.furniture.length + kinds.length > 80){ toast("🛋️ Furniture storage is too full (80 max)."); return; }
+        var cells = [], taken = {};
+        st.furniture.forEach(function(f){ if (f.placed) taken[f.x + "," + f.z] = true; });
+        for (var z = -4; z <= 4 && cells.length < kinds.length; z += 2)
+          for (var x = -6; x <= 6 && cells.length < kinds.length; x += 2)
+            if (!taken[x + "," + z]){ cells.push({ x:x, z:z }); taken[x + "," + z] = true; }
+        if (cells.length < kinds.length){ toast("🏠 No free floor space for a whole room — move some furniture to storage."); return; }
+        bhAddCash90(-price, "room preset");
+        kinds.forEach(function(k, i){
+          st.furniture.push({ id:"f" + Date.now().toString(36) + i + Math.floor(Math.random() * 999), kind:k, x:cells[i].x, z:cells[i].z, rot:0, placed:true });
+        });
+        bhSave90(true); bhRebuildFurniture90(); bhCheckBadges90(); toast("🛋️ Room done! Move pieces any time in Decorate."); bhRenderPanel90();
+      }
+      else if (act === "vehicle"){ st.vehicle123 = v; save(); }
+      else if (act === "vcolor"){ st.vehicleColor123 = v; save(); }
+      else if (act === "livery"){ st.livery123 = v; save(); }
+      else if (act === "spawn") bhSpawnVehicle123();
+      else if (act === "despawn"){
+        if (BH.spawnedCar && !P.studioDriving){ P.scene.remove(BH.spawnedCar.mesh); P.studioCars = P.studioCars.filter(function(c){ return c !== BH.spawnedCar; }); BH.spawnedCar = null; toast("🚗 Vehicle put away."); }
+      }
+      else if (act === "torso" || act === "legs" || act === "head"){
+        BH.look123 = Object.assign({}, BH.look123 || {}); BH.look123[act] = v; bhRebuildLook123(); bhRenderPanel90();
+      }
+      else if (act === "outfit"){
+        var bits = String(v).split("|");
+        BH.look123 = Object.assign({}, BH.look123 || {}, { torso:bits[0], legs:bits[1] }); bhRebuildLook123(); bhRenderPanel90();
+      }
+      else if (act === "lookreset"){ BH.look123 = null; bhRebuildLook123(); bhRenderPanel90(); }
+      else if (act === "prop"){ BH.propId123 = v || ""; bhSetProp90(v || ""); bhHotbar123(); }
+      else if (act === "emote"){ if (P.playerMesh) startEmote(P.playerMesh, v); }
+      else if (act === "pet"){ st.pet123 = v; BH.petKind123 = null; save(); }
+      else if (act === "biosave"){
+        var n = document.getElementById("bhBioName123"), a = document.getElementById("bhBioAge123"), t = document.getElementById("bhBioText123");
+        st.bioName123 = cleanText120(n ? n.value : "", 20);
+        st.bioAge123 = Math.max(0, Math.min(99, Math.floor(Number(a ? a.value : 0) || 0)));
+        st.bioText123 = cleanText120(t ? t.value : "", 60);
+        bhBioLabel123(true); toast("🪪 Bio saved — it shows over your head."); save();
+      }
+      else if (act === "bank") toast("🏦 Cash 💵" + st.cash + " · Safe 💵" + st.safe123 + " · Tasks " + st.tasksDone);
+      else if (act === "daynight"){
+        BH.timeMode123 = BH.timeMode123 === "auto" ? "day" : BH.timeMode123 === "day" ? "night" : "auto";
+        if (BH.timeMode123 === "day") BH.hour123 = 11;
+        if (BH.timeMode123 === "night") BH.hour123 = 21.5;
+        bhSky123(); bhRenderPanel90();
+      }
+    }
+    function bhWirePanel123(pan){
+      pan.querySelectorAll("[data-123]").forEach(function(b){
+        b.addEventListener("click", function(){ bhAction123(b.getAttribute("data-123"), b.getAttribute("data-v") || ""); });
+      });
+    }
+    function bhHotbar123(){
+      var host = document.getElementById("bhHotbar123");
+      if (!host) return;
+      host.innerHTML = BH_PROPS90.map(function(p, i){
+        return '<button type="button" data-bhhot="' + p.id + '" class="' + (BH && BH.propId123 === p.id ? "on" : "") + '" aria-label="' + esc(p.name) + ' (key ' + (i + 1) + ')"><small>' + (i + 1) + '</small>' + p.icon + '</button>';
+      }).join("");
+      host.querySelectorAll("[data-bhhot]").forEach(function(b){
+        b.addEventListener("click", function(){
+          var id = b.getAttribute("data-bhhot");
+          bhAction123("prop", BH.propId123 === id ? "" : id);
+        });
+      });
+    }
+    function bhSky123(){
+      if (!BH || !P || !P.scene) return;
+      var h = BH.hour123;
+      var day = Math.max(0, Math.min(1, (Math.sin((h - 6) / 12 * Math.PI) + 0.25) / 1.1));
+      if (h < 5 || h > 20) day = 0;
+      var sky = new THREE.Color(0x111a33).lerp(new THREE.Color(0x87c5e8), day);
+      if ((h > 17.5 && h < 20) || (h > 5 && h < 7.5)) sky.lerp(new THREE.Color(0xf2a35e), 0.45);
+      if (P.scene.background && P.scene.background.copy) P.scene.background.copy(sky);
+      if (P.scene.fog) P.scene.fog.color.copy(sky);
+      (BH.lights123 || []).forEach(function(l){ l.light.intensity = l.base * (0.38 + 0.62 * day); });
+      var el = document.getElementById("bhClock123");
+      if (el) el.textContent = (day > 0.35 ? "☀️ " : "🌙 ") + bhClockText123();
+    }
+    function bhMinimap123(){
+      var cv = document.getElementById("bhMap123");
+      if (!cv || !BH || !P) return;
+      var g = cv.getContext("2d"), S2 = cv.width;
+      function X(x){ return (x + 86) / 172 * S2; }
+      function Z(z){ return (z + 86) / 172 * S2; }
+      g.fillStyle = "#5da24a"; g.fillRect(0, 0, S2, S2);
+      g.fillStyle = "#434a57";
+      g.fillRect(X(-5), 0, X(5) - X(-5), S2);
+      [0, -44, 44].forEach(function(z){ g.fillRect(0, Z(z - 5), S2, Z(z + 5) - Z(z - 5)); });
+      BH_BUILDINGS90.concat(BH_PLACES123).forEach(function(b){
+        g.fillStyle = "#f2e3c6"; g.fillRect(X(b.x - 9), Z(b.z - 7), X(b.x + 9) - X(b.x - 9), Z(b.z + 7) - Z(b.z - 7));
+      });
+      var st = brookhavenState90();
+      BH_HOUSES90.forEach(function(hh){
+        g.fillStyle = st.house === hh.id ? "#f5b301" : "#ffffff";
+        g.fillRect(X(hh.x - 7), Z(hh.z - 5), X(hh.x + 7) - X(hh.x - 7), Z(hh.z + 5) - Z(hh.z - 5));
+      });
+      g.fillStyle = "#39c2e8"; g.beginPath(); g.arc(X(-22), Z(20), 4, 0, 7); g.fill();
+      (P.bots || []).forEach(function(b){ g.fillStyle = "#e56bb1"; g.beginPath(); g.arc(X(b.x), Z(b.z), 3, 0, 7); g.fill(); });
+      var step = BH.task && BH.task.steps[BH.task.step];
+      if (step){ g.fillStyle = "#ffd34d"; g.strokeStyle = "#7a5200"; g.beginPath(); g.arc(X(step.x), Z(step.z), 5, 0, 7); g.fill(); g.stroke(); }
+      g.fillStyle = "#0b7fd4"; g.strokeStyle = "#fff"; g.lineWidth = 2;
+      g.beginPath(); g.arc(X(P.px), Z(P.pz), 5, 0, 7); g.fill(); g.stroke();
+    }
+    function bhCam123(){
+      if (!BH || !BH.cam123 || !P) return;
+      var h = bhHouseById90(brookhavenState90().house);
+      if (!h){ BH.cam123 = false; return; }
+      P.cam.position.set(h.x + 13, 10, h.z - 16);
+      P.cam.lookAt(h.x, 2.5, h.z);
+      if (P.playerMesh) P.playerMesh.visible = true;
+    }
+    function bhInit123(){
+      if (!BH) return;
+      BH.hour123 = 10; BH.timeMode123 = "auto"; BH.look123 = null; BH.propId123 = "";
+      BH.houseMeshes123 = []; BH.houseKey123 = ""; BH.cam123 = false; BH.mapT123 = 0; BH.petMesh123 = null; BH.petKind123 = null;
+      BH.lights123 = [];
+      if (P && P.scene) P.scene.children.forEach(function(c){ if (c.isLight) BH.lights123.push({ light:c, base:c.intensity }); });
+      if (typeof addBloxLabel === "function"){
+        try { BH_PLACES123.forEach(function(b){ BH.labels.push(addBloxLabel(b.name, b.sub, b.x, 9.2, b.z + 4)); }); } catch(e){}
+      }
+      /* Take Job stations at every workplace */
+      BH_JOBS90.forEach(function(j){
+        if (!j.station) return;
+        BH.stations.push({ x:j.station[0], z:j.station[1], r:3.4, label:"E — Take Job: " + j.icon + " " + j.name,
+          fn:function(){ bhSetJob90(j.id); } });
+      });
+      /* BOT townspeople get a role in their tag */
+      var roles = ["Doctor", "Student", "Barista", "Neighbour"];
+      (P.bots || []).forEach(function(b, i){
+        try {
+          if (b.label60 && b.label60.parent) b.label60.parent.remove(b.label60);
+          b.label60 = labelSprite(b.def ? b.def.name : "bot", "BOT • " + roles[i % roles.length]);
+          b.label60.position.y = 2.85; b.mesh.add(b.label60);
+        } catch(e){}
+      });
+      bhRebuildHouse123();
+      bhBioLabel123(true);
+      bhHotbar123();
+      bhSky123();
+      bhMinimap123();
+    }
+    function bhTick123(dt){
+      if (!BH || !P) return;
+      var st = brookhavenState90();
+      if (BH.houseKey123 !== bhHouseKey123(st)) bhRebuildHouse123();
+      bhBioLabel123(false);
+      if (BH.timeMode123 === "auto"){ BH.hour123 = (BH.hour123 + dt / 50) % 24; }
+      BH.mapT123 += dt;
+      if (BH.mapT123 >= 0.25){ BH.mapT123 = 0; bhSky123(); bhMinimap123(); }
+      /* pet follows */
+      if (BH.petKind123 !== st.pet123){
+        BH.petKind123 = st.pet123;
+        if (BH.petMesh123){ P.scene.remove(BH.petMesh123); BH.petMesh123 = null; }
+        if (st.pet123){ BH.petMesh123 = bhPetMesh123(st.pet123); BH.petMesh123.position.set(P.px + 2, 1, P.pz + 2); P.scene.add(BH.petMesh123); }
+      }
+      if (BH.petMesh123){
+        var m = BH.petMesh123, dx = P.px - m.position.x, dz = P.pz - m.position.z, d = Math.hypot(dx, dz);
+        if (d > 2.6){
+          var sp = Math.min(d - 2.2, dt * (P.studioDriving ? 16 : 7.5));
+          m.position.x += dx / d * sp; m.position.z += dz / d * sp;
+          m.rotation.y = Math.atan2(dx, dz);
+          m.position.y = 1 + Math.abs(Math.sin(P.time * 10)) * 0.18;
+        } else m.position.y = 1;
+        if (d > 45) m.position.set(P.px + 2, 1, P.pz + 2);
+      }
+    }
+    function bhCleanup123(){
+      try {
+        if (BH && P && P.scene){
+          (BH.houseMeshes123 || []).forEach(function(m){ P.scene.remove(m); });
+          if (BH.petMesh123) P.scene.remove(BH.petMesh123);
+          if (BH.bioLabel123 && BH.bioLabel123.parent) BH.bioLabel123.parent.remove(BH.bioLabel123);
+          (BH.lights123 || []).forEach(function(l){ l.light.intensity = l.base; });
+        }
+      } catch(e){}
+    }
+
+    /* ================= V1.23 making stuff, extremely easy =================
+       One big-button Create hub over the creators that already exist:
+       Make a Game (one-tap Studio templates), Make an Item (type ->
+       "make like this" preset -> the real designer, live 3D preview),
+       Make a Bundle (your own pieces, saved as a named outfit) and Make
+       a Gamepass (one-tap presets on your own game). Presets are original
+       Blox designs in familiar catalog types — a crown, a hoodie, a
+       sword — never copied assets, and "make like this" on somebody
+       else's player-made item starts from the type and color only, never
+       their design or picture. Fees, prices, 70% and caps are unchanged;
+       everything saves through the existing flows, so no new Firestore
+       fields or rules are needed. */
+    function part123(shape, x, y, z, sx, sy, sz, color, rz){
+      return { shape:shape, x:x, y:y, z:z, sx:sx, sy:sy, sz:sz, color:color, rx:0, ry:0, rz:rz || 0 };
+    }
+    var EASY_PRESETS123 = {
+      hair: [
+        ["Classic Sweep", 35, { kind:"shaggy", len:"normal", color:"#6b4a2a" }],
+        ["Long Waves", 50, { kind:"wavy", len:"long", color:"#3a2a1c" }],
+        ["Twin Tails", 55, { kind:"tails", len:"long", color:"#e56bb1" }],
+        ["Spiky Blue", 45, { kind:"spiky", len:"short", color:"#0b7fd4" }],
+        ["Top Bun", 40, { kind:"bun", len:"normal", color:"#23252b" }],
+        ["Big Afro", 45, { kind:"afro", len:"normal", color:"#17181d" }],
+        ["Rainbow Mohawk", 60, { kind:"mohawk", len:"short", color:"#e5484d" }],
+        ["Blonde Bob", 45, { kind:"bob", len:"short", color:"#f2d06b" }]
+      ],
+      head: [
+        ["Classic Head", 25, { shape:"classic", color:"#f5cd30" }],
+        ["Round Head", 30, { shape:"round", color:"#f2c894" }],
+        ["Robot Head", 75, { shape:"robot", color:"#c7d2e0" }],
+        ["Alien Head", 75, { shape:"alien", color:"#a7e8b0" }],
+        ["Knight Head", 80, { shape:"knight", color:"#8f9bb0" }],
+        ["Candy Head", 60, { shape:"candy", color:"#f2a7c3" }]
+      ],
+      face: [
+        ["Happy Face", 25, { emoji:"😀" }], ["Cool Face", 35, { emoji:"😎" }],
+        ["Star Eyes", 40, { emoji:"🤩" }], ["Sleepy Face", 25, { emoji:"😴" }],
+        ["Silly Face", 30, { emoji:"🤪" }], ["Cat Face", 40, { emoji:"😺" }]
+      ],
+      hat: [
+        ["Golden Crown", 100, { parts:[part123("cylinder",0,0.05,0,0.72,0.3,0.72,"#f5b301"),
+          part123("box",-0.3,0.38,0.28,0.16,0.4,0.16,"#f5b301"), part123("box",0,0.46,0.34,0.18,0.55,0.18,"#ffd34d"),
+          part123("box",0.3,0.38,0.28,0.16,0.4,0.16,"#f5b301"), part123("sphere",0,0.1,0.38,0.18,0.18,0.12,"#e5484d")] }],
+        ["Wizard Hat", 80, { parts:[part123("cylinder",0,0,0,0.95,0.1,0.95,"#3a2a6e"),
+          part123("cylinder",0,0.35,0,0.6,0.6,0.6,"#5b3a8c"), part123("wedge",0.08,0.78,0,0.36,0.5,0.36,"#5b3a8c",-18),
+          part123("sphere",0.2,0.95,0.1,0.14,0.14,0.14,"#f5b301")] }],
+        ["Cool Cap", 35, { parts:[part123("sphere",0,0.08,0,0.72,0.42,0.72,"#0b7fd4"),
+          part123("box",0,0.02,0.48,0.6,0.08,0.42,"#083a63")] }],
+        ["Cat Ears", 45, { parts:[part123("torus",0,0.05,0,0.7,0.12,0.7,"#23252b"),
+          part123("wedge",-0.3,0.38,0,0.28,0.45,0.14,"#23252b"), part123("wedge",0.3,0.38,0,0.28,0.45,0.14,"#23252b"),
+          part123("wedge",-0.3,0.36,0.08,0.15,0.28,0.06,"#e56bb1"), part123("wedge",0.3,0.36,0.08,0.15,0.28,0.06,"#e56bb1")] }],
+        ["Headphones", 55, { parts:[part123("torus",0,0.25,0,0.78,0.14,0.78,"#23252b"),
+          part123("cylinder",-0.42,0,0,0.16,0.42,0.42,"#e5484d"), part123("cylinder",0.42,0,0,0.16,0.42,0.42,"#e5484d")] }],
+        ["Halo", 90, { parts:[part123("torus",0,0.62,0,0.62,0.1,0.62,"#ffd34d")] }],
+        ["Party Hat", 30, { parts:[part123("wedge",0,0.35,0,0.55,0.8,0.55,"#e56bb1"),
+          part123("sphere",0,0.82,0,0.2,0.2,0.2,"#39c2e8")] }]
+      ],
+      gear: [
+        ["Hero Sword", 75, { parts:[part123("cylinder",0,0,0,0.1,0.4,0.1,"#7a4a21",-15),
+          part123("box",0.08,0.22,0,0.42,0.1,0.14,"#f5b301",-15), part123("box",0.2,0.62,0,0.14,0.75,0.06,"#dbe2f5",-15)] }],
+        ["Magic Wand", 70, { parts:[part123("cylinder",0,0.05,0,0.08,0.7,0.08,"#3a2a6e",-15),
+          part123("sphere",0.14,0.52,0,0.26,0.26,0.26,"#e56bb1")] }],
+        ["Blaster", 80, { parts:[part123("box",0,0.1,0.15,0.18,0.3,0.7,"#39c2e8"),
+          part123("box",0,-0.15,-0.05,0.14,0.35,0.2,"#23252b"), part123("cylinder",0,0.18,0.55,0.14,0.25,0.14,"#f5b301")] }],
+        ["Knight Shield", 70, { parts:[part123("box",0,0.1,0.12,0.7,0.9,0.1,"#0b7fd4"),
+          part123("box",0,0.1,0.2,0.5,0.7,0.06,"#dbe2f5"), part123("sphere",0,0.1,0.26,0.2,0.2,0.1,"#f5b301")] }],
+        ["Guitar", 85, { parts:[part123("sphere",0,-0.1,0,0.62,0.7,0.16,"#c75b06"),
+          part123("box",0.25,0.45,0,0.12,0.7,0.1,"#7a4a21",-25), part123("cylinder",0,-0.1,0.1,0.24,0.06,0.24,"#23252b")] }],
+        ["Balloon", 40, { parts:[part123("cylinder",0,0.25,0,0.03,0.7,0.03,"#8f9bb0"),
+          part123("sphere",0,0.82,0,0.5,0.62,0.5,"#e5484d")] }]
+      ],
+      shirt: [
+        ["Galaxy Hoodie", 50, { type:"shirt", base:"#274e8c", accent:"#39c2e8", style:"galaxy" }],
+        ["Flame Shirt", 50, { type:"shirt", base:"#23252b", accent:"#f2780c", style:"flame" }],
+        ["Blue Hoodie", 40, { type:"shirt", base:"#2f5aa8", accent:"#22457f", style:"hoodie" }],
+        ["Sports Jersey", 45, { type:"shirt", base:"#e5484d", accent:"#ffffff", style:"jersey" }],
+        ["Tuxedo", 80, { type:"shirt", base:"#17181d", accent:"#ffffff", style:"tux" }],
+        ["Royal Coat", 80, { type:"shirt", base:"#5b2a86", accent:"#f5b301", style:"royal" }],
+        ["Rainbow Hoodie", 60, { type:"shirt", base:"#e56bb1", accent:"#39c2e8", style:"rainbowhoodie" }],
+        ["Flannel", 40, { type:"shirt", base:"#8c2b21", accent:"#23252b", style:"flannel" }]
+      ],
+      pants: [
+        ["Blue Jeans", 35, { type:"pants", base:"#2f5aa8", accent:"#dbe2f5", style:"jeans" }],
+        ["Camo Pants", 40, { type:"pants", base:"#3f9e4d", accent:"#274e13", style:"camo" }],
+        ["Track Pants", 40, { type:"pants", base:"#23252b", accent:"#e5484d", style:"track" }],
+        ["Galaxy Pants", 50, { type:"pants", base:"#171c3a", accent:"#e56bb1", style:"galaxy" }],
+        ["Cargo Shorts", 35, { type:"pants", base:"#8f7a3a", accent:"#5b4a21", style:"shorts" }],
+        ["Royal Pants", 60, { type:"pants", base:"#5b2a86", accent:"#f5b301", style:"royal" }]
+      ],
+      tshirt: [
+        ["Star Tee", 25, { type:"tshirt", bg:"#274e8c", decal:"star", decalColor:"#f5b301" }],
+        ["Heart Tee", 25, { type:"tshirt", bg:"#f2a7c3", emoji:"❤️" }],
+        ["Game Tee", 30, { type:"tshirt", bg:"#23252b", emoji:"🎮" }],
+        ["Pizza Tee", 30, { type:"tshirt", bg:"#f2e3c6", emoji:"🍕" }]
+      ],
+      acc: [
+        ["Cool Shades", 40, { type:"acc", slot:"face", shape:"shades", color:"#17181c" }],
+        ["Explorer Backpack", 55, { type:"acc", slot:"back", shape:"backpack", color:"#3f9e4d" }]
+      ]
+    };
+    var EASY_TYPES123 = [
+      ["hair","💇","Hair"],["hat","🎩","Hat"],["face","😀","Face"],["head","🧑","Head"],
+      ["shirt","👕","Shirt"],["pants","👖","Pants"],["tshirt","🖼️","T-Shirt"],
+      ["gear","⚔️","Gear"],["acc","🕶️","Accessory"]
+    ];
+    function easyIs120(type){ return ["hair","head","face","hat","gear"].indexOf(type) >= 0; }
+    function easyOpenPreset123(type, preset){
+      closeHub123();
+      if (easyIs120(type)){
+        openCreator120(type);
+        if (!CR120) return;
+        var d = JSON.parse(JSON.stringify(preset[2] || {}));
+        Object.assign(CR120, d);
+        if (d.parts){ CR120.mode = "scratch"; CR120.parts = sanitizeAccParts(d.parts); }
+        CR120.name = preset[0]; CR120.price = preset[1];
+        EASY_HIST123 = { undo:[], redo:[] };
+        renderCreator120();
+      } else {
+        openCreator();
+        crLoadDesign96(JSON.parse(JSON.stringify(preset[2])));
+        $("crName").value = preset[0]; CR.nameDirty96 = true;
+        $("crPrice").value = preset[1];
+        CR.step96 = 2; CR.touched96 = true;
+        renderCrControls96(); refreshCrPreview96(true);
+      }
+      toast("✨ " + preset[0] + " is ready — change the colors, then publish. That's it!");
+    }
+    function easyDuplicate123(it){
+      if (!it) return;
+      closeHub123();
+      var copy = JSON.parse(JSON.stringify(it));
+      delete copy.id; delete copy.creatorUid; delete copy.sales; delete copy.removed;
+      copy.name = (String(it.name || "My Item").replace(/ Copy$/, "") + " Copy").slice(0, 24);
+      if (easyIs120(it.type)){
+        openCreator120(it.type, copy);
+        if (CR120){ CR120.editingId = ""; CR120.original = null; CR120.name = copy.name; renderCreator120(); }
+      } else if (CR_TYPES96.indexOf(it.type) >= 0){
+        openCreator();
+        crLoadDesign96(copy);
+        $("crName").value = copy.name; CR.nameDirty96 = true;
+        $("crPrice").value = it.price || 25;
+        CR.step96 = 2; CR.touched96 = true;
+        renderCrControls96(); refreshCrPreview96(true);
+      } else { toast("That kind of item can't be copied in the designer."); return; }
+      toast("📋 Copy made — tweak it and publish it as a new item (the usual 25-Coin fee).");
+    }
+    /* ---- Studio game templates ---- */
+    function easyGameParts123(kind){
+      var parts = [];
+      function B(x, y, z, sx, sy, sz, c){ parts.push(mkPart("block", x, y, z, { sx:sx, sy:sy, sz:sz, color:c })); }
+      if (kind === "obby"){
+        B(0, 0.5, 0, 16, 1, 16, "#3f9e4d");
+        parts.push(mkPart("spawn", 0, 1.25, 4));
+        var cols = ["#e5484d","#f2780c","#f5b301","#3f9e4d","#0b7fd4","#8b4fa8","#e56bb1"];
+        for (var i = 0; i < 18; i++){
+          var x = Math.sin(i * 0.9) * 9, z = -12 - i * 6.5, y = 2 + i * 0.55;
+          if (i % 6 === 5) parts.push(mkPart("checkpoint", x, y, z, { sx:6, sy:0.6, sz:6 }));
+          else B(x, y, z, i % 3 ? 5 : 3.4, 0.8, 5, cols[i % cols.length]);
+          if (i % 3 === 1) parts.push(mkPart("coin", x, y + 1.7, z));
+          if (i % 7 === 3) parts.push(mkPart("bounce", x + 4, y, z - 3, { sx:3, sy:0.6, sz:3 }));
+        }
+        B(0, 11.4, -136, 12, 1, 12, "#f5b301");
+        parts.push(mkPart("finish", 0, 12.2, -136));
+        parts.push(mkPart("lava", 0, -1.5, -65, { sx:60, sy:1, sz:170 }));
+      } else if (kind === "town"){
+        B(0, 0.5, 0, 110, 1, 110, "#7ec850");
+        B(0, 1.03, 0, 9, 0.06, 110, "#434a57"); B(0, 1.03, 0, 110, 0.06, 9, "#434a57");
+        parts.push(mkPart("spawn", 0, 1.25, 12));
+        [[-30,-30,"#f2a7c3","#8b4fa8"],[30,-30,"#a7d7f2","#0b7fd4"],[-30,30,"#f2e3c6","#c0392b"],[30,30,"#a7e8b0","#2c5d24"]].forEach(function(h){
+          bbHouseP(parts, h[0], h[1], 18, 13, 4, h[2], h[3], h[1] < 0 ? "z+" : "z-", 3.4);
+        });
+        [[-14,-14],[14,-14],[-14,16],[16,14],[-44,0],[44,0]].forEach(function(t){ bbTreeP(parts, t[0], t[1]); });
+        parts.push(mkPart("car", 3, 1.8, -18, { color:"#e5484d" }));
+        parts.push(mkPart("car", -3, 1.8, 22, { color:"#0b7fd4", rot:180 }));
+        [[0,-24],[24,0],[-24,0],[0,34],[-30,-18],[30,18]].forEach(function(c){ parts.push(mkPart("coin", c[0], 1.9, c[1])); });
+      } else if (kind === "race"){
+        B(0, 0.5, 0, 120, 1, 90, "#3f9e4d");
+        B(0, 1.03, -32, 104, 0.08, 11, "#434a57"); B(0, 1.03, 32, 104, 0.08, 11, "#434a57");
+        B(-46, 1.03, 0, 11, 0.08, 75, "#434a57"); B(46, 1.03, 0, 11, 0.08, 75, "#434a57");
+        for (var i2 = 0; i2 < 8; i2++) B(-3.5 + (i2 % 2) * 3.5, 1.1, 28 + Math.floor(i2 / 2) * 2.4, 3.4, 0.06, 2.2, i2 % 2 ? "#23252b" : "#ffffff");
+        parts.push(mkPart("spawn", 0, 1.25, 20));
+        parts.push(mkPart("finish", 0, 1.25, 32));
+        [["#e5484d",-8],["#0b7fd4",-3],["#f5b301",3],["#8b4fa8",8]].forEach(function(c){
+          var car = mkPart("car", c[1], 1.8, 38, { color:c[0], rot:270 }); car.carKind = "race"; parts.push(car);
+        });
+        [[-46,0],[0,-32],[46,0],[-24,-32],[24,32]].forEach(function(c){ parts.push(mkPart("coin", c[0], 1.9, c[1])); });
+        [[-20,0],[20,0],[0,12],[0,-14]].forEach(function(t){ bbTreeP(parts, t[0], t[1]); });
+      } else if (kind === "tycoon"){
+        B(0, 0.5, 0, 100, 1, 80, "#7ec850");
+        parts.push(mkPart("spawn", 0, 1.25, 30));
+        [[-28,-14,"#e5484d"],[28,-14,"#0b7fd4"],[-28,18,"#f5b301"],[28,18,"#8b4fa8"]].forEach(function(p){
+          B(p[0], 1.05, p[1], 34, 0.1, 24, "#c9cfda");
+          B(p[0], 3.4, p[1] - 9, 10, 4.8, 4, p[2]);
+          B(p[0], 1.5, p[1] - 2, 4, 0.8, 12, "#39415a");
+          B(p[0] + 9, 2.2, p[1] + 4, 6, 2.4, 6, "#f5b301");
+          parts.push(mkPart("coin", p[0], 2.6, p[1] + 3));
+          parts.push(mkPart("coin", p[0] - 8, 1.9, p[1] + 6));
+        });
+        B(0, 4.4, -30, 18, 2.2, 1.2, "#23252b");
+      } else if (kind === "hangout"){
+        B(0, 0.5, 0, 80, 1, 80, "#7ec850");
+        B(0, 1.04, 0, 30, 0.08, 30, "#e8dcc3");
+        parts.push(mkPart("spawn", 0, 1.25, 16));
+        parts.push(mkPart("pillar", 0, 2, 0, { sx:8, sy:2, sz:8, color:"#c9cfda" }));
+        parts.push(mkPart("ball", 0, 5.6, 0, { sx:2, sy:2, sz:2, color:"#39c2e8" }));
+        bbHouseP(parts, -26, -26, 18, 13, 4.2, "#f2e3c6", "#e5484d", "z+", 3.4);
+        bbHouseP(parts, 26, -26, 18, 13, 4.2, "#a7d7f2", "#0b7fd4", "z+", 3.4);
+        [[-30,20],[30,20],[-16,-8],[16,-8],[34,34],[-34,34]].forEach(function(t){ bbTreeP(parts, t[0], t[1]); });
+        [[0,-14],[14,8],[-14,8],[26,-16],[-26,-16]].forEach(function(c){ parts.push(mkPart("coin", c[0], 1.9, c[1])); });
+      } else {
+        B(0, 0.5, 0, 60, 1, 60, "#7ec850");
+        parts.push(mkPart("spawn", 0, 1.25, 10));
+      }
+      return parts;
+    }
+    var EASY_GAMES123 = [
+      ["obby","🌈","Rainbow Obby","Jumping platforms, checkpoints, lava and a finish — already playable."],
+      ["town","🏘️","Roleplay Town","Houses you can walk into, roads and drivable cars."],
+      ["race","🏁","Race Track","A full track, 4 race cars and a finish line."],
+      ["tycoon","🏭","Tycoon Bases","4 bases with droppers and coins to build on."],
+      ["hangout","🌳","Hangout Plaza","Fountain, houses and trees for chilling with friends."],
+      ["blank","⬜","Blank Baseplate","Just ground and a spawn. All yours."]
+    ];
+    function easyMakeGame123(kind, name){
+      if (!S.user){ toast("Sign in first."); return; }
+      var p = placeDefaults({ id:uid(), name:cleanText120(name, 40) || "My Game", author:S.user.name,
+        parts:easyGameParts123(kind), published:false, plays:0, likes:0, createdAt:Date.now(), updatedAt:Date.now() });
+      S.user.places.push(p);
+      savePlaceNow(p);
+      closeHub123();
+      toast("🎮 " + p.name + " is built! Move things around, press Test, then Publish when you like it.");
+      openEditor(p);
+    }
+    /* ---- the hub ---- */
+    var HUB123 = { screen:"home", type:"hair", placeId:"", bundle:null };
+    function ensureHub123(){
+      if ($("hub123")) return;
+      var m = el120("div", "modal120"); m.id = "hub123"; m.hidden = true;
+      m.innerHTML = '<div class="modal120-card" role="dialog" aria-modal="true" aria-labelledby="hub123Title">' +
+        '<div class="modal120-head"><div><h3 id="hub123Title">✨ Create</h3><p class="note120" id="hub123Sub">Pick a big button. Everything starts already made — you just change the colors.</p></div>' +
+        '<button class="btn sm" id="hub123Close" type="button">✕ Close</button></div><div id="hub123Body"></div></div>';
+      document.body.appendChild(m);
+      $("hub123Close").addEventListener("click", closeHub123);
+      m.addEventListener("click", function(e){ if (e.target === m) closeHub123(); });
+    }
+    function closeHub123(){ if ($("hub123")) $("hub123").hidden = true; }
+    function openHub123(screen){
+      if (!S.user){ toast("Sign in first — then creating is a few taps."); return; }
+      ensureHub123();
+      HUB123.screen = screen || "home";
+      $("hub123").hidden = false;
+      renderHub123();
+    }
+    function hubCard123(icon, title, sub, fn, cls){
+      var b = el120("button", "hub-card123 " + (cls || ""));
+      b.type = "button";
+      b.innerHTML = '<span class="hub-ico123">' + icon + '</span><b>' + esc(title) + '</b><small>' + esc(sub || "") + '</small>';
+      b.addEventListener("click", fn);
+      return b;
+    }
+    function hubBack123(body, screen){
+      var row = el120("div", "row120");
+      row.appendChild(btn120("← Back", "btn sm", function(){ HUB123.screen = screen || "home"; renderHub123(); }));
+      body.appendChild(row);
+    }
+    function renderHub123(){
+      var body = $("hub123Body"); if (!body) return;
+      body.innerHTML = "";
+      var screen = HUB123.screen;
+      if (screen === "home"){
+        var g = el120("div", "hub-grid123");
+        g.appendChild(hubCard123("🎮", "Make a Game", "Obby, town, race track… built in 1 tap", function(){ HUB123.screen = "game"; renderHub123(); }, "hub-big123"));
+        g.appendChild(hubCard123("👕", "Make an Item", "Hair, hats, clothes, gear — start from a preset", function(){ HUB123.screen = "item"; renderHub123(); }, "hub-big123"));
+        g.appendChild(hubCard123("👗", "Make a Bundle", "Your pieces as one outfit, one tap to wear", function(){ HUB123.screen = "bundle"; HUB123.bundle = null; renderHub123(); }, "hub-big123"));
+        g.appendChild(hubCard123("🎟️", "Make a Gamepass", "VIP, speed, 2x coins for your game", function(){ HUB123.screen = "pass"; renderHub123(); }, "hub-big123"));
+        body.appendChild(g);
+        var mine = CUSTOM_ITEMS.filter(function(it){ return S.user && it.creatorUid === S.user.uid && !it.removed; });
+        body.appendChild(el120("h4", "", "Copy one of yours"));
+        if (!mine.length) body.appendChild(el120("p", "note120", "Nothing published yet — make your first item above, then you can copy it here in 1 tap."));
+        else {
+          var g2 = el120("div", "hub-grid123");
+          mine.slice(0, 12).forEach(function(it){
+            var c = el120("article", "card120");
+            c.innerHTML = '<div style="width:80px;height:80px">' + itemArt(it) + '</div>';
+            c.appendChild(el120("h4", "", it.name));
+            c.appendChild(el120("p", "", it.type + " · " + (it.price ? it.price + " Coins" : "Free")));
+            var r = el120("div", "row120");
+            r.appendChild(btn120("📋 Duplicate", "btn btn-gold sm", function(){ easyDuplicate123(it); }));
+            if (easyIs120(it.type)) r.appendChild(btn120("Edit", "btn sm", function(){ closeHub123(); openCreator120(it.type, it); }));
+            c.appendChild(r); g2.appendChild(c);
+          });
+          body.appendChild(g2);
+        }
+        var help = el120("div", "row120");
+        help.appendChild(btn120("🛠️ How Studio works (30 seconds)", "btn", function(){ HUB123.screen = "help"; renderHub123(); }));
+        help.appendChild(btn120("My games", "btn", function(){ closeHub123(); show("studio"); }));
+        body.appendChild(help);
+        return;
+      }
+      if (screen === "help"){
+        hubBack123(body);
+        body.appendChild(el120("h4", "", "Studio in 5 steps"));
+        ["1. Pick a template — the game is already built and playable.",
+         "2. Tap any block to select it. Big sliders move, stretch, turn and recolor it.",
+         "3. Duplicate anything you like instead of building it twice.",
+         "4. Press Test to play it yourself. Nothing is published yet.",
+         "5. Publish for 100 Coins when you love it. Updating later is free.",
+         "Coins in your game pay players +5 each and +10 for finishing — the same as every Blox game."].forEach(function(t){
+          body.appendChild(el120("p", "note120", t));
+        });
+        body.appendChild(btn120("🎮 Pick a template", "btn btn-gold", function(){ HUB123.screen = "game"; renderHub123(); }));
+        return;
+      }
+      if (screen === "game"){
+        hubBack123(body);
+        body.appendChild(el120("h4", "", "Step 1 of 1 — tap a game and it builds itself"));
+        var nameI = input120("text", "", { maxlength:40, placeholder:"Name (leave blank and we will name it)" });
+        body.appendChild(field120("Game name", nameI));
+        var g3 = el120("div", "hub-grid123");
+        EASY_GAMES123.forEach(function(t){
+          g3.appendChild(hubCard123(t[1], t[2], t[3], function(){
+            easyMakeGame123(t[0], nameI.value.trim() || ((S.user.name || "My") + "'s " + t[2]).slice(0, 40));
+          }));
+        });
+        body.appendChild(g3);
+        body.appendChild(el120("p", "note120", "It opens in Studio so you can change anything. Publishing is 100 Coins, updates are free, and you can add gamepasses from this hub."));
+        return;
+      }
+      if (screen === "item"){
+        hubBack123(body);
+        body.appendChild(el120("h4", "", "Step 1 — what are you making?"));
+        var g4 = el120("div", "hub-grid123");
+        EASY_TYPES123.forEach(function(t){
+          g4.appendChild(hubCard123(t[1], t[2], (EASY_PRESETS123[t[0]] || []).length + " ready-made presets", function(){
+            HUB123.type = t[0]; HUB123.screen = "preset"; renderHub123();
+          }));
+        });
+        body.appendChild(g4);
+        return;
+      }
+      if (screen === "preset"){
+        hubBack123(body, "item");
+        var type = HUB123.type;
+        body.appendChild(el120("h4", "", "Step 2 — tap one to make like this"));
+        body.appendChild(el120("p", "note120", "Original Blox designs in the styles everyone loves. Change the colors and name, preview it on your avatar in 3D, publish. Or start from scratch."));
+        var g5 = el120("div", "hub-grid123");
+        (EASY_PRESETS123[type] || []).forEach(function(pr){
+          var icon = (EASY_TYPES123.filter(function(t){ return t[0] === type; })[0] || [])[1] || "✨";
+          var card = hubCard123(icon, pr[0], pr[1] + " Coins suggested", function(){ easyOpenPreset123(type, pr); });
+          try {
+            var art = null;
+            if (!easyIs120(type)) art = crArtFor96(pr[2]);
+            else if (type === "hat" || type === "gear") art = accScratchSVG({ parts:pr[2].parts }, '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">');
+            if (art) card.querySelector(".hub-ico123").innerHTML = '<span class="hub-art123">' + art + '</span>';
+          } catch(e){}
+          g5.appendChild(card);
+        });
+        g5.appendChild(hubCard123("🎲", "Surprise me", "A random preset, random colors", function(){
+          var list = EASY_PRESETS123[type] || [];
+          var pr = JSON.parse(JSON.stringify(list[Math.floor(Math.random() * list.length)]));
+          var pal = ["#e5484d","#0b7fd4","#3f9e4d","#f5b301","#8b4fa8","#e56bb1","#39c2e8","#f2780c"];
+          var c1 = pal[Math.floor(Math.random() * pal.length)];
+          if (pr[2].color) pr[2].color = c1;
+          if (pr[2].base) pr[2].base = c1;
+          if (pr[2].bg) pr[2].bg = c1;
+          if (pr[2].parts) pr[2].parts.forEach(function(p, i){ if (i % 2 === 0) p.color = c1; });
+          easyOpenPreset123(type, pr);
+        }));
+        g5.appendChild(hubCard123("⬜", "From scratch", "Blank designer, all the sliders", function(){
+          closeHub123();
+          if (easyIs120(type)) openCreator120(type);
+          else { openCreator(); crSetType96(type); CR.step96 = 2; renderCrControls96(); refreshCrPreview96(true); }
+        }));
+        body.appendChild(g5);
+        return;
+      }
+      if (screen === "bundle"){ renderBundle123(body); return; }
+      if (screen === "pass"){ renderPassWizard123(body); return; }
+    }
+    function renderBundle123(body){
+      hubBack123(body);
+      body.appendChild(el120("h4", "", "Make a bundle from your own pieces"));
+      body.appendChild(el120("p", "note120", "Pick a piece for each slot, name it, save. It goes in your Avatar outfits and wears in 1 tap. Only pieces you own can go in."));
+      if (!HUB123.bundle) HUB123.bundle = snapshotAvatar(S.user);
+      var snap = HUB123.bundle;
+      var stage = el120("div", "creator120-stage hub-stage123");
+      body.appendChild(stage);
+      function preview(){
+        var look = Object.assign({}, S.user, { colors:Object.assign({}, S.user.colors || {}), bodyParts:Object.assign({}, S.user.bodyParts || {}) });
+        applyOutfit(look, sanitizeOutfit78(S.user, snap) || snap);
+        stage.innerHTML = "";
+        if (window.THREE) makeAvatarStage(stage, look, false, 0);
+      }
+      var fields = el120("div", "fields120");
+      [["hair","Hair", S.user.ownedHairs, function(id){ return hairById(id).name; }],
+       ["hat","Hat", S.user.owned, function(id){ return hatById(id).name; }],
+       ["shirt","Shirt", S.user.ownedShirts, function(id){ return shirtById(id).name; }],
+       ["pants","Pants", S.user.ownedPants, function(id){ return pantsById(id).name; }],
+       ["face","Face", S.user.ownedFaces, function(id){ return faceById(id).name; }],
+       ["gear","Gear", S.user.ownedGear, function(id){ return gearById(id).name; }]].forEach(function(spec){
+        var ids = ["none"].concat((spec[2] || []).filter(function(id){ return id && id !== "none"; }));
+        if (spec[0] === "face") ids[0] = "smile";
+        if (spec[0] === "hair" && ids.indexOf(snap.hair) < 0) ids.push(snap.hair);
+        var sel = select120(ids.map(function(id){
+          var nm = id;
+          try { nm = id === "none" ? "None" : (spec[3](id) || id); } catch(e){}
+          return [id, nm];
+        }), snap[spec[0]] || ids[0]);
+        sel.addEventListener("change", function(){ snap[spec[0]] = sel.value; preview(); });
+        fields.appendChild(field120(spec[1], sel));
+      });
+      body.appendChild(fields);
+      var nameI = input120("text", "", { maxlength:24, placeholder:"e.g. My Brookhaven Look" });
+      body.appendChild(field120("Bundle name", nameI));
+      var row = el120("div", "row120");
+      row.appendChild(btn120("🎲 Surprise me", "btn", function(){
+        [["shirt", S.user.ownedShirts],["pants", S.user.ownedPants],["hat", S.user.owned]].forEach(function(s){
+          var l = (s[1] || []).filter(function(id){ return id && id !== "none"; });
+          if (l.length) snap[s[0]] = l[Math.floor(Math.random() * l.length)];
+        });
+        renderHub123();
+      }));
+      row.appendChild(btn120("Save bundle", "btn btn-gold", function(){
+        var name = cleanText120(nameI.value, 24);
+        if (name.length < 3){ toast("Give your bundle a name first."); return; }
+        if (!Array.isArray(S.user.outfitPresets78)) S.user.outfitPresets78 = [];
+        var clean = sanitizeOutfit78(S.user, snap);
+        if (!clean){ toast("That bundle could not be read."); return; }
+        var at = S.user.outfitPresets78.findIndex(function(p){ return p.name === name; });
+        if (at < 0 && S.user.outfitPresets78.length >= 5){ toast("You have 5 bundles saved — delete one on the Avatar page, or reuse a name to replace it."); return; }
+        if (at >= 0) S.user.outfitPresets78[at] = { name:name, outfit:clean };
+        else S.user.outfitPresets78.push({ name:name, outfit:clean });
+        saveProfile();
+        toast("👗 " + name + " saved! Wear it in 1 tap on the Avatar page.");
+        closeHub123(); show("avatar");
+      }));
+      body.appendChild(row);
+      preview();
+    }
+    function renderPassWizard123(body){
+      hubBack123(body);
+      body.appendChild(el120("h4", "", "Make a gamepass in 2 taps"));
+      var places = (S.user.places || []);
+      if (!places.length){
+        body.appendChild(el120("p", "note120", "You need a game first — it takes 1 tap."));
+        body.appendChild(btn120("🎮 Make a game", "btn btn-gold", function(){ HUB123.screen = "game"; renderHub123(); }));
+        return;
+      }
+      if (!places.some(function(p){ return p.id === HUB123.placeId; })) HUB123.placeId = places[0].id;
+      var sel = select120(places.map(function(p){ return [p.id, p.name + (p.published ? "" : " (not published yet)")]; }), HUB123.placeId);
+      sel.addEventListener("change", function(){ HUB123.placeId = sel.value; renderHub123(); });
+      body.appendChild(field120("Step 1 — which game?", sel));
+      var place = places.filter(function(p){ return p.id === HUB123.placeId; })[0];
+      place.passes = sanitizePasses120(place.passes || []);
+      body.appendChild(el120("p", "note120", place.name + " has " + place.passes.length + " of 12 gamepasses. You earn 70% of every sale. Tap one to add it — name, price and perk are already filled in, and you can edit them any time in Studio."));
+      var g = el120("div", "hub-grid123");
+      [["👑","VIP","vip",150,25,"A VIP tag plus bonus Coins every day you visit."],
+       ["⚡","Speed Boots","speed-boots",75,30,"Run 30% faster everywhere in this game."],
+       ["🪙","2x Coins","2x-coins",100,2,"Every coin you grab pays double."],
+       ["🦘","High Jump","high-jump",75,40,"Jump 40% higher."],
+       ["🧲","Coin Magnet","coin-magnet",60,3,"Coins fly to you from further away."],
+       ["🛡️","Safety Net","safety-net",60,3,"Falls put you back on solid ground."],
+       ["⭐","Finish Bonus","checkpoint-saver",80,25,"Bonus Coins every time you finish."]].forEach(function(pr){
+        g.appendChild(hubCard123(pr[0], pr[1], pr[3] + " Coins · " + pr[5], function(){
+          if (place.passes.length >= 12){ toast("That game already has 12 gamepasses."); return; }
+          place.passes = sanitizePasses120(place.passes.concat([{ id:"p_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+            effect:pr[2], name:pr[1], desc:pr[5], price:pr[3], icon:pr[0], value:pr[4] }]));
+          place.updatedAt = Date.now();
+          savePlaceNow(place);
+          toast("🎟️ " + pr[1] + " added to " + place.name + (place.published ? " — it is on the game page now!" : " — it goes live when you publish."));
+          renderHub123();
+        }));
+      });
+      body.appendChild(g);
+      if (place.passes.length){
+        body.appendChild(el120("h4", "", "On this game now"));
+        place.passes.forEach(function(p){
+          body.appendChild(el120("p", "note120", (p.icon || "🎟️") + " " + p.name + " · " + p.price + " Coins · " + passPerkText120(p)));
+        });
+      }
+    }
+    /* ---- easy bar inside the custom creator: presets, materials,
+       auto-fit, duplicate part, undo/redo, publish checklist ---- */
+    var EASY_HIST123 = { undo:[], redo:[] };
+    function easyPush123(){
+      if (!CR120) return;
+      EASY_HIST123.undo.push(JSON.stringify(CR120));
+      if (EASY_HIST123.undo.length > 30) EASY_HIST123.undo.shift();
+      EASY_HIST123.redo = [];
+    }
+    function easyBar123(){
+      var body = $("creator120Body");
+      if (!body || !CR120 || body.querySelector(".easy-bar123")) return;
+      var s = CR120, bar = el120("section", "card120 easy-bar123");
+      bar.appendChild(el120("h4", "", "✨ Easy buttons"));
+      var row = el120("div", "row120");
+      (EASY_PRESETS123[s.type] || []).slice(0, 8).forEach(function(pr){
+        row.appendChild(btn120(pr[0], "btn sm", function(){
+          easyPush123();
+          var d = JSON.parse(JSON.stringify(pr[2]));
+          Object.assign(CR120, d);
+          if (d.parts){ CR120.mode = "scratch"; CR120.parts = sanitizeAccParts(d.parts); }
+          if (!CR120.name) CR120.name = pr[0];
+          renderCreator120();
+        }));
+      });
+      bar.appendChild(row);
+      var row2 = el120("div", "row120");
+      [["Gold",["#f5b301","#ffd34d","#b8860b"]],["Ice",["#bfe6f5","#39c2e8","#ffffff"]],
+       ["Neon",["#39ff88","#e56bb1","#39c2e8"]],["Galaxy",["#171c3a","#8b4fa8","#e56bb1"]],
+       ["Fire",["#23252b","#f2780c","#e5484d"]],["Candy",["#f2a7c3","#ffffff","#e56bb1"]]].forEach(function(m){
+        row2.appendChild(btn120(m[0], "btn sm", function(){
+          easyPush123();
+          CR120.color = m[1][0];
+          (CR120.parts || []).forEach(function(p, i){ p.color = m[1][i % m[1].length]; });
+          renderCreator120();
+        }));
+      });
+      bar.appendChild(el120("p", "note120", "Materials recolor the whole item:"));
+      bar.appendChild(row2);
+      var row3 = el120("div", "row120");
+      row3.appendChild(btn120("🎯 Auto-fit", "btn sm", function(){
+        easyPush123();
+        var ps = CR120.parts || [];
+        if (ps.length){
+          var cx = ps.reduce(function(n, p){ return n + p.x; }, 0) / ps.length;
+          ps.forEach(function(p){ p.x = Math.max(-1, Math.min(1, p.x - cx)); p.y = Math.max(-0.6, Math.min(0.95, p.y)); });
+          CR120.parts = sanitizeAccParts(ps);
+        }
+        renderCreator120(); toast("🎯 Centered and sized to your avatar.");
+      }));
+      if ((s.parts || []).length && s.parts.length < 12) row3.appendChild(btn120("📋 Duplicate last part", "btn sm", function(){
+        easyPush123();
+        var p = JSON.parse(JSON.stringify(CR120.parts[CR120.parts.length - 1]));
+        p.x = Math.max(-1, Math.min(1, p.x + 0.18));
+        CR120.parts.push(p); renderCreator120();
+      }));
+      row3.appendChild(btn120("🎲 Surprise me", "btn sm", function(){
+        var list = EASY_PRESETS123[CR120.type] || [];
+        if (!list.length) return;
+        easyPush123();
+        var pr = list[Math.floor(Math.random() * list.length)];
+        var d = JSON.parse(JSON.stringify(pr[2]));
+        Object.assign(CR120, d);
+        if (d.parts){ CR120.mode = "scratch"; CR120.parts = sanitizeAccParts(d.parts); }
+        CR120.name = pr[0]; CR120.price = pr[1];
+        renderCreator120();
+      }));
+      var undo = btn120("↩ Undo", "btn sm", function(){
+        if (!EASY_HIST123.undo.length) return;
+        EASY_HIST123.redo.push(JSON.stringify(CR120));
+        CR120 = JSON.parse(EASY_HIST123.undo.pop()); renderCreator120();
+      });
+      undo.disabled = !EASY_HIST123.undo.length;
+      var redo = btn120("↪ Redo", "btn sm", function(){
+        if (!EASY_HIST123.redo.length) return;
+        EASY_HIST123.undo.push(JSON.stringify(CR120));
+        CR120 = JSON.parse(EASY_HIST123.redo.pop()); renderCreator120();
+      });
+      redo.disabled = !EASY_HIST123.redo.length;
+      row3.appendChild(undo); row3.appendChild(redo);
+      row3.appendChild(btn120("💡 Name + price for me", "btn sm", function(){
+        easyPush123();
+        var list = EASY_PRESETS123[CR120.type] || [["My Item", 35]];
+        var pr = list[Math.floor(Math.random() * list.length)];
+        CR120.name = pr[0]; CR120.price = pr[1]; renderCreator120();
+      }));
+      bar.appendChild(row3);
+      var checks = [
+        [String(s.name || "").trim().length >= 3, "Name"],
+        [Number(s.price) === 0 || (Number(s.price) >= 5 && Number(s.price) <= 500), "Price (free or 5–500)"],
+        [s.type !== "face" || !!(s.img || s.emoji), "Design"],
+        [!!s.editingId || (S.user && (S.user.coins || 0) >= 25), "25 Coins to publish"]
+      ];
+      bar.appendChild(el120("p", "note120", "Publish checklist: " + checks.map(function(c){ return (c[0] ? "✅ " : "⬜ ") + c[1]; }).join("  ·  ") +
+        ". Faces and heads can import your own picture below; hats and gear use the big sliders."));
+      body.insertBefore(bar, body.firstChild);
+    }
+    /* ---- item details: big preview, try on, make like this ---- */
+    function easyResolve123(o){
+      if (!o) return null;
+      var id = o.itemId || "", type = "";
+      if (o.favKey && o.favKey.indexOf(":") > 0){ type = o.favKey.split(":")[0]; id = id || o.favKey.split(":").slice(1).join(":"); }
+      var custom = id ? customById(id) : null;
+      if (custom && custom.id === id) return { type:custom.type, id:id, item:custom, custom:true };
+      var cats = { hat:HATS, face:FACES, gear:GEAR, shirt:SHIRTS, pants:PANTS, hair:HAIRS };
+      if (type && cats[type]){
+        var hit = cats[type].filter(function(x){ return x.id === id; })[0];
+        if (hit) return { type:type, id:id, item:hit, custom:false };
+      }
+      for (var t in cats){
+        var h2 = cats[t].filter(function(x){ return x.id === id; })[0];
+        if (h2) return { type:t, id:id, item:h2, custom:false };
+      }
+      return type ? { type:type, id:id, item:null, custom:false } : null;
+    }
+    function easyMakeLike123(r){
+      if (!r) return;
+      closeItemDetail84();
+      var it = r.item || {};
+      if (r.custom && S.user && it.creatorUid === S.user.uid){ easyDuplicate123(it); return; }
+      if (r.custom){
+        /* somebody else's design stays theirs: same kind, same color family */
+        var list = EASY_PRESETS123[r.type] || [];
+        if (!list.length){ openHub123("item"); return; }
+        var pr = JSON.parse(JSON.stringify(list[0]));
+        if (it.color && pr[2].color) pr[2].color = it.color;
+        if (it.base && pr[2].base) pr[2].base = it.base;
+        pr[0] = "My " + pr[0];
+        easyOpenPreset123(r.type, pr);
+        toast("✨ Started from the same kind and color — the design is yours to make.");
+        return;
+      }
+      if (r.type === "shirt" || r.type === "pants"){
+        easyOpenPreset123(r.type, ["My " + String(it.name || "Item").slice(0, 18), Math.max(5, it.price || 35),
+          { type:r.type, base:it.base || "#0b7fd4", accent:it.accent || it.stripe || it.dark || "#ffffff", style:it.style || "solid" }]);
+      } else if (r.type === "hair"){
+        var kind = it.kind || (hairKinds120().indexOf(r.id) >= 0 ? r.id : "shaggy");
+        easyOpenPreset123("hair", ["My " + String(it.name || "Hair").slice(0, 18), 40, { kind:kind, len:it.len || "normal", color:it.base || "#3a2a1c" }]);
+      } else if (r.type === "hat" || r.type === "gear"){
+        closeHub123(); openCreator120(r.type);
+        if (CR120){
+          CR120.mode = "classic"; CR120.shape = crShapeKey96(r.type, it.shape || r.id);
+          CR120.color = it.color || "#8b4fa8"; CR120.name = ("My " + String(it.name || "Item")).slice(0, 24);
+          CR120.price = Math.max(5, it.price || 40); renderCreator120();
+        }
+      } else if (r.type === "face"){
+        closeHub123(); openCreator();
+        crLoadDesign96({ type:"face", shape:it.shape || r.id, color:it.color || "#26221f" });
+        $("crName").value = ("My " + String(it.name || "Face")).slice(0, 24); CR.nameDirty96 = true;
+        $("crPrice").value = Math.max(5, it.price || 30); CR.step96 = 2; CR.touched96 = true;
+        renderCrControls96(); refreshCrPreview96(true);
+      } else openHub123("item");
+    }
+    function easyDetail123(){
+      if (typeof ITEM_DETAIL84 === "undefined" || !ITEM_DETAIL84) return;
+      var o = ITEM_DETAIL84.opts, host = $("itemDetailActions84"), art = $("itemDetailArt84");
+      if (!host || host.querySelector("[data-easy123]")) return;
+      var r = easyResolve123(o);
+      if (art && !art.querySelector(".easy-big123")){
+        art.innerHTML = '<div class="easy-big123">' + (o.artHTML || "") + '</div>';
+        var bits = [];
+        if (r) bits.push(r.type);
+        bits.push(o.byline ? "by " + o.byline : "by BLOX");
+        if (typeof o.price === "number") bits.push(o.price ? o.price + " Coins" : "FREE");
+        if (r && r.item && r.item.style) bits.push(r.item.style + " style");
+        if (r && r.custom) bits.push("player-made · creator earns 70%");
+        var p = el120("p", "note120", bits.join(" · "));
+        art.appendChild(p);
+      }
+      if (!r || !S.user) return;
+      var tryBtn = btn120("👀 Try on", "btn btn-blue sm", function(){
+        var stage = $("easyTry123");
+        if (!stage){
+          stage = el120("div", "creator120-stage hub-stage123"); stage.id = "easyTry123";
+          art.appendChild(stage);
+        }
+        var look = Object.assign({}, S.user, { colors:Object.assign({}, S.user.colors || {}), bodyParts:Object.assign({}, S.user.bodyParts || {}) });
+        try { equipItem(look, r.type, r.id, r.item && r.item.slot); } catch(e){}
+        stage.innerHTML = "";
+        if (window.THREE) makeAvatarStage(stage, look, false, 0);
+        toast("👀 That's you wearing it — nothing bought, nothing changed.");
+      });
+      tryBtn.setAttribute("data-easy123", "1");
+      host.appendChild(tryBtn);
+      if (EASY_PRESETS123[r.type] || r.type === "face")
+        host.appendChild(btn120("✨ Make like this", "btn btn-gold sm", function(){ easyMakeLike123(r); }));
+      if (r.custom && r.item && r.item.creatorUid === S.user.uid)
+        host.appendChild(btn120("📋 Duplicate mine", "btn sm", function(){ closeItemDetail84(); easyDuplicate123(r.item); }));
+    }
+    (function wireEasy123(){
+      var oldRender120 = renderCreator120;
+      renderCreator120 = function(){ oldRender120(); try { easyBar123(); } catch(e){} };
+      var oldDetail84 = renderItemDetail84;
+      renderItemDetail84 = function(){ oldDetail84(); try { easyDetail123(); } catch(e){} };
+      function inject(){
+        [["btnNewPlace","studio"],["btnCreateItem","shop"],["btnCreateItemAvatar","avatar"]].forEach(function(pair){
+          var old = $(pair[0]);
+          if (!old || $("hubBtn123-" + pair[1])) return;
+          var b = btn120("✨ Create — easy mode", "btn btn-gold", function(){ openHub123("home"); });
+          b.id = "hubBtn123-" + pair[1];
+          old.parentNode.insertBefore(b, old.nextSibling);
+        });
+      }
+      inject();
+      setTimeout(inject, 800);
     })();
     </script>
   </body>
