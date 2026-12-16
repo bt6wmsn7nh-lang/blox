@@ -2548,6 +2548,599 @@
         .bh-hotbar123 button{ width:46px; height:46px; }
         #bhHud90 .dad-jobs{ width:min(360px,82vw); }
       }
+      /* ================= V1.24 PHONE SIZING =================
+         One sizing layer for phones: 320 / 360 / 390 / 430 portrait and
+         short landscape (~844x390). It only changes size, spacing and
+         where boxes sit at phone sizes — no feature, price, fee, gating,
+         movement or saving code changes, and every rule is inside a phone
+         media query, so desktop geometry is untouched. The viewport meta
+         already carries width=device-width, initial-scale=1 and
+         viewport-fit=cover (plus the .31 no-page-zoom Jeffery asked for),
+         so the safe-area insets below read real notch / home-bar values.
+         --s124-b is the one bottom inset every fixed bottom thing shares:
+         the iPhone home bar or the host tab bar, whichever is taller. */
+
+      /* ---- shared by portrait phones and short landscape phones ---- */
+      @media (max-width:700px), (orientation:landscape) and (max-width:950px) and (max-height:500px){
+        :root{ --s124-b:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+          --s124-t:env(safe-area-inset-top, 0px);
+          --s124-l:env(safe-area-inset-left, 0px);
+          --s124-r:env(safe-area-inset-right, 0px); }
+
+        /* 16px in every field, so iOS never zooms the page when a field is
+           tapped (several fields were .85-.95rem, and the Studio code
+           boxes were 12px inline). Line-number gutters grow with the code
+           so the numbers still line up with their lines. */
+        input:not([type="range"]):not([type="color"]):not([type="checkbox"]):not([type="radio"]),
+        select, textarea{ font-size:16px !important; min-height:44px; }
+        #code90Lines, .scr101-lines{ font-size:16px !important; line-height:1.45; }
+        input[type="color"]{ min-width:44px; min-height:44px; }
+        input[type="checkbox"], input[type="radio"]{ width:24px; height:24px; flex:none; }
+        .sel-toggle, .scr101-enabled{ min-height:44px; }
+        /* sliders get a 44px finger track; the bar itself stays thin */
+        input[type="range"]{ min-height:44px; }
+        .prop-row input[type=range]{ height:44px; background:transparent; border:0; }
+        .prop-row input[type=range]::-webkit-slider-runnable-track{ height:8px; border-radius:99px; background:var(--bg2); border:1.5px solid var(--line); }
+        .prop-row input[type=range]::-moz-range-track{ height:8px; border-radius:99px; background:var(--bg2); border:1.5px solid var(--line); }
+        .prop-row input[type=range]::-webkit-slider-thumb{ margin-top:-9px; width:28px; height:28px; }
+
+        /* every real control is at least a 44px tap target. The one
+           exception is a player's name inside a chat line — it is inline
+           text in a sentence, and forcing it to 44px would make every
+           chat line a tall empty box; the line around it stays readable
+           and the same profile opens from Friends and the game menu. */
+        button, [role="button"], summary, .btn, .btn.sm{ min-height:44px; }
+        .chat-name{ min-height:0; padding:.2rem 0; }
+        .coin-pill, .user-chip{ min-height:44px; }
+        .card-dots121{ width:44px; height:44px; margin:-.35rem -.5rem 0 0; }
+        .card-menu121 button, .file-menu button, .cols-menu86 button{ min-height:48px; }
+        .pager116-btn{ min-width:44px; min-height:44px; }
+        .friend-page-btn{ width:44px; height:44px; }
+        .expl100-ic{ min-width:44px; min-height:44px; }
+        .bg-swatch78{ width:44px; height:44px; }
+        .bh-sw123 button{ width:44px; height:44px; }
+        .ed-colors button{ height:44px; min-height:44px; }
+        .chat-hide-btn{ width:44px; height:44px; min-height:44px; top:-.7rem; right:-.4rem; font-size:.85rem; }
+        .emote-wheel-arrow{ width:48px; height:44px; min-height:44px; }
+        .emote-wheel button{ width:clamp(44px, 10vmin, 54px); height:clamp(44px, 10vmin, 54px); min-height:44px; }
+        #g119MapBtn{ min-height:44px; min-width:44px; }
+        #g119CardHead{ min-height:44px; }
+        .cm-actions button{ min-height:44px; padding:.3rem .7rem; }
+        .tabs button, .part-btns button, .fb-chip, .egg-tabs button, .adm102-tab{ min-height:44px; }
+        /* featured dots keep their small look inside a 44px hit area */
+        .hero120-nav{ flex-wrap:wrap; gap:.15rem; }
+        .hero120-dot{ position:relative; width:44px; height:44px; min-height:44px; background:transparent; }
+        .hero120-dot::after{ content:""; position:absolute; left:50%; top:50%; width:12px; height:12px;
+          border-radius:50%; background:var(--line); transform:translate(-50%,-50%); }
+        .hero120-dot.on{ background:transparent; transform:none; }
+        .hero120-dot.on::after{ background:var(--accent); width:15px; height:15px; }
+
+        /* no UI text under 11px (rail labels were 9px, BOT / rarity /
+           owner tags 10px or less, hotbar keys 10px) */
+        .bh-rail123 button small, .bh-hotbar123 button small, .hb-slot .hb-key,
+        .bubble .btime, .role-tag, .cm-actions button, .chatline .bot-tag,
+        .chat-show-btn .chat-unread, .tag-bot, .shop-card .made-tag, .rar-chip,
+        .ready-tag78, .g119-pace, .pm-stats .st span, .ver78-kind,
+        .adm102-pill, .party-chat-line78 .pc-time, .g119-mod, .g119-barrow,
+        .g119-bar.big span, .expl100-ty, .badge-pub{ font-size:11.5px; }
+        .badge-owner{ font-size:max(11px, .6em); letter-spacing:.02em; }
+        .card-stats121, .card-price121{ font-size:.8rem; }
+        #hush69-root .sub, #hush69-root .badge, #hush69-root .slot{ font-size:11.5px; }
+
+        /* long names, codes and links wrap instead of pushing the page */
+        .panel, .card120, .bot-card, .modal120-card, .play-sheet120, .egg-card{ min-width:0; }
+        .adm102-acct-meta, .code120, .party-code78, .lb-row62, .coin-txn,
+        .sales-line, .ev78-stand-row, .member120{ overflow-wrap:anywhere; }
+        .coin-txn, .sales-line, .lb-row{ flex-wrap:wrap; }
+        .w3-daily-txt{ min-width:0; }
+        #guestBanner span{ min-width:0 !important; }
+        .search120{ max-height:50dvh; }
+        .coin-txns-list{ max-height:min(52dvh, 420px); }
+        #hush69-modalBox{ max-height:90dvh; }
+        #maintLock85 > div{ max-height:92dvh !important; padding:1.4rem 1.1rem !important; }
+        .play-wrap{ height:100dvh; }
+        .pause-card{ max-height:calc(100dvh - 1.4rem); overflow-y:auto; -webkit-overflow-scrolling:touch; }
+        .rivals-loadout-card, .win-banner{ max-height:calc(100dvh - 2rem); overflow-y:auto; }
+        .egg-card{ max-height:100%; }
+        .scr101-codewrap{ max-width:100%; }
+        #scr101Text{ min-height:min(44dvh, 420px); }
+      }
+
+      /* ---- portrait phones ---- */
+      @media (max-width:700px){
+        main{ padding:.85rem max(.75rem, var(--s124-r)) 2.5rem max(.75rem, var(--s124-l)); }
+        #appShell{ padding-bottom:calc(4.9rem + var(--s124-b)); }
+        .greet{ margin:.2rem 0 1.1rem; }
+        .greet h1{ font-size:clamp(1.55rem, 7.2vw, 2.1rem); }
+        .section-head{ margin:1.5rem 0 .75rem; gap:.35rem .7rem; }
+        .section-head p{ flex-basis:100%; }
+        .section-head .btn{ margin-top:.2rem; }
+
+        /* guest banner: use the whole content width, with the message
+           wrapping normally above its sign-in button instead of being
+           squeezed into the space left beside that button */
+        #guestBanner{ width:100%; max-width:100%; flex-direction:column;
+          align-items:stretch !important; flex-wrap:nowrap !important; }
+        #guestBanner > span{ flex:0 1 auto !important; width:100%;
+          min-width:0 !important; overflow-wrap:break-word; }
+        #guestBanner > button{ align-self:flex-start; max-width:100%;
+          min-height:44px; white-space:normal; }
+
+        /* top bar: one row of controls plus the search row, notch-safe.
+           Coins and the account chip were 36-41px tall and the row wrapped
+           into three rows at 320-360. */
+        .topbar{ padding-top:var(--s124-t); }
+        .topbar-in{ gap:.4rem .35rem; padding:.4rem max(.6rem, var(--s124-r)) .5rem max(.6rem, var(--s124-l)); }
+        .top-right{ gap:.35rem; flex-wrap:nowrap; min-width:0; }
+        #btnNotifyBell70, #btnTheme101, #btnSideNav62{ min-width:44px; width:44px; padding:0; flex:none; }
+        .coin-pill{ padding:.3rem .6rem; gap:.3rem; flex:none; }
+        .user-chip{ padding:.2rem .65rem .2rem .2rem; min-width:0; }
+        #userName{ max-width:22vw; }
+        .top-search101{ min-height:48px; }
+        .top-search101 input{ min-height:44px; }
+
+        /* 5-tab bottom bar clears the home bar / host tab bar, labels
+           never under 11.5px and never squeezed out at 320 */
+        .nav{ padding:.3rem max(.3rem, var(--s124-r)) calc(.3rem + var(--s124-b)) max(.3rem, var(--s124-l)); }
+        .topbar .nav button{ font-size:11.5px; min-height:54px; padding:.3rem .05rem; }
+        .nav button .icon101{ width:22px; height:22px; }
+        /* toasts sit above the tab bar instead of covering its middle tabs */
+        .toast{ bottom:calc(5.2rem + var(--s124-b)); max-width:calc(100vw - 1.5rem); border-radius:16px; }
+        .detail-scroll-btn{ bottom:calc(5.2rem + var(--s124-b)); right:max(.8rem, var(--s124-r)); width:48px; height:48px; }
+
+        /* drawer: notch + home-bar safe, full-height scroll */
+        #sideNav62{ width:min(300px, 86vw);
+          padding:calc(.7rem + var(--s124-t)) .6rem calc(.8rem + var(--s124-b)) max(.6rem, var(--s124-l)); }
+        #sideNav62 .side-link{ min-height:48px; }
+        #sideNav62 .side-logo{ min-height:48px; }
+
+        /* home: hero controls wrap under Play, quick tiles stay 3-up,
+           Trending swipes without two arrows eating 88px of the screen */
+        .hero83-actions{ gap:.5rem; }
+        .hero120-play{ flex:1 1 auto; }
+        .hero120-nav{ flex-basis:100%; margin-left:0; justify-content:center; }
+        .carousel83-arrow{ display:none; }
+        .carousel83-row{ gap:.7rem; scroll-padding-left:.1rem; }
+        .carousel83-row .card{ flex-basis:min(168px, 43vw); }
+        .quick120{ gap:.5rem; }
+        .quick120-tile{ min-height:4rem; padding:.4rem .2rem; }
+        .home-profile{ gap:.75rem; padding:.8rem .85rem; }
+        .pfp-disc{ width:64px; height:64px; }
+        .friend-circle{ width:92px; }
+        .friend-pager{ gap:.3rem; }
+        .w3-daily{ padding:.9rem; gap:.6rem; }
+        .w3-dev-grid{ grid-template-columns:minmax(0,1fr); }
+        .comm-grid{ grid-template-columns:minmax(0,1fr); }
+
+        /* cards + grids: two columns on small phones, art can never be
+           wider than its card (Avatar pick art was 96px inside an 88px box) */
+        .game-row, .game-grid, .friend-grid, .shop-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); gap:.65rem; }
+        .shop-card{ padding:.8rem .55rem .75rem; min-width:0; }
+        .shop-card .art{ width:min(104px, 100%); height:auto; aspect-ratio:1; }
+        .pick-card{ min-width:0; }
+        .pick-card .art, .pick-card .face-art{ width:min(96px, 100%); height:auto; aspect-ratio:1; }
+        .shop-card .nm, .pick-card .nm{ overflow-wrap:anywhere; }
+        .card121 .byline{ font-size:.8rem; }
+        .tabs{ gap:.4rem; padding:.3rem 0; }
+        .tabs button{ padding:.45rem .8rem; }
+        .pager116{ gap:.3rem; }
+        .pager116-info{ flex-basis:100%; margin-left:0; }
+        .w3-search-bar{ gap:.5rem; margin-top:.9rem; }
+        #gamesFilter62{ max-width:100% !important; }
+
+        /* game page + its About / Servers / Store / Private tabs */
+        .detail-banner svg, .detail-banner img{ width:100%; height:auto; }
+        .detail-head h1{ font-size:clamp(1.5rem, 7vw, 2rem); overflow-wrap:anywhere; }
+        .detail-actions{ padding:.85rem; }
+        .detail-play{ min-height:58px; font-size:1.3rem; }
+        .detail-actions div:has(> #detailLikeBtn){ flex-wrap:wrap; }
+        .detail-meta{ gap:.4rem .9rem; }
+        .detail-stats85{ gap:.7rem 1.1rem; }
+        .shot85-cap{ font-size:.78rem; padding:.4rem .5rem; }
+        .tabs120{ grid-template-columns:repeat(2, minmax(0,1fr)); gap:.5rem; }
+        .tabs120 button{ min-height:50px; font-size:.95rem; }
+        .grid120{ grid-template-columns:minmax(0,1fr); }
+        .card120{ padding:.85rem; }
+        .server-row .btn{ flex:1 1 auto; }
+        .pass-grid, .badge-grid, .ach66-grid{ grid-template-columns:minmax(0,1fr); }
+        .row120 .btn{ flex:1 1 auto; }
+        .code120{ letter-spacing:.06em; }
+
+        /* avatar / profile */
+        .avatar-stage .stage-disc, .stage-disc{ width:min(240px, 72vw); height:min(240px, 72vw); }
+        .prop-row{ grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"n v" "r r"; gap:0 .7rem; margin:.2rem 0; }
+        .prop-row .prop-name{ grid-area:n; }
+        .prop-row .prop-val{ grid-area:v; }
+        .prop-row input[type=range]{ grid-area:r; }
+        .fb-top{ gap:.75rem; }
+        .fb-top canvas{ width:76px; height:76px; }
+        .fb-label{ width:3.6rem; }
+        .swatches{ gap:.45rem; }
+        .prof-stats, #view-profile .pm-stats{ grid-template-columns:repeat(2, minmax(0,1fr)) !important; }
+        .pm-stats .st b{ overflow-wrap:anywhere; }
+        .friend-row .btn{ flex:1 1 40%; }
+        .msg-msgs{ max-height:48dvh; }
+        .bubble{ max-width:86%; }
+        .msg-form .btn{ flex:none; }
+
+        /* login */
+        .auth-wrap{ padding:calc(.8rem + var(--s124-t)) max(.8rem, var(--s124-r)) calc(.8rem + var(--s124-b)) max(.8rem, var(--s124-l)); }
+        .auth-card{ width:min(420px, 100%); }
+        .auth-card .btn{ min-height:50px; }
+        .link-btn{ min-height:44px; max-width:100%; }
+        #btnBrowse{ line-height:1.35; }
+
+        /* sheets: modals rise from the bottom edge, scroll inside, and
+           clear the home bar; the big editors stay near-full-height */
+        .bot-modal, .modal120, .play-overlay120{ padding:0; place-items:end center; }
+        .bot-card, .modal120-card, .play-sheet120{ width:100%; max-width:100%;
+          max-height:92dvh; border-radius:22px 22px 0 0;
+          padding-bottom:calc(1rem + var(--s124-b)); -webkit-overflow-scrolling:touch; }
+        #createModal{ padding:0; }
+        #createModal .creator-card{ width:100%; max-height:96dvh; border-radius:22px 22px 0 0; }
+        #settingsModal .settings-card112{ height:94dvh; max-height:94dvh; }
+        .set-side112{ max-height:38dvh; overflow-y:auto; }
+        .set-nav112 button{ min-height:44px; }
+        .set-panel112{ padding-bottom:calc(1.2rem + var(--s124-b)); }
+        #adminModal{ padding:0; }
+        .bot-close{ top:.5rem; right:.5rem; min-width:44px; }
+        .card-menu121, .cols-menu86{ position:fixed !important; left:max(.5rem, var(--s124-l)) !important;
+          right:max(.5rem, var(--s124-r)) !important; top:auto !important;
+          bottom:calc(.5rem + var(--s124-b)) !important; width:auto; min-width:0; max-width:none;
+          z-index:470; padding:.45rem; border-radius:18px; }
+        .card-menu121 button{ white-space:normal; }
+        .file-menu{ max-width:calc(100vw - 1rem); }
+        #totpGate111{ padding:.7rem; padding-bottom:calc(.7rem + var(--s124-b)); }
+        #load109{ padding:calc(1rem + var(--s124-t)) 1rem calc(1rem + var(--s124-b)); }
+        .load109-cover{ width:min(300px, 82vw); }
+
+        /* Create hub + custom item creator */
+        .hub-grid123{ grid-template-columns:repeat(2, minmax(0,1fr)); gap:.6rem; }
+        .hub-card123{ min-height:118px; padding:.85rem .75rem; min-width:0; }
+        .hub-card123 small{ font-size:.82rem; }
+        .hub-art123{ width:min(76px, 100%); height:auto; aspect-ratio:1; }
+        .modal120-head{ gap:.5rem; }
+        .modal120-head .btn{ flex:none; }
+        .creator120-preview{ max-width:230px; }
+        .type120{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+        .type120 button{ min-height:52px; }
+        .fields120, .sliders120{ grid-template-columns:minmax(0,1fr); }
+        .sliders120 input{ min-height:44px; }
+        .draw120{ width:min(300px, 100%); margin:0 auto; }
+        .cr-preview96 .stage-disc{ width:112px; height:112px; }
+        .cr-steps96 button{ font-size:.85rem; padding:.4rem .2rem; }
+        .cr-slider96{ grid-template-columns:4.2rem minmax(0,1fr) 2.6rem; gap:.45rem; }
+        .adj120-row input[type="number"]{ width:5.6rem; }
+
+        /* Studio list + editor sizing only: same order, same panels, but
+           the canvas is on screen with the tools and properties scrolling
+           in their own bands instead of one very long page */
+        .place-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); gap:.65rem; }
+        .editor-wrap{ height:100dvh; min-height:0; }
+        .ed-top{ flex:none; gap:.4rem;
+          padding:calc(.45rem + var(--s124-t)) max(.55rem, var(--s124-r)) .45rem max(.55rem, var(--s124-l)); }
+        .ed-top input{ flex:1 1 120px; min-width:0; }
+        .ed-top .btn{ flex:0 1 auto; }
+        #btnPublish{ flex:1 1 auto; }
+        .ed-main{ flex:1; min-height:0; grid-template-columns:minmax(0,1fr);
+          grid-template-rows:minmax(132px, 27dvh) minmax(190px, 1fr) minmax(120px, 24dvh); }
+        .ed-side{ overflow-y:auto; -webkit-overflow-scrolling:touch; padding:.65rem .7rem; }
+        .ed-side.right{ padding-bottom:calc(.7rem + var(--s124-b)); }
+        #edCanvasWrap{ min-height:0; }
+        .palette{ grid-template-columns:repeat(4, minmax(0,1fr)); }
+        .pal-btn{ min-height:56px; font-size:.78rem; }
+        .ed-colors{ grid-template-columns:repeat(6, minmax(0,1fr)); }
+        .ed-hint{ font-size:11.5px; left:.45rem; right:.45rem; bottom:.45rem; }
+        .mode-row button{ min-height:44px; font-size:.8rem; }
+        .sel-nums label{ font-size:11.5px; }
+        .eng-prev{ height:170px; }
+
+        /* ---- in game ---- */
+        .menu-btn, .fs-btn, .emote-wheel-btn, .music-btn{ width:44px; height:44px; min-height:44px; }
+        .menu-btn{ top:calc(.5rem + var(--s124-t)); left:calc(.5rem + var(--s124-l)); }
+        .fs-btn{ top:calc(.5rem + var(--s124-t)); right:calc(.5rem + var(--s124-r)); }
+        .emote-wheel-btn{ top:calc(.5rem + var(--s124-t)); right:calc(3.55rem + var(--s124-r)); }
+        .music-btn{ top:calc(.5rem + var(--s124-t)); right:calc(6.6rem + var(--s124-r)); }
+        .hud{ left:calc(3.6rem + var(--s124-l)); top:calc(.5rem + var(--s124-t));
+          max-width:calc(100vw - 13.4rem - var(--s124-l) - var(--s124-r)); }
+        .hud .gname{ font-size:.95rem; line-height:1.2; display:-webkit-box;
+          -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+        .hud .gstats{ font-size:12.5px; gap:.1rem .6rem; flex-wrap:wrap; }
+        #guestBannerPlay{ top:calc(3.6rem + var(--s124-t)) !important; max-width:calc(100vw - 1rem) !important;
+          border-radius:14px !important; flex-wrap:wrap; justify-content:center; text-align:center; }
+        #playErr, #soundPrompt52{ top:calc(3.6rem + var(--s124-t)) !important; max-width:calc(100vw - 1rem) !important; }
+        .chatbox{ left:calc(.5rem + var(--s124-l)); top:calc(6.4rem + var(--s124-t));
+          width:min(240px, 58vw); }
+        .chat-show-btn{ left:calc(.5rem + var(--s124-l)); top:calc(6.4rem + var(--s124-t)); width:48px; height:48px; }
+        .chatlog{ max-height:84px; }
+        .chatline{ font-size:12.5px; }
+        .chat-input-row .btn{ flex:none; padding:.4rem .7rem; }
+        .scoreboard{ top:calc(3.7rem + var(--s124-t)); right:calc(.5rem + var(--s124-r));
+          max-width:46vw; min-width:0; font-size:12.5px; }
+        .egg-hud{ top:calc(3.7rem + var(--s124-t)); right:calc(.5rem + var(--s124-r));
+          max-width:min(250px, 54vw); }
+        .egg-stats{ font-size:12.5px; gap:.3rem .6rem; }
+        .egg-btns{ gap:.35rem; }
+        .egg-btns .btn{ flex:1 1 auto; padding:.4rem .55rem; }
+        .dad-jobs{ min-width:0; max-width:100%; font-size:12.5px; }
+        .rpg-quest{ top:calc(3.7rem + var(--s124-t)); max-width:46vw; font-size:12.5px; }
+        .elim-feed{ top:calc(10rem + var(--s124-t)); right:calc(.5rem + var(--s124-r)); max-width:52vw; }
+        .tyc-board{ font-size:12.5px; }
+        /* the in-game Shop button lives above the hotbar, clear of the
+           objective card, minimap, chat and scoreboard */
+        .shop-hud120{ top:auto; left:50%; right:auto; transform:translateX(-50%);
+          bottom:calc(3.7rem + var(--s124-b)); min-height:44px; padding:.4rem .75rem; }
+        #g114Status{ top:calc(3.6rem + var(--s124-t)) !important; max-width:calc(100vw - 1rem) !important; }
+        #g114Msg{ top:calc(6.2rem + var(--s124-t)); max-width:calc(100vw - 1rem); }
+        #g114Board{ top:calc(6.2rem + var(--s124-t)); }
+        body.g119-map #g114Board{ top:calc(6.2rem + var(--s124-t) + 92px); }
+        #g114Prompt{ bottom:calc(10.5rem + var(--s124-b)) !important; max-width:calc(100vw - 1rem) !important; }
+        #g114Panel, #quizPanel105{ width:calc(100vw - 1rem) !important;
+          bottom:calc(.5rem + var(--s124-b)) !important; max-height:62dvh; overflow:auto; }
+        #g119Card{ top:calc(3.7rem + var(--s124-t)); left:calc(.5rem + var(--s124-l));
+          width:min(178px, 48vw); max-height:38dvh; overflow-y:auto; }
+        #g119MapWrap{ top:calc(3.7rem + var(--s124-t)); right:calc(.5rem + var(--s124-r)); }
+        #g119Map{ width:84px; height:84px; }
+        #g119MapBtn{ right:calc(.5rem + var(--s124-r)); top:calc(3.7rem + var(--s124-t)); transform:translateY(-3rem); }
+        body.g119-on .chatbox{ top:auto; bottom:calc(12rem + var(--s124-b)); width:min(200px, 52vw); }
+        #g119Event{ top:calc(9.5rem + var(--s124-t)); max-width:calc(100vw - 1rem); }
+        #g119Toasts{ bottom:calc(9rem + var(--s124-b)); }
+        #g119Arrow{ bottom:calc(7.2rem + var(--s124-b)); max-width:calc(100vw - 1rem); }
+        .arena-bottom{ bottom:calc(12.6rem + var(--s124-b)); width:calc(100vw - 1rem);
+          flex-wrap:wrap; justify-content:center; gap:.45rem; }
+        .hp-bar{ width:min(120px, 28vw); }
+        .rpg-dialog{ bottom:calc(10.5rem + var(--s124-b)); width:calc(100vw - 1rem); }
+        .tower-fx{ bottom:calc(13.2rem + var(--s124-b)); max-width:calc(100vw - 1rem); }
+        .tower-fx button{ font-size:12px; }
+        .emote-bar{ bottom:calc(13.2rem + var(--s124-b)); max-width:calc(100vw - 1rem); }
+        .brainrot-prompt{ bottom:calc(11rem + var(--s124-b)); white-space:normal; text-align:center; }
+        .brainrot-btns{ bottom:calc(8.6rem + var(--s124-b)); }
+        #hushHud .hush-top{ top:calc(3.6rem + var(--s124-t)); max-width:calc(100vw - 1rem); gap:.3rem; }
+        #hushHud .hush-pill{ font-size:12px; padding:.25rem .55rem; }
+        #hushHud #hushMinimap{ top:calc(8.6rem + var(--s124-t)); right:calc(.5rem + var(--s124-r)); width:92px; height:auto; }
+        #hushHud .hush-bottom{ left:calc(.5rem + var(--s124-l)); bottom:calc(12.6rem + var(--s124-b));
+          flex-wrap:wrap; max-width:calc(100vw - 1rem); gap:.4rem; }
+        #hush69-root .layout{ padding:12px max(12px, var(--s124-r)) calc(16px + var(--s124-b)) max(12px, var(--s124-l)); }
+        #hush69-root .topbar{ flex-wrap:wrap; gap:8px; padding-top:calc(12px + var(--s124-t)); }
+        #hush69-root h1{ font-size:30px; }
+        #hush69-root .stashCols{ grid-template-columns:minmax(0,1fr) !important; }
+        #hush69-root .inv{ grid-template-columns:repeat(4, minmax(0,1fr)); }
+        #hush69-root canvas#hush69-game{ height:56dvh; }
+        /* game panels are scrollable bottom sheets, never side boxes that
+           run off the screen or hide under the touch buttons */
+        .egg-panel{ place-items:end center; padding:0; }
+        .egg-card{ width:100%; max-height:86dvh; border-radius:22px 22px 0 0; }
+        .egg-body{ padding-bottom:calc(1.1rem + var(--s124-b)); -webkit-overflow-scrolling:touch; }
+        #bhPanel90, #adoptPanel90, #gardenPanel, #pizzaPanel, #ragdollPanel{
+          position:fixed; left:max(.5rem, var(--s124-l)); right:max(.5rem, var(--s124-r));
+          bottom:calc(.5rem + var(--s124-b)); top:auto; width:auto; max-width:none;
+          max-height:64dvh; overflow-y:auto; -webkit-overflow-scrolling:touch;
+          z-index:360; border-radius:18px; padding:.8rem .85rem; font-size:.9rem;
+          background:rgba(8,12,24,.96); }
+        .bh-grid123{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+        .bh-apps123{ grid-template-columns:repeat(4, minmax(0,1fr)); gap:.45rem; }
+        .bh-apps123 button{ font-size:12px; min-height:64px; }
+        .pause-menu{ padding:calc(.6rem + var(--s124-t)) .6rem calc(.6rem + var(--s124-b)); }
+        .pause-card{ width:min(360px, 100%); padding:1rem .95rem; }
+        .pause-card .btn{ min-height:50px; }
+        .win-banner{ top:calc(4.2rem + var(--s124-t)); width:calc(100vw - 1.5rem); }
+
+        /* touch controls: joystick and buttons in their own corners,
+           gear / interact stacked above jump instead of over the stick */
+        .stick{ left:calc(.7rem + var(--s124-l)); bottom:calc(4.3rem + var(--s124-b)); width:96px; height:96px; }
+        .joy{ right:calc(.7rem + var(--s124-r)); bottom:calc(4.6rem + var(--s124-b));
+          width:64px; height:64px; min-height:64px; }
+        .joy.sprint{ right:calc(5.35rem + var(--s124-r)); }
+        .joy.gear{ right:calc(5.35rem + var(--s124-r)); bottom:calc(9.1rem + var(--s124-b)); }
+        .joy.act{ right:calc(.7rem + var(--s124-r)); bottom:calc(9.1rem + var(--s124-b)); }
+        .joy.drivefwd84{ right:calc(.7rem + var(--s124-r)); bottom:calc(9.1rem + var(--s124-b)); }
+        .joy.driverev84{ right:calc(5.35rem + var(--s124-r)); bottom:calc(9.1rem + var(--s124-b)); }
+        #hotbar48{ bottom:calc(.45rem + var(--s124-b)); gap:.35rem; max-width:calc(100vw - 1rem); }
+        .hb-slot{ width:48px; height:48px; min-height:48px; }
+        .play-wrap.touch #btnShoot, .play-wrap.touch #btnAttack,
+        .play-wrap.touch #btnRivalsShoot, .play-wrap.touch #btnBladeBlock{
+          left:calc(.7rem + var(--s124-l)); right:auto; bottom:calc(11.2rem + var(--s124-b));
+          min-height:52px; max-width:46vw; }
+        .play-wrap.touch #btnBladeAbility{ left:calc(.7rem + var(--s124-l)); right:auto;
+          bottom:calc(15rem + var(--s124-b)); min-height:48px; max-width:46vw; }
+        #btnRivalsRematch{ bottom:calc(11rem + var(--s124-b)); }
+
+        /* Brookhaven: rail scrolls in its own band, minimap above the
+           joystick (it used to sit right on top of it), 6 props fit 320 */
+        .bh-rail123{ left:calc(.45rem + var(--s124-l)); top:50%; gap:.3rem;
+          max-height:calc(100dvh - 15.5rem); overflow-y:auto; overscroll-behavior:contain;
+          scrollbar-width:none; padding:.15rem 0; }
+        .bh-rail123::-webkit-scrollbar{ display:none; }
+        .bh-rail123 button{ width:54px; min-height:48px; flex:none; font-size:1.05rem; }
+        .bh-mapwrap123{ left:calc(4.3rem + var(--s124-l)); bottom:calc(11rem + var(--s124-b)); }
+        #bhMap123{ width:78px; height:78px; }
+        #bhClock123{ font-size:11.5px; padding:.1rem .45rem; }
+        .bh-hotbar123{ gap:.3rem; bottom:calc(.45rem + var(--s124-b)); max-width:calc(100vw - .8rem); }
+        .bh-hotbar123 button{ width:47px; height:47px; min-height:47px; }
+        .play-wrap:has(#bhHud90:not([hidden])) .chatbox{ left:calc(4.3rem + var(--s124-l)); width:min(190px, 46vw); }
+        .play-wrap:has(#bhHud90:not([hidden])) .chat-show-btn{ left:calc(4.3rem + var(--s124-l)); }
+        .play-wrap:has(#bhHud90:not([hidden])) .egg-hud{ max-width:min(210px, 48vw); }
+      }
+
+      /* ---- 430 and under: the iPhone widths themselves ---- */
+      @media (max-width:430px){
+        .place-grid{ grid-template-columns:minmax(0,1fr); }
+        #detailColsBtn86{ flex:1 1 100% !important; }
+        .detail-shots85{ gap:.45rem; }
+        .quick120-tile b{ font-size:.85rem; }
+        .hub-card123 b{ font-size:1rem; }
+        .auth-card{ padding:1.4rem 1.05rem calc(1.2rem + var(--s124-b)); }
+        .auth-card h1{ font-size:1.7rem; }
+        .logo-mark.big{ width:54px; height:54px; }
+        .chatbox{ width:min(220px, 56vw); }
+      }
+
+      /* ---- small phones: 380 / 360 / 320 ---- */
+      @media (max-width:380px){
+        /* the account chip becomes its avatar, so menu, theme, Coins,
+           bell and account stay on ONE row at 320 */
+        #userName{ display:none; }
+        .user-chip{ padding:.2rem; border-radius:50%; }
+        .user-chip .avatar-dot{ width:36px; height:36px; }
+        .coin-pill{ font-size:.88rem; }
+        main{ padding-left:max(.65rem, var(--s124-l)); padding-right:max(.65rem, var(--s124-r)); }
+        .game-row, .game-grid, .friend-grid, .shop-grid{ gap:.55rem; }
+        .card121 .card-body{ padding:.45rem .55rem .55rem; }
+        .card121 .card-body h3{ font-size:.88rem; }
+        .face-grid, .hat-grid, .gear-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+        .cr-body96 .face-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+        .palette{ grid-template-columns:repeat(3, minmax(0,1fr)); }
+        .hub-card123{ min-height:108px; padding:.75rem .65rem; }
+        .bh-hotbar123 button{ width:45px; height:45px; min-height:45px; }
+        .hb-slot{ width:46px; height:46px; min-height:46px; }
+        .stick{ width:90px; height:90px; }
+        .joy{ width:60px; height:60px; min-height:60px; }
+        .joy.sprint, .joy.gear, .joy.driverev84{ right:calc(5.05rem + var(--s124-r)); }
+        .hud{ max-width:calc(100vw - 13rem - var(--s124-l) - var(--s124-r)); }
+        .egg-hud{ max-width:52vw; }
+        .btn{ padding:.5rem .75rem; }
+        .tabs button{ padding:.4rem .7rem; font-size:.9rem; }
+        .cr-preview96{ gap:.65rem; }
+        .cr-preview96 .stage-disc{ width:96px; height:96px; }
+      }
+      @media (max-width:340px){
+        .topbar-in{ gap:.35rem .25rem; }
+        .top-right{ gap:.25rem; }
+        .coin-pill{ padding:.25rem .5rem; }
+        .quick120{ grid-template-columns:repeat(3, minmax(0,1fr)); }
+        .detail-shots85{ grid-template-columns:repeat(3, minmax(0,1fr)); }
+        .bh-rail123 button{ width:50px; }
+        .bh-mapwrap123{ left:calc(4rem + var(--s124-l)); }
+        .play-wrap:has(#bhHud90:not([hidden])) .chatbox{ left:calc(4rem + var(--s124-l)); }
+        #g119Card{ width:47vw; }
+        .chatbox{ width:54vw; }
+      }
+
+      /* ---- landscape phones (~844x390): compact HUD, nothing clipped.
+         The app keeps its sidebar (narrower), games get short bands at
+         the edges and the middle of the screen back. ---- */
+      @media (orientation:landscape) and (max-width:950px) and (max-height:500px){
+        #sideNav62{ width:188px; padding:calc(.5rem + var(--s124-t)) .5rem calc(.5rem + var(--s124-b)) max(.5rem, var(--s124-l)); }
+        #appShell .topbar, #appShell main{ margin-left:188px; }
+        body.side62-collapsed #appShell .topbar, body.side62-collapsed #appShell main{ margin-left:64px; }
+        #sideNav62 .side-link{ min-height:44px; padding:.4rem .6rem; }
+        .topbar{ padding-top:var(--s124-t); }
+        .topbar-in{ padding:.35rem max(.7rem, var(--s124-r)) .35rem .7rem; gap:.4rem; }
+        main{ padding:.8rem max(.9rem, var(--s124-r)) calc(1.6rem + var(--s124-b)) .9rem; }
+        .greet h1{ font-size:1.6rem; }
+        .section-head{ margin:1.2rem 0 .7rem; }
+        .game-row, .game-grid{ grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:.7rem; }
+        .carousel83-row .card{ flex-basis:156px; }
+        .shop-grid{ grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); }
+        .shop-card .art{ width:min(92px, 100%); height:auto; aspect-ratio:1; }
+        .pick-card .art, .pick-card .face-art{ width:min(84px, 100%); height:auto; aspect-ratio:1; }
+        .avatar-layout{ grid-template-columns:250px minmax(0,1fr); }
+        .avatar-stage .stage-disc, .stage-disc{ width:min(210px, 52dvh); height:min(210px, 52dvh); }
+        .auth-wrap{ padding:calc(.7rem + var(--s124-t)) max(.7rem, var(--s124-r)) calc(.7rem + var(--s124-b)) max(.7rem, var(--s124-l)); }
+        .bot-modal, .modal120, .play-overlay120{ padding:calc(.5rem + var(--s124-t)) max(.5rem, var(--s124-r)) calc(.5rem + var(--s124-b)) max(.5rem, var(--s124-l)); }
+        .bot-card, .modal120-card, .play-sheet120{ max-height:calc(100dvh - 1rem - var(--s124-t) - var(--s124-b));
+          overflow-y:auto; -webkit-overflow-scrolling:touch; }
+        #settingsModal .settings-card112{ height:calc(100dvh - 1rem); }
+        #createModal .creator-card{ max-height:calc(100dvh - 1rem); }
+        .cr-preview96 .stage-disc{ width:96px; height:96px; }
+        .creator120-preview{ max-width:200px; }
+        .toast{ bottom:calc(.7rem + var(--s124-b)); max-width:calc(100vw - 2rem); }
+        .editor-wrap{ height:100dvh; }
+        .ed-top{ flex:none; gap:.4rem;
+          padding:calc(.35rem + var(--s124-t)) max(.55rem, var(--s124-r)) .35rem max(.55rem, var(--s124-l)); }
+        .ed-main{ grid-template-columns:142px minmax(0,1fr) 182px; grid-template-rows:minmax(0,1fr); }
+        .ed-side{ padding:.55rem; overflow-y:auto; }
+        .palette{ grid-template-columns:1fr 1fr; }
+        .ed-colors{ grid-template-columns:repeat(4, minmax(0,1fr)); }
+        .msg-msgs{ max-height:52dvh; }
+
+        /* in game, landscape */
+        .menu-btn, .fs-btn, .emote-wheel-btn, .music-btn{ width:44px; height:44px; min-height:44px; }
+        .menu-btn{ top:calc(.45rem + var(--s124-t)); left:calc(.55rem + var(--s124-l)); }
+        .fs-btn{ top:calc(.45rem + var(--s124-t)); right:calc(.55rem + var(--s124-r)); }
+        .emote-wheel-btn{ top:calc(.45rem + var(--s124-t)); right:calc(3.6rem + var(--s124-r)); }
+        .music-btn{ top:calc(.45rem + var(--s124-t)); right:calc(6.65rem + var(--s124-r)); }
+        .hud{ left:calc(3.7rem + var(--s124-l)); top:calc(.45rem + var(--s124-t));
+          max-width:calc(100vw - 20rem - var(--s124-l) - var(--s124-r)); }
+        .hud .gname{ font-size:.95rem; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+        .hud .gstats{ font-size:12.5px; gap:.1rem .7rem; flex-wrap:wrap; }
+        .shop-hud120{ top:calc(.45rem + var(--s124-t)); right:calc(9.7rem + var(--s124-r)); min-height:44px; }
+        #guestBannerPlay, #playErr, #soundPrompt52{ top:calc(3.5rem + var(--s124-t)) !important; }
+        .chatbox{ left:calc(.55rem + var(--s124-l)); top:calc(3.6rem + var(--s124-t)); width:min(250px, 34vw); }
+        .chat-show-btn{ left:calc(.55rem + var(--s124-l)); top:calc(3.6rem + var(--s124-t)); }
+        .chatlog{ max-height:58px; }
+        .chatline{ font-size:12.5px; }
+        .scoreboard{ top:calc(3.6rem + var(--s124-t)); right:calc(.55rem + var(--s124-r));
+          min-width:0; max-width:26vw; max-height:46dvh; overflow:hidden; font-size:12.5px; }
+        .egg-hud{ top:calc(3.6rem + var(--s124-t)); right:calc(.55rem + var(--s124-r));
+          max-width:min(300px, 38vw); max-height:calc(100dvh - 8.5rem); }
+        .egg-stats{ font-size:12.5px; gap:.3rem .6rem; }
+        .dad-jobs{ min-width:0; font-size:12.5px; }
+        .rpg-quest{ top:calc(3.6rem + var(--s124-t)); max-width:28vw; font-size:12.5px; }
+        #g114Status{ top:calc(3.5rem + var(--s124-t)) !important; }
+        #g114Msg, #g114Board{ top:calc(5.8rem + var(--s124-t)); }
+        body.g119-map #g114Board{ top:calc(5.8rem + var(--s124-t) + 84px); }
+        #g114Prompt{ bottom:calc(7.5rem + var(--s124-b)) !important; }
+        #g114Panel, #quizPanel105{ bottom:calc(.5rem + var(--s124-b)) !important; max-height:78dvh; overflow:auto; }
+        #g119Card{ top:calc(3.6rem + var(--s124-t)); left:calc(.55rem + var(--s124-l));
+          width:190px; max-height:52dvh; overflow-y:auto; }
+        .g119-goal{ display:none; }
+        #g119MapWrap{ top:calc(3.6rem + var(--s124-t)); right:calc(.55rem + var(--s124-r)); }
+        #g119Map{ width:80px; height:80px; }
+        body.g119-on .chatbox{ top:auto; bottom:calc(8.2rem + var(--s124-b)); width:min(210px, 30vw); }
+        #g119Event{ top:calc(5.8rem + var(--s124-t)); }
+        #g119Toasts{ top:auto; bottom:calc(6.4rem + var(--s124-b)); }
+        #g119Arrow{ bottom:calc(4.6rem + var(--s124-b)); }
+        .arena-bottom{ bottom:calc(7.6rem + var(--s124-b)); gap:.6rem; max-width:70vw; flex-wrap:wrap; justify-content:center; }
+        .rpg-dialog{ bottom:calc(6.5rem + var(--s124-b)); }
+        .tower-fx, .emote-bar{ bottom:calc(7.6rem + var(--s124-b)); max-width:72vw; }
+        #hushHud .hush-top{ top:calc(3.5rem + var(--s124-t)); }
+        #hushHud #hushMinimap{ top:calc(6.4rem + var(--s124-t)); right:calc(.55rem + var(--s124-r)); width:92px; height:auto; }
+        #hushHud .hush-bottom{ bottom:calc(7.6rem + var(--s124-b)); left:50%; transform:translateX(-50%); }
+        .egg-panel{ padding:calc(.5rem + var(--s124-t)) max(.5rem, var(--s124-r)) calc(.5rem + var(--s124-b)) max(.5rem, var(--s124-l)); }
+        .egg-card{ max-height:100%; }
+        #bhPanel90, #adoptPanel90, #gardenPanel, #pizzaPanel, #ragdollPanel{
+          position:fixed; right:max(.5rem, var(--s124-r)); left:auto;
+          top:calc(.5rem + var(--s124-t)); bottom:calc(.5rem + var(--s124-b));
+          width:min(400px, 52vw); max-width:52vw; max-height:none; overflow-y:auto;
+          -webkit-overflow-scrolling:touch; z-index:360; border-radius:18px;
+          padding:.8rem .85rem; background:rgba(8,12,24,.96); }
+        .bh-grid123{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+        .pause-menu{ padding:calc(.5rem + var(--s124-t)) .5rem calc(.5rem + var(--s124-b)); }
+        .pause-card{ width:min(380px, 92vw); padding:.8rem 1rem; }
+        .pause-card .logo-mark{ display:none; }
+        .pause-card .pm-stats{ margin-bottom:.6rem; }
+        .pause-card .btn{ min-height:46px; }
+        .win-banner{ top:calc(3.8rem + var(--s124-t)); }
+        .stick{ left:calc(.8rem + var(--s124-l)); bottom:calc(3.9rem + var(--s124-b)); width:92px; height:92px; }
+        .joy{ right:calc(.8rem + var(--s124-r)); bottom:calc(4.1rem + var(--s124-b)); width:62px; height:62px; min-height:62px; }
+        .joy.sprint{ right:calc(5.4rem + var(--s124-r)); }
+        .joy.gear{ right:calc(5.4rem + var(--s124-r)); bottom:calc(8.4rem + var(--s124-b)); }
+        .joy.act, .joy.drivefwd84{ right:calc(.8rem + var(--s124-r)); bottom:calc(8.4rem + var(--s124-b)); }
+        .joy.driverev84{ right:calc(5.4rem + var(--s124-r)); bottom:calc(8.4rem + var(--s124-b)); }
+        #hotbar48{ bottom:calc(.4rem + var(--s124-b)); }
+        .hb-slot{ width:47px; height:47px; min-height:47px; }
+        .play-wrap.touch #btnShoot, .play-wrap.touch #btnAttack,
+        .play-wrap.touch #btnRivalsShoot, .play-wrap.touch #btnBladeBlock{
+          left:calc(.8rem + var(--s124-l)); right:auto; bottom:calc(10.2rem + var(--s124-b)); min-height:50px; }
+        .play-wrap.touch #btnBladeAbility{ left:calc(8.5rem + var(--s124-l)); right:auto;
+          bottom:calc(10.2rem + var(--s124-b)); min-height:48px; }
+        /* Brookhaven landscape: the 8-button rail scrolls between the
+           menu button and the joystick instead of running off both ends */
+        .bh-rail123{ left:calc(.5rem + var(--s124-l)); top:calc(3.6rem + var(--s124-t));
+          transform:none; gap:.28rem; max-height:calc(100dvh - 7.6rem - var(--s124-t) - var(--s124-b));
+          overflow-y:auto; overscroll-behavior:contain; scrollbar-width:none; padding:.15rem 0; }
+        .bh-rail123::-webkit-scrollbar{ display:none; }
+        .bh-rail123 button{ width:54px; min-height:46px; flex:none; font-size:1rem; }
+        .bh-mapwrap123{ left:calc(4.4rem + var(--s124-l)); bottom:calc(3.9rem + var(--s124-b)); }
+        #bhMap123{ width:76px; height:76px; }
+        #bhClock123{ font-size:11.5px; }
+        .bh-hotbar123{ bottom:calc(.4rem + var(--s124-b)); gap:.3rem; }
+        .bh-hotbar123 button{ width:47px; height:47px; min-height:47px; }
+        .play-wrap:has(#bhHud90:not([hidden])) .chatbox{ left:calc(4.4rem + var(--s124-l)); width:min(220px, 30vw); }
+        .play-wrap:has(#bhHud90:not([hidden])) .chat-show-btn{ left:calc(4.4rem + var(--s124-l)); }
+      }
+      /* ================= end V1.24 phone sizing ================= */
     </style>
   </head>
   <body>
@@ -2639,7 +3232,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">V1.23</p> <!-- V1.23 -->
+          <p class="auth-note blox-version" style="margin-top:.6rem">V1.24</p> <!-- V1.24 -->
         </div>
       </div>
     </section>
@@ -3690,7 +4283,7 @@
       <div id="notifyHost70"></div>
     </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">V1.23</span></footer> <!-- V1.23 -->
+      <footer class="site-footer"><span class="blox-version">V1.24</span></footer> <!-- V1.24 -->
     </div>
 
     <!-- .85 W1: maintenance lock overlay — full-viewport, OUTSIDE #appShell (the shell is hidden for editor/play views, so an in-shell overlay would vanish in a game). Big centered panel taking most of the screen. Covers the top bar, side nav and every view; pointer-events on, so it blocks ALL clicks underneath. Shown/hidden by renderStatusBanners(); never shown to the owner or on the auth view. No `hidden` attribute here on purpose: the CSS defaults it to display:none and JS toggles style.display (see E1). -->
@@ -5581,7 +6174,7 @@
           </section>
           <section class="set-sec112" id="setPanel-about112" role="tabpanel" aria-labelledby="setNav-about112" data-setpanel112="about" hidden>
             <h4 class="set-sec-title112">ℹ️ About</h4>
-        <p style="text-align:left"><b>Blox</b> <span class="blox-version">V1.23</span> — play games, build your own in Studio, and dress up your avatar.</p>
+        <p style="text-align:left"><b>Blox</b> <span class="blox-version">V1.24</span> — play games, build your own in Studio, and dress up your avatar.</p>
         <p style="text-align:left">Everything on Blox is free: Coins are earned by playing, never bought, and there is nothing to pay for anywhere.</p>
         <div class="cr-label">🔗 Blox links</div>
         <p style="text-align:left">The main Blox link is GitHub Pages; Vercel and Neocities are backups. Your account signs in the same on all of them — guest progress moves with a Save Code (in Data).</p>
@@ -5817,7 +6410,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "V1.23"; /* V1.23: Brookhaven RP overhaul (icon rail, walk-in fire/cafe/cinema/motel + richer interiors, plots with 5 house styles, door lock, secret safe + hidden room, house cam, 6 spawnable vehicles, 33 grouped jobs with uniforms, in-game avatar editor, bio, phone, props hotbar 1-6, pet, animations, BOT townspeople, day/night + clock, minimap; save extended additively) and making stuff extremely easy (big-button Create hub: one-tap game templates, make-like-this item presets, bundle and gamepass wizards, duplicate your own items, materials/auto-fit/undo-redo/checklist in the custom creator, item details with try-on + make like this). Original designs only; fees, prices, 70% and Coin caps unchanged. V1.22: owner backend calls report the real failure (network/CORS, unreadable response with HTTP status, or sign-in-token refresh), show the setup dialog only for NOT_SET_UP, and retry once with a force-refreshed sign-in token on UNAUTHORIZED. V1.21: no two games similar — every one of the 1000 catalog games gets a unique rule set (pressure/win-fail, movement/tool, BOT behaviour, economy, special event, HUD, session length + its named variant actually wired), its own map (29 silhouette families, landmark centerpiece, 200 skies, shuffled shaped zones, unique name/desc; ids unchanged), and its own drawn scene icon (40 subjects x 4 variants, 6 compositions, theme scenery; no emoji, no text, cached by id; 77 hand-drawn icons untouched). Game cards decluttered Roblox-style (square icon, name, byline, one stats line; overflow menu). 1077 total, Discover 40/page. V1.20 part 3: gold shield owner badge everywhere (blue verified unchanged); Custom Creator hair/heads/drawn+uploaded faces/scratch hats+gear, edit/off-sale, free or 5-500 Coins, 70% creator; custom gamepasses (12, p_ ids, icon upload, perk+strength, 70% via sales), About/Servers/Store/Private Servers tabs, in-game Shop; free private invite-only Firebase lobbies with codes, #/join links and owner controls (rules must be published to turn them on). V1.20 part 2: one-click Play everywhere, grouped sidebar + one label set (Shop/Studio/Groups), 5-tab phone bar, 44px coarse targets, top search suggestions, hash routing + real back; homepage featured carousel, quick tiles, daily card up top, daily-sampled genre rows from the 1000 catalog (lazy cards), empty rows hidden; Studio adjustable everything (rotation/tilt/pos/size sliders+numbers, reflectance, behavior + value, text, light, locked), UI font/size/radius/opacity/align/border/uploaded image, world120 sky/fog/time/light/gravity/walk/jump in test+play. V1.20: 1000 new games (40 mechanics x 25 themes, seeded maps/skies/zones, drawn icons, real bonus-rule hooks, HUD kit), Discover/Games paginated 40 per page with search index + collection progress + mechanic/theme filters. V1.19: every game its own map (50 g114 games leave the 13 shared templates behind — distinct zones/props/paths/skies/signage, rebuilt course paths, anchors untouched; 27 older games dressed + zoned), shared HUD kit (objective card + 3-step chain, genre bars, minimap, objective arrow, event banner, combo pill, tycoon shop card, carry slots) + entertainment (random events, powerups, streaks, hidden stars, zone toasts, round modifiers, boss-wave callouts); profile banners (upload, 3:1 crop, saves, own/public/player card, site default) + owner-only Admin Profile banners section (list/remove/block/unblock). Characters stay V1.17 style. V1.17: all 50 V1.14 games get real drawn 200x200 SVG scene icons (the 27 older built-ins already had drawn scenes), so no game icon is an emoji; the missing-scene fallback is drawn too. V1.16: 1,110 new avatar items across every category (unique names, unique shape+color combos, own pattern overlay per item — nothing identical) + 100 new bundles (123 total, 10% off unowned, Equip-all); Shop/Avatar/Bundles paginated exactly 40 per page with top+bottom controls, search/filter/category resets to page 1, only the active tab builds. V1.15 fidelity pass: all 50 V1.14 games audited against their genre look — signature set piece + big signage in the spawn frame, per-game sky/lighting mood, themed BOTs spread off spawn, vehicles/held props (cars, karts, boat, dragon, pet, rod, blasters, swords, gloves), chain/aura/camo-form visuals, HUD overlap + stale-DOM + hotbar fixes. V1.14: login page background is a wall of square game icons (all 77 built-ins, slow pan, dim/blur shade); 50 new built-in games (27 -> 77) on one shared g114 engine, each with its own layout/objective/twist, square gradient+glyph icon, HOWTO78 + categories; thumbSVG default-cottage bug fixed (adopt-me/school-hangout/color-cascade art reachable again); Discover/Games render caps with show-more. V1.13 2FA turn-off unchanged */ /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
+    window.BLOX_VERSION = "V1.24"; /* V1.24: phone sizing for 320/360/390/430 portrait and short landscape (one-row top bar, safe-area tab bar, 44px tap targets, 16px fields so iOS never zooms, no UI text under 11px, two-column small-phone grids, scrollable bottom sheets, Studio canvas on screen with scrolling tool bands, Brookhaven rail/minimap/hotbar and every game HUD clear of the touch controls, compact landscape HUD) plus the Crystal Dragon bundle and its items. Desktop, features, prices, fees, gating, movement and saving unchanged. V1.23: Brookhaven RP overhaul (icon rail, walk-in fire/cafe/cinema/motel + richer interiors, plots with 5 house styles, door lock, secret safe + hidden room, house cam, 6 spawnable vehicles, 33 grouped jobs with uniforms, in-game avatar editor, bio, phone, props hotbar 1-6, pet, animations, BOT townspeople, day/night + clock, minimap; save extended additively) and making stuff extremely easy (big-button Create hub: one-tap game templates, make-like-this item presets, bundle and gamepass wizards, duplicate your own items, materials/auto-fit/undo-redo/checklist in the custom creator, item details with try-on + make like this). Original designs only; fees, prices, 70% and Coin caps unchanged. V1.22: owner backend calls report the real failure (network/CORS, unreadable response with HTTP status, or sign-in-token refresh), show the setup dialog only for NOT_SET_UP, and retry once with a force-refreshed sign-in token on UNAUTHORIZED. V1.21: no two games similar — every one of the 1000 catalog games gets a unique rule set (pressure/win-fail, movement/tool, BOT behaviour, economy, special event, HUD, session length + its named variant actually wired), its own map (29 silhouette families, landmark centerpiece, 200 skies, shuffled shaped zones, unique name/desc; ids unchanged), and its own drawn scene icon (40 subjects x 4 variants, 6 compositions, theme scenery; no emoji, no text, cached by id; 77 hand-drawn icons untouched). Game cards decluttered Roblox-style (square icon, name, byline, one stats line; overflow menu). 1077 total, Discover 40/page. V1.20 part 3: gold shield owner badge everywhere (blue verified unchanged); Custom Creator hair/heads/drawn+uploaded faces/scratch hats+gear, edit/off-sale, free or 5-500 Coins, 70% creator; custom gamepasses (12, p_ ids, icon upload, perk+strength, 70% via sales), About/Servers/Store/Private Servers tabs, in-game Shop; free private invite-only Firebase lobbies with codes, #/join links and owner controls (rules must be published to turn them on). V1.20 part 2: one-click Play everywhere, grouped sidebar + one label set (Shop/Studio/Groups), 5-tab phone bar, 44px coarse targets, top search suggestions, hash routing + real back; homepage featured carousel, quick tiles, daily card up top, daily-sampled genre rows from the 1000 catalog (lazy cards), empty rows hidden; Studio adjustable everything (rotation/tilt/pos/size sliders+numbers, reflectance, behavior + value, text, light, locked), UI font/size/radius/opacity/align/border/uploaded image, world120 sky/fog/time/light/gravity/walk/jump in test+play. V1.20: 1000 new games (40 mechanics x 25 themes, seeded maps/skies/zones, drawn icons, real bonus-rule hooks, HUD kit), Discover/Games paginated 40 per page with search index + collection progress + mechanic/theme filters. V1.19: every game its own map (50 g114 games leave the 13 shared templates behind — distinct zones/props/paths/skies/signage, rebuilt course paths, anchors untouched; 27 older games dressed + zoned), shared HUD kit (objective card + 3-step chain, genre bars, minimap, objective arrow, event banner, combo pill, tycoon shop card, carry slots) + entertainment (random events, powerups, streaks, hidden stars, zone toasts, round modifiers, boss-wave callouts); profile banners (upload, 3:1 crop, saves, own/public/player card, site default) + owner-only Admin Profile banners section (list/remove/block/unblock). Characters stay V1.17 style. V1.17: all 50 V1.14 games get real drawn 200x200 SVG scene icons (the 27 older built-ins already had drawn scenes), so no game icon is an emoji; the missing-scene fallback is drawn too. V1.16: 1,110 new avatar items across every category (unique names, unique shape+color combos, own pattern overlay per item — nothing identical) + 100 new bundles (123 total, 10% off unowned, Equip-all); Shop/Avatar/Bundles paginated exactly 40 per page with top+bottom controls, search/filter/category resets to page 1, only the active tab builds. V1.15 fidelity pass: all 50 V1.14 games audited against their genre look — signature set piece + big signage in the spawn frame, per-game sky/lighting mood, themed BOTs spread off spawn, vehicles/held props (cars, karts, boat, dragon, pet, rod, blasters, swords, gloves), chain/aura/camo-form visuals, HUD overlap + stale-DOM + hotbar fixes. V1.14: login page background is a wall of square game icons (all 77 built-ins, slow pan, dim/blur shade); 50 new built-in games (27 -> 77) on one shared g114 engine, each with its own layout/objective/twist, square gradient+glyph icon, HOWTO78 + categories; thumbSVG default-cottage bug fixed (adopt-me/school-hangout/color-cascade art reachable again); Discover/Games render caps with show-more. V1.13 2FA turn-off unchanged */ /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
        .49 Dad fixes (from the .47 live play-test): the staircase is unmissable now (red-carpet steps, handrail, runner rug, glowing newel, floating STAIRS sign), the laundry doorway is widened to 2.8 with the washer + dryer facing it, and the camera raises over furniture / fades occluders / only hides the avatar inside-the-head close instead of filling the screen with wall.
        .49 99 Nights fixes: bot rescues are paced (player finds a site first, or one bot rescue per day from day 2), rescued children's tags say HOME SAFE, holding E by a pine chops it down (with the chop prompt + progress), chop power respects axe/class again, owls are repelled by firelight, and the 99 Nights byline reads BLOX on the card and the detail page alike.
        .49 Blade Ball fixes (from the .48 live play-test): the block window is widened and a block pressed while the ball closes in stays live until it arrives (deflect verified end-to-end), the Block READY pill is a real clickable button on desktop, a player elimination no longer ends the round — in Solo Practice the round ends there and the eliminated player returns to the lobby instead of auto-starting the next round; the winner is named in chat + banner with +10 Coins to the winning player/team.
@@ -6538,7 +7131,9 @@
       { id:"v101_cat_whisker", name:"Cat Whisker Cute", price:40, shape:"catface", color:"#26221f" },
       { id:"v101_pixel", name:"Pixel Gamer", price:45, shape:"pixel101", color:"#26221f" },
       { id:"v101_freckle", name:"Freckle Sunshine", price:30, shape:"freckle101", color:"#7a4a21" },
-      { id:"v101_frosty_rosy", name:"Frosty Rosy Cheeks", price:35, shape:"blush101", color:"#2f6fd0" }
+      { id:"v101_frosty_rosy", name:"Frosty Rosy Cheeks", price:35, shape:"blush101", color:"#2f6fd0" },
+      /* V1.24 Crystal Dragon — original Blox pieces inspired by Jeffery's photo */
+      { id:"crystal124_face", name:"Crystal Dragon Star Face", price:45, shape:"crystal124", color:"#17181c" }
     ];
     function faceById(id){ for (var i=0;i<FACES.length;i++) if (FACES[i].id===id) return FACES[i]; var c = customById(id); return (c && c.type==="face") ? c : FACES[0]; }
     /* Face builder pieces — pick eyes, mouth and brows separately on the
@@ -6680,7 +7275,8 @@
       { id:"v101_pompom_hat", name:"Pompom Winter Hat", price:40, shape:"beanie", color:"#e5484d" },
       { id:"v101_reindeer_antlers", name:"Reindeer Antlers", price:45, shape:"antlers", color:"#8a5a2b" },
       { id:"v101_cyber_halo", name:"Cyber Halo Ring", price:250, shape:"halo", color:"#39c2e8" },
-      { id:"v101_block_crown", name:"Golden Block Crown", price:500, shape:"crown", color:"#f5b301" }
+      { id:"v101_block_crown", name:"Golden Block Crown", price:500, shape:"crown", color:"#f5b301" },
+      { id:"crystal124_horns", name:"Crystal Dragon Horns", price:75, shape:"crystal124_horns", color:"#eef1f6" }
     ];
     function hatById(id){ for (var i=0;i<HATS.length;i++) if (HATS[i].id===id) return HATS[i]; var c = customById(id); return (c && c.type==="hat") ? c : HATS[0]; }
     var GEAR = [
@@ -6786,7 +7382,8 @@
       { id:"g37_lantern_storm", name:"Storm Lantern", price:102, shape:"lantern", color:"#39415a" },
       /* .79 pack — each with in-hand + display buildGearMesh branches, gearSVG + GEAR_USE below */
       { id:"v79_star_wand", name:"Star Wand", price:120, shape:"v79_star_wand", color:"#f5b301" },
-      { id:"v79_bubble_sword", name:"Bubble Sword", price:150, shape:"v79_bubble_sword", color:"#39c2e8" }
+      { id:"v79_bubble_sword", name:"Bubble Sword", price:150, shape:"v79_bubble_sword", color:"#39c2e8" },
+      { id:"crystal124_claw", name:"Crystal Dragon Claw", price:100, shape:"crystal124_claw", color:"#17181c" }
     ];
     function gearById(id){ for (var i=0;i<GEAR.length;i++) if (GEAR[i].id===id) return GEAR[i]; var c = customById(id); return (c && c.type==="gear") ? c : GEAR[0]; }
     var SHIRTS = [
@@ -6894,7 +7491,8 @@
       { id:"v101_butterfly_tee", name:"Y2K Butterfly Tee", price:40, base:"#bfe8ff", style:"butterfly101", accent:"#8b4fa8" },
       { id:"v101_tech_jacket", name:"Techwear Utility Jacket", price:60, base:"#23252b", style:"tech101", accent:"#39c2e8" },
       { id:"v101_snowman_sweater", name:"Snowman Winter Sweater", price:50, base:"#274e8c", style:"snowman101", accent:"#eef1f6" },
-      { id:"v101_hero_coat", name:"Long Hero Coat", price:60, base:"#5b2a86", style:"coat101", accent:"#f5b301" }
+      { id:"v101_hero_coat", name:"Long Hero Coat", price:60, base:"#5b2a86", style:"coat101", accent:"#f5b301" },
+      { id:"crystal124_shirt", name:"Crystal Dragon Sparkle Top", price:65, base:"#101218", style:"crystal124", accent:"#c9cfda" }
     ];
     function shirtById(id){ for (var i=0;i<SHIRTS.length;i++) if (SHIRTS[i].id===id) return SHIRTS[i]; var c = customById(id); return (c && c.type==="shirt") ? c : SHIRTS[0]; }
     var PANTS = [
@@ -6996,7 +7594,8 @@
       { id:"v101_dark_jeans", name:"Dark Ripped Jeans", price:45, base:"#274e8c", style:"jeans", accent:"#bfe8ff" },
       { id:"v101_sport_shorts", name:"Sport Shorts", price:30, base:"#e5484d", style:"shorts", accent:"#eef1f6" },
       { id:"v101_neon_joggers", name:"Neon Stripe Joggers", price:45, base:"#17181c", style:"joggers", accent:"#39e07a" },
-      { id:"v101_santa_pants", name:"Santa Cozy Pants", price:40, base:"#e5484d", style:"joggers", accent:"#eef1f6" }
+      { id:"v101_santa_pants", name:"Santa Cozy Pants", price:40, base:"#e5484d", style:"joggers", accent:"#eef1f6" },
+      { id:"crystal124_pants", name:"Crystal Dragon Chain Pants", price:55, base:"#101218", style:"crystal124", accent:"#c9cfda" }
     ];
     function pantsById(id){ for (var i=0;i<PANTS.length;i++) if (PANTS[i].id===id) return PANTS[i]; var c = customById(id); return (c && c.type==="pants") ? c : PANTS[0]; }
     /* T-Shirts are just decals: a picture printed on the FRONT of the torso,
@@ -7339,7 +7938,9 @@
       { id:"v101_bunny_backpack", name:"Plush Bunny Backpack", price:70, slot:"back", shape:"backpack", color:"#f7c6dd", accent:"#e56bb1" },
       { id:"v101_aurora_wings", name:"Aurora Fairy Wings", price:300, slot:"back", shape:"v79_angel_wings", color:"#7ed6a5", accent:"#39c2e8" },
       { id:"v101_hero_cape", name:"Hero Cape Red", price:80, slot:"back", shape:"cape", color:"#e5484d", accent:"#f5b301" },
-      { id:"v101_baby_dragon", name:"Shoulder Baby Dragon", price:150, slot:"back", shape:"dragon101", color:"#3f9e4d", accent:"#f5cd30" }
+      { id:"v101_baby_dragon", name:"Shoulder Baby Dragon", price:150, slot:"back", shape:"dragon101", color:"#3f9e4d", accent:"#f5cd30" },
+      { id:"crystal124_wingtail", name:"Crystal Dragon Wing Tail", price:180, slot:"back", shape:"crystal124_wingtail", color:"#14161d", accent:"#eef1f6" },
+      { id:"crystal124_chain", name:"Crystal Dragon Chain", price:50, slot:"neck", shape:"crystal124_chain", color:"#c9cfda", accent:"#eef1f6" }
     ];
     /* .96 designer whitelists: every shirt/pants style the renderer supports,
        and the accessory base shapes that have a real 3D branch in
@@ -7544,6 +8145,7 @@
       { id:"v101_frost_wolfcut", name:"Frost White Wolfcut", price:45, kind:"shaggy", base:"#eef1f6" },
       { id:"v101_ginger_braids", name:"Ginger Braids", price:40, kind:"braid", base:"#b33a1f" },
       { id:"v101_block_mohawk", name:"Block Mohawk", price:35, kind:"mohawk", base:"#8b4fa8" },
+      { id:"crystal124_hair", name:"Crystal Dragon Messy Hair", price:55, base:"#111318" },
       { id:"none", name:"No Hair" }
     ];
     /* .25: lookup for the generic hair builder (styles with a kind). */
@@ -39302,6 +39904,8 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
        Equip-all instead. The card lists every piece (mini icon + name +
        price or "Owned") so the discount is auditable at a glance. */
     var OUTFIT_BUNDLES84 = [
+      { id: "crystal124", name: "Crystal Dragon Avatar", icon: "🐉", desc: "Black messy hair, white crystal horns, a star-eye face, sparkle outfit with chains, a claw hand and one huge spiky dragon wing tail.",
+        pieces: [ { type: "hair", id: "crystal124_hair" }, { type: "hat", id: "crystal124_horns" }, { type: "face", id: "crystal124_face" }, { type: "shirt", id: "crystal124_shirt" }, { type: "pants", id: "crystal124_pants" }, { type: "acc", id: "crystal124_wingtail", slot: "back" }, { type: "acc", id: "crystal124_chain", slot: "neck" }, { type: "gear", id: "crystal124_claw" } ] },
       { id: "royal84", name: "Royal Outfit", icon: "👑", desc: "Crown, golden grin and full royal dress — fit for the owner of Blox.",
         pieces: [
           { type: "hat", id: "crown" },
@@ -39523,6 +40127,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       return art.replace("<svg ", '<svg x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" ');
     }
     function bundlePreview110(bundle){
+      if (bundle.id === "crystal124") return crystal124BundleArt(); /* V1.24: the tail needs its own framing */
       var byType = {}, accs = [], arms = [];
       (bundle.pieces || []).forEach(function(piece){
         var def = bundlePieceDef84(piece); if (!def) return;
@@ -39598,7 +40203,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         card.setAttribute("data-name84", bundle.name + " " + bundle.desc + " " + pieceNames110);
         card.setAttribute("data-price84", sums.price);
         card.setAttribute("data-owned84", sums.unownedCount === 0 ? "1" : "0");
-        var isNew110 = /(110|116)$/.test(bundle.id); /* V1.16 bundles get the NEW badge too */
+        var isNew110 = /(110|116|124)$/.test(bundle.id); /* V1.16 bundles get the NEW badge too */
         var head = '<span class="art">' + bundlePreview110(bundle) + '</span>' +
           '<span class="nm">' + bundle.icon + ' ' + esc(bundle.name) + (isNew110 ? ' <span style="background:var(--accent,#8b4fa8);color:#fff;border-radius:999px;padding:.05rem .45rem;font-size:.68rem;font-weight:800;vertical-align:middle">NEW</span>' : '') + '</span>' +
           '<span style="color:var(--muted);font-size:.82rem">' + esc(bundle.desc) + '</span>';
@@ -41799,7 +42404,110 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
     });
     $("crPublish").addEventListener("click", crPublish96);
 
-    function shirtSVG(id){ var _it116 = shirtById(id); if (_it116 && _it116.pat116) return pat116Wrap(shirtSVGInner116(id), _it116); return shirtSVGInner116(id); } /* V1.16 pattern overlay */
+    /* ================= V1.24 — CRYSTAL DRAGON =================
+       Original Blox pieces inspired by Jeffery's photo (black/white crystal
+       dragon): messy black hair over the face, white crystal horns, a white
+       star eye, one huge spiky wing tail curving from the back, a claw hand,
+       and a black sparkle outfit with a silver wing chest, white cuffs and
+       shoes, and chains. Every piece is a normal catalog item (own card art
+       here, own 3D branch in the builders below), and the Crystal Dragon
+       bundle is the whole look with Equip-all. */
+    function crystal124Sparkles(pts, r){
+      return pts.map(function(q){
+        return '<path d="M' + q[0] + ' ' + (q[1] - r) + ' L' + (q[0] + r * 0.28) + ' ' + (q[1] - r * 0.28) + ' L' + (q[0] + r) + ' ' + q[1] + ' L' + (q[0] + r * 0.28) + ' ' + (q[1] + r * 0.28) + ' L' + q[0] + ' ' + (q[1] + r) + ' L' + (q[0] - r * 0.28) + ' ' + (q[1] + r * 0.28) + ' L' + (q[0] - r) + ' ' + q[1] + ' L' + (q[0] - r * 0.28) + ' ' + (q[1] - r * 0.28) + ' Z" fill="#eef1f6"/>';
+      }).join("");
+    }
+    function crystal124HairArt(){
+      return '<path d="M16 78 L12 52 L20 58 L15 34 L24 42 L22 18 L34 28 L38 8 L48 22 L58 7 L63 22 L76 12 L74 28 L86 22 L80 40 L90 38 L82 56 L88 62 L80 80 L72 66 L68 82 L60 64 L54 74 L48 58 L40 72 L36 54 L27 68 L24 52 L18 66 Z" fill="#111318"/>' +
+        '<path d="M30 26 L38 46 L34 48 L27 30 Z M58 20 L66 40 L62 42 L55 24 Z M46 30 L50 50 L46 51 L43 33 Z" fill="#2e333f"/>' +
+        '<path d="M64 26 L72 44 L69 46 L61 30 Z M38 18 L44 34 L41 35 L35 21 Z" fill="#c9cfda"/>';
+    }
+    function crystal124HornArt(){
+      function cluster(cx, flip){
+        return '<g transform="translate(' + cx + ' 0) scale(' + flip + ' 1)">' +
+          '<path d="M0 44 L4 6 L11 0 L13 44 Z" fill="#eef1f6" stroke="#8f9bb0" stroke-width="1.6"/>' +
+          '<path d="M7 44 L7 4 L11 0 L13 44 Z" fill="#c9cfda"/>' +
+          '<path d="M12 46 L22 16 L26 14 L20 46 Z" fill="#dbe2f5" stroke="#8f9bb0" stroke-width="1.4"/>' +
+          '<path d="M-2 46 L-9 24 L-5 20 L3 46 Z" fill="#23252b"/></g>';
+      }
+      return cluster(26, -1) + cluster(74, 1);
+    }
+    function crystal124FaceArt(){
+      return '<path d="M38 18 L43 34 L59 38 L43 43 L38 60 L33 43 L17 38 L33 34 Z" fill="#ffffff" stroke="#17181c" stroke-width="2.4"/>' +
+        '<circle cx="38" cy="39" r="5" fill="#17181c"/><circle cx="40" cy="37" r="1.7" fill="#ffffff"/>' +
+        '<path d="M56 28 L72 24 L70 29 L57 33 Z" fill="#c9cfda" stroke="#17181c" stroke-width="1.4"/>' +
+        '<circle cx="64" cy="42" r="5" fill="#17181c"/><circle cx="66" cy="40" r="1.7" fill="#ffffff"/>' +
+        '<path d="M70 52 L78 58 L69 60 Z M24 62 L31 68 L22 69 Z" fill="#c9cfda"/>' +
+        '<path d="M43 72 Q50 68 57 72" stroke="#17181c" stroke-width="4" fill="none" stroke-linecap="round"/>' +
+        crystal124Sparkles([[80, 72], [18, 24]], 5);
+    }
+    function crystal124TailArt(){
+      return '<path d="M34 30 Q52 6 74 10 Q94 15 92 42 Q90 70 76 94 L70 70 Q80 52 76 36 Q70 20 50 24 Q38 27 34 38 Z" fill="#14161d"/>' +
+        '<path d="M38 26 L30 8 L46 16 L48 2 L56 14 L68 2 L68 16 L84 8 L80 22 L96 20 L86 32 L98 38 L86 44 L96 56 L84 58 L90 74 L78 70 L80 88 L70 76 L72 58 Q78 40 66 28 Q52 16 38 26 Z" fill="#1d2029"/>' +
+        '<path d="M76 94 L70 70 L80 78 Z" fill="#0c0e13"/>' +
+        '<path d="M30 38 L16 28 L28 24 L20 12 L34 18 L34 6 L42 18 L50 10 L46 26 L56 24 L44 34 L50 44 L36 40 L34 52 L28 42 Z" fill="#eef1f6" stroke="#8f9bb0" stroke-width="1.3"/>' +
+        crystal124Sparkles([[78, 30], [86, 58], [66, 16], [80, 80]], 4.5);
+    }
+    function crystal124ClawArt(){
+      return '<path d="M34 12 L66 12 L70 40 L62 52 L38 52 L30 40 Z" fill="#14161d"/>' +
+        '<rect x="32" y="10" width="36" height="8" rx="3" fill="#eef1f6"/>' +
+        '<path d="M36 50 Q22 66 14 88 Q30 76 40 60 Z M46 54 Q40 76 38 96 Q50 80 52 60 Z M58 54 Q60 78 66 94 Q70 74 64 56 Z M68 46 Q82 58 90 76 Q76 70 66 58 Z" fill="#1d2029" stroke="#39415a" stroke-width="1.6"/>' +
+        '<path d="M42 22 L50 16 L58 22 L54 36 L46 36 Z" fill="#c9cfda"/>' + crystal124Sparkles([[78, 26], [22, 34]], 5);
+    }
+    function crystal124Art(kind){
+      var open = '<svg class="face-art" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">';
+      if (kind === "hair") return open + '<rect x="14" y="14" width="72" height="72" rx="14" fill="#f5cd30"/>' + crystal124HairArt() + '</svg>';
+      if (kind === "horns") return open + '<rect x="20" y="42" width="60" height="50" rx="12" fill="#f5cd30"/>' + crystal124HornArt() + '</svg>';
+      if (kind === "face") return open + '<rect x="8" y="8" width="84" height="84" rx="14" fill="#f5cd30"/>' + crystal124FaceArt() + '</svg>';
+      if (kind === "wingtail") return open + crystal124TailArt() + '</svg>';
+      if (kind === "claw") return open + crystal124ClawArt() + '</svg>';
+      if (kind === "chain") return open +
+        '<path d="M22 16 Q50 66 78 16" fill="none" stroke="#c9cfda" stroke-width="5" stroke-dasharray="7 4" stroke-linecap="round"/>' +
+        '<path d="M28 14 Q50 48 72 14" fill="none" stroke="#8f9bb0" stroke-width="3.5" stroke-dasharray="6 4" stroke-linecap="round"/>' +
+        '<path d="M50 48 L60 62 L50 84 L40 62 Z" fill="#eef1f6" stroke="#8f9bb0" stroke-width="2"/><path d="M50 48 L50 84 L40 62 Z" fill="#c9cfda"/>' +
+        crystal124Sparkles([[76, 58], [24, 62]], 5) + '</svg>';
+      if (kind === "shirt") return open +
+        '<rect x="16" y="26" width="14" height="44" rx="5" fill="#101218"/><rect x="70" y="26" width="14" height="44" rx="5" fill="#101218"/>' +
+        '<rect x="29" y="18" width="42" height="64" rx="6" fill="#101218"/>' +
+        '<rect x="16" y="63" width="14" height="8" fill="#eef1f6"/><rect x="70" y="63" width="14" height="8" fill="#eef1f6"/>' +
+        '<path d="M50 34 Q38 26 33 38 Q40 40 37 48 Q43 48 42 58 Q47 52 50 58 Q53 52 58 58 Q57 48 63 48 Q60 40 67 38 Q62 26 50 34 Z" fill="none" stroke="#c9cfda" stroke-width="2.6"/>' +
+        '<path d="M50 30 L55 40 L50 52 L45 40 Z" fill="#eef1f6"/>' +
+        '<path d="M40 20 Q50 34 60 20" fill="none" stroke="#c9cfda" stroke-width="2.6" stroke-dasharray="4 3"/>' +
+        crystal124Sparkles([[36, 70], [64, 68], [50, 76], [42, 28], [66, 30], [23, 44], [77, 48]], 3.6) + '</svg>';
+      if (kind === "pants") return open +
+        '<rect x="27" y="10" width="46" height="11" rx="4" fill="#101218"/>' +
+        '<rect x="29" y="18" width="18" height="66" rx="4" fill="#101218"/><rect x="53" y="18" width="18" height="66" rx="4" fill="#101218"/>' +
+        '<path d="M29 24 Q42 40 47 26 M53 26 Q60 42 71 24" fill="none" stroke="#c9cfda" stroke-width="3" stroke-dasharray="5 3.4" stroke-linecap="round"/>' +
+        '<path d="M55 38 Q64 50 71 42" fill="none" stroke="#8f9bb0" stroke-width="2.4" stroke-dasharray="4 3"/>' +
+        '<rect x="28" y="78" width="20" height="10" rx="4" fill="#eef1f6"/><rect x="52" y="78" width="20" height="10" rx="4" fill="#eef1f6"/>' +
+        '<path d="M32 78 Q38 72 44 78 M56 78 Q62 72 68 78" stroke="#23252b" stroke-width="2.6" fill="none"/>' +
+        crystal124Sparkles([[38, 54], [62, 64], [44, 70], [66, 34]], 3.4) + '</svg>';
+      return open + '</svg>';
+    }
+    /* the bundle card: the whole look in one frame — tail behind, horns over
+       the hair, star face, sparkle outfit, claw at the side */
+    function crystal124BundleArt(){
+      return '<svg viewBox="0 0 100 118" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Crystal Dragon Avatar preview">' +
+        '<rect x="2" y="2" width="96" height="114" rx="14" fill="#141a2e"/>' +
+        crystal124Sparkles([[14, 16], [88, 10], [10, 96]], 4) +
+        '<g transform="translate(30 14) scale(0.68)">' + crystal124TailArt() + '</g>' +
+        '<rect x="14" y="52" width="10" height="30" rx="3" fill="#101218"/><rect x="52" y="52" width="10" height="30" rx="3" fill="#101218"/>' +
+        '<rect x="14" y="76" width="10" height="6" fill="#eef1f6"/><rect x="52" y="76" width="10" height="6" fill="#eef1f6"/>' +
+        '<rect x="25" y="48" width="26" height="34" rx="4" fill="#101218"/>' +
+        '<path d="M38 58 Q30 52 28 60 Q33 61 31 67 Q36 66 38 71 Q40 66 45 67 Q43 61 48 60 Q46 52 38 58 Z" fill="none" stroke="#c9cfda" stroke-width="1.8"/>' +
+        '<path d="M38 55 L41 61 L38 68 L35 61 Z" fill="#eef1f6"/>' +
+        '<rect x="26" y="82" width="11" height="28" rx="3" fill="#101218"/><rect x="40" y="82" width="11" height="28" rx="3" fill="#101218"/>' +
+        '<path d="M27 86 Q33 94 37 87 M41 87 Q46 95 51 86" fill="none" stroke="#c9cfda" stroke-width="1.8" stroke-dasharray="3 2.2"/>' +
+        '<rect x="25" y="106" width="13" height="7" rx="3" fill="#eef1f6"/><rect x="39" y="106" width="13" height="7" rx="3" fill="#eef1f6"/>' +
+        crystal124Sparkles([[31, 76], [46, 74], [32, 98], [46, 100]], 2.8) +
+        '<g transform="translate(48 74) scale(0.3)">' + crystal124ClawArt() + '</g>' +
+        '<rect x="24" y="20" width="28" height="27" rx="6" fill="#f5cd30"/>' +
+        '<g transform="translate(13 2) scale(0.5)">' + crystal124FaceArt() + '</g>' +
+        '<g transform="translate(11 -2) scale(0.54)">' + crystal124HairArt() + '</g>' +
+        '<g transform="translate(12 -4) scale(0.52)">' + crystal124HornArt() + '</g>' +
+        '</svg>';
+    }
+    function shirtSVG(id){ if (id === "crystal124_shirt") return crystal124Art("shirt"); var _it116 = shirtById(id); if (_it116 && _it116.pat116) return pat116Wrap(shirtSVGInner116(id), _it116); return shirtSVGInner116(id); } /* V1.16 pattern overlay */
     function shirtSVGInner116(id){
       var sh = shirtById(id);
       var open = '<svg class="face-art" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">';
@@ -41837,7 +42545,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       if (sh.img) inner += '<image href="' + esc(sh.img) + '" x="30" y="20" width="40" height="58" preserveAspectRatio="xMidYMid slice"/>';
       return open + inner + '</svg>';
     }
-    function pantsSVG(id){ var _it116 = pantsById(id); if (_it116 && _it116.pat116) return pat116Wrap(pantsSVGInner116(id), _it116); return pantsSVGInner116(id); } /* V1.16 pattern overlay */
+    function pantsSVG(id){ if (id === "crystal124_pants") return crystal124Art("pants"); var _it116 = pantsById(id); if (_it116 && _it116.pat116) return pat116Wrap(pantsSVGInner116(id), _it116); return pantsSVGInner116(id); } /* V1.16 pattern overlay */
     function pantsSVGInner116(id){
       var pn = pantsById(id);
       var open = '<svg class="face-art" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">';
@@ -41944,7 +42652,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       else if (k === "pixie") top = '<path d="M14 40 L14 22 Q14 14 26 14 L74 14 Q86 14 86 22 L86 40 Q70 30 50 30 Q30 30 14 40 Z" fill="' + B + '"/>';
       return open + top + '</svg>';
     }
-    function hairSVG(id){ var _it116 = hairById(id); if (_it116 && _it116.pat116) return pat116Wrap(hairSVGInner116(id), _it116); return hairSVGInner116(id); } /* V1.16 pattern overlay */
+    function hairSVG(id){ if (id === "crystal124_hair") return crystal124Art("hair"); var _it116 = hairById(id); if (_it116 && _it116.pat116) return pat116Wrap(hairSVGInner116(id), _it116); return hairSVGInner116(id); } /* V1.16 pattern overlay */
     function hairSVGInner116(id){
       var open = '<svg class="face-art" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="14" width="72" height="72" rx="14" fill="#f5cd30"/>';
       var hs25 = HAIR_STYLE_BY_ID[id];
@@ -42022,7 +42730,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       if (a.shape) return open + '<g><path d="M12 62 L12 44 Q12 36 22 36 L34 36 Q40 48 52 52 L86 58 Q92 60 92 66 L92 72 L12 72 Z" fill="' + col + '"/><rect x="10" y="70" width="84" height="10" rx="4" fill="' + acc + '"/><g stroke="#eef1f6" stroke-width="4" stroke-linecap="round"><line x1="30" y1="42" x2="38" y2="50"/><line x1="40" y1="44" x2="48" y2="52"/></g></g></svg>';
       return open + '<g fill="' + col + '"><path d="M18 14 L34 14 L34 54 L46 64 L46 78 L16 78 Z"/><path d="M56 14 L72 14 L72 54 L84 64 L84 78 L54 78 Z"/></g><g fill="' + acc + '"><rect x="16" y="68" width="30" height="8"/><rect x="54" y="68" width="30" height="8"/><rect x="17" y="14" width="16" height="7"/><rect x="55" y="14" width="16" height="7"/></g></svg>';
     }
-    function accSVG(id){ var _it116 = accById(id); if (_it116 && _it116.pat116) return pat116Wrap(accSVGInner116(id), _it116); return accSVGInner116(id); } /* V1.16 pattern overlay */
+    function accSVG(id){ if (id === "crystal124_wingtail") return crystal124Art("wingtail"); if (id === "crystal124_chain") return crystal124Art("chain"); var _it116 = accById(id); if (_it116 && _it116.pat116) return pat116Wrap(accSVGInner116(id), _it116); return accSVGInner116(id); } /* V1.16 pattern overlay */
     function accSVGInner116(id){
       var a = accById(id);
       var open = '<svg class="face-art" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">';
@@ -42083,7 +42791,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
     var HAT_PRIMARY_SVG = { cap:"#e5484d", beanie:"#0b7fd4", cone:"#f2780c", tophat:"#23252b", catears:"#e56bb1", horns:"#e5484d", halo:"#f5b301", party:"#8b4fa8", flower:"#e56bb1", headphones:"#23252b", pirate:"#23252b", wizard:"#274e8c", crown:"#f5b301", bow:"#e5484d", headband:"#e56bb1", sombrero:"#ecd28a", chef:"#eef1f6", antlers:"#7a4a21", propeller:"#0b7fd4", tiara:"#b26ae0", santa:"#e5484d", dogears:"#7a4a21", wolfears:"#8f9bb0", foxears:"#f2780c", bunnyears:"#e56bb1", bearears:"#8a5a2b", v79_baseball_cap:"#e5484d", v79_sun_hat:"#f5b301", v79_night_cap:"#274e8c", v79_feather_hat:"#8b4fa8", v79_sailor_hat:"#eef1f6", v79_paper_crown:"#f5b301", v79_flower_band:"#e56bb1", v79_earmuffs:"#e5484d", capback101:"#23252b", visorhat101:"#f2780c" };
     var GEAR_PRIMARY_3D = { sword:0xdbe2f5, shield:0x0b7fd4, wings:0xeef1f6, balloon:0xe5484d, kite_shield:0x0b7fd4, tower_shield:0x5b6b8c, battle_axe:0xdbe2f5, war_hammer:0x8f9bb0, katana:0xdbe2f5, trident:0x39c2e8, archer_bow:0x7a4a21, magic_staff:0x8b4fa8, guitar:0xf2780c, umbrella:0xe5484d, lantern:0xf5b301, blaster:0x39c2e8, slingshot:0x7a4a21, crossbow:0x8a5a2b, spear:0xdbe2f5, battle_hammer:0xf5b301, dual_daggers:0x39c2e8, pistol:0x23252b, rifle:0x5b6b3f, shotgun:0x8a5a2b, sniper:0x39415a, v79_star_wand:0xf5b301, v79_bubble_sword:0xbfe8ff }; /* .52: gun shapes */
     var HAT_PRIMARY_3D = { cap:0xe5484d, beanie:0x0b7fd4, cone:0xf2780c, tophat:0x23252b, catears:0xe56bb1, horns:0xe5484d, halo:0xf5b301, party:0x8b4fa8, flower:0xe56bb1, headphones:0x23252b, pirate:0x23252b, wizard:0x274e8c, crown:0xf5b301, bow:0xe5484d, headband:0xe56bb1, sombrero:0xecd28a, chef:0xeef1f6, antlers:0x7a4a21, propeller:0x0b7fd4, tiara:0xb26ae0, santa:0xe5484d, dogears:0x7a4a21, wolfears:0x8f9bb0, foxears:0xf2780c, bunnyears:0xe56bb1, bearears:0x8a5a2b, v79_baseball_cap:0xe5484d, v79_sun_hat:0xf5b301, v79_night_cap:0x274e8c, v79_feather_hat:0x8b4fa8, v79_sailor_hat:0xeef1f6, v79_paper_crown:0xf5b301, v79_flower_band:0xe56bb1, v79_earmuffs:0xe5484d, capback101:0x23252b, visorhat101:0xf2780c };
-    function gearSVG(id){ var _it116 = gearById(id); if (_it116 && _it116.pat116) return pat116Wrap(gearSVGInner116(id), _it116); return gearSVGInner116(id); } /* V1.16 pattern overlay */
+    function gearSVG(id){ if (id === "crystal124_claw") return crystal124Art("claw"); var _it116 = gearById(id); if (_it116 && _it116.pat116) return pat116Wrap(gearSVGInner116(id), _it116); return gearSVGInner116(id); } /* V1.16 pattern overlay */
     function gearSVGInner116(id){
       var gdef = gearById(id);
       if (gdef && gdef.parts && gdef.parts.length) return accScratchSVG(gdef, '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">'); /* V1.20 scratch gear */
@@ -42125,7 +42833,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       if (id==="v79_bubble_sword") return open + '<rect x="46" y="52" width="8" height="22" rx="3" fill="#23252b"/><rect x="34" y="48" width="32" height="7" rx="3" fill="#f5b301"/><path d="M50 4 L58 48 L42 48 Z" fill="#bfe8ff" stroke="#39c2e8" stroke-width="2"/><circle cx="62" cy="30" r="5" fill="#eef1f6" stroke="#39c2e8" stroke-width="1.5"/><circle cx="40" cy="20" r="3.5" fill="#eef1f6" stroke="#39c2e8" stroke-width="1.5"/></svg>';
       return open + '<rect x="47" y="34" width="7" height="58" rx="3" fill="#5f3713" transform="rotate(18 50 63)"/><path d="M50 2 L56.5 15 L71 15.5 L59.5 24 L63.5 38 L50 30.5 L36.5 38 L40.5 24 L29 15.5 L43.5 15 Z" fill="' + cc + '" stroke="#ffffff" stroke-width="2"/><circle cx="50" cy="22" r="4" fill="#ffffff"/></svg>';
     }
-    function faceSVG(id){ var _it116 = faceById(id); if (_it116 && _it116.pat116) return pat116Wrap(faceSVGInner116(id), _it116); return faceSVGInner116(id); } /* V1.16 pattern overlay */
+    function faceSVG(id){ if (id === "crystal124_face" || id === "crystal124") return crystal124Art("face"); var _it116 = faceById(id); if (_it116 && _it116.pat116) return pat116Wrap(faceSVGInner116(id), _it116); return faceSVGInner116(id); } /* V1.16 pattern overlay */
     function faceSVGInner116(id){
       var fdef = faceById(id);
       if (fdef && img120(fdef.img)) return '<svg class="face-art" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="84" height="84" rx="14" fill="#f5cd30"/><image href="' + esc(fdef.img) + '" x="8" y="8" width="84" height="84" preserveAspectRatio="xMidYMid slice"/></svg>'; /* V1.20 drawn/uploaded face */
@@ -42166,7 +42874,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       else inner = eye + '<ellipse cx="50" cy="66" rx="7" ry="9" fill="' + ink + '"/>';
       return '<svg class="face-art" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="84" height="84" rx="14" fill="#f5cd30"/>' + inner + '</svg>';
     }
-    function hatSVG(id){ var _it116 = hatById(id); if (_it116 && _it116.pat116) return pat116Wrap(hatSVGInner116(id), _it116); return hatSVGInner116(id); } /* V1.16 pattern overlay */
+    function hatSVG(id){ if (id === "crystal124_horns") return crystal124Art("horns"); var _it116 = hatById(id); if (_it116 && _it116.pat116) return pat116Wrap(hatSVGInner116(id), _it116); return hatSVGInner116(id); } /* V1.16 pattern overlay */
     function hatSVGInner116(id){
       var hdef = hatById(id);
       if (hdef && hdef.parts && hdef.parts.length) return accScratchSVG(hdef, '<svg class="face-art" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect x="26" y="58" width="48" height="36" rx="10" fill="#f5cd30"/>'); /* V1.20 scratch hat */
@@ -42461,6 +43169,34 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
           g.beginPath(); g.arc(pt[0],pt[1],5,0,7); g.fill();
         });
         g.fillStyle = ink;
+      } else if (faceId==="crystal124"){
+        /* V1.24: one big white crystal star over the left eye with the eye in
+           its centre, a silver shard brow over the other, cheek crystals */
+        function star124(cx, cy, r, fill, line){
+          g.beginPath();
+          for (var k2 = 0; k2 < 8; k2++){
+            var a2 = -Math.PI / 2 + k2 * Math.PI / 4, rr = k2 % 2 ? r * 0.3 : r;
+            var px2 = cx + Math.cos(a2) * rr, py2 = cy + Math.sin(a2) * rr;
+            if (k2 === 0) g.moveTo(px2, py2); else g.lineTo(px2, py2);
+          }
+          g.closePath(); g.fillStyle = fill; g.fill();
+          if (line){ g.strokeStyle = line; g.lineWidth = 6; g.stroke(); }
+          g.fillStyle = ink; g.strokeStyle = ink;
+        }
+        star124(88, 100, 56, "#ffffff", "#17181c");
+        star124(88, 100, 34, "#dbe2f5", null);
+        eye(88, 100);
+        g.fillStyle = "#c9cfda"; g.strokeStyle = "#17181c"; g.lineWidth = 4;
+        g.beginPath(); g.moveTo(138, 72); g.lineTo(196, 58); g.lineTo(190, 76); g.lineTo(142, 88); g.closePath(); g.fill(); g.stroke();
+        g.fillStyle = ink; g.strokeStyle = ink;
+        eye(168, 104);
+        g.fillStyle = "#c9cfda";
+        g.beginPath(); g.moveTo(186, 140); g.lineTo(214, 154); g.lineTo(184, 162); g.closePath(); g.fill();
+        g.beginPath(); g.moveTo(52, 168); g.lineTo(76, 180); g.lineTo(48, 186); g.closePath(); g.fill();
+        g.fillStyle = ink;
+        g.lineWidth = 10; g.beginPath(); g.arc(128, 196, 34, Math.PI + 0.5, Math.PI * 2 - 0.5); g.stroke();
+        star124(214, 196, 15, "#ffffff", null);
+        star124(36, 44, 13, "#ffffff", null);
       } else { eye(88,100); eye(168,100); smile(112); }
       var tex = new THREE.CanvasTexture(c); return tex;
     }
@@ -42644,6 +43380,49 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         g.fillStyle = acc; g.fillRect(60, 40, 8, 88); g.fillRect(0, 92, 128, 10);
         g.fillStyle = "#17181c"; g.fillRect(54, 90, 20, 14);
         g.fillStyle = acc; g.fillRect(60, 94, 8, 6);
+      } else if (sh.style === "crystal124"){
+        /* V1.24: black glitter, silver wing chest design, chain collar.
+           The back copy (_back124) keeps the glitter and one crystal. */
+        for (var ci124 = 0; ci124 < 90; ci124++){
+          g.fillStyle = ci124 % 3 ? "rgba(238,241,246,.85)" : "rgba(143,155,176,.8)";
+          g.beginPath(); g.arc((ci124 * 37 + 11) % 128, (ci124 * 53 + 7) % 128, ci124 % 5 ? 1.1 : 2, 0, 7); g.fill();
+        }
+        function spark124(cx, cy, r){
+          g.fillStyle = "#ffffff"; g.beginPath();
+          g.moveTo(cx, cy - r); g.lineTo(cx + r * 0.26, cy - r * 0.26); g.lineTo(cx + r, cy); g.lineTo(cx + r * 0.26, cy + r * 0.26);
+          g.lineTo(cx, cy + r); g.lineTo(cx - r * 0.26, cy + r * 0.26); g.lineTo(cx - r, cy); g.lineTo(cx - r * 0.26, cy - r * 0.26);
+          g.closePath(); g.fill();
+        }
+        [[24,30],[104,24],[18,92],[110,98],[64,112],[38,116],[92,70]].forEach(function(q){ spark124(q[0], q[1], 6); });
+        if (sh._back124){
+          g.fillStyle = "#eef1f6";
+          g.beginPath(); g.moveTo(64, 34); g.lineTo(76, 58); g.lineTo(64, 92); g.lineTo(52, 58); g.closePath(); g.fill();
+          g.fillStyle = "#aeb8cc";
+          g.beginPath(); g.moveTo(64, 34); g.lineTo(64, 92); g.lineTo(52, 58); g.closePath(); g.fill();
+        } else {
+          /* silver wings sweeping out from a centre crystal */
+          [-1, 1].forEach(function(sd){
+            g.strokeStyle = "#c9cfda"; g.lineWidth = 3.4; g.lineCap = "round";
+            for (var fi124 = 0; fi124 < 5; fi124++){
+              g.beginPath();
+              g.moveTo(64 + sd * 4, 52 + fi124 * 5);
+              g.quadraticCurveTo(64 + sd * (26 + fi124 * 3), 34 + fi124 * 9, 64 + sd * (46 - fi124 * 4), 22 + fi124 * 15);
+              g.stroke();
+            }
+            g.strokeStyle = "#8f9bb0"; g.lineWidth = 2.2;
+            g.beginPath(); g.moveTo(64 + sd * 3, 78); g.quadraticCurveTo(64 + sd * 24, 92, 64 + sd * 38, 84); g.stroke();
+          });
+          g.fillStyle = "#eef1f6";
+          g.beginPath(); g.moveTo(64, 34); g.lineTo(74, 54); g.lineTo(64, 84); g.lineTo(54, 54); g.closePath(); g.fill();
+          g.fillStyle = "#aeb8cc";
+          g.beginPath(); g.moveTo(64, 34); g.lineTo(64, 84); g.lineTo(54, 54); g.closePath(); g.fill();
+          /* chain collar + hanging links */
+          g.strokeStyle = "#c9cfda"; g.lineWidth = 3.4; g.setLineDash([6, 4]);
+          g.beginPath(); g.moveTo(38, 2); g.quadraticCurveTo(64, 34, 90, 2); g.stroke();
+          g.beginPath(); g.moveTo(46, 2); g.quadraticCurveTo(64, 22, 82, 2); g.stroke();
+          g.setLineDash([]);
+          g.fillStyle = "rgba(0,0,0,.45)"; g.fillRect(0, 118, 128, 10);
+        }
       } else {
         g.fillStyle = "rgba(0,0,0,.18)"; g.fillRect(0, 114, 128, 14);
         g.fillStyle = "rgba(255,255,255,.15)"; g.fillRect(44, 34, 40, 34);
@@ -42661,7 +43440,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
        faces (and both legs). Tiling patterns (stripes, camo, dots…) still
        wrap. No material arrays: ghosting/death-fade assume one material. */
     var FRONT_ONLY_SHIRT101 = { hoodie:1, jacket:1, royal:1, jersey:1, tux:1, vest:1, varsity:1, flannel:1, rainbowhoodie:1,
-      bear101:1, cardigan101:1, band101:1, butterfly101:1, tech101:1, snowman101:1, coat101:1, puffer101:1 };
+      bear101:1, cardigan101:1, band101:1, butterfly101:1, tech101:1, snowman101:1, coat101:1, puffer101:1, crystal124:1 };
     var FRONT_ONLY_PANTS101 = { jeans:1, cargo:1, overalls:1, joggers:1, flares:1, leather:1, royal:1, track:1 };
     function frontOnly101(def, kind){
       if (!def) return false;
@@ -42742,6 +43521,31 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         g.fillStyle = "rgba(0,0,0,.35)"; g.fillRect(0, 0, 128, 10);
         g.strokeStyle = pn.accent || "#5b5d61"; g.lineWidth = 2;
         g.beginPath(); g.moveTo(10, 10); g.lineTo(10, 128); g.moveTo(118, 10); g.lineTo(118, 128); g.stroke();
+      } else if (pn.style === "crystal124"){
+        /* V1.24: black glitter pants, silver pocket chains, white shoes */
+        for (var pi124 = 0; pi124 < 70; pi124++){
+          g.fillStyle = pi124 % 3 ? "rgba(238,241,246,.85)" : "rgba(143,155,176,.8)";
+          g.beginPath(); g.arc((pi124 * 41 + 9) % 128, (pi124 * 47 + 5) % 104, pi124 % 5 ? 1.1 : 2, 0, 7); g.fill();
+        }
+        g.fillStyle = "rgba(0,0,0,.5)"; g.fillRect(0, 0, 128, 12);
+        g.fillStyle = "#c9cfda"; g.fillRect(56, 2, 16, 9);
+        g.fillStyle = "#101218"; g.fillRect(60, 4, 8, 5);
+        g.strokeStyle = "#c9cfda"; g.lineWidth = 3.6; g.setLineDash([6, 4]); g.lineCap = "round";
+        g.beginPath(); g.moveTo(6, 14); g.quadraticCurveTo(34, 52, 62, 16); g.stroke();
+        g.beginPath(); g.moveTo(66, 16); g.quadraticCurveTo(94, 58, 124, 20); g.stroke();
+        g.strokeStyle = "#8f9bb0"; g.lineWidth = 2.6;
+        g.beginPath(); g.moveTo(10, 30); g.quadraticCurveTo(34, 62, 58, 34); g.stroke();
+        g.setLineDash([]);
+        g.fillStyle = "#ffffff";
+        [[30,76],[96,70],[64,92]].forEach(function(q){
+          g.beginPath(); g.moveTo(q[0], q[1] - 6); g.lineTo(q[0] + 1.6, q[1] - 1.6); g.lineTo(q[0] + 6, q[1]); g.lineTo(q[0] + 1.6, q[1] + 1.6);
+          g.lineTo(q[0], q[1] + 6); g.lineTo(q[0] - 1.6, q[1] + 1.6); g.lineTo(q[0] - 6, q[1]); g.lineTo(q[0] - 1.6, q[1] - 1.6); g.closePath(); g.fill();
+        });
+        /* white shoes with a dark swoosh line */
+        g.fillStyle = "#eef1f6"; g.fillRect(0, 106, 128, 22);
+        g.strokeStyle = "#23252b"; g.lineWidth = 3.4;
+        g.beginPath(); g.moveTo(8, 118); g.quadraticCurveTo(40, 106, 74, 116); g.stroke();
+        g.fillStyle = "#c9cfda"; g.fillRect(0, 124, 128, 4);
       } else {
         g.fillStyle = "rgba(0,0,0,.25)"; g.fillRect(0, 0, 128, 12);
       }
@@ -43145,6 +43949,13 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
             new THREE.MeshLambertMaterial({ map: shirtTexture(shirtDef) }));
           spl101.position.set(0, 0, torsoD / 2 + 0.006);
           torso.add(spl101);
+          if (shirtDef.style === "crystal124"){
+            /* V1.24: the sparkle top is finished at the back too */
+            var bpl124 = new THREE.Mesh(new THREE.PlaneGeometry(torsoW, torsoH),
+              new THREE.MeshLambertMaterial({ map: shirtTexture(Object.assign({}, shirtDef, { _back124: true })) }));
+            bpl124.position.set(0, 0, -(torsoD / 2 + 0.006)); bpl124.rotation.y = Math.PI;
+            torso.add(bpl124);
+          }
         } else {
           torso = new THREE.Mesh(new THREE.BoxGeometry(torsoW, torsoH, torsoD),
             new THREE.MeshLambertMaterial({ map: shirtTexture(shirtDef) }));
@@ -43168,6 +43979,24 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       joint52(armR, -0.40, armW * 0.42, shade52(BP.armR === "classic" ? c.arms : BST("armR").arms, 0.8));
       joint52(armL, -0.76, armW * 0.42, shade52(BP.armL === "classic" ? c.arms : BST("armL").arms, 0.92), 1.15, 0.9);
       joint52(armR, -0.76, armW * 0.42, shade52(BP.armR === "classic" ? c.arms : BST("armR").arms, 0.92), 1.15, 0.9);
+      if (shirtDef && shirtDef.style === "crystal124" && !kbArmL && !kbArmR){
+        /* V1.24: long black sparkle sleeves with white cuffs (arms carry a
+           squashing scale, so the cuff group counter-scales to real units) */
+        [armL, armR].forEach(function(arm){
+          if (arm.material && arm.material.color) arm.material.color.set("#101218");
+          var cg124 = new THREE.Group();
+          cg124.scale.set(1 / (arm.scale.x || 1), 1, 1 / (arm.scale.z || 1));
+          arm.add(cg124);
+          var cuff124 = new THREE.Mesh(new THREE.BoxGeometry(armW + 0.05, 0.11, armD + 0.05),
+            new THREE.MeshLambertMaterial({ color: 0xeef1f6 }));
+          cuff124.position.set(0, -0.66, 0); cg124.add(cuff124);
+          [[-0.08, -0.2], [0.07, -0.38], [-0.04, -0.52]].forEach(function(q){
+            var sp124 = new THREE.Mesh(new THREE.OctahedronGeometry(0.028),
+              new THREE.MeshLambertMaterial({ color: 0xeef1f6, emissive: 0x333a44 }));
+            sp124.position.set(q[0], q[1], armD / 2 + 0.012); sp124.scale.y = 1.6; cg124.add(sp124);
+          });
+        });
+      }
       if (kbArmL || kbArmR){
         /* .25: dark gray arms, black hands with cyan claw tips, spiked gray
            pauldrons with cyan tips, cyan claw spikes on the forearms.
@@ -43653,6 +44482,20 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         chk.rotation.x = 1.05;
         M(new THREE.SphereGeometry(0.05, 8, 8), "#e5484d", 0, topY3 - 0.27, R.torsoD / 2 + 0.05, R.grp, 0x330000);
       }
+      if (nId === "crystal124_chain"){
+        /* V1.24: two silver link chains + a white crystal pendant */
+        var topY124 = R.torsoY + R.torsoH / 2;
+        [[0.17, 0.2, "#c9cfda"], [0.2, 0.3, "#8f9bb0"]].forEach(function(cfg){
+          for (var li124 = 0; li124 <= 10; li124++){
+            var la124 = Math.PI * (li124 / 10);
+            var lk124 = M(new THREE.TorusGeometry(0.026, 0.009, 6, 12), cfg[2],
+              Math.cos(la124) * cfg[0], topY124 - 0.05 - Math.sin(la124) * cfg[1], R.torsoD / 2 + 0.045, R.grp, 0x222222);
+            lk124.rotation.y = li124 % 2 ? Math.PI / 2 : 0;
+          }
+        });
+        var pd124 = M(new THREE.OctahedronGeometry(0.075), "#eef1f6", 0, topY124 - 0.42, R.torsoD / 2 + 0.06, R.grp, 0x333a44);
+        pd124.scale.set(0.72, 1.7, 0.72);
+      }
       var bk = accById(look.accBack || "none");
       var bkId = bk.shape || bk.id;
       if (renderScratchAcc(bk, R.grp, R.torsoY)){ /* .31 */ } else if (bkId === "backpack" || bkId === "tactical_pack" || bkId === "starpack"){
@@ -43741,6 +44584,50 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
             sm.scale.set(1, 1.25, 1);
           });
         }
+      }
+      if (bkId === "crystal124_wingtail"){
+        /* V1.24: ONE huge spiky dragon wing tail — a jagged wing mass over
+           the shoulder curving into a long segmented tail down the back,
+           white crystal burst where it emerges, silver sparkles along it */
+        var bz124 = -(R.torsoD / 2) - 0.16, ty124 = R.torsoY;
+        var mem124 = new THREE.Shape();
+        mem124.moveTo(0.05, 0.1);
+        mem124.quadraticCurveTo(0.5, 0.95, 1.05, 0.92);
+        mem124.quadraticCurveTo(1.42, 0.88, 1.4, 0.35);
+        mem124.quadraticCurveTo(1.38, -0.35, 1.14, -0.95);
+        mem124.quadraticCurveTo(1.2, -0.3, 1.12, 0.25);
+        mem124.quadraticCurveTo(1.02, 0.62, 0.6, 0.55);
+        mem124.quadraticCurveTo(0.25, 0.48, 0.05, 0.1);
+        var memMesh124 = new THREE.Mesh(new THREE.ShapeGeometry(mem124),
+          new THREE.MeshLambertMaterial({ color: 0x14161d, side: THREE.DoubleSide }));
+        memMesh124.position.set(0, ty124, bz124 - 0.1); R.grp.add(memMesh124);
+        function spike124(x, y, z, len, rad, rz, col, em){
+          var s = M(new THREE.ConeGeometry(rad, len, 5), col || "#1d2029", x, y, z, R.grp, em || 0);
+          s.rotation.z = rz; s.scale.z = 0.42; return s;
+        }
+        /* wing feathers fanning over the shoulder */
+        [[0.32, 0.72, 0.62, 0.5], [0.52, 0.86, 0.7, 0.15], [0.78, 0.92, 0.72, -0.25],
+         [1.02, 0.88, 0.68, -0.65], [1.2, 0.72, 0.6, -1.05], [0.44, 0.55, 0.55, 0.35],
+         [0.72, 0.62, 0.58, -0.1], [0.98, 0.58, 0.55, -0.55]].forEach(function(f, fi){
+          spike124(f[0], ty124 + f[1], bz124 - 0.04 - (fi % 2) * 0.05, f[2], 0.13, f[3], fi % 2 ? "#232733" : "#171a22");
+        });
+        /* the curving segmented tail */
+        var pts124 = [[0.16, 0.38, 0.18], [0.5, 0.68, 0.18], [0.88, 0.78, 0.17], [1.16, 0.6, 0.155],
+                      [1.3, 0.22, 0.14], [1.32, -0.2, 0.125], [1.26, -0.6, 0.105], [1.15, -0.92, 0.085]];
+        pts124.forEach(function(q, qi){
+          var seg = M(new THREE.SphereGeometry(q[2], 10, 8), qi % 2 ? "#1d2029" : "#14161d", q[0], ty124 + q[1], bz124, R.grp);
+          seg.scale.set(1.15, 1.15, 0.72);
+          if (qi > 0) spike124(q[0] + 0.1, ty124 + q[1] + 0.1, bz124 - 0.03, 0.42 - qi * 0.02, 0.085, -0.5 - qi * 0.22, "#232733");
+          var gl124 = M(new THREE.OctahedronGeometry(0.032), "#eef1f6", q[0] - 0.05, ty124 + q[1] + 0.04, bz124 + 0.13, R.grp, 0x333a44);
+          gl124.scale.y = 1.7;
+        });
+        var tip124 = spike124(1.1, ty124 - 1.12, bz124, 0.46, 0.09, Math.PI - 0.25, "#0c0e13");
+        tip124.scale.z = 0.5;
+        /* white crystal burst at the shoulder */
+        [[0.14, 0.52, 0.34, 0.4], [0.26, 0.6, 0.42, -0.1], [0.38, 0.52, 0.3, -0.7], [0.08, 0.36, 0.26, 1.0], [0.34, 0.36, 0.24, -1.2]].forEach(function(f){
+          var cr = M(new THREE.OctahedronGeometry(0.07), "#eef1f6", f[0], ty124 + f[1], bz124 + 0.06, R.grp, 0x333a44);
+          cr.scale.set(0.6, f[2] / 0.14, 0.6); cr.rotation.z = f[3];
+        });
       }
       var hv = accById(look.accHands || "none");
       var hvId = hv.shape || hv.id;
@@ -44019,6 +44906,31 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         if (tint && prim != null && new THREE.Color(color).getHex() === prim) cc = tint;
         var m = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color:cc, emissive: em||0x000000 }));
         m.position.set(x,y,z); (parent || g).add(m); return m;
+      }
+      if (id === "crystal124_claw"){
+        /* V1.24: a black dragon claw hand — spiked gauntlet, four long
+           curved claws, white crystal knuckle. Counter-scales the arm's
+           squash so it stays chunky; standalone when shown on its own. */
+        var claw124 = new THREE.Group();
+        if (ud && ud.armR){
+          claw124.scale.set(1 / (ud.armR.scale.x || 1), 1, 1 / (ud.armR.scale.z || 1));
+          claw124.position.set(0, -0.78, 0.04); ud.armR.add(claw124);
+        } else { claw124.position.set(0, 0.35, 0); g.add(claw124); }
+        M(new THREE.BoxGeometry(0.4, 0.34, 0.46), "#14161d", 0, 0.08, 0, 0, claw124);
+        M(new THREE.BoxGeometry(0.43, 0.09, 0.49), "#eef1f6", 0, 0.26, 0, 0x222222, claw124);
+        var kn124 = M(new THREE.OctahedronGeometry(0.085), "#eef1f6", 0, 0.1, 0.26, 0x333a44, claw124);
+        kn124.scale.set(0.75, 1.5, 0.6);
+        [[-0.16, -0.34, 0.1, 0.5], [-0.055, -0.42, 0.16, 0.14], [0.06, -0.42, 0.16, -0.14], [0.17, -0.32, 0.08, -0.55]].forEach(function(q){
+          var cl = M(new THREE.ConeGeometry(0.062, 0.52, 6), "#1d2029", q[0], q[1], q[2], 0, claw124);
+          cl.rotation.x = Math.PI - 0.55; cl.rotation.z = q[3]; cl.scale.z = 0.62;
+          var bs = M(new THREE.ConeGeometry(0.075, 0.2, 6), "#232733", q[0] * 0.9, -0.12, q[2] * 0.7, 0, claw124);
+          bs.rotation.x = Math.PI - 0.3; bs.rotation.z = q[3] * 0.7;
+        });
+        [-0.14, 0, 0.14].forEach(function(dx){
+          var bksp = M(new THREE.ConeGeometry(0.055, 0.24, 5), "#232733", dx, 0.3, -0.16, 0, claw124);
+          bksp.rotation.x = -0.7; bksp.rotation.z = -dx * 1.6;
+        });
+        return (ud && ud.armR) ? null : g;
       }
       if (id === "sword" && ud && ud.armR){
         /* carried in the right hand — parented to the arm so it swings as you walk */
@@ -44763,6 +45675,43 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         M(new THREE.SphereGeometry(0.19, 12, 10), "#3a2415", 0, 2.52, -0.04);
         M(new THREE.SphereGeometry(0.06, 8, 8), "#f5b301", 0, 2.52, 0.14, 0x443300);
       }
+      else if (id === "crystal124_hair"){
+        /* V1.24: messy black spikes falling over the face — jagged fringe
+           locks (a gap where the star eye sits), long sides and back,
+           silver streaks. Head centre is y=1.96 here. */
+        var B124 = "#111318", D124 = "#232733", S124 = "#c9cfda";
+        M(new THREE.BoxGeometry(0.8, 0.22, 0.76), B124, 0, 2.3, 0);
+        M(new THREE.BoxGeometry(0.8, 0.72, 0.16), B124, 0, 1.96, -0.31);
+        M(new THREE.BoxGeometry(0.16, 0.62, 0.62), B124, -0.35, 2.0, 0);
+        M(new THREE.BoxGeometry(0.16, 0.62, 0.62), B124, 0.35, 2.0, 0);
+        function lock124(x, y, z, len, rad, rz, col, rx){
+          var s = M(new THREE.ConeGeometry(rad, len, 5), col || B124, x, y, z);
+          s.rotation.z = rz; s.rotation.x = rx || 0; s.scale.z = 0.5; return s;
+        }
+        /* fringe: long locks over the right of the face, shorter over the star eye */
+        [[-0.3, 2.16, 0.34, 0.34, 0.35], [-0.2, 2.22, 0.35, 0.24, 0.15], [-0.06, 2.12, 0.36, 0.46, -0.1],
+         [0.06, 2.08, 0.36, 0.54, -0.22], [0.18, 2.12, 0.35, 0.48, -0.35], [0.29, 2.14, 0.33, 0.4, -0.5]].forEach(function(f, fi){
+          lock124(f[0], f[1], f[2], f[3], 0.105, Math.PI + f[4], fi % 2 ? D124 : B124);
+        });
+        lock124(0.12, 2.14, 0.39, 0.4, 0.045, Math.PI - 0.3, S124);   /* silver streaks */
+        lock124(-0.1, 2.2, 0.39, 0.3, 0.04, Math.PI + 0.12, S124);
+        /* spikes sticking up and out all round */
+        [[-0.28, 2.48, 0.12, 0.36, 0.65], [-0.1, 2.54, 0.2, 0.4, 0.25], [0.1, 2.55, 0.14, 0.42, -0.2],
+         [0.3, 2.48, 0.08, 0.36, -0.65], [-0.2, 2.5, -0.2, 0.36, 0.4], [0.16, 2.52, -0.22, 0.38, -0.4],
+         [0, 2.56, -0.05, 0.4, 0.05]].forEach(function(f, fi){
+          lock124(f[0], f[1], f[2], f[3], 0.11, f[4], fi % 2 ? D124 : B124);
+        });
+        /* long jagged sides and back tips */
+        [-1, 1].forEach(function(sd){
+          [[0.42, 2.02, 0.24, 0.5], [0.45, 1.94, 0.02, 0.58], [0.42, 1.98, -0.22, 0.52]].forEach(function(f, fi){
+            lock124(sd * f[0], f[1], f[2], f[3], 0.1, Math.PI - sd * 0.28, fi % 2 ? D124 : B124);
+          });
+        });
+        [[-0.26, 1.66], [-0.09, 1.6], [0.09, 1.64], [0.26, 1.58]].forEach(function(f, fi){
+          lock124(f[0], f[1], -0.34, 0.4, 0.11, Math.PI + (fi - 1.5) * 0.14, fi % 2 ? D124 : B124);
+        });
+        lock124(0.3, 2.42, 0.26, 0.3, 0.04, -0.7, S124);
+      }
       if (tint) recolorHairGroup(g, tint);
       return g.children.length ? g : null;
     }
@@ -44774,7 +45723,20 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         var m = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color:cc, emissive: em||0x000000 }));
         m.position.set(x,y,z); g.add(m); return m;
       };
-      if (id==="cap"){
+      if (id==="crystal124_horns"){
+        /* V1.24: white crystal horn clusters — one tall shard, a smaller
+           one beside it and a dark shard behind, on each side */
+        [-1, 1].forEach(function(sd){
+          var main124 = M(new THREE.OctahedronGeometry(0.1), "#eef1f6", sd * 0.27, 2.66, 0.02, 0x333a44);
+          main124.scale.set(0.66, 2.9, 0.66); main124.rotation.z = -sd * 0.16;
+          var side124 = M(new THREE.OctahedronGeometry(0.075), "#dbe2f5", sd * 0.4, 2.56, -0.04, 0x2a3038);
+          side124.scale.set(0.62, 2.2, 0.62); side124.rotation.z = -sd * 0.42;
+          var dark124 = M(new THREE.OctahedronGeometry(0.07), "#23252b", sd * 0.16, 2.52, -0.1);
+          dark124.scale.set(0.6, 1.9, 0.6); dark124.rotation.z = sd * 0.2;
+          var tiny124 = M(new THREE.OctahedronGeometry(0.05), "#ffffff", sd * 0.35, 2.42, 0.14, 0x333a44);
+          tiny124.scale.set(0.6, 1.8, 0.6); tiny124.rotation.z = -sd * 0.7;
+        });
+      } else if (id==="cap"){
         M(new THREE.SphereGeometry(0.42, 18, 10, 0, Math.PI*2, 0, Math.PI/2), "#e5484d", 0, 2.24, 0);
         M(new THREE.BoxGeometry(0.5,0.07,0.42), "#c23337", 0, 2.26, 0.5);
       } else if (id==="beanie"){
@@ -47921,7 +48883,8 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       balloon:{ kind:"balloon" }, wings:{ kind:"wings" }, pinkwings:{ kind:"wings" },
       guitar:{ kind:"fun" }, umbrella:{ kind:"fun" }, lantern:{ kind:"fun" },
       v79_star_wand:{ kind:"ranged", dmg:30, cd:0.6, speed:30, color:0xf5b301, name:"star bolt" },
-      v79_bubble_sword:{ kind:"melee", dmg:32, range:3.4, cd:0.4 }
+      v79_bubble_sword:{ kind:"melee", dmg:32, range:3.4, cd:0.4 },
+      crystal124_claw:{ kind:"melee", dmg:30, range:3.2, cd:0.34 } /* V1.24: fast claw swipes */
     };
     function gearShapeOf(id){ var d = gearById(id); return (d && d.shape) || id; }
     function gearUseDef(id){
@@ -48757,7 +49720,7 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
     /* .57: a mobile URL-bar show/hide changes the visual viewport (and
        innerHeight) without a window resize event — the canvas used to stay
        at the old size until the next window resize. */
-    if (window.visualViewport) window.visualViewport.addEventListener("resize", function(){ sizePlay(); });
+    if (window.visualViewport) window.visualViewport.addEventListener("resize", function(){ sizePlay(); if (E) sizeEditor(); }); /* V1.24: Studio canvas follows the phone URL bar too */
 
     var joyVec = { x:0, y:0 };
     function bindPlayInput(canvas){
