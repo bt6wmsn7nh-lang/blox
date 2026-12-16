@@ -3141,6 +3141,39 @@
         .play-wrap:has(#bhHud90:not([hidden])) .chat-show-btn{ left:calc(4.4rem + var(--s124-l)); }
       }
       /* ================= end V1.24 phone sizing ================= */
+
+      /* ================= V1.25 CONTROLLER ================= */
+      .pad-focus125{ outline:3px solid #f5b301 !important; outline-offset:2px; box-shadow:0 0 0 5px rgba(245,179,1,.35) !important; border-radius:12px; }
+      .pad-glyph125{ display:inline-flex; align-items:center; justify-content:center; min-width:1.45em; height:1.45em; padding:0 .3em; border-radius:999px; background:#23252b; color:#fff; border:1.5px solid rgba(255,255,255,.55); font-size:.82em; font-weight:900; line-height:1; vertical-align:-.28em; }
+      .pad-g0125{ background:#2e7d32; } .pad-g1125{ background:#b3261e; }
+      .pad-g2125{ background:#0b5fa5; } .pad-g3125{ background:#8a6d00; }
+      .pad-sep125{ opacity:.55; margin:0 .45rem; }
+      #padHints125{ position:absolute; left:50%; transform:translateX(-50%); top:calc(3.3rem + var(--s124-t, 0px)); z-index:31; background:rgba(10,16,32,.86); border:1px solid rgba(255,255,255,.28); border-radius:999px; padding:.32rem .8rem; color:#fff; font:600 12.5px/1.5 system-ui,sans-serif; pointer-events:none; white-space:nowrap; max-width:calc(100vw - 1rem); overflow:hidden; text-overflow:ellipsis; }
+      #padHints125[hidden], #padMenuChip125[hidden], #padPauseHints125[hidden]{ display:none; }
+      #padMenuChip125{ position:fixed; left:50%; transform:translateX(-50%); bottom:calc(.6rem + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); z-index:400; background:rgba(10,16,32,.92); border:1px solid rgba(255,255,255,.3); border-radius:999px; padding:.35rem .85rem; color:#fff; font:600 12.5px/1.5 system-ui,sans-serif; pointer-events:none; white-space:nowrap; max-width:calc(100vw - 1rem); overflow:hidden; text-overflow:ellipsis; }
+      #padPauseHints125{ text-align:center; margin:.55rem 0 0; font-size:.85rem; }
+      body.pad-boards-off125 .scoreboard{ display:none !important; }
+      .pad-tester125{ display:flex; gap:1rem; flex-wrap:wrap; align-items:flex-start; margin:.6rem 0 .2rem; }
+      .pad-well125{ position:relative; width:104px; height:104px; flex:0 0 auto; border-radius:50%; border:2px solid var(--line); background:var(--panel-2); }
+      .pad-well125::before, .pad-well125::after{ content:""; position:absolute; background:var(--line); }
+      .pad-well125::before{ left:50%; top:8%; width:1.5px; height:84%; }
+      .pad-well125::after{ top:50%; left:8%; height:1.5px; width:84%; }
+      .pad-dot125{ position:absolute; left:50%; top:50%; width:22px; height:22px; margin:-11px 0 0 -11px; border-radius:50%; background:#0b7fd4; border:2px solid #fff; box-shadow:0 1px 5px rgba(0,0,0,.35); z-index:1; }
+      .pad-well-lab125{ display:block; text-align:center; font-size:.78rem; font-weight:800; margin-top:.3rem; }
+      .pad-btns125{ display:flex; flex-wrap:wrap; gap:.35rem; flex:1 1 220px; align-content:flex-start; }
+      .pad-btn125{ min-width:2.5rem; padding:.42rem .5rem; text-align:center; border-radius:10px; border:1.5px solid var(--line); background:var(--panel-2); color:var(--ink); font-size:.8rem; font-weight:900; }
+      .pad-btn125.on{ background:#f5b301; border-color:#c98f00; color:#231a00; }
+      .pad-slider125{ display:grid; grid-template-columns:1fr auto; gap:.2rem .7rem; align-items:center; margin:.55rem 0; text-align:left; }
+      .pad-slider125 label{ font-weight:800; font-size:.9rem; }
+      .pad-slider125 output{ font-weight:900; font-size:.9rem; min-width:3.2rem; text-align:right; }
+      .pad-slider125 input[type="range"]{ grid-column:1 / -1; width:100%; min-height:32px; accent-color:#0b7fd4; }
+      .pad-map125{ text-align:left; line-height:2; font-size:.88rem; }
+      @media (max-width:560px){
+        #padHints125{ font-size:11px; padding:.26rem .45rem; }
+        #padHints125 .pad-sep125, #padMenuChip125 .pad-sep125{ margin:0 .18rem; }
+        .pad-well125{ width:88px; height:88px; }
+      }
+      /* ================= end V1.25 controller ================= */
     </style>
   </head>
   <body>
@@ -3232,7 +3265,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">V1.24</p> <!-- V1.24 -->
+          <p class="auth-note blox-version" style="margin-top:.6rem">V1.25</p> <!-- V1.25 -->
         </div>
       </div>
     </section>
@@ -4283,7 +4316,7 @@
       <div id="notifyHost70"></div>
     </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">V1.24</span></footer> <!-- V1.24 -->
+      <footer class="site-footer"><span class="blox-version">V1.25</span></footer> <!-- V1.25 -->
     </div>
 
     <!-- .85 W1: maintenance lock overlay — full-viewport, OUTSIDE #appShell (the shell is hidden for editor/play views, so an in-shell overlay would vanish in a game). Big centered panel taking most of the screen. Covers the top bar, side nav and every view; pointer-events on, so it blocks ALL clicks underneath. Shown/hidden by renderStatusBanners(); never shown to the owner or on the auth view. No `hidden` attribute here on purpose: the CSS defaults it to display:none and JS toggles style.display (see E1). -->
@@ -4713,6 +4746,7 @@
         <div class="fx-overlay" id="fxRain" hidden></div>
         <button class="menu-btn" id="btnMenu" type="button" aria-label="Game menu"><span class="logo-mark" aria-hidden="true"></span></button>
         <div id="padChip78" hidden style="position:absolute;top:4.9rem;left:.6rem;z-index:30;background:rgba(10,16,32,.85);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:.3rem .7rem;color:#fff;font:600 12.5px/1.3 system-ui,sans-serif;pointer-events:none">🎮 Controller connected</div>
+        <div id="padHints125" hidden aria-label="Controller controls"></div>
         <div class="hud">
           <div class="gname" id="hudGame">Game</div>
           <div class="gstats">
@@ -5276,6 +5310,7 @@
             <button class="btn btn-green" id="btnContinue" type="button" aria-keyshortcuts="Escape">Continue <span class="pm-key94">Esc</span></button>
             <button class="btn" id="btnRespawn" type="button" aria-keyshortcuts="r">Respawn <span class="pm-key94">R</span></button>
             <button class="btn btn-red" id="btnLeave" type="button" aria-keyshortcuts="l">Leave Game <span class="pm-key94">L</span></button>
+            <p id="padPauseHints125" hidden></p>
           </div>
         </div>
       </div>
@@ -6071,7 +6106,34 @@
         <div class="cr-label">🎮 Controller</div>
         <div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap">
           <button class="btn sm" id="btnPadToggle78" type="button">🎮 Controller: On</button>
-          <span class="prof-note" style="margin:0;text-align:left" id="padStatus78">No controller connected. Plug one in or pair it, then press any button — in games it works alongside keyboard and mouse: left stick / D-pad moves, A jumps, X interacts, Start pauses.</span>
+          <span class="prof-note" style="margin:0;text-align:left" id="padStatus78">No controller connected. Plug in an Xbox, PlayStation or Bluetooth controller (or pair it), then press any button so the browser shows it to Blox. On iPhone/iPad, pair it in Bluetooth settings first.</span>
+        </div>
+        <div id="padTester125">
+          <div class="pad-tester125">
+            <div><div class="pad-well125" aria-hidden="true"><span class="pad-dot125" id="padDotL125"></span></div><span class="pad-well-lab125">Left stick</span></div>
+            <div><div class="pad-well125" aria-hidden="true"><span class="pad-dot125" id="padDotR125"></span></div><span class="pad-well-lab125">Right stick</span></div>
+            <div class="pad-btns125" id="padButtons125" aria-label="Controller buttons"></div>
+          </div>
+          <p class="prof-note" style="text-align:left" id="padRead125">Press any button on your controller and it lights up here.</p>
+          <div class="pad-slider125">
+            <label for="padDeadzone125">Stick deadzone</label><output id="padDeadzoneVal125">25%</output>
+            <input id="padDeadzone125" type="range" min="0.05" max="0.45" step="0.01" value="0.25" />
+          </div>
+          <div class="pad-slider125">
+            <label for="padCamSens125">Camera sensitivity</label><output id="padCamSensVal125">1.0×</output>
+            <input id="padCamSens125" type="range" min="0.3" max="2.5" step="0.05" value="1" />
+          </div>
+          <div class="pad-slider125">
+            <label for="padMoveSens125">Move sensitivity</label><output id="padMoveSensVal125">1.0×</output>
+            <input id="padMoveSens125" type="range" min="0.5" max="1.6" step="0.05" value="1" />
+          </div>
+          <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin:.4rem 0">
+            <button class="btn sm" id="btnPadInvert125" type="button">↕️ Invert camera Y: Off</button>
+            <button class="btn sm" id="btnPadVibration125" type="button">📳 Vibration: On</button>
+            <button class="btn btn-blue sm" id="btnPadRumble125" type="button">📳 Test vibration</button>
+          </div>
+          <p class="prof-note" style="text-align:left">Deadzone is how far a stick moves before it counts — raise it if your camera drifts on its own. These controller settings save on this device; the on/off switch above saves to your profile. Vibration only works where the controller and browser offer it.</p>
+          <p class="pad-map125" id="padMap125"></p>
         </div>
         <div class="cr-label">🖥️ Graphics quality</div>
         <div style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap" id="qualitySeg78">
@@ -6174,7 +6236,7 @@
           </section>
           <section class="set-sec112" id="setPanel-about112" role="tabpanel" aria-labelledby="setNav-about112" data-setpanel112="about" hidden>
             <h4 class="set-sec-title112">ℹ️ About</h4>
-        <p style="text-align:left"><b>Blox</b> <span class="blox-version">V1.24</span> — play games, build your own in Studio, and dress up your avatar.</p>
+        <p style="text-align:left"><b>Blox</b> <span class="blox-version">V1.25</span> — play games, build your own in Studio, and dress up your avatar.</p>
         <p style="text-align:left">Everything on Blox is free: Coins are earned by playing, never bought, and there is nothing to pay for anywhere.</p>
         <div class="cr-label">🔗 Blox links</div>
         <p style="text-align:left">The main Blox link is GitHub Pages; Vercel and Neocities are backups. Your account signs in the same on all of them — guest progress moves with a Save Code (in Data).</p>
@@ -6410,7 +6472,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "V1.24"; /* V1.24: phone sizing for 320/360/390/430 portrait and short landscape (one-row top bar, safe-area tab bar, 44px tap targets, 16px fields so iOS never zooms, no UI text under 11px, two-column small-phone grids, scrollable bottom sheets, Studio canvas on screen with scrolling tool bands, Brookhaven rail/minimap/hotbar and every game HUD clear of the touch controls, compact landscape HUD) plus the Crystal Dragon bundle and its items. Desktop, features, prices, fees, gating, movement and saving unchanged. V1.23: Brookhaven RP overhaul (icon rail, walk-in fire/cafe/cinema/motel + richer interiors, plots with 5 house styles, door lock, secret safe + hidden room, house cam, 6 spawnable vehicles, 33 grouped jobs with uniforms, in-game avatar editor, bio, phone, props hotbar 1-6, pet, animations, BOT townspeople, day/night + clock, minimap; save extended additively) and making stuff extremely easy (big-button Create hub: one-tap game templates, make-like-this item presets, bundle and gamepass wizards, duplicate your own items, materials/auto-fit/undo-redo/checklist in the custom creator, item details with try-on + make like this). Original designs only; fees, prices, 70% and Coin caps unchanged. V1.22: owner backend calls report the real failure (network/CORS, unreadable response with HTTP status, or sign-in-token refresh), show the setup dialog only for NOT_SET_UP, and retry once with a force-refreshed sign-in token on UNAUTHORIZED. V1.21: no two games similar — every one of the 1000 catalog games gets a unique rule set (pressure/win-fail, movement/tool, BOT behaviour, economy, special event, HUD, session length + its named variant actually wired), its own map (29 silhouette families, landmark centerpiece, 200 skies, shuffled shaped zones, unique name/desc; ids unchanged), and its own drawn scene icon (40 subjects x 4 variants, 6 compositions, theme scenery; no emoji, no text, cached by id; 77 hand-drawn icons untouched). Game cards decluttered Roblox-style (square icon, name, byline, one stats line; overflow menu). 1077 total, Discover 40/page. V1.20 part 3: gold shield owner badge everywhere (blue verified unchanged); Custom Creator hair/heads/drawn+uploaded faces/scratch hats+gear, edit/off-sale, free or 5-500 Coins, 70% creator; custom gamepasses (12, p_ ids, icon upload, perk+strength, 70% via sales), About/Servers/Store/Private Servers tabs, in-game Shop; free private invite-only Firebase lobbies with codes, #/join links and owner controls (rules must be published to turn them on). V1.20 part 2: one-click Play everywhere, grouped sidebar + one label set (Shop/Studio/Groups), 5-tab phone bar, 44px coarse targets, top search suggestions, hash routing + real back; homepage featured carousel, quick tiles, daily card up top, daily-sampled genre rows from the 1000 catalog (lazy cards), empty rows hidden; Studio adjustable everything (rotation/tilt/pos/size sliders+numbers, reflectance, behavior + value, text, light, locked), UI font/size/radius/opacity/align/border/uploaded image, world120 sky/fog/time/light/gravity/walk/jump in test+play. V1.20: 1000 new games (40 mechanics x 25 themes, seeded maps/skies/zones, drawn icons, real bonus-rule hooks, HUD kit), Discover/Games paginated 40 per page with search index + collection progress + mechanic/theme filters. V1.19: every game its own map (50 g114 games leave the 13 shared templates behind — distinct zones/props/paths/skies/signage, rebuilt course paths, anchors untouched; 27 older games dressed + zoned), shared HUD kit (objective card + 3-step chain, genre bars, minimap, objective arrow, event banner, combo pill, tycoon shop card, carry slots) + entertainment (random events, powerups, streaks, hidden stars, zone toasts, round modifiers, boss-wave callouts); profile banners (upload, 3:1 crop, saves, own/public/player card, site default) + owner-only Admin Profile banners section (list/remove/block/unblock). Characters stay V1.17 style. V1.17: all 50 V1.14 games get real drawn 200x200 SVG scene icons (the 27 older built-ins already had drawn scenes), so no game icon is an emoji; the missing-scene fallback is drawn too. V1.16: 1,110 new avatar items across every category (unique names, unique shape+color combos, own pattern overlay per item — nothing identical) + 100 new bundles (123 total, 10% off unowned, Equip-all); Shop/Avatar/Bundles paginated exactly 40 per page with top+bottom controls, search/filter/category resets to page 1, only the active tab builds. V1.15 fidelity pass: all 50 V1.14 games audited against their genre look — signature set piece + big signage in the spawn frame, per-game sky/lighting mood, themed BOTs spread off spawn, vehicles/held props (cars, karts, boat, dragon, pet, rod, blasters, swords, gloves), chain/aura/camo-form visuals, HUD overlap + stale-DOM + hotbar fixes. V1.14: login page background is a wall of square game icons (all 77 built-ins, slow pan, dim/blur shade); 50 new built-in games (27 -> 77) on one shared g114 engine, each with its own layout/objective/twist, square gradient+glyph icon, HOWTO78 + categories; thumbSVG default-cottage bug fixed (adopt-me/school-hangout/color-cascade art reachable again); Discover/Games render caps with show-more. V1.13 2FA turn-off unchanged */ /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
+    window.BLOX_VERSION = "V1.25"; /* V1.25: controller compatible — full Gamepad API (Xbox / PlayStation / generic, standard mapping, Bluetooth + USB): spatial focus navigation with a visible ring in menus, Studio and panels (stick/D-pad, A select, B back, bumpers switch tabs, triggers/right stick scroll), games on the exact keyboard paths (analog left stick into the joyVec seam, right-stick camera in the shared pitch band, A jump, X interact, Y menu/emotes, LB/RB hotbar, LT aim/block, RT action/attack, L3 sprint, R3 reset camera, View map/scores, Menu pause; D-pad answers 1-4 in trivia; cars RT/LT + stick steering), PlayStation shape / Xbox letter prompts, Settings controller tester with deadzone + camera/move sensitivity + invert Y + vibration (device-saved, guest-safe). Movement math, prices, fees, Coin caps, gating, phone sizing and saving unchanged. V1.24: phone sizing for 320/360/390/430 portrait and short landscape (one-row top bar, safe-area tab bar, 44px tap targets, 16px fields so iOS never zooms, no UI text under 11px, two-column small-phone grids, scrollable bottom sheets, Studio canvas on screen with scrolling tool bands, Brookhaven rail/minimap/hotbar and every game HUD clear of the touch controls, compact landscape HUD) plus the Crystal Dragon bundle and its items. Desktop, features, prices, fees, gating, movement and saving unchanged. V1.23: Brookhaven RP overhaul (icon rail, walk-in fire/cafe/cinema/motel + richer interiors, plots with 5 house styles, door lock, secret safe + hidden room, house cam, 6 spawnable vehicles, 33 grouped jobs with uniforms, in-game avatar editor, bio, phone, props hotbar 1-6, pet, animations, BOT townspeople, day/night + clock, minimap; save extended additively) and making stuff extremely easy (big-button Create hub: one-tap game templates, make-like-this item presets, bundle and gamepass wizards, duplicate your own items, materials/auto-fit/undo-redo/checklist in the custom creator, item details with try-on + make like this). Original designs only; fees, prices, 70% and Coin caps unchanged. V1.22: owner backend calls report the real failure (network/CORS, unreadable response with HTTP status, or sign-in-token refresh), show the setup dialog only for NOT_SET_UP, and retry once with a force-refreshed sign-in token on UNAUTHORIZED. V1.21: no two games similar — every one of the 1000 catalog games gets a unique rule set (pressure/win-fail, movement/tool, BOT behaviour, economy, special event, HUD, session length + its named variant actually wired), its own map (29 silhouette families, landmark centerpiece, 200 skies, shuffled shaped zones, unique name/desc; ids unchanged), and its own drawn scene icon (40 subjects x 4 variants, 6 compositions, theme scenery; no emoji, no text, cached by id; 77 hand-drawn icons untouched). Game cards decluttered Roblox-style (square icon, name, byline, one stats line; overflow menu). 1077 total, Discover 40/page. V1.20 part 3: gold shield owner badge everywhere (blue verified unchanged); Custom Creator hair/heads/drawn+uploaded faces/scratch hats+gear, edit/off-sale, free or 5-500 Coins, 70% creator; custom gamepasses (12, p_ ids, icon upload, perk+strength, 70% via sales), About/Servers/Store/Private Servers tabs, in-game Shop; free private invite-only Firebase lobbies with codes, #/join links and owner controls (rules must be published to turn them on). V1.20 part 2: one-click Play everywhere, grouped sidebar + one label set (Shop/Studio/Groups), 5-tab phone bar, 44px coarse targets, top search suggestions, hash routing + real back; homepage featured carousel, quick tiles, daily card up top, daily-sampled genre rows from the 1000 catalog (lazy cards), empty rows hidden; Studio adjustable everything (rotation/tilt/pos/size sliders+numbers, reflectance, behavior + value, text, light, locked), UI font/size/radius/opacity/align/border/uploaded image, world120 sky/fog/time/light/gravity/walk/jump in test+play. V1.20: 1000 new games (40 mechanics x 25 themes, seeded maps/skies/zones, drawn icons, real bonus-rule hooks, HUD kit), Discover/Games paginated 40 per page with search index + collection progress + mechanic/theme filters. V1.19: every game its own map (50 g114 games leave the 13 shared templates behind — distinct zones/props/paths/skies/signage, rebuilt course paths, anchors untouched; 27 older games dressed + zoned), shared HUD kit (objective card + 3-step chain, genre bars, minimap, objective arrow, event banner, combo pill, tycoon shop card, carry slots) + entertainment (random events, powerups, streaks, hidden stars, zone toasts, round modifiers, boss-wave callouts); profile banners (upload, 3:1 crop, saves, own/public/player card, site default) + owner-only Admin Profile banners section (list/remove/block/unblock). Characters stay V1.17 style. V1.17: all 50 V1.14 games get real drawn 200x200 SVG scene icons (the 27 older built-ins already had drawn scenes), so no game icon is an emoji; the missing-scene fallback is drawn too. V1.16: 1,110 new avatar items across every category (unique names, unique shape+color combos, own pattern overlay per item — nothing identical) + 100 new bundles (123 total, 10% off unowned, Equip-all); Shop/Avatar/Bundles paginated exactly 40 per page with top+bottom controls, search/filter/category resets to page 1, only the active tab builds. V1.15 fidelity pass: all 50 V1.14 games audited against their genre look — signature set piece + big signage in the spawn frame, per-game sky/lighting mood, themed BOTs spread off spawn, vehicles/held props (cars, karts, boat, dragon, pet, rod, blasters, swords, gloves), chain/aura/camo-form visuals, HUD overlap + stale-DOM + hotbar fixes. V1.14: login page background is a wall of square game icons (all 77 built-ins, slow pan, dim/blur shade); 50 new built-in games (27 -> 77) on one shared g114 engine, each with its own layout/objective/twist, square gradient+glyph icon, HOWTO78 + categories; thumbSVG default-cottage bug fixed (adopt-me/school-hangout/color-cascade art reachable again); Discover/Games render caps with show-more. V1.13 2FA turn-off unchanged */ /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
        .49 Dad fixes (from the .47 live play-test): the staircase is unmissable now (red-carpet steps, handrail, runner rug, glowing newel, floating STAIRS sign), the laundry doorway is widened to 2.8 with the washer + dryer facing it, and the camera raises over furniture / fades occluders / only hides the avatar inside-the-head close instead of filling the screen with wall.
        .49 99 Nights fixes: bot rescues are paced (player finds a site first, or one bot rescue per day from day 2), rescued children's tags say HOME SAFE, holding E by a pine chops it down (with the chop prompt + progress), chop power respects axe/class again, owls are repelled by firelight, and the 99 Nights byline reads BLOX on the card and the detail page alike.
        .49 Blade Ball fixes (from the .48 live play-test): the block window is widened and a block pressed while the ball closes in stays live until it arrives (deflect verified end-to-end), the Block READY pill is a real clickable button on desktop, a player elimination no longer ends the round — in Solo Practice the round ends there and the eliminated player returns to the lobby instead of auto-starting the next round; the winner is named in chat + banner with +10 Coins to the winning player/team.
@@ -32326,111 +32388,716 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
         b.classList.toggle("btn-green", b.getAttribute("data-q78") === cur);
       });
     }
-    /* ---- Controller support (design §2): Gamepad API polled once per
-       frame from playLoop. Left stick feeds the SAME joyVec seam as the
-       touch joystick; right stick looks at the arrow-key rates inside the
-       shared [-0.2, 0.6] pitch band; buttons are edge-triggered onto the
-       exact keyboard paths. Keyboard + mouse are never touched except
-       A holding keys["Space"] exactly like the spacebar does. The pad
-       gets no driving code of its own — but the stick writes joyVec,
-       and the HUSH car controller already reads joyVec (the touch
-       stick steers cars the same way), so the stick steers a car too;
-       the Settings note says exactly that, nothing more. ---- */
+    /* ================= V1.25 CONTROLLER COMPATIBLE =================
+       Full Gamepad API support on top of the .78 in-game seam: Xbox,
+       PlayStation and generic pads, standard mapping (buttons 0-16,
+       axes 0-3), Bluetooth or USB, anywhere the browser exposes
+       navigator.getGamepads (PC, phone, launcher webview). One poll
+       per frame: playLoop owns it while a game runs (pollGamepad78,
+       before movement reads the inputs), a rAF loop owns it in menus,
+       Studio and Settings. Buttons are edge-detected once per poll;
+       sticks use a radial deadzone.
+
+       Games keep the exact keyboard paths — the pad synthesizes the
+       same keydown/keyup events the keyboard sends (E, F, digits,
+       Space, Shift), feeds the left stick into the SAME joyVec seam
+       as the touch joystick, and looks with the right stick inside
+       the shared [-0.2, 0.6] pitch band. Movement math (mx/mz) is
+       untouched; no camera-distance clamp is added. .91 spin fix
+       kept: sticks only count on a standard-mapping pad, because
+       nonstandard axes (wheels, throttles, adapters) can rest at -1
+       and spin the camera hands-off. Buttons work on any pad.
+
+       Menus get spatial focus navigation over the visible interactive
+       elements (modal first, then the page), a visible focus ring,
+       A select, B back, bumpers switch tabs, triggers / right stick
+       scroll. Keyboard, mouse and touch are never blocked: the pad
+       only acts while one is connected and switched on, and text
+       fields keep typing (A focuses, B leaves the field). */
     var GP78 = { connected: false, id: "", prev: [], aHeld: false, stickLive: false, f: 0, s: 0 };
+    var PAD125 = {
+      gp: null, kind: "generic", mapping: "", held: {}, slot: 0,
+      navDir: "", navNext: 0, rtNext: 0, fireOwned: false, winWas: false,
+      lastMenuT: 0, testerBuilt: false, settingsWired: false,
+      prefs: { deadzone: 0.25, camSens: 1, moveSens: 1, invertY: false, vibration: true }
+    };
+    function padPrefsLoad125(){
+      try {
+        var raw = localStorage.getItem("bloxPad125");
+        if (!raw) return;
+        var p = JSON.parse(raw);
+        if (!p || typeof p !== "object") return;
+        var num = function(v, lo, hi, d){ v = +v; return (isFinite(v) && v >= lo && v <= hi) ? v : d; };
+        PAD125.prefs.deadzone = num(p.deadzone, 0.05, 0.45, 0.25);
+        PAD125.prefs.camSens = num(p.camSens, 0.3, 2.5, 1);
+        PAD125.prefs.moveSens = num(p.moveSens, 0.5, 1.6, 1);
+        PAD125.prefs.invertY = p.invertY === true;
+        PAD125.prefs.vibration = p.vibration !== false;
+      } catch(e){}
+    }
+    function padPrefsSave125(){
+      try { localStorage.setItem("bloxPad125", JSON.stringify(PAD125.prefs)); } catch(e){}
+    }
+    padPrefsLoad125(); /* device setting, guest-safe — like the guest theme; the on/off toggle itself still saves to the profile (.78) */
     function gamepadOn78(){ return !S.user || S.user.gamepadOn78 !== false; }
+    function padKind125(id){
+      id = String(id || "");
+      if (/DualSense|DualShock|PlayStation|054c|Sony/i.test(id)) return "ps";
+      if (/Xbox|XInput|045e|Microsoft/i.test(id)) return "xbox";
+      return "generic";
+    }
+    /* Face-button names per pad family — PlayStation shapes, Xbox /
+       generic letters. Everything on screen reads from here. */
+    function padGlyph125(n){
+      var ps = PAD125.kind === "ps";
+      var names = ps
+        ? ["✕", "○", "□", "△", "L1", "R1", "L2", "R2", "Create", "Options", "L3", "R3", "D↑", "D↓", "D←", "D→", "PS"]
+        : ["A", "B", "X", "Y", "LB", "RB", "LT", "RT", "View", "Menu", "L3", "R3", "D↑", "D↓", "D←", "D→", "Home"];
+      return names[n] || ("B" + n);
+    }
+    function padChipHTML125(n, label){
+      return '<span class="pad-glyph125 pad-g' + n + '125">' + esc(padGlyph125(n)) + "</span> " + esc(label);
+    }
+    function padApi125(){
+      try { return !!(typeof navigator !== "undefined" && navigator.getGamepads); } catch(e){ return false; }
+    }
+    function padHintsHTML125(){
+      return [padChipHTML125(2, "Interact"), padChipHTML125(0, "Jump"),
+              padChipHTML125(7, "Action"), padChipHTML125(3, "Menu"),
+              padChipHTML125(9, "Pause")].join('<span class="pad-sep125">·</span>');
+    }
     function syncPad78(){
+      if (typeof PAD125 === "undefined" || !PAD125) return; /* applyLang78's boot call runs before this block is assigned (.79 W0 B3) — padWireSettings125 syncs again once it exists */
+      var on = !!(GP78 && GP78.connected && gamepadOn78());
       var chip = $("padChip78");
-      if (chip) chip.hidden = !(P && GP78 && GP78.connected && gamepadOn78()); /* .79 W0 B3 fix: GP78 is assigned later in the file than applyLang78's boot call — guard so the pre-assignment call cannot throw. */
+      if (chip){
+        chip.hidden = !(P && on); /* .79 W0 B3: GP78 is assigned later than applyLang78's boot call — the guard keeps that call from throwing */
+        if (on) chip.textContent = "🎮 " + (PAD125.kind === "ps" ? "PlayStation" : PAD125.kind === "xbox" ? "Xbox" : "Controller") + " connected";
+      }
+      var hints = $("padHints125");
+      if (hints){ hints.hidden = !(P && on); if (on) hints.innerHTML = padHintsHTML125(); }
+      var pm = $("padPauseHints125");
+      if (pm){
+        pm.hidden = !on;
+        if (on) pm.innerHTML = [padChipHTML125(0, "Select"), padChipHTML125(1, "Back"),
+          padChipHTML125(9, "Resume")].join('<span class="pad-sep125">·</span>');
+      }
+      var menuChip = $("padMenuChip125");
+      if (menuChip){
+        menuChip.hidden = !(!P && on);
+        if (on) menuChip.innerHTML = "🎮 " + [padChipHTML125(0, "Select"), padChipHTML125(1, "Back"),
+          padChipHTML125(4, ""), padChipHTML125(5, "Tabs")].join('<span class="pad-sep125">·</span>');
+      }
+      document.body.classList.toggle("pad-on125", on);
       var b = $("btnPadToggle78");
       if (b) b.textContent = gamepadOn78() ? (LANG78 === "es" ? "🎮 Mando: Sí" : "🎮 Controller: On") : (LANG78 === "es" ? "🎮 Mando: No" : "🎮 Controller: Off");
       var st = $("padStatus78");
-      if (st) st.textContent = (GP78 && GP78.connected)
-        ? ("Connected: " + (GP78.id || "gamepad") + ". Left stick / D-pad moves, A jumps, X interacts, Y uses gear/attacks, Start pauses — keyboard and mouse keep working too. The left stick feeds the same input as the touch joystick, so it also steers a HUSH car while you drive, just like the touch stick does.")
-        : "No controller connected. Plug one in or pair it, then press any button — in games it works alongside keyboard and mouse: left stick / D-pad moves, A jumps, X interacts, Start pauses.";
+      if (st){
+        if (!padApi125()) st.textContent = "This browser doesn't support controllers (no Gamepad API here). Blox still works with keyboard, mouse and touch — try Chrome, Edge or Safari with a paired controller.";
+        else if (GP78 && GP78.connected) st.textContent = "Connected: " + (GP78.id || "gamepad") +
+          (PAD125.mapping && PAD125.mapping !== "standard" ? ". This pad doesn't report the standard layout, so its buttons work but the sticks are ignored (some wheels and adapters rest off-center and would spin your camera)." :
+          ". Menus: stick / D-pad moves the ring, " + padGlyph125(0) + " selects, " + padGlyph125(1) + " goes back, " + padGlyph125(4) + "/" + padGlyph125(5) + " switch tabs. Games: left stick moves, right stick looks, " + padGlyph125(0) + " jumps, " + padGlyph125(2) + " interacts, " + padGlyph125(7) + " is the action button, " + padGlyph125(9) + " pauses. Keyboard, mouse and touch keep working too.");
+        else st.textContent = "No controller connected. Plug in an Xbox, PlayStation or Bluetooth controller (or pair it), then press any button so the browser shows it to Blox. On iPhone/iPad, pair it in Bluetooth settings first.";
+      }
+      padTesterLabels125();
+    }
+    function padVibrate125(ms, strong, weak){
+      if (!PAD125.prefs.vibration || !PAD125.gp) return false;
+      try {
+        var a = PAD125.gp.vibrationActuator;
+        if (!a || typeof a.playEffect !== "function") return false;
+        var r = a.playEffect("dual-rumble", { duration: ms || 120, strongMagnitude: strong == null ? 0.6 : strong, weakMagnitude: weak == null ? 0.4 : weak });
+        if (r && typeof r.catch === "function") r.catch(function(){});
+        return true;
+      } catch(e){ return false; }
+    }
+    function padReleaseAll125(){
+      Object.keys(PAD125.held).forEach(function(code){ if (PAD125.held[code]) padKey125(code, "keyup"); });
+      PAD125.held = {};
+      GP78.aHeld = false; GP78.f = 0; GP78.s = 0;
+      if (GP78.stickLive && typeof joyVec !== "undefined"){ joyVec.x = 0; joyVec.y = 0; GP78.stickLive = false; }
+      if (PAD125.fireOwned && P){
+        if (P.arena) P.arena.firing = false;
+        if (P.mm) P.mm.firing = false;
+        if (P.rivals) P.rivals.firing = false;
+        if (P.hush71) P.hush71.firing = false;
+      }
+      PAD125.fireOwned = false; /* navDir survives: UI mode releases keys every frame and the repeat timer must keep its place */
+    }
+    function padSetConnected125(gp, announce){
+      GP78.connected = true; GP78.id = (gp && gp.id) || "";
+      PAD125.gp = gp; PAD125.kind = padKind125(GP78.id); PAD125.mapping = (gp && gp.mapping) || "";
+      syncPad78();
+      if (announce){
+        toast("🎮 Controller connected" + (GP78.id ? ": " + GP78.id : "") + ".");
+        padVibrate125(140, 0.5, 0.3);
+      }
+    }
+    function padSetDisconnected125(announce){
+      var was = GP78.connected;
+      GP78.connected = false; GP78.id = ""; GP78.prev = [];
+      PAD125.gp = null; PAD125.kind = "generic"; PAD125.mapping = "";
+      padReleaseAll125();
+      document.querySelectorAll(".pad-focus125").forEach(function(el){ el.classList.remove("pad-focus125"); });
+      syncPad78(); padTesterDraw125(null);
+      if (announce && was) toast("🎮 Controller disconnected.");
     }
     window.addEventListener("gamepadconnected", function(e){
-      GP78.connected = true; GP78.id = (e && e.gamepad && e.gamepad.id) || "";
-      syncPad78();
-      toast("🎮 Controller connected" + (GP78.id ? ": " + GP78.id : "") + ".");
+      if (e && e.gamepad) padSetConnected125(e.gamepad, true);
     });
     window.addEventListener("gamepaddisconnected", function(){
-      GP78.connected = false; GP78.id = ""; GP78.prev = [];
-      if (GP78.aHeld){ keys["Space"] = false; GP78.aHeld = false; }
-      if (GP78.stickLive){ joyVec.x = 0; joyVec.y = 0; GP78.stickLive = false; }
-      syncPad78();
+      /* another pad may still be plugged in — the next poll picks it up */
+      var gp = padRead125();
+      if (gp) padSetConnected125(gp, false); else padSetDisconnected125(true);
     });
+    function padRead125(){
+      var pads = null;
+      try { pads = padApi125() ? navigator.getGamepads() : null; } catch(e){}
+      if (pads) for (var i = 0; i < pads.length; i++){ if (pads[i] && pads[i].connected) return pads[i]; }
+      return null;
+    }
+    /* One snapshot per poll: buttons, edges, trigger values, raw axes.
+       Returns null when there is nothing to do (no pad, or switched off). */
+    function padSnapshot125(){
+      var gp = padRead125();
+      if (!gp){
+        if (GP78.connected) padSetDisconnected125(false);
+        return null;
+      }
+      if (!GP78.connected || GP78.id !== (gp.id || "")) padSetConnected125(gp, false);
+      PAD125.gp = gp;
+      padTesterDraw125(gp);
+      if (!gamepadOn78()){ GP78.prev = []; padReleaseAll125(); return null; } /* .91 spin fix: turning the pad off must not leave a live stick or held key behind */
+      var down = [], edge = [], val = [];
+      for (var n = 0; n < 17; n++){
+        var b = gp.buttons && gp.buttons[n];
+        val[n] = b ? (+b.value || 0) : 0;
+        down[n] = !!(b && (b.pressed || val[n] > 0.5));
+        edge[n] = down[n] && !GP78.prev[n];
+        GP78.prev[n] = down[n];
+      }
+      var ax = [0, 0, 0, 0];
+      if (gp.mapping === "standard" && gp.axes)
+        for (var i = 0; i < 4; i++) ax[i] = +gp.axes[i] || 0;
+      return { gp: gp, down: down, edge: edge, val: val, ax: ax, standard: gp.mapping === "standard" };
+    }
+    /* Radial deadzone, rescaled so the first movement past the zone is
+       gentle and full deflection is still full. */
+    function padStick125(x, y){
+      var dz = PAD125.prefs.deadzone, mag = Math.hypot(x, y);
+      if (!(mag > dz)) return { x: 0, y: 0, mag: 0 };
+      var m = Math.min(1, (mag - dz) / (1 - dz));
+      return { x: x / mag * m, y: y / mag * m, mag: m };
+    }
+    /* The pad speaks keyboard: the same keydown/keyup the real keys send,
+       so every game branch (E latches, F action, digits, Space, Shift)
+       runs its own code — nothing is duplicated here. */
+    function padKey125(code, type){
+      try {
+        document.dispatchEvent(new window.KeyboardEvent(type || "keydown", { code: code, key: code, bubbles: true, cancelable: true }));
+      } catch(e){ if (typeof keys !== "undefined") keys[code] = type !== "keyup"; }
+    }
+    function padTap125(code){ padKey125(code, "keydown"); padKey125(code, "keyup"); }
+    function padHold125(code, on){
+      on = !!on;
+      if (!!PAD125.held[code] === on) return;
+      PAD125.held[code] = on;
+      padKey125(code, on ? "keydown" : "keyup");
+    }
+
+    /* ---------- spatial focus navigation (menus, panels, Studio) ---------- */
+    function padVisible125(el){
+      if (!el || el.disabled || el.hidden) return false;
+      var r = el.getBoundingClientRect();
+      if (!(r.width > 2 && r.height > 2)) return false;
+      if (typeof el.checkVisibility === "function"){
+        try { if (!el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) return false; } catch(e){}
+      }
+      var st = window.getComputedStyle(el);
+      return st.display !== "none" && st.visibility !== "hidden";
+    }
+    var PAD_FOCUS_SEL125 = 'a[href], button, input:not([type="hidden"]), select, textarea, [tabindex]:not([tabindex="-1"]), [role="button"]';
+    function padFocusables125(root){
+      var seen = [], out = [];
+      (root || document).querySelectorAll(PAD_FOCUS_SEL125).forEach(function(el){
+        if (seen.indexOf(el) >= 0 || !padVisible125(el)) return;
+        if (el.id === "padMenuChip125" || el.id === "padHints125") return;
+        seen.push(el); out.push(el);
+      });
+      return out;
+    }
+    function padFocusEl125(el){
+      if (!el) return false;
+      document.querySelectorAll(".pad-focus125").forEach(function(x){ if (x !== el) x.classList.remove("pad-focus125"); });
+      el.classList.add("pad-focus125");
+      try { el.focus({ preventScroll: true }); } catch(e){ try { el.focus(); } catch(e2){} }
+      try { el.scrollIntoView({ block: "nearest", inline: "nearest" }); } catch(e){}
+      return true;
+    }
+    function padCurrent125(root, list){
+      var cur = document.querySelector(".pad-focus125");
+      if (cur && list.indexOf(cur) >= 0) return cur;
+      var act = document.activeElement;
+      if (act && list.indexOf(act) >= 0) return act;
+      return null;
+    }
+    function padMoveFocus125(dir, root){
+      var list = padFocusables125(root);
+      if (!list.length) return false;
+      var cur = padCurrent125(root, list);
+      if (!cur){
+        /* first press: the top-most, then left-most thing on screen */
+        var inView = list.filter(function(el){ var r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight && r.right > 0 && r.left < window.innerWidth; });
+        var pool = inView.length ? inView : list;
+        pool.sort(function(a, b){ var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); return (ra.top - rb.top) || (ra.left - rb.left); });
+        return padFocusEl125(pool[0]);
+      }
+      /* a focused slider eats left/right, like a console settings screen */
+      if (cur.tagName === "INPUT" && cur.type === "range" && (dir === "left" || dir === "right")){
+        var step = parseFloat(cur.step) || 1, lo = parseFloat(cur.min), hi = parseFloat(cur.max);
+        var v = (parseFloat(cur.value) || 0) + (dir === "right" ? step : -step);
+        if (isFinite(lo)) v = Math.max(lo, v);
+        if (isFinite(hi)) v = Math.min(hi, v);
+        cur.value = String(Math.round(v * 1000) / 1000);
+        cur.dispatchEvent(new Event("input", { bubbles: true }));
+        cur.dispatchEvent(new Event("change", { bubbles: true }));
+        return true;
+      }
+      var r0 = cur.getBoundingClientRect();
+      var cx = r0.left + r0.width / 2, cy = r0.top + r0.height / 2;
+      var best = null, bestScore = Infinity;
+      list.forEach(function(el){
+        if (el === cur) return;
+        var r = el.getBoundingClientRect();
+        var dx = (r.left + r.width / 2) - cx, dy = (r.top + r.height / 2) - cy;
+        var primary, cross;
+        if (dir === "right"){ primary = dx; cross = Math.abs(dy); }
+        else if (dir === "left"){ primary = -dx; cross = Math.abs(dy); }
+        else if (dir === "down"){ primary = dy; cross = Math.abs(dx); }
+        else { primary = -dy; cross = Math.abs(dx); }
+        if (primary <= 6) return;
+        /* mostly the way you pressed, a little for staying in line —
+           elements far off to the side lose to the one in your row */
+        var score = primary + cross * 2.2 + (cross > primary * 1.6 ? 400 : 0);
+        if (score < bestScore){ bestScore = score; best = el; }
+      });
+      return best ? padFocusEl125(best) : false;
+    }
+    /* Stick / D-pad direction with console-style repeat: one step, a
+       pause, then steady steps while held. */
+    function padNavTick125(snap, root){
+      var dir = "";
+      if (snap.down[12]) dir = "up"; else if (snap.down[13]) dir = "down";
+      else if (snap.down[14]) dir = "left"; else if (snap.down[15]) dir = "right";
+      if (!dir){
+        var x = snap.ax[0], y = snap.ax[1];
+        if (Math.hypot(x, y) > 0.55) dir = Math.abs(x) > Math.abs(y) ? (x > 0 ? "right" : "left") : (y > 0 ? "down" : "up");
+      }
+      var now = Date.now();
+      if (!dir){ PAD125.navDir = ""; return; }
+      if (dir !== PAD125.navDir){
+        PAD125.navDir = dir; PAD125.navNext = now + 380;
+        padMoveFocus125(dir, root);
+      } else if (now >= PAD125.navNext){
+        PAD125.navNext = now + 150;
+        padMoveFocus125(dir, root);
+      }
+    }
+    function padActivate125(root){
+      var list = padFocusables125(root);
+      var cur = padCurrent125(root, list);
+      if (!cur){ if (list.length) padMoveFocus125("down", root); return; }
+      if (cur.tagName === "TEXTAREA" || (cur.tagName === "INPUT" && /^(text|search|email|password|number|tel|url|)$/.test(cur.type || ""))){
+        cur.focus(); /* typing stays on the real keyboard — the pad never traps it */
+        return;
+      }
+      if (cur.tagName === "SELECT"){
+        cur.focus();
+        var opts = cur.options.length;
+        if (opts > 1){
+          cur.selectedIndex = (cur.selectedIndex + 1) % opts;
+          cur.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+        return;
+      }
+      if (cur.tagName === "INPUT" && cur.type === "range") return; /* left / right already moves it */
+      cur.click();
+    }
+    function padScrollBox125(root){
+      var cur = document.querySelector(".pad-focus125") || document.activeElement;
+      var el = cur && cur.parentElement;
+      while (el && el !== document.body){
+        if (el.clientHeight > 120 && el.scrollHeight > el.clientHeight + 40){ /* a tab strip scrolls sideways, not the page */
+          var oy = window.getComputedStyle(el).overflowY;
+          if (oy === "auto" || oy === "scroll") return el;
+        }
+        el = el.parentElement;
+      }
+      if (root && root !== document){
+        var best = null;
+        root.querySelectorAll("*").forEach(function(x){
+          if (x.scrollHeight > x.clientHeight + 40 && x.clientHeight > 120){
+            var oy2 = window.getComputedStyle(x).overflowY;
+            if ((oy2 === "auto" || oy2 === "scroll") && (!best || x.clientHeight > best.clientHeight)) best = x;
+          }
+        });
+        if (best) return best;
+      }
+      return document.scrollingElement || document.documentElement;
+    }
+    function padScrollTick125(snap, root, dt){
+      var ry = padStick125(snap.ax[2], snap.ax[3]).y;
+      var amt = ry * 900 + (snap.val[7] - snap.val[6]) * 1100; /* right stick, or RT down / LT up */
+      if (!amt) return;
+      var box = padScrollBox125(root);
+      if (!box) return;
+      /* html is scroll-behavior:smooth — a plain scrollTop write every
+         frame restarts that animation and the page never moves */
+      var top = box.scrollTop + amt * Math.min(dt || 0.016, 0.05);
+      try { box.scrollTo({ top: top, behavior: "instant" }); } catch(e){ box.scrollTop = top; }
+    }
+    /* Bumpers: the visible tab strip in scope, else the Brookhaven rail,
+       else the main sidebar / tab bar. */
+    function padSwitchTabs125(dirSign, root){
+      var scope = root && root !== document ? root : document;
+      var groups = [];
+      scope.querySelectorAll('[role="tablist"], .tabs, .bh-rail123').forEach(function(g){
+        var btns = Array.prototype.slice.call(g.querySelectorAll("button")).filter(padVisible125);
+        if (btns.length > 1) groups.push(btns);
+      });
+      var btns = null;
+      for (var i = 0; i < groups.length; i++){
+        if (groups[i].some(function(b){ return b.classList.contains("active") || b.getAttribute("aria-selected") === "true"; })){ btns = groups[i]; break; }
+      }
+      if (!btns) btns = groups[0] || null;
+      if (!btns && scope === document){
+        var nav = Array.prototype.slice.call(document.querySelectorAll("[data-nav62]")).filter(padVisible125);
+        if (nav.length > 1) btns = nav;
+      }
+      if (!btns || !btns.length) return false;
+      var at = -1;
+      btns.forEach(function(b, i){ if (b.classList.contains("active") || b.getAttribute("aria-selected") === "true") at = i; });
+      if (at < 0){
+        var cur = document.querySelector(".pad-focus125");
+        at = cur ? btns.indexOf(cur) : 0;
+        if (at < 0) at = 0;
+      }
+      var next = btns[(at + dirSign + btns.length) % btns.length];
+      next.click();
+      padFocusEl125(next);
+      return true;
+    }
+    function padOpenModal125(){
+      var found = null;
+      document.querySelectorAll(".bot-modal, [role=\"dialog\"]").forEach(function(m){
+        if (!m.hidden && padVisible125(m)) found = m; /* last in the DOM wins — the one on top */
+      });
+      return found;
+    }
+    function padCloseModal125(modal){
+      var close = modal.querySelector(".bot-close, [aria-label^=\"Close\"], [id$=\"Close\"], [id$=\"Cancel\"]");
+      if (close && padVisible125(close)){ close.click(); return; }
+      modal.hidden = true;
+    }
+    function padTyping125(){
+      var el = document.activeElement;
+      return !!(el && typeof typingInField === "function" && typingInField(el) &&
+        !(el.tagName === "INPUT" && /^(range|checkbox|radio|button|file|color)$/.test(el.type || "")));
+    }
+    /* Shared UI controls for menus and in-game panels. back() is what B
+       means in this scope. */
+    function padUITick125(snap, root, dt, back){
+      if (padTyping125()){
+        if (snap.edge[1] && document.activeElement) document.activeElement.blur();
+        PAD125.navDir = "";
+        return;
+      }
+      padNavTick125(snap, root);
+      padScrollTick125(snap, root, dt);
+      if (snap.edge[0]) padActivate125(root);
+      if (snap.edge[1] && back) back();
+      if (snap.edge[4]) padSwitchTabs125(-1, root);
+      if (snap.edge[5]) padSwitchTabs125(1, root);
+    }
+    function padMenuTick125(dt){
+      var snap = padSnapshot125();
+      if (!snap) return;
+      var modal = padOpenModal125();
+      padUITick125(snap, modal || document, dt, function(){
+        if (modal) padCloseModal125(modal);
+        else if (window.history && history.length > 1) history.back();
+      });
+      if (snap.edge[9] && !modal && typeof openSettings === "function") openSettings();
+      if (snap.edge[8]){ var s = document.querySelector('input[type="search"]'); if (s && padVisible125(s)) padFocusEl125(s); }
+    }
+    (function padMenuLoop125(now){
+      requestAnimationFrame(padMenuLoop125);
+      var t = now || 0, dt = PAD125.lastMenuT ? Math.min(0.05, (t - PAD125.lastMenuT) / 1000) : 0.016;
+      PAD125.lastMenuT = t;
+      if (P && !P.over) return; /* playLoop polls while a game runs — never both, or edges would be eaten twice */
+      try { padMenuTick125(dt); } catch(e){}
+    })(0);
+
+    /* ---------- games ---------- */
+    function padGameUI125(){
+      if (P.paused) return { root: $("pauseMenu"), kind: "pause" };
+      if (typeof SHOP120_OPEN !== "undefined" && SHOP120_OPEN) return { root: $("playShop120"), kind: "shop" };
+      var bh = $("bhPanel90");
+      if (P.brookhaven && bh && !bh.hidden) return { root: $("bhHud90"), kind: "brookhaven" }; /* rail + panel together, so the rail is reachable */
+      var wheel = $("emoteWheel");
+      if (wheel && !wheel.hidden) return { root: wheel, kind: "emote" };
+      var win = $("winBanner");
+      if (win && !win.hidden) return { root: win, kind: "win" };
+      return null;
+    }
+    function padCloseGameUI125(ui){
+      if (!ui) return;
+      if (ui.kind === "pause") togglePause(false);
+      else if (ui.kind === "shop" && typeof closePlayShop120 === "function") closePlayShop120();
+      else if (ui.kind === "brookhaven"){
+        if (typeof BH !== "undefined" && BH) BH.panelOpen = false;
+        var pan = $("bhPanel90"); if (pan) pan.hidden = true;
+      }
+      else if (ui.kind === "emote" && typeof closeEmoteWheel32 === "function") closeEmoteWheel32();
+      else if (ui.kind === "win"){ var c = $("btnWinContinue"); if (c) c.click(); }
+    }
+    function padDriving125(){
+      if (P.studioDriving) return "car"; /* Studio cars + Brookhaven vehicles */
+      if (P.hush71 && P.hush71.driving) return "car";
+      if (P.pizza && typeof PZ !== "undefined" && PZ && PZ.driving) return "walk";
+      if (P.bloxburg && typeof BB !== "undefined" && BB && BB.driving) return "walk";
+      return "";
+    }
+    function padHotbar125(dirSign){
+      if (P.g114 || P.quiz){ zoomStep76(dirSign); return; } /* digits answer questions there — bumpers zoom instead of answering for you */
+      var slots = P.brookhaven ? 6 : P.ragdoll ? 5 : P.hush71 ? 3
+        : Math.max(1, Math.min(4, ((S.user && S.user.hotbar48) || []).length || 4));
+      PAD125.slot = ((PAD125.slot + dirSign) % slots + slots) % slots;
+      padTap125("Digit" + (PAD125.slot + 1));
+    }
+    function padAction125(snap){
+      var rt = snap.val[7] > 0.25 || snap.down[7];
+      var shooter = P.arena || P.mm || P.rivals || P.hush71;
+      if (shooter){
+        if (rt){
+          PAD125.fireOwned = true;
+          if (P.arena){ P.arena.firing = true; if (P.arena.cool <= 0) tryShoot(); }
+          if (P.mm){ P.mm.firing = true; mmAttack(); }
+          if (P.rivals){ P.rivals.firing = true; if (P.rivals.cool <= 0) rivalsTryShoot(); }
+          if (P.hush71) P.hush71.firing = true;
+        } else if (PAD125.fireOwned){
+          if (P.arena) P.arena.firing = false;
+          if (P.mm) P.mm.firing = false;
+          if (P.rivals) P.rivals.firing = false;
+          if (P.hush71) P.hush71.firing = false;
+          PAD125.fireOwned = false;
+        }
+        return;
+      }
+      /* everyone else: RT is the F action (gear / attack / block), held
+         to keep swinging at the games' own cooldowns */
+      var now = Date.now();
+      if (rt && now >= PAD125.rtNext){ PAD125.rtNext = now + 260; padTap125("KeyF"); }
+      if (!rt) PAD125.rtNext = 0;
+    }
     function pollGamepad78(dt){
       GP78.f = 0; GP78.s = 0;
       if (!P) return;
-      var pads = null;
-      try { pads = (typeof navigator !== "undefined" && navigator.getGamepads) ? navigator.getGamepads() : null; } catch(e){}
-      var gp = null;
-      if (pads) for (var i = 0; i < pads.length; i++){ if (pads[i] && pads[i].connected){ gp = pads[i]; break; } }
-      if (!gp){
-        if (GP78.connected){ GP78.connected = false; GP78.id = ""; syncPad78(); }
-        GP78.prev = [];
-        if (GP78.aHeld){ keys["Space"] = false; GP78.aHeld = false; }
-        if (GP78.stickLive){ joyVec.x = 0; joyVec.y = 0; GP78.stickLive = false; }
+      var snap = padSnapshot125();
+      if (!snap) return;
+      var win = $("winBanner"), winNow = !!(win && !win.hidden);
+      if (winNow && !PAD125.winWas) padVibrate125(260, 0.8, 0.5);
+      PAD125.winWas = winNow;
+      if (snap.edge[9]){ /* Start / Options — pause, and resume from the menu it opened */
+        padReleaseAll125();
+        togglePause(!P.paused);
         return;
       }
-      if (!GP78.connected || GP78.id !== (gp.id || "")){ GP78.connected = true; GP78.id = gp.id || ""; syncPad78(); }
-      if (!gamepadOn78()){ GP78.prev = []; if (GP78.stickLive){ joyVec.x = 0; joyVec.y = 0; GP78.stickLive = false; } return; } /* .91 spin fix: turning the pad off must not leave a live joyVec steering (only cleared when the pad owned it, so the touch stick is never zeroed) */
-      var btn = function(n){ return !!(gp.buttons && gp.buttons[n] && gp.buttons[n].pressed); };
-      var edge = function(n){ var now = btn(n); var was = !!GP78.prev[n]; GP78.prev[n] = now; return now && !was; };
-      /* Start (9) and B / circle (1) toggle the pause menu — these work
-         while paused too, so the pad can close the menu it opened. */
-      if (edge(9) || edge(1)){ togglePause(!P.paused); }
-      if (P.paused) return;
-      var typing = document.activeElement === $("chatInput");
-      if (typing){ if (GP78.aHeld && !btn(0)){ keys["Space"] = false; GP78.aHeld = false; } return; }
-      /* left stick -> joyVec (deadzone 0.25, rescaled). Only written while
-         the stick is actually pushed, so the touch stick is never zeroed
-         by an idle pad; on release it zeroes exactly once. .91 spin fix:
-         sticks only count on a standard-mapping pad — on nonstandard pads
-         (generic USB pads, wheels, flight sticks, adapters) the axes are
-         triggers/throttles that can rest at -1, which spun the camera
-         hands-off. Buttons below still work on any pad. */
-      var stickOk91 = gp.mapping === "standard";
-      var ax = (gp.axes && gp.axes.length > 0) ? gp.axes[0] : 0;
-      var ay = (gp.axes && gp.axes.length > 1) ? gp.axes[1] : 0;
-      var mag = Math.hypot(ax, ay);
-      if (stickOk91 && mag > 0.25){
-        var sc = Math.min(1, (mag - 0.25) / 0.75) / (mag || 1);
-        joyVec.x = ax * sc; joyVec.y = ay * sc; GP78.stickLive = true;
-      } else if (GP78.stickLive){ joyVec.x = 0; joyVec.y = 0; GP78.stickLive = false; }
-      /* D-pad -> digital movement, added to f/s in playLoop by the seam */
-      if (btn(14)) GP78.s -= 1;
-      if (btn(15)) GP78.s += 1;
-      if (btn(12)) GP78.f += 1;
-      if (btn(13)) GP78.f -= 1;
-      /* right stick -> look: arrow-key rates, shared pitch band, per-game invert-Y.
-         .91 spin fix: standard-mapping pads only (see left stick above), and
-         the 0.25 deadzone is rescaled so a worn stick drifting to 0.3 turns
-         at 0.14 rad/s instead of 0.63, while full deflection still gives
-         the full 2.1 rad/s. */
-      var rx = (gp.axes && gp.axes.length > 2) ? gp.axes[2] : 0;
-      var ry = (gp.axes && gp.axes.length > 3) ? gp.axes[3] : 0;
-      if (stickOk91){
-        rx = Math.abs(rx) > 0.25 ? Math.sign(rx) * (Math.abs(rx) - 0.25) / 0.75 : 0;
-        ry = Math.abs(ry) > 0.25 ? Math.sign(ry) * (Math.abs(ry) - 0.25) / 0.75 : 0;
-        if (rx) P.yaw -= rx * 2.1 * dt;
-        if (ry) P.pitch = Math.max(-0.2, Math.min(0.6, P.pitch + ry * 1.7 * dt * (invertYOn78() ? -1 : 1)));
+      var ui = padGameUI125();
+      if (ui){
+        padReleaseAll125();
+        padUITick125(snap, ui.root || document, dt, function(){ padCloseGameUI125(ui); });
+        if (ui.kind === "brookhaven" && snap.edge[3]) padCloseGameUI125(ui);
+        return;
       }
-      /* A / cross (0) — jump, held exactly like Space */
-      if (btn(0)){ keys["Space"] = true; GP78.aHeld = true; }
-      else if (GP78.aHeld){ keys["Space"] = false; GP78.aHeld = false; }
-      /* X / square (2) — interact: the exact KeyE branches from the keydown handler */
-      if (edge(2)){
-        if (P.brainrot) brainrotInteract();
-        if (P.hush71 && typeof HUSH71 !== "undefined") HUSH71.onETap();
-        if (P.blade) bladeBlock();
+      if (document.activeElement === $("chatInput")){
+        if (snap.edge[1]) document.activeElement.blur();
+        padReleaseAll125();
+        return;
       }
-      /* Y / triangle (3) — the exact KeyF branch */
-      if (edge(3)){ if (P.nights) nightsAttack(); else if (P.blade) bladeBlock(); else useGear(); }
-      /* LB / RB (4 / 5) — camera zoom steps, same as I / O */
-      if (edge(4)) zoomStep76(-1);
-      if (edge(5)) zoomStep76(1);
+      var driving = padDriving125();
+      var left = padStick125(snap.ax[0], snap.ax[1]);
+      if (driving === "car"){
+        /* RT accelerate, LT brake / reverse, left stick steers — analog
+           throttle through the same joyVec the car controllers already read */
+        var throttle = Math.max(-1, Math.min(1, snap.val[7] - snap.val[6]));
+        if (Math.abs(throttle) < 0.06 && !snap.down[7] && !snap.down[6]) throttle = -left.y; /* stick still drives, like touch */
+        joyVec.x = left.x; joyVec.y = -throttle; GP78.stickLive = true;
+        padHold125("KeyW", false); padHold125("KeyS", false);
+      } else if (driving === "walk"){
+        /* pizza scooter / Bloxburg car move with the player: triggers are
+           W/S, the stick still steers you around */
+        joyVec.x = left.x; joyVec.y = left.y; GP78.stickLive = !!(left.x || left.y);
+        padHold125("KeyW", snap.val[7] > 0.2 || snap.down[7]);
+        padHold125("KeyS", snap.val[6] > 0.2 || snap.down[6]);
+      } else {
+        padHold125("KeyW", false); padHold125("KeyS", false);
+        if (left.mag){
+          var m = Math.min(1, left.mag * PAD125.prefs.moveSens) / left.mag;
+          joyVec.x = left.x * m; joyVec.y = left.y * m; GP78.stickLive = true;
+        } else if (GP78.stickLive){ joyVec.x = 0; joyVec.y = 0; GP78.stickLive = false; }
+        if (P.g114 || P.quiz){
+          /* D-pad answers 1-4 in trivia games; the stick still moves you */
+          if (snap.edge[12]) padTap125("Digit1");
+          if (snap.edge[15]) padTap125("Digit2");
+          if (snap.edge[13]) padTap125("Digit3");
+          if (snap.edge[14]) padTap125("Digit4");
+        } else {
+          if (snap.down[14]) GP78.s -= 1;
+          if (snap.down[15]) GP78.s += 1;
+          if (snap.down[12]) GP78.f += 1;
+          if (snap.down[13]) GP78.f -= 1;
+        }
+      }
+      /* right stick look: arrow-key rates, shared pitch band, per-game
+         invert-Y and the controller's own invert setting combined.
+         LT held (on foot) aims: the camera slows right down. */
+      var right = padStick125(snap.ax[2], snap.ax[3]);
+      var aim = !driving && (snap.val[6] > 0.25 || snap.down[6]);
+      var sens = PAD125.prefs.camSens * (aim ? 0.38 : 1);
+      if (right.x) P.yaw -= right.x * 2.1 * sens * dt;
+      if (right.y){
+        var inv = (invertYOn78() ? -1 : 1) * (PAD125.prefs.invertY ? -1 : 1);
+        P.pitch = Math.max(-0.2, Math.min(0.6, P.pitch + right.y * 1.7 * sens * dt * inv));
+      }
+      padHold125("Space", snap.down[0] && !driving); /* A / ✕ jump, held like Space */
+      GP78.aHeld = !!PAD125.held["Space"];
+      padHold125("KeyE", snap.down[2]); /* X / □ interact — the real E, latches and holds alike (also gets in and out of cars) */
+      padHold125("ShiftLeft", snap.down[10]); /* L3 sprint */
+      if (snap.edge[1]){ padReleaseAll125(); togglePause(true); return; } /* B / ○ back */
+      if (snap.edge[3]){ /* Y / △ menu: Brookhaven props, emotes everywhere else */
+        padReleaseAll125();
+        if (P.brookhaven){
+          var rail = document.querySelector('.bh-rail123 [data-bhtab="props"]');
+          if (rail) rail.click();
+        } else if (typeof toggleEmoteWheel32 === "function") toggleEmoteWheel32();
+        return;
+      }
+      if (snap.edge[4]) padHotbar125(-1);
+      if (snap.edge[5]) padHotbar125(1);
+      if (!driving){
+        if (snap.edge[6] && P.blade) bladeBlock(); /* LT blocks in Blade Ball */
+        padAction125(snap); /* RT action / attack */
+      }
+      if (snap.edge[11]){ /* R3: camera back behind you */
+        P.yaw = P.faceYaw; P.pitch = 0.32; P.camDist = 10.5;
+      }
+      if (snap.edge[8]){ /* View / Create: minimap where there is one, else the scoreboards */
+        var mapBtn = $("g119MapBtn");
+        if (mapBtn && padVisible125(mapBtn)) mapBtn.click();
+        else document.body.classList.toggle("pad-boards-off125");
+      }
     }
+
+    /* ---------- Settings: tester + sliders ---------- */
+    function padTesterLabels125(){
+      var host = $("padButtons125");
+      if (!host) return;
+      if (!PAD125.testerBuilt){
+        PAD125.testerBuilt = true;
+        for (var n = 0; n < 17; n++){
+          var s = document.createElement("span");
+          s.className = "pad-btn125"; s.id = "padBtn125-" + n;
+          host.appendChild(s);
+        }
+      }
+      for (var i = 0; i < 17; i++){
+        var el = $("padBtn125-" + i);
+        if (el) el.textContent = padGlyph125(i);
+      }
+      var map = $("padMap125");
+      if (map) map.innerHTML =
+        "<b>Menus</b> — left stick / D-pad: move the ring · " + padChipHTML125(0, "Select") + " · " + padChipHTML125(1, "Back") +
+        " · " + padChipHTML125(4, "") + "/" + padChipHTML125(5, "Switch tabs") + " · right stick or " + padChipHTML125(6, "") + "/" + padChipHTML125(7, "Scroll") +
+        " · " + padChipHTML125(9, "Settings") + "<br><b>Games</b> — left stick: move · right stick: camera · " +
+        padChipHTML125(0, "Jump") + " · " + padChipHTML125(2, "Interact") + " · " + padChipHTML125(3, "Menu / emotes") +
+        " · " + padChipHTML125(7, "Action / attack") + " · " + padChipHTML125(6, "Aim / block") +
+        " · " + padChipHTML125(4, "") + "/" + padChipHTML125(5, "Hotbar") + " · " + padChipHTML125(10, "Sprint") +
+        " · " + padChipHTML125(11, "Reset camera") + " · " + padChipHTML125(8, "Map / scores") + " · " + padChipHTML125(9, "Pause") +
+        "<br><b>Cars</b> — " + padChipHTML125(7, "Accelerate") + " · " + padChipHTML125(6, "Brake / reverse") +
+        " · left stick: steer · " + padChipHTML125(2, "Get in / out") +
+        "<br>Trivia games: D-pad ↑ → ↓ ← answers 1-4. Studio works like the menus.";
+    }
+    function padTesterDraw125(gp){
+      var modal = $("settingsModal");
+      if (!modal || modal.hidden) return; /* only while Settings is open — cheap check, no layout per frame */
+      var box = $("padTester125");
+      if (!box) return;
+      padTesterLabels125();
+      var dot = function(id, x, y){
+        var el = $(id); if (!el) return;
+        el.style.left = (50 + Math.max(-1, Math.min(1, x || 0)) * 42) + "%";
+        el.style.top = (50 + Math.max(-1, Math.min(1, y || 0)) * 42) + "%";
+      };
+      var ax = (gp && gp.axes) || [];
+      dot("padDotL125", ax[0], ax[1]); dot("padDotR125", ax[2], ax[3]);
+      for (var n = 0; n < 17; n++){
+        var el = $("padBtn125-" + n), b = gp && gp.buttons && gp.buttons[n];
+        if (!el) continue;
+        el.classList.toggle("on", !!(b && (b.pressed || (+b.value || 0) > 0.25)));
+        el.style.setProperty("--pad-v125", String(b ? Math.min(1, +b.value || 0) : 0));
+      }
+      var read = $("padRead125");
+      if (read) read.textContent = gp
+        ? ("Left stick " + (+ax[0] || 0).toFixed(2) + ", " + (+ax[1] || 0).toFixed(2) +
+           " · Right stick " + (+ax[2] || 0).toFixed(2) + ", " + (+ax[3] || 0).toFixed(2) +
+           " · " + padGlyph125(6) + " " + Math.round(((gp.buttons[6] || {}).value || 0) * 100) + "%" +
+           " · " + padGlyph125(7) + " " + Math.round(((gp.buttons[7] || {}).value || 0) * 100) + "%")
+        : "Press any button on your controller and it lights up here.";
+    }
+    function padSettingsSync125(){
+      var p = PAD125.prefs;
+      var set = function(id, v){ var el = $(id); if (el) el.value = String(v); };
+      var txt = function(id, v){ var el = $(id); if (el) el.textContent = v; };
+      set("padDeadzone125", p.deadzone); set("padCamSens125", p.camSens); set("padMoveSens125", p.moveSens);
+      txt("padDeadzoneVal125", Math.round(p.deadzone * 100) + "%");
+      txt("padCamSensVal125", p.camSens.toFixed(2).replace(/0$/, "") + "×");
+      txt("padMoveSensVal125", p.moveSens.toFixed(2).replace(/0$/, "") + "×");
+      txt("btnPadInvert125", "↕️ Invert camera Y: " + (p.invertY ? "On" : "Off"));
+      txt("btnPadVibration125", "📳 Vibration: " + (p.vibration ? "On" : "Off"));
+    }
+    function padWireSettings125(){
+      if (PAD125.settingsWired || !$("padTester125")) return;
+      PAD125.settingsWired = true;
+      var slider = function(id, key){
+        var el = $(id); if (!el) return;
+        el.addEventListener("input", function(){
+          PAD125.prefs[key] = parseFloat(el.value);
+          padPrefsSave125(); padSettingsSync125();
+        });
+      };
+      slider("padDeadzone125", "deadzone");
+      slider("padCamSens125", "camSens");
+      slider("padMoveSens125", "moveSens");
+      var inv = $("btnPadInvert125");
+      if (inv) inv.addEventListener("click", function(){
+        PAD125.prefs.invertY = !PAD125.prefs.invertY; padPrefsSave125(); padSettingsSync125();
+      });
+      var vib = $("btnPadVibration125");
+      if (vib) vib.addEventListener("click", function(){
+        PAD125.prefs.vibration = !PAD125.prefs.vibration; padPrefsSave125(); padSettingsSync125();
+        if (PAD125.prefs.vibration) padVibrate125(160, 0.7, 0.4);
+      });
+      var test = $("btnPadRumble125");
+      if (test) test.addEventListener("click", function(){
+        if (!GP78.connected){ toast("🎮 No controller connected yet — plug one in or pair it, then press any button."); return; }
+        if (!PAD125.prefs.vibration){ toast("📳 Vibration is off — turn it on first."); return; }
+        toast(padVibrate125(350, 1, 0.6) ? "📳 Buzz! If you felt that, vibration works."
+          : "📳 This controller or browser doesn't offer vibration here — everything else still works.");
+      });
+      padSettingsSync125(); padTesterLabels125(); syncPad78();
+    }
+    padWireSettings125();
     /* .104 W5: "More like this" — same-category games, most liked first.
        Uses fillRow62, so the cards get the same Play / Favorite / Follow
        wiring as every other row. */
@@ -95171,5 +95838,6 @@ var ICON117={
       setTimeout(inject, 800);
     })();
     </script>
+      <div id="padMenuChip125" hidden aria-label="Controller controls"></div>
   </body>
 </html>
