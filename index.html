@@ -105,6 +105,19 @@
       body.theme-dark70.high-contrast78{ --muted:#ccd6e6; }
       /* .78 §12: body scroll lock while the phone drawer is open */
       body.drawer-lock62{ overflow:hidden; }
+      /* V1.28 Christmas: Home banner + daily gift + falling snow canvas */
+      #snow128{ position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:55; }
+      .xmas128-banner{ position:relative; overflow:hidden; border-radius:16px; margin-bottom:1rem; padding:1rem 1.1rem; color:#fff; background:linear-gradient(120deg,#123524 0%,#175c33 45%,#7a1622 100%); border:1.5px solid #2e7d4f; box-shadow:var(--shadow); }
+      .xmas128-banner h2{ margin:0 0 .3rem; font-size:1.35rem; line-height:1.2; }
+      .xmas128-banner p{ margin:0 0 .6rem; line-height:1.5; max-width:46rem; }
+      .xmas128-row{ display:flex; gap:.6rem; align-items:center; flex-wrap:wrap; }
+      .xmas128-chips{ display:flex; gap:.4rem; flex-wrap:wrap; margin:.55rem 0 .2rem; }
+      .xmas128-chip{ display:inline-flex; align-items:center; gap:.35rem; background:rgba(0,0,0,.28); border:1px solid rgba(255,255,255,.35); border-radius:999px; padding:.22rem .6rem; font-size:.85rem; font-weight:700; white-space:nowrap; }
+      .xmas128-chip svg{ width:22px; height:22px; border-radius:6px; }
+      .xmas128-chip-today{ background:#f5b301; color:#3a2a00; border-color:#ffe08a; }
+      .xmas128-chip-done{ opacity:.75; }
+      .xmas128-trees{ position:absolute; right:.4rem; bottom:0; width:min(180px,38vw); opacity:.9; pointer-events:none; }
+      @media (max-width:640px){ .xmas128-trees{ display:none; } .xmas128-banner h2{ font-size:1.15rem; } }
       /* .70 W3: Dark theme — a scoped variable override, applied by
          applyTheme70() as body.theme-dark70. Light is the default now — Dark stays as a toggle option.
          Most of the page already reads var(--...) so it flips wholesale;
@@ -3279,7 +3292,7 @@
           <p class="auth-note" id="authNote">New accounts start with <b id="startCoinsNote">1,200</b> Coins, the classic bacon-hair noob look, and their own starter place to build in. Everything saves online — your Coins, avatar, games and friends are there on every visit.</p>
           <button class="link-btn" id="btnBrowse" type="button">Play as a guest — progress saves on this device →</button>
           <a class="btn btn-download" id="btnDownloadAuth" href="/blox-pc-app.zip" download style="margin-top:.7rem" title="Download the Blox app for Windows PC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>Download PC App</a>
-          <p class="auth-note blox-version" style="margin-top:.6rem">V1.27</p> <!-- V1.27 -->
+          <p class="auth-note blox-version" style="margin-top:.6rem">V1.28</p> <!-- V1.28 -->
         </div>
       </div>
     </section>
@@ -3358,6 +3371,7 @@
           <div id="maintBanner" hidden style="background:#3a1416;border:1.5px solid var(--red);color:#ffd7d8;border-radius:12px;padding:.85rem 1.1rem;margin-bottom:1rem;font-weight:700;line-height:1.5">🛠️ <span id="maintBannerText">Blox is under maintenance — check back soon!</span></div>
           <div id="announceBanner" hidden style="background:#2a2110;border:1.5px solid #8a6d1f;color:var(--gold-ink);border-radius:12px;padding:.85rem 1.1rem;margin-bottom:1rem;font-weight:700;line-height:1.5">📣 <span id="announceBannerText"></span></div>
           <div id="guestBanner" hidden style="background:#2a2110;border:1.5px solid #8a6d1f;color:var(--gold-ink);border-radius:12px;padding:.85rem 1.1rem;margin-bottom:1rem;font-weight:700;line-height:1.5;gap:.8rem;align-items:center;flex-wrap:wrap"><span style="flex:1;min-width:220px">👋 You're playing as a <b>guest</b> — your progress saves on this device. Use a Save Code or carry link (in Settings) to move it to another Blox link, or sign in to carry it everywhere automatically. Nothing is lost — your account is exactly where you left it.</span><button class="btn btn-gold sm" id="btnGuestSignIn" type="button">Sign in with Google</button></div>
+          <div id="xmas128Home"></div> <!-- V1.28: Christmas banner + daily gift (December 2026) -->
           <div class="greet">
             <h1>Hey, <span id="greetName">friend</span> 👋 — Jump into a game</h1>
             <p>1,077 built-in games to play, and a studio to build your own.</p> <!-- .105 W1: Color Cascade is the 27th built-in -->
@@ -4330,7 +4344,7 @@
       <div id="notifyHost70"></div>
     </section>
       </main>
-      <footer class="site-footer"><span class="blox-version">V1.27</span></footer> <!-- V1.27 -->
+      <footer class="site-footer"><span class="blox-version">V1.28</span></footer> <!-- V1.28 -->
     </div>
 
     <!-- .85 W1: maintenance lock overlay — full-viewport, OUTSIDE #appShell (the shell is hidden for editor/play views, so an in-shell overlay would vanish in a game). Big centered panel taking most of the screen. Covers the top bar, side nav and every view; pointer-events on, so it blocks ALL clicks underneath. Shown/hidden by renderStatusBanners(); never shown to the owner or on the auth view. No `hidden` attribute here on purpose: the CSS defaults it to display:none and JS toggles style.display (see E1). -->
@@ -6104,6 +6118,10 @@
             <span class="prof-note" style="margin:0;text-align:left">Calms the app's animations and stops the Avatar stage auto-spin.</span>
           </div>
           <div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap">
+            <button class="btn sm" id="btnSnow128" type="button">Christmas snow: On</button>
+            <span class="prof-note" style="margin:0;text-align:left">Light falling snow on Home in December only. Turn it off here any time — it also stays off when Reduce motion is on.</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap">
             <button class="btn sm" id="btnHighContrast78" type="button">◐ High-contrast text: Off</button>
             <span class="prof-note" style="margin:0;text-align:left">Makes the grey helper text stronger so it's easier to read.</span>
           </div>
@@ -6255,7 +6273,7 @@
           </section>
           <section class="set-sec112" id="setPanel-about112" role="tabpanel" aria-labelledby="setNav-about112" data-setpanel112="about" hidden>
             <h4 class="set-sec-title112">ℹ️ About</h4>
-        <p style="text-align:left"><b>Blox</b> <span class="blox-version">V1.27</span> — play games, build your own in Studio, and dress up your avatar.</p>
+        <p style="text-align:left"><b>Blox</b> <span class="blox-version">V1.28</span> — play games, build your own in Studio, and dress up your avatar.</p>
         <p style="text-align:left">Everything on Blox is free: Coins are earned by playing, never bought, and there is nothing to pay for anywhere.</p>
         <div class="cr-label">🔗 Blox links</div>
         <p style="text-align:left">The main Blox link is GitHub Pages; Vercel and Neocities are backups. Your account signs in the same on all of them — guest progress moves with a Save Code (in Data).</p>
@@ -6491,7 +6509,7 @@
     <script>
     "use strict";
     /* Lucy bumps the number on every site deploy */
-    window.BLOX_VERSION = "V1.27"; /* V1.27: grantable limited Admin — the owner can Give Admin / Remove Admin on any account (Admins list + audit log, purple ADMIN shield on profiles/cards/chat/nameplates). Roles live in their own adminRoles127 collection (owner-write only in the V1.27 Firestore rules draft, never a profile field a player could write themselves; profileDocData untouched). Limited admins get a moderation panel only: site stats + report counts, basic player list (no emails/Coins), ban/unban + 1-hour timed bans for regular players, the report queue, removing regular players' games/items/banners, timed-ban list and featured picks — never passwords, delete/disable, Log in as, recovery/private emails, Coins, maintenance/announcements/default banner, jams/forums/verification, unban-all, dismiss-all, the activity log, or giving admin, and never the owner or another admin as a target. Every owner action is hidden AND handler-guarded; the rules draft enforces the same split server-side and must be published once before grants/admin writes work (until then the panel says so plainly). No mute/warn system exists in Blox, so none was faked. ONE AVATAR CREATOR: all avatar creating (hair, heads, drawn faces, hats, gear, shirts, pants, T-shirts, accessories, decals, bundles, make-like-this presets, materials/colors/sliders, duplicate/edit your own, saved draft) is one step-by-step screen (Pick -> Style -> Publish) with the live avatar preview the whole time; it drives the real CR120/CR state and the real publishCreator120/crPublish96, so the 25-Coin fee, prices and 70% are unchanged, and every Design/Hair-heads-faces/My-items/hub item+bundle/make-like-this entry lands there. Movement, prices, fees, Coin caps, gating, phone sizing, controller and saving unchanged. V1.26: Crystal Dragon avatar accuracy from Jeffery's four photos (front/back/both sides) — the back piece is a huge black dragon-head scythe worn diagonally (horned dragon head over one shoulder, long curved spiky blade down that side, chain-wrapped shaft across the back, spiky claw mace at the opposite hip; no wings, no tail), messy black hair fully covering the face with one big white star with a dark centre, black-and-white crystal shard crown fanning at the sides and back of the head, two skeleton hands gripping the neck, black sparkle wing-emblem shirt (plain back, tan hands), chain necklace with pendant, baggy sparkle pants with back-leg emblems and black shoes on white soles. Same item ids and prices, bundle still 562 Coins after the 10% discount, Equip-all unchanged; controller support, movement math, fees, gating and saving unchanged. V1.25: controller compatible — full Gamepad API (Xbox / PlayStation / generic, standard mapping, Bluetooth + USB): spatial focus navigation with a visible ring in menus, Studio and panels (stick/D-pad, A select, B back, bumpers switch tabs, triggers/right stick scroll), games on the exact keyboard paths (analog left stick into the joyVec seam, right-stick camera in the shared pitch band, A jump, X interact, Y menu/emotes, LB/RB hotbar, LT aim/block, RT action/attack, L3 sprint, R3 reset camera, View map/scores, Menu pause; D-pad answers 1-4 in trivia; cars RT/LT + stick steering), PlayStation shape / Xbox letter prompts, Settings controller tester with deadzone + camera/move sensitivity + invert Y + vibration (device-saved, guest-safe). Movement math, prices, fees, Coin caps, gating, phone sizing and saving unchanged. V1.24: phone sizing for 320/360/390/430 portrait and short landscape (one-row top bar, safe-area tab bar, 44px tap targets, 16px fields so iOS never zooms, no UI text under 11px, two-column small-phone grids, scrollable bottom sheets, Studio canvas on screen with scrolling tool bands, Brookhaven rail/minimap/hotbar and every game HUD clear of the touch controls, compact landscape HUD) plus the Crystal Dragon bundle and its items. Desktop, features, prices, fees, gating, movement and saving unchanged. V1.23: Brookhaven RP overhaul (icon rail, walk-in fire/cafe/cinema/motel + richer interiors, plots with 5 house styles, door lock, secret safe + hidden room, house cam, 6 spawnable vehicles, 33 grouped jobs with uniforms, in-game avatar editor, bio, phone, props hotbar 1-6, pet, animations, BOT townspeople, day/night + clock, minimap; save extended additively) and making stuff extremely easy (big-button Create hub: one-tap game templates, make-like-this item presets, bundle and gamepass wizards, duplicate your own items, materials/auto-fit/undo-redo/checklist in the custom creator, item details with try-on + make like this). Original designs only; fees, prices, 70% and Coin caps unchanged. V1.22: owner backend calls report the real failure (network/CORS, unreadable response with HTTP status, or sign-in-token refresh), show the setup dialog only for NOT_SET_UP, and retry once with a force-refreshed sign-in token on UNAUTHORIZED. V1.21: no two games similar — every one of the 1000 catalog games gets a unique rule set (pressure/win-fail, movement/tool, BOT behaviour, economy, special event, HUD, session length + its named variant actually wired), its own map (29 silhouette families, landmark centerpiece, 200 skies, shuffled shaped zones, unique name/desc; ids unchanged), and its own drawn scene icon (40 subjects x 4 variants, 6 compositions, theme scenery; no emoji, no text, cached by id; 77 hand-drawn icons untouched). Game cards decluttered Roblox-style (square icon, name, byline, one stats line; overflow menu). 1077 total, Discover 40/page. V1.20 part 3: gold shield owner badge everywhere (blue verified unchanged); Custom Creator hair/heads/drawn+uploaded faces/scratch hats+gear, edit/off-sale, free or 5-500 Coins, 70% creator; custom gamepasses (12, p_ ids, icon upload, perk+strength, 70% via sales), About/Servers/Store/Private Servers tabs, in-game Shop; free private invite-only Firebase lobbies with codes, #/join links and owner controls (rules must be published to turn them on). V1.20 part 2: one-click Play everywhere, grouped sidebar + one label set (Shop/Studio/Groups), 5-tab phone bar, 44px coarse targets, top search suggestions, hash routing + real back; homepage featured carousel, quick tiles, daily card up top, daily-sampled genre rows from the 1000 catalog (lazy cards), empty rows hidden; Studio adjustable everything (rotation/tilt/pos/size sliders+numbers, reflectance, behavior + value, text, light, locked), UI font/size/radius/opacity/align/border/uploaded image, world120 sky/fog/time/light/gravity/walk/jump in test+play. V1.20: 1000 new games (40 mechanics x 25 themes, seeded maps/skies/zones, drawn icons, real bonus-rule hooks, HUD kit), Discover/Games paginated 40 per page with search index + collection progress + mechanic/theme filters. V1.19: every game its own map (50 g114 games leave the 13 shared templates behind — distinct zones/props/paths/skies/signage, rebuilt course paths, anchors untouched; 27 older games dressed + zoned), shared HUD kit (objective card + 3-step chain, genre bars, minimap, objective arrow, event banner, combo pill, tycoon shop card, carry slots) + entertainment (random events, powerups, streaks, hidden stars, zone toasts, round modifiers, boss-wave callouts); profile banners (upload, 3:1 crop, saves, own/public/player card, site default) + owner-only Admin Profile banners section (list/remove/block/unblock). Characters stay V1.17 style. V1.17: all 50 V1.14 games get real drawn 200x200 SVG scene icons (the 27 older built-ins already had drawn scenes), so no game icon is an emoji; the missing-scene fallback is drawn too. V1.16: 1,110 new avatar items across every category (unique names, unique shape+color combos, own pattern overlay per item — nothing identical) + 100 new bundles (123 total, 10% off unowned, Equip-all); Shop/Avatar/Bundles paginated exactly 40 per page with top+bottom controls, search/filter/category resets to page 1, only the active tab builds. V1.15 fidelity pass: all 50 V1.14 games audited against their genre look — signature set piece + big signage in the spawn frame, per-game sky/lighting mood, themed BOTs spread off spawn, vehicles/held props (cars, karts, boat, dragon, pet, rod, blasters, swords, gloves), chain/aura/camo-form visuals, HUD overlap + stale-DOM + hotbar fixes. V1.14: login page background is a wall of square game icons (all 77 built-ins, slow pan, dim/blur shade); 50 new built-in games (27 -> 77) on one shared g114 engine, each with its own layout/objective/twist, square gradient+glyph icon, HOWTO78 + categories; thumbSVG default-cottage bug fixed (adopt-me/school-hangout/color-cascade art reachable again); Discover/Games render caps with show-more. V1.13 2FA turn-off unchanged */ /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
+    window.BLOX_VERSION = "V1.28"; /* V1.28 Christmas update: light falling snow on Home only in December (cheap canvas, pauses when the tab is hidden or Home is not showing, Settings toggle in Appearance, respects the Reduce motion setting and the OS prefers-reduced-motion, off again in January), a Christmas banner on Home in December 2026 with a free daily gift to claim once per day per account Dec 20-25 2026 (countdown before Dec 20, closed Dec 26-31, claims saved on the profile as xmas26Claims plus a per-account local fallback so a double claim is blocked, anything claimed is kept forever), and the limited Christmas 2026 bundle + its 8 pieces in the Shop with drawn composed icons (no emoji), shared ids/prices with Lumilox so owned/wearing syncs: bundle christmas-2026-bundle 450 Coins (only unowned pieces charged, capped at 450, Equip-all wears the Santa hat + candy cane and keeps the other hats/gear in your inventory), xmas26-santa-hat 60, xmas26-reindeer-antlers 55, xmas26-snowflake-crown 90, xmas26-christmas-sweater 70, xmas26-candy-cane-gear 65, xmas26-snow-globe-gear 80, xmas26-gingerbread-face 40, xmas26-festive-pants 50. Everything free, earn-only Coins; no tasks added to games; no Featured category added. Login, admin (owner full + limited purple), Studio, games, avatar creator, shop, friends, settings, controller, phone sizing and movement unchanged. profileDocData still never writes verified87, email, recoveryEmail88 or parentEmail88. V1.27: grantable limited Admin — the owner can Give Admin / Remove Admin on any account (Admins list + audit log, purple ADMIN shield on profiles/cards/chat/nameplates). Roles live in their own adminRoles127 collection (owner-write only in the V1.27 Firestore rules draft, never a profile field a player could write themselves; profileDocData untouched). Limited admins get a moderation panel only: site stats + report counts, basic player list (no emails/Coins), ban/unban + 1-hour timed bans for regular players, the report queue, removing regular players' games/items/banners, timed-ban list and featured picks — never passwords, delete/disable, Log in as, recovery/private emails, Coins, maintenance/announcements/default banner, jams/forums/verification, unban-all, dismiss-all, the activity log, or giving admin, and never the owner or another admin as a target. Every owner action is hidden AND handler-guarded; the rules draft enforces the same split server-side and must be published once before grants/admin writes work (until then the panel says so plainly). No mute/warn system exists in Blox, so none was faked. ONE AVATAR CREATOR: all avatar creating (hair, heads, drawn faces, hats, gear, shirts, pants, T-shirts, accessories, decals, bundles, make-like-this presets, materials/colors/sliders, duplicate/edit your own, saved draft) is one step-by-step screen (Pick -> Style -> Publish) with the live avatar preview the whole time; it drives the real CR120/CR state and the real publishCreator120/crPublish96, so the 25-Coin fee, prices and 70% are unchanged, and every Design/Hair-heads-faces/My-items/hub item+bundle/make-like-this entry lands there. Movement, prices, fees, Coin caps, gating, phone sizing, controller and saving unchanged. V1.26: Crystal Dragon avatar accuracy from Jeffery's four photos (front/back/both sides) — the back piece is a huge black dragon-head scythe worn diagonally (horned dragon head over one shoulder, long curved spiky blade down that side, chain-wrapped shaft across the back, spiky claw mace at the opposite hip; no wings, no tail), messy black hair fully covering the face with one big white star with a dark centre, black-and-white crystal shard crown fanning at the sides and back of the head, two skeleton hands gripping the neck, black sparkle wing-emblem shirt (plain back, tan hands), chain necklace with pendant, baggy sparkle pants with back-leg emblems and black shoes on white soles. Same item ids and prices, bundle still 562 Coins after the 10% discount, Equip-all unchanged; controller support, movement math, fees, gating and saving unchanged. V1.25: controller compatible — full Gamepad API (Xbox / PlayStation / generic, standard mapping, Bluetooth + USB): spatial focus navigation with a visible ring in menus, Studio and panels (stick/D-pad, A select, B back, bumpers switch tabs, triggers/right stick scroll), games on the exact keyboard paths (analog left stick into the joyVec seam, right-stick camera in the shared pitch band, A jump, X interact, Y menu/emotes, LB/RB hotbar, LT aim/block, RT action/attack, L3 sprint, R3 reset camera, View map/scores, Menu pause; D-pad answers 1-4 in trivia; cars RT/LT + stick steering), PlayStation shape / Xbox letter prompts, Settings controller tester with deadzone + camera/move sensitivity + invert Y + vibration (device-saved, guest-safe). Movement math, prices, fees, Coin caps, gating, phone sizing and saving unchanged. V1.24: phone sizing for 320/360/390/430 portrait and short landscape (one-row top bar, safe-area tab bar, 44px tap targets, 16px fields so iOS never zooms, no UI text under 11px, two-column small-phone grids, scrollable bottom sheets, Studio canvas on screen with scrolling tool bands, Brookhaven rail/minimap/hotbar and every game HUD clear of the touch controls, compact landscape HUD) plus the Crystal Dragon bundle and its items. Desktop, features, prices, fees, gating, movement and saving unchanged. V1.23: Brookhaven RP overhaul (icon rail, walk-in fire/cafe/cinema/motel + richer interiors, plots with 5 house styles, door lock, secret safe + hidden room, house cam, 6 spawnable vehicles, 33 grouped jobs with uniforms, in-game avatar editor, bio, phone, props hotbar 1-6, pet, animations, BOT townspeople, day/night + clock, minimap; save extended additively) and making stuff extremely easy (big-button Create hub: one-tap game templates, make-like-this item presets, bundle and gamepass wizards, duplicate your own items, materials/auto-fit/undo-redo/checklist in the custom creator, item details with try-on + make like this). Original designs only; fees, prices, 70% and Coin caps unchanged. V1.22: owner backend calls report the real failure (network/CORS, unreadable response with HTTP status, or sign-in-token refresh), show the setup dialog only for NOT_SET_UP, and retry once with a force-refreshed sign-in token on UNAUTHORIZED. V1.21: no two games similar — every one of the 1000 catalog games gets a unique rule set (pressure/win-fail, movement/tool, BOT behaviour, economy, special event, HUD, session length + its named variant actually wired), its own map (29 silhouette families, landmark centerpiece, 200 skies, shuffled shaped zones, unique name/desc; ids unchanged), and its own drawn scene icon (40 subjects x 4 variants, 6 compositions, theme scenery; no emoji, no text, cached by id; 77 hand-drawn icons untouched). Game cards decluttered Roblox-style (square icon, name, byline, one stats line; overflow menu). 1077 total, Discover 40/page. V1.20 part 3: gold shield owner badge everywhere (blue verified unchanged); Custom Creator hair/heads/drawn+uploaded faces/scratch hats+gear, edit/off-sale, free or 5-500 Coins, 70% creator; custom gamepasses (12, p_ ids, icon upload, perk+strength, 70% via sales), About/Servers/Store/Private Servers tabs, in-game Shop; free private invite-only Firebase lobbies with codes, #/join links and owner controls (rules must be published to turn them on). V1.20 part 2: one-click Play everywhere, grouped sidebar + one label set (Shop/Studio/Groups), 5-tab phone bar, 44px coarse targets, top search suggestions, hash routing + real back; homepage featured carousel, quick tiles, daily card up top, daily-sampled genre rows from the 1000 catalog (lazy cards), empty rows hidden; Studio adjustable everything (rotation/tilt/pos/size sliders+numbers, reflectance, behavior + value, text, light, locked), UI font/size/radius/opacity/align/border/uploaded image, world120 sky/fog/time/light/gravity/walk/jump in test+play. V1.20: 1000 new games (40 mechanics x 25 themes, seeded maps/skies/zones, drawn icons, real bonus-rule hooks, HUD kit), Discover/Games paginated 40 per page with search index + collection progress + mechanic/theme filters. V1.19: every game its own map (50 g114 games leave the 13 shared templates behind — distinct zones/props/paths/skies/signage, rebuilt course paths, anchors untouched; 27 older games dressed + zoned), shared HUD kit (objective card + 3-step chain, genre bars, minimap, objective arrow, event banner, combo pill, tycoon shop card, carry slots) + entertainment (random events, powerups, streaks, hidden stars, zone toasts, round modifiers, boss-wave callouts); profile banners (upload, 3:1 crop, saves, own/public/player card, site default) + owner-only Admin Profile banners section (list/remove/block/unblock). Characters stay V1.17 style. V1.17: all 50 V1.14 games get real drawn 200x200 SVG scene icons (the 27 older built-ins already had drawn scenes), so no game icon is an emoji; the missing-scene fallback is drawn too. V1.16: 1,110 new avatar items across every category (unique names, unique shape+color combos, own pattern overlay per item — nothing identical) + 100 new bundles (123 total, 10% off unowned, Equip-all); Shop/Avatar/Bundles paginated exactly 40 per page with top+bottom controls, search/filter/category resets to page 1, only the active tab builds. V1.15 fidelity pass: all 50 V1.14 games audited against their genre look — signature set piece + big signage in the spawn frame, per-game sky/lighting mood, themed BOTs spread off spawn, vehicles/held props (cars, karts, boat, dragon, pet, rod, blasters, swords, gloves), chain/aura/camo-form visuals, HUD overlap + stale-DOM + hotbar fixes. V1.14: login page background is a wall of square game icons (all 77 built-ins, slow pan, dim/blur shade); 50 new built-in games (27 -> 77) on one shared g114 engine, each with its own layout/objective/twist, square gradient+glyph icon, HOWTO78 + categories; thumbSVG default-cottage bug fixed (adopt-me/school-hangout/color-cascade art reachable again); Discover/Games render caps with show-more. V1.13 2FA turn-off unchanged */ /* .49: 🚶 every walk style gets its OWN gait (GAITS49 parameter table — Robot stiff + arms locked, Zombie dragging with arms out, Sneaky crouched, Skip hopping every other step, Moonwalk sliding…), run is a real run built from the same gait (not the walk sped up), the Avatar preview plays the selected style's gait, and the fifty .37 walks each get a deterministic variation of their gait family.
        .49 Dad fixes (from the .47 live play-test): the staircase is unmissable now (red-carpet steps, handrail, runner rug, glowing newel, floating STAIRS sign), the laundry doorway is widened to 2.8 with the washer + dryer facing it, and the camera raises over furniture / fades occluders / only hides the avatar inside-the-head close instead of filling the screen with wall.
        .49 99 Nights fixes: bot rescues are paced (player finds a site first, or one bot rescue per day from day 2), rescued children's tags say HOME SAFE, holding E by a pine chops it down (with the chop prompt + progress), chop power respects axe/class again, owls are repelled by firelight, and the 99 Nights byline reads BLOX on the card and the detail page alike.
        .49 Blade Ball fixes (from the .48 live play-test): the block window is widened and a block pressed while the ball closes in stays live until it arrives (deflect verified end-to-end), the Block READY pill is a real clickable button on desktop, a player elimination no longer ends the round — in Solo Practice the round ends there and the eliminated player returns to the lobby instead of auto-starting the next round; the winner is named in chat + banner with +10 Coins to the winning player/team.
@@ -7303,7 +7321,9 @@
       { id:"v101_freckle", name:"Freckle Sunshine", price:30, shape:"freckle101", color:"#7a4a21" },
       { id:"v101_frosty_rosy", name:"Frosty Rosy Cheeks", price:35, shape:"blush101", color:"#2f6fd0" },
       /* V1.24 Crystal Dragon — original Blox pieces inspired by Jeffery's photo */
-      { id:"crystal124_face", name:"Crystal Dragon Star Face", price:45, shape:"crystal124", color:"#17181c", desc:"A shadowed face hidden in black hair, with one big white star with a dark centre." }
+      { id:"crystal124_face", name:"Crystal Dragon Star Face", price:45, shape:"crystal124", color:"#17181c", desc:"A shadowed face hidden in black hair, with one big white star with a dark centre." },
+      /* V1.28 Christmas 2026 — shared ids/prices with Lumilox */
+      { id:"xmas26-gingerbread-face", name:"Christmas Gingerbread", price:40, shape:"xmas26_gingerbread", color:"#8a4b21", desc:"Limited Christmas 2026: a gingerbread face with white icing eyes and smile, rosy cheeks and a gumdrop nose." }
     ];
     function faceById(id){ for (var i=0;i<FACES.length;i++) if (FACES[i].id===id) return FACES[i]; var c = customById(id); return (c && c.type==="face") ? c : FACES[0]; }
     /* Face builder pieces — pick eyes, mouth and brows separately on the
@@ -7446,7 +7466,11 @@
       { id:"v101_reindeer_antlers", name:"Reindeer Antlers", price:45, shape:"antlers", color:"#8a5a2b" },
       { id:"v101_cyber_halo", name:"Cyber Halo Ring", price:250, shape:"halo", color:"#39c2e8" },
       { id:"v101_block_crown", name:"Golden Block Crown", price:500, shape:"crown", color:"#f5b301" },
-      { id:"crystal124_horns", name:"Crystal Dragon Shard Crown", price:75, shape:"crystal124_horns", color:"#eef1f6", desc:"Alternating black and white crystal shards fanning up and back from both sides of the head." }
+      { id:"crystal124_horns", name:"Crystal Dragon Shard Crown", price:75, shape:"crystal124_horns", color:"#eef1f6", desc:"Alternating black and white crystal shards fanning up and back from both sides of the head." },
+      /* V1.28 Christmas 2026 — shared ids/prices with Lumilox */
+      { id:"xmas26-santa-hat", name:"Christmas Santa Hat", price:60, shape:"xmas26_santa", color:"#c0272d", desc:"Limited Christmas 2026: a floppy red Santa hat with white trim, a holly sprig and a gold bell." },
+      { id:"xmas26-reindeer-antlers", name:"Christmas Reindeer Antlers", price:55, shape:"xmas26_antlers", color:"#8a5a2b", desc:"Limited Christmas 2026: reindeer antlers hung with red and green baubles and gold bells." },
+      { id:"xmas26-snowflake-crown", name:"Christmas Snowflake Crown", price:90, shape:"xmas26_snowcrown", color:"#bfe8ff", desc:"Limited Christmas 2026: an icy crown with snowflake spikes and sparkling gems." }
     ];
     function hatById(id){ for (var i=0;i<HATS.length;i++) if (HATS[i].id===id) return HATS[i]; var c = customById(id); return (c && c.type==="hat") ? c : HATS[0]; }
     var GEAR = [
@@ -7553,7 +7577,10 @@
       /* .79 pack — each with in-hand + display buildGearMesh branches, gearSVG + GEAR_USE below */
       { id:"v79_star_wand", name:"Star Wand", price:120, shape:"v79_star_wand", color:"#f5b301" },
       { id:"v79_bubble_sword", name:"Bubble Sword", price:150, shape:"v79_bubble_sword", color:"#39c2e8" },
-      { id:"crystal124_claw", name:"Crystal Dragon Skeleton Hands Collar", price:100, shape:"crystal124_claw", color:"#17181c", desc:"Two silver skeleton hands gripping your neck and collar from the sides." }
+      { id:"crystal124_claw", name:"Crystal Dragon Skeleton Hands Collar", price:100, shape:"crystal124_claw", color:"#17181c", desc:"Two silver skeleton hands gripping your neck and collar from the sides." },
+      /* V1.28 Christmas 2026 — shared ids/prices with Lumilox */
+      { id:"xmas26-candy-cane-gear", name:"Christmas Candy Cane", price:65, shape:"xmas26_candycane", color:"#c0272d", desc:"Limited Christmas 2026: a big red-and-white striped candy cane with a green bow. Swing it like a sword." },
+      { id:"xmas26-snow-globe-gear", name:"Christmas Snow Globe", price:80, shape:"xmas26_snowglobe", color:"#bfe8ff", desc:"Limited Christmas 2026: a snow globe with a Christmas tree and falling snow inside, on a red and gold base." }
     ];
     function gearById(id){ for (var i=0;i<GEAR.length;i++) if (GEAR[i].id===id) return GEAR[i]; var c = customById(id); return (c && c.type==="gear") ? c : GEAR[0]; }
     var SHIRTS = [
@@ -7662,7 +7689,9 @@
       { id:"v101_tech_jacket", name:"Techwear Utility Jacket", price:60, base:"#23252b", style:"tech101", accent:"#39c2e8" },
       { id:"v101_snowman_sweater", name:"Snowman Winter Sweater", price:50, base:"#274e8c", style:"snowman101", accent:"#eef1f6" },
       { id:"v101_hero_coat", name:"Long Hero Coat", price:60, base:"#5b2a86", style:"coat101", accent:"#f5b301" },
-      { id:"crystal124_shirt", name:"Crystal Dragon Sparkle Wing Shirt", price:65, base:"#101218", style:"crystal124", accent:"#c9cfda", desc:"Black long-sleeve sparkle shirt with a silver winged emblem on the chest, a plain black back and tan hands at the cuffs." }
+      { id:"crystal124_shirt", name:"Crystal Dragon Sparkle Wing Shirt", price:65, base:"#101218", style:"crystal124", accent:"#c9cfda", desc:"Black long-sleeve sparkle shirt with a silver winged emblem on the chest, a plain black back and tan hands at the cuffs." },
+      /* V1.28 Christmas 2026 — shared ids/prices with Lumilox */
+      { id:"xmas26-christmas-sweater", name:"Christmas Sweater", price:70, base:"#a81f28", style:"xmas26", accent:"#1f6b2a", desc:"Limited Christmas 2026: a cosy red sweater with a decorated Christmas tree, gold star and white trim." }
     ];
     function shirtById(id){ for (var i=0;i<SHIRTS.length;i++) if (SHIRTS[i].id===id) return SHIRTS[i]; var c = customById(id); return (c && c.type==="shirt") ? c : SHIRTS[0]; }
     var PANTS = [
@@ -7765,7 +7794,9 @@
       { id:"v101_sport_shorts", name:"Sport Shorts", price:30, base:"#e5484d", style:"shorts", accent:"#eef1f6" },
       { id:"v101_neon_joggers", name:"Neon Stripe Joggers", price:45, base:"#17181c", style:"joggers", accent:"#39e07a" },
       { id:"v101_santa_pants", name:"Santa Cozy Pants", price:40, base:"#e5484d", style:"joggers", accent:"#eef1f6" },
-      { id:"crystal124_pants", name:"Crystal Dragon Baggy Sparkle Pants", price:55, base:"#101218", style:"crystal124", accent:"#c9cfda", desc:"Baggy black sparkle pants with silver stitching, little emblems on the back of the legs, and black shoes on white soles." }
+      { id:"crystal124_pants", name:"Crystal Dragon Baggy Sparkle Pants", price:55, base:"#101218", style:"crystal124", accent:"#c9cfda", desc:"Baggy black sparkle pants with silver stitching, little emblems on the back of the legs, and black shoes on white soles." },
+      /* V1.28 Christmas 2026 — shared ids/prices with Lumilox */
+      { id:"xmas26-festive-pants", name:"Christmas Festive Pants", price:50, base:"#175c33", style:"xmas26", accent:"#c0272d", desc:"Limited Christmas 2026: green festive pants with red stripes, falling snow and white cuffs." }
     ];
     function pantsById(id){ for (var i=0;i<PANTS.length;i++) if (PANTS[i].id===id) return PANTS[i]; var c = customById(id); return (c && c.type==="pants") ? c : PANTS[0]; }
     /* T-Shirts are just decals: a picture printed on the FRONT of the torso,
@@ -19852,6 +19883,7 @@ function g121IconSVG(def){
         competitionWins78:[], eventAtt78:{}, eventClaims78:{}, /* .78 §8: Play Champion wins + event attendance / reward claims (built by ensureShopFields via ensureEventFields78) */
         gameSaves78:{}, gameSettings78:{}, gamepadOn78:true, quality78:"high", /* .78 §7B: per-game save slots { gid: { slot1, slot2, slot3 } } + per-game player settings { gid: { musicOn, quality, invertY } } + controller toggle + graphics quality (low/med/high) */
         lastDailyDay:"", dailyStreak:0, lastClaim66:"", /* .62 W3: daily visit streak; .66 W1: lastClaim66 is the last UTC claim date ("YYYY-MM-DD", "" = never claimed) */
+        xmas26Claims:{}, snow128Off:false, /* V1.28: claimed Christmas gift days {"2026-12-20":true,...} + Home snow off switch */
         following:[], /* .52 A2: UIDs I follow — followers are DERIVED (fetchFollowers52), not stored */
         inventory48:["inv-knife","inv-axe"], hotbar48:["combat_knife","battle_axe"],
         stealEgg: defaultStealEgg(), bloxburg: defaultBloxburg(), garden: defaultGarden(), pizza: defaultPizza(), ragdoll: defaultRagdoll(), brookhaven90: defaultBrookhaven90(), /* .82 W7; .90 W3 brookhaven90 */ playing:null, sfxOn:true, musicOn:true, toolbox:[],
@@ -19912,6 +19944,8 @@ function g121IconSVG(def){
       if (u.textSize78 !== "large") u.textSize78 = "normal";
       u.reduceMotion78 = !!u.reduceMotion78;
       u.highContrast78 = !!u.highContrast78;
+      /* V1.28: Christmas gift claims — only the six real gift days survive */
+      (function(){ var keep128 = {}; if (u.xmas26Claims && typeof u.xmas26Claims === "object"){ ["2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25"].forEach(function(d128){ if (u.xmas26Claims[d128]) keep128[d128] = true; }); } u.xmas26Claims = keep128; u.snow128Off = u.snow128Off === true; })();
       if (!u.notifPrefs70 || typeof u.notifPrefs70 !== "object") u.notifPrefs70 = {};
       ["friendRequests","tradeOffers","dailyReward","events","achievements","messages","groupInvites","partyInvites","gameUpdates","purchases","itemSales","creatorMilestones"].forEach(function(k){ if (u.notifPrefs70[k] !== false) u.notifPrefs70[k] = true; });
       if (!u.seenGameVers78 || typeof u.seenGameVers78 !== "object") u.seenGameVers78 = {}; /* .78 §10: { gameId: versions78.length last seen } — game-update notifications key off growth past this */
@@ -20368,6 +20402,7 @@ function g121IconSVG(def){
         quests78: (u.quests78 && typeof u.quests78 === "object") ? u.quests78 : null, season78: (u.season78 && typeof u.season78 === "object") ? u.season78 : null, favItems78: Array.isArray(u.favItems78) ? u.favItems78.slice(0, 200) : [], tradesCompleted78: typeof u.tradesCompleted78 === "number" ? u.tradesCompleted78 : 0, xp86: (typeof u.xp86 === "number" && u.xp86 > 0) ? Math.floor(u.xp86) : 0, level86: (typeof u.level86 === "number" && u.level86 >= 1) ? Math.floor(u.level86) : 1, /* .78 §6 — .86 W5: xp86/level86 ride the profile doc (public-read, like tradesCompleted78) */
         competitionWins78: Array.isArray(u.competitionWins78) ? u.competitionWins78.slice(0, 52) : [], eventAtt78: (u.eventAtt78 && typeof u.eventAtt78 === "object") ? u.eventAtt78 : {}, eventClaims78: (u.eventClaims78 && typeof u.eventClaims78 === "object") ? u.eventClaims78 : {}, /* .78 §8 */
         lastDailyDay: u.lastDailyDay || "", dailyStreak: u.dailyStreak || 0, lastClaim66: u.lastClaim66 || "", /* .62 W3; .66 W1 */
+        xmas26Claims: (function(){ var keep128 = {}; var src128 = (u.xmas26Claims && typeof u.xmas26Claims === "object") ? u.xmas26Claims : {}; ["2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25"].forEach(function(d128){ if (src128[d128]) keep128[d128] = true; }); return keep128; })(), snow128Off: u.snow128Off === true, /* V1.28 Christmas claims + snow switch (no private fields here, as always) */
         limitedSalesCredited67: Array.isArray(u.limitedSalesCredited67) ? u.limitedSalesCredited67.slice(-100) : [], /* .67 W3: credited resale-sale ids (mirrors creditedSales slice(-100)) */
         devSalesCredited68: Array.isArray(u.devSalesCredited68) ? u.devSalesCredited68.slice(-100) : [], /* .68 W2: credited dev-sale ids (mirrors limitedSalesCredited67 slice(-100)) */
         following: (u.following || []).slice(0, 1000), /* .52 A2: followers NOT persisted — derived via fetchFollowers52 */
@@ -20437,6 +20472,8 @@ function g121IconSVG(def){
       if (typeof data.lastDailyDay === "string") u.lastDailyDay = data.lastDailyDay; /* .62 W3 */
       if (typeof data.dailyStreak === "number") u.dailyStreak = data.dailyStreak; /* .62 W3 */
       if (typeof data.lastClaim66 === "string") u.lastClaim66 = data.lastClaim66; /* .66 W1: last UTC claim date */
+      if (data.xmas26Claims && typeof data.xmas26Claims === "object") u.xmas26Claims = data.xmas26Claims; /* V1.28 (ensureShopFields whitelists the six days) */
+      if (typeof data.snow128Off === "boolean") u.snow128Off = data.snow128Off; /* V1.28 */
       if (Array.isArray(data.tradeLog)) u.tradeLog = data.tradeLog; /* .67 W1 */
       if (Array.isArray(data.blockedUids)) u.blockedUids = data.blockedUids; /* .67 W1 */
       if (Array.isArray(data.appliedTrades67)) u.appliedTrades67 = data.appliedTrades67; /* .67 W1 */
@@ -21873,6 +21910,7 @@ function g121IconSVG(def){
          nulled by the exit before any nested show() runs. */
       if (typeof renderStatusBanners === "function") renderStatusBanners();
       if (typeof syncLoginAsBanner109 === "function") syncLoginAsBanner109(); /* .109: login-as banner follows navigation */
+      if (typeof syncSnow128 === "function") syncSnow128(); /* V1.28: snow only while Home is showing */
       window.scrollTo(0,0);
     }
     document.querySelectorAll(".nav button").forEach(function(b){
@@ -29428,6 +29466,7 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       syncSession78();
       syncLoginHistory88(); /* .88 W1: login history box */
       syncSessions88(); /* .88 W2: sessions list */
+      if (typeof syncSnow128 === "function") syncSnow128(); /* V1.28: snow follows Reduce motion + the snow switch */
     }
     (function(){
       var seg = $("langSeg78"); if (!seg) return;
@@ -30297,6 +30336,9 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
          account 1 day in .69). Same later-date-wins rule as lastClaim66. */
       if (typeof g.lastDailyDay === "string" && g.lastDailyDay !== "" && (typeof u.lastDailyDay !== "string" || g.lastDailyDay > u.lastDailyDay)) u.lastDailyDay = g.lastDailyDay;
       u.dailyStreak = Math.max(u.dailyStreak || 0, g.dailyStreak || 0);
+      /* V1.28: Christmas gift claims union across the merge — a gift claimed
+         as a guest can never be claimed again on the account. */
+      (function(){ if (!u.xmas26Claims || typeof u.xmas26Claims !== "object") u.xmas26Claims = {}; var gc128 = (g.xmas26Claims && typeof g.xmas26Claims === "object") ? g.xmas26Claims : {}; Object.keys(gc128).forEach(function(d128){ if (gc128[d128]) u.xmas26Claims[d128] = true; }); })();
       u.creatorEarned = Math.max(u.creatorEarned || 0, g.creatorEarned || 0);
       ["owned","ownedFaces","ownedGear","ownedShirts","ownedPants","ownedTshirts","ownedDresses","ownedArmory","ownedAcc","ownedDecals","ownedEmotes","ownedWalks","ownedPackages","ownedBodies","ownedHairs","ownedHeads120","likedGames","favGames","eventsRsvp","favItems78"].forEach(function(k){
         u[k] = unionInto(u[k], g[k]);
@@ -31000,6 +31042,9 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
         if (typeof S.user.lastClaim66 === "string" && S.user.lastClaim66 !== "" && (typeof fresh.lastClaim66 !== "string" || S.user.lastClaim66 > fresh.lastClaim66)) fresh.lastClaim66 = S.user.lastClaim66;
         if (typeof S.user.lastDailyDay === "string" && S.user.lastDailyDay !== "" && (typeof fresh.lastDailyDay !== "string" || S.user.lastDailyDay > fresh.lastDailyDay)) fresh.lastDailyDay = S.user.lastDailyDay;
         if ((S.user.dailyStreak || 0) > (fresh.dailyStreak || 0)) fresh.dailyStreak = S.user.dailyStreak;
+        /* V1.28: same guard for Christmas gift claims — an adopted pre-claim
+           snapshot must never resurrect an unclaimed gift day. */
+        (function(){ if (!fresh.xmas26Claims || typeof fresh.xmas26Claims !== "object") fresh.xmas26Claims = {}; var lc128 = (S.user.xmas26Claims && typeof S.user.xmas26Claims === "object") ? S.user.xmas26Claims : {}; Object.keys(lc128).forEach(function(d128){ if (lc128[d128]) fresh.xmas26Claims[d128] = true; }); })();
         /* .83 W0 (bug 9): same max-guard as the daily fields, for the
            per-game counters — a pre-write snapshot must never move a
            monotonically-increasing counter backwards (session 4 read 3).
@@ -36906,6 +36951,253 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       btn.addEventListener("click", function(){ openCoinTxns32(); });
       box.appendChild(btn);
     }
+    /* ================= V1.28 CHRISTMAS 2026 =================
+       Home banner + free daily gift (Dec 20-25 2026, once per day per
+       account) + light falling snow on Home in December. Gift days use
+       the player's LOCAL calendar day, the same day the banner shows.
+       Claims live on the profile (xmas26Claims, saved by profileDocData)
+       with a per-account local fallback, so a double claim is blocked
+       even if a profile save is refused or hasn't landed yet. Snow is a
+       cheap canvas: December only, Home only, pauses when the tab is
+       hidden or another view is showing, off via Settings, and off when
+       Reduce motion (profile or OS) is on. */
+    var XMAS128_GIFTS = [
+      { day:"2026-12-20", label:"Dec 20", coins:100, text:"100 Coins" },
+      { day:"2026-12-21", label:"Dec 21", itemType:"hat", itemId:"xmas26-santa-hat", text:"Christmas Santa Hat" },
+      { day:"2026-12-22", label:"Dec 22", coins:150, text:"150 Coins" },
+      { day:"2026-12-23", label:"Dec 23", itemType:"gear", itemId:"xmas26-candy-cane-gear", text:"Christmas Candy Cane" },
+      { day:"2026-12-24", label:"Dec 24", coins:250, text:"250 Coins" },
+      { day:"2026-12-25", label:"Dec 25", coins:200, itemType:"hat", itemId:"xmas26-snowflake-crown", text:"Christmas Snowflake Crown + 200 Coins" }
+    ];
+    function xmas128LocalDay(d){
+      d = d || new Date();
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    }
+    function xmas128GiftFor(day){
+      for (var i = 0; i < XMAS128_GIFTS.length; i++) if (XMAS128_GIFTS[i].day === day) return XMAS128_GIFTS[i];
+      return null;
+    }
+    function xmas128LocalKey(){
+      return "blox128-xmas-claims-" + ((S.user && S.user.uid) ? S.user.uid : "guest");
+    }
+    function xmas128LocalClaims(){
+      try {
+        var raw = localStorage.getItem(xmas128LocalKey());
+        var obj = raw ? JSON.parse(raw) : null;
+        return (obj && typeof obj === "object") ? obj : {};
+      } catch(e){ return {}; }
+    }
+    /* Union of profile + local claims; local wins are folded back into the
+       profile so they sync to the account (and to Lumilox) on next save. */
+    function xmas128Claims(){
+      var out = {};
+      if (S.user){
+        ensureShopFields(S.user);
+        Object.keys(S.user.xmas26Claims || {}).forEach(function(d){ if (S.user.xmas26Claims[d]) out[d] = true; });
+      }
+      var local = xmas128LocalClaims();
+      var folded = false;
+      Object.keys(local).forEach(function(d){
+        if (local[d] && xmas128GiftFor(d)){
+          if (!out[d] && S.user){ S.user.xmas26Claims[d] = true; folded = true; }
+          out[d] = true;
+        }
+      });
+      if (folded) saveProfile();
+      return out;
+    }
+    function xmas128MarkClaimed(day){
+      if (S.user){ ensureShopFields(S.user); S.user.xmas26Claims[day] = true; }
+      try {
+        var local = xmas128LocalClaims();
+        local[day] = true;
+        localStorage.setItem(xmas128LocalKey(), JSON.stringify(local));
+      } catch(e){}
+    }
+    function claimChristmas128(){
+      if (!S.user){ toast("Log in or play as a guest to claim your Christmas gift."); show("auth"); return; }
+      var today = xmas128LocalDay();
+      var gift = xmas128GiftFor(today);
+      if (!gift){ renderChristmas128(); toast("No Christmas gift today — gifts run Dec 20-25."); return; }
+      if (xmas128Claims()[today]){ renderChristmas128(); toast("Already claimed today's Christmas gift — come back tomorrow!"); return; }
+      /* mark FIRST, grant second: a double tap or a stale snapshot can
+         never pay the same day twice */
+      xmas128MarkClaimed(today);
+      var gotItem = false, alreadyOwned = false;
+      if (gift.itemId){
+        var list128 = ownedListFor(S.user, gift.itemType);
+        if (list128.indexOf(gift.itemId) >= 0) alreadyOwned = true;
+        else { list128.push(gift.itemId); gotItem = true; }
+        equipItem(S.user, gift.itemType, gift.itemId);
+      }
+      if (gift.coins) earnCoins(gift.coins); /* +Coins, top bar, debounced save */
+      saveProfileNow(); /* a once-a-day claim is written now, like claimDaily66 */
+      updateCoins();
+      renderChristmas128();
+      toast("Christmas gift claimed: " + gift.text + "!" +
+        (gotItem ? " It's on your avatar now." : alreadyOwned ? " You already owned the item, so it's wearing now." : ""));
+    }
+    function openChristmasBundle128(){
+      shopSearch84 = "Christmas 2026";
+      shopSort84 = "newest"; shopOwned84 = "all";
+      S.stab = "bundles";
+      show("shop");
+    }
+    function renderChristmas128(){
+      var host = $("xmas128Home");
+      if (!host) return;
+      var now = new Date();
+      /* banner is a December 2026 event; snow (below) is every December */
+      if (!(now.getFullYear() === 2026 && now.getMonth() === 11)){ host.innerHTML = ""; return; }
+      var today = xmas128LocalDay(now);
+      var gift = xmas128GiftFor(today);
+      var claims = xmas128Claims();
+      var dayNum = now.getDate();
+      var head, body, action = "";
+      if (dayNum < 20){
+        var ms128 = new Date(2026, 11, 20).getTime() - now.getTime();
+        var d128 = Math.floor(ms128 / 86400000), h128 = Math.floor((ms128 % 86400000) / 3600000);
+        head = "Christmas is coming to Blox";
+        body = "Falling snow on Home, the limited Christmas 2026 bundle in the Shop, and a <b>free gift every day Dec 20-25</b> — first gift in <b>" +
+          (d128 > 0 ? d128 + " day" + (d128 === 1 ? "" : "s") + " " : "") + h128 + "h</b>. Everything is free and anything you claim is yours forever.";
+      } else if (gift){
+        head = dayNum === 25 ? "Merry Christmas, " + esc((S.user && S.user.name) || "friend") + "!" : "Your free Christmas gift is here";
+        body = "Today's gift (Dec " + dayNum + "): <b>" + esc(gift.text) + "</b>. One claim per day, free — come back tomorrow for the next one." +
+          (gift.itemId && S.user && ownedListFor(S.user, gift.itemType).indexOf(gift.itemId) >= 0 && !claims[today]
+            ? " You already own that item, so claiming puts it on your avatar." : "");
+        if (!S.user) action = '<button class="btn btn-gold" type="button" id="xmas128Claim">Log in to claim</button>';
+        else if (claims[today]) action = '<button class="btn btn-green" type="button" disabled>Claimed today — come back tomorrow</button>';
+        else action = '<button class="btn btn-green" type="button" id="xmas128Claim">Claim free gift: ' + esc(gift.text) + '</button>';
+      } else {
+        head = "Christmas gifts have finished";
+        body = "The Dec 20-25 daily gifts are closed now — everything you claimed is yours forever. The limited Christmas 2026 bundle and pieces are still in the Shop.";
+      }
+      var chips = XMAS128_GIFTS.map(function(g){
+        var cls = "xmas128-chip" + (g.day === today ? " xmas128-chip-today" : claims[g.day] ? " xmas128-chip-done" : "");
+        var icon = g.itemId ? itemArt({ type: g.itemType, id: g.itemId }) : "";
+        return '<span class="' + cls + '">' + icon + esc(g.label) + " · " + esc(g.text) + (claims[g.day] ? " ✓" : "") + '</span>';
+      }).join("");
+      host.innerHTML = '<div class="xmas128-banner">' +
+        '<svg class="xmas128-trees" viewBox="0 0 180 110" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+        '<path d="M30 18 L52 66 L8 66 Z" fill="#0f3d22"/><path d="M30 38 L56 92 L4 92 Z" fill="#175c33"/>' +
+        '<path d="M96 6 L124 62 L68 62 Z" fill="#0f3d22"/><path d="M96 30 L128 96 L64 96 Z" fill="#1f6b2a"/>' +
+        '<path d="M152 26 L172 70 L132 70 Z" fill="#0f3d22"/><path d="M152 46 L176 96 L128 96 Z" fill="#175c33"/>' +
+        '<circle cx="30" cy="56" r="4" fill="#e5484d"/><circle cx="96" cy="48" r="4.5" fill="#f5b301"/><circle cx="108" cy="72" r="4" fill="#e5484d"/><circle cx="84" cy="78" r="4" fill="#39c2e8"/><circle cx="152" cy="66" r="4" fill="#f5b301"/>' +
+        '<ellipse cx="90" cy="104" rx="88" ry="8" fill="#ffffff" opacity=".9"/></svg>' +
+        '<h2>' + head + '</h2><p>' + body + '</p>' +
+        '<div class="xmas128-row">' + action +
+        '<button class="btn btn-blue" type="button" id="xmas128Bundle">See the Christmas 2026 Bundle · 450 Coins</button>' +
+        '<span style="font-size:.88rem;opacity:.92">Snow on Home can be turned off in Settings → Appearance.</span></div>' +
+        '<div class="xmas128-chips">' + chips + '</div></div>';
+      var cb = $("xmas128Claim");
+      if (cb) cb.addEventListener("click", claimChristmas128);
+      var bb = $("xmas128Bundle");
+      if (bb) bb.addEventListener("click", openChristmasBundle128);
+    }
+    /* ---- falling snow: December, Home only, cheap canvas ---- */
+    var snow128 = { canvas:null, ctx:null, flakes:[], raf:0, running:false, w:0, h:0 };
+    function snow128Off(){
+      try { if (localStorage.getItem("blox128-snow-off") === "1") return true; } catch(e){}
+      return !!(S.user && S.user.snow128Off === true);
+    }
+    function snow128ReduceMotion(){
+      if (S.user && S.user.reduceMotion78) return true;
+      try { return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch(e){ return false; }
+    }
+    function snow128Wanted(){
+      if (new Date().getMonth() !== 11) return false; /* December only — off again in January */
+      if (document.hidden) return false;
+      var home = $("view-home");
+      if (!home || !home.classList.contains("active")) return false;
+      if (snow128Off() || snow128ReduceMotion()) return false;
+      return true;
+    }
+    function snow128Resize(){
+      if (!snow128.canvas) return;
+      var dpr = Math.min(1.5, window.devicePixelRatio || 1);
+      snow128.w = window.innerWidth; snow128.h = window.innerHeight;
+      snow128.canvas.width = Math.round(snow128.w * dpr);
+      snow128.canvas.height = Math.round(snow128.h * dpr);
+      snow128.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var low128 = S.user && S.user.quality78 === "low";
+      var count128 = low128 ? 32 : Math.max(36, Math.min(90, Math.round(snow128.w / 14)));
+      snow128.flakes = [];
+      for (var i = 0; i < count128; i++){
+        snow128.flakes.push({
+          x: Math.random() * snow128.w, y: Math.random() * snow128.h,
+          r: 1.1 + Math.random() * 2.4, vy: 22 + Math.random() * 38,
+          sway: 8 + Math.random() * 18, phase: Math.random() * 6.28,
+          alpha: 0.45 + Math.random() * 0.5
+        });
+      }
+    }
+    function snow128Frame(t){
+      if (!snow128.running) return;
+      if (!snow128Wanted()){ stopSnow128(); return; }
+      var ctx = snow128.ctx;
+      ctx.clearRect(0, 0, snow128.w, snow128.h);
+      ctx.fillStyle = "#ffffff";
+      var dt = Math.min(0.05, (t - (snow128.last || t)) / 1000 || 0.016);
+      snow128.last = t;
+      for (var i = 0; i < snow128.flakes.length; i++){
+        var f = snow128.flakes[i];
+        f.y += f.vy * dt;
+        f.phase += dt * 1.4;
+        if (f.y > snow128.h + 6){ f.y = -6; f.x = Math.random() * snow128.w; }
+        ctx.globalAlpha = f.alpha;
+        ctx.beginPath();
+        ctx.arc(f.x + Math.sin(f.phase) * f.sway * 0.35, f.y, f.r, 0, 6.29);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      snow128.raf = requestAnimationFrame(snow128Frame);
+    }
+    function startSnow128(){
+      if (snow128.running) return;
+      if (!snow128.canvas){
+        snow128.canvas = document.createElement("canvas");
+        snow128.canvas.id = "snow128";
+        snow128.canvas.setAttribute("aria-hidden", "true");
+        document.body.appendChild(snow128.canvas);
+        snow128.ctx = snow128.canvas.getContext("2d");
+      }
+      snow128.canvas.hidden = false;
+      snow128Resize();
+      snow128.running = true;
+      snow128.last = 0;
+      snow128.raf = requestAnimationFrame(snow128Frame);
+    }
+    function stopSnow128(){
+      snow128.running = false;
+      if (snow128.raf) cancelAnimationFrame(snow128.raf);
+      snow128.raf = 0;
+      if (snow128.canvas){
+        snow128.canvas.hidden = true;
+        if (snow128.ctx) snow128.ctx.clearRect(0, 0, snow128.w, snow128.h);
+      }
+    }
+    function syncSnow128(){
+      if (typeof snow128 === "undefined" || !snow128) return; /* boot: applyPrefs78 runs before this block's vars init */
+      if (snow128Wanted()) startSnow128(); else stopSnow128();
+      syncSnowBtn128();
+    }
+    function syncSnowBtn128(){
+      var b = $("btnSnow128");
+      if (b) b.textContent = "Christmas snow: " + (snow128Off() ? "Off" : "On");
+    }
+    (function(){
+      var b = $("btnSnow128");
+      if (b) b.addEventListener("click", function(){
+        var off = !snow128Off();
+        try { localStorage.setItem("blox128-snow-off", off ? "1" : "0"); } catch(e){}
+        if (S.user){ ensureShopFields(S.user); S.user.snow128Off = off; saveProfile(); }
+        syncSnow128();
+        toast(off ? "Christmas snow off." : "Christmas snow on — it falls on Home in December.");
+      });
+      document.addEventListener("visibilitychange", syncSnow128);
+      window.addEventListener("resize", function(){ if (snow128.running) snow128Resize(); });
+    })();
+
     function renderHome(){
       /* .53: the homepage subtitle counts the live games — the static HTML
          still said "Eight worlds" with 20 games on the page. .77 P14: count
@@ -36918,6 +37210,8 @@ function verifyAssertion73(assertion, expectedChallengeB64) {
       var total62 = allGames62().length;
       if (sub53) sub53.textContent = total62 + (total62 === 1 ? " game" : " games") + " to play, and a studio to build your own.";
       renderStatusBanners();
+      renderChristmas128(); /* V1.28 Christmas banner + daily gift */
+      syncSnow128(); /* V1.28 December snow on Home */
       renderHomeProfile();
       bindHomeStatic62();
       touchDaily62();
@@ -40690,6 +40984,14 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
        Equip-all instead. The card lists every piece (mini icon + name +
        price or "Owned") so the discount is auditable at a glance. */
     var OUTFIT_BUNDLES84 = [
+      /* V1.28 Christmas 2026 — shared id/price with Lumilox. Pieces are
+         ordered so Equip-all ends wearing the Santa hat + candy cane (one
+         hat and one gear slot); the antlers, snowflake crown and snow
+         globe stay in your inventory to swap in. Price is a flat 450 for
+         the whole set — bundleSums84 charges only unowned pieces, capped
+         at 450, instead of the usual 10%-off rule. */
+      { id: "christmas-2026-bundle", name: "Christmas 2026 Bundle", icon: "", desc: "Limited Christmas 2026: all 8 Christmas pieces — Santa hat, reindeer antlers, snowflake crown, Christmas sweater, festive pants, gingerbread face, candy cane and snow globe. Equip-all wears the Santa hat and candy cane; swap the other hats and gear in any time. Pieces you already own are never charged twice, and everything you get is yours forever.",
+        pieces: [ { type: "hat", id: "xmas26-reindeer-antlers" }, { type: "hat", id: "xmas26-snowflake-crown" }, { type: "hat", id: "xmas26-santa-hat" }, { type: "shirt", id: "xmas26-christmas-sweater" }, { type: "pants", id: "xmas26-festive-pants" }, { type: "face", id: "xmas26-gingerbread-face" }, { type: "gear", id: "xmas26-snow-globe-gear" }, { type: "gear", id: "xmas26-candy-cane-gear" } ] },
       { id: "crystal124", name: "Crystal Dragon Avatar", icon: "🐉", desc: "Messy black hair over the whole face with one big white star, a black-and-white crystal shard crown, skeleton hands at the neck, sparkle wing-emblem outfit with a chain necklace, and a huge dragon-head scythe worn diagonally across the back.",
         pieces: [ { type: "hair", id: "crystal124_hair" }, { type: "hat", id: "crystal124_horns" }, { type: "face", id: "crystal124_face" }, { type: "shirt", id: "crystal124_shirt" }, { type: "pants", id: "crystal124_pants" }, { type: "acc", id: "crystal124_wingtail", slot: "back" }, { type: "acc", id: "crystal124_chain", slot: "neck" }, { type: "gear", id: "crystal124_claw" } ] },
       { id: "royal84", name: "Royal Outfit", icon: "👑", desc: "Crown, golden grin and full royal dress — fit for the owner of Blox.",
@@ -40811,7 +41113,10 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         if (bundleOwnsPiece84(piece, u)) ownedCount++;
         else { unownedCount++; unownedSum += price; }
       });
-      return { full: full, unownedSum: unownedSum, ownedCount: ownedCount, unownedCount: unownedCount, price: Math.floor(unownedSum * 0.9) };
+      /* V1.28: the Christmas bundle is a flat 450 for the set — charge only
+         the unowned pieces, capped at 450 (never the 10%-off price). */
+      var price84 = bundle.id === "christmas-2026-bundle" ? Math.min(450, unownedSum) : Math.floor(unownedSum * 0.9);
+      return { full: full, unownedSum: unownedSum, ownedCount: ownedCount, unownedCount: unownedCount, price: price84 };
     }
     function buyBundle84(bundle){
       if (!S.user || !bundle) return;
@@ -40914,6 +41219,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
     }
     function bundlePreview110(bundle){
       if (bundle.id === "crystal124") return crystal124BundleArt(); /* V1.26: the scythe needs its own framing */
+      if (bundle.id === "christmas-2026-bundle") return xmas128BundleArt(); /* V1.28: composed Christmas scene, no emoji */
       var byType = {}, accs = [], arms = [];
       (bundle.pieces || []).forEach(function(piece){
         var def = bundlePieceDef84(piece); if (!def) return;
@@ -40989,9 +41295,9 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         card.setAttribute("data-name84", bundle.name + " " + bundle.desc + " " + pieceNames110);
         card.setAttribute("data-price84", sums.price);
         card.setAttribute("data-owned84", sums.unownedCount === 0 ? "1" : "0");
-        var isNew110 = /(110|116|124)$/.test(bundle.id); /* V1.16 bundles get the NEW badge too */
+        var isNew110 = /(110|116|124)$/.test(bundle.id) || bundle.id === "christmas-2026-bundle"; /* V1.16 bundles get the NEW badge too; V1.28 Christmas */
         var head = '<span class="art">' + bundlePreview110(bundle) + '</span>' +
-          '<span class="nm">' + bundle.icon + ' ' + esc(bundle.name) + (isNew110 ? ' <span style="background:var(--accent,#8b4fa8);color:#fff;border-radius:999px;padding:.05rem .45rem;font-size:.68rem;font-weight:800;vertical-align:middle">NEW</span>' : '') + '</span>' +
+          '<span class="nm">' + (bundle.icon ? bundle.icon + ' ' : '') + esc(bundle.name) + (bundle.id === "christmas-2026-bundle" ? ' <span style="background:#175c33;color:#fff;border-radius:999px;padding:.05rem .45rem;font-size:.68rem;font-weight:800;vertical-align:middle">LIMITED</span>' : '') + (isNew110 ? ' <span style="background:var(--accent,#8b4fa8);color:#fff;border-radius:999px;padding:.05rem .45rem;font-size:.68rem;font-weight:800;vertical-align:middle">NEW</span>' : '') + '</span>' +
           '<span style="color:var(--muted);font-size:.82rem">' + esc(bundle.desc) + '</span>';
         card.innerHTML = head;
         var contents = document.createElement("div");
@@ -41015,6 +41321,9 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         priceLine.style.cssText = "display:flex;flex-direction:column;align-items:center;gap:.15rem";
         priceLine.innerHTML = sums.unownedCount === 0
           ? '<span class="own-label">Owned — every piece is yours</span>'
+          : bundle.id === "christmas-2026-bundle"
+          ? '<span class="pr"><span class="coin-ico"></span>' + (sums.price < sums.unownedSum ? '<s style="opacity:.6">' + fmtCoins(sums.unownedSum) + '</s> ' : '') + fmtCoins(sums.price) + ' Coins</span>' +
+            '<span style="color:var(--green);font-size:.82rem;font-weight:700">Limited Christmas price · 450 for the whole set' + (sums.ownedCount ? ' · ' + sums.ownedCount + ' piece' + (sums.ownedCount === 1 ? '' : 's') + ' already owned, not charged' : '') + '</span>'
           : '<span class="pr"><span class="coin-ico"></span><s style="opacity:.6">' + fmtCoins(sums.unownedSum) + '</s> ' + fmtCoins(sums.price) + ' Coins</span>' +
             '<span style="color:var(--green);font-size:.82rem;font-weight:700">Save ' + fmtCoins(sums.unownedSum - sums.price) + ' Coins · 10% off' + (sums.ownedCount ? ' · ' + sums.ownedCount + ' piece' + (sums.ownedCount === 1 ? '' : 's') + ' already owned, not charged' : '') + '</span>';
         card.appendChild(priceLine);
@@ -43371,7 +43680,160 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         '<g transform="translate(20 34) scale(0.36)">' + crystal124CollarArt() + '</g>' +
         '</svg>';
     }
-    function shirtSVG(id){ if (id === "crystal124_shirt") return crystal124Art("shirt"); var _it116 = shirtById(id); if (_it116 && _it116.pat116) return pat116Wrap(shirtSVGInner116(id), _it116); return shirtSVGInner116(id); } /* V1.16 pattern overlay */
+    /* ================= V1.28 CHRISTMAS 2026 ART =================
+       Drawn composed icons for the Christmas bundle + pieces (no emoji),
+       in the crystal124Art pattern: one 100x100 frame per piece, night-sky
+       backdrop with snow, the piece itself built from shapes. */
+    function xmas128SnowDots(pts){
+      return pts.map(function(q){ return '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="' + (q[2] || 2.2) + '" fill="#ffffff" opacity=".9"/>'; }).join("");
+    }
+    function xmas128Flake(cx, cy, r, col){
+      var out = '<g stroke="' + col + '" stroke-width="' + Math.max(1.6, r * 0.16) + '" stroke-linecap="round">';
+      for (var k = 0; k < 6; k++){
+        var a = k * Math.PI / 3, dx = Math.cos(a), dy = Math.sin(a);
+        out += '<path d="M' + cx + ' ' + cy + ' L' + (cx + dx * r).toFixed(1) + ' ' + (cy + dy * r).toFixed(1) + '"/>' +
+          '<path d="M' + (cx + dx * r * 0.62).toFixed(1) + ' ' + (cy + dy * r * 0.62).toFixed(1) +
+          ' L' + (cx + dx * r * 0.62 + Math.cos(a + 0.7) * r * 0.34).toFixed(1) + ' ' + (cy + dy * r * 0.62 + Math.sin(a + 0.7) * r * 0.34).toFixed(1) +
+          ' M' + (cx + dx * r * 0.62).toFixed(1) + ' ' + (cy + dy * r * 0.62).toFixed(1) +
+          ' L' + (cx + dx * r * 0.62 + Math.cos(a - 0.7) * r * 0.34).toFixed(1) + ' ' + (cy + dy * r * 0.62 + Math.sin(a - 0.7) * r * 0.34).toFixed(1) + '"/>';
+      }
+      return out + '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r * 0.16).toFixed(1) + '" fill="' + col + '" stroke="none"/></g>';
+    }
+    function xmas128Tree(cx, top, h, w){
+      var out = "";
+      for (var i = 0; i < 3; i++){
+        var y0 = top + h * i / 3, ww = w * (0.45 + i * 0.28);
+        out += '<path d="M' + cx + ' ' + y0 + ' L' + (cx + ww) + ' ' + (y0 + h * 0.42) + ' L' + (cx - ww) + ' ' + (y0 + h * 0.42) + ' Z" fill="' + (i % 2 ? "#1f6b2a" : "#175c33") + '"/>';
+      }
+      out += '<rect x="' + (cx - 3) + '" y="' + (top + h * 0.98) + '" width="6" height="' + (h * 0.14) + '" fill="#7a4a21"/>';
+      return out;
+    }
+    function xmas128Art(kind){
+      var open = '<svg class="face-art" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+        '<rect x="3" y="3" width="94" height="94" rx="14" fill="#12283f"/>' +
+        xmas128SnowDots([[14,16],[30,10],[52,14],[74,9],[88,20],[18,38],[90,44],[10,64],[92,72],[24,88],[80,90]]);
+      if (kind === "santa") return open +
+        '<rect x="26" y="62" width="48" height="34" rx="10" fill="#f5cd30"/>' +
+        '<path d="M24 64 Q24 28 52 24 Q78 20 88 38 Q94 50 80 52 Q90 34 66 34 L28 50 Z" fill="#c0272d"/>' +
+        '<path d="M30 58 Q34 36 54 31" stroke="#e5484d" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+        '<rect x="21" y="57" width="58" height="12" rx="6" fill="#ffffff"/>' +
+        '<circle cx="85" cy="50" r="8.5" fill="#ffffff"/>' +
+        '<path d="M34 57 Q26 46 18 48 Q24 58 34 57 Z M36 55 Q36 43 28 39 Q27 51 36 55 Z" fill="#1f6b2a"/>' +
+        '<circle cx="33" cy="54" r="3.4" fill="#e5484d"/><circle cx="39" cy="57" r="3" fill="#e5484d"/><circle cx="30" cy="59" r="2.8" fill="#e5484d"/>' +
+        '<circle cx="70" cy="63" r="4.5" fill="#f5b301"/><path d="M67 65 Q70 68 73 65" stroke="#8a6d1f" stroke-width="1.8" fill="none"/>' +
+        '</svg>';
+      if (kind === "antlers") return open +
+        '<rect x="26" y="60" width="48" height="36" rx="10" fill="#f5cd30"/>' +
+        '<g stroke="#8a5a2b" stroke-width="6" fill="none" stroke-linecap="round">' +
+        '<path d="M34 58 Q24 34 12 24 M27 42 Q17 40 11 33 M30 50 Q21 49 15 43"/>' +
+        '<path d="M66 58 Q76 34 88 24 M73 42 Q83 40 89 33 M70 50 Q79 49 85 43"/></g>' +
+        '<path d="M26 62 A24 21 0 0 1 74 62 Z" fill="#5f3713"/>' +
+        '<circle cx="16" cy="30" r="4.6" fill="#e5484d"/><circle cx="84" cy="30" r="4.6" fill="#3f9e4d"/>' +
+        '<circle cx="24" cy="44" r="4" fill="#f5b301"/><circle cx="76" cy="44" r="4" fill="#e5484d"/>' +
+        '<circle cx="38" cy="52" r="3.6" fill="#3f9e4d"/><circle cx="62" cy="52" r="3.6" fill="#f5b301"/>' +
+        '<circle cx="50" cy="58" r="4.4" fill="#e5484d"/>' +
+        '</svg>';
+      if (kind === "snowcrown") return open +
+        '<rect x="26" y="62" width="48" height="34" rx="10" fill="#f5cd30"/>' +
+        '<path d="M24 64 L24 34 L36 46 L50 26 L64 46 L76 34 L76 64 Z" fill="#bfe8ff" stroke="#39c2e8" stroke-width="2.5"/>' +
+        '<rect x="24" y="56" width="52" height="9" fill="#7fd4f2"/>' +
+        xmas128Flake(50, 44, 11, "#ffffff") +
+        '<circle cx="33" cy="60" r="3.4" fill="#e5484d"/><circle cx="67" cy="60" r="3.4" fill="#3f9e4d"/><circle cx="50" cy="60" r="3.6" fill="#f5b301"/>' +
+        xmas128Flake(24, 26, 6, "#dff4ff") + xmas128Flake(76, 26, 6, "#dff4ff") + xmas128Flake(50, 16, 7, "#ffffff") +
+        '</svg>';
+      if (kind === "sweater") return open +
+        '<rect x="12" y="26" width="16" height="50" rx="6" fill="#a81f28"/><rect x="72" y="26" width="16" height="50" rx="6" fill="#a81f28"/>' +
+        '<rect x="13" y="68" width="14" height="9" fill="#ffffff"/><rect x="73" y="68" width="14" height="9" fill="#ffffff"/>' +
+        '<rect x="26" y="18" width="48" height="66" rx="7" fill="#c0272d"/>' +
+        '<path d="M40 18 L50 27 L60 18 L60 24 L50 33 L40 24 Z" fill="#ffffff"/>' +
+        xmas128Tree(50, 34, 38, 17) +
+        crystal126Star(50, 31, 6.5, "#f5b301") +
+        '<circle cx="43" cy="52" r="3" fill="#e5484d"/><circle cx="57" cy="56" r="3" fill="#f5b301"/><circle cx="50" cy="64" r="3" fill="#39c2e8"/><circle cx="40" cy="66" r="2.6" fill="#ffffff"/><circle cx="60" cy="68" r="2.6" fill="#e56bb1"/>' +
+        '<rect x="26" y="76" width="48" height="8" fill="#ffffff"/>' +
+        xmas128SnowDots([[34,44,1.8],[66,42,1.8],[32,70,1.8],[68,72,1.8]]) +
+        '</svg>';
+      if (kind === "pants") return open +
+        '<rect x="24" y="8" width="52" height="12" rx="4" fill="#7a1622"/><rect x="44" y="10" width="12" height="8" fill="#f5b301"/><rect x="47.5" y="12" width="5" height="4" fill="#7a1622"/>' +
+        '<path d="M26 18 L48 18 L47 82 L22 82 Z" fill="#175c33"/><path d="M52 18 L74 18 L78 82 L53 82 Z" fill="#175c33"/>' +
+        '<path d="M30 20 L27 80 M70 20 L73 80" stroke="#e5484d" stroke-width="4"/>' +
+        xmas128SnowDots([[38,34,2.4],[62,30,2.4],[36,56,2.2],[64,60,2.2],[44,70,2],[58,46,2]]) +
+        '<circle cx="40" cy="46" r="2.6" fill="#f5b301"/><circle cx="60" cy="72" r="2.6" fill="#e5484d"/>' +
+        '<rect x="21" y="80" width="27" height="10" rx="3" fill="#ffffff"/><rect x="52" y="80" width="27" height="10" rx="3" fill="#ffffff"/>' +
+        '</svg>';
+      if (kind === "face") return open +
+        '<rect x="16" y="10" width="68" height="80" rx="18" fill="#a05a2c"/>' +
+        '<rect x="21" y="15" width="58" height="70" rx="14" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="6 5"/>' +
+        '<circle cx="38" cy="42" r="5.5" fill="#ffffff"/><circle cx="62" cy="42" r="5.5" fill="#ffffff"/>' +
+        '<circle cx="50" cy="55" r="6" fill="#e5484d"/><circle cx="48" cy="53" r="2" fill="#ffb3b8"/>' +
+        '<path d="M34 66 Q50 80 66 66" stroke="#ffffff" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+        '<circle cx="29" cy="58" r="6" fill="#e56bb1" opacity=".65"/><circle cx="71" cy="58" r="6" fill="#e56bb1" opacity=".65"/>' +
+        '<circle cx="38" cy="26" r="3" fill="#3f9e4d"/><circle cx="50" cy="23" r="3" fill="#f5b301"/><circle cx="62" cy="26" r="3" fill="#39c2e8"/>' +
+        '</svg>';
+      if (kind === "candycane") return open +
+        '<path d="M42 92 L42 34 Q42 14 60 14 Q78 14 78 32 Q78 46 66 46" fill="none" stroke="#ffffff" stroke-width="15" stroke-linecap="round"/>' +
+        '<path d="M42 92 L42 34 Q42 14 60 14 Q78 14 78 32 Q78 46 66 46" fill="none" stroke="#c0272d" stroke-width="15" stroke-dasharray="11 13" stroke-linecap="butt"/>' +
+        '<path d="M42 58 L24 44 Q16 58 28 64 L42 66 Z M42 58 L60 44 Q68 58 56 64 L42 66 Z" fill="#1f6b2a"/>' +
+        '<circle cx="42" cy="61" r="5.5" fill="#175c33"/>' +
+        '<circle cx="42" cy="61" r="2.4" fill="#f5b301"/>' +
+        xmas128Flake(20, 24, 7, "#dff4ff") + xmas128Flake(84, 78, 6, "#ffffff") +
+        '</svg>';
+      if (kind === "snowglobe") return open +
+        '<circle cx="50" cy="44" r="33" fill="#bfe8ff" opacity=".28"/>' +
+        '<circle cx="50" cy="44" r="33" fill="none" stroke="#dff4ff" stroke-width="3"/>' +
+        '<ellipse cx="50" cy="70" rx="26" ry="7" fill="#ffffff"/>' +
+        xmas128Tree(50, 26, 40, 17) +
+        crystal126Star(50, 23, 6, "#f5b301") +
+        '<circle cx="43" cy="46" r="2.8" fill="#e5484d"/><circle cx="57" cy="52" r="2.8" fill="#f5b301"/><circle cx="50" cy="60" r="2.8" fill="#39c2e8"/>' +
+        xmas128SnowDots([[30,34,2.2],[70,32,2.2],[36,58,2],[66,60,2],[50,16,2],[26,50,1.8],[74,48,1.8]]) +
+        '<path d="M34 26 Q40 18 50 17" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/>' +
+        '<path d="M28 76 L72 76 L76 90 L24 90 Z" fill="#a81f28"/>' +
+        '<rect x="24" y="86" width="52" height="6" rx="3" fill="#f5b301"/>' +
+        '<circle cx="50" cy="82" r="3.4" fill="#f5b301"/>' +
+        '</svg>';
+      return open + '</svg>';
+    }
+    /* the bundle card: the whole Christmas look in one frame — gingerbread
+       face, Santa hat, tree sweater, festive pants, candy cane in hand,
+       snow globe beside, antlers + snowflake crown floating as the swaps */
+    function xmas128BundleArt(){
+      return '<svg viewBox="0 0 100 118" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Christmas 2026 Bundle preview">' +
+        '<rect x="2" y="2" width="96" height="114" rx="14" fill="#12283f"/>' +
+        xmas128SnowDots([[10,12],[26,8],[48,12],[70,7],[90,14],[8,40],[93,44],[12,84],[90,96],[30,108],[66,110]]) +
+        xmas128Tree(12, 62, 40, 13) + xmas128Tree(89, 66, 36, 12) +
+        '<ellipse cx="50" cy="110" rx="42" ry="7" fill="#ffffff" opacity=".92"/>' +
+        /* candy cane behind the right arm */
+        '<path d="M74 104 L74 58 Q74 44 85 44 Q94 44 94 53 Q94 60 87 60" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>' +
+        '<path d="M74 104 L74 58 Q74 44 85 44 Q94 44 94 53 Q94 60 87 60" fill="none" stroke="#c0272d" stroke-width="8" stroke-dasharray="7 8"/>' +
+        /* arms + sweater */
+        '<rect x="22" y="52" width="11" height="30" rx="4" fill="#a81f28"/><rect x="67" y="52" width="11" height="30" rx="4" fill="#a81f28"/>' +
+        '<rect x="23" y="78" width="9" height="7" fill="#ffffff"/><rect x="68" y="78" width="9" height="7" fill="#ffffff"/>' +
+        '<rect x="32" y="48" width="36" height="36" rx="5" fill="#c0272d"/>' +
+        xmas128Tree(50, 56, 22, 10) + crystal126Star(50, 54, 4.5, "#f5b301") +
+        '<circle cx="45" cy="68" r="2.2" fill="#e5484d"/><circle cx="55" cy="72" r="2.2" fill="#f5b301"/><circle cx="50" cy="78" r="2.2" fill="#39c2e8"/>' +
+        '<rect x="32" y="79" width="36" height="5" fill="#ffffff"/>' +
+        /* festive pants */
+        '<path d="M33 84 L48 84 L47 106 L31 106 Z" fill="#175c33"/><path d="M52 84 L67 84 L69 106 L53 106 Z" fill="#175c33"/>' +
+        '<path d="M36 86 L34 104 M64 86 L66 104" stroke="#e5484d" stroke-width="3"/>' +
+        '<rect x="30" y="103" width="18" height="6" rx="2" fill="#ffffff"/><rect x="52" y="103" width="18" height="6" rx="2" fill="#ffffff"/>' +
+        /* gingerbread head + Santa hat */
+        '<rect x="35" y="18" width="30" height="30" rx="8" fill="#a05a2c"/>' +
+        '<circle cx="44" cy="32" r="2.8" fill="#ffffff"/><circle cx="56" cy="32" r="2.8" fill="#ffffff"/>' +
+        '<circle cx="50" cy="38" r="3.2" fill="#e5484d"/>' +
+        '<path d="M43 43 Q50 49 57 43" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+        '<path d="M33 22 Q33 6 50 5 Q64 4 70 13 Q74 20 65 21 Q70 11 56 12 L36 18 Z" fill="#c0272d"/>' +
+        '<rect x="32" y="18" width="36" height="7" rx="3.5" fill="#ffffff"/>' +
+        '<circle cx="68" cy="19" r="5" fill="#ffffff"/>' +
+        '<path d="M38 18 Q33 11 28 12 Q32 18 38 18 Z" fill="#1f6b2a"/><circle cx="37" cy="16" r="2.2" fill="#e5484d"/>' +
+        /* snow globe at the left foot, crown + antlers as swap-ins up top */
+        '<circle cx="17" cy="94" r="11" fill="#bfe8ff" opacity=".3"/><circle cx="17" cy="94" r="11" fill="none" stroke="#dff4ff" stroke-width="2"/>' +
+        xmas128Tree(17, 88, 13, 6) +
+        '<path d="M9 104 L25 104 L27 110 L7 110 Z" fill="#a81f28"/>' +
+        xmas128Flake(88, 24, 8, "#dff4ff") +
+        '<g stroke="#8a5a2b" stroke-width="3.4" fill="none" stroke-linecap="round"><path d="M14 34 Q9 22 4 17 M11 27 Q6 26 3 22"/><path d="M22 34 Q27 22 32 17 M25 27 Q30 26 33 22"/></g>' +
+        '<circle cx="7" cy="20" r="2.6" fill="#e5484d"/><circle cx="29" cy="20" r="2.6" fill="#3f9e4d"/>' +
+        '</svg>';
+    }
+    function shirtSVG(id){ if (id === "xmas26-christmas-sweater") return xmas128Art("sweater"); if (id === "crystal124_shirt") return crystal124Art("shirt"); var _it116 = shirtById(id); if (_it116 && _it116.pat116) return pat116Wrap(shirtSVGInner116(id), _it116); return shirtSVGInner116(id); } /* V1.16 pattern overlay */
     function shirtSVGInner116(id){
       var sh = shirtById(id);
       var open = '<svg class="face-art" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">';
@@ -43409,7 +43871,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       if (sh.img) inner += '<image href="' + esc(sh.img) + '" x="30" y="20" width="40" height="58" preserveAspectRatio="xMidYMid slice"/>';
       return open + inner + '</svg>';
     }
-    function pantsSVG(id){ if (id === "crystal124_pants") return crystal124Art("pants"); var _it116 = pantsById(id); if (_it116 && _it116.pat116) return pat116Wrap(pantsSVGInner116(id), _it116); return pantsSVGInner116(id); } /* V1.16 pattern overlay */
+    function pantsSVG(id){ if (id === "xmas26-festive-pants") return xmas128Art("pants"); if (id === "crystal124_pants") return crystal124Art("pants"); var _it116 = pantsById(id); if (_it116 && _it116.pat116) return pat116Wrap(pantsSVGInner116(id), _it116); return pantsSVGInner116(id); } /* V1.16 pattern overlay */
     function pantsSVGInner116(id){
       var pn = pantsById(id);
       var open = '<svg class="face-art" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">';
@@ -43655,7 +44117,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
     var HAT_PRIMARY_SVG = { cap:"#e5484d", beanie:"#0b7fd4", cone:"#f2780c", tophat:"#23252b", catears:"#e56bb1", horns:"#e5484d", halo:"#f5b301", party:"#8b4fa8", flower:"#e56bb1", headphones:"#23252b", pirate:"#23252b", wizard:"#274e8c", crown:"#f5b301", bow:"#e5484d", headband:"#e56bb1", sombrero:"#ecd28a", chef:"#eef1f6", antlers:"#7a4a21", propeller:"#0b7fd4", tiara:"#b26ae0", santa:"#e5484d", dogears:"#7a4a21", wolfears:"#8f9bb0", foxears:"#f2780c", bunnyears:"#e56bb1", bearears:"#8a5a2b", v79_baseball_cap:"#e5484d", v79_sun_hat:"#f5b301", v79_night_cap:"#274e8c", v79_feather_hat:"#8b4fa8", v79_sailor_hat:"#eef1f6", v79_paper_crown:"#f5b301", v79_flower_band:"#e56bb1", v79_earmuffs:"#e5484d", capback101:"#23252b", visorhat101:"#f2780c" };
     var GEAR_PRIMARY_3D = { sword:0xdbe2f5, shield:0x0b7fd4, wings:0xeef1f6, balloon:0xe5484d, kite_shield:0x0b7fd4, tower_shield:0x5b6b8c, battle_axe:0xdbe2f5, war_hammer:0x8f9bb0, katana:0xdbe2f5, trident:0x39c2e8, archer_bow:0x7a4a21, magic_staff:0x8b4fa8, guitar:0xf2780c, umbrella:0xe5484d, lantern:0xf5b301, blaster:0x39c2e8, slingshot:0x7a4a21, crossbow:0x8a5a2b, spear:0xdbe2f5, battle_hammer:0xf5b301, dual_daggers:0x39c2e8, pistol:0x23252b, rifle:0x5b6b3f, shotgun:0x8a5a2b, sniper:0x39415a, v79_star_wand:0xf5b301, v79_bubble_sword:0xbfe8ff }; /* .52: gun shapes */
     var HAT_PRIMARY_3D = { cap:0xe5484d, beanie:0x0b7fd4, cone:0xf2780c, tophat:0x23252b, catears:0xe56bb1, horns:0xe5484d, halo:0xf5b301, party:0x8b4fa8, flower:0xe56bb1, headphones:0x23252b, pirate:0x23252b, wizard:0x274e8c, crown:0xf5b301, bow:0xe5484d, headband:0xe56bb1, sombrero:0xecd28a, chef:0xeef1f6, antlers:0x7a4a21, propeller:0x0b7fd4, tiara:0xb26ae0, santa:0xe5484d, dogears:0x7a4a21, wolfears:0x8f9bb0, foxears:0xf2780c, bunnyears:0xe56bb1, bearears:0x8a5a2b, v79_baseball_cap:0xe5484d, v79_sun_hat:0xf5b301, v79_night_cap:0x274e8c, v79_feather_hat:0x8b4fa8, v79_sailor_hat:0xeef1f6, v79_paper_crown:0xf5b301, v79_flower_band:0xe56bb1, v79_earmuffs:0xe5484d, capback101:0x23252b, visorhat101:0xf2780c };
-    function gearSVG(id){ if (id === "crystal124_claw") return crystal124Art("claw"); var _it116 = gearById(id); if (_it116 && _it116.pat116) return pat116Wrap(gearSVGInner116(id), _it116); return gearSVGInner116(id); } /* V1.16 pattern overlay */
+    function gearSVG(id){ if (id === "xmas26-candy-cane-gear") return xmas128Art("candycane"); if (id === "xmas26-snow-globe-gear") return xmas128Art("snowglobe"); if (id === "crystal124_claw") return crystal124Art("claw"); var _it116 = gearById(id); if (_it116 && _it116.pat116) return pat116Wrap(gearSVGInner116(id), _it116); return gearSVGInner116(id); } /* V1.16 pattern overlay */
     function gearSVGInner116(id){
       var gdef = gearById(id);
       if (gdef && gdef.parts && gdef.parts.length) return accScratchSVG(gdef, '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">'); /* V1.20 scratch gear */
@@ -43697,7 +44159,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       if (id==="v79_bubble_sword") return open + '<rect x="46" y="52" width="8" height="22" rx="3" fill="#23252b"/><rect x="34" y="48" width="32" height="7" rx="3" fill="#f5b301"/><path d="M50 4 L58 48 L42 48 Z" fill="#bfe8ff" stroke="#39c2e8" stroke-width="2"/><circle cx="62" cy="30" r="5" fill="#eef1f6" stroke="#39c2e8" stroke-width="1.5"/><circle cx="40" cy="20" r="3.5" fill="#eef1f6" stroke="#39c2e8" stroke-width="1.5"/></svg>';
       return open + '<rect x="47" y="34" width="7" height="58" rx="3" fill="#5f3713" transform="rotate(18 50 63)"/><path d="M50 2 L56.5 15 L71 15.5 L59.5 24 L63.5 38 L50 30.5 L36.5 38 L40.5 24 L29 15.5 L43.5 15 Z" fill="' + cc + '" stroke="#ffffff" stroke-width="2"/><circle cx="50" cy="22" r="4" fill="#ffffff"/></svg>';
     }
-    function faceSVG(id){ if (id === "crystal124_face" || id === "crystal124") return crystal124Art("face"); var _it116 = faceById(id); if (_it116 && _it116.pat116) return pat116Wrap(faceSVGInner116(id), _it116); return faceSVGInner116(id); } /* V1.16 pattern overlay */
+    function faceSVG(id){ if (id === "xmas26-gingerbread-face") return xmas128Art("face"); if (id === "crystal124_face" || id === "crystal124") return crystal124Art("face"); var _it116 = faceById(id); if (_it116 && _it116.pat116) return pat116Wrap(faceSVGInner116(id), _it116); return faceSVGInner116(id); } /* V1.16 pattern overlay */
     function faceSVGInner116(id){
       var fdef = faceById(id);
       if (fdef && img120(fdef.img)) return '<svg class="face-art" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="84" height="84" rx="14" fill="#f5cd30"/><image href="' + esc(fdef.img) + '" x="8" y="8" width="84" height="84" preserveAspectRatio="xMidYMid slice"/></svg>'; /* V1.20 drawn/uploaded face */
@@ -43738,7 +44200,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
       else inner = eye + '<ellipse cx="50" cy="66" rx="7" ry="9" fill="' + ink + '"/>';
       return '<svg class="face-art" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="84" height="84" rx="14" fill="#f5cd30"/>' + inner + '</svg>';
     }
-    function hatSVG(id){ if (id === "crystal124_horns") return crystal124Art("horns"); var _it116 = hatById(id); if (_it116 && _it116.pat116) return pat116Wrap(hatSVGInner116(id), _it116); return hatSVGInner116(id); } /* V1.16 pattern overlay */
+    function hatSVG(id){ if (id === "xmas26-santa-hat") return xmas128Art("santa"); if (id === "xmas26-reindeer-antlers") return xmas128Art("antlers"); if (id === "xmas26-snowflake-crown") return xmas128Art("snowcrown"); if (id === "crystal124_horns") return crystal124Art("horns"); var _it116 = hatById(id); if (_it116 && _it116.pat116) return pat116Wrap(hatSVGInner116(id), _it116); return hatSVGInner116(id); } /* V1.16 pattern overlay */
     function hatSVGInner116(id){
       var hdef = hatById(id);
       if (hdef && hdef.parts && hdef.parts.length) return accScratchSVG(hdef, '<svg class="face-art" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect x="26" y="58" width="48" height="36" rx="10" fill="#f5cd30"/>'); /* V1.20 scratch hat */
@@ -44060,6 +44522,27 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         star126(128, 116, 76, "#ffffff");
         star126(128, 116, 34, "#111318");
         g.fillStyle = ink; g.strokeStyle = ink;
+      } else if (faceId==="xmas26_gingerbread"){
+        /* V1.28: gingerbread face — baked-brown panel, white icing eyes and
+           smile, gumdrop nose, rosy cheeks, icing-dot border */
+        g.fillStyle = "#a05a2c";
+        g.beginPath(); g.roundRect(18, 10, 220, 236, 44); g.fill();
+        g.strokeStyle = "#ffffff"; g.lineWidth = 7; g.setLineDash([14, 11]);
+        g.beginPath(); g.roundRect(34, 26, 188, 204, 34); g.stroke(); g.setLineDash([]);
+        g.fillStyle = "#ffffff";
+        g.beginPath(); g.arc(88, 104, 15, 0, 7); g.fill();
+        g.beginPath(); g.arc(168, 104, 15, 0, 7); g.fill();
+        g.fillStyle = "#e5484d"; g.beginPath(); g.arc(128, 140, 17, 0, 7); g.fill();
+        g.fillStyle = "#ffb3b8"; g.beginPath(); g.arc(121, 133, 6, 0, 7); g.fill();
+        g.strokeStyle = "#ffffff"; g.lineWidth = 13; g.lineCap = "round";
+        g.beginPath(); g.arc(128, 146, 52, 0.3, Math.PI - 0.3); g.stroke();
+        g.fillStyle = "rgba(229,107,177,.65)";
+        g.beginPath(); g.ellipse(56, 152, 20, 13, 0, 0, 7); g.fill();
+        g.beginPath(); g.ellipse(200, 152, 20, 13, 0, 0, 7); g.fill();
+        [["#3f9e4d", 88], ["#f5b301", 128], ["#39c2e8", 168]].forEach(function(q){
+          g.fillStyle = q[0]; g.beginPath(); g.arc(q[1], 56, 9, 0, 7); g.fill();
+        });
+        g.fillStyle = ink; g.strokeStyle = ink;
       } else { eye(88,100); eye(168,100); smile(112); }
       var tex = new THREE.CanvasTexture(c); return tex;
     }
@@ -44291,6 +44774,37 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
           g.fillStyle = "#101218"; g.fillRect(60, 119, 8, 5);
           spark124(40, 122, 5); spark124(90, 122, 5);
         }
+      } else if (sh.style === "xmas26"){
+        /* V1.28 Christmas sweater: red knit, decorated tree + gold star on
+           the front, white collar/hem, snow dots. Back is plain red knit
+           with the white hem (front-only style). */
+        if (!sh._back124){
+          g.fillStyle = "#ffffff";
+          g.beginPath(); g.moveTo(44, 0); g.lineTo(64, 14); g.lineTo(84, 0); g.lineTo(84, 8); g.lineTo(64, 22); g.lineTo(44, 8); g.closePath(); g.fill();
+          for (var ti128 = 0; ti128 < 3; ti128++){
+            var ty128 = 30 + ti128 * 24, tw128 = 20 + ti128 * 13;
+            g.fillStyle = ti128 % 2 ? "#1f6b2a" : "#175c33";
+            g.beginPath(); g.moveTo(64, ty128); g.lineTo(64 + tw128, ty128 + 34); g.lineTo(64 - tw128, ty128 + 34); g.closePath(); g.fill();
+          }
+          g.fillStyle = "#7a4a21"; g.fillRect(59, 104, 10, 10);
+          g.fillStyle = "#f5b301";
+          g.beginPath();
+          for (var si128 = 0; si128 < 10; si128++){
+            var sa128 = -Math.PI / 2 + si128 * Math.PI / 5, sr128 = si128 % 2 ? 5 : 11;
+            var sx128 = 64 + Math.cos(sa128) * sr128, sy128 = 26 + Math.sin(sa128) * sr128;
+            if (si128 === 0) g.moveTo(sx128, sy128); else g.lineTo(sx128, sy128);
+          }
+          g.closePath(); g.fill();
+          [["#e5484d",52,58],["#f5b301",76,64],["#39c2e8",64,80],["#ffffff",46,88],["#e56bb1",82,92],["#f5b301",58,98]].forEach(function(q){
+            g.fillStyle = q[0]; g.beginPath(); g.arc(q[1], q[2], 4.5, 0, 7); g.fill();
+          });
+          g.fillStyle = "rgba(255,255,255,.9)";
+          [[18,30],[110,26],[14,72],[114,78],[24,104],[104,106]].forEach(function(q){
+            g.beginPath(); g.arc(q[0], q[1], 2.6, 0, 7); g.fill();
+          });
+        }
+        g.fillStyle = "#ffffff"; g.fillRect(0, 116, 128, 12);
+        g.fillStyle = "#1f6b2a"; g.fillRect(0, 112, 128, 4);
       } else {
         g.fillStyle = "rgba(0,0,0,.18)"; g.fillRect(0, 114, 128, 14);
         g.fillStyle = "rgba(255,255,255,.15)"; g.fillRect(44, 34, 40, 34);
@@ -44308,7 +44822,7 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
        faces (and both legs). Tiling patterns (stripes, camo, dots…) still
        wrap. No material arrays: ghosting/death-fade assume one material. */
     var FRONT_ONLY_SHIRT101 = { hoodie:1, jacket:1, royal:1, jersey:1, tux:1, vest:1, varsity:1, flannel:1, rainbowhoodie:1,
-      bear101:1, cardigan101:1, band101:1, butterfly101:1, tech101:1, snowman101:1, coat101:1, puffer101:1, crystal124:1 };
+      bear101:1, cardigan101:1, band101:1, butterfly101:1, tech101:1, snowman101:1, coat101:1, puffer101:1, crystal124:1, xmas26:1 }; /* V1.28 tree on the front only */
     var FRONT_ONLY_PANTS101 = { jeans:1, cargo:1, overalls:1, joggers:1, flares:1, leather:1, royal:1, track:1, crystal124:1 }; /* V1.26: sparkle front, emblem back */
     function frontOnly101(def, kind){
       if (!def) return false;
@@ -44442,6 +44956,20 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
           [[30,44],[98,36],[64,64],[36,108],[96,112]].forEach(function(q){ pspark126(q[0], q[1], 6); });
         }
         g.fillStyle = "rgba(0,0,0,.45)"; g.fillRect(0, 120, 128, 8);
+      } else if (pn.style === "xmas26"){
+        /* V1.28 festive pants: green legs, red side stripes, falling snow,
+           white cuffs, red belt with a gold buckle */
+        g.fillStyle = "#e5484d"; g.fillRect(8, 0, 10, 128); g.fillRect(110, 0, 10, 128);
+        g.fillStyle = "rgba(255,255,255,.92)";
+        [[38,30],[90,24],[52,58],[78,74],[34,88],[96,96],[64,40]].forEach(function(q){
+          g.beginPath(); g.arc(q[0], q[1], 3.2, 0, 7); g.fill();
+        });
+        g.fillStyle = "#f5b301"; g.beginPath(); g.arc(46, 78, 4, 0, 7); g.fill();
+        g.fillStyle = "#e5484d"; g.beginPath(); g.arc(84, 52, 4, 0, 7); g.fill();
+        g.fillStyle = "#7a1622"; g.fillRect(0, 0, 128, 14);
+        g.fillStyle = "#f5b301"; g.fillRect(54, 2, 20, 10);
+        g.fillStyle = "#7a1622"; g.fillRect(59, 4, 10, 6);
+        g.fillStyle = "#ffffff"; g.fillRect(0, 112, 128, 16);
       } else {
         g.fillStyle = "rgba(0,0,0,.25)"; g.fillRect(0, 0, 128, 12);
       }
@@ -45946,6 +46474,54 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
         });
         return g;
       }
+      if (id === "xmas26_candycane"){
+        /* V1.28: big striped candy cane in the right hand (display copy at
+           the origin when there is no arm), green bow at the grip */
+        var cane128 = new THREE.Group();
+        if (ud && ud.armR){ cane128.position.set(0, -0.86, 0.12); ud.armR.add(cane128); }
+        else { cane128.position.set(0, -0.5, 0); g.add(cane128); }
+        for (var ci128 = 0; ci128 < 7; ci128++){
+          M(new THREE.CylinderGeometry(0.075, 0.075, 0.13, 12), ci128 % 2 ? "#ffffff" : "#c0272d",
+            0, 0.07 + ci128 * 0.125, 0, ci128 % 2 ? 0x222222 : 0x330000, cane128);
+        }
+        for (var cj128 = 0; cj128 < 5; cj128++){
+          var ang128 = cj128 / 5 * Math.PI;
+          var seg128 = M(new THREE.CylinderGeometry(0.075, 0.075, 0.16, 12), cj128 % 2 ? "#c0272d" : "#ffffff",
+            0.17 - Math.cos(ang128) * 0.17, 0.95 + Math.sin(ang128) * 0.17, 0, 0x222222, cane128);
+          seg128.rotation.z = ang128 + Math.PI / 2;
+        }
+        var bow128a = M(new THREE.ConeGeometry(0.09, 0.26, 6), "#1f6b2a", -0.14, 0.3, 0.05, 0, cane128);
+        bow128a.rotation.z = 1.9; bow128a.scale.z = 0.45;
+        var bow128b = M(new THREE.ConeGeometry(0.09, 0.26, 6), "#175c33", 0.14, 0.3, 0.05, 0, cane128);
+        bow128b.rotation.z = -1.9; bow128b.scale.z = 0.45;
+        M(new THREE.SphereGeometry(0.055, 8, 8), "#f5b301", 0, 0.3, 0.08, 0x443300, cane128);
+        return (ud && ud.armR) ? null : g;
+      }
+      if (id === "xmas26_snowglobe"){
+        /* V1.28: snow globe in the right hand — glass dome, tree, snow,
+           red + gold base (display copy at the origin when there is no arm) */
+        var globe128 = new THREE.Group();
+        if (ud && ud.armR){ globe128.position.set(0, -0.92, 0.16); ud.armR.add(globe128); }
+        else { globe128.position.set(0, -0.35, 0); g.add(globe128); }
+        M(new THREE.CylinderGeometry(0.2, 0.26, 0.16, 14), "#a81f28", 0, 0.02, 0, 0x220000, globe128);
+        M(new THREE.CylinderGeometry(0.27, 0.27, 0.05, 14), "#f5b301", 0, -0.08, 0, 0x443300, globe128);
+        M(new THREE.CylinderGeometry(0.05, 0.05, 0.12, 8), "#7a4a21", 0, 0.16, 0, 0, globe128);
+        M(new THREE.ConeGeometry(0.2, 0.3, 12), "#175c33", 0, 0.32, 0, 0, globe128);
+        M(new THREE.ConeGeometry(0.15, 0.26, 12), "#1f6b2a", 0, 0.48, 0, 0, globe128);
+        M(new THREE.ConeGeometry(0.1, 0.22, 12), "#175c33", 0, 0.62, 0, 0, globe128);
+        var star128 = M(new THREE.OctahedronGeometry(0.06), "#f5b301", 0, 0.78, 0, 0x664d00, globe128);
+        star128.scale.y = 1.4;
+        M(new THREE.SphereGeometry(0.035, 8, 8), "#e5484d", 0.1, 0.4, 0.12, 0x330000, globe128);
+        M(new THREE.SphereGeometry(0.035, 8, 8), "#f5b301", -0.11, 0.52, 0.1, 0x443300, globe128);
+        M(new THREE.SphereGeometry(0.035, 8, 8), "#39c2e8", 0.06, 0.62, 0.09, 0x113344, globe128);
+        [[-0.16,0.3,0.1],[0.17,0.55,0.06],[-0.1,0.68,0.12],[0.14,0.26,-0.08],[-0.18,0.5,-0.05],[0.05,0.84,0.1]].forEach(function(q){
+          M(new THREE.SphereGeometry(0.028, 6, 6), "#ffffff", q[0], q[1], q[2], 0x333333, globe128);
+        });
+        var dome128 = new THREE.Mesh(new THREE.SphereGeometry(0.34, 18, 14),
+          new THREE.MeshLambertMaterial({ color:0xbfe8ff, transparent:true, opacity:0.32, emissive:0x223344 }));
+        dome128.position.set(0, 0.44, 0); globe128.add(dome128);
+        return (ud && ud.armR) ? null : g;
+      }
       if (id === "sword" && ud && ud.armR){
         /* carried in the right hand — parented to the arm so it swings as you walk */
         M(new THREE.BoxGeometry(0.09,0.34,0.09), "#7a4a21", 0,-0.82,0.12, 0, ud.armR);
@@ -46783,6 +47359,48 @@ if (P && P.pizza){ P.pizza.actHeld = true; P.pizza.actTap = true; } /* .82 W0-A 
           var bandC126 = M(new THREE.BoxGeometry(0.07, 0.12, 0.52), "#171a22", sd * 0.43, 2.32, -0.04);
           bandC126.rotation.x = 0.25;
         });
+      } else if (id==="xmas26_santa"){
+        /* V1.28: floppy Santa hat — red flop, white trim + pompom, holly, gold bell */
+        var xs1 = M(new THREE.ConeGeometry(0.44, 0.78, 16), "#c0272d", 0.1, 2.63, 0);
+        xs1.rotation.z = -0.4;
+        M(new THREE.CylinderGeometry(0.45, 0.47, 0.16, 18), "#ffffff", 0, 2.28, 0);
+        M(new THREE.SphereGeometry(0.13, 10, 8), "#ffffff", 0.44, 2.84, 0);
+        var holly128 = M(new THREE.ConeGeometry(0.09, 0.24, 6), "#1f6b2a", -0.3, 2.4, 0.34);
+        holly128.rotation.z = 0.9; holly128.scale.z = 0.4;
+        var holly128b = M(new THREE.ConeGeometry(0.09, 0.24, 6), "#175c33", -0.2, 2.46, 0.36);
+        holly128b.rotation.z = 0.2; holly128b.scale.z = 0.4;
+        M(new THREE.SphereGeometry(0.045, 8, 8), "#e5484d", -0.27, 2.36, 0.42, 0x330000);
+        M(new THREE.SphereGeometry(0.04, 8, 8), "#e5484d", -0.2, 2.33, 0.43, 0x330000);
+        M(new THREE.SphereGeometry(0.055, 8, 8), "#f5b301", 0.34, 2.3, 0.3, 0x443300);
+      } else if (id==="xmas26_antlers"){
+        /* V1.28: reindeer antlers with baubles + bells on a brown band */
+        M(new THREE.CylinderGeometry(0.43, 0.45, 0.13, 18), "#5f3713", 0, 2.27, 0);
+        [-1, 1].forEach(function(sd){
+          var xa1 = M(new THREE.CylinderGeometry(0.045, 0.06, 0.58, 8), "#8a5a2b", sd * 0.35, 2.57, 0);
+          xa1.rotation.z = -sd * 0.5;
+          var xa2 = M(new THREE.CylinderGeometry(0.035, 0.05, 0.36, 8), "#8a5a2b", sd * 0.49, 2.65, 0);
+          xa2.rotation.z = -sd * 1.05;
+          var xa3 = M(new THREE.CylinderGeometry(0.03, 0.045, 0.3, 8), "#8a5a2b", sd * 0.29, 2.75, 0);
+          xa3.rotation.z = sd * 0.25;
+          M(new THREE.SphereGeometry(0.06, 8, 8), sd < 0 ? "#e5484d" : "#3f9e4d", sd * 0.52, 2.78, 0.05, 0x220000);
+          M(new THREE.SphereGeometry(0.052, 8, 8), "#f5b301", sd * 0.4, 2.52, 0.1, 0x443300);
+          M(new THREE.SphereGeometry(0.048, 8, 8), sd < 0 ? "#3f9e4d" : "#e5484d", sd * 0.3, 2.68, 0.08, 0x002200);
+        });
+        M(new THREE.SphereGeometry(0.06, 8, 8), "#e5484d", 0, 2.3, 0.44, 0x330000);
+      } else if (id==="xmas26_snowcrown"){
+        /* V1.28: icy snowflake crown — pale band, crystal spikes, gems */
+        M(new THREE.CylinderGeometry(0.38, 0.34, 0.24, 8), "#bfe8ff", 0, 2.38, 0, 0x1a3344);
+        for (var xi128 = 0; xi128 < 8; xi128++){
+          var xa128 = xi128 / 8 * Math.PI * 2;
+          var spike128 = M(new THREE.OctahedronGeometry(0.09), xi128 % 2 ? "#dff4ff" : "#7fd4f2",
+            Math.cos(xa128) * 0.32, 2.62, Math.sin(xa128) * 0.32, 0x224455);
+          spike128.scale.y = 2.1;
+        }
+        var flake128 = M(new THREE.OctahedronGeometry(0.13), "#ffffff", 0, 2.44, 0.38, 0x445566);
+        flake128.scale.set(1, 1.25, 0.35);
+        M(new THREE.SphereGeometry(0.05, 8, 8), "#e5484d", -0.24, 2.36, 0.3, 0x330000);
+        M(new THREE.SphereGeometry(0.05, 8, 8), "#3f9e4d", 0.24, 2.36, 0.3, 0x002200);
+        M(new THREE.SphereGeometry(0.055, 8, 8), "#f5b301", 0, 2.32, 0.39, 0x443300);
       } else if (id==="cap"){
         M(new THREE.SphereGeometry(0.42, 18, 10, 0, Math.PI*2, 0, Math.PI/2), "#e5484d", 0, 2.24, 0);
         M(new THREE.BoxGeometry(0.5,0.07,0.42), "#c23337", 0, 2.26, 0.5);
@@ -49931,7 +50549,9 @@ if (e.code === "KeyE" && !P.paused && !e.repeat && P.pizza) P.pizza.actTap = tru
       guitar:{ kind:"fun" }, umbrella:{ kind:"fun" }, lantern:{ kind:"fun" },
       v79_star_wand:{ kind:"ranged", dmg:30, cd:0.6, speed:30, color:0xf5b301, name:"star bolt" },
       v79_bubble_sword:{ kind:"melee", dmg:32, range:3.4, cd:0.4 },
-      crystal124_claw:{ kind:"melee", dmg:30, range:3.2, cd:0.34 } /* V1.26: the skeleton hands swipe, same numbers as the old claw */
+      crystal124_claw:{ kind:"melee", dmg:30, range:3.2, cd:0.34 }, /* V1.26: the skeleton hands swipe, same numbers as the old claw */
+      xmas26_candycane:{ kind:"melee", dmg:32, range:3.3, cd:0.42 }, /* V1.28: candy cane swing */
+      xmas26_snowglobe:{ kind:"fun" } /* V1.28: snow globe shake */
     };
     function gearShapeOf(id){ var d = gearById(id); return (d && d.shape) || id; }
     function gearUseDef(id){
