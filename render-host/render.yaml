@@ -1,0 +1,21 @@
+# Render Blueprint — Bloxnite: Top Secret (original season, free tier)
+# Deploy: Render Dashboard -> New -> Blueprint -> pick the repo containing
+# this file. If this folder lives inside a bigger repo, set the service
+# Root Directory to this folder's path (see README).
+services:
+  - type: web
+    name: bloxnite-top-secret
+    runtime: node
+    plan: free
+    region: oregon
+    branch: main
+    buildCommand: npm install --ignore-scripts
+    startCommand: node server.js
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: QUEUE_FILL_MS
+        value: "8000"
+      # PORT is provided by Render automatically — do not set it.
