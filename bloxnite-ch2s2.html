@@ -6,14 +6,14 @@
  html,body{margin:0;background:#0b1026;color:#fff;font-family:Arial,sans-serif;text-align:center}
  header{padding:14px 10px 4px}h1{margin:0;font-size:30px;letter-spacing:1px}
  h1 span{color:#facc15}p{color:#cbd5e1;margin:6px auto;max-width:900px}
- #wrap{position:relative;width:min(98vw,1280px);margin:10px auto}
- canvas{width:100%;aspect-ratio:8/5;background:#172554;border-radius:14px;box-shadow:0 18px 60px rgba(0,0,0,.55);touch-action:none}
+ #wrap{position:relative;background:#172554;border-radius:14px;width:min(98vw,1280px);margin:10px auto}
+ canvas{width:100%;aspect-ratio:8/5;background:transparent;border-radius:14px;box-shadow:0 18px 60px rgba(0,0,0,.55);touch-action:none}
  button{background:#facc15;border:0;border-radius:10px;padding:12px 22px;font-weight:900;font-size:17px;cursor:pointer;margin:6px}
  #presence{color:#7dd3fc;font-size:14px;min-height:20px}
  footer{color:#94a3b8;font-size:13px;padding:10px 16px 26px;max-width:900px;margin:auto}
 </style></head><body>
 <header><h1>BLOXNITE <span>TOP SECRET</span></h1>
-<p>Chapter 2 Season 2-inspired spy season — original assets, free Battle Pass, locker &amp; stats.
+<p>Chapter 2 Season 2-inspired spy season in true WebGL 3D — original assets, free Battle Pass, locker &amp; stats.
 Raid The Bureau, Grotto, Rig, Yacht and Shark Rock. Beat bosses, take keycards, crack vaults.</p>
 <div id="presence">Local lobby — sign in on Blox/Lumiblox for shared presence. Matches are vs labelled BOTs.</div></header>
 <div id="wrap"><canvas id="game" width="960" height="600"></canvas></div>
@@ -51,6 +51,6 @@ sync through your Blox account in the Lumiblox launcher.</footer>
  requestAnimationFrame(frame);
  document.getElementById('fs').onclick=function(){
   if(document.fullscreenElement)document.exitFullscreen();
-  else if(cv.requestFullscreen)cv.requestFullscreen();};
+  else{var w=document.getElementById('wrap');if(w.requestFullscreen)w.requestFullscreen();}};
 })();
 </script></body></html>
