@@ -1,10 +1,14 @@
-/* Lumiblox 3D game pack exile-realms v1.1.0 - original code/art (c) Jeffery.
+/* Lumiblox 3D game pack exile-realms v2.0.0 - original code/art (c) Jeffery.
    Exile Realms: original dark action-RPG. Six classes with ascendancies,
    a 160+ node passive tree, skill gems with socketed supports, spirit
    auras, dodge roll, reactive flasks, rarity loot + inventory, three
    zones and a telegraphed multi-phase boss vs labelled BOTs.
+   v2.0.0 CAMPAIGN: 3 acts / 9 connected zones, story quests + NPC
+   dialogue + cutscene cards, M world map with waypoints/fast travel,
+   top tab bar (Map/Quests/Skills/Inventory/Passives/Character),
+   act bosses, death respawn at waypoint, endgame Atlas tiers.
    No third-party assets, names or code. */
-window.__LB_PACK__={id:'exile-realms',version:'1.1.0',start:function(api){
+window.__LB_PACK__={id:'exile-realms',version:'2.0.0',start:function(api){
 'use strict';
 api=api||{};
 var cv=api.canvas||{width:960,height:600,getContext:function(){return null}};
@@ -222,6 +226,93 @@ var ZONES=[
         {n:'Cinder Archer',kind:'ranged',hp:70,dmg:20,sp:3.4,col:'#ea580c',xp:36},
         {n:'Ashen Knight',kind:'brute',hp:240,dmg:30,sp:2.9,col:'#7f1d1d',xp:58}]}
 ];
+
+/* Act 2 + Act 3 zones (campaign v2) */
+ZONES.push(
+ {n:'Drowned Steps',sub:'Stairs the sea gave back',ground:['#1c2a30','#203038','#18242c','#24363e'],
+  accent:'#2e5a66',prop:'rock',sky:'#060d12',detail:'#3d7a8a',wet:'#155e75',count:20,
+  foes:[{n:'Tide Husk',kind:'melee',hp:110,dmg:20,sp:3.8,col:'#2e7d8f',xp:40},
+        {n:'Reef Stalker',kind:'melee',hp:92,dmg:24,sp:5.1,col:'#0e7490',xp:44},
+        {n:'Salt Witch',kind:'ranged',hp:84,dmg:24,sp:3.3,col:'#38bdf8',xp:48},
+        {n:'Harbour Brute',kind:'brute',hp:300,dmg:34,sp:2.7,col:'#164e63',xp:70}]},
+ {n:'Gloamwood',sub:'The trees lean in to listen',ground:['#1a2416','#1e2a18','#162012','#22301a'],
+  accent:'#37512a',prop:'tree',sky:'#050a04',detail:'#5a7d3a',wet:'#1a3a2e',count:22,
+  foes:[{n:'Gloam Husk',kind:'melee',hp:135,dmg:24,sp:3.9,col:'#4a6b2f',xp:50},
+        {n:'Briar Stalker',kind:'melee',hp:112,dmg:28,sp:5.3,col:'#65a30d',xp:54},
+        {n:'Moth Witch',kind:'ranged',hp:102,dmg:28,sp:3.4,col:'#a78bfa',xp:58},
+        {n:'Elderwood Brute',kind:'brute',hp:360,dmg:40,sp:2.7,col:'#2d4a1e',xp:84}]},
+ {n:'Miremother\'s Hollow',sub:'Sister Vane sings the drowned home',ground:['#221a2e','#271f36','#1d1628','#2c233e'],
+  accent:'#4a3566',prop:'tree',sky:'#0a0614',detail:'#7c5aa8',wet:'#3b2a5e',count:14,
+  foes:[{n:'Choir Husk',kind:'melee',hp:160,dmg:28,sp:4.0,col:'#6d4c9f',xp:62},
+        {n:'Veil Archer',kind:'ranged',hp:120,dmg:32,sp:3.5,col:'#a78bfa',xp:66},
+        {n:'Hollow Knight',kind:'brute',hp:430,dmg:46,sp:2.9,col:'#3b2a5e',xp:96}]},
+ {n:'Cinder Wastes',sub:'Ash falls like grey snow',ground:['#2b2320','#302622','#261e1b','#352a25'],
+  accent:'#5e4632',prop:'rock',sky:'#100a08',detail:'#8a6a45',wet:'#7c2d12',count:24,
+  foes:[{n:'Cinder Husk',kind:'melee',hp:190,dmg:32,sp:4.1,col:'#9a6a3a',xp:72},
+        {n:'Ash Runner',kind:'melee',hp:158,dmg:37,sp:5.5,col:'#d97706',xp:78},
+        {n:'Pyre Witch',kind:'ranged',hp:145,dmg:37,sp:3.5,col:'#f97316',xp:84},
+        {n:'Slag Brute',kind:'brute',hp:520,dmg:54,sp:2.8,col:'#57534e',xp:112}]},
+ {n:'Shattered Causeway',sub:'A road held up by old promises',ground:['#26262e','#2b2b34','#212129','#30303a'],
+  accent:'#4a4a5e',prop:'pillar',sky:'#08080f',detail:'#6a6a8a',wet:'#334155',count:26,
+  foes:[{n:'Oath Husk',kind:'melee',hp:225,dmg:37,sp:4.2,col:'#7a7a9a',xp:86},
+        {n:'Causeway Duelist',kind:'melee',hp:188,dmg:43,sp:5.6,col:'#a5b4fc',xp:92},
+        {n:'Rune Archer',kind:'ranged',hp:170,dmg:43,sp:3.6,col:'#818cf8',xp:98},
+        {n:'Bridge Colossus',kind:'brute',hp:620,dmg:62,sp:2.9,col:'#3f3f52',xp:130}]},
+ {n:'Throne of Embers',sub:'Kaelith, Ember Sovereign, ends the story',ground:['#301a14','#36201a','#2a1611','#3d251d'],
+  accent:'#6e3420',prop:'pillar',sky:'#140604',detail:'#a34a24',wet:'#f97316',count:16,
+  foes:[{n:'Throne Husk',kind:'melee',hp:265,dmg:43,sp:4.3,col:'#c2410c',xp:104},
+        {n:'Ember Oracle',kind:'ranged',hp:200,dmg:48,sp:3.7,col:'#fb923c',xp:110},
+        {n:'Sovereign Guard',kind:'brute',hp:730,dmg:70,sp:3.0,col:'#7c2d12',xp:150}]}
+);
+var ACTS=[{n:'Act I — The Burning Shore',zones:[0,1,2]},
+          {n:'Act II — The Drowned Song',zones:[3,4,5]},
+          {n:'Act III — The Ember Throne',zones:[6,7,8]}];
+var BOSSES=[{n:'Vaelith, Ashen Warden',col:'#991b1b'},
+            {n:'Sister Vane, Miremother',col:'#6d28d9'},
+            {n:'Kaelith, Ember Sovereign',col:'#c2410c'}];
+function actOf(z){return Math.floor(z/3)}
+function isBossZone(z){return z%3===2}
+/* story: one quest + NPC per zone, original writing */
+var STORY=[
+ {npc:'Mara the Ferryman',quest:'Ashes on the Water',reward:60,
+  intro:['Mara: "You washed up breathing. That makes you the lucky one."',
+         'Mara: "The husks on this shore were passengers once. Clear them, and the old portal will wake."',
+         'Quest: clear Ashen Shore and enter the portal north.']},
+ {npc:'Old Tam',quest:'Names in the Water',reward:80,
+  intro:['Old Tam: "Mind the mire, exile. It whispers in voices you know."',
+         'Old Tam: "Burn out the packs and the way to the Citadel opens. Bring me quiet."',
+         'Quest: clear the Sunken Mire.']},
+ {npc:'Warden\'s Shade',quest:'The Ashen Warden',reward:220,
+  intro:['A shade in scorched armour: "Vaelith was our warden. The fire took his oath and left the rest."',
+         'Shade: "End him, and Act I ends with him. Dodge his telegraphs — Space rolls through them."',
+         'Quest: slay BOT Vaelith, Ashen Warden.']},
+ {npc:'Captain Ilse',quest:'Stairs the Sea Gave Back',reward:140,
+  intro:['Captain Ilse: "Act II, exile. My ship is below us, and her crew still walks the Steps."',
+         'Ilse: "Clear the Drowned Steps. Whatever song they hum, do not hum along."',
+         'Quest: clear the Drowned Steps.']},
+ {npc:'Wren of the Gloam',quest:'The Leaning Trees',reward:170,
+  intro:['Wren: "The Gloamwood leans in because Sister Vane taught it to listen."',
+         'Wren: "Cut a path through her packs. The Hollow is close now."',
+         'Quest: clear the Gloamwood.']},
+ {npc:'The Drowned Choir',quest:'Silence the Song',reward:340,
+  intro:['A hundred wet voices: "Sister Vane sings us home, home, home…"',
+         'One voice, clearer: "She is not our mother. She is our cage. Break it."',
+         'Quest: slay BOT Sister Vane, Miremother.']},
+ {npc:'Ashwalker Pell',quest:'Grey Snow',reward:220,
+  intro:['Pell: "Act III. The Cinder Wastes are what is left of the last army that marched on Kaelith."',
+         'Pell: "You are the next army, exile. Try to be the last one needed."',
+         'Quest: clear the Cinder Wastes.']},
+ {npc:'Ser Corvane',quest:'Old Promises',reward:270,
+  intro:['Ser Corvane: "This Causeway is held up by oaths. Mine included. I cannot leave it."',
+         'Corvane: "You can. Clear the road, and take my blessing to the Throne."',
+         'Quest: clear the Shattered Causeway.']},
+ {npc:'The Last Lantern',quest:'Throne of Embers',reward:600,
+  intro:['A lantern with no hand to hold it: "Kaelith burned the world to keep it warm."',
+         'Lantern: "End the story, exile. Then the Atlas beyond it is yours to write."',
+         'Quest: slay BOT Kaelith, Ember Sovereign — finish the campaign!']}
+];
+var ENDGAME_MODS=['BOTs +30% speed','BOTs ignite on hit','Extra loot rarity','BOTs +25% damage','Flasks refill slower','Bonus gold +100%'];
+
 var RAR=[{n:'Normal',c:'#e7e5e4'},{n:'Magic',c:'#60a5fa'},
          {n:'Rare',c:'#facc15'},{n:'Unique',c:'#fb923c'}];
 var SLOTS=['weapon','armor','helm','boots','amulet','ring'];
@@ -267,7 +358,10 @@ function modText(it){
 /* ================= game state ================= */
 var s={t:0,phase:'class',panel:null,zone:0,over:false,won:false,awarded:false,
   msg:'',msgT:0,shake:0,kills:0,hoverClass:0,classIdx:0,ascIdx:0,
-  treePan:{x:0,y:0},treeZoom:0.46,selGem:0,sellMode:false,bossPhase:0};
+  treePan:{x:0,y:0},treeZoom:0.46,selGem:0,sellMode:false,bossPhase:0,
+  unlocked:{0:true},visited:{},questDone:{},dialogue:null,cutscene:null,
+  campaignDone:false,endgameTier:0,egTier:0,egMods:[],mapSel:0,deaths:0,
+  npc:{x:4.5,z:17},storySeen:{}};
 var P={x:0,z:16,face:Math.PI,hp:100,mana:60,level:1,xp:0,xpNext:55,gold:0,
   points:6,alloc:{},walk:0,hurt:0,rollT:0,rollDx:0,rollDz:-1,iframes:0,
   castT:0,castSkill:null,atkCd:0,roarT:0,orbitT:0,orbitDmg:0,orbitLeech:0,
@@ -277,6 +371,24 @@ var enemies=[],projs=[],eprojs=[],fx=[],dmgNums=[],loot=[],props=[],telegraphs=[
 var portal={x:0,z:-24,open:false};
 var prevKeys={},prevMouse=false,drag=null;
 function say(m){s.msg=m;s.msgT=3.6;hud(m)}
+var SAVE_KEY='exile-realms-campaign-v2';
+function persistCampaign(){try{if(typeof localStorage!=='undefined')
+  localStorage.setItem(SAVE_KEY,JSON.stringify({unlocked:s.unlocked,
+  questDone:s.questDone,campaignDone:s.campaignDone,
+  endgameTier:s.endgameTier}));}catch(e){}}
+(function loadCampaign(){try{if(typeof localStorage==='undefined')return;
+  var raw=localStorage.getItem(SAVE_KEY);if(!raw)return;var o=JSON.parse(raw);
+  if(o.unlocked)s.unlocked=o.unlocked;if(o.questDone)s.questDone=o.questDone;
+  s.campaignDone=!!o.campaignDone;s.endgameTier=o.endgameTier||0;
+  }catch(e){}})();
+function showDialogue(title,lines,cut){s.dialogue={title:title,lines:lines,idx:0,cut:!!cut};}
+function questOf(z){return STORY[z];}
+function completeQuest(z){
+  if(s.questDone[z])return;s.questDone[z]=true;
+  var q=STORY[z];P.gold+=q.reward;P.points+=1;
+  say('Quest complete: '+q.quest+' — +'+q.reward+' gold, +1 passive point');
+  persistCampaign();
+}
 var BOUND={x:36,z:28};
 function clampBound(e){
   var er=e.r||0.45;
@@ -311,7 +423,7 @@ function groundY(x,z){
   h*=0.10+0.90*path*path;
   var flat=Math.min(dist(x,z,0,22),dist(x,z,0,-24));
   var f=clamp((flat-4)/7,0,1);h*=0.12+0.88*f;
-  if(s.zone===2){var bf=clamp((dist(x,z,0,-18)-6)/8,0,1);
+  if(isBossZone(s.zone)||s.egTier){var bf=clamp((dist(x,z,0,-18)-6)/8,0,1);
     h*=0.18+0.82*bf;}
   var edge=Math.max(Math.abs(x)-BOUND.x,Math.abs(z)-BOUND.z);
   if(edge>0)h+=Math.pow(edge,1.35)*0.20+edge*0.10;
@@ -419,17 +531,23 @@ function setupClass(idx,ascIdx){
 }
 
 function spawnEnemy(def,x,z,boss){
-  var scale=1+s.zone*0.25;
-  var e={name:'BOT '+(boss?'Vaelith, Ashen Warden':def.n),kind:boss?'boss':def.kind,
-    x:x,z:z,boss:!!boss,maxHp:boss?2600:Math.round(def.hp*scale),
-    dmg:boss?26:def.dmg,speed:boss?3.1:def.sp,col:boss?'#991b1b':def.col,
+  var scale=1+s.zone*0.22+(s.egTier||0)*0.35;
+  var act=actOf(s.zone);
+  var bossName=s.egTier?('Atlas Warden · Tier '+s.egTier):BOSSES[act].n;
+  var e={name:'BOT '+(boss?bossName:def.n),kind:boss?'boss':def.kind,
+    x:x,z:z,boss:!!boss,
+    maxHp:boss?Math.round(2600*(1+act*0.85+(s.egTier||0)*0.6)):Math.round(def.hp*scale),
+    dmg:boss?Math.round(26*(1+act*0.45+(s.egTier||0)*0.3)):Math.round(def.dmg*(1+(s.egTier||0)*0.18)),
+    speed:boss?3.1:def.sp,col:boss?(s.egTier?'#0e7490':BOSSES[act].col):def.col,
     xp:boss?300:def.xp,face:Math.PI,atkCd:ri(0,10)/10,windup:0,windKind:null,
     hurt:0,slowT:0,slowAmt:0,burnT:0,burnDps:0,wob:rnd()*6.28,dead:false,
     abilityCd:3,phase:1,r:boss?1.5:(def.kind==='brute'?0.95:0.6)};
   e.hp=e.maxHp;clampBound(e);enemies.push(e);return e;
 }
-function genZone(z){
-  s.zone=z;var zone=ZONES[z];
+function genZone(z,egTier){
+  s.zone=z;s.egTier=egTier||0;s.mapSel=z;
+  s.unlocked[z]=true;persistCampaign();
+  var zone=ZONES[z];
   enemies=[];projs=[];eprojs=[];telegraphs=[];loot=[];props=[];fx=[];
   P.x=0;P.z=22;P.face=Math.PI;P.rollT=0;P.castT=0;
   portal={x:0,z:-24,open:false};s.bossPhase=0;
@@ -439,7 +557,7 @@ function genZone(z){
   for(var i=0;i<90&&props.length<34;i++){
     var px=ri(-34,34),pz=ri(-26,26),pr2=0.9+((i*37)%10)/14;
     if(Math.abs(px)<5||dist(px,pz,0,22)<7||dist(px,pz,0,-24)<7)continue;
-    if(z===2&&dist(px,pz,0,-18)<8)continue;
+    if((isBossZone(z)||s.egTier)&&dist(px,pz,0,-18)<8)continue;
     var clash=false;
     for(var q=0;q<props.length;q++)
       if(dist(px,pz,props[q].x,props[q].z)<pr2+props[q].r+1.6){clash=true;break;}
@@ -447,7 +565,7 @@ function genZone(z){
     props.push({x:px,z:pz,r:zone.prop==='tree'?0.62:(zone.prop==='pillar'?0.88:pr2),kind:zone.prop,seed:i*1.7,vr:pr2});
   }
   /* enemy packs */
-  var packs=z===2?3:5;
+  var packs=(isBossZone(z)||s.egTier)?3:5;
   for(var p=0;p<packs;p++){
     var cx=ri(-26,26),cz=12-p*9+ri(-2,2);
     if(Math.abs(cx)<6)cx+=cx<0?-8:8;
@@ -458,15 +576,25 @@ function genZone(z){
       spawnEnemy(def,cx+ri(-4,4),cz+ri(-3,3),false);
     }
   }
-  if(z===2)spawnEnemy(zone.foes[0],0,-18,true);
+  if(isBossZone(z)||s.egTier)spawnEnemy(zone.foes[0],0,-18,true);
   /* waypoint refill: flasks full, partial heal (town rule) */
   if(P.stats){P.flaskLife=P.stats.flaskCharges;P.flaskMana=P.stats.flaskCharges;
     P.hp=Math.min(P.stats.maxHp,P.hp+P.stats.maxHp*0.55);
     P.mana=P.stats.maxMana;}
-  say('Zone '+(z+1)+'/3 — '+zone.n+': '+zone.sub+
-    (z===2?'. Slay BOT Vaelith!':'. Clear the BOTs to open the portal.'));
-  hud('Exile Realms · '+zone.n+' — WASD move, mouse aim, click attack, '+
-    'Space dodge roll, Q/E/R/F skills, 1/2 flasks, P tree, G gems, I inventory.');
+  var act=actOf(z);
+  if(s.egTier)say('Atlas Tier '+s.egTier+' — '+zone.n+' · '+s.egMods.join(' · ')+
+    '. Slay the BOT Atlas Warden!');
+  else say(ACTS[act].n+' · '+(z+1)+'/9 — '+zone.n+': '+zone.sub+
+    (isBossZone(z)?'. Slay BOT '+BOSSES[act].n+'!':'. Clear the BOTs to open the portal.'));
+  hud('Exile Realms · '+zone.n+' — M map, top tabs: Quests/Skills/Inventory/Passives/Character, WASD move, Space roll.');
+  /* story intro dialogue on first visit (not backdrop, not endgame) */
+  if(s.phase==='play'&&!s.egTier&&!s.storySeen[z]){
+    s.storySeen[z]=true;
+    var lines=[];
+    if(z%3===0)lines.push('✦ '+ACTS[act].n+' ✦');
+    lines=lines.concat(STORY[z].intro);
+    showDialogue(STORY[z].npc+' — '+STORY[z].quest,lines,z%3===0);
+  }
 }
 function aliveEnemies(){return enemies.filter(function(e){return !e.dead})}
 function bossRef(){var b=null;enemies.forEach(function(e){if(e.boss)b=e});return b}
@@ -503,20 +631,79 @@ function killEnemy(e){
     if(P.flaskMana<P.stats.flaskCharges)P.flaskMana++;}
   for(var i=0;i<10;i++)fx.push({x:e.x,y:1,z:e.z,vy:ri(1,3),t:0.55,
     vx:Math.sin(i*2.4)*2.4,vz:Math.cos(i*2.4)*2.4,col:e.col,r:0.26});
-  if(e.boss){endRun(true,'🏆 BOT Vaelith, Ashen Warden, is slain! Level '+
-    P.level+' · '+P.gold+' gold · '+s.kills+' kills');return;}
   var left=aliveEnemies().length;
-  if(left===0&&s.zone<2){portal.open=true;
-    say('Zone clear! The portal north is open — walk into it. Flasks refilled there.');}
+  if(e.boss&&s.egTier){
+    if(left===0)completeEndgame();
+    else say('Atlas Warden down! Clear '+left+' remaining BOTs.');
+    return;}
+  if(e.boss&&s.zone===8){
+    completeQuest(8);
+    if(left===0)completeCampaign();
+    else say('Kaelith falls! Clear '+left+' remaining BOTs to finish the story.');
+    return;}
+  if(left===0){
+    if(!s.egTier)completeQuest(s.zone);
+    if(s.zone<8||s.egTier){portal.open=true;
+      say('Zone clear! Portal north is open — or press M and fast-travel from the world map.');}
+  }
+  else if(e.boss)say(BOSSES[actOf(s.zone)].n+' falls! Clear '+left+' remaining BOTs.');
   else if(left>0&&s.kills%5===0)say(left+' BOTs remain in '+ZONES[s.zone].n);
+}
+function completeCampaign(){
+  if(!s.campaignDone){s.campaignDone=true;s.endgameTier=Math.max(s.endgameTier,1);
+    persistCampaign();
+    if(!s.awarded){s.awarded=true;
+      try{if(api.win)api.win(600+Math.min(400,Math.floor(P.gold/2))+P.level*10,
+        'Campaign complete! Kaelith falls. Level '+P.level+', '+P.gold+' gold. Endgame Atlas unlocked (M).');}catch(e){}}}
+  s.won=true;
+  showDialogue('✦ CAMPAIGN COMPLETE ✦',
+    ['The Throne of Embers cools. For the first time, the shore is quiet.',
+     'The Last Lantern: "The story is ended, exile. The Atlas beyond it is yours."',
+     'Endgame unlocked: press M, open the Atlas tiers at the bottom of the map, and push higher tiers for better loot.',
+     'You can keep playing this character — fast-travel anywhere from the map.'],true);
+}
+function completeEndgame(){
+  var tier=s.egTier,reward=150+tier*120;
+  P.gold+=reward;P.points+=1;
+  s.endgameTier=Math.max(s.endgameTier,Math.min(5,tier+1));
+  persistCampaign();
+  showDialogue('Atlas Tier '+tier+' complete',
+    ['The Atlas Warden shatters into map fragments.',
+     '+'+reward+' gold, +1 passive point.'+
+     (tier<5?' Atlas Tier '+(tier+1)+' unlocked — press M.':' Highest tier cleared. Run it again for loot!'),
+     'Portal north returns you to the campaign, or press M to travel.'],true);
+  portal.open=true;
+}
+function startEndgame(tier){
+  if(!s.campaignDone){say('Finish the campaign (Act III boss) to unlock the Atlas');return false;}
+  if(tier>s.endgameTier){say('Atlas Tier '+tier+' is locked — clear Tier '+(tier-1)+' first');return false;}
+  s.egMods=[ENDGAME_MODS[(tier-1)%ENDGAME_MODS.length],
+            ENDGAME_MODS[(tier+2)%ENDGAME_MODS.length]];
+  s.panel=null;
+  genZone(ri(0,8),tier);
+  return true;
+}
+function travelTo(z){
+  if(!s.unlocked[z]){say(ZONES[z].n+' is locked — reach it through the campaign first');return false;}
+  s.panel=null;genZone(z,0);
+  say('Waypoint: '+ZONES[z].n+' — flasks refilled.');
+  return true;
 }
 function hurtPlayer(dmg,src){
   if(P.iframes>0||P.rollT>0||s.over||s.phase!=='play')return;
   var real=Math.max(1,Math.round(dmg*(1-P.stats.armor/(P.stats.armor+60))));
   P.hp-=real;P.iframes=0.45;P.hurt=0.35;s.shake=0.32;
   dmgNums.push({x:P.x,y:2.6,z:P.z,txt:'-'+real,col:'#f87171',t:0.9});
-  if(P.hp<=0){P.hp=0;endRun(false,'You died in '+ZONES[s.zone].n+' at level '+
-    P.level+' with '+P.gold+' gold. The realm keeps its exiles.');}
+  if(P.hp<=0){s.deaths++;
+    var lost=Math.floor(P.gold*0.1);P.gold-=lost;
+    P.hp=P.stats.maxHp;P.mana=P.stats.maxMana;
+    P.flaskLife=P.stats.flaskCharges;P.flaskMana=P.stats.flaskCharges;
+    P.x=0;P.z=22;P.iframes=2;P.castT=0;P.castSkill=null;
+    showDialogue('You died — '+ZONES[s.zone].n,
+      ['The realm keeps its exiles… but not today.',
+       'You wake at the '+ZONES[s.zone].n+' waypoint. -'+lost+' gold. Deaths: '+s.deaths,
+       'Tip: Space dodge-rolls through telegraphs. Press M to travel, P to spend points.'],false);
+  }
 }
 function damageEnemy(e,raw,opts){
   if(e.dead)return;opts=opts||{};
@@ -853,9 +1040,32 @@ function equipItem(invIdx){
   say('Equipped '+RAR[it.rar].n+' '+it.name+' — '+modText(it));
   return true;
 }
+
+/* ================= top tab bar / world map layout ================= */
+var TABS=[['map','🗺 Map','m'],['quests','📜 Quests','j'],
+  ['gems','✦ Skills','g'],['inv','🎒 Inventory','i'],
+  ['tree','🌳 Passives','p'],['char','👤 Character','u']];
+function tabRect(i){return{x:192+i*96,y:8,w:92,h:34};}
+function mapNodePos(z){
+  /* winding campaign path across the map panel */
+  var pts=[[150,398],[300,342],[450,388],[590,328],[720,372],
+           [800,298],[660,222],[470,182],[270,148]];
+  return{x:pts[z][0],y:pts[z][1]};
+}
+function atlasRect(t){return{x:150+(t-1)*140,y:520,w:128,h:40};}
+function travelBtn(){return{x:700,y:452,w:170,h:44};}
 function panelClick(){
   var mx=mouse.x,my=mouse.y;
   if(inRect(mx,my,CLOSE_BTN)){s.panel=null;return;}
+  if(s.panel==='map'){
+    for(var mz=0;mz<9;mz++){var mp=mapNodePos(mz);
+      if(dist(mx,my,mp.x,mp.y)<30){s.mapSel=mz;return;}}
+    if(inRect(mx,my,travelBtn())){travelTo(s.mapSel);return;}
+    for(var at=1;at<=5;at++)
+      if(inRect(mx,my,atlasRect(at))){startEndgame(at);return;}
+    return;
+  }
+  if(s.panel==='quests'||s.panel==='char')return;
   if(s.panel==='tree'){
     if(inRect(mx,my,{x:24,y:104,w:150,h:36})){ /* respec */
       var cost=40;if(P.gold<cost){say('Respec costs '+cost+' gold (you have '+P.gold+')');return;}
@@ -933,13 +1143,28 @@ function chooseAsc(i){
   P.flaskLife=P.stats.flaskCharges;P.flaskMana=P.stats.flaskCharges;
   genZone(0);
   say(CLASSES[s.classIdx].n+', '+CLASSES[s.classIdx].asc[i].n+
-    ' — WASD move, mouse aim, Space dodge roll, P passive tree ('+
-    P.points+' points), G gems, I inventory');
+    ' — WASD move, Space roll, M world map, top tabs for Skills/Inventory/Passives/Quests');
 }
 function step(dt){
   if(s.over)return;
   s.t+=dt;if(s.msgT>0)s.msgT-=dt;if(s.shake>0)s.shake-=dt;
   var clicked=clickEdge();
+  /* dialogue / cutscene card pauses the world */
+  if(s.dialogue&&s.phase==='play'){
+    if(clicked||pressed(' ')||pressed('space')||pressed('enter')){
+      s.dialogue.idx++;
+      if(s.dialogue.idx>=s.dialogue.lines.length)s.dialogue=null;
+    }
+    prevKeys={};for(var dk in keys)prevKeys[dk]=keys[dk];
+    prevMouse=mouse.down;return;
+  }
+  /* top tab bar clicks (play + panels) */
+  if(s.phase==='play'&&clicked){
+    for(var ti=0;ti<TABS.length;ti++)
+      if(inRect(mouse.x,mouse.y,tabRect(ti))){
+        s.panel=s.panel===TABS[ti][0]?null:TABS[ti][0];
+        clicked=false;break;}
+  }
   if(s.phase==='class'){
     for(var i=0;i<6;i++){
       if(inRect(mouse.x,mouse.y,classCard(i)))s.hoverClass=i;
@@ -953,7 +1178,11 @@ function step(dt){
     else if(clicked)for(var a=0;a<2;a++)
       if(inRect(mouse.x,mouse.y,ascCard(a)))chooseAsc(a);
   }else if(s.panel){
-    if(pressed('p'))s.panel=s.panel==='tree'?null:'tree';
+    if(pressed('escape'))s.panel=null;
+    else if(pressed('m'))s.panel=s.panel==='map'?null:'map';
+    else if(pressed('j')||pressed('l'))s.panel=s.panel==='quests'?null:'quests';
+    else if(pressed('u'))s.panel=s.panel==='char'?null:'char';
+    else if(pressed('p'))s.panel=s.panel==='tree'?null:'tree';
     else if(pressed('g'))s.panel=s.panel==='gems'?null:'gems';
     else if(pressed('i')||pressed('b'))s.panel=s.panel==='inv'?null:'inv';
     if(s.panel==='tree'){
@@ -977,7 +1206,11 @@ function step(dt){
     }else if(clicked)panelClick();
   }else{
     /* ---- play ---- */
-    if(pressed('p')){s.panel='tree';
+    if(pressed('m')){s.panel='map';
+      say('World map — click a waypoint, then Travel. Atlas endgame at the bottom.');}
+    else if(pressed('j')||pressed('l'))s.panel='quests';
+    else if(pressed('u'))s.panel='char';
+    else if(pressed('p')){s.panel='tree';
       say('Passive tree — click a glowing neighbour node to allocate ('+
         P.points+' points). Click an allocated edge node to refund. Drag/WASD pan, +/- zoom.');}
     else if(pressed('g')){s.panel='gems';
@@ -1083,9 +1316,21 @@ function step(dt){
         return false;}
       return l.t<90;});
     /* portal */
-    if(portal.open&&s.zone<2&&dist(P.x,P.z,portal.x,portal.z)<2.2){
-      P.points+=1;genZone(s.zone+1);
-      say('Waypoint: flasks refilled, +1 passive point. '+s.msg);
+    if(portal.open&&dist(P.x,P.z,portal.x,portal.z)<2.2){
+      P.points+=1;
+      if(s.egTier){genZone(8,0);say('Back from the Atlas. +1 passive point. Press M for more tiers.');}
+      else if(s.zone<8){genZone(s.zone+1,0);
+        say('Waypoint: flasks refilled, +1 passive point. '+s.msg);}
+      else{s.panel='map';}
+    }
+    /* NPC talk */
+    if(pressed('t')&&!s.egTier&&dist(P.x,P.z,s.npc.x,s.npc.z)<4){
+      showDialogue(STORY[s.zone].npc+' — '+STORY[s.zone].quest,
+        STORY[s.zone].intro.concat([
+          s.questDone[s.zone]?'Quest complete. The road onward is yours, exile.':
+          'Objective: '+(isBossZone(s.zone)?'slay BOT '+BOSSES[actOf(s.zone)].n:
+            'clear every BOT in '+ZONES[s.zone].n)+'. Reward: '+
+            STORY[s.zone].reward+' gold + 1 passive point.']),false);
     }
   }
   fx=fx.filter(function(f){f.t-=dt;
@@ -1795,6 +2040,176 @@ function drawInv(){
   }
 }
 
+
+function drawTabs(){
+  TABS.forEach(function(tb,i){
+    var r=tabRect(i),on=s.panel===tb[0];
+    var hov=inRect(mouse.x,mouse.y,r);
+    ctx.fillStyle=on?'rgba(92,58,18,.97)':hov?'rgba(52,38,20,.95)':'rgba(14,11,9,.88)';
+    rr(r.x,r.y,r.w,r.h,10);
+    ctx.strokeStyle=on?'#f5d78e':'rgba(245,215,142,.4)';
+    ctx.lineWidth=on?2.4:1.3;
+    ctx.beginPath();
+    if(ctx.roundRect)ctx.roundRect(r.x,r.y,r.w,r.h,10);else ctx.rect(r.x,r.y,r.w,r.h);
+    ctx.stroke();
+    txt(tb[1],r.x+r.w/2,r.y+22,'800 13px Arial',on?'#f5d78e':'#e7e5e4','center');
+  });
+}
+function drawMap(){
+  ctx.fillStyle='rgba(7,6,10,.94)';ctx.fillRect(0,0,W,H);
+  /* parchment-ish realm backdrop */
+  var grd=ctx.createLinearGradient(0,60,0,H);
+  grd.addColorStop(0,'#1a2030');grd.addColorStop(0.55,'#14251c');
+  grd.addColorStop(1,'#2a1a12');
+  ctx.fillStyle=grd;rr(60,56,840,448,18);
+  txt('🗺 WORLD MAP — THE EXILE REALMS',84,92,'900 26px Georgia,serif','#f5d78e');
+  txt('M closes · click a waypoint to select · Travel is free · ★ = act boss',
+    84,116,'700 13px Arial','#d6d3d1');
+  ctx.fillStyle='rgba(40,34,28,.95)';rr(CLOSE_BTN.x,CLOSE_BTN.y,72,36,10);
+  txt('Close M',908,38,'800 14px Arial','#fff','center');
+  /* act bands */
+  txt('ACT III',84,140,'900 14px Arial','#fdba74');
+  txt('ACT II',84,296,'900 14px Arial','#c4b5fd');
+  txt('ACT I',84,436,'900 14px Arial','#fca5a5');
+  /* path */
+  ctx.strokeStyle='rgba(245,215,142,.55)';ctx.lineWidth=3;
+  ctx.setLineDash([8,7]);ctx.beginPath();
+  for(var z=0;z<9;z++){var mp=mapNodePos(z);
+    if(z===0)ctx.moveTo(mp.x,mp.y);else ctx.lineTo(mp.x,mp.y);}
+  ctx.stroke();ctx.setLineDash([]);
+  for(var z2=0;z2<9;z2++){
+    var p2=mapNodePos(z2),un=!!s.unlocked[z2],cur=z2===s.zone&&!s.egTier;
+    var sel=z2===s.mapSel;
+    if(cur){ctx.beginPath();ctx.arc(p2.x,p2.y,30+Math.sin(s.t*5)*3,0,6.29);
+      ctx.strokeStyle='#fff';ctx.lineWidth=2.5;ctx.stroke();}
+    ctx.beginPath();ctx.arc(p2.x,p2.y,isBossZone(z2)?24:19,0,6.29);
+    ctx.fillStyle=un?(isBossZone(z2)?'#7f1d1d':'#365314'):'rgba(40,36,34,.95)';
+    ctx.fill();
+    ctx.strokeStyle=sel?'#f5d78e':un?'#e7e5e4':'#78716c';
+    ctx.lineWidth=sel?3.4:2;ctx.stroke();
+    txt(un?(isBossZone(z2)?'★':(z2+1)+''): '🔒',p2.x,p2.y+6,
+      '900 16px Arial','#fff','center');
+    txt(ZONES[z2].n,p2.x,p2.y+42,'800 12px Arial',
+      un?'#fff':'#a8a29e','center');
+    if(s.questDone[z2])txt('✓ quest done',p2.x,p2.y+57,'700 11px Arial','#4ade80','center');
+    else if(un)txt(STORY[z2].quest,p2.x,p2.y+57,'italic 700 11px Arial','#fde68a','center');
+  }
+  /* selected zone card + travel */
+  var sz=s.mapSel,un2=!!s.unlocked[sz];
+  panelBox(84,452,600,52);
+  txt(ZONES[sz].n+' — '+ACTS[actOf(sz)].n,100,474,'900 16px Arial','#f5d78e');
+  txt(un2?(ZONES[sz].sub+' · Quest: '+STORY[sz].quest+
+      (s.questDone[sz]?' ✓':' · reward '+STORY[sz].reward+'g')):
+      'Locked — finish the zone before it to unlock this waypoint.',
+    100,496,'700 13px Arial','#d6d3d1');
+  var tb=travelBtn();
+  ctx.fillStyle=un2?'rgba(54,83,20,.97)':'rgba(40,36,34,.95)';
+  rr(tb.x,tb.y,tb.w,tb.h,12);
+  ctx.strokeStyle=un2?'#a3e635':'#78716c';ctx.lineWidth=2;
+  ctx.beginPath();
+  if(ctx.roundRect)ctx.roundRect(tb.x,tb.y,tb.w,tb.h,12);else ctx.rect(tb.x,tb.y,tb.w,tb.h);
+  ctx.stroke();
+  txt(un2?'⚡ Travel here':'🔒 Locked',tb.x+tb.w/2,tb.y+29,
+    '900 16px Arial','#fff','center');
+  /* endgame atlas */
+  txt('ENDGAME ATLAS '+(s.campaignDone?'(unlocked — clear tiers for loot + points)':
+    '(finish the campaign to unlock)'),84,516,'900 15px Arial',
+    s.campaignDone?'#7dd3fc':'#a8a29e');
+  for(var t=1;t<=5;t++){
+    var r=atlasRect(t),open=s.campaignDone&&t<=s.endgameTier;
+    ctx.fillStyle=open?'rgba(14,60,80,.97)':'rgba(28,24,22,.95)';
+    rr(r.x,r.y,r.w,r.h,12);
+    ctx.strokeStyle=open?'#38bdf8':'#57534e';ctx.lineWidth=2;
+    ctx.beginPath();
+    if(ctx.roundRect)ctx.roundRect(r.x,r.y,r.w,r.h,12);else ctx.rect(r.x,r.y,r.w,r.h);
+    ctx.stroke();
+    txt(open?('Atlas Tier '+t):('🔒 Tier '+t),r.x+r.w/2,r.y+26,
+      '900 15px Arial','#fff','center');
+  }
+}
+function drawQuests(){
+  ctx.fillStyle='rgba(7,6,10,.92)';ctx.fillRect(0,0,W,H);
+  panelBox(110,56,740,512);
+  txt('📜 STORY QUESTS',136,94,'900 27px Georgia,serif','#f5d78e');
+  txt('Campaign: '+(s.campaignDone?'COMPLETE — Atlas endgame unlocked':
+    ACTS[actOf(s.zone)].n+' · zone '+(s.zone+1)+'/9')+
+    ' · deaths '+s.deaths,136,120,'800 14px Arial','#d6d3d1');
+  ctx.fillStyle='rgba(40,34,28,.95)';rr(CLOSE_BTN.x,CLOSE_BTN.y,72,36,10);
+  txt('Close J',908,38,'800 14px Arial','#fff','center');
+  for(var z=0;z<9;z++){
+    var y=140+z*46,done=!!s.questDone[z],cur=z===s.zone&&!s.egTier;
+    ctx.fillStyle=cur?'rgba(92,58,18,.95)':'rgba(24,20,18,.92)';
+    rr(136,y,688,40,10);
+    ctx.strokeStyle=done?'#4ade80':cur?'#f5d78e':'rgba(255,255,255,.2)';
+    ctx.lineWidth=cur?2.4:1.3;
+    ctx.beginPath();
+    if(ctx.roundRect)ctx.roundRect(136,y,688,40,10);else ctx.rect(136,y,688,40);
+    ctx.stroke();
+    txt(done?'✓':cur?'▶':s.unlocked[z]?'○':'🔒',158,y+27,'900 17px Arial',
+      done?'#4ade80':'#f5d78e','center');
+    txt(STORY[z].quest+' — '+ZONES[z].n,182,y+19,'900 15px Arial','#fff');
+    txt('from '+STORY[z].npc+' · reward '+STORY[z].reward+' gold + 1 point'+
+      (isBossZone(z)?' · ★ act boss: BOT '+BOSSES[actOf(z)].n:''),
+      182,y+35,'700 12px Arial','#a8a29e');
+    txt(ACTS[actOf(z)].n.split('—')[0],800,y+26,'800 12px Arial','#c4b5fd','right');
+  }
+  txt('Press T near an NPC to talk again · M for the world map and fast travel',
+    W/2,560,'700 13px Arial','rgba(255,255,255,.7)','center');
+}
+function drawChar(){
+  ctx.fillStyle='rgba(7,6,10,.92)';ctx.fillRect(0,0,W,H);
+  panelBox(190,56,580,512);
+  var cl=CLASSES[s.classIdx],st=P.stats;
+  txt('👤 CHARACTER',216,94,'900 27px Georgia,serif','#f5d78e');
+  ctx.fillStyle='rgba(40,34,28,.95)';rr(CLOSE_BTN.x,CLOSE_BTN.y,72,36,10);
+  txt('Close U',908,38,'800 14px Arial','#fff','center');
+  ctx.beginPath();ctx.arc(268,158,38,0,6.29);ctx.fillStyle=cl.col;ctx.fill();
+  txt(cl.n[0],268,172,'900 36px Arial','#14100c','center');
+  txt(cl.n+' · '+cl.asc[s.ascIdx].n,322,146,'900 24px Arial','#fff');
+  txt(cl.attr+' · Level '+P.level+' · '+ACTS[actOf(s.zone)].n,322,172,
+    '800 14px Arial',cl.col);
+  txt(cl.desc,322,194,'italic 700 13px Arial','#a8a29e');
+  var rows=[
+    ['Life',Math.ceil(P.hp)+' / '+st.maxHp,'Mana',Math.ceil(P.mana)+' / '+st.maxMana],
+    ['Spirit',st.maxSpirit+' ('+reservedSpirit()+' reserved)','Armour',st.armor+''],
+    ['Damage','x'+st.dmgMul.toFixed(2)+' (+'+st.flatDmg+' flat)','Crit',Math.round(st.crit*100)+'%'],
+    ['Move speed','x'+st.speedMul.toFixed(2),'Gold',P.gold+''],
+    ['Passive points',P.points+' unspent','Allocated',Object.keys(P.alloc).length+' / '+NODES.length+' nodes'],
+    ['Kills',s.kills+'','Deaths',s.deaths+''],
+    ['Quests done',Object.keys(s.questDone).length+' / 9','Atlas tier',s.campaignDone?('up to '+s.endgameTier):'locked'],
+    ['Flasks','Life x'+P.flaskLife+' · Mana x'+P.flaskMana,'Inventory',P.inventory.length+' items · '+Object.keys(P.equipped).length+' equipped']
+  ];
+  rows.forEach(function(r,i){
+    var y=238+i*36;
+    ctx.fillStyle=i%2?'rgba(24,20,18,.9)':'rgba(34,28,24,.9)';
+    rr(216,y-22,528,32,8);
+    txt(r[0],230,y,'800 13px Arial','#a8a29e');
+    txt(r[1],420,y,'900 14px Arial','#fff','right');
+    txt(r[2],452,y,'800 13px Arial','#a8a29e');
+    txt(r[3],730,y,'900 14px Arial','#fff','right');
+  });
+  txt('Skills: '+P.gems.map(function(g){return g.skill.n;}).join(' · '),
+    216,540,'800 13px Arial','#d6d3d1');
+  txt('Use the top tabs: Skills (G) · Inventory (I) · Passives (P) · Map (M) · Quests (J)',
+    216,562,'700 12px Arial','rgba(255,255,255,.65)');
+}
+function drawDialogue(){
+  var d=s.dialogue;if(!d)return;
+  if(d.cut){ctx.fillStyle='rgba(5,4,8,.52)';ctx.fillRect(0,0,W,H);
+    txt('✦',W/2,150,'900 44px Georgia,serif','#f5d78e','center');}
+  panelBox(110,H-196,740,150);
+  txt(d.title,136,H-160,'900 19px Georgia,serif','#f5d78e');
+  /* wrap line */
+  var words=d.lines[d.idx].split(' '),line='',ly=H-128;
+  ctx.font='700 16px Arial';
+  words.forEach(function(w){
+    if(ctx.measureText(line+w).width>680){txt(line,136,ly,'700 16px Arial','#fff');
+      ly+=24;line='';}
+    line+=w+' ';});
+  txt(line,136,ly,'700 16px Arial','#fff');
+  txt((d.idx+1)+' / '+d.lines.length+' — click or Space to continue',
+    824,H-62,'800 12px Arial','#a8a29e','right');
+}
 function drawHUD(){
   if(!ctx)return;
   ctx.clearRect(0,0,W,H);
@@ -1805,44 +2220,45 @@ function drawHUD(){
   if(s.phase==='asc'){drawAscScreen();return;}
   var st=P.stats,zone=ZONES[s.zone];
   /* top-left status */
-  ctx.fillStyle='rgba(12,9,8,.8)';rr(14,12,392,86,14);
-  txt('⚔ '+zone.n+' · '+(s.zone+1)+'/3',28,40,'900 21px Arial','#f5d78e');
+  ctx.fillStyle='rgba(12,9,8,.8)';rr(14,48,392,86,14);
+  txt('⚔ '+zone.n+' · '+(s.egTier?('Atlas T'+s.egTier):(s.zone+1)+'/9'),28,76,'900 21px Arial','#f5d78e');
   var left=aliveEnemies().length;
-  txt(s.zone===2?(bossRef()&&!bossRef().dead?
-      'Objective: slay BOT Vaelith, Ashen Warden!':'Objective: finish the citadel!'):
-    portal.open?'Objective: enter the glowing portal north!':
-    'Objective: clear '+left+' BOTs to open the portal',
-    28,64,'800 14px Arial','#e7e5e4');
+  txt(s.egTier?('Objective: slay the BOT Atlas Warden ('+left+' BOTs left)'):
+    '📜 '+STORY[s.zone].quest+': '+(s.questDone[s.zone]?'done ✓ — portal / M map':
+    isBossZone(s.zone)?'slay BOT '+BOSSES[actOf(s.zone)].n:
+    'clear '+left+' BOTs'),
+    28,100,'800 14px Arial','#e7e5e4');
   txt(CLASSES[s.classIdx].n+' · '+CLASSES[s.classIdx].asc[s.ascIdx].n+
     ' · Lv '+P.level+' · 🪙 '+P.gold+
     (P.points>0?' · ★ '+P.points+' passive pts (P)':''),
-    28,86,'700 13px Arial',P.points>0?'#fde68a':'#a8a29e');
+    28,122,'700 13px Arial',P.points>0?'#fde68a':'#a8a29e');
   /* minimap */
-  var mm=132,mx0=W-mm-16,my0=14;
+  var mm=132,mx0=W-mm-16,my0=52;
   ctx.fillStyle='rgba(12,9,8,.8)';rr(mx0-8,my0-8,mm+16,mm+30,14);
   ctx.fillStyle='rgba(255,255,255,.07)';rr(mx0,my0,mm,mm,8);
   function mdot(x,z,c,r){ctx.fillStyle=c;ctx.beginPath();
     ctx.arc(mx0+(x+BOUND.x)/(BOUND.x*2)*mm,my0+(z+BOUND.z)/(BOUND.z*2)*mm,
       r,0,6.29);ctx.fill();}
-  if(s.zone<2)mdot(portal.x,portal.z,portal.open?'#38bdf8':'#64748b',4);
+  mdot(portal.x,portal.z,portal.open?'#38bdf8':'#64748b',4);
+  if(!s.egTier)mdot(s.npc.x,s.npc.z,'#f5d78e',4);
   loot.forEach(function(l){if(l.kind==='item'&&l.item.rar>=2)
     mdot(l.x,l.z,RAR[l.item.rar].c,3);});
   enemies.forEach(function(e){if(!e.dead)
     mdot(e.x,e.z,e.boss?'#fb923c':'#ef4444',e.boss?5:2.6);});
   mdot(P.x,P.z,'#fff',4);
-  txt('MAP · you=white',mx0+mm/2,my0+mm+17,'800 11px Arial','#d6d3d1','center');
+  txt('MAP (M) · you=white · gold=NPC',mx0+mm/2,my0+mm+17,'800 11px Arial','#d6d3d1','center');
   /* boss bar */
   var boss=bossRef();
-  if(boss&&!boss.dead&&s.zone===2){
-    ctx.fillStyle='rgba(12,9,8,.85)';rr(420,12,372,56,14);
-    txt('👑 BOT Vaelith — phase '+boss.phase,606,37,
+  if(boss&&!boss.dead){
+    ctx.fillStyle='rgba(12,9,8,.85)';rr(420,48,372,56,14);
+    txt('👑 '+boss.name+' — phase '+boss.phase,606,73,
       '900 17px Arial','#fecaca','center');
-    ctx.fillStyle='rgba(255,255,255,.16)';rr(436,45,340,14,7);
+    ctx.fillStyle='rgba(255,255,255,.16)';rr(436,81,340,14,7);
     ctx.fillStyle='#dc2626';
-    rr(436,45,340*clamp(boss.hp/boss.maxHp,0,1),14,7);
+    rr(436,81,340*clamp(boss.hp/boss.maxHp,0,1),14,7);
     [0.66,0.33].forEach(function(f){
       ctx.fillStyle='#f5d78e';
-      ctx.fillRect(436+340*f,43,3,18);});
+      ctx.fillRect(436+340*f,79,3,18);});
   }
   /* enemy name labels + loot labels (projected) */
   ctx.textAlign='center';
@@ -1860,6 +2276,13 @@ function drawHUD(){
     ctx.fillStyle='#ef4444';
     ctx.fillRect(p.x-23,p.y+6,46*clamp(e.hp/e.maxHp,0,1),5);
   });
+  if(!s.egTier){var np=project(s.npc.x,groundY(s.npc.x,s.npc.z)+3.1,s.npc.z);
+    if(np&&np.x>-70&&np.x<W+70&&np.y>40&&np.y<H){
+      ctx.font='900 12px Arial';
+      var nl='💬 '+STORY[s.zone].npc+(dist(P.x,P.z,s.npc.x,s.npc.z)<4?' (T)':'');
+      var nw=ctx.measureText(nl).width+16;
+      ctx.fillStyle='rgba(40,28,8,.82)';rr(np.x-nw/2,np.y-13,nw,19,8);
+      ctx.fillStyle='#f5d78e';ctx.fillText(nl,np.x,np.y+1);}}
   loot.forEach(function(l){
     if(l.kind!=='item'||l.item.rar<1)return;
     var p=project(l.x,groundY(l.x,l.z)+2.2,l.z);if(!p)return;
@@ -1891,20 +2314,45 @@ function drawHUD(){
   ctx.fillStyle='#a78bfa';rr(300,H-16,360*clamp(P.xp/P.xpNext,0,1),9,4);
   txt('Lv '+P.level,W/2,H-20,'800 11px Arial','#e7e5e4','center');
   txt('WASD move · mouse aim · click attack · Space roll · Q/E/R/F skills · '+
-    '1/2 flasks · Z/X/C auras · P tree · G gems · I bag',
+    '1/2 flasks · Z/X/C auras · M map · T talk · top tabs for Skills/Inventory/etc',
     W/2,H-104,'700 12px Arial','rgba(255,255,255,.62)','center');
   if(P.castT>0)txt('Casting… Space rolls to cancel',W/2,H-124,
     '800 14px Arial','#fde68a','center');
   if(s.msgT>0&&s.msg){
-    ctx.font='900 20px Arial';
+    var mfs=20;ctx.font='900 '+mfs+'px Arial';
+    while(ctx.measureText(s.msg).width>W-90&&mfs>11){mfs--;
+      ctx.font='900 '+mfs+'px Arial';}
     var tw2=Math.min(W-40,ctx.measureText(s.msg).width+44);
-    ctx.fillStyle='rgba(12,9,8,.78)';rr(W/2-tw2/2,126,tw2,42,14);
-    txt(s.msg,W/2,154,'900 20px Arial','#fff','center');
+    ctx.fillStyle='rgba(12,9,8,.78)';rr(W/2-tw2/2,140,tw2,42,14);
+    txt(s.msg,W/2,168,'900 '+mfs+'px Arial','#fff','center');
   }
   if(P.hurt>0){ctx.fillStyle='rgba(220,38,38,.16)';ctx.fillRect(0,0,W,H);}
   if(s.panel==='tree')drawTree();
   else if(s.panel==='gems')drawGems();
   else if(s.panel==='inv')drawInv();
+  else if(s.panel==='map')drawMap();
+  else if(s.panel==='quests')drawQuests();
+  else if(s.panel==='char')drawChar();
+  /* quality pass: vignette, fog tint, drifting motes (cheap, no allocs) */
+  if(!s.panel){
+    var vg=ctx.createRadialGradient(W/2,H/2,H*0.42,W/2,H/2,H*0.95);
+    vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.42)');
+    ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
+    var fog=ctx.createLinearGradient(0,0,0,190);
+    fog.addColorStop(0,zone.sky);fog.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.globalAlpha=0.35;ctx.fillStyle=fog;ctx.fillRect(0,0,W,190);
+    ctx.globalAlpha=1;
+    for(var mi=0;mi<26;mi++){
+      var mx2=((mi*173+s.t*(6+mi%5)*3)%(W+40))-20;
+      var my2=H-((mi*97+s.t*(9+mi%7)*2)%(H+30));
+      ctx.globalAlpha=0.16+0.14*Math.sin(s.t*2+mi);
+      ctx.fillStyle=mi%3?'#fbbf24':'#e7e5e4';
+      ctx.beginPath();ctx.arc(mx2,my2,mi%3?1.8:1.2,0,6.29);ctx.fill();
+    }
+    ctx.globalAlpha=1;
+  }
+  drawTabs();
+  drawDialogue();
   if(s.over){
     ctx.fillStyle='rgba(8,6,5,.68)';ctx.fillRect(0,0,W,H);
     txt(s.won?'🏆 THE REALMS ARE YOURS':'💀 YOU DIED',W/2,H/2-40,
@@ -1944,6 +2392,12 @@ return {
       enemiesAlive:aliveEnemies().length,
       bossHp:boss?Math.max(0,Math.ceil(boss.hp)):null,
       bossPhase:boss?boss.phase:0,portalOpen:portal.open,
+      act:actOf(s.zone)+1,zonesTotal:9,
+      quest:STORY[s.zone].quest,questDone:Object.keys(s.questDone).length,
+      unlocked:Object.keys(s.unlocked).length,
+      campaignDone:s.campaignDone,endgameTier:s.endgameTier,egTier:s.egTier,
+      dialogue:!!s.dialogue,deaths:s.deaths,
+      tabs:TABS.map(function(t){return t[0];}),
       playerX:Math.round(P.x*10)/10,playerZ:Math.round(P.z*10)/10,
       playerGroundY:Math.round(groundY(P.x,P.z)*100)/100,props:props.length,
       aimX:Math.round(aim.x*10)/10,aimZ:Math.round(aim.z*10)/10,
@@ -1967,6 +2421,13 @@ return {
     giveItem:function(rar){P.inventory.push(makeItem(s.zone,rar));},
     openPanel:function(p){s.panel=p;},
     player:function(){return P;},
+    travelTo:travelTo,startEndgame:startEndgame,
+    dialogue:function(){return s.dialogue;},
+    advanceDialogue:function(){if(s.dialogue){s.dialogue.idx++;
+      if(s.dialogue.idx>=s.dialogue.lines.length)s.dialogue=null;}},
+    tabRect:tabRect,mapNodePos:mapNodePos,atlasRect:atlasRect,
+    travelBtn:travelBtn,story:function(){return STORY;},
+    zones:function(){return ZONES;},
     groundY:groundY,genZone:genZone,
     props:function(){return props;},
     enemiesRaw:function(){return enemies;}

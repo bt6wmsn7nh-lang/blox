@@ -1,9 +1,9 @@
-/* Lumiblox 3D game pack valor-arena v1.0.1 - original code/art (c) Jeffery.
+/* Lumiblox 3D game pack valor-arena v1.0.2 - original code/art (c) Jeffery.
    Valor Arena: original tactical 5v5 shooter. Two spike sites (A/B),
    buy phase economy, agents with Q/E abilities + X ultimate, spike
    plant/defuse, rounds first to 5, labelled BOT teammates and enemies.
    No third-party assets, names or code. */
-window.__LB_PACK__={id:'valor-arena',version:'1.0.1',start:function(api){
+window.__LB_PACK__={id:'valor-arena',version:'1.0.2',start:function(api){
 'use strict';
 api=api||{};
 var cv=api.canvas||{width:960,height:600,getContext:function(){return null}};
@@ -661,10 +661,13 @@ function initGL(){
     gl=glCv.getContext('webgl',{antialias:true})||glCv.getContext('experimental-webgl');
     if(!gl){glCv.parentNode.removeChild(glCv);glCv=null;cv.style.background='';return false;}
     syncGLCanvas();
-    var vs='attribute vec3 p;attribute vec3 c;uniform mat4 m;varying vec3 v;'+
-      'void main(){v=c;gl_Position=m*vec4(p,1.0);}';
-    var fs='precision mediump float;varying vec3 v;'+
-      'void main(){gl_FragColor=vec4(v,1.0);}';
+    var vs='attribute vec3 p;attribute vec3 c;uniform mat4 m;varying vec3 v;varying float d;'+
+      'void main(){v=c;gl_Position=m*vec4(p,1.0);d=gl_Position.w;}';
+    var fs='precision mediump float;varying vec3 v;varying float d;'+
+      'void main(){vec3 col=v;float lum=dot(col,vec3(0.299,0.587,0.114));'+
+      'col=mix(vec3(lum),col,1.13);col=clamp((col-0.5)*1.06+0.5,0.0,1.0);'+
+      'float f=smoothstep(26.0,98.0,d);col=mix(col,vec3(0.66,0.79,0.92),f*0.82);'+
+      'gl_FragColor=vec4(col,1.0);}';
     function sh(type,src){var o=gl.createShader(type);gl.shaderSource(o,src);gl.compileShader(o);return o;}
     prog=gl.createProgram();
     gl.attachShader(prog,sh(gl.VERTEX_SHADER,vs));
@@ -775,6 +778,14 @@ function buildScene(){
     box(c.x,c.h,c.z,c.w*0.7,0.55,c.d*0.7,shade(hex(c.c),1.18),0.4);
   });
   twalls.forEach(function(w){box(w.x,0,w.z,w.w,w.h,w.d,hex(w.c),w.ry||0);});
+  /* polish: checker ground detail + glowing lane edges + drifting dust */
+  for(var gt=0;gt<56;gt++){var gx2=-33+(gt%8)*9.4,gz2=-33+Math.floor(gt/8)*9.4;
+    if(gt%2)box(gx2,0.015,gz2,4.6,0.03,4.6,hex('#7e8570'),0);}
+  box(-3.7,0.05,0,0.22,0.1,66,hex('#14b8a6'),0);box(3.7,0.05,0,0.22,0.1,66,hex('#f59e0b'),0);
+  box(-24.7,0.05,4,0.22,0.1,52,hex('#14b8a6'),0);box(24.7,0.05,4,0.22,0.1,52,hex('#f59e0b'),0);
+  for(var dm=0;dm<22;dm++){var da2=dm*2.399,dr2=6+(dm*7)%30;
+    sphere(Math.sin(da2)*dr2,1.4+((dm*13)%30)/10+Math.sin(s.t*0.8+dm)*0.3,
+      Math.cos(da2)*dr2,0.07,hex('#fef3c7'),1);}
   /* skyline */
   for(var i=0;i<16;i++){
     var ang=i/16*6.283,bx=Math.sin(ang)*58,bz=Math.cos(ang)*58;
@@ -882,12 +893,51 @@ function drawMinimap(){
   }
   ctx.textAlign='left';
 }
+/* visual polish: vignette/fog/glow/particles (transparent HUD, scene stays visible) */
+function polishQ(){
+  if(!ctx||!gl)return;
+  try{
+    ctx.save();
+    var tg=ctx.createLinearGradient(0,0,0,H*0.42);
+    tg.addColorStop(0,'rgba(20,184,166,0.14)');tg.addColorStop(1,'rgba(20,184,166,0)');
+    ctx.fillStyle=tg;ctx.fillRect(0,0,W,H*0.42);
+    var bg=ctx.createLinearGradient(0,H*0.72,0,H);
+    bg.addColorStop(0,'rgba(6,12,22,0)');bg.addColorStop(1,'rgba(6,12,22,0.20)');
+    ctx.fillStyle=bg;ctx.fillRect(0,H*0.72,W,H*0.28);
+    var sg=ctx.createRadialGradient(W*0.82,H*0.13,4,W*0.82,H*0.13,W*0.30);
+    sg.addColorStop(0,'rgba(20,184,166,0.22)');sg.addColorStop(1,'rgba(20,184,166,0)');
+    ctx.fillStyle=sg;ctx.fillRect(0,0,W,H*0.55);
+    var vg=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*0.40,W/2,H/2,Math.max(W,H)*0.74);
+    vg.addColorStop(0,'rgba(6,12,22,0)');vg.addColorStop(0.72,'rgba(6,12,22,0.140)');
+    vg.addColorStop(1,'rgba(6,12,22,0.400)');
+    ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
+    for(var i=0;i<42;i++){
+      var sp=5+(i%5)*3.2, ph=i*137.5;
+      var px=((ph+s.t*sp)%(W+48))-24;
+      var py=H-(((i*89+s.t*(9+(i%4)*4))%(H+30)));
+      var tw=0.35+0.65*Math.abs(Math.sin(s.t*1.7+i*1.31));
+      ctx.globalAlpha=0.16+0.5*tw;
+      ctx.fillStyle=i%4===0?'#ffffff':'rgba(250,204,21,1)';
+      ctx.beginPath();ctx.arc(px,py,0.9+(i%3)*0.8,0,6.29);ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    ctx.strokeStyle='rgba(20,184,166,0.38)';ctx.lineWidth=2;
+    ctx.strokeRect(1,1,W-2,H-2);
+    ctx.strokeStyle='rgba(20,184,166,0.85)';ctx.lineWidth=3;
+    [[0,0,1,1],[W,0,-1,1],[0,H,1,-1],[W,H,-1,-1]].forEach(function(cn){
+      ctx.beginPath();ctx.moveTo(cn[0]+cn[2]*26,cn[1]+cn[3]*1);
+      ctx.lineTo(cn[0]+cn[2]*1,cn[1]+cn[3]*1);
+      ctx.lineTo(cn[0]+cn[2]*1,cn[1]+cn[3]*26);ctx.stroke();});
+    ctx.restore();
+  }catch(e){}
+}
 function drawHUD(){
   if(!ctx)return;
   ctx.clearRect(0,0,W,H);
   if(!gl){ctx.fillStyle='#93c5fd';ctx.fillRect(0,0,W,H);
     ctx.fillStyle='#0f172a';ctx.font='900 30px Arial';ctx.textAlign='center';
     ctx.fillText('Valor Arena needs WebGL for its 3D map.',W/2,H/2);ctx.textAlign='left';}
+  polishQ();
   var p=player,ag=AGENTS[p.agentIdx];
   drawMinimap();
   /* score pill */

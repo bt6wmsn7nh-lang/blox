@@ -1,8 +1,8 @@
-/* Lumiblox 3D game pack tumble-beans v1.0.1 - original code/art (c) Jeffery.
+/* Lumiblox 3D game pack tumble-beans v1.0.2 - original code/art (c) Jeffery.
    Tumble Beans: original obstacle-race party game. Bean racers, spinning
    bars, swinging hammers, fans, slime, bounce pads, qualifying rounds
    and a crown final vs labelled BOTs. No third-party assets. */
-window.__LB_PACK__={id:'tumble-beans',version:'1.0.1',start:function(api){
+window.__LB_PACK__={id:'tumble-beans',version:'1.0.2',start:function(api){
 'use strict';
 api=api||{};
 var cv=api.canvas||{width:960,height:600,getContext:function(){return null}};
@@ -220,10 +220,13 @@ function initGL(){
     gl=glCv.getContext('webgl',{antialias:true})||glCv.getContext('experimental-webgl');
     if(!gl){glCv.parentNode.removeChild(glCv);glCv=null;cv.style.background='';return false;}
     syncGLCanvas();
-    var vs='attribute vec3 p;attribute vec3 c;uniform mat4 m;varying vec3 v;'+
-      'void main(){v=c;gl_Position=m*vec4(p,1.0);}';
-    var fs='precision mediump float;varying vec3 v;'+
-      'void main(){gl_FragColor=vec4(v,1.0);}';
+    var vs='attribute vec3 p;attribute vec3 c;uniform mat4 m;varying vec3 v;varying float d;'+
+      'void main(){v=c;gl_Position=m*vec4(p,1.0);d=gl_Position.w;}';
+    var fs='precision mediump float;varying vec3 v;varying float d;'+
+      'void main(){vec3 col=v;float lum=dot(col,vec3(0.299,0.587,0.114));'+
+      'col=mix(vec3(lum),col,1.13);col=clamp((col-0.5)*1.06+0.5,0.0,1.0);'+
+      'float f=smoothstep(42.0,150.0,d);col=mix(col,vec3(0.55,0.82,0.98),f*0.82);'+
+      'gl_FragColor=vec4(col,1.0);}';
     function sh(type,src){var o=gl.createShader(type);gl.shaderSource(o,src);gl.compileShader(o);return o;}
     prog=gl.createProgram();
     gl.attachShader(prog,sh(gl.VERTEX_SHADER,vs));
@@ -303,6 +306,19 @@ function buildScene(){
         box(sg.x+cx*4,sg.y+0.02,sg.z-3+cz*2,3.8,0.06,1.8,
             hex((cx+cz)%2?'#111827':'#ffffff'),0);
   });
+  /* polish: seg edge glow strips, balloons + falling confetti */
+  SEGS.forEach(function(sg){
+    box(sg.x-sg.w/2+0.25,sg.y+0.02,sg.z,0.3,0.1,sg.d,hex('#ffffff'),0);
+    box(sg.x+sg.w/2-0.25,sg.y+0.02,sg.z,0.3,0.1,sg.d,hex('#ffffff'),0);});
+  for(var bl2=0;bl2<16;bl2++){var bx2=(bl2%2?1:-1)*(17+(bl2*7)%14),bz2=8-bl2*11;
+    var by2=8+((bl2*5)%6)+Math.sin(s.t*0.9+bl2*1.7)*0.8;
+    sphere(bx2,by2,bz2,1.5,hex(BEAN_COLORS[bl2%BEAN_COLORS.length]),1.15);
+    box(bx2,by2-2.6,bz2,0.12,2.4,0.12,hex('#ffffff'),0);
+    box(bx2,by2-4.1,bz2,0.9,0.7,0.9,hex('#b07a3f'),s.t*0.5+bl2);}
+  for(var cf=0;cf<36;cf++){var cz2=6-cf*4.6;
+    var cy2=3+((cf*29)%70)/10-((s.t*(1.1+(cf%4)*0.35)+cf)%7);
+    box(Math.sin(cf*2.4)*8,cy2,cz2,0.34,0.05,0.22,
+        hex(BEAN_COLORS[cf%BEAN_COLORS.length]),s.t*2+cf);}
   /* arches at checkpoints */
   CHECKS.forEach(function(cz,ci){
     var gy=groundAt(0,cz);if(gy<-100)gy=0;
@@ -382,12 +398,51 @@ function drawGL(){
 }
 
 /* ---------- HUD overlay ---------- */
+/* visual polish: vignette/fog/glow/particles (transparent HUD, scene stays visible) */
+function polishQ(){
+  if(!ctx||!gl)return;
+  try{
+    ctx.save();
+    var tg=ctx.createLinearGradient(0,0,0,H*0.42);
+    tg.addColorStop(0,'rgba(244,114,182,0.12)');tg.addColorStop(1,'rgba(244,114,182,0)');
+    ctx.fillStyle=tg;ctx.fillRect(0,0,W,H*0.42);
+    var bg=ctx.createLinearGradient(0,H*0.72,0,H);
+    bg.addColorStop(0,'rgba(30,10,45,0)');bg.addColorStop(1,'rgba(30,10,45,0.20)');
+    ctx.fillStyle=bg;ctx.fillRect(0,H*0.72,W,H*0.28);
+    var sg=ctx.createRadialGradient(W*0.82,H*0.13,4,W*0.82,H*0.13,W*0.30);
+    sg.addColorStop(0,'rgba(244,114,182,0.22)');sg.addColorStop(1,'rgba(244,114,182,0)');
+    ctx.fillStyle=sg;ctx.fillRect(0,0,W,H*0.55);
+    var vg=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*0.40,W/2,H/2,Math.max(W,H)*0.74);
+    vg.addColorStop(0,'rgba(30,10,45,0)');vg.addColorStop(0.72,'rgba(30,10,45,0.098)');
+    vg.addColorStop(1,'rgba(30,10,45,0.280)');
+    ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
+    for(var i=0;i<42;i++){
+      var sp=5+(i%5)*3.2, ph=i*137.5;
+      var px=((ph+s.t*sp)%(W+48))-24;
+      var py=((i*89+s.t*(7+(i%4)*3))%(H+30))-15;
+      var tw=0.35+0.65*Math.abs(Math.sin(s.t*1.7+i*1.31));
+      ctx.globalAlpha=0.16+0.5*tw;
+      ctx.fillStyle=i%4===0?'#ffffff':'rgba(255,255,255,1)';
+      ctx.beginPath();ctx.arc(px,py,0.9+(i%3)*0.8,0,6.29);ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    ctx.strokeStyle='rgba(244,114,182,0.38)';ctx.lineWidth=2;
+    ctx.strokeRect(1,1,W-2,H-2);
+    ctx.strokeStyle='rgba(244,114,182,0.85)';ctx.lineWidth=3;
+    [[0,0,1,1],[W,0,-1,1],[0,H,1,-1],[W,H,-1,-1]].forEach(function(cn){
+      ctx.beginPath();ctx.moveTo(cn[0]+cn[2]*26,cn[1]+cn[3]*1);
+      ctx.lineTo(cn[0]+cn[2]*1,cn[1]+cn[3]*1);
+      ctx.lineTo(cn[0]+cn[2]*1,cn[1]+cn[3]*26);ctx.stroke();});
+    ctx.restore();
+  }catch(e){}
+}
 function drawHUD(){
   if(!ctx)return;
   ctx.clearRect(0,0,W,H);
   if(!gl){ctx.fillStyle='#7dd3fc';ctx.fillRect(0,0,W,H);
     ctx.fillStyle='#0f172a';ctx.font='900 30px Arial';ctx.textAlign='center';
     ctx.fillText('Tumble Beans needs WebGL for its 3D course.',W/2,H/2);}
+  polishQ();
   ctx.textAlign='left';
   ctx.fillStyle='rgba(15,23,42,.72)';
   ctx.beginPath();ctx.roundRect(16,14,430,86,16);ctx.fill();

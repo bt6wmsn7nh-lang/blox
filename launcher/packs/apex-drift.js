@@ -1,9 +1,9 @@
-/* Lumiblox 3D game pack apex-drift v1.0.1 - original code/art (c) Jeffery.
+/* Lumiblox 3D game pack apex-drift v1.0.2 - original code/art (c) Jeffery.
    Apex Drift: original hero battle-royale. Slide, ziplines, wall-climb,
    legend abilities (Q Drift Dash / Z Rift Dome), respawn beacons, a
    shrinking ring, loot + shield cells, labelled BOT squads.
    Last squad standing wins. No third-party assets/names. */
-window.__LB_PACK__={id:'apex-drift',version:'1.0.1',start:function(api){
+window.__LB_PACK__={id:'apex-drift',version:'1.0.2',start:function(api){
 'use strict';
 api=api||{};
 var cv=api.canvas||{width:960,height:600,getContext:function(){return null}};
@@ -396,10 +396,13 @@ function initGL(){
     gl=glCv.getContext('webgl',{antialias:true})||glCv.getContext('experimental-webgl');
     if(!gl){glCv.parentNode.removeChild(glCv);glCv=null;cv.style.background='';return false;}
     syncGLCanvas();
-    var vs='attribute vec3 p;attribute vec3 c;uniform mat4 m;varying vec3 v;'+
-      'void main(){v=c;gl_Position=m*vec4(p,1.0);}';
-    var fs='precision mediump float;varying vec3 v;'+
-      'void main(){gl_FragColor=vec4(v,1.0);}';
+    var vs='attribute vec3 p;attribute vec3 c;uniform mat4 m;varying vec3 v;varying float d;'+
+      'void main(){v=c;gl_Position=m*vec4(p,1.0);d=gl_Position.w;}';
+    var fs='precision mediump float;varying vec3 v;varying float d;'+
+      'void main(){vec3 col=v;float lum=dot(col,vec3(0.299,0.587,0.114));'+
+      'col=mix(vec3(lum),col,1.13);col=clamp((col-0.5)*1.06+0.5,0.0,1.0);'+
+      'float f=smoothstep(38.0,155.0,d);col=mix(col,vec3(0.58,0.79,0.96),f*0.82);'+
+      'gl_FragColor=vec4(col,1.0);}';
     function sh(type,src){var o=gl.createShader(type);gl.shaderSource(o,src);gl.compileShader(o);return o;}
     prog=gl.createProgram();
     gl.attachShader(prog,sh(gl.VERTEX_SHADER,vs));
@@ -499,6 +502,21 @@ function buildScene(){
     sphere(tx,4.6,tz,1.15,hex('#43b96e'),1);}
   for(var ki=0;ki<14;ki++){var ka=ki*1.7+1,kr=30+(ki*53)%58;
     sphere(Math.sin(ka)*kr,0.4,Math.cos(ka)*kr,1.6+(ki%3)*0.7,hex('#8a94a6'),0.7);}
+  /* polish: clouds, grass tufts, sea sparkle, spire holo-ring */
+  for(var cl=0;cl<12;cl++){var cla=cl*2.399,clr=45+(cl*23)%85;
+    var clx=Math.sin(cla)*clr+Math.sin(s.t*0.05+cl)*4,clz=Math.cos(cla)*clr;
+    sphere(clx,30+(cl%4)*4,clz,6+(cl%3)*2.2,[1,1,1],0.42);
+    sphere(clx+5,29+(cl%4)*4,clz+2,4.2,[1,1,1],0.42);}
+  for(var gt2=0;gt2<64;gt2++){var ga=gt2*2.399,gr=12+(gt2*31)%80;
+    var gtx=Math.sin(ga)*gr,gtz=Math.cos(ga)*gr;
+    if(groundAt(gtx,gtz,99)>0.5)continue;
+    cone(gtx,0,gtz,0.42,0.85,hex(gt2%3?'#3da35d':'#f2c14e'));}
+  for(var ss=0;ss<28;ss++){var sa2=ss*2.399,sr2=104+(ss*17)%36;
+    box(Math.sin(sa2)*sr2,-2.75+Math.sin(s.t*2+ss)*0.08,Math.cos(sa2)*sr2,
+        3.4,0.1,0.5,hex('#bae6fd'),sa2);}
+  for(var hr=0;hr<18;hr++){var ha2=hr/18*6.283+s.t*0.45;
+    box(Math.sin(ha2)*11,13.5+Math.sin(s.t*1.6+hr)*0.35,Math.cos(ha2)*11,
+        1.5,0.28,0.28,hex(hr%2?'#22d3ee':'#c4b5fd'),-ha2);}
   /* buildings with roofs, windows, doors */
   SOLIDS.forEach(function(b){
     var col=hex(b.c);
@@ -605,12 +623,51 @@ function bar(x,y,w,h,frac,col,label){
   ctx.fillStyle=col;ctx.fillRect(x,y,w*clamp(frac,0,1),h);
   ctx.fillStyle='#fff';ctx.font='800 13px Arial';ctx.textAlign='left';ctx.fillText(label,x+6,y+h-3);
 }
+/* visual polish: vignette/fog/glow/particles (transparent HUD, scene stays visible) */
+function polishQ(){
+  if(!ctx||!gl)return;
+  try{
+    ctx.save();
+    var tg=ctx.createLinearGradient(0,0,0,H*0.42);
+    tg.addColorStop(0,'rgba(34,211,238,0.13)');tg.addColorStop(1,'rgba(34,211,238,0)');
+    ctx.fillStyle=tg;ctx.fillRect(0,0,W,H*0.42);
+    var bg=ctx.createLinearGradient(0,H*0.72,0,H);
+    bg.addColorStop(0,'rgba(8,18,38,0)');bg.addColorStop(1,'rgba(8,18,38,0.20)');
+    ctx.fillStyle=bg;ctx.fillRect(0,H*0.72,W,H*0.28);
+    var sg=ctx.createRadialGradient(W*0.82,H*0.13,4,W*0.82,H*0.13,W*0.30);
+    sg.addColorStop(0,'rgba(34,211,238,0.22)');sg.addColorStop(1,'rgba(34,211,238,0)');
+    ctx.fillStyle=sg;ctx.fillRect(0,0,W,H*0.55);
+    var vg=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*0.40,W/2,H/2,Math.max(W,H)*0.74);
+    vg.addColorStop(0,'rgba(8,18,38,0)');vg.addColorStop(0.72,'rgba(8,18,38,0.119)');
+    vg.addColorStop(1,'rgba(8,18,38,0.340)');
+    ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
+    for(var i=0;i<42;i++){
+      var sp=5+(i%5)*3.2, ph=i*137.5;
+      var px=((ph+s.t*sp)%(W+48))-24;
+      var py=H-(((i*89+s.t*(9+(i%4)*4))%(H+30)));
+      var tw=0.35+0.65*Math.abs(Math.sin(s.t*1.7+i*1.31));
+      ctx.globalAlpha=0.16+0.5*tw;
+      ctx.fillStyle=i%4===0?'#ffffff':'rgba(165,243,252,1)';
+      ctx.beginPath();ctx.arc(px,py,0.9+(i%3)*0.8,0,6.29);ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    ctx.strokeStyle='rgba(34,211,238,0.38)';ctx.lineWidth=2;
+    ctx.strokeRect(1,1,W-2,H-2);
+    ctx.strokeStyle='rgba(34,211,238,0.85)';ctx.lineWidth=3;
+    [[0,0,1,1],[W,0,-1,1],[0,H,1,-1],[W,H,-1,-1]].forEach(function(cn){
+      ctx.beginPath();ctx.moveTo(cn[0]+cn[2]*26,cn[1]+cn[3]*1);
+      ctx.lineTo(cn[0]+cn[2]*1,cn[1]+cn[3]*1);
+      ctx.lineTo(cn[0]+cn[2]*1,cn[1]+cn[3]*26);ctx.stroke();});
+    ctx.restore();
+  }catch(e){}
+}
 function drawHUD(){
   if(!ctx)return;
   ctx.clearRect(0,0,W,H);
   if(!gl){ctx.fillStyle='#7dd3fc';ctx.fillRect(0,0,W,H);
     ctx.fillStyle='#0f172a';ctx.font='900 30px Arial';ctx.textAlign='center';
     ctx.fillText('Apex Drift needs WebGL for Driftfall Isle.',W/2,H/2);}
+  polishQ();
   var plan=RING_PLAN[Math.min(s.ringPhase,RING_PLAN.length-1)];
   /* top-left status */
   ctx.fillStyle='rgba(15,23,42,.74)';ctx.beginPath();ctx.roundRect(14,12,452,92,16);ctx.fill();

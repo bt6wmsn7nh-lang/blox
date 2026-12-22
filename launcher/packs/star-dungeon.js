@@ -1,10 +1,10 @@
-/* Lumiblox 3D game pack star-dungeon v1.0.1 - original code/art (c) Jeffery.
+/* Lumiblox 3D game pack star-dungeon v1.0.2 - original code/art (c) Jeffery.
    Star Dungeon: original co-op action RPG. A party of four elemental heroes
    (switch 1-4, companions are labelled BOTs) explores a starlit valley,
    opens chests, unlocks heroes by earning Star Shards (no wishes/gacha),
    triggers elemental reactions, and faces the Astral Warden boss in a
    domain arena. No third-party assets. */
-window.__LB_PACK__={id:'star-dungeon',version:'1.0.1',start:function(api){
+window.__LB_PACK__={id:'star-dungeon',version:'1.0.2',start:function(api){
 'use strict';
 api=api||{};
 var cv=api.canvas||{width:960,height:600,getContext:function(){return null}};
@@ -488,10 +488,13 @@ function initGL(){
     gl=glCv.getContext('webgl',{antialias:true})||glCv.getContext('experimental-webgl');
     if(!gl){glCv.parentNode.removeChild(glCv);glCv=null;cv.style.background='';return false;}
     syncGLCanvas();
-    var vs='attribute vec3 p;attribute vec3 c;uniform mat4 m;varying vec3 v;'+
-      'void main(){v=c;gl_Position=m*vec4(p,1.0);}';
-    var fs='precision mediump float;varying vec3 v;'+
-      'void main(){gl_FragColor=vec4(v,1.0);}';
+    var vs='attribute vec3 p;attribute vec3 c;uniform mat4 m;varying vec3 v;varying float d;'+
+      'void main(){v=c;gl_Position=m*vec4(p,1.0);d=gl_Position.w;}';
+    var fs='precision mediump float;varying vec3 v;varying float d;'+
+      'void main(){vec3 col=v;float lum=dot(col,vec3(0.299,0.587,0.114));'+
+      'col=mix(vec3(lum),col,1.13);col=clamp((col-0.5)*1.06+0.5,0.0,1.0);'+
+      'float f=smoothstep(30.0,118.0,d);col=mix(col,vec3(0.10,0.09,0.30),f*0.82);'+
+      'gl_FragColor=vec4(col,1.0);}';
     function sh(type,src){var o=gl.createShader(type);gl.shaderSource(o,src);gl.compileShader(o);return o;}
     prog=gl.createProgram();
     gl.attachShader(prog,sh(gl.VERTEX_SHADER,vs));
@@ -599,6 +602,19 @@ function buildScene(){
     if(dist(cx,cz,ARENA.x,ARENA.z)<ARENA.r+3)tone='#3b0764';
     box(cx,h-1.4,cz,8.1,1.4,8.1,hex(tone),0);
   }
+  /* polish: fireflies, glowing flowers, arena rune ring */
+  for(var ff=0;ff<34;ff++){var fa=ff*2.399,fr=8+(ff*19)%58;
+    sphere(Math.sin(fa)*fr+Math.sin(s.t*0.7+ff*1.3)*1.6,
+      1.1+((ff*11)%26)/10+Math.sin(s.t*1.9+ff)*0.35,
+      -6+Math.cos(fa)*fr,0.13,hex(ff%3?'#fde68a':'#a5f3fc'),1);}
+  for(var fl=0;fl<44;fl++){var la2=fl*2.399,lr2=6+(fl*23)%62;
+    var flx=Math.sin(la2)*lr2,flz=-6+Math.cos(la2)*lr2;
+    if(dist(flx,flz,ARENA.x,ARENA.z)<ARENA.r+2)continue;
+    sphere(flx,baseY(flx,flz)+0.32,flz,0.2,
+      hex(['#f472b6','#a78bfa','#67e8f9','#facc15'][fl%4]),0.8);}
+  for(var rn=0;rn<20;rn++){var ra2=rn/20*6.283+s.t*0.25;
+    box(ARENA.x+Math.sin(ra2)*(ARENA.r-1.2),1.45,ARENA.z+Math.cos(ra2)*(ARENA.r-1.2),
+        1.1,0.22,0.4,hex(rn%2?'#e879f9':'#facc15'),-ra2);}
   /* river */
   for(var rz=34;rz>-24;rz-=6)box(-14+Math.sin(rz*0.14)*4,0.06,rz,4.6,0.14,6.2,hex('#0369a1'),0);
   /* trees, rocks, crystals, mountains, stars, moon */
@@ -715,12 +731,51 @@ function bar(x,y,w,h,frac,color){
   if(frac>0){ctx.beginPath();
     ctx.roundRect(x+1.5,y+1.5,Math.max(3,(w-3)*clamp(frac,0,1)),h-3,(h-3)/2);ctx.fill();}
 }
+/* visual polish: vignette/fog/glow/particles (transparent HUD, scene stays visible) */
+function polishQ(){
+  if(!ctx||!gl)return;
+  try{
+    ctx.save();
+    var tg=ctx.createLinearGradient(0,0,0,H*0.42);
+    tg.addColorStop(0,'rgba(167,139,250,0.16)');tg.addColorStop(1,'rgba(167,139,250,0)');
+    ctx.fillStyle=tg;ctx.fillRect(0,0,W,H*0.42);
+    var bg=ctx.createLinearGradient(0,H*0.72,0,H);
+    bg.addColorStop(0,'rgba(5,4,24,0)');bg.addColorStop(1,'rgba(5,4,24,0.20)');
+    ctx.fillStyle=bg;ctx.fillRect(0,H*0.72,W,H*0.28);
+    var sg=ctx.createRadialGradient(W*0.82,H*0.13,4,W*0.82,H*0.13,W*0.30);
+    sg.addColorStop(0,'rgba(167,139,250,0.22)');sg.addColorStop(1,'rgba(167,139,250,0)');
+    ctx.fillStyle=sg;ctx.fillRect(0,0,W,H*0.55);
+    var vg=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*0.40,W/2,H/2,Math.max(W,H)*0.74);
+    vg.addColorStop(0,'rgba(5,4,24,0)');vg.addColorStop(0.72,'rgba(5,4,24,0.161)');
+    vg.addColorStop(1,'rgba(5,4,24,0.460)');
+    ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
+    for(var i=0;i<42;i++){
+      var sp=5+(i%5)*3.2, ph=i*137.5;
+      var px=((ph+s.t*sp)%(W+48))-24;
+      var py=H-(((i*89+s.t*(9+(i%4)*4))%(H+30)));
+      var tw=0.35+0.65*Math.abs(Math.sin(s.t*1.7+i*1.31));
+      ctx.globalAlpha=0.16+0.5*tw;
+      ctx.fillStyle=i%4===0?'#ffffff':'rgba(253,224,71,1)';
+      ctx.beginPath();ctx.arc(px,py,0.9+(i%3)*0.8,0,6.29);ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    ctx.strokeStyle='rgba(167,139,250,0.38)';ctx.lineWidth=2;
+    ctx.strokeRect(1,1,W-2,H-2);
+    ctx.strokeStyle='rgba(167,139,250,0.85)';ctx.lineWidth=3;
+    [[0,0,1,1],[W,0,-1,1],[0,H,1,-1],[W,H,-1,-1]].forEach(function(cn){
+      ctx.beginPath();ctx.moveTo(cn[0]+cn[2]*26,cn[1]+cn[3]*1);
+      ctx.lineTo(cn[0]+cn[2]*1,cn[1]+cn[3]*1);
+      ctx.lineTo(cn[0]+cn[2]*1,cn[1]+cn[3]*26);ctx.stroke();});
+    ctx.restore();
+  }catch(e){}
+}
 function drawHUD(){
   if(!ctx)return;
   ctx.clearRect(0,0,W,H);
   if(!gl){ctx.fillStyle='#1e1b4b';ctx.fillRect(0,0,W,H);
     ctx.fillStyle='#fff';ctx.font='900 28px Arial';ctx.textAlign='center';
     ctx.fillText('Star Dungeon needs WebGL for its 3D valley.',W/2,H/2);ctx.textAlign='left';}
+  polishQ();
   var h=hero(),obj=objective();
   /* objective banner */
   ctx.fillStyle='rgba(15,10,40,.78)';
