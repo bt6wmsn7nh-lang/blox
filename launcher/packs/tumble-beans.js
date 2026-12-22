@@ -1,8 +1,8 @@
-/* Lumiblox 3D game pack tumble-beans v1.0.2 - original code/art (c) Jeffery.
+/* Lumiblox 3D game pack tumble-beans v1.0.3 - original code/art (c) Jeffery.
    Tumble Beans: original obstacle-race party game. Bean racers, spinning
    bars, swinging hammers, fans, slime, bounce pads, qualifying rounds
    and a crown final vs labelled BOTs. No third-party assets. */
-window.__LB_PACK__={id:'tumble-beans',version:'1.0.2',start:function(api){
+window.__LB_PACK__={id:'tumble-beans',version:'1.0.3',start:function(api){
 'use strict';
 api=api||{};
 var cv=api.canvas||{width:960,height:600,getContext:function(){return null}};
@@ -482,14 +482,29 @@ function drawHUD(){
     ctx.beginPath();ctx.roundRect(W/2-tw/2,116,tw,52,16);ctx.fill();
     ctx.fillStyle='#fff';ctx.fillText(s.msg,W/2,152);ctx.textAlign='left';
   }
-  /* BOT labels near player */
+  /* BOT labels near player: project with the real camera matrix so each
+     label sits over its bean; nearest first, suppress overlapping labels */
   ctx.font='700 12px Arial';ctx.textAlign='center';
-  beans.forEach(function(b){
-    if(b.player||b.eliminated)return;
-    var d=Math.hypot(b.x-player.x,b.z-player.z);
-    if(d<17){ctx.fillStyle='rgba(15,23,42,.6)';
-      ctx.fillText(b.name,W/2+(b.x-player.x)*22,H/2-70-(17-d)*3);}
-  });
+  var M=matMVP(),drawnLbl=[];
+  beans.filter(function(b){return !b.player&&!b.eliminated;})
+    .map(function(b){return{b:b,d:Math.hypot(b.x-player.x,b.z-player.z)};})
+    .filter(function(o){return o.d<17;})
+    .sort(function(a,c){return a.d-c.d;})
+    .forEach(function(o){
+      var b=o.b,x=b.x,y=b.y+2.7,z=b.z;
+      var cx=M[0]*x+M[4]*y+M[8]*z+M[12],cy=M[1]*x+M[5]*y+M[9]*z+M[13],
+          cw=M[3]*x+M[7]*y+M[11]*z+M[15];
+      if(cw<=0.1)return;
+      var px=(cx/cw*0.5+0.5)*W,py=(0.5-cy/cw*0.5)*H;
+      if(px<40||px>W-40||py<24||py>H-80)return;
+      for(var i=0;i<drawnLbl.length;i++)
+        if(Math.abs(drawnLbl[i][0]-px)<78&&Math.abs(drawnLbl[i][1]-py)<16)return;
+      drawnLbl.push([px,py]);
+      var tw=ctx.measureText(b.name).width+14;
+      ctx.fillStyle='rgba(15,23,42,.62)';
+      ctx.beginPath();ctx.roundRect(px-tw/2,py-13,tw,17,6);ctx.fill();
+      ctx.fillStyle='#fff';ctx.fillText(b.name,px,py);
+    });
   ctx.textAlign='left';
 }
 resetRound(1);

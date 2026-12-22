@@ -1,9 +1,9 @@
-/* Lumiblox 3D game pack zombie-outbreak v1.0.1 - original code/art (c) Jeffery.
+/* Lumiblox 3D game pack zombie-outbreak v1.0.2 - original code/art (c) Jeffery.
    Zombie Outbreak: original co-op wave shooter. Hold a ruined depot with
    three labelled BOT teammates: repair barricades, earn points, buy perk
    tonics and spin the mystery crate. Survive wave 5 to win, then endless.
    No third-party assets, names or code. */
-window.__LB_PACK__={id:'zombie-outbreak',version:'1.0.1',start:function(api){
+window.__LB_PACK__={id:'zombie-outbreak',version:'1.0.2',start:function(api){
 'use strict';
 api=api||{};
 var cv=api.canvas||{width:960,height:600,getContext:function(){return null}};
@@ -364,10 +364,13 @@ function initGL(){
     gl=glCv.getContext('webgl',{antialias:true})||glCv.getContext('experimental-webgl');
     if(!gl){glCv.parentNode.removeChild(glCv);glCv=null;cv.style.background='';return false;}
     syncGLCanvas();
-    var vs='attribute vec3 p;attribute vec3 c;uniform mat4 m;varying vec3 v;'+
-      'void main(){v=c;gl_Position=m*vec4(p,1.0);}';
-    var fs='precision mediump float;varying vec3 v;'+
-      'void main(){gl_FragColor=vec4(v,1.0);}';
+    var vs='attribute vec3 p;attribute vec3 c;uniform mat4 m;varying vec3 v;varying float d;'+
+      'void main(){v=c;gl_Position=m*vec4(p,1.0);d=gl_Position.w;}';
+    var fs='precision mediump float;varying vec3 v;varying float d;'+
+      'void main(){vec3 col=v;float lum=dot(col,vec3(0.299,0.587,0.114));'+
+      'col=mix(vec3(lum),col,1.14);col=clamp((col-0.5)*1.07+0.5,0.0,1.0);'+
+      'float f=smoothstep(18.0,75.0,d);col=mix(col,vec3(0.05,0.08,0.17),f*0.85);'+
+      'gl_FragColor=vec4(col,1.0);}';
     function sh(type,src){var o=gl.createShader(type);gl.shaderSource(o,src);gl.compileShader(o);return o;}
     prog=gl.createProgram();
     gl.attachShader(prog,sh(gl.VERTEX_SHADER,vs));
@@ -421,6 +424,10 @@ function humanoid(x,z,yaw,walk,bodyCol,skinCol,scale,armsForward,gunCol){
   sphere(x,2.3*sc,z,0.42*sc,skinCol,1.05);
   sphere(x+fx*0.34*sc+ex*0.15*sc,2.38*sc,z+fz*0.34*sc+ez*0.15*sc,0.07*sc,[0.9,0.15,0.15],1);
   sphere(x+fx*0.34*sc-ex*0.15*sc,2.38*sc,z+fz*0.34*sc-ez*0.15*sc,0.07*sc,[0.9,0.15,0.15],1);
+  /* polish: belt + shoulder pads */
+  box(x,1.02*sc,z,1.0*sc,0.18*sc,0.6*sc,shade(bodyCol,0.45),-yaw);
+  box(x+ex*0.58*sc,1.82*sc,z+ez*0.58*sc,0.42*sc,0.3*sc,0.5*sc,shade(bodyCol,0.7),-yaw);
+  box(x-ex*0.58*sc,1.82*sc,z-ez*0.58*sc,0.42*sc,0.3*sc,0.5*sc,shade(bodyCol,0.7),-yaw);
   if(armsForward){ /* zombie reach */
     box(x+ex*0.55*sc+fx*0.55*sc,1.55*sc,z+ez*0.55*sc+fz*0.55*sc,0.3*sc,0.3*sc,1.1*sc,skinCol,-yaw);
     box(x-ex*0.55*sc+fx*0.55*sc,1.45*sc,z-ez*0.55*sc+fz*0.55*sc,0.3*sc,0.3*sc,1.1*sc,skinCol,-yaw);
@@ -470,6 +477,15 @@ function buildScene(){
     sphere(bar.x*0.94,4.6,bar.z*0.94,0.3,
       bar.boards>0?[0.3,0.95,0.4]:[0.95,0.2,0.2],1);
   });
+  /* polish: ash/firefly motes, moonlit puddles, wall lanterns */
+  for(var am=0;am<30;am++){var aa=am*2.399,ar=3+(am*7)%16;
+    sphere(Math.sin(aa)*ar,0.8+((am*11)%30)/10+Math.sin(s.t*1.1+am)*0.35,
+      Math.cos(aa)*ar,0.06,hex(am%3?'#bef264':'#fde68a'),1);}
+  [[-6,2],[6,-12],[-12,-4],[11,5],[2,14]].forEach(function(pd){
+    sphere(pd[0],0.04,pd[1],1.7,[0.35,0.5,0.75],0.05);});
+  [[-16,-16],[16,-16],[-16,16],[16,16],[0,-16.8],[0,16.8]].forEach(function(ln){
+    box(ln[0],0,ln[1],0.22,3.4,0.22,hex('#292524'),0);
+    sphere(ln[0],3.7+Math.sin(s.t*7+ln[0])*0.05,ln[1],0.34,hex('#fbbf24'),1.2);});
   /* crates */
   CRATES.forEach(function(c){
     box(c.x,0,c.z,c.r*1.7,1.7,c.r*1.7,hex('#8a6d3b'),0.2);
@@ -578,12 +594,51 @@ function panel(x,y,w,h){
   ctx.fillStyle='rgba(10,14,24,.74)';
   ctx.beginPath();ctx.roundRect(x,y,w,h,14);ctx.fill();
 }
+/* visual polish: vignette/fog/glow/particles (transparent HUD, scene stays visible) */
+function polishQ(){
+  if(!ctx||!gl)return;
+  try{
+    ctx.save();
+    var tg=ctx.createLinearGradient(0,0,0,H*0.42);
+    tg.addColorStop(0,'rgba(74,222,128,0.12)');tg.addColorStop(1,'rgba(74,222,128,0)');
+    ctx.fillStyle=tg;ctx.fillRect(0,0,W,H*0.42);
+    var bg=ctx.createLinearGradient(0,H*0.72,0,H);
+    bg.addColorStop(0,'rgba(4,14,10,0)');bg.addColorStop(1,'rgba(4,14,10,0.20)');
+    ctx.fillStyle=bg;ctx.fillRect(0,H*0.72,W,H*0.28);
+    var sg=ctx.createRadialGradient(W*0.82,H*0.13,4,W*0.82,H*0.13,W*0.30);
+    sg.addColorStop(0,'rgba(74,222,128,0.20)');sg.addColorStop(1,'rgba(74,222,128,0)');
+    ctx.fillStyle=sg;ctx.fillRect(0,0,W,H*0.55);
+    var vg=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*0.40,W/2,H/2,Math.max(W,H)*0.74);
+    vg.addColorStop(0,'rgba(4,14,10,0)');vg.addColorStop(0.72,'rgba(4,14,10,0.119)');
+    vg.addColorStop(1,'rgba(4,14,10,0.340)');
+    ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
+    for(var i=0;i<42;i++){
+      var sp=5+(i%5)*3.2, ph=i*137.5;
+      var px=((ph+s.t*sp)%(W+48))-24;
+      var py=H-(((i*89+s.t*(9+(i%4)*4))%(H+30)));
+      var tw=0.35+0.65*Math.abs(Math.sin(s.t*1.7+i*1.31));
+      ctx.globalAlpha=0.16+0.5*tw;
+      ctx.fillStyle=i%4===0?'#ffffff':'rgba(190,242,100,1)';
+      ctx.beginPath();ctx.arc(px,py,0.9+(i%3)*0.8,0,6.29);ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    ctx.strokeStyle='rgba(74,222,128,0.38)';ctx.lineWidth=2;
+    ctx.strokeRect(1,1,W-2,H-2);
+    ctx.strokeStyle='rgba(74,222,128,0.85)';ctx.lineWidth=3;
+    [[0,0,1,1],[W,0,-1,1],[0,H,1,-1],[W,H,-1,-1]].forEach(function(cn){
+      ctx.beginPath();ctx.moveTo(cn[0]+cn[2]*26,cn[1]+cn[3]*1);
+      ctx.lineTo(cn[0]+cn[2]*1,cn[1]+cn[3]*1);
+      ctx.lineTo(cn[0]+cn[2]*1,cn[1]+cn[3]*26);ctx.stroke();});
+    ctx.restore();
+  }catch(e){}
+}
 function drawHUD(){
   if(!ctx)return;
   ctx.clearRect(0,0,W,H);
   if(!gl){ctx.fillStyle='#111827';ctx.fillRect(0,0,W,H);
     ctx.fillStyle='#e5e7eb';ctx.font='900 30px Arial';ctx.textAlign='center';
     ctx.fillText('Zombie Outbreak needs WebGL for its 3D arena.',W/2,H/2);}
+  polishQ();
   /* hurt vignette */
   if(s.t-player.lastHurt<0.6&&player.hp>0){
     ctx.fillStyle='rgba(220,38,38,'+(0.32*(1-(s.t-player.lastHurt)/0.6))+')';

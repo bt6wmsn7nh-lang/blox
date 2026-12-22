@@ -1,9 +1,9 @@
-/* Lumiblox 3D game pack valor-arena v1.0.2 - original code/art (c) Jeffery.
+/* Lumiblox 3D game pack valor-arena v1.0.3 - original code/art (c) Jeffery.
    Valor Arena: original tactical 5v5 shooter. Two spike sites (A/B),
    buy phase economy, agents with Q/E abilities + X ultimate, spike
    plant/defuse, rounds first to 5, labelled BOT teammates and enemies.
    No third-party assets, names or code. */
-window.__LB_PACK__={id:'valor-arena',version:'1.0.2',start:function(api){
+window.__LB_PACK__={id:'valor-arena',version:'1.0.3',start:function(api){
 'use strict';
 api=api||{};
 var cv=api.canvas||{width:960,height:600,getContext:function(){return null}};
@@ -1090,11 +1090,14 @@ function drawHUD(){
   ctx.textAlign='left';
   /* message */
   if(s.msgT>0&&s.msg&&s.phase!=='agent'){
-    ctx.textAlign='center';ctx.font='900 24px Arial';
+    /* while the buy panel is open, lift the banner above it (panel top=150)
+       and shrink it clear of the minimap instead of hiding behind the panel */
+    var buyUp=(s.phase==='buy'&&s.buyOpen);
+    ctx.textAlign='center';ctx.font='900 '+(buyUp?19:24)+'px Arial';
     ctx.fillStyle='rgba(10,15,26,.68)';
-    var mw=ctx.measureText(s.msg).width+44;
-    rr(W/2-mw/2,134,mw,44,14);
-    ctx.fillStyle='#fff';ctx.fillText(s.msg,W/2,164);ctx.textAlign='left';
+    var mw=ctx.measureText(s.msg).width+44,my=buyUp?92:134;
+    rr(W/2-mw/2,my,mw,buyUp?38:44,14);
+    ctx.fillStyle='#fff';ctx.fillText(s.msg,W/2,my+(buyUp?26:30));ctx.textAlign='left';
   }
   /* agent select */
   if(s.phase==='agent'){
@@ -1142,7 +1145,7 @@ function drawHUD(){
     ctx.fillText('Press number to buy · B closes · round starts in '+
       Math.ceil(s.phaseT)+'s',W/2,222);
     items.forEach(function(it,i){
-      var y=246+i*42;
+      var y=260+i*42;
       ctx.fillStyle=it[3]?'rgba(74,222,128,.18)':'rgba(30,41,59,.9)';
       rr(W/2-210,y-27,420,36,10);
       ctx.textAlign='left';ctx.fillStyle='#facc15';ctx.font='900 19px Arial';

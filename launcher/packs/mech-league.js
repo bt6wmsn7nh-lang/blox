@@ -1,9 +1,9 @@
-/* Lumiblox 3D game pack mech-league v1.0.1 - original code/art (c) Jeffery.
+/* Lumiblox 3D game pack mech-league v1.0.2 - original code/art (c) Jeffery.
    Mech League: original mech arena team deathmatch. Pick a weapon loadout
    (1-3), pilot your mech with energy + heat management and boost jumps,
    and lead your 4-mech team (you + 3 labelled BOTs) vs 4 enemy BOTs.
    First team to 10 eliminations wins. No third-party assets. */
-window.__LB_PACK__={id:'mech-league',version:'1.0.1',start:function(api){
+window.__LB_PACK__={id:'mech-league',version:'1.0.2',start:function(api){
 'use strict';
 api=api||{};
 var cv=api.canvas||{width:960,height:600,getContext:function(){return null}};
@@ -264,10 +264,13 @@ function initGL(){
     gl=glCv.getContext('webgl',{antialias:true})||glCv.getContext('experimental-webgl');
     if(!gl){glCv.parentNode.removeChild(glCv);glCv=null;cv.style.background='';return false;}
     syncGLCanvas();
-    var vs='attribute vec3 p;attribute vec3 c;uniform mat4 m;varying vec3 v;'+
-      'void main(){v=c;gl_Position=m*vec4(p,1.0);}';
-    var fs='precision mediump float;varying vec3 v;'+
-      'void main(){gl_FragColor=vec4(v,1.0);}';
+    var vs='attribute vec3 p;attribute vec3 c;uniform mat4 m;varying vec3 v;varying float d;'+
+      'void main(){v=c;gl_Position=m*vec4(p,1.0);d=gl_Position.w;}';
+    var fs='precision mediump float;varying vec3 v;varying float d;'+
+      'void main(){vec3 col=v;float lum=dot(col,vec3(0.299,0.587,0.114));'+
+      'col=mix(vec3(lum),col,1.14);col=clamp((col-0.5)*1.07+0.5,0.0,1.0);'+
+      'float f=smoothstep(30.0,115.0,d);col=mix(col,vec3(0.10,0.16,0.32),f*0.85);'+
+      'gl_FragColor=vec4(col,1.0);}';
     function sh(type,src){var o=gl.createShader(type);gl.shaderSource(o,src);gl.compileShader(o);return o;}
     prog=gl.createProgram();
     gl.attachShader(prog,sh(gl.VERTEX_SHADER,vs));
@@ -369,6 +372,10 @@ function mechMesh(m){
     cone(wx+fx*1.9,by+2.05,wz+fz*1.9,0.16,0.7,hex('#f0abfc'));
     sphere(wx+fx*1.55,by+2.2,wz+fz*1.55,0.16,hex('#f0abfc'),1);
   }
+  /* polish: chest core + shoulder light strips */
+  sphere(m.x+fx*0.78,by+1.95,m.z+fz*0.78,0.24,glow,1);
+  [-1,1].forEach(function(side){
+    box(m.x+ex*1.12*side+fx*0.5,by+2.45,m.z+ez*1.12*side+fz*0.5,0.6,0.14,0.14,glow,m.face);});
   /* antenna + team beacon */
   box(m.x-ex*0.5,by+2.6,m.z-ez*0.5,0.08,0.85,0.08,dark,m.face);
   sphere(m.x-ex*0.5,by+3.5,m.z-ez*0.5,0.14,glow,1);
@@ -415,6 +422,18 @@ function buildScene(){
     sphere(bx,bh+0.4,bz,0.5,hex(i%2?'#f87171':'#7dd3fc'),1);
   }
   box(0,-2.2,0,340,1,340,hex('#0b1220'),0);
+  /* polish: rotating centre ring, lane glow strips, skyline windows, sparks */
+  for(var cr=0;cr<16;cr++){var ca=cr/16*6.283+s.t*0.5;
+    box(Math.sin(ca)*6.4,0.09,Math.cos(ca)*6.4,1.5,0.1,0.4,
+        hex(cr%2?'#38bdf8':'#f87171'),-ca);}
+  box(-10.8,0.06,0,0.3,0.08,40,hex('#38bdf8'),0);box(10.8,0.06,0,0.3,0.08,40,hex('#f87171'),0);
+  box(0,0.06,-10.8,56,0.08,0.3,hex('#facc15'),0);box(0,0.06,10.8,56,0.08,0.3,hex('#facc15'),0);
+  for(var wn=0;wn<44;wn++){var wa=wn*2.399,wr=56+(wn*13)%26;
+    sphere(Math.sin(wa)*wr,5+(wn*7)%22,Math.cos(wa)*wr*0.92,0.17,
+      hex(wn%3?'#fde68a':'#7dd3fc'),1);}
+  for(var sp2=0;sp2<20;sp2++){var sa3=sp2*2.399,sr3=8+(sp2*11)%24;
+    sphere(Math.sin(sa3)*sr3,2.5+((sp2*13)%40)/10+Math.sin(s.t*1.4+sp2)*0.4,
+      Math.cos(sa3)*sr3*0.8,0.07,hex('#bae6fd'),1);}
   mechs.forEach(function(m){if(m.alive)mechMesh(m)});
   /* projectiles */
   shots.forEach(function(sh){
@@ -476,12 +495,51 @@ function bar(x,y,w,h,frac,color,label){
   ctx.fillStyle='#fff';ctx.font='800 13px Arial';ctx.textAlign='left';
   ctx.fillText(label,x,y+h+16);
 }
+/* visual polish: vignette/fog/glow/particles (transparent HUD, scene stays visible) */
+function polishQ(){
+  if(!ctx||!gl)return;
+  try{
+    ctx.save();
+    var tg=ctx.createLinearGradient(0,0,0,H*0.42);
+    tg.addColorStop(0,'rgba(56,189,248,0.13)');tg.addColorStop(1,'rgba(56,189,248,0)');
+    ctx.fillStyle=tg;ctx.fillRect(0,0,W,H*0.42);
+    var bg=ctx.createLinearGradient(0,H*0.72,0,H);
+    bg.addColorStop(0,'rgba(6,12,30,0)');bg.addColorStop(1,'rgba(6,12,30,0.20)');
+    ctx.fillStyle=bg;ctx.fillRect(0,H*0.72,W,H*0.28);
+    var sg=ctx.createRadialGradient(W*0.82,H*0.13,4,W*0.82,H*0.13,W*0.30);
+    sg.addColorStop(0,'rgba(56,189,248,0.20)');sg.addColorStop(1,'rgba(56,189,248,0)');
+    ctx.fillStyle=sg;ctx.fillRect(0,0,W,H*0.55);
+    var vg=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*0.40,W/2,H/2,Math.max(W,H)*0.74);
+    vg.addColorStop(0,'rgba(6,12,30,0)');vg.addColorStop(0.72,'rgba(6,12,30,0.133)');
+    vg.addColorStop(1,'rgba(6,12,30,0.380)');
+    ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
+    for(var i=0;i<42;i++){
+      var sp=5+(i%5)*3.2, ph=i*137.5;
+      var px=((ph+s.t*sp)%(W+48))-24;
+      var py=H-(((i*89+s.t*(9+(i%4)*4))%(H+30)));
+      var tw=0.35+0.65*Math.abs(Math.sin(s.t*1.7+i*1.31));
+      ctx.globalAlpha=0.16+0.5*tw;
+      ctx.fillStyle=i%4===0?'#ffffff':'rgba(125,211,252,1)';
+      ctx.beginPath();ctx.arc(px,py,0.9+(i%3)*0.8,0,6.29);ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    ctx.strokeStyle='rgba(56,189,248,0.38)';ctx.lineWidth=2;
+    ctx.strokeRect(1,1,W-2,H-2);
+    ctx.strokeStyle='rgba(56,189,248,0.85)';ctx.lineWidth=3;
+    [[0,0,1,1],[W,0,-1,1],[0,H,1,-1],[W,H,-1,-1]].forEach(function(cn){
+      ctx.beginPath();ctx.moveTo(cn[0]+cn[2]*26,cn[1]+cn[3]*1);
+      ctx.lineTo(cn[0]+cn[2]*1,cn[1]+cn[3]*1);
+      ctx.lineTo(cn[0]+cn[2]*1,cn[1]+cn[3]*26);ctx.stroke();});
+    ctx.restore();
+  }catch(e){}
+}
 function drawHUD(){
   if(!ctx)return;
   ctx.clearRect(0,0,W,H);
   if(!gl){ctx.fillStyle='#0f1c33';ctx.fillRect(0,0,W,H);
     ctx.fillStyle='#e2e8f0';ctx.font='900 30px Arial';ctx.textAlign='center';
     ctx.fillText('Mech League needs WebGL for its 3D arena.',W/2,H/2);}
+  polishQ();
   /* scoreboard */
   ctx.fillStyle='rgba(15,23,42,.78)';rr(W/2-215,12,430,64,16);
   ctx.textAlign='center';ctx.font='900 30px Arial';

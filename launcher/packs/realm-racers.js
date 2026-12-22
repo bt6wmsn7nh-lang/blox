@@ -1,9 +1,9 @@
-/* Lumiblox 3D game pack realm-racers v1.0.1 - original code/art (c) Jeffery.
+/* Lumiblox 3D game pack realm-racers v1.0.2 - original code/art (c) Jeffery.
    Realm Racers: original kart racing around a castle-valley circuit.
    Drift-boost, item boxes (Starboost / Spark Orb / Peel / Aegis Shield),
    3 laps vs 7 labelled BOT racers, minimap, cup points, ghost lap timer
    and a win podium. No third-party assets, names or code. */
-window.__LB_PACK__={id:'realm-racers',version:'1.0.1',start:function(api){
+window.__LB_PACK__={id:'realm-racers',version:'1.0.2',start:function(api){
 'use strict';
 api=api||{};
 var cv=api.canvas||{width:960,height:600,getContext:function(){return null}};
@@ -390,10 +390,13 @@ function initGL(){
     gl=glCv.getContext('webgl',{antialias:true})||glCv.getContext('experimental-webgl');
     if(!gl){glCv.parentNode.removeChild(glCv);glCv=null;cv.style.background='';return false;}
     syncGLCanvas();
-    var vs='attribute vec3 p;attribute vec3 c;uniform mat4 m;varying vec3 v;'+
-      'void main(){v=c;gl_Position=m*vec4(p,1.0);}';
-    var fs='precision mediump float;varying vec3 v;'+
-      'void main(){gl_FragColor=vec4(v,1.0);}';
+    var vs='attribute vec3 p;attribute vec3 c;uniform mat4 m;varying vec3 v;varying float d;'+
+      'void main(){v=c;gl_Position=m*vec4(p,1.0);d=gl_Position.w;}';
+    var fs='precision mediump float;varying vec3 v;varying float d;'+
+      'void main(){vec3 col=v;float lum=dot(col,vec3(0.299,0.587,0.114));'+
+      'col=mix(vec3(lum),col,1.14);col=clamp((col-0.5)*1.07+0.5,0.0,1.0);'+
+      'float f=smoothstep(60.0,270.0,d);col=mix(col,vec3(0.52,0.79,0.97),f*0.85);'+
+      'gl_FragColor=vec4(col,1.0);}';
     function sh(type,src){var o=gl.createShader(type);gl.shaderSource(o,src);gl.compileShader(o);return o;}
     prog=gl.createProgram();
     gl.attachShader(prog,sh(gl.VERTEX_SHADER,vs));
@@ -481,6 +484,11 @@ function kartMesh(x,y,z,yaw,colHex,r,ghost){
       sphere(x+Math.sin(a)*2.1,y+1.15+Math.sin(a*2)*0.55,z+Math.cos(a)*2.1,
         0.17,[0.35,0.8,1],1);}
   }
+  /* polish: headlights, racing stripe, idle exhaust glow */
+  p=at(-0.55,2.12);sphere(p[0],y+0.42,p[1],0.17,ghost?col:[1,0.95,0.6],1);
+  p=at(0.55,2.12);sphere(p[0],y+0.42,p[1],0.17,ghost?col:[1,0.95,0.6],1);
+  p=at(0,0.9);box(p[0],y+0.72,p[1],0.5,0.1,1.9,ghost?col:[1,1,1],ry);
+  p=at(0,-1.85);sphere(p[0],y+0.35,p[1],0.2,ghost?col:[1,0.6,0.2],1);
   if(r&&r.player&&!ghost)cone(x,y+3.5+Math.sin(s.t*5)*0.14,z,0.36,0.6,[1,0.85,0.2]);
 }
 var TREES=[];
@@ -533,6 +541,16 @@ function buildScene(){
   for(i=0;i<5;i++){var bp=trackPoint(30+i*46,(i%2?1:-1)*24);
     sphere(bp.x,bp.y+19+Math.sin(s.t*0.7+i*2)*1.2,bp.z,3.1,hex(COLORS[i]),1.12);
     box(bp.x,bp.y+15.4+Math.sin(s.t*0.7+i*2)*1.2,bp.z,1.2,1.1,1.2,hex('#92400e'),0);}
+  /* polish: flower tufts by trees, lake sparkle, castle banner pennants */
+  for(var fl=0;fl<40;fl++){var tr2=TREES[(fl*7)%TREES.length];
+    cone(tr2.x+Math.sin(fl*2.4)*2.6,tr2.y,tr2.z+Math.cos(fl*2.4)*2.6,0.4,0.8,
+      hex(['#f472b6','#facc15','#ffffff','#a78bfa'][fl%4]));}
+  for(var lk=0;lk<16;lk++){var la=lk*2.399,lr=4+(lk*7)%24;
+    box(-6+Math.sin(la)*lr,-0.55+Math.sin(s.t*2+lk)*0.06,4+Math.cos(la)*lr,
+        2.6,0.08,0.4,hex('#e0f2fe'),la);}
+  for(var bn=0;bn<8;bn++){var ba3=bn/8*6.283+s.t*0.35;
+    box(18+Math.sin(ba3)*7.5,17.5+Math.sin(s.t*1.8+bn)*0.3,-26+Math.cos(ba3)*7.5,
+        1.3,0.5,0.12,hex(bn%2?'#facc15':'#a78bfa'),-ba3);}
   TREES.forEach(function(tr){
     box(tr.x,tr.y,tr.z,0.55,tr.h*0.45,0.55,hex('#92400e'),0);
     cone(tr.x,tr.y+tr.h*0.35,tr.z,tr.h*0.42,tr.h,hex(tr.c));
@@ -631,12 +649,51 @@ function drawMinimap(){
     ctx.beginPath();ctx.arc(q[0],q[1],r.player?6:4.5,0,6.29);ctx.fill();
     if(r.player){ctx.strokeStyle='#111827';ctx.stroke();}});
 }
+/* visual polish: vignette/fog/glow/particles (transparent HUD, scene stays visible) */
+function polishQ(){
+  if(!ctx||!gl)return;
+  try{
+    ctx.save();
+    var tg=ctx.createLinearGradient(0,0,0,H*0.42);
+    tg.addColorStop(0,'rgba(167,139,250,0.11)');tg.addColorStop(1,'rgba(167,139,250,0)');
+    ctx.fillStyle=tg;ctx.fillRect(0,0,W,H*0.42);
+    var bg=ctx.createLinearGradient(0,H*0.72,0,H);
+    bg.addColorStop(0,'rgba(20,24,60,0)');bg.addColorStop(1,'rgba(20,24,60,0.20)');
+    ctx.fillStyle=bg;ctx.fillRect(0,H*0.72,W,H*0.28);
+    var sg=ctx.createRadialGradient(W*0.82,H*0.13,4,W*0.82,H*0.13,W*0.30);
+    sg.addColorStop(0,'rgba(167,139,250,0.20)');sg.addColorStop(1,'rgba(167,139,250,0)');
+    ctx.fillStyle=sg;ctx.fillRect(0,0,W,H*0.55);
+    var vg=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*0.40,W/2,H/2,Math.max(W,H)*0.74);
+    vg.addColorStop(0,'rgba(20,24,60,0)');vg.addColorStop(0.72,'rgba(20,24,60,0.098)');
+    vg.addColorStop(1,'rgba(20,24,60,0.280)');
+    ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
+    for(var i=0;i<42;i++){
+      var sp=5+(i%5)*3.2, ph=i*137.5;
+      var px=((ph+s.t*sp)%(W+48))-24;
+      var py=((i*89+s.t*(7+(i%4)*3))%(H+30))-15;
+      var tw=0.35+0.65*Math.abs(Math.sin(s.t*1.7+i*1.31));
+      ctx.globalAlpha=0.16+0.5*tw;
+      ctx.fillStyle=i%4===0?'#ffffff':'rgba(250,204,21,1)';
+      ctx.beginPath();ctx.arc(px,py,0.9+(i%3)*0.8,0,6.29);ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    ctx.strokeStyle='rgba(167,139,250,0.38)';ctx.lineWidth=2;
+    ctx.strokeRect(1,1,W-2,H-2);
+    ctx.strokeStyle='rgba(167,139,250,0.85)';ctx.lineWidth=3;
+    [[0,0,1,1],[W,0,-1,1],[0,H,1,-1],[W,H,-1,-1]].forEach(function(cn){
+      ctx.beginPath();ctx.moveTo(cn[0]+cn[2]*26,cn[1]+cn[3]*1);
+      ctx.lineTo(cn[0]+cn[2]*1,cn[1]+cn[3]*1);
+      ctx.lineTo(cn[0]+cn[2]*1,cn[1]+cn[3]*26);ctx.stroke();});
+    ctx.restore();
+  }catch(e){}
+}
 function drawHUD(){
   if(!ctx)return;
   ctx.clearRect(0,0,W,H);
   if(!gl){ctx.fillStyle='#7dd3fc';ctx.fillRect(0,0,W,H);
     ctx.fillStyle='#0f172a';ctx.font='900 28px Arial';ctx.textAlign='center';
     ctx.fillText('Realm Racers needs WebGL for its 3D circuit.',W/2,H/2);}
+  polishQ();
   var pos=positionOf(player);
   ctx.textAlign='left';
   panel(16,14,392,104);

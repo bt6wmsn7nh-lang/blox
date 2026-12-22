@@ -1,9 +1,9 @@
-/* Lumiblox 3D game pack apex-drift v1.0.2 - original code/art (c) Jeffery.
+/* Lumiblox 3D game pack apex-drift v1.0.3 - original code/art (c) Jeffery.
    Apex Drift: original hero battle-royale. Slide, ziplines, wall-climb,
    legend abilities (Q Drift Dash / Z Rift Dome), respawn beacons, a
    shrinking ring, loot + shield cells, labelled BOT squads.
    Last squad standing wins. No third-party assets/names. */
-window.__LB_PACK__={id:'apex-drift',version:'1.0.2',start:function(api){
+window.__LB_PACK__={id:'apex-drift',version:'1.0.3',start:function(api){
 'use strict';
 api=api||{};
 var cv=api.canvas||{width:960,height:600,getContext:function(){return null}};
@@ -708,8 +708,12 @@ function drawHUD(){
   ctx.fillText('Q Dash '+(player.dashCd>0?Math.ceil(player.dashCd)+'s':'READY')+
     '   Z Rift Dome '+(player.dome>0?'ACTIVE '+player.dome.toFixed(0)+'s':player.domeCd>0?Math.ceil(player.domeCd)+'s':'READY')+
     '   Ammo '+(player.reload>0?'…':player.ammo)+'/14  Gun Lv'+player.weapon,34,H-28);
-  ctx.fillStyle='rgba(255,255,255,.94)';ctx.font='700 15px Arial';
-  ctx.fillText('WASD move · Arrows turn · Mouse/F shoot · Shift slide · Space jump/climb · E zipline/beacon · Q dash · Z dome · R reload',24,H-128);
+  ctx.font='700 15px Arial';
+  var ctl='WASD move · Arrows turn · Mouse/F shoot · Shift slide · Space jump/climb · E zipline/beacon · Q dash · Z dome · R reload';
+  ctx.fillStyle='rgba(15,23,42,.62)';
+  ctx.beginPath();ctx.roundRect(16,H-147,ctx.measureText(ctl).width+18,26,9);ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,.94)';
+  ctx.fillText(ctl,24,H-128);
   /* crosshair + state tags */
   ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=2;
   ctx.beginPath();ctx.moveTo(W/2-11,H/2);ctx.lineTo(W/2+11,H/2);

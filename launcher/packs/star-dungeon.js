@@ -1,10 +1,10 @@
-/* Lumiblox 3D game pack star-dungeon v1.0.2 - original code/art (c) Jeffery.
+/* Lumiblox 3D game pack star-dungeon v1.0.3 - original code/art (c) Jeffery.
    Star Dungeon: original co-op action RPG. A party of four elemental heroes
    (switch 1-4, companions are labelled BOTs) explores a starlit valley,
    opens chests, unlocks heroes by earning Star Shards (no wishes/gacha),
    triggers elemental reactions, and faces the Astral Warden boss in a
    domain arena. No third-party assets. */
-window.__LB_PACK__={id:'star-dungeon',version:'1.0.2',start:function(api){
+window.__LB_PACK__={id:'star-dungeon',version:'1.0.3',start:function(api){
 'use strict';
 api=api||{};
 var cv=api.canvas||{width:960,height:600,getContext:function(){return null}};
@@ -866,13 +866,14 @@ function drawHUD(){
       :(h.energy>=60?'READY — burst!':'Needs 60 energy'),x+52,H-42);
     bar(x+16,H-32,152,9,ch[2],ch[3]);
   });
-  ctx.fillStyle='rgba(255,255,255,.94)';ctx.font='700 15px Arial';
+  ctx.fillStyle='rgba(255,255,255,.94)';ctx.font='700 13px Arial';
   ctx.fillText('WASD move · Shift sprint · Space jump · push spires to climb · Click/J attack · Q skill · E burst · F chest · 1-4 switch · C unlocks · ←/→ camera',16,H-106);
   /* world labels: BOT companions, chests, foes, floaters */
+  function underHUD(x,y){return y<98||y>H-112||(x<222&&y<420)||(x>W-230&&y<300);}
   ctx.textAlign='center';
   party.forEach(function(p){
     if(p===h||!p.unlocked||p.dead)return;
-    var pt=project(p.x,p.y+3.4,p.z);if(!pt)return;
+    var pt=project(p.x,p.y+3.4,p.z);if(!pt||underHUD(pt.x,pt.y))return;
     ctx.font='800 13px Arial';ctx.fillStyle='rgba(10,10,30,.65)';
     var label='BOT '+p.name;
     ctx.fillRect(pt.x-ctx.measureText(label).width/2-6,pt.y-14,
@@ -880,12 +881,12 @@ function drawHUD(){
     ctx.fillStyle='#bbf7d0';ctx.fillText(label,pt.x,pt.y);
   });
   CHESTS.forEach(function(c){
-    if(c.opened)return;var pt=project(c.x,c.y+2.5,c.z);if(!pt)return;
+    if(c.opened)return;var pt=project(c.x,c.y+2.5,c.z);if(!pt||underHUD(pt.x,pt.y))return;
     ctx.font='900 15px Arial';ctx.fillStyle='#fde047';
     ctx.fillText('★ CHEST',pt.x,pt.y);
   });
   allFoes().forEach(function(e){
-    var pt=project(e.x,e.y+3.1*e.scale,e.z);if(!pt)return;
+    var pt=project(e.x,e.y+3.1*e.scale,e.z);if(!pt||underHUD(pt.x,pt.y))return;
     ctx.fillStyle='rgba(10,10,30,.6)';ctx.fillRect(pt.x-34,pt.y-9,68,8);
     ctx.fillStyle=e.aura?ELEM[e.aura].color:'#f87171';
     ctx.fillRect(pt.x-33,pt.y-8,66*clamp(e.hp/e.maxHp,0,1),6);

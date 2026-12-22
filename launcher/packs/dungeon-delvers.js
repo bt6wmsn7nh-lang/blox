@@ -1,8 +1,8 @@
-/* Lumiblox 3D game pack dungeon-delvers v1.0.1 - original code/art (c) Jeffery.
+/* Lumiblox 3D game pack dungeon-delvers v1.0.2 - original code/art (c) Jeffery.
    Dungeon Delvers: original roguelite crawler. Procedural rooms/corridors,
    melee + dash, rarity loot, gold/potions, spike traps, labelled enemy BOTs,
    3 floors with a boss floor. No third-party assets. */
-window.__LB_PACK__={id:'dungeon-delvers',version:'1.0.1',start:function(api){
+window.__LB_PACK__={id:'dungeon-delvers',version:'1.0.2',start:function(api){
 'use strict';
 api=api||{};
 var cv=api.canvas||{width:960,height:600,getContext:function(){return null}};
@@ -339,10 +339,13 @@ function initGL(){
     gl=glCv.getContext('webgl',{antialias:true})||glCv.getContext('experimental-webgl');
     if(!gl){glCv.parentNode.removeChild(glCv);glCv=null;cv.style.background='';return false;}
     syncGLCanvas();
-    var vs='attribute vec3 p;attribute vec3 c;uniform mat4 m;varying vec3 v;'+
-      'void main(){v=c;gl_Position=m*vec4(p,1.0);}';
-    var fs='precision mediump float;varying vec3 v;'+
-      'void main(){gl_FragColor=vec4(v,1.0);}';
+    var vs='attribute vec3 p;attribute vec3 c;uniform mat4 m;varying vec3 v;varying float d;'+
+      'void main(){v=c;gl_Position=m*vec4(p,1.0);d=gl_Position.w;}';
+    var fs='precision mediump float;varying vec3 v;varying float d;'+
+      'void main(){vec3 col=v;float lum=dot(col,vec3(0.299,0.587,0.114));'+
+      'col=mix(vec3(lum),col,1.14);col=clamp((col-0.5)*1.07+0.5,0.0,1.0);'+
+      'float f=smoothstep(20.0,58.0,d);col=mix(col,vec3(0.07,0.05,0.16),f*0.85);'+
+      'gl_FragColor=vec4(col,1.0);}';
     function sh(type,src){var o=gl.createShader(type);gl.shaderSource(o,src);gl.compileShader(o);return o;}
     prog=gl.createProgram();
     gl.attachShader(prog,sh(gl.VERTEX_SHADER,vs));
@@ -408,6 +411,10 @@ function heroMesh(){
       hex(RAR[player.weapon.rar].c),dirA);
   box(sx+Math.sin(dirA)*0.18,1.12+bob,sxz+Math.cos(dirA)*0.18,0.5,0.1,0.14,
       hex('#facc15'),dirA);
+  /* polish: cape, helm plume, belt glow */
+  box(player.x-fx*0.42,0.35+bob,player.z-fz*0.42,0.8,1.15,0.14,hex('#7c2d12'),player.face);
+  cone(player.x-fx*0.15,2.55+bob,player.z-fz*0.15,0.16,0.55,hex('#dc2626'));
+  box(player.x,0.62+bob,player.z,0.9,0.16,0.6,hex('#facc15'),player.face);
   if(player.dashT>0)sphere(player.x-fx*0.9,0.9,player.z-fz*0.9,0.55,hex('#7dd3fc'),1);
 }
 function enemyMesh(e){
@@ -505,6 +512,18 @@ function buildScene(){
     cone(stairs.x-2.4,0,stairs.z-2.4,0.6,3.4,hex('#7c3aed'));
     cone(stairs.x+2.4,0,stairs.z-2.4,0.6,3.4,hex('#7c3aed'));
   }
+  /* polish: drifting dust motes, glowing rune tiles, torch halo sparks */
+  for(var dm=0;dm<30;dm++){var da=dm*2.399,dr=3+(dm*7)%17;
+    sphere(player.x+Math.sin(da)*dr,0.7+((dm*11)%24)/10+Math.sin(s.t*0.9+dm)*0.3,
+      player.z+Math.cos(da)*dr,0.06,hex(dm%3?'#fde68a':'#c4b5fd'),1);}
+  for(var rt=0;rt<14;rt++){var ra2=rt*2.399,rr3=4+(rt*5)%13;
+    var rx2=player.x+Math.sin(ra2)*rr3,rz2=player.z+Math.cos(ra2)*rr3;
+    if(!solidAt(rx2,rz2))box(rx2,0.03,rz2,0.7,0.05,0.7,
+      hex(rt%2?'#7c3aed':'#0ea5e9'),s.t*0.6+rt);}
+  torches.forEach(function(t){
+    if(dist(t.x,t.z,player.x,player.z)>24)return;
+    sphere(t.x,2.5+Math.sin(s.t*3+t.x)*0.2,t.z,0.1,hex('#fed7aa'),1);
+    sphere(t.x+Math.sin(s.t*2.2+t.z)*0.4,3.1+((s.t*0.7+t.x)%1)*0.8,t.z,0.07,hex('#fb923c'),1);});
   /* boss slam telegraph ring */
   enemies.forEach(function(e){
     if(e.boss&&e.slamT>0){
@@ -559,12 +578,51 @@ function drawGL(){
 /* ---------- HUD overlay ---------- */
 function rr(x,y,w,h,r){ctx.beginPath();
   if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h);ctx.fill();}
+/* visual polish: vignette/fog/glow/particles (transparent HUD, scene stays visible) */
+function polishQ(){
+  if(!ctx||!gl)return;
+  try{
+    ctx.save();
+    var tg=ctx.createLinearGradient(0,0,0,H*0.42);
+    tg.addColorStop(0,'rgba(251,146,60,0.13)');tg.addColorStop(1,'rgba(251,146,60,0)');
+    ctx.fillStyle=tg;ctx.fillRect(0,0,W,H*0.42);
+    var bg=ctx.createLinearGradient(0,H*0.72,0,H);
+    bg.addColorStop(0,'rgba(8,5,20,0)');bg.addColorStop(1,'rgba(8,5,20,0.20)');
+    ctx.fillStyle=bg;ctx.fillRect(0,H*0.72,W,H*0.28);
+    var sg=ctx.createRadialGradient(W*0.82,H*0.13,4,W*0.82,H*0.13,W*0.30);
+    sg.addColorStop(0,'rgba(251,146,60,0.20)');sg.addColorStop(1,'rgba(251,146,60,0)');
+    ctx.fillStyle=sg;ctx.fillRect(0,0,W,H*0.55);
+    var vg=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*0.40,W/2,H/2,Math.max(W,H)*0.74);
+    vg.addColorStop(0,'rgba(8,5,20,0)');vg.addColorStop(0.72,'rgba(8,5,20,0.161)');
+    vg.addColorStop(1,'rgba(8,5,20,0.460)');
+    ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
+    for(var i=0;i<42;i++){
+      var sp=5+(i%5)*3.2, ph=i*137.5;
+      var px=((ph+s.t*sp)%(W+48))-24;
+      var py=H-(((i*89+s.t*(9+(i%4)*4))%(H+30)));
+      var tw=0.35+0.65*Math.abs(Math.sin(s.t*1.7+i*1.31));
+      ctx.globalAlpha=0.16+0.5*tw;
+      ctx.fillStyle=i%4===0?'#ffffff':'rgba(253,224,71,1)';
+      ctx.beginPath();ctx.arc(px,py,0.9+(i%3)*0.8,0,6.29);ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    ctx.strokeStyle='rgba(251,146,60,0.38)';ctx.lineWidth=2;
+    ctx.strokeRect(1,1,W-2,H-2);
+    ctx.strokeStyle='rgba(251,146,60,0.85)';ctx.lineWidth=3;
+    [[0,0,1,1],[W,0,-1,1],[0,H,1,-1],[W,H,-1,-1]].forEach(function(cn){
+      ctx.beginPath();ctx.moveTo(cn[0]+cn[2]*26,cn[1]+cn[3]*1);
+      ctx.lineTo(cn[0]+cn[2]*1,cn[1]+cn[3]*1);
+      ctx.lineTo(cn[0]+cn[2]*1,cn[1]+cn[3]*26);ctx.stroke();});
+    ctx.restore();
+  }catch(e){}
+}
 function drawHUD(){
   if(!ctx)return;
   ctx.clearRect(0,0,W,H);
   if(!gl){ctx.fillStyle='#17142b';ctx.fillRect(0,0,W,H);
     ctx.fillStyle='#fff';ctx.font='900 30px Arial';ctx.textAlign='center';
     ctx.fillText('Dungeon Delvers needs WebGL for its 3D dungeon.',W/2,H/2);}
+  polishQ();
   ctx.textAlign='left';
   /* main panel */
   ctx.fillStyle='rgba(10,8,24,.78)';rr(14,12,470,104,16);
