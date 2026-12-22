@@ -1,4 +1,7 @@
-/* Lumiblox 3D game pack exile-realms v3.1.0 - original code/art (c) Jeffery.
+/* Lumiblox 3D game pack exile-realms v3.1.1 - original code/art (c) Jeffery.
+   Graphics: PBR-ish sun/hemisphere lighting, soft shadows, sky/clouds,
+   fog/haze, gloss/reflections, ACES-ish post; quality via api.graphics
+   or localStorage 'lumibloxGraphics56' (default high). Visual only.
    Exile Realms: original dark action-RPG. Six classes with ascendancies,
    a 160+ node passive tree, skill gems with socketed supports, spirit
    auras, dodge roll, reactive flasks, rarity loot + inventory, three
@@ -18,7 +21,7 @@
    2->5 via orbs, tree search, paper-doll inventory + tooltips,
    character screen (C) with attributes/resistances, Esc pause.
    No third-party assets, names or code. */
-window.__LB_PACK__={id:'exile-realms',version:'3.1.0',start:function(api){
+window.__LB_PACK__={id:'exile-realms',version:'3.1.1',start:function(api){
 'use strict';
 api=api||{};
 var cv=api.canvas||{width:960,height:600,getContext:function(){return null}};
@@ -1709,12 +1712,371 @@ function step(dt){
   prevMouse=mouse.down;
 }
 
+
+var GFX_THEME56={sun:[0.45,0.8,0.3],sunCol:[1.02,0.90,0.72],
+ hemiSky:[0.34,0.36,0.44],hemiGround:[0.10,0.09,0.07],
+ fogCol:[0.07,0.06,0.07],fog:[27,108,0.88],
+ skyTop:[0.02,0.025,0.05],skyBot:[0.10,0.09,0.10],
+ night:0.55,cloud:0.46,exposure:1.05,
+ fn:function(){
+   var z=ZONES[s.zone],sky=hex(z.sky),det=hex(z.detail),wet=hex(z.wet);
+   var warm=(z.biome==='desert'||z.biome==='city'||z.biome==='nexus'||
+     s.zone===2||s.zone===8);
+   return{
+     skyTop:[sky[0]*1.7+0.018,sky[1]*1.7+0.02,sky[2]*2.0+0.045],
+     skyBot:[sky[0]*2.6+det[0]*0.16,sky[1]*2.6+det[1]*0.16,
+             sky[2]*2.6+det[2]*0.16],
+     fogCol:[sky[0]*2.2+0.022,sky[1]*2.2+0.022,sky[2]*2.2+0.03],
+     hemiSky:[0.22+sky[0]*2.0,0.24+sky[1]*2.0,0.31+sky[2]*2.0],
+     hemiGround:[det[0]*0.34+0.02,det[1]*0.34+0.02,det[2]*0.34+0.02],
+     sunCol:warm?[1.18,0.88,0.62]:[0.92,0.94,0.88],
+     night:(z.biome==='desert'||z.biome==='island')?0.15:0.6};
+ }};
+
+/* ---------- graphics quality + realistic lighting (visual only) ----------
+   Launcher passes api.graphics={quality:'low|medium|high|ultra',
+   renderScale,shadows,post,particles}; fallback localStorage
+   'lumibloxGraphics56' (JSON object or quality string), default high.
+   Gameplay, Coins, state and API are untouched by this layer. */
+function gfxSig56(){try{return api.graphics?JSON.stringify(api.graphics):
+  (localStorage.getItem('lumibloxGraphics56')||'');}catch(e){return '';}}
+function gfxResolve56(){
+  var src=null,raw=null;
+  try{if(api.graphics)src=api.graphics;}catch(e){}
+  if(!src){try{raw=localStorage.getItem('lumibloxGraphics56');}catch(e){}
+    if(raw){try{src=JSON.parse(raw);}catch(e2){src={quality:raw};}}}
+  if(typeof src==='string')src={quality:src};
+  src=src||{};
+  var q=String(src.quality||'high').toLowerCase();
+  if(q!=='low'&&q!=='medium'&&q!=='high'&&q!=='ultra')q='high';
+  var P={low:{rs:0.62,sh:false,post:false,pa:0.3,det:0},
+         medium:{rs:0.85,sh:true,post:true,pa:0.65,det:1},
+         high:{rs:1,sh:true,post:true,pa:1,det:2},
+         ultra:{rs:1.3,sh:true,post:true,pa:1.6,det:3}}[q];
+  function num(v,d){v=parseFloat(v);return isFinite(v)?v:d;}
+  return{quality:q,detail:P.det,
+    renderScale:clamp(num(src.renderScale,P.rs),0.4,1.6),
+    shadows:src.shadows!=null?!!src.shadows:P.sh,
+    post:src.post!=null?!!src.post:P.post,
+    particles:clamp(num(src.particles,P.pa),0,2.5),
+    cam:[0,12,24],theme:GFX_THEME56,sig:gfxSig56()};
+}
+var GFX=gfxResolve56();
+function gfxRefresh56(){
+  var sig=gfxSig56();
+  if(sig!==GFX.sig){var cam=GFX.cam;GFX=gfxResolve56();GFX.cam=cam;}
+}
+var GFX_VS56=[
+ 'attribute vec3 p;attribute vec3 c;attribute vec3 n;attribute vec3 mt;',
+ 'uniform mat4 m;varying vec3 vC;varying vec3 vW;varying vec3 vN;',
+ 'varying vec3 vM;varying vec2 vUv;',
+ 'void main(){vC=c;vW=p;vN=n;vM=mt;vec4 cp=m*vec4(p,1.0);',
+ 'gl_Position=cp;vUv=cp.xy/max(cp.w,0.0001);}'].join('');
+var GFX_FS56=[
+ '#ifdef GL_FRAGMENT_PRECISION_HIGH',
+ 'precision highp float;',
+ '#else',
+ 'precision mediump float;',
+ '#endif',
+ 'varying vec3 vC;varying vec3 vW;varying vec3 vN;varying vec3 vM;varying vec2 vUv;',
+ 'uniform vec3 uSunDir;uniform vec3 uSunCol;uniform vec3 uHemiSky;',
+ 'uniform vec3 uHemiGround;uniform vec3 uFogCol;uniform vec3 uFog;',
+ 'uniform vec3 uCam;uniform vec3 uSkyTop;uniform vec3 uSkyBot;',
+ 'uniform float uTime;uniform float uPost;uniform float uExposure;',
+ 'uniform float uNight;uniform float uCloud;uniform float uDetail;',
+ 'float hash21(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
+ 'float vnoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);',
+ 'return mix(mix(hash21(i),hash21(i+vec2(1.0,0.0)),f.x),',
+ 'mix(hash21(i+vec2(0.0,1.0)),hash21(i+vec2(1.0,1.0)),f.x),f.y);}',
+ 'float fbm(vec2 p){float v=0.0,a=0.5;',
+ 'for(int i=0;i<4;i++){v+=a*vnoise(p);p=p*2.03+vec2(17.3,9.1);a*=0.5;}return v;}',
+ 'vec3 aces(vec3 x){return clamp((x*(2.51*x+0.03))/(x*(2.43*x+0.59)+0.14),0.0,1.0);}',
+ 'void main(){',
+ 'vec3 toCam=uCam-vW;float dist=length(toCam);vec3 V=toCam/max(dist,0.001);',
+ 'float rough=clamp(vM.x,0.03,1.0);float emis=vM.y;float alpha=vM.z;',
+ 'vec3 col;',
+ 'if(emis>1.9){',
+ 'vec3 dir=normalize(vW-uCam);',
+ 'float h=clamp(dir.y*1.55+0.14,0.0,1.0);',
+ 'col=mix(uSkyBot,uSkyTop,pow(h,0.72));',
+ 'float sd=max(dot(dir,normalize(uSunDir)),0.0);',
+ 'col+=uSunCol*(pow(sd,420.0)*3.2+pow(sd,28.0)*0.38+pow(sd,4.0)*0.13);',
+ 'if(uCloud>0.01&&dir.y>-0.04){',
+ 'vec2 cp=dir.xz/(abs(dir.y)+0.20)*1.35+vec2(uTime*0.0075,uTime*0.0028);',
+ 'float cl=fbm(cp*1.55);',
+ 'float cm=smoothstep(0.50,0.79,cl)*uCloud*smoothstep(-0.02,0.20,dir.y);',
+ 'vec3 cloudCol=mix(uSkyBot*1.12+vec3(0.07),vec3(1.03),0.52)*(0.72+0.5*sd);',
+ 'if(uNight>0.5)cloudCol*=0.34;',
+ 'col=mix(col,cloudCol,cm*0.78);}',
+ 'if(uNight>0.01){',
+ 'vec2 sp=dir.xz/(abs(dir.y)+0.38)*42.0;',
+ 'float sh=hash21(floor(sp));',
+ 'float st=step(0.9965,sh)*uNight*smoothstep(0.04,0.42,dir.y);',
+ 'col+=vec3(st)*(0.55+0.45*sin(uTime*3.0+sh*90.0));}',
+ 'col=mix(uFogCol,col,0.14+0.86*smoothstep(-0.09,0.24,dir.y));',
+ '}else{',
+ 'vec3 N=normalize(vN);if(dot(N,V)<0.0)N=-N;',
+ 'vec2 wp=abs(N.y)>0.6?vW.xz:(abs(N.x)>abs(N.z)?vW.zy:vW.xy);',
+ 'float det=uDetail>0.5?fbm(wp*1.65):vnoise(wp*1.65);',
+ 'float det2=vnoise(wp*7.3);',
+ 'vec3 albedo=pow(clamp(vC,0.0,1.25),vec3(2.2));',
+ 'albedo*=0.86+0.28*det;albedo*=0.95+0.10*det2;',
+ 'N=normalize(N+vec3(det2-0.5,det-0.5,hash21(wp*3.1)-0.5)*0.20*rough*(uDetail>0.5?1.0:0.4));',
+ 'vec3 L=normalize(uSunDir);float ndl=dot(N,L);',
+ 'float diff=clamp(ndl,0.0,1.0);',
+ 'float wrap=pow(clamp((ndl+0.45)/1.45,0.0,1.0),1.6);',
+ 'vec3 hemi=mix(uHemiGround,uHemiSky,N.y*0.5+0.5);',
+ 'vec3 Hv=normalize(L+V);float ndh=max(dot(N,Hv),0.0);',
+ 'float shin=mix(230.0,10.0,rough*rough);',
+ 'float fres=0.04+0.96*pow(1.0-max(dot(N,V),0.0),5.0);',
+ 'float spec=pow(ndh,shin)*(1.0-rough*0.85)*diff;',
+ 'vec3 refl=mix(uHemiGround,uHemiSky,0.68)*fres*(1.0-rough)*(1.0-rough)*1.7;',
+ 'float ao=(0.70+0.30*clamp(N.y*0.5+0.5,0.0,1.0))*(0.87+0.13*det);',
+ 'col=albedo*(hemi*1.02+uSunCol*(diff*0.98+wrap*0.22))*ao;',
+ 'col+=uSunCol*spec*(0.35+fres*2.4);',
+ 'col+=refl*(albedo*2.1+vec3(0.22));',
+ 'col+=albedo*emis*2.5;',
+ 'col+=uHemiSky*pow(1.0-max(dot(N,V),0.0),3.0)*0.16;',
+ 'float fogF=smoothstep(uFog.x,uFog.y,dist)*uFog.z;',
+ 'fogF+= (1.0-exp(-dist*0.0035))*uFog.z*0.35;',
+ 'fogF*=0.75+0.45*clamp(1.0-(vW.y+2.0)/14.0,0.0,1.0);',
+ 'col=mix(col,uFogCol,clamp(fogF,0.0,0.92));',
+ '}',
+ 'col*=uExposure;',
+ 'if(uPost>0.5){',
+ 'float lum=dot(col,vec3(0.2126,0.7152,0.0722));',
+ 'col+=col*smoothstep(0.72,1.7,lum)*0.38;',
+ 'col=aces(col);col=pow(col,vec3(0.4545));',
+ 'float l2=dot(col,vec3(0.299,0.587,0.114));',
+ 'col=mix(vec3(l2),col,1.18);',
+ 'float vig=smoothstep(1.38,0.42,length(vUv*vec2(0.80,1.0)));',
+ 'col*=mix(0.70,1.0,vig);',
+ 'col+=(hash21(gl_FragCoord.xy+fract(uTime)*97.0)-0.5)*0.012;',
+ '}else{col=pow(clamp(col,0.0,1.0),vec3(0.4545));}',
+ 'if(alpha<0.01)discard;gl_FragColor=vec4(col,alpha);',
+ '}'].join('\n');
+function gfxResize56(){
+  if(!glCv)return;
+  var w=Math.max(320,Math.round(960*GFX.renderScale));
+  var h=Math.max(200,Math.round(600*GFX.renderScale));
+  if(glCv.width!==w||glCv.height!==h){glCv.width=w;glCv.height=h;}
+  if(gl)gl.viewport(0,0,w,h);
+}
+function gfxUniforms56(){
+  var t=GFX.theme,o=t.fn?t.fn():null,k;
+  if(o){var m={};for(k in t)m[k]=t[k];for(k in o)m[k]=o[k];t=m;}
+  var tt=s.t||0;
+  var az=Math.sin(tt*0.013)*0.07,ca=Math.cos(az),sa=Math.sin(az);
+  var sd=[t.sun[0]*ca-t.sun[2]*sa,t.sun[1],t.sun[0]*sa+t.sun[2]*ca];
+  var fl=1+(t.flicker?Math.sin(tt*11.3)*0.04+Math.sin(tt*23.7)*0.03:0);
+  function u3(n,v){if(loc[n])gl.uniform3f(loc[n],v[0],v[1],v[2]);}
+  function u1(n,v){if(loc[n])gl.uniform1f(loc[n],v);}
+  u3('uSunDir',sd);
+  u3('uSunCol',[t.sunCol[0]*fl,t.sunCol[1]*fl,t.sunCol[2]*fl]);
+  u3('uHemiSky',t.hemiSky);u3('uHemiGround',t.hemiGround);
+  u3('uFogCol',t.fogCol);u3('uFog',t.fog);u3('uCam',GFX.cam);
+  u3('uSkyTop',t.skyTop);u3('uSkyBot',t.skyBot);
+  u1('uTime',tt);u1('uPost',GFX.post?1:0);u1('uExposure',t.exposure);
+  u1('uNight',t.night||0);
+  u1('uCloud',GFX.detail===0?(t.cloud||0)*0.45:(t.cloud||0));
+  u1('uDetail',GFX.detail>=2?1:0);
+}
+/* material override for the next primitives: roughness, emissive, alpha */
+var gfxMatR=-1,gfxMatE=-1,gfxMatA=-1;
+function gfxMat56(r,e,a){gfxMatR=r;gfxMatE=e;gfxMatA=(a==null?-1:a);}
+function gfxMatReset56(){gfxMatR=gfxMatE=gfxMatA=-1;}
+function gfxHash56(x,z){var h=Math.sin(x*127.1+z*311.7)*43758.5453;
+  return h-Math.floor(h);}
+function gfxSky56(cx,cy,cz,r){gfxMat56(1,2,-1);
+  sphere(cx,cy,cz,r,[1,1,1],1);gfxMatReset56();}
+function gfxDisc56(x,y,z,r,col,alpha,rough,emis){
+  var seg=GFX.detail>=2?22:14;
+  gfxMat56(rough==null?0.6:rough,emis||0,-1);
+  var c=[col[0],col[1],col[2],alpha];
+  for(var i=0;i<seg;i++){var a1=i/seg*6.2832,a2=(i+1)/seg*6.2832;
+    triV([x,y,z],[x+Math.sin(a1)*r,y,z+Math.cos(a1)*r],
+      [x+Math.sin(a2)*r,y,z+Math.cos(a2)*r],c,
+      [col[0],col[1],col[2],alpha*0.32],[col[0],col[1],col[2],alpha*0.32]);}
+  gfxMatReset56();
+}
+function gfxRing56(x,y,z,r,w,col,alpha,rough,emis){
+  var seg=GFX.detail>=2?30:18;
+  gfxMat56(rough==null?0.4:rough,emis||0,-1);
+  for(var i=0;i<seg;i++){var a1=i/seg*6.2832,a2=(i+1)/seg*6.2832;
+    var ca=[col[0],col[1],col[2],alpha],cb=[col[0],col[1],col[2],alpha*0.55];
+    triV([x+Math.sin(a1)*(r-w),y,z+Math.cos(a1)*(r-w)],
+      [x+Math.sin(a1)*r,y,z+Math.cos(a1)*r],
+      [x+Math.sin(a2)*r,y,z+Math.cos(a2)*r],cb,ca,ca);
+    triV([x+Math.sin(a1)*(r-w),y,z+Math.cos(a1)*(r-w)],
+      [x+Math.sin(a2)*r,y,z+Math.cos(a2)*r],
+      [x+Math.sin(a2)*(r-w),y,z+Math.cos(a2)*(r-w)],cb,ca,cb);}
+  gfxMatReset56();
+}
+/* soft elongated cast/contact shadow, offset away from the sun */
+function gfxShadow56(x,y,z,r,hgt){
+  if(!GFX.shadows)return;
+  var sd=GFX.theme.sun,al=Math.hypot(sd[0],sd[2])||1;
+  var ax=-sd[0]/al,az=-sd[2]/al,px=-az,pz=ax;
+  var off=(hgt==null?0.7:hgt)*0.55,cx=x+ax*off,cz=z+az*off;
+  var seg=GFX.detail>=3?24:GFX.detail>=2?18:12;
+  var aMul=GFX.detail===0?0.7:GFX.detail>=3?1.05:0.92;
+  var rings=[[0,0.60],[0.55,0.34],[1,0]];
+  function pt(ring,ang){
+    var rr=rings[ring][0];
+    return[cx+ax*Math.cos(ang)*r*1.45*rr+px*Math.sin(ang)*r*rr,y,
+           cz+az*Math.cos(ang)*r*1.45*rr+pz*Math.sin(ang)*r*rr];}
+  function cc(ring){return[0.015,0.02,0.035,rings[ring][1]*aMul];}
+  gfxMat56(1,0,-1);
+  for(var i=0;i<seg;i++){
+    var a1=i/seg*6.2832,a2=(i+1)/seg*6.2832;
+    triV(pt(0,a1),pt(1,a1),pt(1,a2),cc(0),cc(1),cc(1));
+    triV(pt(1,a1),pt(2,a1),pt(2,a2),cc(1),cc(2),cc(2));
+    triV(pt(1,a1),pt(2,a2),pt(1,a2),cc(1),cc(2),cc(1));
+  }
+  gfxMatReset56();
+}
+function gfxGlow56(x,y,z,r,col,alpha){
+  gfxDisc56(x,y,z,r,col,alpha==null?0.35:alpha,0.25,0.7);}
+function gfxMotes56(cx,cy,cz,spread,hgt,n,col,size,drift){
+  n=Math.round(n*GFX.particles);if(n<=0)return;
+  gfxMat56(0.35,0.9,0.8);
+  for(var i=0;i<n;i++){
+    var h1=gfxHash56(i*3.1,cx),h2=gfxHash56(i*7.7,cz),
+        h3=gfxHash56(i*13.3,cx+cz);
+    var x=cx+(h1-0.5)*spread*2+Math.sin(s.t*(drift||0.5)+i*1.7)*1.2;
+    var y=cy+((h2*7+s.t*0.13*(1+h3))%1)*hgt;
+    var z=cz+(h3-0.5)*spread*2+Math.cos(s.t*0.4+i)*1.0;
+    var sz=size*(0.7+h2*0.7)*(0.8+0.3*Math.sin(s.t*3+i*2.1));
+    cone(x,y-sz,z,sz,sz*2,col);
+  }
+  gfxMatReset56();
+}
+function gfxTuft56(x,y,z,scale,colA,colB){
+  cone(x,y,z,0.17*scale,0.62*scale,colA);
+  cone(x+0.16*scale,y,z+0.08*scale,0.12*scale,0.45*scale,colB);
+  if(GFX.detail>=2)cone(x-0.15*scale,y,z-0.06*scale,0.11*scale,0.5*scale,colA);
+}
+function gfxCloud56(x,y,z,r,alpha){
+  gfxMat56(1,0.34,alpha==null?0.9:alpha);
+  sphere(x,y,z,r,[1,1,1],0.52);
+  sphere(x+r*0.75,y-r*0.08,z+r*0.2,r*0.72,[0.97,0.98,1],0.5);
+  sphere(x-r*0.72,y-r*0.1,z-r*0.15,r*0.62,[0.94,0.96,1],0.5);
+  gfxMatReset56();
+}
+
+
+function gfxScene56(){
+  var zone=ZONES[s.zone];
+  gfxSky56(P.x,0,P.z,168);
+  gfxCloud56(P.x-58,46,P.z-78,16,0.46);
+  gfxCloud56(P.x+64,52,P.z-52,13,0.4);
+  if(GFX.detail>=2)gfxCloud56(P.x+18,58,P.z+82,18,0.36);
+  gfxShadow56(P.x,groundY(P.x,P.z)+0.06,P.z,0.92,0.85);
+  enemies.forEach(function(e){if(e.dead)return;
+    var sc=e.boss?2.15:(e.kind==='brute'?1.45:1);
+    gfxShadow56(e.x,groundY(e.x,e.z)+0.06,e.z,0.95*sc,0.9*sc);});
+  props.forEach(function(pr){
+    if(dist(pr.x,pr.z,P.x,P.z)>40)return;
+    gfxShadow56(pr.x,groundY(pr.x,pr.z)+0.055,pr.z,
+      Math.max(pr.r,0.45)*1.25,1.3);
+    if(pr.kind==='torch'||pr.kind==='lamp'){
+      gfxGlow56(pr.x,groundY(pr.x,pr.z)+0.08,pr.z,2.2,hex('#f59e0b'),0.32);
+      gfxMat56(0.4,0.7,0.10);
+      sphere(pr.x,groundY(pr.x,pr.z)+2.15,pr.z,0.55,hex('#fde68a'),1);
+      gfxMatReset56();
+    }else if(pr.kind==='crystal'){
+      gfxGlow56(pr.x,groundY(pr.x,pr.z)+0.08,pr.z,1.9,hex(zone.wet),0.34);
+    }
+  });
+  if(s.zone<17||s.egTier){
+    var pgy=groundY(portal.x,portal.z);
+    gfxGlow56(portal.x,pgy+0.09,portal.z,3.2,
+      hex(portal.open?'#38bdf8':'#64748b'),portal.open?0.4:0.18);
+    gfxRing56(portal.x,pgy+0.11,portal.z,2.5+Math.sin(s.t*2.4)*0.2,0.3,
+      hex(portal.open?'#7dd3fc':'#94a3b8'),0.65,0.25,0.85);
+    if(portal.open){gfxMat56(0.5,0.5,0.13);
+      cone(portal.x,pgy+0.15,portal.z,2.1,4.6,hex('#7dd3fc'));
+      gfxMatReset56();}
+  }
+  loot.forEach(function(l){
+    gfxGlow56(l.x,groundY(l.x,l.z)+0.08,l.z,0.95,hex('#facc15'),0.3);});
+  /* biome ground detail on a world-anchored grid around the hero */
+  var step=[5.5,4.2,3.2,2.6][GFX.detail];
+  var gx0=Math.floor((P.x-31)/step)*step,gz0=Math.floor((P.z-31)/step)*step;
+  for(var gz=gz0;gz<P.z+31;gz+=step)for(var gx=gx0;gx<P.x+31;gx+=step){
+    var hx=gx+(gfxHash56(gx,gz)-0.5)*step*0.8;
+    var hz=gz+(gfxHash56(gz,gx)-0.5)*step*0.8;
+    if(Math.abs(hx)<3.3||dist(hx,hz,P.x,P.z)>31)continue;
+    if(Math.abs(hx)>BOUND.x+1||Math.abs(hz)>BOUND.z+1)continue;
+    var gy=groundY(hx,hz),roll=gfxHash56(gx*3+1,gz*3+2);
+    if(roll<0.40)gfxTuft56(hx,gy+0.02,hz,0.85+roll,
+      hex(zone.detail),shade(hex(zone.detail),0.72));
+    else if(roll<0.58)sphere(hx,gy+0.13,hz,0.3+roll*0.3,
+      shade(hex(zone.ground[3]),1.3),0.62);
+    else if(roll<0.70){
+      gfxMat56(0.18,0.5,-1);
+      cone(hx,gy+0.02,hz,0.24,0.95,hex(zone.wet));
+      cone(hx+0.3,gy+0.02,hz+0.14,0.15,0.6,shade(hex(zone.wet),0.75));
+      gfxMatReset56();
+      gfxGlow56(hx,gy+0.06,hz,0.85,hex(zone.wet),0.26);
+    }else if(roll<0.82&&(gy<-0.12||zone.biome==='beach'||
+        zone.biome==='island'||zone.biome==='reef'||zone.biome==='jungle')){
+      gfxDisc56(hx,gy+0.07,hz,1.15,[0.30,0.44,0.66],0.5,0.05,0.04);
+      gfxMat56(0.05,0.3,0.5);
+      box(hx-0.25,gy+0.09,hz,1.35,0.03,0.26,hex('#dbeafe'),0.45);
+      gfxMatReset56();
+    }else if(roll<0.90&&(isBossZone(s.zone)||zone.biome==='desert')){
+      gfxMat56(0.5,0.85,-1);
+      box(hx,gy+0.05,hz,1.35,0.045,0.17,hex('#f97316'),roll*11);
+      gfxMatReset56();
+    }else{
+      cone(hx,gy+0.02,hz,0.07,0.48,shade(hex(zone.detail),0.8));
+      gfxMat56(0.4,0.5,-1);
+      sphere(hx,gy+0.55,hz,0.15,hex(zone.detail),0.8);
+      gfxMatReset56();
+    }
+  }
+  /* low drifting fog banks + ambient motes in the biome colours */
+  gfxMat56(1,0.04,0.09);
+  for(var fb=0;fb<6;fb++){
+    var fa=fb*1.05+s.t*0.03;
+    sphere(P.x+Math.sin(fa)*19,groundY(P.x,P.z)+0.8,P.z+Math.cos(fa)*17,
+      4.2,hex('#a8b6c8'),0.22);
+  }
+  gfxMatReset56();
+  gfxMotes56(P.x,groundY(P.x,P.z)+0.4,P.z,19,5.5,58,hex(zone.detail),0.08,0.5);
+  gfxMotes56(P.x,groundY(P.x,P.z)+0.3,P.z,15,4.5,38,hex(zone.wet),0.07,0.42);
+  var cl=CLASSES[s.phase==='class'?s.hoverClass:s.classIdx];
+  if(cl)gfxRing56(P.x,groundY(P.x,P.z)+0.09,P.z,1.28,0.2,
+    hex(cl.col),0.55,0.3,0.75);
+}
+function gfxPost2D56(){
+  if(!ctx||!gl||!GFX.post)return;
+  try{
+    ctx.save();
+    var vg=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*0.42,
+      W/2,H/2,Math.max(W,H)*0.74);
+    vg.addColorStop(0,'rgba(8,5,3,0)');
+    vg.addColorStop(1,'rgba(8,5,3,0.34)');
+    ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
+    var n=Math.round(30*GFX.particles);
+    for(var i=0;i<n;i++){
+      var px=((i*137.5+s.t*(4+(i%5)*2.6))%(W+40))-20;
+      var py=H-(((i*89+s.t*(7+(i%4)*3.4))%(H+30)));
+      ctx.globalAlpha=0.10+0.30*Math.abs(Math.sin(s.t*1.6+i*1.31));
+      ctx.fillStyle=i%4===0?'#f5d78e':'#e7e5e4';
+      ctx.beginPath();ctx.arc(px,py,0.9+(i%3)*0.7,0,6.29);ctx.fill();
+    }
+    ctx.restore();
+  }catch(e){}
+}
+
 /* ================= WebGL isometric renderer ================= */
 var gl=null,glCv=null,prog=null,loc={},lastMVP=null,lastCam=null;
 function initGL(){
   try{
     if(typeof document==='undefined'||!cv.parentNode||!document.createElement)return false;
-    glCv=document.createElement('canvas');glCv.width=960;glCv.height=600;
+    glCv=document.createElement('canvas');glCv.width=Math.round(960*GFX.renderScale);glCv.height=Math.round(600*GFX.renderScale);
     glCv.style.cssText='position:absolute;pointer-events:none;z-index:1';
     if(cv.parentNode.style&&!cv.parentNode.style.position)cv.parentNode.style.position='relative';
     cv.parentNode.insertBefore(glCv,cv);
@@ -1722,14 +2084,11 @@ function initGL(){
        (#lbCanvas{background:#0b1020}) hides the whole 3D scene */
     cv.style.position='relative';cv.style.zIndex='2';
     cv.style.background='transparent';
-    gl=glCv.getContext('webgl',{antialias:true})||glCv.getContext('experimental-webgl');
+    gl=glCv.getContext('webgl',{antialias:GFX.detail>0,alpha:false})||glCv.getContext('experimental-webgl');
     if(!gl){glCv.parentNode.removeChild(glCv);glCv=null;
       cv.style.background='';return false;}
     syncGLCanvas();
-    var vs='attribute vec3 p;attribute vec3 c;uniform mat4 m;varying vec3 v;'+
-      'void main(){v=c;gl_Position=m*vec4(p,1.0);}';
-    var fs='precision mediump float;varying vec3 v;'+
-      'void main(){gl_FragColor=vec4(v,1.0);}';
+    var vs=GFX_VS56,fs=GFX_FS56;
     function sh(type,src){var o=gl.createShader(type);gl.shaderSource(o,src);
       gl.compileShader(o);return o;}
     prog=gl.createProgram();
@@ -1738,7 +2097,10 @@ function initGL(){
     gl.linkProgram(prog);gl.useProgram(prog);
     loc.p=gl.getAttribLocation(prog,'p');loc.c=gl.getAttribLocation(prog,'c');
     loc.m=gl.getUniformLocation(prog,'m');
-    gl.enable(gl.DEPTH_TEST);
+    loc.n=gl.getAttribLocation(prog,'n');loc.mt=gl.getAttribLocation(prog,'mt');
+    ['uSunDir','uSunCol','uHemiSky','uHemiGround','uFogCol','uFog','uCam','uSkyTop','uSkyBot','uTime','uPost','uExposure','uNight','uCloud','uDetail'].forEach(function(nm){loc[nm]=gl.getUniformLocation(prog,nm);});
+    gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
+    gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
     return true;
   }catch(e){gl=null;return false;}
 }
@@ -1746,11 +2108,26 @@ var verts=[];
 function hex(c){var n=parseInt(c.slice(1),16);
   return[((n>>16)&255)/255,((n>>8)&255)/255,(n&255)/255]}
 function shade(c,f){return[c[0]*f,c[1]*f,c[2]*f]}
-function tri(a,b,c,col){verts.push(a[0],a[1],a[2],col[0],col[1],col[2],
-  b[0],b[1],b[2],col[0],col[1],col[2],c[0],c[1],c[2],col[0],col[1],col[2]);}
+function triV(a,b,c,ca,cb,cc){
+  var ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2];
+  var vx=c[0]-a[0],vy=c[1]-a[1],vz=c[2]-a[2];
+  var nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;
+  var nl=Math.hypot(nx,ny,nz);
+  if(nl<1e-9){nx=0;ny=1;nz=0;}else{nx/=nl;ny/=nl;nz/=nl;}
+  var mx=Math.max(ca[0],ca[1],ca[2]),mn=Math.min(ca[0],ca[1],ca[2]);
+  var sat=mx-mn;
+  var rough=gfxMatR>=0?gfxMatR:
+    (ca[2]>ca[0]+0.14&&ca[2]>=ca[1]&&mx>0.25?0.20:
+     sat>0.48?0.36:sat<0.07?0.40:0.66);
+  var emis=gfxMatE>=0?gfxMatE:
+    Math.max(0,mx-1.04)*1.1+(mx>0.86&&sat>0.42?0.16:0);
+  function pv(p,col){verts.push(p[0],p[1],p[2],col[0],col[1],col[2],
+    nx,ny,nz,rough,emis,col[3]!=null?col[3]:(gfxMatA>=0?gfxMatA:1));}
+  pv(a,ca);pv(b,cb);pv(c,cc);
+}
+function tri(a,b,c,col){triV(a,b,c,col,col,col);}
 function quad(a,b,c,d,col){tri(a,b,c,col);tri(a,c,d,col);}
-function triC(a,b,c,ca,cb,cc){verts.push(a[0],a[1],a[2],ca[0],ca[1],ca[2],
-  b[0],b[1],b[2],cb[0],cb[1],cb[2],c[0],c[1],c[2],cc[0],cc[1],cc[2]);}
+function triC(a,b,c,ca,cb,cc){triV(a,b,c,ca,cb,cc);}
 function quadC(a,b,c,d,ca,cb,cc,cd){triC(a,b,c,ca,cb,cc);triC(a,c,d,ca,cc,cd);}
 function mixCol(a,b,t){return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,
   a[2]+(b[2]-a[2])*t];}
@@ -1764,7 +2141,7 @@ function box(x,y,z,w,h,d,col,ry){
   quad(f,a,a2,f2,shade(col,0.68));quad(b,e,e2,b2,shade(col,0.86));
 }
 function sphere(x,y,z,r,col,squash){
-  var lat=8,lon=12;
+  var lat=[6,8,10,12][GFX.detail],lon=[9,12,16,20][GFX.detail];
   function Pp(la,lo){return[x+Math.cos(la)*Math.sin(lo)*r,
     y+Math.sin(la)*r*(squash||1),z+Math.cos(la)*Math.cos(lo)*r]}
   for(var i=0;i<lat;i++)for(var j=0;j<lon;j++){
@@ -1774,7 +2151,7 @@ function sphere(x,y,z,r,col,squash){
       shade(col,0.75+0.35*Math.sin(la2)));}
 }
 function cone(x,y,z,r,h,col){
-  var n=10;for(var i=0;i<n;i++){var a1=2*Math.PI*i/n,a2=2*Math.PI*(i+1)/n;
+  var n=[8,10,14,18][GFX.detail];for(var i=0;i<n;i++){var a1=2*Math.PI*i/n,a2=2*Math.PI*(i+1)/n;
     tri([x+Math.sin(a1)*r,y,z+Math.cos(a1)*r],
         [x+Math.sin(a2)*r,y,z+Math.cos(a2)*r],[x,y+h,z],
         shade(col,i%2?0.82:1.02));}
@@ -2145,9 +2522,10 @@ function buildScene(){
     else sphere(f.x,groundY(f.x,f.z)+f.y,f.z,f.r,hex(f.col),1);});
   enemies.forEach(function(e){if(!e.dead)enemyMesh(e)});
   heroMesh();
+  gfxScene56();
 }
 function matMVP(){
-  var cam=camBasis();lastCam=cam;
+  var cam=camBasis();lastCam=cam;GFX.cam=[cam.x,cam.y,cam.z];
   var camX=cam.x,camY=cam.y,camZ=cam.z;
   var fx=cam.fx,fy=cam.fy,fz=cam.fz,rx=cam.rx,rz=cam.rz;
   var ux=cam.ux,uy=cam.uy,uz=cam.uz;
@@ -2186,18 +2564,22 @@ function syncGLCanvas(){
 function drawGL(){
   if(!gl&&!initGL())return false;
   syncGLCanvas();
+  gfxRefresh56();
   buildScene();
-  gl.viewport(0,0,960,600);
+  gfxResize56();
   var sky=hex(ZONES[s.zone].sky);
   gl.clearColor(sky[0],sky[1],sky[2],1);
   gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   var buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
   gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(verts),gl.DYNAMIC_DRAW);
   gl.enableVertexAttribArray(loc.p);gl.enableVertexAttribArray(loc.c);
-  gl.vertexAttribPointer(loc.p,3,gl.FLOAT,false,24,0);
-  gl.vertexAttribPointer(loc.c,3,gl.FLOAT,false,24,12);
-  gl.uniformMatrix4fv(loc.m,false,matMVP());
-  gl.drawArrays(gl.TRIANGLES,0,verts.length/6);
+  gl.enableVertexAttribArray(loc.n);gl.enableVertexAttribArray(loc.mt);
+  gl.vertexAttribPointer(loc.p,3,gl.FLOAT,false,48,0);
+  gl.vertexAttribPointer(loc.c,3,gl.FLOAT,false,48,12);
+  gl.vertexAttribPointer(loc.n,3,gl.FLOAT,false,48,24);
+  gl.vertexAttribPointer(loc.mt,3,gl.FLOAT,false,48,36);
+  gl.uniformMatrix4fv(loc.m,false,matMVP());gfxUniforms56();
+  gl.drawArrays(gl.TRIANGLES,0,verts.length/12);
   gl.deleteBuffer(buf);
   return true;
 }
@@ -2957,6 +3339,7 @@ function drawHUD(){
     txt('Exile Realms needs WebGL for its 3D realms.',W/2,H/2,
       '900 28px Arial','#fff','center');return;}
   if(s.phase==='class'){drawClassScreen();return;}
+  gfxPost2D56();
   if(s.phase==='asc'){drawAscScreen();return;}
   var st=P.stats,zone=ZONES[s.zone];
   var left=aliveEnemies().length;
