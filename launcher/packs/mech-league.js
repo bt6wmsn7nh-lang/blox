@@ -1,9 +1,9 @@
-/* Lumiblox 3D game pack mech-league v1.0.3 - original code/art (c) Jeffery.
+/* Lumiblox 3D game pack mech-league v1.0.4 - original code/art (c) Jeffery.
    Mech League: original mech arena team deathmatch. Pick a weapon loadout
    (1-3), pilot your mech with energy + heat management and boost jumps,
    and lead your 4-mech team (you + 3 labelled BOTs) vs 4 enemy BOTs.
    First team to 10 eliminations wins. No third-party assets. */
-window.__LB_PACK__={id:'mech-league',version:'1.0.3',start:function(api){
+window.__LB_PACK__={id:'mech-league',version:'1.0.4',start:function(api){
 'use strict';
 api=api||{};
 var cv=api.canvas||{width:960,height:600,getContext:function(){return null}};
@@ -399,27 +399,188 @@ function cone(x,y,z,r,h,col){
         [x,y+h,z],shade(col,i%2?0.94:1));}
 }
 var TEAM_COL=['#2563eb','#dc2626'],TEAM_GLOW=['#38bdf8','#f87171'];
+/* ---- procedural character animation (visual only, gameplay unchanged) ----
+   an57(ent,x,y,z,opts) -> pose. Derives walk/run/sprint cycle, jump/fall/
+   land, crouch, dodge, attack, shoot recoil, reload, interact, idle
+   breathing, head look, arm swing, lean/roll and foot-plant (IK-ish:
+   stance foot pinned to ground, swing foot lifts, knees bend) from the
+   entity's real movement + state flags passed in opts:
+   {groundY,grounded,vy,face,lookYaw,lookPitch,crouch,sprint,dodge,
+    attack,shoot,reload,interact,aim,scale,dead} */
+function an57(e,x,y,z,o){
+ o=o||{};
+ var a=e._an57;
+ if(!a)a=e._an57={ph:Math.random()*6.283,px:x,pz:z,py:y,lt:-1,sp:0,vx:0,vz:0,
+   air:0,land:0,atk:0,rec:0,rel:0,inter:0,crouch:0,lean:0,roll:0,headY:0,
+   headP:0,breath:Math.random()*6.283,face:o.face||0,turn:0,pAtk:0,pShoot:0,
+   pInter:0,wasAir:false,fallV:0};
+ var now=(typeof s!=='undefined'&&s&&typeof s.t==='number')?s.t:0;
+ var dt=now-a.lt;if(!(dt>0&&dt<0.25))dt=1/60;a.lt=now;
+ var dx=x-a.px,dz=z-a.pz,dist=Math.hypot(dx,dz);
+ if(dist>9){dx=0;dz=0;dist=0;} /* teleport/respawn: no fake sprint */
+ a.px=x;a.pz=z;
+ var inst=Math.min(30,dist/dt);
+ a.sp+=(inst-a.sp)*Math.min(1,dt*9);
+ if(dist>0.001){a.vx=dx/dt;a.vz=dz/dt;}else{a.vx*=0.8;a.vz*=0.8;}
+ var vy=(typeof o.vy==='number')?o.vy:((y-a.py)/dt);a.py=y;
+ if(!(vy>-80&&vy<80))vy=0;
+ var gy=(typeof o.groundY==='number')?o.groundY:0;
+ var grounded=(o.grounded!==undefined)?!!o.grounded:(y<=gy+0.06);
+ if(!grounded){a.air+=dt;a.fallV=Math.min(a.fallV,vy);}
+ else{
+   if(a.wasAir&&a.air>0.14)a.land=Math.min(1,0.45+Math.abs(a.fallV)*0.05);
+   a.air=0;a.fallV=0;
+ }
+ a.wasAir=!grounded;
+ a.land=Math.max(0,a.land-dt*3.2);
+ /* action envelopes (rising-edge triggered, visual only) */
+ if(o.attack&&!a.pAtk)a.atk=1;a.pAtk=o.attack?1:0;
+ if(o.shoot&&!a.pShoot)a.rec=1;a.pShoot=o.shoot?1:0;
+ if(o.interact&&!a.pInter)a.inter=1;a.pInter=o.interact?1:0;
+ a.atk=Math.max(0,a.atk-dt*2.6);
+ a.rec=Math.max(0,a.rec-dt*7);
+ a.inter=Math.max(0,a.inter-dt*1.8);
+ a.rel=o.reload?((a.rel+dt*1.15)%1):0;
+ var crouchT=o.crouch?1:0;
+ a.crouch+=(crouchT-a.crouch)*Math.min(1,dt*10);
+ /* gait: phase advances with ground speed so feet don't skate */
+ var mv=Math.min(1,a.sp/3.2);                 /* walk blend */
+ var run=Math.max(0,Math.min(1,(a.sp-5.5)/6));/* run/sprint blend */
+ if(o.sprint)run=Math.max(run,mv*0.85);
+ if(grounded&&a.sp>0.25)a.ph+=dt*(3.4+a.sp*1.02);
+ a.breath+=dt*(1.5+run*2.2+mv*0.8);
+ /* facing turn rate -> body roll/lean into turns */
+ var face=(typeof o.face==='number')?o.face:a.face;
+ var fd=face-a.face;while(fd>3.1416)fd-=6.2832;while(fd<-3.1416)fd+=6.2832;
+ a.turn+=(fd/Math.max(dt,0.008)-a.turn)*Math.min(1,dt*8);a.face=face;
+ var leanT=grounded?(mv*0.10+run*0.24+a.crouch*0.30):(vy>1?-0.12:0.20);
+ if(o.dodge)leanT+=0.55;
+ a.lean+=(leanT-a.lean)*Math.min(1,dt*7);
+ var rollT=Math.max(-0.4,Math.min(0.4,-a.turn*0.055))+(o.dodge?0.35:0);
+ a.roll+=(rollT-a.roll)*Math.min(1,dt*7);
+ /* head look: toward lookYaw (clamped), idle wander, down on reload/
+    interact/land, up while rising */
+ var hy=0;
+ if(typeof o.lookYaw==='number'){
+   hy=o.lookYaw-face;while(hy>3.1416)hy-=6.2832;while(hy<-3.1416)hy+=6.2832;
+   hy=Math.max(-0.75,Math.min(0.75,hy));
+ }else if(mv<0.15&&grounded)hy=Math.sin(a.breath*0.37)*0.38;
+ a.headY+=(hy-a.headY)*Math.min(1,dt*6);
+ var hp=(typeof o.lookPitch==='number')?o.lookPitch:0;
+ if(o.reload)hp+=0.42;if(a.inter>0)hp+=0.3;
+ if(!grounded)hp+=vy>1?-0.22:0.28;
+ if(a.land>0)hp+=a.land*0.25;
+ a.headP+=(Math.max(-0.6,Math.min(0.8,hp))-a.headP)*Math.min(1,dt*6);
+ /* feet: stance foot planted (moves back, lift 0), swing foot lifts */
+ var stride=(0.30+run*0.38)*mv,stepH=(0.16+run*0.30)*mv;
+ function foot(ph){
+   var sw=Math.sin(ph),lift=Math.max(0,sw)*stepH;
+   if(!grounded){lift=0.30+Math.max(0,sw)*0.18;}
+   return{fwd:Math.cos(ph)*stride*(grounded?1:0.4)+(grounded?0:(vy>1?0.22:-0.12)),
+     lift:lift,knee:Math.max(0,sw)*0.85*mv+a.crouch*0.9+a.land*0.8+
+       (grounded?0:0.55)};
+ }
+ var fL=foot(a.ph),fR=foot(a.ph+3.1416);
+ if(o.dodge){fL.fwd=0.55;fR.fwd=-0.65;fL.lift=0.12;fR.lift=0.3;
+   fL.knee=0.9;fR.knee=1.1;}
+ /* arms: counter-swing to legs; aim/shoot/reload/attack/interact override */
+ var armSw=Math.sin(a.ph)*(0.34+run*0.34)*mv;
+ var atkK=a.atk>0?Math.sin((1-a.atk)*3.1416):0;
+ var relK=o.reload?Math.sin(a.rel*6.2832):0;
+ var interK=a.inter>0?Math.sin((1-a.inter)*3.1416):0;
+ var armL={fwd:-armSw,lift:0.05+Math.sin(a.breath)*0.03,out:0.10+run*0.12};
+ var armR={fwd:armSw,lift:0.05-Math.sin(a.breath)*0.03,out:0.10+run*0.12};
+ if(!grounded){var up=vy>1?0.55:1.05;armL.lift=up;armR.lift=up*0.85;
+   armL.out=0.55;armR.out=0.55;armL.fwd=0.25;armR.fwd=-0.15;}
+ if(o.aim||o.shoot||a.rec>0){armR.fwd=0.85-a.rec*0.16;armR.lift=0.72+a.rec*0.14;
+   armR.out=0.05;armL.fwd=0.62;armL.lift=0.58;armL.out=0.16;}
+ if(o.reload){armR.fwd=0.55;armR.lift=0.42;armL.fwd=0.45+relK*0.22;
+   armL.lift=0.30-Math.abs(relK)*0.28;armL.out=0.22;}
+ if(atkK>0){armR.fwd=-0.5+atkK*1.55;armR.lift=0.35+atkK*0.75;armR.out=0.30;
+   armL.fwd=-atkK*0.4;armL.lift=0.25;}
+ if(interK>0){armR.fwd=0.25+interK*0.75;armR.lift=0.35+interK*0.25;}
+ if(o.dodge){armL.fwd=0.8;armR.fwd=-0.7;armL.lift=0.7;armR.lift=0.5;}
+ var bobY=grounded?(Math.abs(Math.sin(a.ph))*0.085*mv*(1+run*0.7)
+   +Math.sin(a.breath)*0.022*(1-mv*0.6)-a.crouch*0.34-a.land*0.20):0;
+ var squash=1-a.land*0.22-a.crouch*0.16+(grounded?Math.sin(a.breath)*0.012:0);
+ var state=o.dead?'dead':!grounded?(vy>1?'jump':'fall'):o.dodge?'dodge':
+   a.land>0.35?'land':o.reload?'reload':atkK>0.15?'attack':
+   o.crouch?(mv>0.2?'crouch-walk':'crouch'):run>0.45?'sprint':
+   mv>0.55?'run':mv>0.12?'walk':'idle';
+ return{state:state,ph:a.ph,sp:a.sp,mv:mv,run:run,bob:bobY,squash:squash,
+   lean:a.lean,roll:a.roll,headYaw:a.headY,headPitch:a.headP,
+   breath:Math.sin(a.breath),footL:fL,footR:fR,armL:armL,armR:armR,
+   atk:atkK,rec:a.rec,rel:relK,inter:interK,crouch:a.crouch,land:a.land,
+   air:grounded?0:1,vy:vy,vx:a.vx,vz:a.vz,turn:a.turn};
+}
+/* two-segment limb from stacked boxes (segmented so it can angle) */
+function limb57(ax,ay,az,bx,by,bz,th,col,ry){
+ var n=3;
+ for(var i=0;i<n;i++){var t=(i+0.5)/n;
+   box(ax+(bx-ax)*t,ay+(by-ay)*t-th*0.5,az+(bz-az)*t,
+     th,Math.abs(by-ay)/n+th*1.15,th,col,ry);}
+}
+/* joint positions for a humanoid rig from a pose; cy = feet/base height */
+function rig57(cx,cy,cz,face,P,sc){
+ sc=sc||1;
+ var fx=Math.sin(face),fz=Math.cos(face),ex=-fz,ez=fx;
+ var hipY=cy+(0.95+P.bob)*sc;
+ var tx=cx+(fx*P.lean*0.55+ex*P.roll*0.45)*sc;
+ var tz=cz+(fz*P.lean*0.55+ez*P.roll*0.45)*sc;
+ var ty=hipY+0.48*sc*P.squash;
+ var hy=face+P.headYaw;
+ var head=[tx+Math.sin(hy)*0.20*sc,hipY+1.12*sc*P.squash-P.headPitch*0.28*sc,
+   tz+Math.cos(hy)*0.20*sc];
+ function side(sgn,foot,arm){
+   var hip=[cx+ex*0.24*sc*sgn,hipY,cz+ez*0.24*sc*sgn];
+   var ft=[cx+ex*0.26*sc*sgn+fx*foot.fwd*sc,cy+foot.lift*sc,
+     cz+ez*0.26*sc*sgn+fz*foot.fwd*sc];
+   var knee=[(hip[0]+ft[0])/2+fx*foot.knee*0.30*sc,(hip[1]+ft[1])/2,
+     (hip[2]+ft[2])/2+fz*foot.knee*0.30*sc];
+   var sh=[tx+ex*(0.50+arm.out*0.35)*sc*sgn,hipY+0.82*sc*P.squash,
+     tz+ez*(0.50+arm.out*0.35)*sc*sgn];
+   var hand=[sh[0]+fx*arm.fwd*0.78*sc+ex*arm.out*0.45*sc*sgn,
+     hipY+(0.02+arm.lift*0.88)*sc,
+     sh[2]+fz*arm.fwd*0.78*sc+ez*arm.out*0.45*sc*sgn];
+   var elb=[(sh[0]+hand[0])/2-fx*0.20*sc,(sh[1]+hand[1])/2-0.18*sc,
+     (sh[2]+hand[2])/2-fz*0.20*sc];
+   return{hip:hip,knee:knee,foot:ft,sh:sh,elb:elb,hand:hand};
+ }
+ var L=side(-1,P.footL,P.armL),R=side(1,P.footR,P.armR);
+ return{fx:fx,fz:fz,ex:ex,ez:ez,hipY:hipY,torso:[tx,ty,tz],head:head,
+   headYaw:hy,L:L,R:R,sc:sc};
+}
+function limbPair57(J,colLeg,colArm,th,ry){
+ [J.L,J.R].forEach(function(S){
+   limb57(S.hip[0],S.hip[1],S.hip[2],S.knee[0],S.knee[1],S.knee[2],th,colLeg,ry);
+   limb57(S.knee[0],S.knee[1],S.knee[2],S.foot[0],S.foot[1]+th*0.4,S.foot[2],th*0.85,colLeg,ry);
+   limb57(S.sh[0],S.sh[1],S.sh[2],S.elb[0],S.elb[1],S.elb[2],th*0.9,colArm,ry);
+   limb57(S.elb[0],S.elb[1],S.elb[2],S.hand[0],S.hand[1],S.hand[2],th*0.78,colArm,ry);
+ });
+}
 function mechMesh(m){
   var team=hex(TEAM_COL[m.team]),glow=hex(TEAM_GLOW[m.team]);
   var armor=m.flash>0?[1,1,1]:hex('#8296b3'),dark=hex('#1e293b');
   var trim=hex(WEAPONS[m.weapon].trim);
   var fx=Math.sin(m.face),fz=Math.cos(m.face),ex=-fz,ez=fx;
-  var bob=m.grounded?Math.abs(Math.sin(m.walk))*0.12:0;
-  var by=m.y+bob;
-  var swing=m.grounded?Math.sin(m.walk)*0.55:0.35;
-  /* legs + feet */
-  [-1,1].forEach(function(side){
-    var sw=side*swing;
-    var hipX=m.x+ex*0.42*side,hipZ=m.z+ez*0.42*side;
-    box(hipX+fx*sw*0.5,by+0.55,hipZ+fz*sw*0.5,0.52,0.95,0.62,armor,m.face);
-    box(hipX+fx*sw,by+0.02,hipZ+fz*sw,0.62,0.3,1.05,dark,m.face);
-    box(hipX+fx*sw*0.5,by+0.95,hipZ+fz*sw*0.5,0.6,0.35,0.7,team,m.face); /* knee plate */
+  var P57=an57(m,m.x,m.y,m.z,{face:m.face,grounded:m.grounded,vy:m.vy,
+    sprint:m.boosting,dodge:m.boosting&&!m.grounded,
+    shoot:m.fireT>0.05,reload:m.overheated});
+  var J=rig57(m.x,m.y,m.z,m.face,P57,1.42);
+  var by=m.y+P57.bob*1.42-(1-P57.squash)*0.5;
+  /* two-segment mech legs, planted feet, knee plates, land squash */
+  [J.L,J.R].forEach(function(S){
+    limb57(S.hip[0],S.hip[1],S.hip[2],S.knee[0],S.knee[1],S.knee[2],0.55,armor,m.face);
+    limb57(S.knee[0],S.knee[1],S.knee[2],S.foot[0],S.foot[1]+0.15,S.foot[2],0.46,armor,m.face);
+    box(S.knee[0]+fx*0.18,S.knee[1]-0.15,S.knee[2]+fz*0.18,0.6,0.35,0.7,team,m.face);
+    box(S.foot[0]+fx*0.15,S.foot[1],S.foot[2]+fz*0.15,0.62,0.3,1.05,dark,m.face);
   });
   /* torso, cockpit, visor */
   box(m.x,by+1.35,m.z,1.7,1.25,1.05,armor,m.face);
   box(m.x+fx*0.45,by+1.75,m.z+fz*0.45,1.15,0.85,0.45,team,m.face);
-  sphere(m.x+fx*0.62,by+2.28,m.z+fz*0.62,0.42,dark,0.85);
-  box(m.x+fx*0.95,by+2.32,m.z+fz*0.95,0.62,0.18,0.16,glow,m.face); /* visor */
+  sphere(J.head[0]+fx*0.35,by+2.28-P57.headPitch*0.2,J.head[2]+fz*0.35,0.42,dark,0.85);
+  box(J.head[0]+Math.sin(J.headYaw)*0.68,by+2.32-P57.headPitch*0.25,
+    J.head[2]+Math.cos(J.headYaw)*0.68,0.62,0.18,0.16,glow,J.headYaw); /* visor */
   box(m.x-fx*0.62,by+1.5,m.z-fz*0.62,1.15,1.35,0.5,dark,m.face);     /* backpack */
   /* thrusters + boost flames */
   [-1,1].forEach(function(side){
@@ -432,30 +593,32 @@ function mechMesh(m){
     box(m.x+ex*1.12*side,by+2.25,m.z+ez*1.12*side,0.85,0.62,0.95,team,m.face);
     box(m.x+ex*1.12*side,by+2.82,m.z+ez*1.12*side,0.7,0.16,0.8,trim,m.face);
   });
-  /* left arm + fist */
-  box(m.x-ex*1.15+fx*0.25,by+1.35,m.z-ez*1.15+fz*0.25,0.45,1.05,0.5,armor,m.face);
-  box(m.x-ex*1.15+fx*0.45,by+1.0,m.z-ez*1.15+fz*0.45,0.55,0.5,0.6,dark,m.face);
-  /* right arm weapon — shape depends on loadout */
-  var wx=m.x+ex*1.15+fx*0.7,wz=m.z+ez*1.15+fz*0.7;
-  box(m.x+ex*1.15,by+1.5,m.z+ez*1.15,0.45,0.95,0.5,armor,m.face);
+  /* left arm + fist: counter-swing / balance in air */
+  limb57(J.L.sh[0],J.L.sh[1],J.L.sh[2],J.L.elb[0],J.L.elb[1],J.L.elb[2],0.48,armor,m.face);
+  limb57(J.L.elb[0],J.L.elb[1],J.L.elb[2],J.L.hand[0],J.L.hand[1],J.L.hand[2],0.42,armor,m.face);
+  box(J.L.hand[0],J.L.hand[1]-0.25,J.L.hand[2],0.55,0.5,0.6,dark,m.face);
+  /* right arm weapon — shape depends on loadout, recoil on fire */
+  limb57(J.R.sh[0],J.R.sh[1],J.R.sh[2],J.R.elb[0],J.R.elb[1],J.R.elb[2],0.48,armor,m.face);
+  limb57(J.R.elb[0],J.R.elb[1],J.R.elb[2],J.R.hand[0],J.R.hand[1],J.R.hand[2],0.42,armor,m.face);
+  var wx=J.R.hand[0]+fx*(0.35-P57.rec*0.25),wz=J.R.hand[2]+fz*(0.35-P57.rec*0.25);
   if(m.weapon===0){ /* Pulse Cannon: twin barrels */
-    box(wx,by+1.95,wz,0.55,0.5,1.1,trim,m.face);
+    box(wx,J.R.hand[1]+0.35,wz,0.55,0.5,1.1,trim,m.face);
     [-0.16,0.16].forEach(function(off){
-      box(wx+ex*off+fx*0.85,by+2.02,wz+ez*off+fz*0.85,0.17,0.17,1.15,dark,m.face);
-      sphere(wx+ex*off+fx*1.45,by+2.1,wz+ez*off+fz*1.45,0.13,hex('#7dd3fc'),1);
+      box(wx+ex*off+fx*0.85,J.R.hand[1]+0.42,wz+ez*off+fz*0.85,0.17,0.17,1.15,dark,m.face);
+      sphere(wx+ex*off+fx*1.45,J.R.hand[1]+0.5,wz+ez*off+fz*1.45,0.13,hex('#7dd3fc'),1);
     });
   }else if(m.weapon===1){ /* Scatter Blaster: wide triple muzzle */
-    box(wx,by+1.88,wz,0.95,0.62,0.95,trim,m.face);
+    box(wx,J.R.hand[1]+0.3,wz,0.95,0.62,0.95,trim,m.face);
     [-0.3,0,0.3].forEach(function(off){
-      box(wx+ex*off+fx*0.72,by+1.98,wz+ez*off+fz*0.72,0.24,0.24,0.75,dark,m.face);
-      sphere(wx+ex*off+fx*1.12,by+2.1,wz+ez*off+fz*1.12,0.15,hex('#fdba74'),1);
+      box(wx+ex*off+fx*0.72,J.R.hand[1]+0.4,wz+ez*off+fz*0.72,0.24,0.24,0.75,dark,m.face);
+      sphere(wx+ex*off+fx*1.12,J.R.hand[1]+0.52,wz+ez*off+fz*1.12,0.15,hex('#fdba74'),1);
     });
   }else{ /* Lance Railgun: long lance + coils */
-    box(wx,by+2.0,wz,0.4,0.42,2.3,trim,m.face);
+    box(wx,J.R.hand[1]+0.4,wz,0.4,0.42,2.3,trim,m.face);
     for(var ci=0;ci<3;ci++)
-      box(wx+fx*(0.3+ci*0.55),by+1.9,wz+fz*(0.3+ci*0.55),0.62,0.62,0.18,dark,m.face);
-    cone(wx+fx*1.9,by+2.05,wz+fz*1.9,0.16,0.7,hex('#f0abfc'));
-    sphere(wx+fx*1.55,by+2.2,wz+fz*1.55,0.16,hex('#f0abfc'),1);
+      box(wx+fx*(0.3+ci*0.55),J.R.hand[1]+0.3,wz+fz*(0.3+ci*0.55),0.62,0.62,0.18,dark,m.face);
+    cone(wx+fx*1.9,J.R.hand[1]+0.45,wz+fz*1.9,0.16,0.7,hex('#f0abfc'));
+    sphere(wx+fx*1.55,J.R.hand[1]+0.6,wz+fz*1.55,0.16,hex('#f0abfc'),1);
   }
   /* polish: chest core + shoulder light strips */
   sphere(m.x+fx*0.78,by+1.95,m.z+fz*0.78,0.24,glow,1);

@@ -1,4 +1,4 @@
-/* Lumiblox 3D game pack zombie-outbreak v1.0.3 - original code/art (c) Jeffery.
+/* Lumiblox 3D game pack zombie-outbreak v1.0.4 - original code/art (c) Jeffery.
    Graphics: PBR-ish sun/hemisphere lighting, soft shadows, sky/clouds,
    fog/haze, gloss/reflections, ACES-ish post; quality via api.graphics
    or localStorage 'lumibloxGraphics56' (default high). Visual only.
@@ -6,7 +6,7 @@
    three labelled BOT teammates: repair barricades, earn points, buy perk
    tonics and spin the mystery crate. Survive wave 5 to win, then endless.
    No third-party assets, names or code. */
-window.__LB_PACK__={id:'zombie-outbreak',version:'1.0.3',start:function(api){
+window.__LB_PACK__={id:'zombie-outbreak',version:'1.0.4',start:function(api){
 'use strict';
 api=api||{};
 var cv=api.canvas||{width:960,height:600,getContext:function(){return null}};
@@ -757,28 +757,194 @@ function cone(x,y,z,r,h,col){
     tri([x+Math.sin(a1)*r,y,z+Math.cos(a1)*r],[x+Math.sin(a2)*r,y,z+Math.cos(a2)*r],
         [x,y+h,z],shade(col,i%2?0.85:1));}
 }
-function humanoid(x,z,yaw,walk,bodyCol,skinCol,scale,armsForward,gunCol){
-  var fx=Math.sin(yaw),fz=Math.cos(yaw),ex=-fz,ez=fx,sc=scale||1;
-  var swing=Math.sin(walk)*0.35*sc;
-  /* legs */
-  box(x+ex*0.22*sc+fx*swing,0,z+ez*0.22*sc+fz*swing,0.34*sc,0.95*sc,0.34*sc,shade(bodyCol,0.55),-yaw);
-  box(x-ex*0.22*sc-fx*swing,0,z-ez*0.22*sc-fz*swing,0.34*sc,0.95*sc,0.34*sc,shade(bodyCol,0.55),-yaw);
-  /* torso + head */
-  box(x,0.95*sc,z,0.95*sc,1.0*sc,0.55*sc,bodyCol,-yaw);
-  sphere(x,2.3*sc,z,0.42*sc,skinCol,1.05);
-  sphere(x+fx*0.34*sc+ex*0.15*sc,2.38*sc,z+fz*0.34*sc+ez*0.15*sc,0.07*sc,[0.9,0.15,0.15],1);
-  sphere(x+fx*0.34*sc-ex*0.15*sc,2.38*sc,z+fz*0.34*sc-ez*0.15*sc,0.07*sc,[0.9,0.15,0.15],1);
-  /* polish: belt + shoulder pads */
-  box(x,1.02*sc,z,1.0*sc,0.18*sc,0.6*sc,shade(bodyCol,0.45),-yaw);
-  box(x+ex*0.58*sc,1.82*sc,z+ez*0.58*sc,0.42*sc,0.3*sc,0.5*sc,shade(bodyCol,0.7),-yaw);
-  box(x-ex*0.58*sc,1.82*sc,z-ez*0.58*sc,0.42*sc,0.3*sc,0.5*sc,shade(bodyCol,0.7),-yaw);
-  if(armsForward){ /* zombie reach */
-    box(x+ex*0.55*sc+fx*0.55*sc,1.55*sc,z+ez*0.55*sc+fz*0.55*sc,0.3*sc,0.3*sc,1.1*sc,skinCol,-yaw);
-    box(x-ex*0.55*sc+fx*0.55*sc,1.45*sc,z-ez*0.55*sc+fz*0.55*sc,0.3*sc,0.3*sc,1.1*sc,skinCol,-yaw);
-  }else{ /* defender holding a gun forward */
-    box(x+ex*0.5*sc+fx*0.4*sc,1.5*sc,z+ez*0.5*sc+fz*0.4*sc,0.3*sc,0.3*sc,0.9*sc,bodyCol,-yaw);
-    box(x-ex*0.5*sc+fx*0.4*sc,1.5*sc,z-ez*0.5*sc+fz*0.4*sc,0.3*sc,0.3*sc,0.9*sc,bodyCol,-yaw);
-    box(x+fx*0.85*sc,1.62*sc,z+fz*0.85*sc,0.16*sc,0.22*sc,1.15*sc,gunCol||hex('#1f2937'),-yaw);
+/* ---- procedural character animation (visual only, gameplay unchanged) ----
+   an57(ent,x,y,z,opts) -> pose. Derives walk/run/sprint cycle, jump/fall/
+   land, crouch, dodge, attack, shoot recoil, reload, interact, idle
+   breathing, head look, arm swing, lean/roll and foot-plant (IK-ish:
+   stance foot pinned to ground, swing foot lifts, knees bend) from the
+   entity's real movement + state flags passed in opts:
+   {groundY,grounded,vy,face,lookYaw,lookPitch,crouch,sprint,dodge,
+    attack,shoot,reload,interact,aim,scale,dead} */
+function an57(e,x,y,z,o){
+ o=o||{};
+ var a=e._an57;
+ if(!a)a=e._an57={ph:Math.random()*6.283,px:x,pz:z,py:y,lt:-1,sp:0,vx:0,vz:0,
+   air:0,land:0,atk:0,rec:0,rel:0,inter:0,crouch:0,lean:0,roll:0,headY:0,
+   headP:0,breath:Math.random()*6.283,face:o.face||0,turn:0,pAtk:0,pShoot:0,
+   pInter:0,wasAir:false,fallV:0};
+ var now=(typeof s!=='undefined'&&s&&typeof s.t==='number')?s.t:0;
+ var dt=now-a.lt;if(!(dt>0&&dt<0.25))dt=1/60;a.lt=now;
+ var dx=x-a.px,dz=z-a.pz,dist=Math.hypot(dx,dz);
+ if(dist>9){dx=0;dz=0;dist=0;} /* teleport/respawn: no fake sprint */
+ a.px=x;a.pz=z;
+ var inst=Math.min(30,dist/dt);
+ a.sp+=(inst-a.sp)*Math.min(1,dt*9);
+ if(dist>0.001){a.vx=dx/dt;a.vz=dz/dt;}else{a.vx*=0.8;a.vz*=0.8;}
+ var vy=(typeof o.vy==='number')?o.vy:((y-a.py)/dt);a.py=y;
+ if(!(vy>-80&&vy<80))vy=0;
+ var gy=(typeof o.groundY==='number')?o.groundY:0;
+ var grounded=(o.grounded!==undefined)?!!o.grounded:(y<=gy+0.06);
+ if(!grounded){a.air+=dt;a.fallV=Math.min(a.fallV,vy);}
+ else{
+   if(a.wasAir&&a.air>0.14)a.land=Math.min(1,0.45+Math.abs(a.fallV)*0.05);
+   a.air=0;a.fallV=0;
+ }
+ a.wasAir=!grounded;
+ a.land=Math.max(0,a.land-dt*3.2);
+ /* action envelopes (rising-edge triggered, visual only) */
+ if(o.attack&&!a.pAtk)a.atk=1;a.pAtk=o.attack?1:0;
+ if(o.shoot&&!a.pShoot)a.rec=1;a.pShoot=o.shoot?1:0;
+ if(o.interact&&!a.pInter)a.inter=1;a.pInter=o.interact?1:0;
+ a.atk=Math.max(0,a.atk-dt*2.6);
+ a.rec=Math.max(0,a.rec-dt*7);
+ a.inter=Math.max(0,a.inter-dt*1.8);
+ a.rel=o.reload?((a.rel+dt*1.15)%1):0;
+ var crouchT=o.crouch?1:0;
+ a.crouch+=(crouchT-a.crouch)*Math.min(1,dt*10);
+ /* gait: phase advances with ground speed so feet don't skate */
+ var mv=Math.min(1,a.sp/3.2);                 /* walk blend */
+ var run=Math.max(0,Math.min(1,(a.sp-5.5)/6));/* run/sprint blend */
+ if(o.sprint)run=Math.max(run,mv*0.85);
+ if(grounded&&a.sp>0.25)a.ph+=dt*(3.4+a.sp*1.02);
+ a.breath+=dt*(1.5+run*2.2+mv*0.8);
+ /* facing turn rate -> body roll/lean into turns */
+ var face=(typeof o.face==='number')?o.face:a.face;
+ var fd=face-a.face;while(fd>3.1416)fd-=6.2832;while(fd<-3.1416)fd+=6.2832;
+ a.turn+=(fd/Math.max(dt,0.008)-a.turn)*Math.min(1,dt*8);a.face=face;
+ var leanT=grounded?(mv*0.10+run*0.24+a.crouch*0.30):(vy>1?-0.12:0.20);
+ if(o.dodge)leanT+=0.55;
+ a.lean+=(leanT-a.lean)*Math.min(1,dt*7);
+ var rollT=Math.max(-0.4,Math.min(0.4,-a.turn*0.055))+(o.dodge?0.35:0);
+ a.roll+=(rollT-a.roll)*Math.min(1,dt*7);
+ /* head look: toward lookYaw (clamped), idle wander, down on reload/
+    interact/land, up while rising */
+ var hy=0;
+ if(typeof o.lookYaw==='number'){
+   hy=o.lookYaw-face;while(hy>3.1416)hy-=6.2832;while(hy<-3.1416)hy+=6.2832;
+   hy=Math.max(-0.75,Math.min(0.75,hy));
+ }else if(mv<0.15&&grounded)hy=Math.sin(a.breath*0.37)*0.38;
+ a.headY+=(hy-a.headY)*Math.min(1,dt*6);
+ var hp=(typeof o.lookPitch==='number')?o.lookPitch:0;
+ if(o.reload)hp+=0.42;if(a.inter>0)hp+=0.3;
+ if(!grounded)hp+=vy>1?-0.22:0.28;
+ if(a.land>0)hp+=a.land*0.25;
+ a.headP+=(Math.max(-0.6,Math.min(0.8,hp))-a.headP)*Math.min(1,dt*6);
+ /* feet: stance foot planted (moves back, lift 0), swing foot lifts */
+ var stride=(0.30+run*0.38)*mv,stepH=(0.16+run*0.30)*mv;
+ function foot(ph){
+   var sw=Math.sin(ph),lift=Math.max(0,sw)*stepH;
+   if(!grounded){lift=0.30+Math.max(0,sw)*0.18;}
+   return{fwd:Math.cos(ph)*stride*(grounded?1:0.4)+(grounded?0:(vy>1?0.22:-0.12)),
+     lift:lift,knee:Math.max(0,sw)*0.85*mv+a.crouch*0.9+a.land*0.8+
+       (grounded?0:0.55)};
+ }
+ var fL=foot(a.ph),fR=foot(a.ph+3.1416);
+ if(o.dodge){fL.fwd=0.55;fR.fwd=-0.65;fL.lift=0.12;fR.lift=0.3;
+   fL.knee=0.9;fR.knee=1.1;}
+ /* arms: counter-swing to legs; aim/shoot/reload/attack/interact override */
+ var armSw=Math.sin(a.ph)*(0.34+run*0.34)*mv;
+ var atkK=a.atk>0?Math.sin((1-a.atk)*3.1416):0;
+ var relK=o.reload?Math.sin(a.rel*6.2832):0;
+ var interK=a.inter>0?Math.sin((1-a.inter)*3.1416):0;
+ var armL={fwd:-armSw,lift:0.05+Math.sin(a.breath)*0.03,out:0.10+run*0.12};
+ var armR={fwd:armSw,lift:0.05-Math.sin(a.breath)*0.03,out:0.10+run*0.12};
+ if(!grounded){var up=vy>1?0.55:1.05;armL.lift=up;armR.lift=up*0.85;
+   armL.out=0.55;armR.out=0.55;armL.fwd=0.25;armR.fwd=-0.15;}
+ if(o.aim||o.shoot||a.rec>0){armR.fwd=0.85-a.rec*0.16;armR.lift=0.72+a.rec*0.14;
+   armR.out=0.05;armL.fwd=0.62;armL.lift=0.58;armL.out=0.16;}
+ if(o.reload){armR.fwd=0.55;armR.lift=0.42;armL.fwd=0.45+relK*0.22;
+   armL.lift=0.30-Math.abs(relK)*0.28;armL.out=0.22;}
+ if(atkK>0){armR.fwd=-0.5+atkK*1.55;armR.lift=0.35+atkK*0.75;armR.out=0.30;
+   armL.fwd=-atkK*0.4;armL.lift=0.25;}
+ if(interK>0){armR.fwd=0.25+interK*0.75;armR.lift=0.35+interK*0.25;}
+ if(o.dodge){armL.fwd=0.8;armR.fwd=-0.7;armL.lift=0.7;armR.lift=0.5;}
+ var bobY=grounded?(Math.abs(Math.sin(a.ph))*0.085*mv*(1+run*0.7)
+   +Math.sin(a.breath)*0.022*(1-mv*0.6)-a.crouch*0.34-a.land*0.20):0;
+ var squash=1-a.land*0.22-a.crouch*0.16+(grounded?Math.sin(a.breath)*0.012:0);
+ var state=o.dead?'dead':!grounded?(vy>1?'jump':'fall'):o.dodge?'dodge':
+   a.land>0.35?'land':o.reload?'reload':atkK>0.15?'attack':
+   o.crouch?(mv>0.2?'crouch-walk':'crouch'):run>0.45?'sprint':
+   mv>0.55?'run':mv>0.12?'walk':'idle';
+ return{state:state,ph:a.ph,sp:a.sp,mv:mv,run:run,bob:bobY,squash:squash,
+   lean:a.lean,roll:a.roll,headYaw:a.headY,headPitch:a.headP,
+   breath:Math.sin(a.breath),footL:fL,footR:fR,armL:armL,armR:armR,
+   atk:atkK,rec:a.rec,rel:relK,inter:interK,crouch:a.crouch,land:a.land,
+   air:grounded?0:1,vy:vy,vx:a.vx,vz:a.vz,turn:a.turn};
+}
+/* two-segment limb from stacked boxes (segmented so it can angle) */
+function limb57(ax,ay,az,bx,by,bz,th,col,ry){
+ var n=3;
+ for(var i=0;i<n;i++){var t=(i+0.5)/n;
+   box(ax+(bx-ax)*t,ay+(by-ay)*t-th*0.5,az+(bz-az)*t,
+     th,Math.abs(by-ay)/n+th*1.15,th,col,ry);}
+}
+/* joint positions for a humanoid rig from a pose; cy = feet/base height */
+function rig57(cx,cy,cz,face,P,sc){
+ sc=sc||1;
+ var fx=Math.sin(face),fz=Math.cos(face),ex=-fz,ez=fx;
+ var hipY=cy+(0.95+P.bob)*sc;
+ var tx=cx+(fx*P.lean*0.55+ex*P.roll*0.45)*sc;
+ var tz=cz+(fz*P.lean*0.55+ez*P.roll*0.45)*sc;
+ var ty=hipY+0.48*sc*P.squash;
+ var hy=face+P.headYaw;
+ var head=[tx+Math.sin(hy)*0.20*sc,hipY+1.12*sc*P.squash-P.headPitch*0.28*sc,
+   tz+Math.cos(hy)*0.20*sc];
+ function side(sgn,foot,arm){
+   var hip=[cx+ex*0.24*sc*sgn,hipY,cz+ez*0.24*sc*sgn];
+   var ft=[cx+ex*0.26*sc*sgn+fx*foot.fwd*sc,cy+foot.lift*sc,
+     cz+ez*0.26*sc*sgn+fz*foot.fwd*sc];
+   var knee=[(hip[0]+ft[0])/2+fx*foot.knee*0.30*sc,(hip[1]+ft[1])/2,
+     (hip[2]+ft[2])/2+fz*foot.knee*0.30*sc];
+   var sh=[tx+ex*(0.50+arm.out*0.35)*sc*sgn,hipY+0.82*sc*P.squash,
+     tz+ez*(0.50+arm.out*0.35)*sc*sgn];
+   var hand=[sh[0]+fx*arm.fwd*0.78*sc+ex*arm.out*0.45*sc*sgn,
+     hipY+(0.02+arm.lift*0.88)*sc,
+     sh[2]+fz*arm.fwd*0.78*sc+ez*arm.out*0.45*sc*sgn];
+   var elb=[(sh[0]+hand[0])/2-fx*0.20*sc,(sh[1]+hand[1])/2-0.18*sc,
+     (sh[2]+hand[2])/2-fz*0.20*sc];
+   return{hip:hip,knee:knee,foot:ft,sh:sh,elb:elb,hand:hand};
+ }
+ var L=side(-1,P.footL,P.armL),R=side(1,P.footR,P.armR);
+ return{fx:fx,fz:fz,ex:ex,ez:ez,hipY:hipY,torso:[tx,ty,tz],head:head,
+   headYaw:hy,L:L,R:R,sc:sc};
+}
+function limbPair57(J,colLeg,colArm,th,ry){
+ [J.L,J.R].forEach(function(S){
+   limb57(S.hip[0],S.hip[1],S.hip[2],S.knee[0],S.knee[1],S.knee[2],th,colLeg,ry);
+   limb57(S.knee[0],S.knee[1],S.knee[2],S.foot[0],S.foot[1]+th*0.4,S.foot[2],th*0.85,colLeg,ry);
+   limb57(S.sh[0],S.sh[1],S.sh[2],S.elb[0],S.elb[1],S.elb[2],th*0.9,colArm,ry);
+   limb57(S.elb[0],S.elb[1],S.elb[2],S.hand[0],S.hand[1],S.hand[2],th*0.78,colArm,ry);
+ });
+}
+function humanoid(x,z,yaw,walk,bodyCol,skinCol,scale,armsForward,gunCol,ent,opts){
+  var sc=scale||1;
+  opts=opts||{};opts.face=yaw;
+  var P57=an57(ent||{x:x,z:z},x,0,z,opts);
+  var J=rig57(x,0,z,yaw,P57,1.12*sc);
+  var fx=J.fx,fz=J.fz,ex=J.ex,ez=J.ez;
+  if(armsForward){ /* zombie lurch: hunched lean, reaching arms, head tilt */
+    P57.lean+=0.22+Math.sin(P57.ph*0.5)*0.08;
+    J=rig57(x,0,z,yaw,P57,1.12*sc);
+  }
+  limbPair57(J,shade(bodyCol,0.55),armsForward?skinCol:bodyCol,0.32*sc,-yaw);
+  var tx=J.torso[0],ty=J.torso[1],tz=J.torso[2];
+  box(tx,ty-0.5*sc,tz,0.95*sc*(1+P57.breath*0.03*(1-P57.mv)),1.0*sc*P57.squash,0.55*sc,bodyCol,-yaw);
+  box(tx,ty-0.42*sc,tz,1.0*sc,0.18*sc,0.6*sc,shade(bodyCol,0.45),-yaw); /* belt */
+  box(J.L.sh[0],J.L.sh[1]-0.12*sc,J.L.sh[2],0.42*sc,0.3*sc,0.5*sc,shade(bodyCol,0.7),-yaw);
+  box(J.R.sh[0],J.R.sh[1]-0.12*sc,J.R.sh[2],0.42*sc,0.3*sc,0.5*sc,shade(bodyCol,0.7),-yaw);
+  var hx=J.head[0],hy=J.head[1]+0.12*sc,hz=J.head[2];
+  sphere(hx,hy,hz,0.42*sc,skinCol,1.05);
+  var hfx=Math.sin(J.headYaw),hfz=Math.cos(J.headYaw);
+  if(armsForward){ /* glowing eyes follow head look */
+    sphere(hx+hfx*0.34*sc+ex*0.15*sc,hy+0.08*sc,hz+hfz*0.34*sc+ez*0.15*sc,0.07*sc,[0.9,0.15,0.15],1);
+    sphere(hx+hfx*0.34*sc-ex*0.15*sc,hy+0.08*sc,hz+hfz*0.34*sc-ez*0.15*sc,0.07*sc,[0.9,0.15,0.15],1);
+    /* claw hands at reach ends */
+    [J.L,J.R].forEach(function(S){
+      sphere(S.hand[0]+fx*0.22*sc,S.hand[1],S.hand[2]+fz*0.22*sc,0.17*sc,skinCol,0.8);});
+  }else{ /* defender gun in right hand: aim/recoil/reload */
+    var gh=J.R.hand,gd=0.5-P57.rec*0.18;
+    box(gh[0]+fx*gd,gh[1]+0.04-Math.abs(P57.rel)*0.12,gh[2]+fz*gd,
+        0.16*sc,0.22*sc,1.15*sc,gunCol||hex('#1f2937'),-yaw);
   }
 }
 function buildScene(){
@@ -867,7 +1033,7 @@ function buildScene(){
     var body=z.flash>0?hex('#e7f9c0'):
       hex(z.kind==='brute'?'#3f6212':z.kind==='runner'?'#65a30d':'#4d7c0f');
     var skin=z.flash>0?hex('#fef9c3'):hex('#84cc16');
-    humanoid(z.x,z.z,z.yaw,z.walk,body,skin,z.scale,true);
+    humanoid(z.x,z.z,z.yaw,z.walk,body,skin,z.scale,true,null,z,{attack:z.attackT>0.32,aim:true});
   });
   /* BOT teammates */
   BOTS.forEach(function(b){
@@ -875,10 +1041,10 @@ function buildScene(){
       box(b.x,0.15,b.z,0.95,0.5,1.9,shade(hex(b.color),0.6),-b.yaw);
       sphere(b.x+Math.sin(b.yaw)*1.2,0.45,b.z+Math.cos(b.yaw)*1.2,0.42,hex('#f2c79b'),1);
       cone(b.x,1.7+Math.sin(s.t*5)*0.15,b.z,0.34,0.6,[1,0.3,0.3]);
-    }else humanoid(b.x,b.z,b.yaw,b.walk,hex(b.color),hex('#f2c79b'),1,false);
+    }else humanoid(b.x,b.z,b.yaw,b.walk,hex(b.color),hex('#f2c79b'),1,false,null,b,{shoot:b.fireT>0.45,aim:true});
   });
   /* player */
-  humanoid(player.x,player.z,player.yaw,player.walk,hex('#0b7fd4'),hex('#f2c79b'),1,false,hex(weapon().color));
+  humanoid(player.x,player.z,player.yaw,player.walk,hex('#0b7fd4'),hex('#f2c79b'),1,false,hex(weapon().color),player,{shoot:player.muzzle>0,reload:player.reloadT>0,aim:!!mouse.down,crouch:!!(keys.control||keys.ctrl),sprint:!!keys.shift,interact:!!keys.f});
   if(player.muzzle>0)
     sphere(player.x+Math.sin(player.yaw)*1.6,1.78,player.z+Math.cos(player.yaw)*1.6,
       0.3,[1,0.8,0.25],1);

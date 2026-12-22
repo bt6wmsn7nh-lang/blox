@@ -1,4 +1,4 @@
-/* Lumiblox 3D game pack exile-realms v3.1.1 - original code/art (c) Jeffery.
+/* Lumiblox 3D game pack exile-realms v3.1.2 - original code/art (c) Jeffery.
    Graphics: PBR-ish sun/hemisphere lighting, soft shadows, sky/clouds,
    fog/haze, gloss/reflections, ACES-ish post; quality via api.graphics
    or localStorage 'lumibloxGraphics56' (default high). Visual only.
@@ -21,7 +21,7 @@
    2->5 via orbs, tree search, paper-doll inventory + tooltips,
    character screen (C) with attributes/resistances, Esc pause.
    No third-party assets, names or code. */
-window.__LB_PACK__={id:'exile-realms',version:'3.1.1',start:function(api){
+window.__LB_PACK__={id:'exile-realms',version:'3.1.2',start:function(api){
 'use strict';
 api=api||{};
 var cv=api.canvas||{width:960,height:600,getContext:function(){return null}};
@@ -534,6 +534,33 @@ function completeQuest(z){
   persistCampaign();
 }
 var BOUND={x:36,z:28};
+/* ---- organic zone silhouette (visual only): each zone is an irregular
+   landmass, not a rectangle. Seeded harmonics per zone give coves,
+   headlands and a winding path, PoE-style. Gameplay bounds unchanged. */
+function zoneShape57(zi,ang){
+  var a=zi*1.618+0.7;
+  return 0.94+0.13*Math.sin(ang*2+a)+0.09*Math.sin(ang*3+a*2.3)
+    +0.055*Math.sin(ang*5+a*4.1)+0.035*Math.sin(ang*8+a*7.7);
+}
+function zoneEdge57(x,z){ /* 1 = on the silhouette edge, <1 inside */
+  var ang=Math.atan2(x/BOUND.x,z/BOUND.z);
+  return Math.hypot(x/BOUND.x,z/BOUND.z)/zoneShape57(s.zone,ang);
+}
+function pathX57(z){ /* winding path centreline for this zone */
+  var a=s.zone*2.39+1.1;
+  var taper=clamp((BOUND.z-Math.abs(z))/9,0,1);
+  return (Math.sin(z*0.085+a)*7.5+Math.sin(z*0.021+a*2.7)*5.0)*taper;
+}
+function blobPath57(cx,cy,rx,ry,zi){ /* trace organic blob on 2D ctx */
+  ctx.beginPath();
+  for(var i=0;i<=44;i++){
+    var ang=i/44*6.2832,r=zoneShape57(zi,ang);
+    var px=cx+Math.sin(ang)*rx*r,py=cy+Math.cos(ang)*ry*r;
+    if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+  }
+  ctx.closePath();
+}
+
 function clampBound(e){
   var er=e.r||0.45;
   for(var pass=0;pass<2;pass++){
@@ -572,13 +599,13 @@ function groundY(x,z){
     h+=(z-18)*0.012; /* shore falls away south */
   if(biome==='dream'||biome==='nexus'||biome==='mirror')
     h+=Math.max(0,vnoise(x*0.09-4,z*0.09+6)-0.72)*1.6; /* dream swells */
-  var path=clamp((Math.abs(x)-3.2)/5,0,1);
+  var path=clamp((Math.abs(x-pathX57(z))-3.2)/5,0,1);
   h*=0.10+0.90*path*path;
   var flat=Math.min(dist(x,z,0,22),dist(x,z,0,-24));
   var f=clamp((flat-4)/7,0,1);h*=0.12+0.88*f;
   if(isBossZone(s.zone)||s.egTier){var bf=clamp((dist(x,z,0,-18)-6)/8,0,1);
     h*=0.18+0.82*bf;}
-  var edge=Math.max(Math.abs(x)-BOUND.x,Math.abs(z)-BOUND.z);
+  var edge=(zoneEdge57(x,z)-1)*30;
   if(edge>0)h+=Math.pow(edge,1.35)*0.20+edge*0.10;
   return h;
 }
@@ -2177,41 +2204,213 @@ function ringDisc(x,z,r,col,w,y){
          pts.map(function(q){return[q[0],groundY(q[0],q[1])+off,q[1]]})[2],
          pts.map(function(q){return[q[0],groundY(q[0],q[1])+off,q[1]]})[3],col);}
 }
+/* ---- procedural character animation (visual only, gameplay unchanged) ----
+   an57(ent,x,y,z,opts) -> pose. Derives walk/run/sprint cycle, jump/fall/
+   land, crouch, dodge, attack, shoot recoil, reload, interact, idle
+   breathing, head look, arm swing, lean/roll and foot-plant (IK-ish:
+   stance foot pinned to ground, swing foot lifts, knees bend) from the
+   entity's real movement + state flags passed in opts:
+   {groundY,grounded,vy,face,lookYaw,lookPitch,crouch,sprint,dodge,
+    attack,shoot,reload,interact,aim,scale,dead} */
+function an57(e,x,y,z,o){
+ o=o||{};
+ var a=e._an57;
+ if(!a)a=e._an57={ph:Math.random()*6.283,px:x,pz:z,py:y,lt:-1,sp:0,vx:0,vz:0,
+   air:0,land:0,atk:0,rec:0,rel:0,inter:0,crouch:0,lean:0,roll:0,headY:0,
+   headP:0,breath:Math.random()*6.283,face:o.face||0,turn:0,pAtk:0,pShoot:0,
+   pInter:0,wasAir:false,fallV:0};
+ var now=(typeof s!=='undefined'&&s&&typeof s.t==='number')?s.t:0;
+ var dt=now-a.lt;if(!(dt>0&&dt<0.25))dt=1/60;a.lt=now;
+ var dx=x-a.px,dz=z-a.pz,dist=Math.hypot(dx,dz);
+ if(dist>9){dx=0;dz=0;dist=0;} /* teleport/respawn: no fake sprint */
+ a.px=x;a.pz=z;
+ var inst=Math.min(30,dist/dt);
+ a.sp+=(inst-a.sp)*Math.min(1,dt*9);
+ if(dist>0.001){a.vx=dx/dt;a.vz=dz/dt;}else{a.vx*=0.8;a.vz*=0.8;}
+ var vy=(typeof o.vy==='number')?o.vy:((y-a.py)/dt);a.py=y;
+ if(!(vy>-80&&vy<80))vy=0;
+ var gy=(typeof o.groundY==='number')?o.groundY:0;
+ var grounded=(o.grounded!==undefined)?!!o.grounded:(y<=gy+0.06);
+ if(!grounded){a.air+=dt;a.fallV=Math.min(a.fallV,vy);}
+ else{
+   if(a.wasAir&&a.air>0.14)a.land=Math.min(1,0.45+Math.abs(a.fallV)*0.05);
+   a.air=0;a.fallV=0;
+ }
+ a.wasAir=!grounded;
+ a.land=Math.max(0,a.land-dt*3.2);
+ /* action envelopes (rising-edge triggered, visual only) */
+ if(o.attack&&!a.pAtk)a.atk=1;a.pAtk=o.attack?1:0;
+ if(o.shoot&&!a.pShoot)a.rec=1;a.pShoot=o.shoot?1:0;
+ if(o.interact&&!a.pInter)a.inter=1;a.pInter=o.interact?1:0;
+ a.atk=Math.max(0,a.atk-dt*2.6);
+ a.rec=Math.max(0,a.rec-dt*7);
+ a.inter=Math.max(0,a.inter-dt*1.8);
+ a.rel=o.reload?((a.rel+dt*1.15)%1):0;
+ var crouchT=o.crouch?1:0;
+ a.crouch+=(crouchT-a.crouch)*Math.min(1,dt*10);
+ /* gait: phase advances with ground speed so feet don't skate */
+ var mv=Math.min(1,a.sp/3.2);                 /* walk blend */
+ var run=Math.max(0,Math.min(1,(a.sp-5.5)/6));/* run/sprint blend */
+ if(o.sprint)run=Math.max(run,mv*0.85);
+ if(grounded&&a.sp>0.25)a.ph+=dt*(3.4+a.sp*1.02);
+ a.breath+=dt*(1.5+run*2.2+mv*0.8);
+ /* facing turn rate -> body roll/lean into turns */
+ var face=(typeof o.face==='number')?o.face:a.face;
+ var fd=face-a.face;while(fd>3.1416)fd-=6.2832;while(fd<-3.1416)fd+=6.2832;
+ a.turn+=(fd/Math.max(dt,0.008)-a.turn)*Math.min(1,dt*8);a.face=face;
+ var leanT=grounded?(mv*0.10+run*0.24+a.crouch*0.30):(vy>1?-0.12:0.20);
+ if(o.dodge)leanT+=0.55;
+ a.lean+=(leanT-a.lean)*Math.min(1,dt*7);
+ var rollT=Math.max(-0.4,Math.min(0.4,-a.turn*0.055))+(o.dodge?0.35:0);
+ a.roll+=(rollT-a.roll)*Math.min(1,dt*7);
+ /* head look: toward lookYaw (clamped), idle wander, down on reload/
+    interact/land, up while rising */
+ var hy=0;
+ if(typeof o.lookYaw==='number'){
+   hy=o.lookYaw-face;while(hy>3.1416)hy-=6.2832;while(hy<-3.1416)hy+=6.2832;
+   hy=Math.max(-0.75,Math.min(0.75,hy));
+ }else if(mv<0.15&&grounded)hy=Math.sin(a.breath*0.37)*0.38;
+ a.headY+=(hy-a.headY)*Math.min(1,dt*6);
+ var hp=(typeof o.lookPitch==='number')?o.lookPitch:0;
+ if(o.reload)hp+=0.42;if(a.inter>0)hp+=0.3;
+ if(!grounded)hp+=vy>1?-0.22:0.28;
+ if(a.land>0)hp+=a.land*0.25;
+ a.headP+=(Math.max(-0.6,Math.min(0.8,hp))-a.headP)*Math.min(1,dt*6);
+ /* feet: stance foot planted (moves back, lift 0), swing foot lifts */
+ var stride=(0.30+run*0.38)*mv,stepH=(0.16+run*0.30)*mv;
+ function foot(ph){
+   var sw=Math.sin(ph),lift=Math.max(0,sw)*stepH;
+   if(!grounded){lift=0.30+Math.max(0,sw)*0.18;}
+   return{fwd:Math.cos(ph)*stride*(grounded?1:0.4)+(grounded?0:(vy>1?0.22:-0.12)),
+     lift:lift,knee:Math.max(0,sw)*0.85*mv+a.crouch*0.9+a.land*0.8+
+       (grounded?0:0.55)};
+ }
+ var fL=foot(a.ph),fR=foot(a.ph+3.1416);
+ if(o.dodge){fL.fwd=0.55;fR.fwd=-0.65;fL.lift=0.12;fR.lift=0.3;
+   fL.knee=0.9;fR.knee=1.1;}
+ /* arms: counter-swing to legs; aim/shoot/reload/attack/interact override */
+ var armSw=Math.sin(a.ph)*(0.34+run*0.34)*mv;
+ var atkK=a.atk>0?Math.sin((1-a.atk)*3.1416):0;
+ var relK=o.reload?Math.sin(a.rel*6.2832):0;
+ var interK=a.inter>0?Math.sin((1-a.inter)*3.1416):0;
+ var armL={fwd:-armSw,lift:0.05+Math.sin(a.breath)*0.03,out:0.10+run*0.12};
+ var armR={fwd:armSw,lift:0.05-Math.sin(a.breath)*0.03,out:0.10+run*0.12};
+ if(!grounded){var up=vy>1?0.55:1.05;armL.lift=up;armR.lift=up*0.85;
+   armL.out=0.55;armR.out=0.55;armL.fwd=0.25;armR.fwd=-0.15;}
+ if(o.aim||o.shoot||a.rec>0){armR.fwd=0.85-a.rec*0.16;armR.lift=0.72+a.rec*0.14;
+   armR.out=0.05;armL.fwd=0.62;armL.lift=0.58;armL.out=0.16;}
+ if(o.reload){armR.fwd=0.55;armR.lift=0.42;armL.fwd=0.45+relK*0.22;
+   armL.lift=0.30-Math.abs(relK)*0.28;armL.out=0.22;}
+ if(atkK>0){armR.fwd=-0.5+atkK*1.55;armR.lift=0.35+atkK*0.75;armR.out=0.30;
+   armL.fwd=-atkK*0.4;armL.lift=0.25;}
+ if(interK>0){armR.fwd=0.25+interK*0.75;armR.lift=0.35+interK*0.25;}
+ if(o.dodge){armL.fwd=0.8;armR.fwd=-0.7;armL.lift=0.7;armR.lift=0.5;}
+ var bobY=grounded?(Math.abs(Math.sin(a.ph))*0.085*mv*(1+run*0.7)
+   +Math.sin(a.breath)*0.022*(1-mv*0.6)-a.crouch*0.34-a.land*0.20):0;
+ var squash=1-a.land*0.22-a.crouch*0.16+(grounded?Math.sin(a.breath)*0.012:0);
+ var state=o.dead?'dead':!grounded?(vy>1?'jump':'fall'):o.dodge?'dodge':
+   a.land>0.35?'land':o.reload?'reload':atkK>0.15?'attack':
+   o.crouch?(mv>0.2?'crouch-walk':'crouch'):run>0.45?'sprint':
+   mv>0.55?'run':mv>0.12?'walk':'idle';
+ return{state:state,ph:a.ph,sp:a.sp,mv:mv,run:run,bob:bobY,squash:squash,
+   lean:a.lean,roll:a.roll,headYaw:a.headY,headPitch:a.headP,
+   breath:Math.sin(a.breath),footL:fL,footR:fR,armL:armL,armR:armR,
+   atk:atkK,rec:a.rec,rel:relK,inter:interK,crouch:a.crouch,land:a.land,
+   air:grounded?0:1,vy:vy,vx:a.vx,vz:a.vz,turn:a.turn};
+}
+/* two-segment limb from stacked boxes (segmented so it can angle) */
+function limb57(ax,ay,az,bx,by,bz,th,col,ry){
+ var n=3;
+ for(var i=0;i<n;i++){var t=(i+0.5)/n;
+   box(ax+(bx-ax)*t,ay+(by-ay)*t-th*0.5,az+(bz-az)*t,
+     th,Math.abs(by-ay)/n+th*1.15,th,col,ry);}
+}
+/* joint positions for a humanoid rig from a pose; cy = feet/base height */
+function rig57(cx,cy,cz,face,P,sc){
+ sc=sc||1;
+ var fx=Math.sin(face),fz=Math.cos(face),ex=-fz,ez=fx;
+ var hipY=cy+(0.95+P.bob)*sc;
+ var tx=cx+(fx*P.lean*0.55+ex*P.roll*0.45)*sc;
+ var tz=cz+(fz*P.lean*0.55+ez*P.roll*0.45)*sc;
+ var ty=hipY+0.48*sc*P.squash;
+ var hy=face+P.headYaw;
+ var head=[tx+Math.sin(hy)*0.20*sc,hipY+1.12*sc*P.squash-P.headPitch*0.28*sc,
+   tz+Math.cos(hy)*0.20*sc];
+ function side(sgn,foot,arm){
+   var hip=[cx+ex*0.24*sc*sgn,hipY,cz+ez*0.24*sc*sgn];
+   var ft=[cx+ex*0.26*sc*sgn+fx*foot.fwd*sc,cy+foot.lift*sc,
+     cz+ez*0.26*sc*sgn+fz*foot.fwd*sc];
+   var knee=[(hip[0]+ft[0])/2+fx*foot.knee*0.30*sc,(hip[1]+ft[1])/2,
+     (hip[2]+ft[2])/2+fz*foot.knee*0.30*sc];
+   var sh=[tx+ex*(0.50+arm.out*0.35)*sc*sgn,hipY+0.82*sc*P.squash,
+     tz+ez*(0.50+arm.out*0.35)*sc*sgn];
+   var hand=[sh[0]+fx*arm.fwd*0.78*sc+ex*arm.out*0.45*sc*sgn,
+     hipY+(0.02+arm.lift*0.88)*sc,
+     sh[2]+fz*arm.fwd*0.78*sc+ez*arm.out*0.45*sc*sgn];
+   var elb=[(sh[0]+hand[0])/2-fx*0.20*sc,(sh[1]+hand[1])/2-0.18*sc,
+     (sh[2]+hand[2])/2-fz*0.20*sc];
+   return{hip:hip,knee:knee,foot:ft,sh:sh,elb:elb,hand:hand};
+ }
+ var L=side(-1,P.footL,P.armL),R=side(1,P.footR,P.armR);
+ return{fx:fx,fz:fz,ex:ex,ez:ez,hipY:hipY,torso:[tx,ty,tz],head:head,
+   headYaw:hy,L:L,R:R,sc:sc};
+}
+function limbPair57(J,colLeg,colArm,th,ry){
+ [J.L,J.R].forEach(function(S){
+   limb57(S.hip[0],S.hip[1],S.hip[2],S.knee[0],S.knee[1],S.knee[2],th,colLeg,ry);
+   limb57(S.knee[0],S.knee[1],S.knee[2],S.foot[0],S.foot[1]+th*0.4,S.foot[2],th*0.85,colLeg,ry);
+   limb57(S.sh[0],S.sh[1],S.sh[2],S.elb[0],S.elb[1],S.elb[2],th*0.9,colArm,ry);
+   limb57(S.elb[0],S.elb[1],S.elb[2],S.hand[0],S.hand[1],S.hand[2],th*0.78,colArm,ry);
+ });
+}
 function heroMesh(){
   var gy=groundY(P.x,P.z);
   disc(P.x,P.z,0.68,shade(hex(ZONES[s.zone].ground[2]),0.5),0.045);
   var cl=CLASSES[s.phase==='class'?s.hoverClass:s.classIdx];
-  var fx=Math.sin(P.face),fz=Math.cos(P.face),ex=fz,ez=-fx;
   var rolling=P.rollT>0;
-  var bob=rolling?0.25:Math.abs(Math.sin(P.walk))*0.1;
+  var P57=an57(P,P.x,gy,P.z,{face:P.face,groundY:gy,
+    attack:P.atkCd>0.22||P.heavyCd>2.2,interact:P.castT>0,
+    dodge:rolling,sprint:!!keys.shift});
   var body=P.hurt>0?hex('#f87171'):hex(cl.cloak);
   var castGlow=P.castT>0;
-  if(rolling)sphere(P.x,gy+0.75,P.z,0.72,body,1);
-  else{
-    box(P.x,gy+0.5+bob,P.z,0.82,1.05,0.52,body,P.face);
-    box(P.x-fx*0.34,gy+0.25+bob,P.z-fz*0.34,0.95,1.25,0.16,shade(body,0.75),P.face);
-    sphere(P.x,gy+1.92+bob,P.z,0.4,hex('#e8c39e'),1);
-    cone(P.x,gy+2.08+bob,P.z,0.48,0.72,hex(cl.col)); /* hood */
-    sphere(P.x+fx*0.34,gy+1.96+bob,P.z+fz*0.34,0.09,hex('#111827'),1);
-    var sw=Math.sin(P.walk)*0.32;
-    box(P.x+ex*0.28+fx*sw,gy,P.z+ez*0.28+fz*sw,0.3,0.55,0.3,shade(body,0.6),P.face);
-    box(P.x-ex*0.28-fx*sw,gy,P.z-ez*0.28-fz*sw,0.3,0.55,0.3,shade(body,0.6),P.face);
-    var wx2=P.x+ex*0.62,wz2=P.z+ez*0.62,wy=gy+1.25+bob;
+  var fx=Math.sin(P.face),fz=Math.cos(P.face);
+  if(rolling){ /* dodge roll: tucked ball spinning along travel */
+    var ra=(0.38-P.rollT)/0.38*6.283;
+    sphere(P.x,gy+0.72,P.z,0.72,body,0.92);
+    sphere(P.x+fx*Math.cos(ra)*0.55,gy+0.72+Math.sin(ra)*0.55,
+      P.z+fz*Math.cos(ra)*0.55,0.34,hex(cl.col),1);
+    box(P.x-fx*0.8,gy+0.25,P.z-fz*0.8,0.7,0.5,0.7,shade(body,0.6),P.face);
+  }else{
+    var J=rig57(P.x,gy,P.z,P.face,P57,1.02);
+    limbPair57(J,shade(body,0.6),body,0.30,P.face);
+    var tx=J.torso[0],ty=J.torso[1],tz=J.torso[2];
+    box(tx,ty-0.52,tz,0.82*(1+P57.breath*0.03*(1-P57.mv)),1.05*P57.squash,0.52,body,P.face);
+    box(tx-fx*0.34,ty-0.78,tz-fz*0.34,0.95,1.25,0.16,shade(body,0.75),P.face); /* cloak */
+    var hx=J.head[0],hy=J.head[1],hz=J.head[2];
+    sphere(hx,hy,hz,0.4,hex('#e8c39e'),1);
+    cone(hx,hy+0.16,hz,0.48,0.72,hex(cl.col)); /* hood */
+    sphere(hx+Math.sin(J.headYaw)*0.34,hy+0.04-P57.headPitch*0.18,
+      hz+Math.cos(J.headYaw)*0.34,0.09,hex('#111827'),1);
+    /* weapon in right hand: carry, attack arc, cast raise */
+    var rh=J.R.hand,wa=P.face+(P57.atk>0?(-1.5+P57.atk*2.6):0.3);
+    var wx2=rh[0],wz2=rh[2],wy=rh[1]+P57.inter*0.55;
     if(cl.weapon==='sword'){
-      box(wx2+fx*0.7,wy,wz2+fz*0.7,0.13,0.13,1.55,hex('#e7e5e4'),P.face);
-      box(wx2+fx*0.15,wy,wz2+fz*0.15,0.5,0.1,0.14,hex('#facc15'),P.face);
+      box(wx2+Math.sin(wa)*0.65,wy+P57.atk*0.3,wz2+Math.cos(wa)*0.65,
+        0.13,0.13,1.55,hex('#e7e5e4'),wa);
+      box(wx2+Math.sin(wa)*0.12,wy,wz2+Math.cos(wa)*0.12,0.5,0.1,0.14,hex('#facc15'),wa);
     }else if(cl.weapon==='bow'){
-      box(wx2+fx*0.45,wy+0.55,wz2+fz*0.45,0.1,1.25,0.1,hex('#92400e'),P.face+0.35);
-      box(wx2+fx*0.62,wy+0.55,wz2+fz*0.62,0.04,1.1,0.04,hex('#e7e5e4'),P.face);
+      box(wx2+fx*0.45,wy+0.1,wz2+fz*0.45,0.1,1.25,0.1,hex('#92400e'),P.face+0.35);
+      box(wx2+fx*0.62,wy+0.1,wz2+fz*0.62,0.04,1.1,0.04,hex('#e7e5e4'),P.face);
     }else if(cl.weapon==='staff'){
       box(wx2,gy+0.35,wz2,0.11,2.15,0.11,hex('#78350f'),0);
-      sphere(wx2,gy+2.62+bob,wz2,castGlow?0.42:0.3,hex(cl.col),1);
+      sphere(wx2,gy+2.62+P57.bob+P57.inter*0.3,wz2,castGlow?0.42:0.3,hex(cl.col),1);
     }else if(cl.weapon==='spear'){
-      box(wx2+fx*0.8,wy+0.25,wz2+fz*0.8,0.09,0.09,2.2,hex('#a16207'),P.face);
-      cone(wx2+fx*1.95,wy+0.1,wz2+fz*1.95,0.16,0.5,hex('#d6d3d1'));
-    }else{ /* daggers */
-      box(wx2+fx*0.45,wy,wz2+fz*0.45,0.09,0.09,0.85,hex('#c084fc'),P.face);
-      box(P.x-ex*0.62+fx*0.45,wy,P.z-ez*0.62+fz*0.45,0.09,0.09,0.85,hex('#c084fc'),P.face);
+      box(wx2+Math.sin(wa)*0.7,wy+0.2,wz2+Math.cos(wa)*0.7,0.09,0.09,2.2,hex('#a16207'),wa);
+      cone(wx2+Math.sin(wa)*1.85,wy+0.05,wz2+Math.cos(wa)*1.85,0.16,0.5,hex('#d6d3d1'));
+    }else{ /* daggers, both hands */
+      box(wx2+Math.sin(wa)*0.4,wy,wz2+Math.cos(wa)*0.4,0.09,0.09,0.85,hex('#c084fc'),wa);
+      var lh=J.L.hand;
+      box(lh[0]+fx*0.4,lh[1],lh[2]+fz*0.4,0.09,0.09,0.85,hex('#c084fc'),P.face-P57.atk*1.2);
     }
   }
   if(P.orbitT>0)for(var b=0;b<3;b++){var ba=s.t*4.4+b*2.09;
@@ -2225,30 +2424,36 @@ function enemyMesh(e){
   disc(e.x,e.z,(e.boss?1.7:0.72)*(e.kind==='brute'?1.3:1),
     shade(hex(ZONES[s.zone].ground[2]),0.5),0.045);
   var col=e.hurt>0?hex('#ffffff'):hex(e.col);
-  var fx=Math.sin(e.face),fz=Math.cos(e.face),ex=fz,ez=-fx;
-  var bob=Math.abs(Math.sin(e.wob))*0.09;
   var sc=e.boss?2.15:(e.kind==='brute'?1.45:1);
-  box(e.x,gy+0.5*sc+bob,e.z,0.85*sc,1.0*sc,0.55*sc,col,e.face);
-  sphere(e.x,gy+1.85*sc+bob,e.z,0.42*sc,shade(col,1.15),1);
-  sphere(e.x+fx*0.37*sc+ex*0.16*sc,gy+1.92*sc+bob,e.z+fz*0.37*sc+ez*0.16*sc,
+  var P57=an57(e,e.x,gy,e.z,{face:e.face,groundY:gy,
+    attack:e.windup>0,crouch:e.windup>0});
+  var fx=Math.sin(e.face),fz=Math.cos(e.face),ex=fz,ez=-fx;
+  var J=rig57(e.x,gy,e.z,e.face,P57,sc);
+  limbPair57(J,shade(col,0.6),col,0.30*sc,e.face);
+  var tx=J.torso[0],ty=J.torso[1],tz=J.torso[2];
+  box(tx,ty-0.5*sc,tz,0.85*sc*(1+P57.breath*0.03*(1-P57.mv)),
+    1.0*sc*P57.squash,0.55*sc,col,e.face);
+  var hx=J.head[0],hy=J.head[1],hz=J.head[2];
+  sphere(hx,hy,hz,0.42*sc,shade(col,1.15),1);
+  var hfx=Math.sin(J.headYaw),hfz=Math.cos(J.headYaw);
+  sphere(hx+hfx*0.37*sc+ex*0.16*sc,hy+0.07*sc,hz+hfz*0.37*sc+ez*0.16*sc,
     0.09*sc,hex('#fbbf24'),1);
-  sphere(e.x+fx*0.37*sc-ex*0.16*sc,gy+1.92*sc+bob,e.z+fz*0.37*sc-ez*0.16*sc,
+  sphere(hx+hfx*0.37*sc-ex*0.16*sc,hy+0.07*sc,hz+hfz*0.37*sc-ez*0.16*sc,
     0.09*sc,hex('#fbbf24'),1);
-  cone(e.x+ex*0.45*sc,gy+2.05*sc+bob,e.z+ez*0.45*sc,0.15*sc,0.6*sc,shade(col,0.7));
-  cone(e.x-ex*0.45*sc,gy+2.05*sc+bob,e.z-ez*0.45*sc,0.15*sc,0.6*sc,shade(col,0.7));
-  var raise=e.windup>0?0.85:0;
-  box(e.x+ex*0.62*sc+fx*0.4,gy+1.1*sc+bob+raise,e.z+ez*0.62*sc+fz*0.4,
-    0.12*sc,0.12*sc,1.25*sc,hex('#d6d3d1'),e.face+(e.windup>0?-0.9:0.35));
-  box(e.x+ex*0.3*sc,gy,e.z+ez*0.3*sc,0.32*sc,0.55*sc,0.32*sc,shade(col,0.6),e.face);
-  box(e.x-ex*0.3*sc,gy,e.z-ez*0.3*sc,0.32*sc,0.55*sc,0.32*sc,shade(col,0.6),e.face);
+  cone(hx+ex*0.45*sc,hy+0.2*sc,hz+ez*0.45*sc,0.15*sc,0.6*sc,shade(col,0.7));
+  cone(hx-ex*0.45*sc,hy+0.2*sc,hz-ez*0.45*sc,0.15*sc,0.6*sc,shade(col,0.7));
+  var rh=J.R.hand;
+  box(rh[0]+fx*0.5*sc,rh[1]+P57.atk*0.4*sc,rh[2]+fz*0.5*sc,
+    0.12*sc,0.12*sc,1.25*sc,hex('#d6d3d1'),
+    e.face+(e.windup>0?-0.9:0.35)+P57.atk*1.5);
   if(e.boss){
-    box(e.x,gy+2.5*sc+bob,e.z,0.85,0.35,0.85,hex('#facc15'),s.t*0.6);
-    box(e.x-fx*0.75,gy+0.2,e.z-fz*0.75,2.1,3.4,0.2,hex('#450a0a'),e.face);
+    box(hx,hy+0.65*sc,hz,0.85,0.35,0.85,hex('#facc15'),s.t*0.6);
+    box(tx-fx*0.75,gy+0.2,tz-fz*0.75,2.1,3.4,0.2,hex('#450a0a'),e.face);
     cone(e.x+ex*1.5,gy,e.z+ez*1.5,0.55,2.6,hex('#7c2d12'));
     cone(e.x-ex*1.5,gy,e.z-ez*1.5,0.55,2.6,hex('#7c2d12'));
-    if(e.phase>=2)sphere(e.x,gy+3.1*sc+bob,e.z,0.4,hex('#fb923c'),1.3);
+    if(e.phase>=2)sphere(hx,hy+1.25*sc+P57.breath*0.12,hz,0.4,hex('#fb923c'),1.3);
   }
-  if(e.burnT>0)cone(e.x,gy+1.4*sc,e.z,0.42*sc,0.9,hex('#f97316'));
+  if(e.burnT>0)cone(tx,gy+1.4*sc,tz,0.42*sc,0.9,hex('#f97316'));
   if(e.slowT>0)ringDisc(e.x,e.z,0.95*sc,hex('#7dd3fc'),0.22,0.08);
 }
 function propMesh(pr){
@@ -2334,9 +2539,14 @@ function terrainCol(x,z){
   col=mixCol(col,hex(zone.detail),clamp((n2-0.62)*1.5,0,0.45));
   col=mixCol(col,hex(zone.ground[2]),clamp((n2-0.55)*1.8,0,0.75));
   col=mixCol(col,hex(zone.ground[3]),clamp((0.35-n2)*1.4,0,0.6));
-  /* worn central path */
-  var pathW=Math.exp(-(x*x)/7.5);
+  /* worn winding path */
+  var pdx=x-pathX57(z);
+  var pathW=Math.exp(-(pdx*pdx)/7.5);
   if(Math.abs(z)<BOUND.z+2)col=mixCol(col,hex(zone.accent),pathW*0.85);
+  /* organic silhouette: shore/cliff band at the edge, dark beyond */
+  var er=zoneEdge57(x,z);
+  if(er>0.90)col=mixCol(col,hex(zone.wet),clamp((er-0.90)*4.5,0,0.55));
+  if(er>1.0)col=mixCol(col,shade(hex(zone.ground[2]),0.42),clamp((er-1.0)*3.2,0,0.85));
   /* low wet ground: shore pools / mire water / ember cracks */
   var h=groundY(x,z);
   if((s.zone===2||s.zone===8||s.zone===11||s.zone===14||s.zone===17)){if(n2>0.78&&Math.abs(x)>3.5)
@@ -2379,23 +2589,29 @@ function buildTerrain(){
   }
   /* path slabs sitting on the flattened path */
   var zone=ZONES[s.zone];
-  for(var pz=-BOUND.z+1;pz<BOUND.z;pz+=3){
-    var off=(hash2(3,pz*3)-0.5)*0.7;
+  for(var pz=-BOUND.z+1;pz<BOUND.z;pz+=2.4){
+    var off=pathX57(pz)+(hash2(3,pz*3)-0.5)*0.7;
+    var pang=Math.atan2(pathX57(pz+1.2)-pathX57(pz-1.2),2.4);
     box(off,groundY(off,pz)-0.03,pz,2.5,0.09,2.2,
-      shade(hex(zone.accent),0.72+hash2(pz,8)*0.3),(hash2(pz,4)-0.5)*0.14);
+      shade(hex(zone.accent),0.72+hash2(pz,8)*0.3),pang+(hash2(pz,4)-0.5)*0.14);
+    if(hash2(pz,11)>0.55) /* stepping stones beside the winding path */
+      box(off+2.1,groundY(off+2.1,pz+0.8)-0.02,pz+0.8,0.8,0.16,0.7,
+        shade(hex(zone.ground[3]),1.15),hash2(pz,12)*3);
   }
   /* boundary cliff ring: continuous wall so the invisible bound reads
      as terrain, stones grounded on the rim */
   var wall=shade(hex(zone.ground[2]),0.62);
-  for(var bx=-BOUND.x-2;bx<=BOUND.x+2;bx+=3.4){
-    var h1=2.6+hash2(bx,1)*1.8,h2=2.6+hash2(bx,2)*1.8;
-    box(bx,groundY(bx,-BOUND.z-2.2)-0.4,-BOUND.z-2.2,3.6,h1,2.4,wall,hash2(bx,5)*0.3);
-    box(bx,groundY(bx,BOUND.z+2.2)-0.4,BOUND.z+2.2,3.6,h2,2.4,wall,hash2(bx,6)*0.3);
-  }
-  for(var bz=-BOUND.z;bz<=BOUND.z;bz+=3.4){
-    var h3=2.6+hash2(1,bz)*1.8,h4=2.6+hash2(2,bz)*1.8;
-    box(-BOUND.x-2.2,groundY(-BOUND.x-2.2,bz)-0.4,bz,2.4,h3,3.6,wall,hash2(5,bz)*0.3);
-    box(BOUND.x+2.2,groundY(BOUND.x+2.2,bz)-0.4,bz,2.4,h4,3.6,wall,hash2(6,bz)*0.3);
+  /* cliff ring follows the organic silhouette, not a rectangle:
+     coves where the shape pulls in, headlands where it pushes out */
+  for(var ci=0;ci<64;ci++){
+    var cang=ci/64*6.2832,cr=zoneShape57(s.zone,cang);
+    var cx2=Math.sin(cang)*(BOUND.x+2.4)*cr,cz2=Math.cos(cang)*(BOUND.z+2.4)*cr;
+    var ch=2.4+hash2(ci,1)*2.4+Math.max(0,cr-0.95)*7;
+    box(cx2,groundY(cx2,cz2)-0.5,cz2,3.9,ch,2.7,wall,cang+hash2(ci,5)*0.35);
+    if(ci%2===0)cone(cx2*1.09,groundY(cx2*1.09,cz2*1.09)-0.6,cz2*1.09,
+      2.2+hash2(ci,7)*1.6,ch+2.2+hash2(ci,8)*3.4,shade(wall,0.8));
+    if(ci%5===0)box(cx2*0.94,groundY(cx2*0.94,cz2*0.94)-0.2,cz2*0.94,
+      1.5,1.1+hash2(ci,9)*1.3,1.5,shade(wall,1.18),hash2(ci,10)*3);
   }
   /* distant world silhouettes: ruins, towers, dunes, spires by biome */
   for(var bk=0;bk<14;bk++){
@@ -2419,7 +2635,7 @@ function buildTerrain(){
      Flat or tiny and non-colliding, kept off the path and props. */
   for(var gz=-BOUND.z+1;gz<BOUND.z;gz+=3)for(var gx=-BOUND.x+1;gx<BOUND.x;gx+=3){
     var hx=gx+(hash2(gx,gz)-0.5)*2.2,hz=gz+(hash2(gz,gx)-0.5)*2.2;
-    if(Math.abs(hx)<3.4||dist(hx,hz,P.x,P.z)>42)continue;
+    if(Math.abs(hx-pathX57(hz))<3.4||dist(hx,hz,P.x,P.z)>42)continue;
     if(dist(hx,hz,0,22)<4||dist(hx,hz,0,-24)<4.5)continue;
     var blocked=false;
     for(var q=0;q<props.length;q++)
@@ -2747,7 +2963,28 @@ function drawOverlayMap(){
     x+w/2,y+52,'700 12px Arial','#d6d3d1','center');
   function mp(wx,wz){return{x:x+40+(wx+BOUND.x)/(BOUND.x*2)*(w-80),
     y:y+66+(wz+BOUND.z)/(BOUND.z*2)*(h-104)};}
-  ctx.fillStyle='rgba(255,255,255,.06)';rr(x+40,y+66,w-80,h-104,12);
+  /* organic landmass silhouette with terrain shading + winding path */
+  var bcx=x+w/2,bcy=y+66+(h-104)/2,brx=(w-110)/2,bry=(h-130)/2;
+  blobPath57(bcx,bcy,brx,bry,s.zone);
+  var lg=ctx.createRadialGradient(bcx-bry*0.4,bcy-bry*0.5,20,bcx,bcy,brx);
+  lg.addColorStop(0,ZONES[s.zone].ground[3]);
+  lg.addColorStop(0.65,ZONES[s.zone].ground[0]);
+  lg.addColorStop(1,ZONES[s.zone].ground[2]);
+  ctx.fillStyle=lg;ctx.fill();
+  ctx.strokeStyle='rgba(245,215,142,.75)';ctx.lineWidth=2.2;ctx.stroke();
+  ctx.save();blobPath57(bcx,bcy,brx,bry,s.zone);ctx.clip();
+  for(var ti=0;ti<26;ti++){ /* terrain silhouette blotches */
+    var tx2=bcx+(hash2(ti,21)-0.5)*brx*1.8,ty2=bcy+(hash2(ti,22)-0.5)*bry*1.8;
+    ctx.fillStyle=ti%3?'rgba(0,0,0,.16)':'rgba(255,255,255,.05)';
+    ctx.beginPath();ctx.ellipse(tx2,ty2,16+hash2(ti,23)*44,9+hash2(ti,24)*22,
+      hash2(ti,25)*3,0,6.29);ctx.fill();}
+  ctx.strokeStyle=ZONES[s.zone].accent;ctx.lineWidth=7;ctx.lineCap='round';
+  ctx.beginPath();
+  for(var wz=-BOUND.z;wz<=BOUND.z;wz+=2){var wp=mp(pathX57(wz),wz);
+    if(wz===-BOUND.z)ctx.moveTo(wp.x,wp.y);else ctx.lineTo(wp.x,wp.y);}
+  ctx.stroke();
+  ctx.strokeStyle='rgba(245,215,142,.5)';ctx.lineWidth=1.6;
+  ctx.setLineDash([5,6]);ctx.stroke();ctx.setLineDash([]);
   props.forEach(function(pr){var q=mp(pr.x,pr.z);
     ctx.fillStyle='rgba(214,211,209,.35)';
     ctx.fillRect(q.x-2,q.y-2,4,4);});
@@ -2762,6 +2999,7 @@ function drawOverlayMap(){
   enemies.forEach(function(e){if(e.dead)return;var q=mp(e.x,e.z);
     ctx.fillStyle=e.boss?'#fb923c':'#ef4444';ctx.beginPath();
     ctx.arc(q.x,q.y,e.boss?6:3.4,0,6.29);ctx.fill();});
+  ctx.restore();
   var me=mp(P.x,P.z);
   ctx.save();ctx.translate(me.x,me.y);ctx.rotate(Math.atan2(Math.sin(P.face),-Math.cos(P.face)));
   ctx.fillStyle='#fff';ctx.beginPath();
@@ -3174,18 +3412,33 @@ function drawMap(){
   for(var ai=0;ai<6;ai++)
     txt('ACT '+['I','II','III','IV','V','VI'][ai],84,410-ai*46,
       '900 14px Arial',actCols[ai]);
-  /* path */
+  /* organic act landmasses with terrain silhouettes */
+  for(var ai2=0;ai2<6;ai2++){
+    var acx=480+Math.sin(ai2*2.1)*60,acy=404-ai2*46;
+    blobPath57(acx,acy,305,29,ai2*3+1);
+    ctx.fillStyle='rgba(255,255,255,.045)';ctx.fill();
+    ctx.strokeStyle='rgba(245,215,142,.20)';ctx.lineWidth=1.6;ctx.stroke();
+    for(var hi=0;hi<7;hi++){ /* hill/tree silhouettes */
+      var hx2=acx-300+hi*96+hash2(ai2,hi)*40,hy2=acy+16-hash2(hi,ai2)*26;
+      ctx.fillStyle='rgba(0,0,0,.28)';
+      ctx.beginPath();ctx.moveTo(hx2-17,hy2+12);ctx.lineTo(hx2,hy2-13-hash2(hi,3)*9);
+      ctx.lineTo(hx2+17,hy2+12);ctx.closePath();ctx.fill();}
+  }
+  /* winding route between waypoints */
   ctx.strokeStyle='rgba(245,215,142,.55)';ctx.lineWidth=3;
   ctx.setLineDash([8,7]);ctx.beginPath();
   for(var z=0;z<18;z++){var mp=mapNodePos(z);
-    if(z===0)ctx.moveTo(mp.x,mp.y);else ctx.lineTo(mp.x,mp.y);}
+    if(z===0)ctx.moveTo(mp.x,mp.y);
+    else{var pp2=mapNodePos(z-1);
+      var mx3=(pp2.x+mp.x)/2+Math.sin(z*2.7)*36,my3=(pp2.y+mp.y)/2+Math.cos(z*1.9)*15;
+      ctx.quadraticCurveTo(mx3,my3,mp.x,mp.y);}}
   ctx.stroke();ctx.setLineDash([]);
   for(var z2=0;z2<18;z2++){
     var p2=mapNodePos(z2),un=!!s.unlocked[z2],cur=z2===s.zone&&!s.egTier;
     var sel=z2===s.mapSel;
     if(cur){ctx.beginPath();ctx.arc(p2.x,p2.y,24+Math.sin(s.t*5)*3,0,6.29);
       ctx.strokeStyle='#fff';ctx.lineWidth=2.5;ctx.stroke();}
-    ctx.beginPath();ctx.arc(p2.x,p2.y,isBossZone(z2)?19:15,0,6.29);
+    blobPath57(p2.x,p2.y,isBossZone(z2)?23:18,isBossZone(z2)?19:15,z2);
     ctx.fillStyle=un?(isBossZone(z2)?'#7f1d1d':'#365314'):'rgba(40,36,34,.95)';
     ctx.fill();
     ctx.strokeStyle=sel?'#f5d78e':un?'#e7e5e4':'#78716c';
@@ -3351,7 +3604,17 @@ function drawHUD(){
   if(ctx.roundRect)ctx.roundRect(mx0-8,my0-8,mm+16,mm+34,14);
   else ctx.rect(mx0-8,my0-8,mm+16,mm+34);
   ctx.stroke();
-  ctx.fillStyle='rgba(255,255,255,.07)';rr(mx0,my0,mm,mm,8);
+  blobPath57(mx0+mm/2,my0+mm/2,mm*0.47,mm*0.40,s.zone);
+  ctx.fillStyle='rgba(255,255,255,.09)';ctx.fill();
+  ctx.strokeStyle='rgba(245,215,142,.6)';ctx.lineWidth=1.4;ctx.stroke();
+  ctx.save();blobPath57(mx0+mm/2,my0+mm/2,mm*0.47,mm*0.40,s.zone);ctx.clip();
+  ctx.strokeStyle=ZONES[s.zone].accent;ctx.lineWidth=3.4;ctx.lineCap='round';
+  ctx.beginPath();
+  for(var mwz=-BOUND.z;mwz<=BOUND.z;mwz+=3){
+    var mwx=mx0+(pathX57(mwz)+BOUND.x)/(BOUND.x*2)*mm,
+        mwy=my0+(mwz+BOUND.z)/(BOUND.z*2)*mm;
+    if(mwz===-BOUND.z)ctx.moveTo(mwx,mwy);else ctx.lineTo(mwx,mwy);}
+  ctx.stroke();
   function mdot(x,z,c,r){ctx.fillStyle=c;ctx.beginPath();
     ctx.arc(mx0+(x+BOUND.x)/(BOUND.x*2)*mm,my0+(z+BOUND.z)/(BOUND.z*2)*mm,
       r,0,6.29);ctx.fill();}
@@ -3363,6 +3626,7 @@ function drawHUD(){
   enemies.forEach(function(e){if(!e.dead)
     mdot(e.x,e.z,e.boss?'#fb923c':'#ef4444',e.boss?5:2.6);});
   mdot(P.x,P.z,'#fff',4);
+  ctx.restore();
   txt('▲N',mx0+mm-4,my0+14,'900 11px Arial','#fff','right');
   txt('Tab overlay map',mx0+mm/2,my0+mm+18,'800 11px Arial','#d6d3d1','center');
   /* quest tracker, right side under the minimap */

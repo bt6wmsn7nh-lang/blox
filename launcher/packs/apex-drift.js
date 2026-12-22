@@ -1,9 +1,9 @@
-/* Lumiblox 3D game pack apex-drift v1.0.4 - original code/art (c) Jeffery.
+/* Lumiblox 3D game pack apex-drift v1.0.5 - original code/art (c) Jeffery.
    Apex Drift: original hero battle-royale. Slide, ziplines, wall-climb,
    legend abilities (Q Drift Dash / Z Rift Dome), respawn beacons, a
    shrinking ring, loot + shield cells, labelled BOT squads.
    Last squad standing wins. No third-party assets/names. */
-window.__LB_PACK__={id:'apex-drift',version:'1.0.4',start:function(api){
+window.__LB_PACK__={id:'apex-drift',version:'1.0.5',start:function(api){
 'use strict';
 api=api||{};
 var cv=api.canvas||{width:960,height:600,getContext:function(){return null}};
@@ -537,29 +537,194 @@ function beam(ax,ay,az,bx,by,bz,th,col){
   quad(a1,a2,b2,b1,col);
   quad([a1[0],a1[1]+th,a1[2]],[b1[0],b1[1]+th,b1[2]],[b2[0],b2[1]+th,b2[2]],[a2[0],a2[1]+th,a2[2]],shade(col,1.15));
 }
+/* ---- procedural character animation (visual only, gameplay unchanged) ----
+   an57(ent,x,y,z,opts) -> pose. Derives walk/run/sprint cycle, jump/fall/
+   land, crouch, dodge, attack, shoot recoil, reload, interact, idle
+   breathing, head look, arm swing, lean/roll and foot-plant (IK-ish:
+   stance foot pinned to ground, swing foot lifts, knees bend) from the
+   entity's real movement + state flags passed in opts:
+   {groundY,grounded,vy,face,lookYaw,lookPitch,crouch,sprint,dodge,
+    attack,shoot,reload,interact,aim,scale,dead} */
+function an57(e,x,y,z,o){
+ o=o||{};
+ var a=e._an57;
+ if(!a)a=e._an57={ph:Math.random()*6.283,px:x,pz:z,py:y,lt:-1,sp:0,vx:0,vz:0,
+   air:0,land:0,atk:0,rec:0,rel:0,inter:0,crouch:0,lean:0,roll:0,headY:0,
+   headP:0,breath:Math.random()*6.283,face:o.face||0,turn:0,pAtk:0,pShoot:0,
+   pInter:0,wasAir:false,fallV:0};
+ var now=(typeof s!=='undefined'&&s&&typeof s.t==='number')?s.t:0;
+ var dt=now-a.lt;if(!(dt>0&&dt<0.25))dt=1/60;a.lt=now;
+ var dx=x-a.px,dz=z-a.pz,dist=Math.hypot(dx,dz);
+ if(dist>9){dx=0;dz=0;dist=0;} /* teleport/respawn: no fake sprint */
+ a.px=x;a.pz=z;
+ var inst=Math.min(30,dist/dt);
+ a.sp+=(inst-a.sp)*Math.min(1,dt*9);
+ if(dist>0.001){a.vx=dx/dt;a.vz=dz/dt;}else{a.vx*=0.8;a.vz*=0.8;}
+ var vy=(typeof o.vy==='number')?o.vy:((y-a.py)/dt);a.py=y;
+ if(!(vy>-80&&vy<80))vy=0;
+ var gy=(typeof o.groundY==='number')?o.groundY:0;
+ var grounded=(o.grounded!==undefined)?!!o.grounded:(y<=gy+0.06);
+ if(!grounded){a.air+=dt;a.fallV=Math.min(a.fallV,vy);}
+ else{
+   if(a.wasAir&&a.air>0.14)a.land=Math.min(1,0.45+Math.abs(a.fallV)*0.05);
+   a.air=0;a.fallV=0;
+ }
+ a.wasAir=!grounded;
+ a.land=Math.max(0,a.land-dt*3.2);
+ /* action envelopes (rising-edge triggered, visual only) */
+ if(o.attack&&!a.pAtk)a.atk=1;a.pAtk=o.attack?1:0;
+ if(o.shoot&&!a.pShoot)a.rec=1;a.pShoot=o.shoot?1:0;
+ if(o.interact&&!a.pInter)a.inter=1;a.pInter=o.interact?1:0;
+ a.atk=Math.max(0,a.atk-dt*2.6);
+ a.rec=Math.max(0,a.rec-dt*7);
+ a.inter=Math.max(0,a.inter-dt*1.8);
+ a.rel=o.reload?((a.rel+dt*1.15)%1):0;
+ var crouchT=o.crouch?1:0;
+ a.crouch+=(crouchT-a.crouch)*Math.min(1,dt*10);
+ /* gait: phase advances with ground speed so feet don't skate */
+ var mv=Math.min(1,a.sp/3.2);                 /* walk blend */
+ var run=Math.max(0,Math.min(1,(a.sp-5.5)/6));/* run/sprint blend */
+ if(o.sprint)run=Math.max(run,mv*0.85);
+ if(grounded&&a.sp>0.25)a.ph+=dt*(3.4+a.sp*1.02);
+ a.breath+=dt*(1.5+run*2.2+mv*0.8);
+ /* facing turn rate -> body roll/lean into turns */
+ var face=(typeof o.face==='number')?o.face:a.face;
+ var fd=face-a.face;while(fd>3.1416)fd-=6.2832;while(fd<-3.1416)fd+=6.2832;
+ a.turn+=(fd/Math.max(dt,0.008)-a.turn)*Math.min(1,dt*8);a.face=face;
+ var leanT=grounded?(mv*0.10+run*0.24+a.crouch*0.30):(vy>1?-0.12:0.20);
+ if(o.dodge)leanT+=0.55;
+ a.lean+=(leanT-a.lean)*Math.min(1,dt*7);
+ var rollT=Math.max(-0.4,Math.min(0.4,-a.turn*0.055))+(o.dodge?0.35:0);
+ a.roll+=(rollT-a.roll)*Math.min(1,dt*7);
+ /* head look: toward lookYaw (clamped), idle wander, down on reload/
+    interact/land, up while rising */
+ var hy=0;
+ if(typeof o.lookYaw==='number'){
+   hy=o.lookYaw-face;while(hy>3.1416)hy-=6.2832;while(hy<-3.1416)hy+=6.2832;
+   hy=Math.max(-0.75,Math.min(0.75,hy));
+ }else if(mv<0.15&&grounded)hy=Math.sin(a.breath*0.37)*0.38;
+ a.headY+=(hy-a.headY)*Math.min(1,dt*6);
+ var hp=(typeof o.lookPitch==='number')?o.lookPitch:0;
+ if(o.reload)hp+=0.42;if(a.inter>0)hp+=0.3;
+ if(!grounded)hp+=vy>1?-0.22:0.28;
+ if(a.land>0)hp+=a.land*0.25;
+ a.headP+=(Math.max(-0.6,Math.min(0.8,hp))-a.headP)*Math.min(1,dt*6);
+ /* feet: stance foot planted (moves back, lift 0), swing foot lifts */
+ var stride=(0.30+run*0.38)*mv,stepH=(0.16+run*0.30)*mv;
+ function foot(ph){
+   var sw=Math.sin(ph),lift=Math.max(0,sw)*stepH;
+   if(!grounded){lift=0.30+Math.max(0,sw)*0.18;}
+   return{fwd:Math.cos(ph)*stride*(grounded?1:0.4)+(grounded?0:(vy>1?0.22:-0.12)),
+     lift:lift,knee:Math.max(0,sw)*0.85*mv+a.crouch*0.9+a.land*0.8+
+       (grounded?0:0.55)};
+ }
+ var fL=foot(a.ph),fR=foot(a.ph+3.1416);
+ if(o.dodge){fL.fwd=0.55;fR.fwd=-0.65;fL.lift=0.12;fR.lift=0.3;
+   fL.knee=0.9;fR.knee=1.1;}
+ /* arms: counter-swing to legs; aim/shoot/reload/attack/interact override */
+ var armSw=Math.sin(a.ph)*(0.34+run*0.34)*mv;
+ var atkK=a.atk>0?Math.sin((1-a.atk)*3.1416):0;
+ var relK=o.reload?Math.sin(a.rel*6.2832):0;
+ var interK=a.inter>0?Math.sin((1-a.inter)*3.1416):0;
+ var armL={fwd:-armSw,lift:0.05+Math.sin(a.breath)*0.03,out:0.10+run*0.12};
+ var armR={fwd:armSw,lift:0.05-Math.sin(a.breath)*0.03,out:0.10+run*0.12};
+ if(!grounded){var up=vy>1?0.55:1.05;armL.lift=up;armR.lift=up*0.85;
+   armL.out=0.55;armR.out=0.55;armL.fwd=0.25;armR.fwd=-0.15;}
+ if(o.aim||o.shoot||a.rec>0){armR.fwd=0.85-a.rec*0.16;armR.lift=0.72+a.rec*0.14;
+   armR.out=0.05;armL.fwd=0.62;armL.lift=0.58;armL.out=0.16;}
+ if(o.reload){armR.fwd=0.55;armR.lift=0.42;armL.fwd=0.45+relK*0.22;
+   armL.lift=0.30-Math.abs(relK)*0.28;armL.out=0.22;}
+ if(atkK>0){armR.fwd=-0.5+atkK*1.55;armR.lift=0.35+atkK*0.75;armR.out=0.30;
+   armL.fwd=-atkK*0.4;armL.lift=0.25;}
+ if(interK>0){armR.fwd=0.25+interK*0.75;armR.lift=0.35+interK*0.25;}
+ if(o.dodge){armL.fwd=0.8;armR.fwd=-0.7;armL.lift=0.7;armR.lift=0.5;}
+ var bobY=grounded?(Math.abs(Math.sin(a.ph))*0.085*mv*(1+run*0.7)
+   +Math.sin(a.breath)*0.022*(1-mv*0.6)-a.crouch*0.34-a.land*0.20):0;
+ var squash=1-a.land*0.22-a.crouch*0.16+(grounded?Math.sin(a.breath)*0.012:0);
+ var state=o.dead?'dead':!grounded?(vy>1?'jump':'fall'):o.dodge?'dodge':
+   a.land>0.35?'land':o.reload?'reload':atkK>0.15?'attack':
+   o.crouch?(mv>0.2?'crouch-walk':'crouch'):run>0.45?'sprint':
+   mv>0.55?'run':mv>0.12?'walk':'idle';
+ return{state:state,ph:a.ph,sp:a.sp,mv:mv,run:run,bob:bobY,squash:squash,
+   lean:a.lean,roll:a.roll,headYaw:a.headY,headPitch:a.headP,
+   breath:Math.sin(a.breath),footL:fL,footR:fR,armL:armL,armR:armR,
+   atk:atkK,rec:a.rec,rel:relK,inter:interK,crouch:a.crouch,land:a.land,
+   air:grounded?0:1,vy:vy,vx:a.vx,vz:a.vz,turn:a.turn};
+}
+/* two-segment limb from stacked boxes (segmented so it can angle) */
+function limb57(ax,ay,az,bx,by,bz,th,col,ry){
+ var n=3;
+ for(var i=0;i<n;i++){var t=(i+0.5)/n;
+   box(ax+(bx-ax)*t,ay+(by-ay)*t-th*0.5,az+(bz-az)*t,
+     th,Math.abs(by-ay)/n+th*1.15,th,col,ry);}
+}
+/* joint positions for a humanoid rig from a pose; cy = feet/base height */
+function rig57(cx,cy,cz,face,P,sc){
+ sc=sc||1;
+ var fx=Math.sin(face),fz=Math.cos(face),ex=-fz,ez=fx;
+ var hipY=cy+(0.95+P.bob)*sc;
+ var tx=cx+(fx*P.lean*0.55+ex*P.roll*0.45)*sc;
+ var tz=cz+(fz*P.lean*0.55+ez*P.roll*0.45)*sc;
+ var ty=hipY+0.48*sc*P.squash;
+ var hy=face+P.headYaw;
+ var head=[tx+Math.sin(hy)*0.20*sc,hipY+1.12*sc*P.squash-P.headPitch*0.28*sc,
+   tz+Math.cos(hy)*0.20*sc];
+ function side(sgn,foot,arm){
+   var hip=[cx+ex*0.24*sc*sgn,hipY,cz+ez*0.24*sc*sgn];
+   var ft=[cx+ex*0.26*sc*sgn+fx*foot.fwd*sc,cy+foot.lift*sc,
+     cz+ez*0.26*sc*sgn+fz*foot.fwd*sc];
+   var knee=[(hip[0]+ft[0])/2+fx*foot.knee*0.30*sc,(hip[1]+ft[1])/2,
+     (hip[2]+ft[2])/2+fz*foot.knee*0.30*sc];
+   var sh=[tx+ex*(0.50+arm.out*0.35)*sc*sgn,hipY+0.82*sc*P.squash,
+     tz+ez*(0.50+arm.out*0.35)*sc*sgn];
+   var hand=[sh[0]+fx*arm.fwd*0.78*sc+ex*arm.out*0.45*sc*sgn,
+     hipY+(0.02+arm.lift*0.88)*sc,
+     sh[2]+fz*arm.fwd*0.78*sc+ez*arm.out*0.45*sc*sgn];
+   var elb=[(sh[0]+hand[0])/2-fx*0.20*sc,(sh[1]+hand[1])/2-0.18*sc,
+     (sh[2]+hand[2])/2-fz*0.20*sc];
+   return{hip:hip,knee:knee,foot:ft,sh:sh,elb:elb,hand:hand};
+ }
+ var L=side(-1,P.footL,P.armL),R=side(1,P.footR,P.armR);
+ return{fx:fx,fz:fz,ex:ex,ez:ez,hipY:hipY,torso:[tx,ty,tz],head:head,
+   headYaw:hy,L:L,R:R,sc:sc};
+}
+function limbPair57(J,colLeg,colArm,th,ry){
+ [J.L,J.R].forEach(function(S){
+   limb57(S.hip[0],S.hip[1],S.hip[2],S.knee[0],S.knee[1],S.knee[2],th,colLeg,ry);
+   limb57(S.knee[0],S.knee[1],S.knee[2],S.foot[0],S.foot[1]+th*0.4,S.foot[2],th*0.85,colLeg,ry);
+   limb57(S.sh[0],S.sh[1],S.sh[2],S.elb[0],S.elb[1],S.elb[2],th*0.9,colArm,ry);
+   limb57(S.elb[0],S.elb[1],S.elb[2],S.hand[0],S.hand[1],S.hand[2],th*0.78,colArm,ry);
+ });
+}
 function fighterMesh(f){
-  var col=hex(f.color),fx=Math.sin(f.face),fz=Math.cos(f.face),ex=-fz,ez=fx;
-  var slide=f.slide>0,hipY=f.y+(slide?0.45:0.95),lean=slide?0.85:(f.climb?0.4:0.12);
-  var bx=f.x+fx*lean*0.4,bz=f.z+fz*lean*0.4;
-  var swing=Math.sin(f.wob)*0.45;
-  /* legs */
-  sphere(bx+ex*0.24+fx*(slide?0.75:swing),f.y+0.28,bz+ez*0.24+fz*(slide?0.75:swing),0.24,shade(col,0.55),1.5);
-  sphere(bx-ex*0.24+fx*(slide?-0.4:-swing),f.y+0.28,bz-ez*0.24+fz*(slide?-0.4:-swing),0.24,shade(col,0.55),1.5);
-  /* torso armour + backpack */
-  sphere(bx,hipY+0.35,bz,0.52,col,1.25);
-  box(bx-fx*0.5,hipY+0.15,bz-fz*0.5,0.6,0.85,0.35,shade(col,0.88),f.face);
-  box(bx+fx*0.42,hipY+0.35,bz+fz*0.42,0.62,0.55,0.22,[0.16,0.18,0.24],f.face); /* chest plate */
-  /* head + visor + crest */
-  var hy=hipY+1.15;
-  sphere(bx+fx*0.12,hy,bz+fz*0.12,0.36,[0.98,0.82,0.66],1);
-  box(bx+fx*0.4,hy-0.02,bz+fz*0.4,0.5,0.18,0.14,hex('#111827'),f.face);
-  cone(bx,hy+0.3,bz,0.2,0.5,col);
-  /* arms + gun */
-  sphere(bx+ex*0.58+fx*0.3,hipY+0.45,bz+ez*0.58+fz*0.3,0.2,col,1.4);
-  sphere(bx-ex*0.58+fx*0.3,hipY+0.45,bz-ez*0.58+fz*0.3,0.2,col,1.4);
-  box(bx+fx*0.85,hipY+0.42,bz+fz*0.85,0.16,0.2,1.15,[0.1,0.11,0.15],f.face);
-  box(bx+fx*1.35,hipY+0.5,bz+fz*1.35,0.1,0.1,0.3,hex('#f59e0b'),f.face);
-  if(f.player)cone(bx,hy+1.0+Math.sin(s.t*5)*0.12,bz,0.3,0.5,[1,0.85,0.2]);
+  var col=hex(f.color);
+  var P57=an57(f,f.x,f.y,f.z,{face:f.face,grounded:f.grounded,vy:f.vy,
+    crouch:f.slide>0||!!f.climb,dodge:f.dashCd>6.55,
+    shoot:f.burst>0||f.shootCd>0.55,reload:f.reload>0,
+    interact:!!f.zip||!!f.climb,aim:f.player&&!!mouse.down,
+    sprint:f.player&&!!keys.shift});
+  var J=rig57(f.x,f.y,f.z,f.face,P57,1.12);
+  var fx=J.fx,fz=J.fz,ex=J.ex,ez=J.ez,tx=J.torso[0],ty=J.torso[1],tz=J.torso[2];
+  /* two-segment legs/arms, planted stance foot, counter-swing */
+  limbPair57(J,shade(col,0.55),col,0.34,f.face);
+  [J.L,J.R].forEach(function(S){ /* boots */
+    box(S.foot[0]+fx*0.14,S.foot[1],S.foot[2]+fz*0.14,0.34,0.2,0.55,
+      [0.1,0.11,0.15],f.face);});
+  /* torso armour + backpack + chest plate (breathing width) */
+  sphere(tx,ty,tz,0.52*(1+P57.breath*0.025*(1-P57.mv)),col,1.25*P57.squash);
+  box(tx-fx*0.5,ty-0.2,tz-fz*0.5,0.6,0.85,0.35,shade(col,0.88),f.face);
+  box(tx+fx*0.42,ty,tz+fz*0.42,0.62,0.55,0.22,[0.16,0.18,0.24],f.face);
+  /* head + visor + crest, head look yaw/pitch */
+  var hx=J.head[0],hy=J.head[1],hz=J.head[2],hfx=Math.sin(J.headYaw),hfz=Math.cos(J.headYaw);
+  sphere(hx,hy,hz,0.36,[0.98,0.82,0.66],1);
+  box(hx+hfx*0.34,hy-0.02-P57.headPitch*0.2,hz+hfz*0.34,0.5,0.18,0.14,hex('#111827'),J.headYaw);
+  cone(hx,hy+0.3,hz,0.2,0.5,col);
+  /* gun in right hand, recoil kick + reload dip */
+  var gh=J.R.hand,gd=0.55-P57.rec*0.22;
+  box(gh[0]+fx*gd,gh[1]+0.05-P57.rel*0.08,gh[2]+fz*gd,0.16,0.2,1.15,[0.1,0.11,0.15],f.face);
+  box(gh[0]+fx*(gd+0.55),gh[1]+0.13,gh[2]+fz*(gd+0.55),0.1,0.1,0.3,hex('#f59e0b'),f.face);
+  if(P57.rec>0.4)sphere(gh[0]+fx*1.25,gh[1]+0.15,gh[2]+fz*1.25,0.16,[1,0.8,0.3],1);
+  if(f.player)cone(hx,hy+1.0+Math.sin(s.t*5)*0.12,hz,0.3,0.5,[1,0.85,0.2]);
   if(f.dome>0){ /* Rift Dome: ring of glowing shards */
     for(var di=0;di<14;di++){var da=di/14*6.283+s.t*1.6;
       sphere(f.x+Math.sin(da)*3.1,f.y+1.6+Math.sin(s.t*3+di)*0.5,f.z+Math.cos(da)*3.1,0.3,hex('#67e8f9'),1);}
