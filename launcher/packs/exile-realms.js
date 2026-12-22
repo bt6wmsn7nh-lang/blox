@@ -1,4 +1,4 @@
-/* Lumiblox 3D game pack exile-realms v3.0.0 - original code/art (c) Jeffery.
+/* Lumiblox 3D game pack exile-realms v3.1.0 - original code/art (c) Jeffery.
    Exile Realms: original dark action-RPG. Six classes with ascendancies,
    a 160+ node passive tree, skill gems with socketed supports, spirit
    auras, dodge roll, reactive flasks, rarity loot + inventory, three
@@ -8,8 +8,17 @@
    zones (mud, forest, desert, jungle ruins, islands, fallen city,
    nightmare), NPC story arcs, gated boss arenas, M world map with
    waypoints/fast travel, top tab bar, death respawn, Atlas tiers.
+   v3.1.0 FIDELITY: PoE2-shaped HUD (life+ES orb, mana+spirit orb,
+   segmented XP, LMB/Q/E/R/F/RMB skill bar with cooldown sweeps,
+   flasks+auto charms, buff/debuff row, quest tracker under the
+   corner minimap, boss bar + stun meter), Tab overlay map, dodge
+   i-frames vs projectiles only + hold-Space sprint, red-flash
+   unblockable slams, loot labels (Alt highlight, Z toggle), uncut
+   skill/support/spirit gems with engrave choices, support sockets
+   2->5 via orbs, tree search, paper-doll inventory + tooltips,
+   character screen (C) with attributes/resistances, Esc pause.
    No third-party assets, names or code. */
-window.__LB_PACK__={id:'exile-realms',version:'3.0.0',start:function(api){
+window.__LB_PACK__={id:'exile-realms',version:'3.1.0',start:function(api){
 'use strict';
 api=api||{};
 var cv=api.canvas||{width:960,height:600,getContext:function(){return null}};
@@ -99,9 +108,9 @@ var SUPPORTS=[
 ];
 function supportById(id){for(var i=0;i<SUPPORTS.length;i++)if(SUPPORTS[i].id===id)return SUPPORTS[i];return null}
 var AURAS=[
- {id:'emberAura',n:'Ember Aura',key:'Z',reserve:30,desc:'+15% damage',mod:{dmg:0.15},col:'#fb923c'},
- {id:'stoneAura',n:'Stone Skin',key:'X',reserve:25,desc:'+12 armour',mod:{armor:12},col:'#a8a29e'},
- {id:'windAura',n:'Swift Wind',key:'C',reserve:20,desc:'+10% move speed',mod:{speed:0.10},col:'#7dd3fc'}
+ {id:'emberAura',n:'Ember Aura',key:'3',reserve:30,desc:'+15% damage',mod:{dmg:0.15},col:'#fb923c'},
+ {id:'stoneAura',n:'Stone Skin',key:'4',reserve:25,desc:'+12 armour',mod:{armor:12},col:'#a8a29e'},
+ {id:'windAura',n:'Swift Wind',key:'5',reserve:20,desc:'+10% move speed',mod:{speed:0.10},col:'#7dd3fc'}
 ];
 
 /* ================= passive tree (generated graph, 160+ nodes) ================= */
@@ -291,7 +300,7 @@ var STORY=[
          'Quest: clear the Sunken Mire.']},
  {npc:'Warden\'s Shade',quest:'The Ashen Warden',reward:220,
   intro:['A shade in scorched armour: "Vaelith was our warden. The fire took his oath and left the rest."',
-         'Shade: "End him, and Act I ends with him. Dodge his telegraphs — Space rolls through them."',
+         'Shade: "End him, and Act I ends with him. Roll through projectiles; red-flash slams you must walk out of."',
          'Quest: slay BOT Vaelith, Ashen Warden.']},
  {npc:'Captain Ilse',quest:'Stairs the Sea Gave Back',reward:140,
   intro:['Captain Ilse: "Act II, exile. My ship is below us, and her crew still walks the Steps."',
@@ -439,16 +448,25 @@ function makeItem(zoneIdx,forceRar){
   var slot=pick(SLOTS),scale=1+zoneIdx*0.55+rar*0.45;
   var mods={};
   if(slot==='weapon')mods.dmg=Math.round((6+ri(0,6))*scale);
-  if(slot==='armor'){mods.armor=Math.round((4+ri(0,4))*scale);mods.life=Math.round(10*scale);}
-  if(slot==='helm'){mods.life=Math.round((8+ri(0,8))*scale);mods.mana=Math.round(6*scale);}
+  if(slot==='armor'){mods.armor=Math.round((4+ri(0,4))*scale);mods.life=Math.round(10*scale);mods.es=Math.round(5*scale);}
+  if(slot==='helm'){mods.life=Math.round((8+ri(0,8))*scale);mods.mana=Math.round(6*scale);mods.es=Math.round(6*scale);}
   if(slot==='boots'){mods.speed=Math.round(3*scale);mods.life=Math.round(6*scale);}
   if(slot==='amulet'){mods.dmgPct=Math.round(4*scale);mods.crit=Math.round(2*scale);}
   if(slot==='ring'){mods.life=Math.round(8*scale);mods.mana=Math.round(8*scale);}
   if(rar>=1)mods.life=(mods.life||0)+ri(4,14);
   if(rar>=2){mods.crit=(mods.crit||0)+ri(2,5);mods.armor=(mods.armor||0)+ri(2,6);}
   if(rar>=3){mods.dmgPct=(mods.dmgPct||0)+10;mods.life=(mods.life||0)+30;}
+  if(rar>=1){var resK=pick(['fireRes','coldRes','lightRes']);
+    mods[resK]=(mods[resK]||0)+ri(6,14)+zoneIdx;}
+  if(rar>=2){var atK=pick(['str','dex','int']);
+    mods[atK]=(mods[atK]||0)+ri(4,10);}
+  if(rar>=3)mods.chaosRes=(mods.chaosRes||0)+ri(5,10);
   var name=rar===3?pick(UNIQUE_N):pick(ITEM_A)+' '+pick(ITEM_B[slot]);
+  var reqAttr=slot==='weapon'||slot==='armor'?'str':
+    slot==='boots'||slot==='ring'?'dex':'int';
   return{id:itemSeq++,slot:slot,rar:rar,name:name,mods:mods,
+    reqLevel:Math.max(1,zoneIdx*2+rar),reqAttr:reqAttr,
+    reqAttrVal:8+zoneIdx*3+rar*4,
     power:Math.round((mods.dmg||0)*2+(mods.life||0)/3+(mods.armor||0)*2+
       (mods.dmgPct||0)*2+(mods.crit||0)*2+(mods.speed||0)*2+(mods.mana||0)/4)};
 }
@@ -461,6 +479,14 @@ function modText(it){
   if(m.armor)out.push('+'+m.armor+' armour');
   if(m.speed)out.push('+'+m.speed+'% move speed');
   if(m.crit)out.push('+'+m.crit+'% crit chance');
+  if(m.fireRes)out.push('+'+m.fireRes+'% fire resistance');
+  if(m.coldRes)out.push('+'+m.coldRes+'% cold resistance');
+  if(m.lightRes)out.push('+'+m.lightRes+'% lightning resistance');
+  if(m.chaosRes)out.push('+'+m.chaosRes+'% chaos resistance');
+  if(m.str)out.push('+'+m.str+' Strength');
+  if(m.dex)out.push('+'+m.dex+' Dexterity');
+  if(m.int)out.push('+'+m.int+' Intelligence');
+  if(m.es)out.push('+'+m.es+' energy shield');
   return out.join(' · ');
 }
 
@@ -470,12 +496,18 @@ var s={t:0,phase:'class',panel:null,zone:0,over:false,won:false,awarded:false,
   treePan:{x:0,y:0},treeZoom:0.46,selGem:0,sellMode:false,bossPhase:0,
   unlocked:{0:true},visited:{},questDone:{},dialogue:null,cutscene:null,
   campaignDone:false,endgameTier:0,egTier:0,egMods:[],mapSel:0,deaths:0,
-  npc:{x:4.5,z:17},storySeen:{}};
+  npc:{x:4.5,z:17},storySeen:{},overlayMap:false,lootLabels:true,
+  treeSearch:'',treeSearchFocus:false,uncut:[],engrave:null};
 var P={x:0,z:16,face:Math.PI,hp:100,mana:60,level:1,xp:0,xpNext:55,gold:0,
   points:6,alloc:{},walk:0,hurt:0,rollT:0,rollDx:0,rollDz:-1,iframes:0,
   castT:0,castSkill:null,atkCd:0,roarT:0,orbitT:0,orbitDmg:0,orbitLeech:0,
   flaskLife:3,flaskMana:3,flaskKill:0,auras:{},stats:null,
-  gems:[],supportPool:[],inventory:[],equipped:{},cds:[0,0,0,0]};
+  gems:[],supportPool:[],inventory:[],equipped:{},cds:[0,0,0,0],
+  es:0,esDelay:0,orbs:0,spiritBonus:0,reserveMul:1,esBonus:0,
+  sprint:false,rollAge:9,heavyCd:0,chillT:0,burnT:0,
+  charms:[{n:'Ember Charm',desc:'Auto: heal 18% life below 35% life',charges:2,max:2,col:'#fb923c',cd:0},
+          {n:'Stone Charm',desc:'Auto: +armour shell below 50% life',charges:2,max:2,col:'#a8a29e',cd:0}],
+  shellT:0};
 var enemies=[],projs=[],eprojs=[],fx=[],dmgNums=[],loot=[],props=[],telegraphs=[];
 var portal={x:0,z:-24,open:false};
 var prevKeys={},prevMouse=false,drag=null;
@@ -555,7 +587,12 @@ function recompute(){
     maxSpirit:cl.spirit,dmgMul:cl.dmg+(P.level-1)*0.03,armor:cl.armor,
     speed:cl.speed,speedMul:1,crit:0.05,critMul:1.6,regenHp:0.6,regenMana:4.5,
     flaskMul:1,flaskCharges:3,areaMul:1,cdr:0,leech:0,chain:0,burn:0,
-    flatDmg:0,reserved:0,flags:{}};
+    flatDmg:0,reserved:0,flags:{},
+    maxEs:Math.round((cl.attr.indexOf('Int')>=0?46:16)+(P.level-1)*3+(P.esBonus||0)),
+    attr:{str:14+(cl.attr.indexOf('Str')>=0?22:0)+(P.level-1)*2,
+          dex:14+(cl.attr.indexOf('Dex')>=0?22:0)+(P.level-1)*2,
+          int:14+(cl.attr.indexOf('Int')>=0?22:0)+(P.level-1)*2},
+    res:{fire:0,cold:0,light:0,chaos:0}};
   function apply(mod){
     if(!mod)return;
     if(mod.dmg)st.dmgMul+=mod.dmg;
@@ -587,9 +624,20 @@ function recompute(){
     if(m.mana)st.maxMana+=m.mana;
     if(m.armor)st.armor+=m.armor;
     if(m.speed)st.speedMul+=m.speed/100;
-    if(m.crit)st.crit+=m.crit/100;});
+    if(m.crit)st.crit+=m.crit/100;
+    if(m.es)st.maxEs+=m.es;
+    if(m.fireRes)st.res.fire+=m.fireRes;
+    if(m.coldRes)st.res.cold+=m.coldRes;
+    if(m.lightRes)st.res.light+=m.lightRes;
+    if(m.chaosRes)st.res.chaos+=m.chaosRes;
+    if(m.str)st.attr.str+=m.str;
+    if(m.dex)st.attr.dex+=m.dex;
+    if(m.int)st.attr.int+=m.int;});
+  st.maxSpirit+=(P.spiritBonus||0);
+  ['fire','cold','light'].forEach(function(k){st.res[k]=clamp(st.res[k],-60,75);});
+  st.res.chaos=clamp(st.res.chaos,-60,75);
   AURAS.forEach(function(au){if(P.auras[au.id]){apply(au.mod);
-    st.reserved+=au.reserve;}});
+    st.reserved+=Math.round(au.reserve*(P.reserveMul||1));}});
   if(st.flags.glass){st.dmgMul+=0.45;st.maxHp*=0.78;}
   if(st.flags.colossus){st.armor+=30;st.maxHp+=60;st.speedMul-=0.12;}
   if(st.flags.crimson)st.maxHp+=50;
@@ -601,6 +649,7 @@ function recompute(){
   st.cdr=clamp(st.cdr,0,0.6);st.crit=clamp(st.crit,0,0.9);
   P.stats=st;
   P.hp=clamp(P.hp,0,st.maxHp);P.mana=clamp(P.mana,0,st.maxMana);
+  P.es=clamp(P.es||0,0,st.maxEs);
   return st;
 }
 function reservedSpirit(){return P.stats?P.stats.reserved:0}
@@ -639,12 +688,15 @@ function setupClass(idx,ascIdx){
   var cl=CLASSES[idx];
   P.alloc={};P.alloc[startNodeId()]=true;P.points=6;
   P.level=1;P.xp=0;P.xpNext=55;P.gold=0;P.auras={};
-  P.gems=cl.skills.map(function(sk){return{skill:sk,supports:[null,null]};});
+  P.gems=cl.skills.map(function(sk){return{skill:sk,supports:[null,null],maxSockets:2,level:1};});
+  P.orbs=0;P.spiritBonus=0;P.reserveMul=1;P.esBonus=0;s.uncut=[];s.engrave=null;
+  P.charms.forEach(function(c){c.charges=c.max;c.cd=0;});
+  P.sprint=false;P.heavyCd=0;P.chillT=0;P.burnT=0;P.shellT=0;
   var startSupports=shuffle(SUPPORTS.slice()).slice(0,6);
   P.supportPool=startSupports.map(function(sp,i){return{uid:i+1,sid:sp.id};});
   P.inventory=[];P.equipped={};P.cds=[0,0,0,0];
   recompute();
-  P.hp=P.stats.maxHp;P.mana=P.stats.maxMana;
+  P.hp=P.stats.maxHp;P.mana=P.stats.maxMana;P.es=P.stats.maxEs;
   P.flaskLife=P.stats.flaskCharges;P.flaskMana=P.stats.flaskCharges;
 }
 
@@ -659,7 +711,8 @@ function spawnEnemy(def,x,z,boss){
     speed:boss?3.1:def.sp,col:boss?(s.egTier?'#0e7490':BOSSES[act].col):def.col,
     xp:boss?300:def.xp,face:Math.PI,atkCd:ri(0,10)/10,windup:0,windKind:null,
     hurt:0,slowT:0,slowAmt:0,burnT:0,burnDps:0,wob:rnd()*6.28,dead:false,
-    abilityCd:3,phase:1,r:boss?1.5:(def.kind==='brute'?0.95:0.6)};
+    abilityCd:3,phase:1,stun:0,stunT:0,
+    r:boss?1.5:(def.kind==='brute'?0.95:0.6)};
   e.hp=e.maxHp;clampBound(e);enemies.push(e);return e;
 }
 function genZone(z,egTier){
@@ -716,13 +769,13 @@ function genZone(z,egTier){
   /* waypoint refill: flasks full, partial heal (town rule) */
   if(P.stats){P.flaskLife=P.stats.flaskCharges;P.flaskMana=P.stats.flaskCharges;
     P.hp=Math.min(P.stats.maxHp,P.hp+P.stats.maxHp*0.55);
-    P.mana=P.stats.maxMana;}
+    P.mana=P.stats.maxMana;P.es=P.stats.maxEs;}
   var act=actOf(z);
   if(s.egTier)say('Atlas Tier '+s.egTier+' — '+zone.n+' · '+s.egMods.join(' · ')+
     '. Slay the BOT Atlas Warden!');
   else say(ACTS[act].n+' · '+(z+1)+'/18 — '+zone.n+': '+zone.sub+
     (isBossZone(z)?'. Slay BOT '+BOSSES[act].n+'!':'. Clear the BOTs to open the portal.'));
-  hud('Exile Realms · '+zone.n+' — M map, top tabs: Quests/Skills/Inventory/Passives/Character, WASD move, Space roll.');
+  hud('Exile Realms · '+zone.n+' — Tab overlay map, M/U world map, C character, WASD move, Space roll/hold sprint.');
   /* story intro dialogue on first visit (not backdrop, not endgame) */
   if(s.phase==='play'&&!s.egTier&&!s.storySeen[z]){
     s.storySeen[z]=true;
@@ -756,7 +809,12 @@ function dropLoot(e){
   loot.push({x:e.x+0.7,z:e.z,kind:'gold',amt:gold,t:0});
   if(e.boss||rnd()<0.34)loot.push({x:e.x-0.8,z:e.z+0.4,kind:'item',
     item:makeItem(s.zone,e.boss?3:null),t:0});
-  if(rnd()<0.16){var sp=pick(SUPPORTS);
+  var roll=rnd();
+  if(e.boss||roll<0.10)loot.push({x:e.x,z:e.z-0.9,kind:'uncut',
+    gemKind:e.boss?'skill':pick(['skill','support','support','spirit']),
+    gemLevel:1+Math.floor(s.zone/3),t:0});
+  else if(roll<0.17)loot.push({x:e.x,z:e.z-0.9,kind:'orb',t:0});
+  else if(roll<0.30){var sp=pick(SUPPORTS);
     loot.push({x:e.x,z:e.z-0.9,kind:'gem',sid:sp.id,t:0});}
 }
 function killEnemy(e){
@@ -764,7 +822,9 @@ function killEnemy(e){
   P.flaskKill++;
   if(P.flaskKill>=4){P.flaskKill=0;
     if(P.flaskLife<P.stats.flaskCharges)P.flaskLife++;
-    if(P.flaskMana<P.stats.flaskCharges)P.flaskMana++;}
+    if(P.flaskMana<P.stats.flaskCharges)P.flaskMana++;
+    P.charms.forEach(function(c){
+      if(c.charges<c.max)c.charges++;});}
   for(var i=0;i<10;i++)fx.push({x:e.x,y:1,z:e.z,vy:ri(1,3),t:0.55,
     vx:Math.sin(i*2.4)*2.4,vz:Math.cos(i*2.4)*2.4,col:e.col,r:0.26});
   var left=aliveEnemies().length;
@@ -825,27 +885,60 @@ function travelTo(z){
   say('Waypoint: '+ZONES[z].n+' — flasks refilled.');
   return true;
 }
-function hurtPlayer(dmg,src){
-  if(P.iframes>0||P.rollT>0||s.over||s.phase!=='play')return;
-  var real=Math.max(1,Math.round(dmg*(1-P.stats.armor/(P.stats.armor+60))));
-  P.hp-=real;P.iframes=0.45;P.hurt=0.35;s.shake=0.32;
+function hurtPlayer(dmg,src,kind){
+  if(s.over||s.phase!=='play')return;
+  /* dodge i-frames: first half of the roll only, and only vs
+     projectiles / ordinary hits — big ground slams (unblockable)
+     still land, you must walk/roll OUT of the circle */
+  var rolling=P.rollT>0&&P.rollAge<0.19;
+  if(P.iframes>0&&!rolling)return;
+  if(kind!=='unblockable'&&rolling)return;
+  if(kind==='unblockable'&&rolling)
+    say('⚠ Unblockable slam — rolling through it does not work, get OUT of the red circle!');
+  var armor=P.stats.armor+(P.shellT>0?40:0);
+  var real=Math.max(1,Math.round(dmg*(1-armor/(armor+60))));
+  if(P.es>0){var absorbed=Math.min(P.es,real);P.es-=absorbed;real-=absorbed;
+    P.esDelay=3;
+    if(real<=0){P.hurt=0.2;
+      dmgNums.push({x:P.x,y:2.6,z:P.z,txt:'ES',col:'#bae6fd',t:0.7});return;}}
+  P.hp-=real;P.iframes=Math.max(P.iframes,0.45);P.hurt=0.35;s.shake=0.32;
+  if(kind==='projectile'&&rnd()<0.35)P.chillT=2.2;
+  if(kind==='unblockable')P.burnT=2.5;
+  /* charms trigger automatically */
+  P.charms.forEach(function(c){
+    if(c.charges<=0||c.cd>0)return;
+    if(c.n==='Ember Charm'&&P.hp>0&&P.hp<P.stats.maxHp*0.35){
+      c.charges--;c.cd=6;
+      P.hp=Math.min(P.stats.maxHp,P.hp+P.stats.maxHp*0.18);
+      say('🔥 Ember Charm auto-triggered (+18% life, '+c.charges+' charges)');}
+    else if(c.n==='Stone Charm'&&P.hp>0&&P.hp<P.stats.maxHp*0.5){
+      c.charges--;c.cd=6;P.shellT=4;
+      say('🪨 Stone Charm auto-triggered (armour shell 4s, '+c.charges+' charges)');}
+  });
   dmgNums.push({x:P.x,y:2.6,z:P.z,txt:'-'+real,col:'#f87171',t:0.9});
   if(P.hp<=0){s.deaths++;
     var lost=Math.floor(P.gold*0.1);P.gold-=lost;
-    P.hp=P.stats.maxHp;P.mana=P.stats.maxMana;
+    P.hp=P.stats.maxHp;P.mana=P.stats.maxMana;P.es=P.stats.maxEs;
     P.flaskLife=P.stats.flaskCharges;P.flaskMana=P.stats.flaskCharges;
     P.x=0;P.z=22;P.iframes=2;P.castT=0;P.castSkill=null;
     showDialogue('You died — '+ZONES[s.zone].n,
       ['The realm keeps its exiles… but not today.',
        'You wake at the '+ZONES[s.zone].n+' waypoint. -'+lost+' gold. Deaths: '+s.deaths,
-       'Tip: Space dodge-rolls through telegraphs. Press M to travel, P to spend points.'],false);
+       'Tip: Space dodge-rolls through projectiles; red-flash slams are unblockable — walk out. Hold Space after a roll to sprint.',
+       'Press M to travel, P to spend points, C for your character sheet.'],false);
   }
 }
 function damageEnemy(e,raw,opts){
   if(e.dead)return;opts=opts||{};
   var crit=rnd()<P.stats.crit+(opts.crit||0);
   var dmg=raw*P.stats.dmgMul*(crit?P.stats.critMul:1);
+  if(e.stunT>0)dmg*=1.3;
   e.hp-=dmg;e.hurt=0.22;
+  if(e.stunT<=0){e.stun=Math.min(100,(e.stun||0)+
+      dmg/(e.boss?9:2.2));
+    if(e.stun>=100){e.stun=0;e.stunT=e.boss?2.5:1.6;e.windup=0;
+      say('💫 '+(e.boss?e.name+' is STAGGERED — +30% damage taken!':
+        e.name+' stunned!'));}}
   dmgNums.push({x:e.x,y:e.boss?4.6:2.7,z:e.z,
     txt:Math.round(dmg)+(crit?'!':''),col:crit?'#fde68a':'#fff',t:0.8});
   var leech=P.stats.leech+(opts.leech||0);
@@ -859,7 +952,8 @@ function damageEnemy(e,raw,opts){
 /* effective skill after supports */
 function effSkill(gi){
   var gem=P.gems[gi],sk=gem.skill;
-  var o={n:sk.n,kind:sk.kind,col:sk.col,dmg:sk.dmg,mana:sk.mana,cd:sk.cd,
+  var o={n:sk.n,kind:sk.kind,col:sk.col,
+    dmg:sk.dmg*(1+((gem.level||1)-1)*0.14),mana:sk.mana,cd:sk.cd,
     cast:sk.cast,proj:sk.proj,chain:sk.chain+P.stats.chain,pierce:sk.pierce,
     radius:sk.radius*P.stats.areaMul,spread:sk.spread,speed:sk.speed,
     slow:sk.slow,burn:sk.burn,leech:0,crit:0,echo:false};
@@ -973,6 +1067,68 @@ function basicAttack(){
         if(da<1.15||d<1.2)damageEnemy(e,dmg,{});}});
   }
 }
+function heavyAttack(){
+  if(P.heavyCd>0||P.rollT>0)return false;
+  P.heavyCd=2.5;P.face=aim.ang;
+  var dmg=(30+P.stats.flatDmg*1.4);
+  fx.push({x:P.x+Math.sin(aim.ang)*2,y:0.3,z:P.z+Math.cos(aim.ang)*2,
+    t:0.4,col:'#f5d78e',r:2.6,ring:true});
+  enemies.forEach(function(e){if(!e.dead&&
+    dist(e.x,e.z,P.x+Math.sin(aim.ang)*2,P.z+Math.cos(aim.ang)*2)<2.6+e.r)
+    damageEnemy(e,dmg,{});});
+  return true;
+}
+/* ---- uncut gems: engrave choice ---- */
+function allSkills(){var out=[];CLASSES.forEach(function(c){
+  c.skills.forEach(function(sk){out.push(sk);});});return out;}
+function makeEngrave(u){
+  var opts=[];
+  if(u.gemKind==='skill'){
+    var pool=shuffle(allSkills().filter(function(sk){
+      return !P.gems.some(function(g){return g.skill.n===sk.n;});})).slice(0,2);
+    pool.forEach(function(sk){opts.push({label:sk.n,
+      desc:'Replace '+P.gems[s.selGem].skill.n+' (supports kept)',
+      col:sk.col,apply:function(){
+        P.gems[s.selGem].skill=sk;P.gems[s.selGem].level=u.gemLevel;}});});
+    opts.push({label:'Raise '+P.gems[s.selGem].skill.n,
+      desc:'+1 gem level (+14% damage)',col:'#f5d78e',apply:function(){
+        P.gems[s.selGem].level=(P.gems[s.selGem].level||1)+1;}});
+  }else if(u.gemKind==='support'){
+    shuffle(SUPPORTS.slice()).slice(0,3).forEach(function(sp){
+      opts.push({label:sp.n,desc:sp.desc+' — to support pool',col:sp.col,
+        apply:function(){P.supportPool.push(
+          {uid:2000+Math.floor(rnd()*1e6),sid:sp.id});}});});
+  }else{
+    opts.push({label:'Deep Spirit',desc:'+20 maximum spirit',col:'#c084fc',
+      apply:function(){P.spiritBonus+=20;recompute();}});
+    opts.push({label:'Efficient Reservation',
+      desc:'Auras reserve 20% less spirit',col:'#a78bfa',
+      apply:function(){P.reserveMul*=0.8;recompute();}});
+    opts.push({label:'Soul Shield',desc:'+40 energy shield',col:'#bae6fd',
+      apply:function(){P.esBonus+=40;recompute();P.es=P.stats.maxEs;}});
+  }
+  return{kind:u.gemKind,level:u.gemLevel,opts:opts};
+}
+function openEngrave(){
+  if(!s.uncut.length){say('No uncut gems — they drop from BOTs');return false;}
+  s.engrave=makeEngrave(s.uncut[0]);s.panel='engrave';return true;
+}
+function engravePick(i){
+  if(!s.engrave||!s.engrave.opts[i])return false;
+  var o=s.engrave.opts[i];o.apply();
+  say('✦ Engraved: '+o.label+' — '+o.desc);
+  s.uncut.shift();s.engrave=null;s.panel='gems';
+  return true;
+}
+function useSocketOrb(){
+  var gem=P.gems[s.selGem];
+  if(P.orbs<=0){say('No socket orbs — they drop from BOTs');return false;}
+  if(gem.maxSockets>=5){say(gem.skill.n+' already has 5 support sockets');return false;}
+  P.orbs--;gem.maxSockets++;gem.supports.push(null);
+  say('🔮 '+gem.skill.n+' now has '+gem.maxSockets+' support sockets ('+
+    P.orbs+' orbs left)');
+  return true;
+}
 function useFlask(which){
   if(which==='life'){
     if(P.flaskLife<=0){say('Life flask empty — kills refill it, portals refill fully');return;}
@@ -1009,9 +1165,10 @@ function ascCard(i){return{x:170+i*350,y:320,w:310,h:150};}
 function treeNodeScreen(nd){return{x:W/2+s.treePan.x+nd.x*s.treeZoom,
   y:H/2+18+s.treePan.y+nd.y*s.treeZoom};}
 function gemRow(i){return{x:130,y:128+i*72,w:700,h:64};}
-function socketPos(i,j){return{x:610+j*62,y:160+i*72};}
+function socketPos(i,j){return{x:556+j*54,y:160+i*72};}
+function engraveCard(i){return{x:150+i*230,y:220,w:210,h:190};}
 function poolCell(i){return{x:130+(i%8)*88,y:448+Math.floor(i/8)*54,w:80,h:46};}
-function invCell(i){return{x:392+(i%6)*72,y:150+Math.floor(i/6)*72,w:64,h:64};}
+function invCell(i){return{x:470+(i%6)*58,y:150+Math.floor(i/6)*58,w:52,h:52};}
 function equipCell(i){return{x:170,y:150+i*62,w:190,h:54};}
 function inRect(mx,my,r){return mx>=r.x&&mx<=r.x+r.w&&my>=r.y&&my<=r.y+r.h}
 var CLOSE_BTN={x:872,y:14,w:72,h:36};
@@ -1039,7 +1196,7 @@ function bossAbility(e){
     for(var j=0;j<3;j++)
       telegraphs.push({x:P.x+ri(-25,25)/10,z:P.z+ri(-25,25)/10,r:3.6,
         t:0.85+j*0.35,max:0.85+j*0.35,friendly:false,dmg:30,col:'#ef4444',
-        kind:'circle',src:'BOT boss slam'});
+        kind:'circle',unblockable:true,src:'BOT boss slam'});
     say('⚠ Slam circles — dodge roll (Space) out!');
   }else if(roll<0.58){ /* flame cone */
     var a=Math.atan2(P.x-e.x,P.z-e.z);
@@ -1056,7 +1213,7 @@ function bossAbility(e){
     if(phase===3){for(var k=0;k<7;k++)
       telegraphs.push({x:P.x+ri(-70,70)/10,z:P.z+ri(-70,70)/10,r:3,
         t:0.8+k*0.22,max:0.8+k*0.22,friendly:false,dmg:24,col:'#fb7185',
-        kind:'circle',src:'BOT boss meteor'});
+        kind:'circle',unblockable:true,src:'BOT boss meteor'});
       say('⚠ Meteor rain — keep moving!');}
     else{for(var m=0;m<2;m++)
       spawnEnemy(ZONES[s.zone].foes[m%2],e.x+ri(-7,7),e.z+ri(-5,5),false);
@@ -1067,6 +1224,8 @@ function bossAbility(e){
 function stepEnemy(e,dt){
   if(e.dead)return;
   e.wob+=dt*6;if(e.hurt>0)e.hurt-=dt;if(e.atkCd>0)e.atkCd-=dt;
+  if(e.stunT>0){e.stunT-=dt;clampBound(e);return;}
+  if(e.stun>0)e.stun=Math.max(0,e.stun-dt*(e.boss?5:9));
   if(e.slowT>0)e.slowT-=dt;else e.slowAmt=0;
   if(e.burnT>0){e.burnT-=dt;e.hp-=e.burnDps*dt;
     if(e.hp<=0){killEnemy(e);return;}}
@@ -1087,7 +1246,8 @@ function stepEnemy(e,dt){
     if(d>3.4){e.x+=Math.sin(e.face)*sp*dt;e.z+=Math.cos(e.face)*sp*dt;}
     else if(e.atkCd<=0){e.atkCd=1.3;
       telegraphs.push({x:e.x,z:e.z,r:4,t:0.65,max:0.65,friendly:false,
-        dmg:e.dmg,col:'#ef4444',kind:'circle',src:'BOT boss sweep'});}
+        dmg:e.dmg,col:'#ef4444',kind:'circle',unblockable:true,
+        src:'BOT boss sweep'});}
     clampBound(e);return;
   }
   if(e.kind==='ranged'){
@@ -1105,7 +1265,8 @@ function stepEnemy(e,dt){
       if(e.atkCd<=0){e.windup=e.kind==='brute'?0.75:0.45;e.atkCd=1.25;
         telegraphs.push({x:e.x,z:e.z,r:e.kind==='brute'?3.4:2.1,
           t:e.windup,max:e.windup,friendly:false,dmg:e.dmg,
-          col:'#ef4444',kind:'circle',src:e.name});}
+          col:'#ef4444',kind:'circle',unblockable:e.kind==='brute',
+          src:e.name});}
     }else{
       e.x+=Math.sin(e.face)*sp*dt;e.z+=Math.cos(e.face)*sp*dt;
       /* separation */
@@ -1142,7 +1303,8 @@ function resolveTelegraph(tg){
     var tt=clamp(((P.x-tg.x)*vx+(P.z-tg.z)*vz)/L2,0,1);
     hit=dist(P.x,P.z,tg.x+vx*tt,tg.z+vz*tt)<tg.r;
   }
-  if(hit)hurtPlayer(tg.dmg,tg.src||'BOT attack');
+  if(hit)hurtPlayer(tg.dmg,tg.src||'BOT attack',
+    tg.unblockable?'unblockable':'aoe');
   else if(tg.dmg>=24)say('Dodged it!');
 }
 
@@ -1153,7 +1315,7 @@ function socketSupport(poolIdx,gemIdx){
   var inst=P.supportPool[poolIdx];if(!inst)return false;
   var gem=P.gems[gemIdx];
   var slot=gem.supports.indexOf(null);
-  if(slot<0){say(gem.skill.n+' has no empty support socket — click a socketed support to remove it');return false;}
+  if(slot<0){say(gem.skill.n+' sockets full ('+gem.maxSockets+'/5) — use a socket orb (G) to add one, or click a socketed support to remove it');return false;}
   if(gem.supports.some(function(x){return x&&x.sid===inst.sid})){
     say('That support is already socketed in '+gem.skill.n);return false;}
   gem.supports[slot]=inst;P.supportPool.splice(poolIdx,1);
@@ -1169,6 +1331,13 @@ function unsocket(gemIdx,slot){
 }
 function equipItem(invIdx){
   var it=P.inventory[invIdx];if(!it)return false;
+  if(it.reqLevel&&P.level<it.reqLevel){
+    say(it.name+' requires level '+it.reqLevel+' (you are '+P.level+')');
+    return false;}
+  if(it.reqAttr&&P.stats.attr[it.reqAttr]<it.reqAttrVal){
+    say(it.name+' requires '+it.reqAttrVal+' '+
+      {str:'Strength',dex:'Dexterity',int:'Intelligence'}[it.reqAttr]+
+      ' (you have '+P.stats.attr[it.reqAttr]+')');return false;}
   var old=P.equipped[it.slot];
   P.equipped[it.slot]=it;P.inventory.splice(invIdx,1);
   if(old)P.inventory.push(old);
@@ -1180,7 +1349,7 @@ function equipItem(invIdx){
 /* ================= top tab bar / world map layout ================= */
 var TABS=[['map','🗺 Map','m'],['quests','📜 Quests','j'],
   ['gems','✦ Skills','g'],['inv','🎒 Inventory','i'],
-  ['tree','🌳 Passives','p'],['char','👤 Character','u']];
+  ['tree','🌳 Passives','p'],['char','👤 Character','c']];
 function tabRect(i){return{x:192+i*96,y:8,w:92,h:34};}
 function mapNodePos(z){
   /* 6 acts x 3 zones, serpentine path across the map panel */
@@ -1202,7 +1371,23 @@ function panelClick(){
     return;
   }
   if(s.panel==='quests'||s.panel==='char')return;
+  if(s.panel==='engrave'){
+    for(var ei=0;ei<3;ei++)
+      if(inRect(mx,my,engraveCard(ei))){engravePick(ei);return;}
+    if(pressed('1'))engravePick(0);
+    return;
+  }
+  if(s.panel==='pause'){
+    if(inRect(mx,my,{x:380,y:250,w:200,h:46}))s.panel=null;
+    else if(inRect(mx,my,{x:380,y:308,w:200,h:46}))s.panel='char';
+    else if(inRect(mx,my,{x:380,y:366,w:200,h:46}))s.panel='map';
+    return;
+  }
   if(s.panel==='tree'){
+    if(inRect(mx,my,{x:24,y:150,w:210,h:34})){s.treeSearchFocus=true;return;}
+    s.treeSearchFocus=false;
+    if(inRect(mx,my,{x:24,y:196,w:150,h:34})){ /* reset view */
+      s.treePan={x:0,y:0};s.treeZoom=0.46;say('Tree view reset');return;}
     if(inRect(mx,my,{x:24,y:104,w:150,h:36})){ /* respec */
       var cost=40;if(P.gold<cost){say('Respec costs '+cost+' gold (you have '+P.gold+')');return;}
       P.gold-=cost;var refunded=0;
@@ -1216,10 +1401,12 @@ function panelClick(){
       var d=dist(mx,my,p.x,p.y);if(d<bd){bd=d;best=nd;}});
     if(best){if(P.alloc[best.id])refund(best.id);else allocate(best.id);}
   }else if(s.panel==='gems'){
+    if(inRect(mx,my,{x:560,y:52,w:150,h:30})){openEngrave();return;}
+    if(inRect(mx,my,{x:718,y:52,w:112,h:30})){useSocketOrb();return;}
     for(var i=0;i<4;i++){
       if(inRect(mx,my,gemRow(i)))s.selGem=i;
-      for(var j=0;j<2;j++){var sp=socketPos(i,j);
-        if(dist(mx,my,sp.x,sp.y)<24){s.selGem=i;unsocket(i,j);return;}}
+      for(var j=0;j<P.gems[i].supports.length;j++){var sp=socketPos(i,j);
+        if(dist(mx,my,sp.x,sp.y)<22){s.selGem=i;unsocket(i,j);return;}}
     }
     for(var a=0;a<AURAS.length;a++){
       if(inRect(mx,my,{x:130+a*240,y:86,w:230,h:34})){
@@ -1238,8 +1425,10 @@ function panelClick(){
           say('Sold '+it.name+' for '+price+' gold');}
         else equipItem(q);
         return;}
+    var dollC={helm:[286,150],amulet:[356,196],weapon:[196,268],
+      armor:[286,268],ring:[376,268],boots:[286,428]};
     for(var e2=0;e2<SLOTS.length;e2++)
-      if(inRect(mx,my,equipCell(e2))&&P.equipped[SLOTS[e2]]){
+      if(inRect(mx,my,{x:dollC[SLOTS[e2]][0]-34,y:dollC[SLOTS[e2]][1]-26,w:68,h:52})&&P.equipped[SLOTS[e2]]){
         P.inventory.push(P.equipped[SLOTS[e2]]);
         delete P.equipped[SLOTS[e2]];recompute();
         say('Unequipped '+SLOT_N[SLOTS[e2]]);return;}
@@ -1275,7 +1464,7 @@ function chooseClass(i){
 }
 function chooseAsc(i){
   s.ascIdx=i;s.phase='play';recompute();
-  P.hp=P.stats.maxHp;P.mana=P.stats.maxMana;
+  P.hp=P.stats.maxHp;P.mana=P.stats.maxMana;P.es=P.stats.maxEs;
   P.flaskLife=P.stats.flaskCharges;P.flaskMana=P.stats.flaskCharges;
   genZone(0);
   say(CLASSES[s.classIdx].n+', '+CLASSES[s.classIdx].asc[i].n+
@@ -1314,10 +1503,24 @@ function step(dt){
     else if(clicked)for(var a=0;a<2;a++)
       if(inRect(mouse.x,mouse.y,ascCard(a)))chooseAsc(a);
   }else if(s.panel){
-    if(pressed('escape'))s.panel=null;
-    else if(pressed('m'))s.panel=s.panel==='map'?null:'map';
+    if(s.panel==='engrave'&&(pressed('1')||pressed('2')||pressed('3')))
+      engravePick(+['1','2','3'].filter(function(k){return pressed(k);})[0]-1);
+    else if(s.panel==='tree'&&s.treeSearchFocus){
+      if(pressed('escape')||pressed('enter')){s.treeSearchFocus=false;
+        var hit=NODES.filter(function(nd){
+          return s.treeSearch&&(nd.n+' '+nd.desc).toLowerCase()
+            .indexOf(s.treeSearch.toLowerCase())>=0;})[0];
+        if(hit){s.treePan={x:-hit.x*s.treeZoom,y:-hit.y*s.treeZoom};
+          say('Tree search: centred on '+hit.n+' — '+hit.desc);}}
+      else if(pressed('backspace'))
+        s.treeSearch=s.treeSearch.slice(0,-1);
+      else 'abcdefghijklmnopqrstuvwxyz '.split('').forEach(function(ch){
+        if(pressed(ch===' '?'space':ch))s.treeSearch+=ch;});
+    }
+    else if(pressed('escape'))s.panel=s.panel==='engrave'?'gems':null;
+    else if(pressed('m')||pressed('u'))s.panel=s.panel==='map'?null:'map';
     else if(pressed('j')||pressed('l'))s.panel=s.panel==='quests'?null:'quests';
-    else if(pressed('u'))s.panel=s.panel==='char'?null:'char';
+    else if(pressed('c'))s.panel=s.panel==='char'?null:'char';
     else if(pressed('p'))s.panel=s.panel==='tree'?null:'tree';
     else if(pressed('g'))s.panel=s.panel==='gems'?null:'gems';
     else if(pressed('i')||pressed('b'))s.panel=s.panel==='inv'?null:'inv';
@@ -1342,15 +1545,19 @@ function step(dt){
     }else if(clicked)panelClick();
   }else{
     /* ---- play ---- */
-    if(pressed('m')){s.panel='map';
+    s.overlayMap=!!keys.tab;
+    if(pressed('escape'))s.panel='pause';
+    else if(pressed('m')||pressed('u')){s.panel='map';
       say('World map — click a waypoint, then Travel. Atlas endgame at the bottom.');}
     else if(pressed('j')||pressed('l'))s.panel='quests';
-    else if(pressed('u'))s.panel='char';
+    else if(pressed('c'))s.panel='char';
+    else if(pressed('z')){s.lootLabels=!s.lootLabels;
+      say('Loot labels '+(s.lootLabels?'ON':'OFF')+' (Z toggles, hold Alt to highlight)');}
     else if(pressed('p')){s.panel='tree';
       say('Passive tree — click a glowing neighbour node to allocate ('+
         P.points+' points). Click an allocated edge node to refund. Drag/WASD pan, +/- zoom.');}
     else if(pressed('g')){s.panel='gems';
-      say('Skill gems — pick a skill row, click a support below to socket it. Auras reserve spirit (Z/X/C).');}
+      say('Skill gems — pick a skill row, click a support below to socket it. Auras reserve spirit (3/4/5).');}
     else if(pressed('i')||pressed('b')){s.panel='inv';
       say('Inventory — click an item to equip it. Gold: '+P.gold);}
     updateAim();
@@ -1358,19 +1565,28 @@ function step(dt){
     var mz=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);
     var ml=Math.hypot(mx,mz);
     if(ml>0){mx/=ml;mz/=ml;P.walk+=dt*10;}
-    /* dodge roll: no cooldown, i-frames, cancels casting */
-    if((pressed(' ')||pressed('space'))&&P.rollT<=0){
-      P.rollT=0.38;P.iframes=Math.max(P.iframes,0.42);
-      if(P.castT>0){P.castT=0;P.castSkill=null;say('Roll cancels the cast!');}
-      if(ml>0){P.rollDx=mx;P.rollDz=mz;}
-      else{P.rollDx=Math.sin(aim.ang);P.rollDz=Math.cos(aim.ang);}
-      P.face=Math.atan2(P.rollDx,P.rollDz);
+    /* dodge roll: no cooldown, i-frames first half vs projectiles
+       only, cancels skill recovery; hold Space after = sprint */
+    var spaceHeld=!!(keys[' ']||keys.space);
+    if(pressed(' ')||pressed('space')){
+      if(P.rollT<=0){
+        P.rollT=0.38;P.rollAge=0;
+        if(P.castT>0){P.castT=0;P.castSkill=null;say('Roll cancels the cast!');}
+        P.atkCd=0;
+        if(ml>0){P.rollDx=mx;P.rollDz=mz;}
+        else{P.rollDx=Math.sin(aim.ang);P.rollDz=Math.cos(aim.ang);}
+        P.face=Math.atan2(P.rollDx,P.rollDz);
+      }
     }
-    var speed=P.stats.speed*(P.castT>0?0.35:1);
-    if(P.rollT>0){P.rollT-=dt;
+    P.sprint=spaceHeld&&P.rollT<=0&&ml>0&&P.castT<=0;
+    var speed=P.stats.speed*(P.castT>0?0.35:1)*
+      (P.sprint?1.5:1)*(P.chillT>0?0.72:1);
+    if(P.rollT>0){P.rollT-=dt;P.rollAge+=dt;
       P.x+=P.rollDx*15.5*dt;P.z+=P.rollDz*15.5*dt;
       fx.push({x:P.x,y:0.7,z:P.z,t:0.3,col:CLASSES[s.classIdx].col,r:0.55});
-    }else if(ml>0){P.x+=mx*speed*dt;P.z+=mz*speed*dt;P.face=Math.atan2(mx,mz);}
+    }else if(ml>0){P.x+=mx*speed*dt;P.z+=mz*speed*dt;P.face=Math.atan2(mx,mz);
+      if(P.sprint&&Math.random()<0.5)
+        fx.push({x:P.x,y:0.25,z:P.z,t:0.35,col:'#d6d3d1',r:0.3});}
     clampBound(P);
     if(P.atkCd>0)P.atkCd-=dt;
     if(P.iframes>0)P.iframes-=dt;
@@ -1387,17 +1603,27 @@ function step(dt){
     pendingEcho=pendingEcho.filter(function(pe){pe.t-=dt;
       if(pe.t<=0){fireSkill(effSkill(pe.gi),0.6);return false;}return true;});
     if(mouse.down&&P.rollT<=0&&P.castT<=0)basicAttack();
+    if((mouse.right||mouse.down2)&&P.rollT<=0&&P.castT<=0)heavyAttack();
+    if(P.heavyCd>0)P.heavyCd-=dt;
     var skillKeys=['q','e','r','f'];
     for(var sk2=0;sk2<4;sk2++)
       if(pressed(skillKeys[sk2])&&P.rollT<=0&&P.castT<=0)castSkill(sk2);
     if(pressed('1'))useFlask('life');
     if(pressed('2'))useFlask('mana');
-    if(pressed('z'))toggleAura('emberAura');
-    if(pressed('x'))toggleAura('stoneAura');
-    if(pressed('c'))toggleAura('windAura');
+    if(pressed('3'))toggleAura('emberAura');
+    if(pressed('4'))toggleAura('stoneAura');
+    if(pressed('5'))toggleAura('windAura');
     /* regen */
     P.hp=Math.min(P.stats.maxHp,P.hp+P.stats.regenHp*dt);
     P.mana=Math.min(P.stats.maxMana,P.mana+P.stats.regenMana*dt);
+    if(P.esDelay>0)P.esDelay-=dt;
+    else if(P.es<P.stats.maxEs)
+      P.es=Math.min(P.stats.maxEs,P.es+P.stats.maxEs*0.22*dt);
+    if(P.chillT>0)P.chillT-=dt;
+    if(P.shellT>0)P.shellT-=dt;
+    if(P.burnT>0){P.burnT-=dt;
+      P.hp=Math.max(1,P.hp-P.stats.maxHp*0.012*dt);}
+    P.charms.forEach(function(c){if(c.cd>0)c.cd-=dt;});
     /* orbiting blades */
     if(P.orbitT>0){P.orbitT-=dt;
       enemies.forEach(function(e){if(e.dead)return;
@@ -1431,7 +1657,7 @@ function step(dt){
     eprojs=eprojs.filter(function(pr){
       pr.t-=dt;pr.x+=pr.vx*dt;pr.z+=pr.vz*dt;
       if(pr.t<=0)return false;
-      if(dist(pr.x,pr.z,P.x,P.z)<0.8){hurtPlayer(pr.dmg,'BOT projectile');return false;}
+      if(dist(pr.x,pr.z,P.x,P.z)<0.8){hurtPlayer(pr.dmg,'BOT projectile','projectile');return false;}
       return true;});
     telegraphs=telegraphs.filter(function(tg){
       tg.t-=dt;if(tg.t<=0){resolveTelegraph(tg);return false;}return true;});
@@ -1440,9 +1666,15 @@ function step(dt){
       l.t+=dt;
       if(dist(l.x,l.z,P.x,P.z)<1.5){
         if(l.kind==='gold'){P.gold+=l.amt;say('+'+l.amt+' gold ('+P.gold+')');}
+        else if(l.kind==='uncut'){
+          s.uncut.push({gemKind:l.gemKind,gemLevel:l.gemLevel});
+          say('✦ Uncut '+l.gemKind+' gem (level '+l.gemLevel+
+            ') — press G and Engrave to choose what it becomes');}
+        else if(l.kind==='orb'){P.orbs++;
+          say('🔮 Socket orb ('+P.orbs+') — press G to add a support socket (max 5)');}
         else if(l.kind==='gem'){
           P.supportPool.push({uid:1000+Math.floor(rnd()*1e6),sid:l.sid});
-          say('Uncut support gem: '+supportById(l.sid).n+' — press G to socket it');}
+          say('Support gem: '+supportById(l.sid).n+' — press G to socket it');}
         else if(l.kind==='item'){
           if(P.inventory.length>=24){P.gold+=10;
             say('Inventory full — '+l.item.name+' sold for 10 gold');}
@@ -1882,21 +2114,26 @@ function buildScene(){
              shade(col,0.35+frac*0.45));
       }
     }else{
-      disc(tg.x,tg.z,tg.r,shade(col,tg.friendly?0.3:0.3+frac*0.38));
-      ringDisc(tg.x,tg.z,tg.r,col,0.3,0.1);
+      var flash=tg.unblockable?(0.55+0.45*Math.sin(s.t*18)):1;
+      disc(tg.x,tg.z,tg.r,shade(col,tg.friendly?0.3:
+        (0.3+frac*0.38)*(tg.unblockable?1.5*flash:1)));
+      ringDisc(tg.x,tg.z,tg.r,tg.unblockable?
+        shade(hex('#ff2222'),0.7+0.6*flash):col,tg.unblockable?0.5:0.3,0.1);
       ringDisc(tg.x,tg.z,Math.max(0.2,tg.r*frac),shade(col,1.25),0.22,0.12);
     }
   });
   /* loot beams */
   loot.forEach(function(l){
-    var c=l.kind==='gold'?'#facc15':(l.kind==='gem'?'#38bdf8':RAR[l.item.rar].c);
+    var c=l.kind==='gold'?'#facc15':l.kind==='uncut'?'#e879f9':
+      l.kind==='orb'?'#f5d78e':(l.kind==='gem'?'#38bdf8':RAR[l.item.rar].c);
     var lgy=groundY(l.x,l.z);
     disc(l.x,l.z,0.5,shade(hex(ZONES[s.zone].ground[2]),0.55),0.05);
     var bob=lgy+0.55+Math.sin(s.t*4+l.x)*0.14;
     sphere(l.x,bob,l.z,l.kind==='item'?0.42:0.32,hex(c),1);
     if(l.kind==='item'&&l.item.rar>=1)
       box(l.x,lgy,l.z,0.22,5.2,0.22,shade(hex(c),0.8),s.t);
-    if(l.kind==='gem')cone(l.x,lgy+0.85,l.z,0.3,0.75,hex('#7dd3fc'));
+    if(l.kind==='gem'||l.kind==='uncut'||l.kind==='orb')
+      cone(l.x,lgy+0.85,l.z,0.3,0.75,hex(c));
   });
   projs.forEach(function(pr){var py=groundY(pr.x,pr.z)+1.25;
     sphere(pr.x,py,pr.z,0.3,hex(pr.col),1);
@@ -1991,42 +2228,222 @@ function orb(cx,cy,r,frac,col,label,sub){
   txt(label,cx,cy+2,'900 17px Arial','#fff','center');
   txt(sub,cx,cy+19,'700 11px Arial','rgba(255,255,255,.85)','center');
 }
+function cdSweep(x,y,w,frac){
+  if(frac<=0)return;
+  ctx.save();ctx.beginPath();
+  if(ctx.roundRect)ctx.roundRect(x,y,w,w,10);else ctx.rect(x,y,w,w);
+  ctx.clip();
+  ctx.fillStyle='rgba(0,0,0,.66)';ctx.beginPath();
+  ctx.moveTo(x+w/2,y+w/2);
+  ctx.arc(x+w/2,y+w/2,w*0.75,-Math.PI/2,-Math.PI/2+frac*Math.PI*2);
+  ctx.closePath();ctx.fill();ctx.restore();
+}
 function drawSkillBar(){
-  var x0=W/2-4*38-8;
-  for(var i=0;i<4;i++){
-    var gem=P.gems[i];if(!gem)continue;
-    var x=x0+i*76,y=H-92;
-    ctx.fillStyle='rgba(12,9,8,.88)';rr(x,y,68,68,12);
-    ctx.strokeStyle=gem.skill.col;ctx.lineWidth=2;
-    ctx.beginPath();
-    if(ctx.roundRect)ctx.roundRect(x,y,68,68,12);else ctx.rect(x,y,68,68);
+  var y=H-88,sz=54;
+  /* flasks 1/2 left of skills, then auto charms */
+  [['1','Life',P.flaskLife,'#dc2626'],['2','Mana',P.flaskMana,'#2563eb']]
+  .forEach(function(f,i){
+    var x=196+i*56;
+    ctx.fillStyle='rgba(12,9,8,.9)';rr(x,y,50,sz,12);
+    ctx.strokeStyle=f[3];ctx.lineWidth=2;ctx.beginPath();
+    if(ctx.roundRect)ctx.roundRect(x,y,50,sz,12);else ctx.rect(x,y,50,sz);
     ctx.stroke();
-    ctx.beginPath();ctx.arc(x+34,y+28,17,0,6.29);
-    ctx.fillStyle=gem.skill.col;ctx.fill();
-    txt(gem.skill.icon,x+34,y+35,'900 19px Arial','#14100c','center');
-    txt(gem.skill.n,x+34,y+60,'700 10px Arial','#e7e5e4','center');
-    /* support pips */
-    for(var j=0;j<2;j++){ctx.beginPath();
-      ctx.arc(x+24+j*20,y+10,5,0,6.29);
-      ctx.fillStyle=gem.supports[j]?supportById(gem.supports[j].sid).col
-        :'rgba(255,255,255,.22)';ctx.fill();}
-    if(P.cds[i]>0){var o=effSkill(i);
-      ctx.fillStyle='rgba(0,0,0,.62)';
-      var hh=68*clamp(P.cds[i]/Math.max(0.1,o.cd),0,1);
-      ctx.fillRect(x,y+68-hh,68,hh);
-      txt(P.cds[i].toFixed(1),x+34,y+40,'900 18px Arial','#fff','center');}
-    if(P.castT>0&&P.castSkill&&P.castSkill.gi===i){
-      ctx.fillStyle='#fde68a';ctx.fillRect(x,y-8,68*clamp(1-P.castT,0,1),5);}
-  }
-  /* flasks */
-  [['1','Life',P.flaskLife,'#dc2626',150],['2','Mana',P.flaskMana,'#2563eb',222]]
-  .forEach(function(f){
-    ctx.fillStyle='rgba(12,9,8,.88)';rr(f[4],H-92,64,68,12);
-    ctx.beginPath();ctx.arc(f[4]+32,H-64,16,0,6.29);
-    ctx.fillStyle=f[2]>0?f[3]:'rgba(255,255,255,.18)';ctx.fill();
-    txt(f[0],f[4]+32,H-58,'900 17px Arial','#fff','center');
-    txt(f[1]+' x'+f[2],f[4]+32,H-32,'700 11px Arial','#e7e5e4','center');
+    ctx.beginPath();ctx.arc(x+25,y+22,14,0,6.29);
+    ctx.fillStyle=f[2]>0?f[3]:'rgba(255,255,255,.16)';ctx.fill();
+    txt(f[0],x+25,y+28,'900 15px Arial','#fff','center');
+    txt(f[1]+' x'+f[2],x+25,y+48,'700 10px Arial','#e7e5e4','center');
   });
+  P.charms.forEach(function(c,i){
+    var x=312+i*44;
+    ctx.fillStyle='rgba(12,9,8,.9)';rr(x,y+8,38,42,10);
+    ctx.strokeStyle=c.charges>0?c.col:'rgba(255,255,255,.25)';
+    ctx.lineWidth=1.8;ctx.beginPath();
+    if(ctx.roundRect)ctx.roundRect(x,y+8,38,42,10);else ctx.rect(x,y+8,38,42);
+    ctx.stroke();
+    txt(i===0?'🔥':'🪨',x+19,y+30,'15px Arial','#fff','center');
+    txt('x'+c.charges,x+19,y+45,'800 10px Arial','#e7e5e4','center');
+    if(c.cd>0)cdSweep(x,y+8,38,clamp(c.cd/6,0,1));
+  });
+  txt('charms auto',344,y+62,'700 9px Arial','rgba(255,255,255,.55)','center');
+  /* LMB basic, Q/E/R/F gems, RMB heavy */
+  var slots=[{key:'LMB',n:'Attack',col:CLASSES[s.classIdx].col,cd:P.atkCd,max:0.34}];
+  for(var i=0;i<4;i++){var gem=P.gems[i];
+    slots.push({key:'QERF'[i],n:gem?gem.skill.n:'—',
+      col:gem?gem.skill.col:'#666',cd:P.cds[i],
+      max:gem?effSkill(i).cd:1,gem:gem,gi:i});}
+  slots.push({key:'RMB',n:'Heavy',col:'#f5d78e',cd:P.heavyCd,max:2.5});
+  slots.forEach(function(sl,i){
+    var x=404+i*60;
+    ctx.fillStyle='rgba(12,9,8,.9)';rr(x,y,sz,sz,11);
+    ctx.strokeStyle=sl.col;ctx.lineWidth=2;ctx.beginPath();
+    if(ctx.roundRect)ctx.roundRect(x,y,sz,sz,11);else ctx.rect(x,y,sz,sz);
+    ctx.stroke();
+    ctx.beginPath();ctx.arc(x+27,y+21,14,0,6.29);
+    ctx.fillStyle=sl.col;ctx.fill();
+    txt(sl.key,x+27,y+26,'900 11px Arial','#14100c','center');
+    var nm=sl.n.length>10?sl.n.split(' ')[0]:sl.n;
+    txt(nm,x+27,y+48,'700 9px Arial','#e7e5e4','center');
+    if(sl.gem)for(var j=0;j<sl.gem.supports.length;j++){
+      ctx.beginPath();ctx.arc(x+9+j*9,y+7,3.2,0,6.29);
+      ctx.fillStyle=sl.gem.supports[j]?
+        supportById(sl.gem.supports[j].sid).col:'rgba(255,255,255,.22)';
+      ctx.fill();}
+    if(sl.cd>0){cdSweep(x,y,sz,clamp(sl.cd/Math.max(0.1,sl.max),0,1));
+      txt(sl.cd.toFixed(1),x+27,y+30,'900 14px Arial','#fff','center');}
+    if(sl.gi!=null&&P.castT>0&&P.castSkill&&P.castSkill.gi===sl.gi){
+      ctx.fillStyle='#fde68a';ctx.fillRect(x,y-7,sz*clamp(1-P.castT,0,1),4);}
+  });
+}
+function drawLifeOrb(){
+  var st=P.stats,cx=66,cy=H-72,r=56;
+  orb(cx,cy,r,P.hp/st.maxHp,P.hp<st.maxHp*0.3?'#ef4444':'#b91c1c',
+    Math.ceil(P.hp)+'','/ '+st.maxHp+' LIFE');
+  /* energy shield: pale arc over the top of the life orb */
+  if(st.maxEs>0){ctx.beginPath();
+    ctx.arc(cx,cy,r-6,-Math.PI*0.92,
+      -Math.PI*0.92+Math.PI*0.84*clamp(P.es/st.maxEs,0,1));
+    ctx.strokeStyle='#bae6fd';ctx.lineWidth=6;ctx.stroke();
+    txt('ES '+Math.ceil(P.es)+'/'+st.maxEs,cx,cy-r-8,
+      '800 11px Arial','#bae6fd','center');}
+}
+function drawManaOrb(){
+  var st=P.stats,cx=W-66,cy=H-72,r=56;
+  orb(cx,cy,r,P.mana/st.maxMana,'#1d4ed8',
+    Math.ceil(P.mana)+'','/ '+st.maxMana+' MANA');
+  /* spirit: reserved segment grey, free segment gold, over orb top */
+  var res=reservedSpirit(),free=st.maxSpirit-res;
+  ctx.beginPath();ctx.arc(cx,cy,r-6,-Math.PI*0.92,-Math.PI*0.08);
+  ctx.strokeStyle='rgba(120,113,108,.85)';ctx.lineWidth=6;ctx.stroke();
+  if(st.maxSpirit>0){ctx.beginPath();
+    ctx.arc(cx,cy,r-6,-Math.PI*0.92,
+      -Math.PI*0.92+Math.PI*0.84*clamp(free/st.maxSpirit,0,1));
+    ctx.strokeStyle='#f5d78e';ctx.lineWidth=6;ctx.stroke();}
+  txt('✦ '+free+' free'+(res?' · '+res+' res':'')+' / '+st.maxSpirit,
+    W-12,cy-r-8,'800 11px Arial',free>0?'#f5d78e':'#a8a29e','right');
+}
+function drawBuffs(){
+  var buffs=[];
+  AURAS.forEach(function(au){if(P.auras[au.id])
+    buffs.push({icon:'✦',n:au.n,col:au.col,t:null});});
+  if(P.roarT>0)buffs.push({icon:'🦁',n:'War Roar',col:'#fde68a',t:P.roarT});
+  if(P.orbitT>0)buffs.push({icon:'🗡',n:'Orbit Blades',col:P.orbitCol||'#a78bfa',t:P.orbitT});
+  if(P.shellT>0)buffs.push({icon:'🪨',n:'Stone Shell',col:'#a8a29e',t:P.shellT});
+  if(P.sprint)buffs.push({icon:'💨',n:'Sprinting',col:'#e7e5e4',t:null});
+  if(P.es>=P.stats.maxEs&&P.stats.maxEs>0)
+    buffs.push({icon:'🛡',n:'ES full',col:'#bae6fd',t:null});
+  buffs.slice(0,8).forEach(function(b,i){
+    var x=14+i*42,y=52;
+    ctx.fillStyle='rgba(12,9,8,.85)';rr(x,y,36,36,9);
+    ctx.strokeStyle=b.col;ctx.lineWidth=1.8;ctx.beginPath();
+    if(ctx.roundRect)ctx.roundRect(x,y,36,36,9);else ctx.rect(x,y,36,36);
+    ctx.stroke();
+    txt(b.icon,x+18,y+20,'15px Arial','#fff','center');
+    if(b.t!=null)txt(b.t.toFixed(0),x+18,y+33,'800 9px Arial','#fff','center');
+  });
+  var debuffs=[];
+  if(P.chillT>0)debuffs.push({icon:'❄',n:'Chilled',t:P.chillT});
+  if(P.burnT>0)debuffs.push({icon:'🔥',n:'Burning',t:P.burnT});
+  if(P.hp<P.stats.maxHp*0.3)debuffs.push({icon:'♥',n:'Low life',t:null});
+  debuffs.forEach(function(b,i){
+    var x=14+i*42,y=94;
+    ctx.fillStyle='rgba(60,10,10,.88)';rr(x,y,36,36,9);
+    ctx.strokeStyle='#ef4444';ctx.lineWidth=2;ctx.beginPath();
+    if(ctx.roundRect)ctx.roundRect(x,y,36,36,9);else ctx.rect(x,y,36,36);
+    ctx.stroke();
+    txt(b.icon,x+18,y+20,'15px Arial','#fff','center');
+    if(b.t!=null)txt(b.t.toFixed(0),x+18,y+33,'800 9px Arial','#fecaca','center');
+  });
+}
+function drawOverlayMap(){
+  var w=560,h=430,x=(W-w)/2,y=74;
+  ctx.fillStyle='rgba(10,12,16,.72)';rr(x,y,w,h,18);
+  ctx.strokeStyle='rgba(245,215,142,.55)';ctx.lineWidth=2;ctx.beginPath();
+  if(ctx.roundRect)ctx.roundRect(x,y,w,h,18);else ctx.rect(x,y,w,h);
+  ctx.stroke();
+  txt(ZONES[s.zone].n.toUpperCase(),x+w/2,y+30,'900 20px Georgia,serif','#f5d78e','center');
+  txt('Tab overlay map — release Tab to close · M/U world map',
+    x+w/2,y+52,'700 12px Arial','#d6d3d1','center');
+  function mp(wx,wz){return{x:x+40+(wx+BOUND.x)/(BOUND.x*2)*(w-80),
+    y:y+66+(wz+BOUND.z)/(BOUND.z*2)*(h-104)};}
+  ctx.fillStyle='rgba(255,255,255,.06)';rr(x+40,y+66,w-80,h-104,12);
+  props.forEach(function(pr){var q=mp(pr.x,pr.z);
+    ctx.fillStyle='rgba(214,211,209,.35)';
+    ctx.fillRect(q.x-2,q.y-2,4,4);});
+  var pp=mp(portal.x,portal.z);
+  txt('◎',pp.x,pp.y+6,'900 18px Arial',portal.open?'#38bdf8':'#64748b','center');
+  txt('Portal',pp.x,pp.y+22,'700 10px Arial','#d6d3d1','center');
+  if(!s.egTier){var np=mp(s.npc.x,s.npc.z);
+    txt('💬',np.x,np.y+5,'14px Arial','#f5d78e','center');}
+  loot.forEach(function(l){var q=mp(l.x,l.z);
+    ctx.fillStyle=l.kind==='item'?RAR[l.item.rar].c:'#facc15';
+    ctx.beginPath();ctx.arc(q.x,q.y,3.4,0,6.29);ctx.fill();});
+  enemies.forEach(function(e){if(e.dead)return;var q=mp(e.x,e.z);
+    ctx.fillStyle=e.boss?'#fb923c':'#ef4444';ctx.beginPath();
+    ctx.arc(q.x,q.y,e.boss?6:3.4,0,6.29);ctx.fill();});
+  var me=mp(P.x,P.z);
+  ctx.save();ctx.translate(me.x,me.y);ctx.rotate(Math.atan2(Math.sin(P.face),-Math.cos(P.face)));
+  ctx.fillStyle='#fff';ctx.beginPath();
+  ctx.moveTo(0,-9);ctx.lineTo(6,7);ctx.lineTo(-6,7);ctx.closePath();ctx.fill();
+  ctx.restore();
+  txt('▲ N',x+w-52,y+30,'900 13px Arial','#fff','center');
+  txt('you=white arrow · red=BOTs · gold=loot/NPC · ◎=portal',
+    x+w/2,y+h-14,'700 11px Arial','#a8a29e','center');
+}
+function drawEngrave(){
+  ctx.fillStyle='rgba(7,6,10,.92)';ctx.fillRect(0,0,W,H);
+  var e=s.engrave;if(!e)return;
+  txt('✦ ENGRAVE UNCUT '+e.kind.toUpperCase()+' GEM ✦',W/2,110,
+    '900 30px Georgia,serif','#f5d78e','center');
+  txt('Level '+e.level+' — choose what it becomes (click or 1/2/3). '+
+    s.uncut.length+' uncut gem(s) held.',
+    W/2,142,'700 15px Arial','#d6d3d1','center');
+  txt('Skill choices replace the selected skill row: '+
+    P.gems[s.selGem].skill.n+' (change selection in G first)',
+    W/2,168,'italic 700 13px Arial','#a8a29e','center');
+  e.opts.forEach(function(o,i){
+    var r=engraveCard(i),hov=inRect(mouse.x,mouse.y,r);
+    ctx.fillStyle=hov?'rgba(52,38,20,.97)':'rgba(20,16,14,.95)';
+    rr(r.x,r.y,r.w,r.h,16);
+    ctx.strokeStyle=hov?'#f5d78e':o.col;ctx.lineWidth=hov?3:2;ctx.beginPath();
+    if(ctx.roundRect)ctx.roundRect(r.x,r.y,r.w,r.h,16);else ctx.rect(r.x,r.y,r.w,r.h);
+    ctx.stroke();
+    ctx.beginPath();ctx.arc(r.x+r.w/2,r.y+52,26,0,6.29);
+    ctx.fillStyle=o.col;ctx.fill();
+    txt('✦',r.x+r.w/2,r.y+61,'900 24px Arial','#14100c','center');
+    txt((i+1)+' · '+o.label,r.x+r.w/2,r.y+108,'900 17px Arial','#fff','center');
+    var words=o.desc.split(' '),line='',ly=r.y+134;
+    ctx.font='700 12px Arial';
+    words.forEach(function(wd){
+      if(ctx.measureText(line+wd).width>r.w-28){
+        txt(line,r.x+r.w/2,ly,'700 12px Arial','#d6d3d1','center');
+        ly+=17;line='';}
+      line+=wd+' ';});
+    txt(line,r.x+r.w/2,ly,'700 12px Arial','#d6d3d1','center');
+  });
+}
+function drawPause(){
+  ctx.fillStyle='rgba(7,6,10,.78)';ctx.fillRect(0,0,W,H);
+  panelBox(300,120,360,400);
+  txt('⏸ PAUSED',W/2,176,'900 34px Georgia,serif','#f5d78e','center');
+  txt('The realm holds its breath.',W/2,204,
+    'italic 700 14px Georgia,serif','#d6d3d1','center');
+  [['▶ Resume (Esc)',250],['👤 Character (C)',308],['🗺 World map (M/U)',366]]
+  .forEach(function(b){
+    var r={x:380,y:b[1],w:200,h:46},hov=inRect(mouse.x,mouse.y,r);
+    ctx.fillStyle=hov?'rgba(92,58,18,.97)':'rgba(34,28,24,.95)';
+    rr(r.x,r.y,r.w,r.h,12);
+    ctx.strokeStyle=hov?'#f5d78e':'rgba(245,215,142,.4)';ctx.lineWidth=2;
+    ctx.beginPath();
+    if(ctx.roundRect)ctx.roundRect(r.x,r.y,r.w,r.h,12);else ctx.rect(r.x,r.y,r.w,r.h);
+    ctx.stroke();
+    txt(b[0],W/2,b[1]+29,'900 16px Arial','#fff','center');
+  });
+  txt('WASD move · mouse aim · LMB attack · RMB heavy',W/2,448,
+    '700 12px Arial','#a8a29e','center');
+  txt('Space roll (hold = sprint) · Q/E/R/F skills · 1/2 flasks',W/2,468,
+    '700 12px Arial','#a8a29e','center');
+  txt('Tab overlay map · Z loot labels · Alt highlight · T talk',W/2,488,
+    '700 12px Arial','#a8a29e','center');
 }
 function drawClassScreen(){
   ctx.fillStyle='rgba(8,6,5,.55)';ctx.fillRect(0,0,W,H);
@@ -2095,6 +2512,22 @@ function drawTree(){
   txt('Gold '+P.gold,26,92,'800 14px Arial','#fde68a');
   ctx.fillStyle='rgba(60,40,16,.95)';rr(24,104,150,36,10);
   txt('Refund all · 40g',99,128,'800 14px Arial','#f5d78e','center');
+  var matchCount=s.treeSearch?NODES.filter(function(nd){
+    return (nd.n+' '+nd.desc).toLowerCase()
+      .indexOf(s.treeSearch.toLowerCase())>=0;}).length:0;
+  ctx.fillStyle=s.treeSearchFocus?'rgba(52,38,20,.97)':'rgba(24,20,18,.95)';
+  rr(24,150,210,34,10);
+  ctx.strokeStyle=s.treeSearchFocus?'#f5d78e':'rgba(245,215,142,.4)';
+  ctx.lineWidth=1.8;ctx.beginPath();
+  if(ctx.roundRect)ctx.roundRect(24,150,210,34,10);else ctx.rect(24,150,210,34);
+  ctx.stroke();
+  txt('🔍 '+(s.treeSearch||'search nodes…')+
+    (s.treeSearchFocus?'▌':'')+(s.treeSearch?' ('+matchCount+')':''),
+    36,172,'800 13px Arial',s.treeSearch?'#fff':'#a8a29e');
+  ctx.fillStyle='rgba(40,34,28,.95)';rr(24,196,150,34,10);
+  txt('Reset view',99,218,'800 13px Arial','#e7e5e4','center');
+  txt('Zoom '+Math.round(s.treeZoom/0.46*100)+'%',99,248,
+    '700 12px Arial','#a8a29e','center');
   ctx.fillStyle='rgba(40,34,28,.95)';
   rr(748,14,36,36,10);rr(788,14,36,36,10);rr(CLOSE_BTN.x,CLOSE_BTN.y,72,36,10);
   txt('-',766,39,'900 20px Arial','#fff','center');
@@ -2119,6 +2552,10 @@ function drawTree(){
     var alloc=!!P.alloc[nd.id],avail=canAllocate(nd.id);
     if(avail){ctx.beginPath();ctx.arc(p.x,p.y,r+5+Math.sin(s.t*5)*1.5,0,6.29);
       ctx.strokeStyle='rgba(245,215,142,.8)';ctx.lineWidth=2;ctx.stroke();}
+    if(s.treeSearch&&(nd.n+' '+nd.desc).toLowerCase()
+        .indexOf(s.treeSearch.toLowerCase())>=0){
+      ctx.beginPath();ctx.arc(p.x,p.y,r+9+Math.sin(s.t*7)*2,0,6.29);
+      ctx.strokeStyle='#38bdf8';ctx.lineWidth=2.6;ctx.stroke();}
     ctx.beginPath();ctx.arc(p.x,p.y,r,0,6.29);
     ctx.fillStyle=alloc?nd.col:'rgba(28,24,22,.95)';ctx.fill();
     ctx.strokeStyle=alloc?'#fff3d6':nd.col;ctx.lineWidth=alloc?2.4:1.6;ctx.stroke();
@@ -2141,13 +2578,13 @@ function drawTree(){
     txt(lines[1],tx+14,ty+48,'700 13px Arial','#e7e5e4');
     txt(lines[2],tx+14,ty+70,'italic 700 12px Arial','#a8a29e');
   }
-  txt('Drag or WASD to pan · +/- zoom · gold ring = can allocate · ★ = keystone',
+  txt('Drag/WASD pan · +/- zoom · click 🔍 search, type, Enter centres · gold ring = can allocate · ★ = keystone',
     W/2,H-12,'700 13px Arial','rgba(255,255,255,.7)','center');
 }
 function drawGems(){
   ctx.fillStyle='rgba(7,6,10,.9)';ctx.fillRect(0,0,W,H);
   panelBox(100,44,760,524);
-  txt('SKILL GEMS & SUPPORTS',126,80,'900 27px Georgia,serif','#f5d78e');
+  txt('SKILL GEMS & SUPPORTS',126,80,'900 23px Georgia,serif','#f5d78e');
   ctx.fillStyle='rgba(40,34,28,.95)';rr(CLOSE_BTN.x,CLOSE_BTN.y,72,36,10);
   txt('Close G',908,38,'800 14px Arial','#fff','center');
   AURAS.forEach(function(au,i){
@@ -2162,8 +2599,16 @@ function drawGems(){
     txt(au.key+' · '+au.n+' ('+au.reserve+' spirit) '+(on?'ON':'off'),
       r.x+12,r.y+22,'800 13px Arial',on?'#f5d78e':'#d6d3d1');
   });
-  txt('Spirit reserved '+reservedSpirit()+' / '+P.stats.maxSpirit,
-    830,80,'800 14px Arial','#c084fc','right');
+  txt('Spirit '+reservedSpirit()+' reserved / '+P.stats.maxSpirit,
+    548,80,'800 13px Arial','#c084fc','right');
+  ctx.fillStyle=s.uncut.length?'rgba(92,58,18,.97)':'rgba(34,28,24,.95)';
+  rr(560,52,150,30,10);
+  txt('✦ Engrave ('+s.uncut.length+')',635,72,'900 13px Arial',
+    s.uncut.length?'#f5d78e':'#a8a29e','center');
+  ctx.fillStyle=P.orbs?'rgba(92,58,18,.97)':'rgba(34,28,24,.95)';
+  rr(718,52,112,30,10);
+  txt('🔮 Orb x'+P.orbs,774,72,'900 13px Arial',
+    P.orbs?'#f5d78e':'#a8a29e','center');
   for(var i=0;i<4;i++){
     var r2=gemRow(i),gem=P.gems[i],o=effSkill(i);
     ctx.fillStyle=i===s.selGem?'rgba(52,38,20,.97)':'rgba(24,20,18,.95)';
@@ -2177,23 +2622,26 @@ function drawGems(){
     ctx.beginPath();ctx.arc(r2.x+34,r2.y+32,21,0,6.29);
     ctx.fillStyle=gem.skill.col;ctx.fill();
     txt(gem.skill.icon,r2.x+34,r2.y+40,'900 20px Arial','#14100c','center');
-    txt(gem.skill.n,r2.x+66,r2.y+27,'900 17px Arial','#fff');
+    txt(gem.skill.n+'  Lv '+(gem.level||1),r2.x+66,r2.y+27,'900 17px Arial','#fff');
     txt('dmg '+Math.round(o.dmg)+' · mana '+Math.round(o.mana)+
       ' · cd '+o.cd.toFixed(1)+'s · cast '+o.cast.toFixed(2)+'s'+
       (o.proj>1?' · x'+o.proj+' proj':'')+(o.chain?' · chain '+o.chain:'')+
       (o.pierce?' · pierce '+o.pierce:'')+(o.echo?' · ECHO':''),
       r2.x+66,r2.y+50,'700 13px Arial','#a8a29e');
-    for(var j=0;j<2;j++){
+    for(var j=0;j<5;j++){
       var sp=socketPos(i,j),inst=gem.supports[j];
-      ctx.beginPath();ctx.arc(sp.x,sp.y,23,0,6.29);
-      ctx.fillStyle=inst?supportById(inst.sid).col:'rgba(255,255,255,.08)';
+      var locked=j>=gem.maxSockets;
+      ctx.beginPath();ctx.arc(sp.x,sp.y,20,0,6.29);
+      ctx.fillStyle=inst?supportById(inst.sid).col:
+        locked?'rgba(255,255,255,.03)':'rgba(255,255,255,.08)';
       ctx.fill();
-      ctx.strokeStyle=inst?'#fff3d6':'rgba(255,255,255,.4)';
+      ctx.strokeStyle=inst?'#fff3d6':locked?'rgba(255,255,255,.16)':'rgba(255,255,255,.4)';
       ctx.lineWidth=2;ctx.stroke();
-      txt(inst?supportById(inst.sid).n.split(' ')[0].slice(0,7):'empty',
-        sp.x,sp.y+4,'800 10px Arial',inst?'#14100c':'#a8a29e','center');
+      txt(inst?supportById(inst.sid).n.split(' ')[0].slice(0,7):
+        locked?'🔒':'empty',
+        sp.x,sp.y+4,'800 9px Arial',inst?'#14100c':'#a8a29e','center');
     }
-    txt('supports →',512,r2.y+37,'700 12px Arial','#a8a29e');
+    txt('supports '+gem.maxSockets+'/5 →',452,r2.y+37,'700 12px Arial','#a8a29e');
   }
   txt('Support pool — click one to socket into '+P.gems[s.selGem].skill.n+
     ' · click a socketed support to remove it · uncut gems drop from BOTs',
@@ -2219,53 +2667,97 @@ function drawGems(){
 }
 function drawInv(){
   ctx.fillStyle='rgba(7,6,10,.9)';ctx.fillRect(0,0,W,H);
-  panelBox(140,44,680,524);
-  txt('INVENTORY',166,80,'900 27px Georgia,serif','#f5d78e');
-  txt('🪙 '+P.gold+' gold · click item to equip · click equipped to unequip',
-    166,106,'800 14px Arial','#fde68a');
+  panelBox(110,44,740,524);
+  txt('INVENTORY',136,80,'900 27px Georgia,serif','#f5d78e');
+  txt('🪙 '+P.gold+' gold · click item to equip · click equipped slot to unequip',
+    136,106,'800 14px Arial','#fde68a');
   ctx.fillStyle=s.sellMode?'rgba(127,29,29,.97)':'rgba(40,34,28,.95)';
   rr(760,92,110,36,10);
   txt(s.sellMode?'SELLING…':'Sell mode',815,115,'800 14px Arial','#fff','center');
   ctx.fillStyle='rgba(40,34,28,.95)';rr(CLOSE_BTN.x,CLOSE_BTN.y,72,36,10);
   txt('Close I',908,38,'800 14px Arial','#fff','center');
-  SLOTS.forEach(function(slot,i){
-    var r=equipCell(i),it=P.equipped[slot];
-    ctx.fillStyle='rgba(24,20,18,.95)';rr(r.x,r.y,r.w,r.h,10);
-    ctx.strokeStyle=it?RAR[it.rar].c:'rgba(255,255,255,.25)';
-    ctx.lineWidth=1.6;ctx.beginPath();
+  /* paper doll */
+  var cl=CLASSES[s.classIdx];
+  ctx.fillStyle='rgba(24,20,18,.95)';rr(136,128,300,330,14);
+  ctx.strokeStyle='rgba(245,215,142,.35)';ctx.lineWidth=1.6;ctx.beginPath();
+  if(ctx.roundRect)ctx.roundRect(136,128,300,330,14);else ctx.rect(136,128,300,330);
+  ctx.stroke();
+  /* figure */
+  ctx.beginPath();ctx.arc(286,196,30,0,6.29);ctx.fillStyle='#d6b48c';ctx.fill();
+  ctx.fillStyle=cl.cloak;rr(248,228,76,104,18);
+  ctx.fillStyle=cl.col;rr(258,240,56,60,12);
+  ctx.fillStyle='#292524';rr(254,332,26,86,10);rr(292,332,26,86,10);
+  var doll={helm:[286,150],amulet:[356,196],weapon:[196,268],
+    armor:[286,268],ring:[376,268],boots:[286,428]};
+  var hoverIt=null,hoverEquipped=false;
+  SLOTS.forEach(function(slot){
+    var c=doll[slot],it=P.equipped[slot];
+    var r={x:c[0]-34,y:c[1]-26,w:68,h:52};
+    var hov=inRect(mouse.x,mouse.y,r);
+    if(hov&&it){hoverIt=it;hoverEquipped=true;}
+    ctx.fillStyle=hov?'rgba(52,38,20,.97)':'rgba(14,11,9,.92)';
+    rr(r.x,r.y,r.w,r.h,10);
+    ctx.strokeStyle=it?RAR[it.rar].c:'rgba(255,255,255,.28)';
+    ctx.lineWidth=hov?2.6:1.8;ctx.beginPath();
     if(ctx.roundRect)ctx.roundRect(r.x,r.y,r.w,r.h,10);else ctx.rect(r.x,r.y,r.w,r.h);
     ctx.stroke();
-    txt(SLOT_N[slot],r.x+10,r.y+20,'800 12px Arial','#a8a29e');
-    txt(it?it.name:'— empty —',r.x+10,r.y+42,'900 14px Arial',
-      it?RAR[it.rar].c:'#78716c');
+    txt({weapon:'⚔',armor:'🛡',helm:'⛑',boots:'🥾',amulet:'📿',ring:'💍'}[slot],
+      c[0],c[1]-2,'18px Arial','#fff','center');
+    txt(SLOT_N[slot],c[0],c[1]+16,'800 10px Arial',
+      it?RAR[it.rar].c:'#a8a29e','center');
   });
+  /* inventory grid 6x4 */
+  txt('BAG '+P.inventory.length+'/24',470,140,'900 14px Arial','#d6d3d1');
+  for(var gi=0;gi<24;gi++){
+    var gr=invCell(gi);
+    ctx.fillStyle='rgba(255,255,255,.045)';rr(gr.x,gr.y,gr.w,gr.h,8);
+    ctx.strokeStyle='rgba(255,255,255,.14)';ctx.lineWidth=1;ctx.beginPath();
+    if(ctx.roundRect)ctx.roundRect(gr.x,gr.y,gr.w,gr.h,8);else ctx.rect(gr.x,gr.y,gr.w,gr.h);
+    ctx.stroke();
+  }
   if(!P.inventory.length)
-    txt('No loot yet — BOTs drop gear with rarity beams. Walk over it.',
-      392,190,'italic 700 14px Arial','#a8a29e');
-  var hoverIt=null;
+    txt('No loot yet — BOTs drop gear with rarity beams + labels. Walk over it.',
+      470,200,'italic 700 14px Arial','#a8a29e');
   P.inventory.forEach(function(it,i){
     var r=invCell(i);
-    var hov=inRect(mouse.x,mouse.y,r);if(hov)hoverIt=it;
+    var hov=inRect(mouse.x,mouse.y,r);if(hov){hoverIt=it;hoverEquipped=false;}
     ctx.fillStyle=hov?'rgba(52,38,20,.97)':'rgba(24,20,18,.95)';
-    rr(r.x,r.y,r.w,r.h,10);
+    rr(r.x,r.y,r.w,r.h,8);
     ctx.strokeStyle=RAR[it.rar].c;ctx.lineWidth=hov?2.6:1.8;
     ctx.beginPath();
-    if(ctx.roundRect)ctx.roundRect(r.x,r.y,r.w,r.h,10);else ctx.rect(r.x,r.y,r.w,r.h);
+    if(ctx.roundRect)ctx.roundRect(r.x,r.y,r.w,r.h,8);else ctx.rect(r.x,r.y,r.w,r.h);
     ctx.stroke();
-    txt(SLOT_N[it.slot][0],r.x+32,r.y+30,'900 22px Arial',RAR[it.rar].c,'center');
-    txt(it.power+'',r.x+32,r.y+52,'800 13px Arial','#e7e5e4','center');
+    txt({weapon:'⚔',armor:'🛡',helm:'⛑',boots:'🥾',amulet:'📿',ring:'💍'}[it.slot],
+      r.x+26,r.y+26,'19px Arial',RAR[it.rar].c,'center');
+    txt(it.power+'',r.x+26,r.y+45,'800 12px Arial','#e7e5e4','center');
   });
   var st=P.stats;
-  txt('Damage x'+st.dmgMul.toFixed(2)+' (+'+st.flatDmg+' flat) · Armour '+
-    st.armor+' · Crit '+Math.round(st.crit*100)+'% · Speed x'+
-    st.speedMul.toFixed(2),166,548,'800 14px Arial','#d6d3d1');
+  txt('Damage x'+st.dmgMul.toFixed(2)+' (+'+st.flatDmg+') · Armour '+
+    st.armor+' · ES '+Math.ceil(P.es)+'/'+st.maxEs+' · Crit '+
+    Math.round(st.crit*100)+'%',
+    136,492,'800 13px Arial','#d6d3d1');
+  txt('Str '+st.attr.str+' · Dex '+st.attr.dex+' · Int '+st.attr.int+
+    '    Res 🔥'+st.res.fire+'% ❄'+st.res.cold+'% ⚡'+st.res.light+
+    '% ☠'+st.res.chaos+'%',
+    136,516,'800 13px Arial','#a8a29e');
   if(hoverIt){
     var cur=P.equipped[hoverIt.slot];
-    txt(RAR[hoverIt.rar].n+' '+hoverIt.name+' ('+SLOT_N[hoverIt.slot]+
-      ', power '+hoverIt.power+') — '+modText(hoverIt)+
-      (cur?'  |  equipped: '+cur.name+' power '+cur.power:'  |  slot empty'),
-      166,524,'800 13px Arial',RAR[hoverIt.rar].c);
-  }
+    var lines=[RAR[hoverIt.rar].n+' '+hoverIt.name,
+      SLOT_N[hoverIt.slot]+' · power '+hoverIt.power,
+      modText(hoverIt)||'No mods',
+      'Requires level '+(hoverIt.reqLevel||1)+
+        (hoverIt.reqAttr?' · '+hoverIt.reqAttrVal+' '+
+        {str:'Strength',dex:'Dexterity',int:'Intelligence'}[hoverIt.reqAttr]:''),
+      hoverEquipped?'Equipped — click to unequip':
+        cur?'Equipped: '+cur.name+' (power '+cur.power+') — click to swap':
+        'Slot empty — click to equip'];
+    panelBox(470,392,348,128);
+    lines.forEach(function(ln,i){
+      txt(ln,486,420+i*22,i===0?'900 16px Arial':'700 12px Arial',
+        i===0?RAR[hoverIt.rar].c:'#e7e5e4');});
+  }else
+    txt('Hover an item for its tooltip (mods, requirements, comparison).',
+      470,420,'italic 700 13px Arial','#a8a29e');
 }
 
 
@@ -2385,40 +2877,61 @@ function drawQuests(){
 }
 function drawChar(){
   ctx.fillStyle='rgba(7,6,10,.92)';ctx.fillRect(0,0,W,H);
-  panelBox(190,56,580,512);
+  panelBox(150,56,660,512);
   var cl=CLASSES[s.classIdx],st=P.stats;
-  txt('👤 CHARACTER',216,94,'900 27px Georgia,serif','#f5d78e');
+  txt('👤 CHARACTER',176,94,'900 27px Georgia,serif','#f5d78e');
   ctx.fillStyle='rgba(40,34,28,.95)';rr(CLOSE_BTN.x,CLOSE_BTN.y,72,36,10);
-  txt('Close U',908,38,'800 14px Arial','#fff','center');
-  ctx.beginPath();ctx.arc(268,158,38,0,6.29);ctx.fillStyle=cl.col;ctx.fill();
-  txt(cl.n[0],268,172,'900 36px Arial','#14100c','center');
-  txt(cl.n+' · '+cl.asc[s.ascIdx].n,322,146,'900 24px Arial','#fff');
-  txt(cl.attr+' · Level '+P.level+' · '+ACTS[actOf(s.zone)].n,322,172,
+  txt('Close C',908,38,'800 14px Arial','#fff','center');
+  ctx.beginPath();ctx.arc(224,154,36,0,6.29);ctx.fillStyle=cl.col;ctx.fill();
+  txt(cl.n[0],224,168,'900 34px Arial','#14100c','center');
+  txt(cl.n+' · '+cl.asc[s.ascIdx].n,276,142,'900 24px Arial','#fff');
+  txt(cl.attr+' · Level '+P.level+' · '+ACTS[actOf(s.zone)].n,276,168,
     '800 14px Arial',cl.col);
-  txt(cl.desc,322,194,'italic 700 13px Arial','#a8a29e');
+  txt(cl.desc,276,190,'italic 700 13px Arial','#a8a29e');
+  /* attributes */
+  [['💪 Strength',st.attr.str,'#f87171'],['🏹 Dexterity',st.attr.dex,'#4ade80'],
+   ['🧠 Intelligence',st.attr.int,'#60a5fa']].forEach(function(a,i){
+    var x=176+i*160;
+    ctx.fillStyle='rgba(24,20,18,.95)';rr(x,208,148,58,12);
+    ctx.strokeStyle=a[2];ctx.lineWidth=1.8;ctx.beginPath();
+    if(ctx.roundRect)ctx.roundRect(x,208,148,58,12);else ctx.rect(x,208,148,58);
+    ctx.stroke();
+    txt(a[0],x+74,232,'800 13px Arial','#d6d3d1','center');
+    txt(a[1]+'',x+74,258,'900 22px Arial',a[2],'center');
+  });
+  /* resistances */
+  txt('RESISTANCES (cap 75%)',176,294,'900 14px Arial','#f5d78e');
+  [['🔥 Fire',st.res.fire,'#fb923c'],['❄ Cold',st.res.cold,'#7dd3fc'],
+   ['⚡ Lightning',st.res.light,'#fde68a'],['☠ Chaos',st.res.chaos,'#c084fc']]
+  .forEach(function(r,i){
+    var x=176+i*160;
+    txt(r[0],x,320,'800 12px Arial','#d6d3d1');
+    txt(r[1]+'%',x+118,320,'900 14px Arial',r[1]<0?'#f87171':r[2],'right');
+    ctx.fillStyle='rgba(255,255,255,.14)';rr(x,328,118,9,4);
+    ctx.fillStyle=r[2];
+    rr(x,328,118*clamp((r[1]+60)/135,0,1),9,4);
+  });
   var rows=[
-    ['Life',Math.ceil(P.hp)+' / '+st.maxHp,'Mana',Math.ceil(P.mana)+' / '+st.maxMana],
-    ['Spirit',st.maxSpirit+' ('+reservedSpirit()+' reserved)','Armour',st.armor+''],
-    ['Damage','x'+st.dmgMul.toFixed(2)+' (+'+st.flatDmg+' flat)','Crit',Math.round(st.crit*100)+'%'],
-    ['Move speed','x'+st.speedMul.toFixed(2),'Gold',P.gold+''],
+    ['Life',Math.ceil(P.hp)+' / '+st.maxHp,'Energy shield',Math.ceil(P.es)+' / '+st.maxEs],
+    ['Mana',Math.ceil(P.mana)+' / '+st.maxMana,'Spirit',st.maxSpirit+' ('+reservedSpirit()+' reserved)'],
+    ['Armour',st.armor+'','Damage','x'+st.dmgMul.toFixed(2)+' (+'+st.flatDmg+' flat)'],
+    ['Crit',Math.round(st.crit*100)+'% x'+st.critMul.toFixed(2),'Move speed','x'+st.speedMul.toFixed(2)],
     ['Passive points',P.points+' unspent','Allocated',Object.keys(P.alloc).length+' / '+NODES.length+' nodes'],
-    ['Kills',s.kills+'','Deaths',s.deaths+''],
-    ['Quests done',Object.keys(s.questDone).length+' / 18','Atlas tier',s.campaignDone?('up to '+s.endgameTier):'locked'],
-    ['Flasks','Life x'+P.flaskLife+' · Mana x'+P.flaskMana,'Inventory',P.inventory.length+' items · '+Object.keys(P.equipped).length+' equipped']
+    ['Gold',P.gold+'','Kills / deaths',s.kills+' / '+s.deaths],
+    ['Quests done',Object.keys(s.questDone).length+' / 18','Atlas tier',s.campaignDone?('up to '+s.endgameTier):'locked']
   ];
   rows.forEach(function(r,i){
-    var y=238+i*36;
+    var y=368+i*26;
     ctx.fillStyle=i%2?'rgba(24,20,18,.9)':'rgba(34,28,24,.9)';
-    rr(216,y-22,528,32,8);
-    txt(r[0],230,y,'800 13px Arial','#a8a29e');
-    txt(r[1],420,y,'900 14px Arial','#fff','right');
-    txt(r[2],452,y,'800 13px Arial','#a8a29e');
-    txt(r[3],730,y,'900 14px Arial','#fff','right');
+    rr(176,y-18,608,23,7);
+    txt(r[0],190,y,'800 12px Arial','#a8a29e');
+    txt(r[1],468,y,'900 13px Arial','#fff','right');
+    txt(r[2],492,y,'800 12px Arial','#a8a29e');
+    txt(r[3],770,y,'900 13px Arial','#fff','right');
   });
-  txt('Skills: '+P.gems.map(function(g){return g.skill.n;}).join(' · '),
-    216,540,'800 13px Arial','#d6d3d1');
-  txt('Use the top tabs: Skills (G) · Inventory (I) · Passives (P) · Map (M) · Quests (J)',
-    216,562,'700 12px Arial','rgba(255,255,255,.65)');
+  txt('Skills: '+P.gems.map(function(g){
+      return g.skill.n+' Lv'+(g.level||1);}).join(' · '),
+    176,556,'800 12px Arial','#d6d3d1');
 }
 function drawDialogue(){
   var d=s.dialogue;if(!d)return;
@@ -2446,48 +2959,69 @@ function drawHUD(){
   if(s.phase==='class'){drawClassScreen();return;}
   if(s.phase==='asc'){drawAscScreen();return;}
   var st=P.stats,zone=ZONES[s.zone];
-  /* top-left status */
-  ctx.fillStyle='rgba(12,9,8,.8)';rr(14,48,392,86,14);
-  txt('⚔ '+zone.n+' · '+(s.egTier?('Atlas T'+s.egTier):(s.zone+1)+'/18'),28,76,'900 21px Arial','#f5d78e');
   var left=aliveEnemies().length;
-  txt(s.egTier?('Objective: slay the BOT Atlas Warden ('+left+' BOTs left)'):
-    '📜 '+STORY[s.zone].quest+': '+(s.questDone[s.zone]?'done ✓ — portal / M map':
-    isBossZone(s.zone)?'slay BOT '+BOSSES[actOf(s.zone)].n:
-    'clear '+left+' BOTs'),
-    28,100,'800 14px Arial','#e7e5e4');
-  txt(CLASSES[s.classIdx].n+' · '+CLASSES[s.classIdx].asc[s.ascIdx].n+
-    ' · Lv '+P.level+' · 🪙 '+P.gold+
-    (P.points>0?' · ★ '+P.points+' passive pts (P)':''),
-    28,122,'700 13px Arial',P.points>0?'#fde68a':'#a8a29e');
-  /* minimap */
-  var mm=132,mx0=W-mm-16,my0=52;
-  ctx.fillStyle='rgba(12,9,8,.8)';rr(mx0-8,my0-8,mm+16,mm+30,14);
+  drawBuffs();
+  /* corner minimap, top-right */
+  var mm=116,mx0=W-mm-16,my0=52;
+  ctx.fillStyle='rgba(12,9,8,.82)';rr(mx0-8,my0-8,mm+16,mm+34,14);
+  ctx.strokeStyle='rgba(245,215,142,.45)';ctx.lineWidth=1.6;ctx.beginPath();
+  if(ctx.roundRect)ctx.roundRect(mx0-8,my0-8,mm+16,mm+34,14);
+  else ctx.rect(mx0-8,my0-8,mm+16,mm+34);
+  ctx.stroke();
   ctx.fillStyle='rgba(255,255,255,.07)';rr(mx0,my0,mm,mm,8);
   function mdot(x,z,c,r){ctx.fillStyle=c;ctx.beginPath();
     ctx.arc(mx0+(x+BOUND.x)/(BOUND.x*2)*mm,my0+(z+BOUND.z)/(BOUND.z*2)*mm,
       r,0,6.29);ctx.fill();}
+  props.forEach(function(pr){mdot(pr.x,pr.z,'rgba(214,211,209,.28)',1.6);});
   mdot(portal.x,portal.z,portal.open?'#38bdf8':'#64748b',4);
   if(!s.egTier)mdot(s.npc.x,s.npc.z,'#f5d78e',4);
-  loot.forEach(function(l){if(l.kind==='item'&&l.item.rar>=2)
-    mdot(l.x,l.z,RAR[l.item.rar].c,3);});
+  loot.forEach(function(l){mdot(l.x,l.z,
+    l.kind==='item'?RAR[l.item.rar].c:'#facc15',2.6);});
   enemies.forEach(function(e){if(!e.dead)
     mdot(e.x,e.z,e.boss?'#fb923c':'#ef4444',e.boss?5:2.6);});
   mdot(P.x,P.z,'#fff',4);
-  txt('MAP (M) · you=white · gold=NPC',mx0+mm/2,my0+mm+17,'800 11px Arial','#d6d3d1','center');
-  /* boss bar */
+  txt('▲N',mx0+mm-4,my0+14,'900 11px Arial','#fff','right');
+  txt('Tab overlay map',mx0+mm/2,my0+mm+18,'800 11px Arial','#d6d3d1','center');
+  /* quest tracker, right side under the minimap */
+  var qx=W-252,qy=my0+mm+34;
+  ctx.fillStyle='rgba(12,9,8,.78)';rr(qx,qy,236,86,12);
+  ctx.strokeStyle='rgba(245,215,142,.35)';ctx.lineWidth=1.4;ctx.beginPath();
+  if(ctx.roundRect)ctx.roundRect(qx,qy,236,86,12);else ctx.rect(qx,qy,236,86);
+  ctx.stroke();
+  txt('📜 '+(s.egTier?('Atlas Tier '+s.egTier):STORY[s.zone].quest),
+    qx+12,qy+24,'900 14px Arial','#f5d78e');
+  txt(s.egTier?('Slay the BOT Atlas Warden · '+left+' BOTs left'):
+    s.questDone[s.zone]?'Done ✓ — portal north / M map':
+    isBossZone(s.zone)?'Slay BOT '+BOSSES[actOf(s.zone)].n:
+    'Clear '+left+' BOTs in '+zone.n,
+    qx+12,qy+46,'800 12px Arial','#e7e5e4');
+  txt(CLASSES[s.classIdx].n+' · Lv '+P.level+' · 🪙 '+P.gold+
+    (P.points>0?' · ★ '+P.points+' pts (P)':''),
+    qx+12,qy+66,'700 12px Arial',P.points>0?'#fde68a':'#a8a29e');
+  if(s.uncut.length)txt('✦ '+s.uncut.length+' uncut gem(s) — G to engrave',
+    qx+12,qy+82,'800 11px Arial','#e879f9');
+  /* boss bar top-center + stun/stagger meter under it */
   var boss=bossRef();
   if(boss&&!boss.dead){
-    ctx.fillStyle='rgba(12,9,8,.85)';rr(420,48,372,56,14);
-    txt('👑 '+boss.name+' — phase '+boss.phase,606,73,
-      '900 17px Arial','#fecaca','center');
-    ctx.fillStyle='rgba(255,255,255,.16)';rr(436,81,340,14,7);
+    ctx.fillStyle='rgba(12,9,8,.86)';rr(280,52,400,66,14);
+    ctx.strokeStyle='rgba(220,38,38,.6)';ctx.lineWidth=1.6;ctx.beginPath();
+    if(ctx.roundRect)ctx.roundRect(280,52,400,66,14);else ctx.rect(280,52,400,66);
+    ctx.stroke();
+    txt('👑 '+boss.name+' — phase '+boss.phase+
+      (boss.stunT>0?' · 💫 STAGGERED':''),480,76,
+      '900 16px Arial',boss.stunT>0?'#fde68a':'#fecaca','center');
+    ctx.fillStyle='rgba(255,255,255,.16)';rr(296,84,368,13,6);
     ctx.fillStyle='#dc2626';
-    rr(436,81,340*clamp(boss.hp/boss.maxHp,0,1),14,7);
+    rr(296,84,368*clamp(boss.hp/boss.maxHp,0,1),13,6);
     [0.66,0.33].forEach(function(f){
-      ctx.fillStyle='#f5d78e';
-      ctx.fillRect(436+340*f,79,3,18);});
+      ctx.fillStyle='#f5d78e';ctx.fillRect(296+368*f,82,3,17);});
+    ctx.fillStyle='rgba(255,255,255,.14)';rr(296,101,368,8,4);
+    ctx.fillStyle=boss.stunT>0?'#fff':'#facc15';
+    rr(296,101,368*clamp(boss.stunT>0?boss.stunT/2.5:boss.stun/100,0,1),8,4);
+    txt(boss.stunT>0?'STAGGERED':'stun',660,108,
+      '700 9px Arial','rgba(255,255,255,.8)','right');
   }
-  /* enemy name labels + loot labels (projected) */
+  /* enemy name labels */
   ctx.textAlign='center';
   enemies.forEach(function(e){
     if(e.dead||dist(e.x,e.z,P.x,P.z)>30)return;
@@ -2498,10 +3032,15 @@ function drawHUD(){
     var tw=ctx.measureText(e.name).width+14;
     ctx.fillStyle='rgba(12,9,8,.62)';rr(p.x-tw/2,p.y-13,tw,17,8);
     ctx.fillStyle=e.boss?'#fecaca':'#fca5a5';
-    ctx.fillText(e.name,p.x,p.y);
+    ctx.fillText(e.name+(e.stunT>0?' 💫':''),p.x,p.y);
     ctx.fillStyle='rgba(255,255,255,.25)';ctx.fillRect(p.x-23,p.y+6,46,5);
     ctx.fillStyle='#ef4444';
     ctx.fillRect(p.x-23,p.y+6,46*clamp(e.hp/e.maxHp,0,1),5);
+    if(e.stun>2||e.stunT>0){
+      ctx.fillStyle='rgba(255,255,255,.25)';ctx.fillRect(p.x-23,p.y+12,46,4);
+      ctx.fillStyle='#facc15';
+      ctx.fillRect(p.x-23,p.y+12,
+        46*clamp(e.stunT>0?1:e.stun/100,0,1),4);}
   });
   if(!s.egTier){var np=project(s.npc.x,groundY(s.npc.x,s.npc.z)+3.1,s.npc.z);
     if(np&&np.x>-70&&np.x<W+70&&np.y>40&&np.y<H){
@@ -2510,39 +3049,58 @@ function drawHUD(){
       var nw=ctx.measureText(nl).width+16;
       ctx.fillStyle='rgba(40,28,8,.82)';rr(np.x-nw/2,np.y-13,nw,19,8);
       ctx.fillStyle='#f5d78e';ctx.fillText(nl,np.x,np.y+1);}}
-  loot.forEach(function(l){
-    if(l.kind!=='item'||l.item.rar<1)return;
-    var p=project(l.x,groundY(l.x,l.z)+2.2,l.z);if(!p)return;
-    ctx.font='900 12px Arial';
-    var label=RAR[l.item.rar].n+' '+l.item.name;
-    var tw=ctx.measureText(label).width+16;
-    ctx.fillStyle='rgba(12,9,8,.72)';rr(p.x-tw/2,p.y-13,tw,19,8);
-    ctx.fillStyle=RAR[l.item.rar].c;ctx.fillText(label,p.x,p.y+1);
+  /* loot labels on the ground: rarity colours, Alt highlights, Z toggles */
+  var altHeld=!!keys.alt;
+  if(s.lootLabels||altHeld)loot.forEach(function(l){
+    var label,col;
+    if(l.kind==='gold'){label='🪙 '+l.amt+' Gold';col='#facc15';}
+    else if(l.kind==='uncut'){label='✦ Uncut '+l.gemKind+' gem Lv'+l.gemLevel;
+      col='#e879f9';}
+    else if(l.kind==='orb'){label='🔮 Socket Orb';col='#f5d78e';}
+    else if(l.kind==='gem'){label='◆ '+supportById(l.sid).n+' support';
+      col='#38bdf8';}
+    else{label=RAR[l.item.rar].n+' '+l.item.name;col=RAR[l.item.rar].c;}
+    var p=project(l.x,groundY(l.x,l.z)+1.9,l.z);if(!p)return;
+    if(p.x<-90||p.x>W+90||p.y<0||p.y>H)return;
+    ctx.font=(altHeld?'900 14px':'900 12px')+' Arial';
+    var tw=ctx.measureText(label).width+18;
+    ctx.fillStyle=altHeld?'rgba(20,14,6,.92)':'rgba(12,9,8,.72)';
+    rr(p.x-tw/2,p.y-14,tw,altHeld?23:20,7);
+    if(altHeld){ctx.strokeStyle=col;ctx.lineWidth=2;ctx.beginPath();
+      if(ctx.roundRect)ctx.roundRect(p.x-tw/2,p.y-14,tw,23,7);
+      else ctx.rect(p.x-tw/2,p.y-14,tw,23);ctx.stroke();
+      ctx.strokeStyle=col;ctx.beginPath();
+      ctx.moveTo(p.x,p.y+9);ctx.lineTo(p.x,p.y+26);ctx.stroke();}
+    ctx.fillStyle=col;ctx.fillText(label,p.x,p.y+1);
+  });
+  /* unblockable warning markers */
+  telegraphs.forEach(function(tg){
+    if(!tg.unblockable)return;
+    var p=project(tg.x,groundY(tg.x,tg.z)+2.6,tg.z);if(!p)return;
+    ctx.font='900 22px Arial';
+    ctx.fillStyle=Math.sin(s.t*18)>0?'#ff2222':'#fff';
+    ctx.fillText('⚠',p.x,p.y);
   });
   dmgNums.forEach(function(d){
     var p=project(d.x,groundY(d.x,d.z)+d.y,d.z);if(!p)return;
     ctx.font='900 17px Arial';ctx.fillStyle=d.col;
     ctx.fillText(d.txt,p.x,p.y);});
   ctx.textAlign='left';
-  /* orbs: life left, mana right, spirit small above mana */
-  orb(74,H-78,62,P.hp/st.maxHp,P.hp<st.maxHp*0.3?'#ef4444':'#b91c1c',
-    Math.ceil(P.hp)+'','/ '+st.maxHp+' LIFE');
-  orb(W-74,H-78,62,P.mana/st.maxMana,'#1d4ed8',
-    Math.ceil(P.mana)+'','/ '+st.maxMana+' MANA');
-  var freeSpirit=st.maxSpirit-reservedSpirit();
-  orb(W-168,H-52,34,freeSpirit/Math.max(1,st.maxSpirit),'#7c3aed',
-    freeSpirit+'','SPIRIT free');
-  if(reservedSpirit()>0)
-    txt(reservedSpirit()+' reserved',W-168,H-8,'700 11px Arial',
-      '#c084fc','center');
-  drawSkillBar();
-  /* XP bar */
-  ctx.fillStyle='rgba(255,255,255,.14)';rr(300,H-16,360,9,4);
-  ctx.fillStyle='#a78bfa';rr(300,H-16,360*clamp(P.xp/P.xpNext,0,1),9,4);
-  txt('Lv '+P.level,W/2,H-20,'800 11px Arial','#e7e5e4','center');
-  txt('WASD move · mouse aim · click attack · Space roll · Q/E/R/F skills · '+
-    '1/2 flasks · Z/X/C auras · M map · T talk · top tabs for Skills/Inventory/etc',
-    W/2,H-104,'700 12px Arial','rgba(255,255,255,.62)','center');
+  drawLifeOrb();drawManaOrb();drawSkillBar();
+  /* segmented XP bar along the bottom */
+  var xpX=140,xpW=W-280,seg=10;
+  for(var xi=0;xi<seg;xi++){
+    var sx=xpX+xi*(xpW/seg);
+    ctx.fillStyle='rgba(255,255,255,.13)';
+    rr(sx+1,H-14,xpW/seg-2,8,3);
+    var fill=clamp(P.xp/P.xpNext*seg-xi,0,1);
+    if(fill>0){ctx.fillStyle='#a78bfa';
+      rr(sx+1,H-14,(xpW/seg-2)*fill,8,3);}
+  }
+  txt('Lv '+P.level+' · '+Math.floor(P.xp)+'/'+P.xpNext+' XP',
+    W/2,H-20,'800 11px Arial','#e7e5e4','center');
+  txt('WASD move · LMB/RMB attack · Space roll/sprint · Q/E/R/F · 1/2 flasks · Tab map · Esc pause',
+    W/2,H-104,'700 11px Arial','rgba(255,255,255,.6)','center');
   if(P.castT>0)txt('Casting… Space rolls to cancel',W/2,H-124,
     '800 14px Arial','#fde68a','center');
   if(s.msgT>0&&s.msg){
@@ -2554,13 +3112,15 @@ function drawHUD(){
     txt(s.msg,W/2,168,'900 '+mfs+'px Arial','#fff','center');
   }
   if(P.hurt>0){ctx.fillStyle='rgba(220,38,38,.16)';ctx.fillRect(0,0,W,H);}
+  if(s.overlayMap&&!s.panel)drawOverlayMap();
   if(s.panel==='tree')drawTree();
   else if(s.panel==='gems')drawGems();
   else if(s.panel==='inv')drawInv();
   else if(s.panel==='map')drawMap();
   else if(s.panel==='quests')drawQuests();
   else if(s.panel==='char')drawChar();
-  /* quality pass: vignette, fog tint, drifting motes (cheap, no allocs) */
+  else if(s.panel==='engrave')drawEngrave();
+  else if(s.panel==='pause')drawPause();
   if(!s.panel){
     var vg=ctx.createRadialGradient(W/2,H/2,H*0.42,W/2,H/2,H*0.95);
     vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.42)');
@@ -2624,6 +3184,16 @@ return {
       unlocked:Object.keys(s.unlocked).length,
       campaignDone:s.campaignDone,endgameTier:s.endgameTier,egTier:s.egTier,
       dialogue:!!s.dialogue,deaths:s.deaths,
+      es:Math.ceil(P.es),maxEs:P.stats?P.stats.maxEs:0,
+      attr:P.stats?P.stats.attr:null,res:P.stats?P.stats.res:null,
+      overlayMap:s.overlayMap,lootLabels:s.lootLabels,sprint:P.sprint,
+      uncut:s.uncut.length,orbs:P.orbs,
+      sockets:P.gems.map(function(g){return g.maxSockets;}),
+      gemLevels:P.gems.map(function(g){return g.level||1;}),
+      bossStun:boss?Math.round(boss.stun):null,
+      bossStaggered:boss?boss.stunT>0:false,
+      charms:P.charms.map(function(c){return c.charges;}),
+      treeSearch:s.treeSearch,
       tabs:TABS.map(function(t){return t[0];}),
       playerX:Math.round(P.x*10)/10,playerZ:Math.round(P.z*10)/10,
       playerGroundY:Math.round(groundY(P.x,P.z)*100)/100,props:props.length,
@@ -2657,7 +3227,18 @@ return {
     zones:function(){return ZONES;},
     groundY:groundY,genZone:genZone,
     props:function(){return props;},
-    enemiesRaw:function(){return enemies;}
+    enemiesRaw:function(){return enemies;},
+    giveUncut:function(kind,level){
+      s.uncut.push({gemKind:kind||'skill',gemLevel:level||1});},
+    openEngrave:openEngrave,engravePick:engravePick,
+    engrave:function(){return s.engrave;},
+    useSocketOrb:useSocketOrb,giveOrb:function(){P.orbs++;},
+    heavyAttack:heavyAttack,
+    lootRaw:function(){return loot;},
+    dropLootFor:function(){var e=aliveEnemies()[0];
+      if(e)dropLoot(e);},
+    setTreeSearch:function(q){s.treeSearch=q;},
+    hurtKind:function(d,kind){P.iframes=0;hurtPlayer(d,'test',kind);}
   }
 };
 }};
