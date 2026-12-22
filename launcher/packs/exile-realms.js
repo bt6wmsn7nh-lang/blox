@@ -1,14 +1,15 @@
-/* Lumiblox 3D game pack exile-realms v2.0.0 - original code/art (c) Jeffery.
+/* Lumiblox 3D game pack exile-realms v3.0.0 - original code/art (c) Jeffery.
    Exile Realms: original dark action-RPG. Six classes with ascendancies,
    a 160+ node passive tree, skill gems with socketed supports, spirit
    auras, dodge roll, reactive flasks, rarity loot + inventory, three
    zones and a telegraphed multi-phase boss vs labelled BOTs.
-   v2.0.0 CAMPAIGN: 3 acts / 9 connected zones, story quests + NPC
-   dialogue + cutscene cards, M world map with waypoints/fast travel,
-   top tab bar (Map/Quests/Skills/Inventory/Passives/Character),
-   act bosses, death respawn at waypoint, endgame Atlas tiers.
+   v3.0.0 CAMPAIGN: 6 acts / 18 connected zones in the PoE2 shape —
+   wreck-beach opening, a town camp per act, interconnected biome
+   zones (mud, forest, desert, jungle ruins, islands, fallen city,
+   nightmare), NPC story arcs, gated boss arenas, M world map with
+   waypoints/fast travel, top tab bar, death respawn, Atlas tiers.
    No third-party assets, names or code. */
-window.__LB_PACK__={id:'exile-realms',version:'2.0.0',start:function(api){
+window.__LB_PACK__={id:'exile-realms',version:'3.0.0',start:function(api){
 'use strict';
 api=api||{};
 var cv=api.canvas||{width:960,height:600,getContext:function(){return null}};
@@ -264,12 +265,18 @@ ZONES.push(
         {n:'Ember Oracle',kind:'ranged',hp:200,dmg:48,sp:3.7,col:'#fb923c',xp:110},
         {n:'Sovereign Guard',kind:'brute',hp:730,dmg:70,sp:3.0,col:'#7c2d12',xp:150}]}
 );
-var ACTS=[{n:'Act I — The Burning Shore',zones:[0,1,2]},
-          {n:'Act II — The Drowned Song',zones:[3,4,5]},
-          {n:'Act III — The Ember Throne',zones:[6,7,8]}];
+var ACTS=[{n:'Act I — The Burning Shore',town:'Wrecklight Camp',zones:[0,1,2]},
+          {n:'Act II — The Drowned Song',town:'Ilse\'s Landing',zones:[3,4,5]},
+          {n:'Act III — The Ember Throne',town:'Ashwalker Rest',zones:[6,7,8]},
+          {n:'Act IV — The Shattered Isles',town:'Gullrock Harbour',zones:[9,10,11]},
+          {n:'Act V — The Ashen Capital',town:'Gatehouse Refuge',zones:[12,13,14]},
+          {n:'Act VI — The Hollow Crown',town:'The Last Lantern',zones:[15,16,17]}];
 var BOSSES=[{n:'Vaelith, Ashen Warden',col:'#991b1b'},
             {n:'Sister Vane, Miremother',col:'#6d28d9'},
-            {n:'Kaelith, Ember Sovereign',col:'#c2410c'}];
+            {n:'Kaelith, Ember Sovereign',col:'#c2410c'},
+            {n:'Maevra, Tide Matriarch',col:'#0e7490'},
+            {n:'Aurelion, the Gilded Saint',col:'#d97706'},
+            {n:'The Hollow Sovereign',col:'#db2777'}];
 function actOf(z){return Math.floor(z/3)}
 function isBossZone(z){return z%3===2}
 /* story: one quest + NPC per zone, original writing */
@@ -308,9 +315,111 @@ var STORY=[
          'Quest: clear the Shattered Causeway.']},
  {npc:'The Last Lantern',quest:'Throne of Embers',reward:600,
   intro:['A lantern with no hand to hold it: "Kaelith burned the world to keep it warm."',
-         'Lantern: "End the story, exile. Then the Atlas beyond it is yours to write."',
-         'Quest: slay BOT Kaelith, Ember Sovereign — finish the campaign!']}
+         'Lantern: "Kaelith is a door, not the house. Beyond him: isles, a capital, and the Crown that dreams."',
+         'Quest: slay BOT Kaelith, Ember Sovereign. The sea-road beyond opens after.']}
 ];
+
+/* Acts IV-VI zones (campaign v3): islands, fallen city, nightmare */
+ZONES.push(
+ {n:'Gullrock Shore',sub:'Salt, wreckage and a harbour that still breathes',ground:['#4a4034','#54483a','#3f362c','#5d5040'],
+  accent:'#7a6a4a',prop:'palm',sky:'#0a1418',detail:'#8a7a52',wet:'#155e75',count:28,biome:'island',
+  foes:[{n:'Tidebound Husk',kind:'melee',hp:300,dmg:48,sp:4.4,col:'#2e7d8f',xp:118},
+        {n:'Gullrock Skirmisher',kind:'melee',hp:255,dmg:54,sp:5.8,col:'#a16207',xp:126},
+        {n:'Stormcaller Acolyte',kind:'ranged',hp:225,dmg:54,sp:3.8,col:'#38bdf8',xp:132},
+        {n:'Anchor Brute',kind:'brute',hp:820,dmg:78,sp:3.0,col:'#164e63',xp:170}]},
+ {n:'Sunken Bell Reef',sub:'A drowned temple tolls under the tide',ground:['#22343a','#273c42','#1c2c32','#2e454c'],
+  accent:'#3d6a72',prop:'statue',sky:'#060f14',detail:'#4d8a8f',wet:'#0e4a5e',count:30,biome:'reef',
+  foes:[{n:'Reef Wraith',kind:'melee',hp:345,dmg:54,sp:4.5,col:'#3d8a9f',xp:138},
+        {n:'Bell Diver',kind:'melee',hp:300,dmg:60,sp:5.9,col:'#0e7490',xp:146},
+        {n:'Choir of Foam',kind:'ranged',hp:265,dmg:60,sp:3.9,col:'#7dd3fc',xp:152},
+        {n:'Coral Colossus',kind:'brute',hp:940,dmg:86,sp:3.0,col:'#155e63',xp:192}]},
+ {n:'Heartroot Sanctum',sub:'Maevra, Tide Matriarch, guards the root of the isles',ground:['#1e2e1c','#233622','#192818','#2a4026'],
+  accent:'#3f662e',prop:'tree',sky:'#060f06',detail:'#5a8a3a',wet:'#14532d',count:18,biome:'jungle',
+  foes:[{n:'Rootbound Husk',kind:'melee',hp:390,dmg:60,sp:4.6,col:'#4a7d2f',xp:158},
+        {n:'Thorn Oracle',kind:'ranged',hp:300,dmg:66,sp:4.0,col:'#a3e635',xp:166},
+        {n:'Sanctum Guardian',kind:'brute',hp:1060,dmg:94,sp:3.1,col:'#2d4a1e',xp:214}]},
+ {n:'Ashen Capital Gates',sub:'Streets of a city that crowned its own fire',ground:['#33302c','#3a3632','#2b2825','#423d38'],
+  accent:'#5e5648',prop:'lamp',sky:'#100e0c',detail:'#7a6e58',wet:'#44403c',count:32,biome:'city',
+  foes:[{n:'Gate Militia Husk',kind:'melee',hp:440,dmg:66,sp:4.7,col:'#78716c',xp:178},
+        {n:'Rooftop Crossbowman',kind:'ranged',hp:340,dmg:72,sp:4.0,col:'#d97706',xp:186},
+        {n:'Plaza Duelist',kind:'melee',hp:385,dmg:74,sp:6.0,col:'#a8a29e',xp:192},
+        {n:'Siege Brute',kind:'brute',hp:1180,dmg:102,sp:3.1,col:'#44403c',xp:236}]},
+ {n:'Gilded Catacombs',sub:'Gold leaf over ten thousand quiet names',ground:['#2e2a22','#352f26','#27231d','#3d372c'],
+  accent:'#6a5a34',prop:'grave',sky:'#0c0a06',detail:'#a3863f',wet:'#57534e',count:34,biome:'crypt',
+  foes:[{n:'Catacomb Husk',kind:'melee',hp:495,dmg:72,sp:4.8,col:'#8a7a4a',xp:198},
+        {n:'Gilded Archer',kind:'ranged',hp:385,dmg:78,sp:4.1,col:'#facc15',xp:206},
+        {n:'Tomb Knight',kind:'brute',hp:1320,dmg:110,sp:3.2,col:'#57534e',xp:258}]},
+ {n:'Solar Basilica',sub:'Aurelion, the Gilded Saint, will not set',ground:['#3a2f22','#423627','#33291e','#4c3f2e'],
+  accent:'#8a6a34',prop:'pillar',sky:'#140f06',detail:'#c49a3f',wet:'#f59e0b',count:20,biome:'basilica',
+  foes:[{n:'Basilica Penitent',kind:'melee',hp:550,dmg:78,sp:4.9,col:'#d97706',xp:218},
+        {n:'Sun Oracle',kind:'ranged',hp:430,dmg:84,sp:4.2,col:'#fde68a',xp:226},
+        {n:'Gilded Paladin',kind:'brute',hp:1460,dmg:118,sp:3.2,col:'#92400e',xp:282}]},
+ {n:'Dreaming Expanse',sub:'The ground remembers being a sky',ground:['#241e33','#2a233d','#1f1a2e','#322a47'],
+  accent:'#4a3a6e',prop:'crystal',sky:'#080614',detail:'#7c5aa8',wet:'#5b21b6',count:36,biome:'dream',
+  foes:[{n:'Dream Husk',kind:'melee',hp:615,dmg:84,sp:5.0,col:'#7c5aa8',xp:238},
+        {n:'Nightmare Stalker',kind:'melee',hp:540,dmg:92,sp:6.2,col:'#a78bfa',xp:248},
+        {n:'Void Seer',kind:'ranged',hp:480,dmg:92,sp:4.3,col:'#c084fc',xp:254},
+        {n:'Somnolent Colossus',kind:'brute',hp:1620,dmg:126,sp:3.2,col:'#3b2a5e',xp:310}]},
+ {n:'Mirror of Sorrows',sub:'Every reflection is a road you did not take',ground:['#1e2633','#232e3d','#1a212e','#2a3647'],
+  accent:'#3a4a66',prop:'crystal',sky:'#05080f',detail:'#5a7aa8',wet:'#2563eb',count:38,biome:'mirror',
+  foes:[{n:'Mirror Husk',kind:'melee',hp:685,dmg:92,sp:5.1,col:'#5a7aa8',xp:262},
+        {n:'Sorrow Duelist',kind:'melee',hp:605,dmg:100,sp:6.3,col:'#93c5fd',xp:272},
+        {n:'Glass Oracle',kind:'ranged',hp:535,dmg:100,sp:4.4,col:'#bae6fd',xp:280},
+        {n:'Shard Colossus',kind:'brute',hp:1800,dmg:136,sp:3.3,col:'#1e3a5f',xp:340}]},
+ {n:'Nexus of the Hollow Crown',sub:'The Hollow Sovereign ends every story but yours',ground:['#2b1a26','#33202e','#241620','#3d2636'],
+  accent:'#5e2a4a',prop:'crystal',sky:'#0f050c',detail:'#a83a7c',wet:'#db2777',count:22,biome:'nexus',
+  foes:[{n:'Crown Husk',kind:'melee',hp:765,dmg:100,sp:5.2,col:'#a83a7c',xp:292},
+        {n:'Hollow Oracle',kind:'ranged',hp:600,dmg:108,sp:4.5,col:'#f472b6',xp:300},
+        {n:'Crown Guard',kind:'brute',hp:2000,dmg:146,sp:3.3,col:'#500f33',xp:372}]}
+);
+/* biome + prop palette per zone (terrain/world identity) */
+var ZONE_BIOMES=['beach','mud','ruins','coast','forest','hollow','desert','causeway','citadel'];
+var ZONE_PROPS=[['wreck','rock','crate','bones'],['tree','rock','bones'],['pillar','statue','grave'],
+ ['rock','wreck','statue'],['tree','grave','rock'],['tree','crystal','bones'],
+ ['cactus','bones','rock'],['pillar','statue','arch'],['pillar','statue','lamp'],
+ ['palm','wreck','crate'],['statue','arch','rock'],['tree','statue','grave'],
+ ['lamp','crate','cart'],['grave','pillar','statue'],['pillar','statue','lamp'],
+ ['crystal','arch','rock'],['crystal','statue','arch'],['crystal','pillar','statue']];
+ZONES.forEach(function(z,i){if(!z.biome)z.biome=ZONE_BIOMES[i];z.props=ZONE_PROPS[i];});
+
+STORY.push(
+ {npc:'Captain Ilse',quest:'Harbour of Gullrock',reward:320,
+  intro:['Captain Ilse: "Act IV. We made the isles, exile — Gullrock Harbour still flies a flag."',
+         'Ilse: "The tidebound dead hold the shore road. Clear it and the harbour breathes again."',
+         'Quest: clear Gullrock Shore.']},
+ {npc:'Bellkeeper Senn',quest:'The Sunken Bell',reward:380,
+  intro:['Senn: "Hear it? The temple bell tolls with no hand on the rope."',
+         'Senn: "Silence the reef packs and I will tell you what Maevra took from us."',
+         'Quest: clear the Sunken Bell Reef.']},
+ {npc:'Wren of the Gloam',quest:'Heartroot',reward:700,
+  intro:['Wren: "Maevra was a healer once. The root grew through her and kept the shape."',
+         'Wren: "Cut her free, exile. The capital road opens beyond the sanctum."',
+         'Quest: slay BOT Maevra, Tide Matriarch.']},
+ {npc:'Mara the Ferryman',quest:'Gates of the Capital',reward:460,
+  intro:['Mara: "Act V. I ferried refugees out of this city once. Now I ferry you in."',
+         'Mara: "The Gatehouse Refuge holds if the streets clear. Make them clear."',
+         'Quest: clear the Ashen Capital Gates.']},
+ {npc:'Ser Corvane',quest:'Names in Gold',reward:540,
+  intro:['Ser Corvane: "My oath brought me here. The catacombs hold the names of my order."',
+         'Corvane: "Walk them with a blade out, exile. Gold leaf hides rot well."',
+         'Quest: clear the Gilded Catacombs.']},
+ {npc:'The Last Lantern',quest:'The Saint Who Would Not Set',reward:950,
+  intro:['Lantern: "Aurelion prayed for an endless day. Something answered with fire."',
+         'Lantern: "Let the sun set on the basilica, and the dream-road opens."',
+         'Quest: slay BOT Aurelion, the Gilded Saint.']},
+ {npc:'Wren of the Gloam',quest:'Where the Ground Dreams',reward:640,
+  intro:['Wren: "Act VI. I cannot follow you here — my shadow already left."',
+         'Wren: "Cross the Dreaming Expanse. If you meet yourself, do not shake hands."',
+         'Quest: clear the Dreaming Expanse.']},
+ {npc:'Captain Ilse',quest:'Mirror of Sorrows',reward:760,
+  intro:['Ilse, from the mirror: "Every road I did not sail is drowning in there."',
+         'Ilse: "Break the mirror packs, exile. One road home is enough."',
+         'Quest: clear the Mirror of Sorrows.']},
+ {npc:'The Last Lantern',quest:'The Hollow Crown',reward:1500,
+  intro:['Lantern: "The Hollow Sovereign wears every exile who almost made it."',
+         'Lantern: "End the story, exile. Then the Atlas beyond it is yours to write."',
+         'Quest: slay BOT The Hollow Sovereign — finish the campaign!']}
+);
 var ENDGAME_MODS=['BOTs +30% speed','BOTs ignite on hit','Extra loot rarity','BOTs +25% damage','Flasks refill slower','Bonus gold +100%'];
 
 var RAR=[{n:'Normal',c:'#e7e5e4'},{n:'Magic',c:'#60a5fa'},
@@ -417,8 +526,17 @@ function vnoise(x,z){
   return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v;
 }
 function groundY(x,z){
-  var h=(vnoise(x*0.05,z*0.05)-0.5)*0.95+
-        (vnoise(x*0.14+9,z*0.14-4)-0.5)*0.30;
+  var biome=ZONES[s.zone].biome||'';
+  var amp=(biome==='city'||biome==='basilica'||biome==='crypt')?0.35:
+    (biome==='desert'||biome==='dream'||biome==='nexus')?1.35:
+    (biome==='beach'||biome==='island'||biome==='coast')?0.7:1;
+  var h=((vnoise(x*0.05,z*0.05)-0.5)*0.95+
+        (vnoise(x*0.14+9,z*0.14-4)-0.5)*0.30)*amp;
+  if(biome==='desert')h+=Math.sin(x*0.32+z*0.11)*0.22; /* dunes */
+  if(biome==='beach'||biome==='island'||biome==='coast')
+    h+=(z-18)*0.012; /* shore falls away south */
+  if(biome==='dream'||biome==='nexus'||biome==='mirror')
+    h+=Math.max(0,vnoise(x*0.09-4,z*0.09+6)-0.72)*1.6; /* dream swells */
   var path=clamp((Math.abs(x)-3.2)/5,0,1);
   h*=0.10+0.90*path*path;
   var flat=Math.min(dist(x,z,0,22),dist(x,z,0,-24));
@@ -536,8 +654,8 @@ function spawnEnemy(def,x,z,boss){
   var bossName=s.egTier?('Atlas Warden · Tier '+s.egTier):BOSSES[act].n;
   var e={name:'BOT '+(boss?bossName:def.n),kind:boss?'boss':def.kind,
     x:x,z:z,boss:!!boss,
-    maxHp:boss?Math.round(2600*(1+act*0.85+(s.egTier||0)*0.6)):Math.round(def.hp*scale),
-    dmg:boss?Math.round(26*(1+act*0.45+(s.egTier||0)*0.3)):Math.round(def.dmg*(1+(s.egTier||0)*0.18)),
+    maxHp:boss?Math.round(2600*(1+act*0.62+(s.egTier||0)*0.6)):Math.round(def.hp*scale),
+    dmg:boss?Math.round(26*(1+act*0.34+(s.egTier||0)*0.3)):Math.round(def.dmg*(1+(s.egTier||0)*0.18)),
     speed:boss?3.1:def.sp,col:boss?(s.egTier?'#0e7490':BOSSES[act].col):def.col,
     xp:boss?300:def.xp,face:Math.PI,atkCd:ri(0,10)/10,windup:0,windKind:null,
     hurt:0,slowT:0,slowAmt:0,burnT:0,burnDps:0,wob:rnd()*6.28,dead:false,
@@ -562,7 +680,25 @@ function genZone(z,egTier){
     for(var q=0;q<props.length;q++)
       if(dist(px,pz,props[q].x,props[q].z)<pr2+props[q].r+1.6){clash=true;break;}
     if(clash)continue;
-    props.push({x:px,z:pz,r:zone.prop==='tree'?0.62:(zone.prop==='pillar'?0.88:pr2),kind:zone.prop,seed:i*1.7,vr:pr2});
+    var pk=zone.props?zone.props[i%zone.props.length]:zone.prop;
+    props.push({x:px,z:pz,r:(pk==='tree'||pk==='palm')?0.62:(pk==='pillar'||pk==='statue'||pk==='arch')?0.88:(pk==='wreck'||pk==='cart')?1.35:pr2,kind:pk,seed:i*1.7,vr:pr2});
+  }
+  /* town camp at the waypoint on each act's first zone (PoE2 hub) */
+  if(z%3===0&&!s.egTier){
+    props.push({x:-8,z:17.5,r:1.25,kind:'tent',seed:11,vr:1.4});
+    props.push({x:8.5,z:18,r:1.25,kind:'tent',seed:12,vr:1.4});
+    props.push({x:-6.5,z:13.5,r:0.8,kind:'crate',seed:13,vr:1});
+    props.push({x:7,z:14,r:0.8,kind:'crate',seed:14,vr:1});
+    props.push({x:-10.5,z:20,r:0.9,kind:'cart',seed:15,vr:1.2});
+    props.push({x:10.5,z:20.5,r:0.35,kind:'lamp',seed:16,vr:1});
+    props.push({x:-4.5,z:24,r:0.35,kind:'torch',seed:17});
+    props.push({x:5,z:25,r:0.35,kind:'torch',seed:18});
+  }
+  /* boss arena ring: statues/pillars frame the gated arena */
+  if(isBossZone(z)||s.egTier){
+    for(var ba=0;ba<8;ba++){var bang=ba/8*Math.PI*2;
+      props.push({x:Math.sin(bang)*11,z:-18+Math.cos(bang)*9,r:0.88,
+        kind:ba%2?'statue':'pillar',seed:ba*2.3,vr:1.2});}
   }
   /* enemy packs */
   var packs=(isBossZone(z)||s.egTier)?3:5;
@@ -584,14 +720,14 @@ function genZone(z,egTier){
   var act=actOf(z);
   if(s.egTier)say('Atlas Tier '+s.egTier+' — '+zone.n+' · '+s.egMods.join(' · ')+
     '. Slay the BOT Atlas Warden!');
-  else say(ACTS[act].n+' · '+(z+1)+'/9 — '+zone.n+': '+zone.sub+
+  else say(ACTS[act].n+' · '+(z+1)+'/18 — '+zone.n+': '+zone.sub+
     (isBossZone(z)?'. Slay BOT '+BOSSES[act].n+'!':'. Clear the BOTs to open the portal.'));
   hud('Exile Realms · '+zone.n+' — M map, top tabs: Quests/Skills/Inventory/Passives/Character, WASD move, Space roll.');
   /* story intro dialogue on first visit (not backdrop, not endgame) */
   if(s.phase==='play'&&!s.egTier&&!s.storySeen[z]){
     s.storySeen[z]=true;
     var lines=[];
-    if(z%3===0)lines.push('✦ '+ACTS[act].n+' ✦');
+    if(z%3===0)lines.push('✦ '+ACTS[act].n+' ✦','Town: '+ACTS[act].town+' — waypoint, flasks refilled here.');
     lines=lines.concat(STORY[z].intro);
     showDialogue(STORY[z].npc+' — '+STORY[z].quest,lines,z%3===0);
   }
@@ -636,14 +772,14 @@ function killEnemy(e){
     if(left===0)completeEndgame();
     else say('Atlas Warden down! Clear '+left+' remaining BOTs.');
     return;}
-  if(e.boss&&s.zone===8){
-    completeQuest(8);
+  if(e.boss&&s.zone===17){
+    completeQuest(17);
     if(left===0)completeCampaign();
-    else say('Kaelith falls! Clear '+left+' remaining BOTs to finish the story.');
+    else say(BOSSES[actOf(s.zone)].n+' falls! Clear '+left+' remaining BOTs.');
     return;}
   if(left===0){
     if(!s.egTier)completeQuest(s.zone);
-    if(s.zone<8||s.egTier){portal.open=true;
+    if(s.zone<17||s.egTier){portal.open=true;
       say('Zone clear! Portal north is open — or press M and fast-travel from the world map.');}
   }
   else if(e.boss)say(BOSSES[actOf(s.zone)].n+' falls! Clear '+left+' remaining BOTs.');
@@ -654,10 +790,10 @@ function completeCampaign(){
     persistCampaign();
     if(!s.awarded){s.awarded=true;
       try{if(api.win)api.win(600+Math.min(400,Math.floor(P.gold/2))+P.level*10,
-        'Campaign complete! Kaelith falls. Level '+P.level+', '+P.gold+' gold. Endgame Atlas unlocked (M).');}catch(e){}}}
+        'Campaign complete! The Hollow Sovereign falls. Level '+P.level+', '+P.gold+' gold. Endgame Atlas unlocked (M).');}catch(e){}}}
   s.won=true;
   showDialogue('✦ CAMPAIGN COMPLETE ✦',
-    ['The Throne of Embers cools. For the first time, the shore is quiet.',
+    ['The Hollow Crown shatters. For the first time, every shore is quiet.',
      'The Last Lantern: "The story is ended, exile. The Atlas beyond it is yours."',
      'Endgame unlocked: press M, open the Atlas tiers at the bottom of the map, and push higher tiers for better loot.',
      'You can keep playing this character — fast-travel anywhere from the map.'],true);
@@ -675,12 +811,12 @@ function completeEndgame(){
   portal.open=true;
 }
 function startEndgame(tier){
-  if(!s.campaignDone){say('Finish the campaign (Act III boss) to unlock the Atlas');return false;}
+  if(!s.campaignDone){say('Finish the campaign (Act VI boss) to unlock the Atlas');return false;}
   if(tier>s.endgameTier){say('Atlas Tier '+tier+' is locked — clear Tier '+(tier-1)+' first');return false;}
   s.egMods=[ENDGAME_MODS[(tier-1)%ENDGAME_MODS.length],
             ENDGAME_MODS[(tier+2)%ENDGAME_MODS.length]];
   s.panel=null;
-  genZone(ri(0,8),tier);
+  genZone(ri(0,17),tier);
   return true;
 }
 function travelTo(z){
@@ -889,10 +1025,10 @@ function enemyShoot(e){
 function bossPhaseCheck(e){
   var phase=e.hp<e.maxHp*0.33?3:(e.hp<e.maxHp*0.66?2:1);
   if(phase!==e.phase){e.phase=phase;s.bossPhase=phase;
-    say(phase===2?'⚠ BOT Vaelith cracks open — phase 2! Summons and flame cones!'
-      :'⚠ BOT Vaelith enrages — phase 3! Meteor rain, faster slams!');
+    say(phase===2?'⚠ BOT '+BOSSES[actOf(s.zone)].n+' cracks open — phase 2! Summons and flame cones!'
+      :'⚠ BOT '+BOSSES[actOf(s.zone)].n+' enrages — phase 3! Meteor rain, faster slams!');
     for(var i=0;i<3;i++)
-      spawnEnemy(ZONES[2].foes[i%2],e.x+ri(-6,6),e.z+ri(-4,4),false);
+      spawnEnemy(ZONES[s.zone].foes[i%2],e.x+ri(-6,6),e.z+ri(-4,4),false);
     e.abilityCd=Math.min(e.abilityCd,1.2);
   }
 }
@@ -903,28 +1039,28 @@ function bossAbility(e){
     for(var j=0;j<3;j++)
       telegraphs.push({x:P.x+ri(-25,25)/10,z:P.z+ri(-25,25)/10,r:3.6,
         t:0.85+j*0.35,max:0.85+j*0.35,friendly:false,dmg:30,col:'#ef4444',
-        kind:'circle',src:'BOT Vaelith slam'});
+        kind:'circle',src:'BOT boss slam'});
     say('⚠ Slam circles — dodge roll (Space) out!');
   }else if(roll<0.58){ /* flame cone */
     var a=Math.atan2(P.x-e.x,P.z-e.z);
     telegraphs.push({x:e.x,z:e.z,r:11,ang:a,t:0.9,max:0.9,friendly:false,
-      dmg:28,col:'#f97316',kind:'cone',src:'BOT Vaelith flame cone'});
+      dmg:28,col:'#f97316',kind:'cone',src:'BOT boss flame cone'});
     say('⚠ Flame cone — get behind him or roll through!');
   }else if(roll<0.78){ /* charge line */
     var a2=Math.atan2(P.x-e.x,P.z-e.z);
     telegraphs.push({x:e.x,z:e.z,x2:e.x+Math.sin(a2)*16,z2:e.z+Math.cos(a2)*16,
       r:1.7,t:0.8,max:0.8,friendly:false,dmg:26,col:'#facc15',kind:'line',
-      src:'BOT Vaelith charge',chargeBoss:e});
+      src:'BOT boss charge',chargeBoss:e});
     say('⚠ Charge line — step aside!');
   }else if(phase>=2){ /* meteor rain / summon */
     if(phase===3){for(var k=0;k<7;k++)
       telegraphs.push({x:P.x+ri(-70,70)/10,z:P.z+ri(-70,70)/10,r:3,
         t:0.8+k*0.22,max:0.8+k*0.22,friendly:false,dmg:24,col:'#fb7185',
-        kind:'circle',src:'BOT Vaelith meteor'});
+        kind:'circle',src:'BOT boss meteor'});
       say('⚠ Meteor rain — keep moving!');}
     else{for(var m=0;m<2;m++)
-      spawnEnemy(ZONES[2].foes[m%2],e.x+ri(-7,7),e.z+ri(-5,5),false);
-      say('BOT Vaelith summons ember husks!');}
+      spawnEnemy(ZONES[s.zone].foes[m%2],e.x+ri(-7,7),e.z+ri(-5,5),false);
+      say('BOT '+BOSSES[actOf(s.zone)].n+' summons husks!');}
   }else enemyShoot(e);
   e.abilityCd=phase===3?2.6:(phase===2?3.2:3.9);
 }
@@ -951,7 +1087,7 @@ function stepEnemy(e,dt){
     if(d>3.4){e.x+=Math.sin(e.face)*sp*dt;e.z+=Math.cos(e.face)*sp*dt;}
     else if(e.atkCd<=0){e.atkCd=1.3;
       telegraphs.push({x:e.x,z:e.z,r:4,t:0.65,max:0.65,friendly:false,
-        dmg:e.dmg,col:'#ef4444',kind:'circle',src:'BOT Vaelith sweep'});}
+        dmg:e.dmg,col:'#ef4444',kind:'circle',src:'BOT boss sweep'});}
     clampBound(e);return;
   }
   if(e.kind==='ranged'){
@@ -1047,10 +1183,10 @@ var TABS=[['map','🗺 Map','m'],['quests','📜 Quests','j'],
   ['tree','🌳 Passives','p'],['char','👤 Character','u']];
 function tabRect(i){return{x:192+i*96,y:8,w:92,h:34};}
 function mapNodePos(z){
-  /* winding campaign path across the map panel */
-  var pts=[[150,398],[300,342],[450,388],[590,328],[720,372],
-           [800,298],[660,222],[470,182],[270,148]];
-  return{x:pts[z][0],y:pts[z][1]};
+  /* 6 acts x 3 zones, serpentine path across the map panel */
+  var act=Math.floor(z/3),within=z%3;
+  var col=act%2===0?within:2-within;
+  return{x:250+col*250,y:404-act*46};
 }
 function atlasRect(t){return{x:150+(t-1)*140,y:520,w:128,h:40};}
 function travelBtn(){return{x:700,y:452,w:170,h:44};}
@@ -1058,7 +1194,7 @@ function panelClick(){
   var mx=mouse.x,my=mouse.y;
   if(inRect(mx,my,CLOSE_BTN)){s.panel=null;return;}
   if(s.panel==='map'){
-    for(var mz=0;mz<9;mz++){var mp=mapNodePos(mz);
+    for(var mz=0;mz<18;mz++){var mp=mapNodePos(mz);
       if(dist(mx,my,mp.x,mp.y)<30){s.mapSel=mz;return;}}
     if(inRect(mx,my,travelBtn())){travelTo(s.mapSel);return;}
     for(var at=1;at<=5;at++)
@@ -1318,8 +1454,8 @@ function step(dt){
     /* portal */
     if(portal.open&&dist(P.x,P.z,portal.x,portal.z)<2.2){
       P.points+=1;
-      if(s.egTier){genZone(8,0);say('Back from the Atlas. +1 passive point. Press M for more tiers.');}
-      else if(s.zone<8){genZone(s.zone+1,0);
+      if(s.egTier){genZone(17,0);say('Back from the Atlas. +1 passive point. Press M for more tiers.');}
+      else if(s.zone<17){genZone(s.zone+1,0);
         say('Waypoint: flasks refilled, +1 passive point. '+s.msg);}
       else{s.panel='map';}
     }
@@ -1521,6 +1657,61 @@ function propMesh(pr){
     box(pr.x,gy-0.15,pr.z,1.15,4.55,1.15,hex('#57534e'),pr.seed);
     box(pr.x,gy+4.4,pr.z,1.5,0.45,1.5,hex('#78716c'),pr.seed);
     sphere(pr.x,gy+5.15,pr.z,0.3,hex('#f97316'),1.25);
+  }else if(pr.kind==='wreck'){
+    box(pr.x,gy+0.25,pr.z,3.4,1.1,1.5,hex('#4a3421'),pr.seed);
+    box(pr.x-0.8,gy+1.05,pr.z,2.2,0.7,1.25,hex('#5d422a'),pr.seed+0.2);
+    box(pr.x+0.5,gy+0.4,pr.z,0.16,4.6,0.16,hex('#3a2a1a'),0.32);
+    box(pr.x+1.15,gy+3.35,pr.z,1.5,1.7,0.08,hex('#8a7a5e'),0.32);
+  }else if(pr.kind==='tent'){
+    cone(pr.x,gy-0.05,pr.z,1.75,2.3,hex('#6a5638'));
+    cone(pr.x,gy+0.75,pr.z,1.15,1.55,hex('#7d6845'));
+    box(pr.x,gy+1.95,pr.z,0.12,1.0,0.12,hex('#3a2a1a'),0);
+    sphere(pr.x,gy+2.55,pr.z,0.17,hex('#f59e0b'),1.2);
+  }else if(pr.kind==='crate'){
+    box(pr.x,gy-0.05,pr.z,1.25,1.15,1.25,hex('#6a4f2e'),pr.seed);
+    box(pr.x+0.55,gy+1.05,pr.z+0.2,0.85,0.8,0.85,hex('#7d5f38'),pr.seed+0.5);
+  }else if(pr.kind==='cart'){
+    box(pr.x,gy+0.55,pr.z,2.5,0.85,1.45,hex('#5d422a'),pr.seed);
+    sphere(pr.x-0.85,gy+0.42,pr.z+0.78,0.45,hex('#33241a'),1);
+    sphere(pr.x+0.85,gy+0.42,pr.z+0.78,0.45,hex('#33241a'),1);
+    box(pr.x,gy+1.35,pr.z,1.7,0.65,1.1,hex('#8a7a5e'),pr.seed);
+  }else if(pr.kind==='statue'){
+    box(pr.x,gy-0.1,pr.z,1.35,0.8,1.35,hex('#57534e'),pr.seed);
+    box(pr.x,gy+0.65,pr.z,0.78,2.5,0.62,hex('#6e6862'),pr.seed);
+    sphere(pr.x,gy+3.45,pr.z,0.42,hex('#7d766e'),1.15);
+    box(pr.x+0.62,gy+1.5,pr.z,0.16,2.3,0.16,hex('#44403c'),0.25);
+    sphere(pr.x+0.95,gy+3.7,pr.z,0.24,hex(ZONES[s.zone].wet),1.25);
+  }else if(pr.kind==='lamp'){
+    box(pr.x,gy-0.05,pr.z,0.18,3.1,0.18,hex('#292524'),0);
+    box(pr.x,gy+3.0,pr.z,0.62,0.72,0.62,hex('#f59e0b'),0);
+    sphere(pr.x,gy+3.38,pr.z,0.3,hex('#fde68a'),1.3);
+  }else if(pr.kind==='grave'){
+    box(pr.x,gy-0.05,pr.z,0.95,1.55,0.28,hex('#6e6862'),pr.seed*0.06);
+    box(pr.x,gy+1.42,pr.z,0.7,0.4,0.3,hex('#7d766e'),pr.seed*0.06);
+    disc(pr.x,pr.z+0.9,0.75,shade(hex(ZONES[s.zone].ground[2]),0.7),0.04);
+  }else if(pr.kind==='bones'){
+    box(pr.x,gy+0.12,pr.z,1.9,0.22,0.3,hex('#d6d3c4'),pr.seed);
+    box(pr.x+0.3,gy+0.3,pr.z+0.25,1.3,0.18,0.24,hex('#c9c4b2'),pr.seed+0.7);
+    sphere(pr.x-0.95,gy+0.42,pr.z-0.2,0.42,hex('#e2ded0'),0.9);
+  }else if(pr.kind==='cactus'){
+    box(pr.x,gy-0.05,pr.z,0.55,2.7,0.55,hex('#2d5a2e'),0);
+    box(pr.x+0.55,gy+1.25,pr.z,0.38,1.25,0.38,hex('#356b36'),0);
+    box(pr.x-0.5,gy+0.85,pr.z,0.34,0.95,0.34,hex('#2d5a2e'),0);
+    sphere(pr.x,gy+2.85,pr.z,0.2,hex('#f472b6'),1);
+  }else if(pr.kind==='palm'){
+    box(pr.x,gy-0.1,pr.z,0.42,3.6,0.42,hex('#5d4630'),0.18);
+    for(var fr=0;fr<6;fr++){var fa=fr/6*Math.PI*2+pr.seed;
+      cone(pr.x+Math.sin(fa)*1.05,gy+3.45,pr.z+Math.cos(fa)*1.05,0.5,1.9,hex('#2d6a2e'));}
+    sphere(pr.x+0.3,gy+3.55,pr.z,0.26,hex('#7a5a34'),1);
+  }else if(pr.kind==='crystal'){
+    cone(pr.x,gy-0.05,pr.z,0.72,3.1,hex(ZONES[s.zone].wet));
+    cone(pr.x+0.62,gy-0.05,pr.z+0.3,0.45,2.0,shade(hex(ZONES[s.zone].wet),0.72));
+    cone(pr.x-0.55,gy-0.05,pr.z-0.25,0.38,1.5,shade(hex(ZONES[s.zone].detail),0.9));
+    sphere(pr.x,gy+3.25,pr.z,0.22,hex('#f5d0fe'),1.35);
+  }else if(pr.kind==='arch'){
+    box(pr.x-1.15,gy-0.1,pr.z,0.6,4.3,0.7,hex('#5e5952'),pr.seed);
+    box(pr.x+1.15,gy-0.1,pr.z,0.6,3.6,0.7,hex('#57534e'),pr.seed);
+    box(pr.x,gy+4.15,pr.z,3.1,0.6,0.8,hex('#6e6862'),pr.seed);
   }else{ /* rock: sphere radius == collider radius, base sunk into soil */
     sphere(pr.x,gy+pr.r*0.42,pr.z,pr.r,hex('#4a443c'),0.72);
     sphere(pr.x+pr.r*0.45,gy+pr.r*0.62,pr.z-pr.r*0.3,pr.r*0.55,
@@ -1539,9 +1730,28 @@ function terrainCol(x,z){
   if(Math.abs(z)<BOUND.z+2)col=mixCol(col,hex(zone.accent),pathW*0.85);
   /* low wet ground: shore pools / mire water / ember cracks */
   var h=groundY(x,z);
-  if(s.zone===2){if(n2>0.78&&Math.abs(x)>3.5)
+  if((s.zone===2||s.zone===8||s.zone===11||s.zone===14||s.zone===17)){if(n2>0.78&&Math.abs(x)>3.5)
     col=mixCol(col,hex(zone.wet),clamp((n2-0.78)*3.2,0,0.8));}
   else if(h<-0.30)col=mixCol(col,hex(zone.wet),clamp((-h-0.30)*1.6,0,0.8));
+  /* biome ground identity: mud, sand, cobbles, tiles, veins */
+  var biome=zone.biome||'';
+  if(biome==='beach'||biome==='island'||biome==='coast'||biome==='reef'){
+    if(z>14)col=mixCol(col,hex('#8a7a58'),clamp((z-14)/12,0,0.65));
+    if(z>23)col=mixCol(col,hex(zone.wet),clamp((z-23)/5,0,0.8));}
+  if(biome==='mud'||biome==='jungle'||biome==='forest'||biome==='hollow'){
+    if(n>0.72)col=mixCol(col,hex(zone.wet),clamp((n-0.72)*2.4,0,0.7));
+    if(n2<0.3)col=mixCol(col,hex('#2d4a1e'),0.45);}
+  if(biome==='desert'||biome==='citadel'){
+    var ripple=0.5+0.5*Math.sin(x*1.7+z*0.55+n*3);
+    col=shade(col,0.88+ripple*0.2);}
+  if(biome==='city'||biome==='basilica'||biome==='crypt'||biome==='causeway'||biome==='ruins'){
+    var tile=((Math.floor(x/2)+Math.floor(z/2))%2+2)%2;
+    col=shade(col,tile?1.07:0.9);
+    if(Math.abs(((x%4)+4)%4)<0.22||Math.abs(((z%4)+4)%4)<0.22)
+      col=mixCol(col,hex(zone.ground[2]),0.55);}
+  if(biome==='dream'||biome==='mirror'||biome==='nexus'){
+    var vein=Math.abs(Math.sin(x*0.55+z*0.8+n*5));
+    if(vein>0.93)col=mixCol(col,hex(zone.wet),0.75);}
   /* slope shading */
   var slope=Math.abs(groundY(x+1.2,z)-h)+Math.abs(groundY(x,z+1.2)-h);
   col=shade(col,clamp(1.08-slope*0.55,0.55,1.1));
@@ -1578,6 +1788,24 @@ function buildTerrain(){
     box(-BOUND.x-2.2,groundY(-BOUND.x-2.2,bz)-0.4,bz,2.4,h3,3.6,wall,hash2(5,bz)*0.3);
     box(BOUND.x+2.2,groundY(BOUND.x+2.2,bz)-0.4,bz,2.4,h4,3.6,wall,hash2(6,bz)*0.3);
   }
+  /* distant world silhouettes: ruins, towers, dunes, spires by biome */
+  for(var bk=0;bk<14;bk++){
+    var bang2=bk/14*Math.PI*2+0.22,bdist=52+hash2(bk,9)*16;
+    var bx2=Math.sin(bang2)*bdist,bz2=Math.cos(bang2)*bdist*0.82;
+    var bh=5+hash2(bk,4)*9,bcol=shade(hex(zone.ground[2]),0.5+hash2(bk,7)*0.25);
+    if(zone.biome==='desert'||zone.biome==='dream'||zone.biome==='nexus')
+      cone(bx2,groundY(bx2,bz2)-1,bz2,5+hash2(bk,3)*4,bh,bcol);
+    else if(zone.biome==='forest'||zone.biome==='jungle'||zone.biome==='hollow'||zone.biome==='mud')
+      cone(bx2,groundY(bx2,bz2)-1,bz2,3.4,bh+3,shade(hex(zone.detail),0.42));
+    else{box(bx2,groundY(bx2,bz2)-1,bz2,3.6,bh,3.6,bcol,hash2(bk,6));
+      box(bx2,groundY(bx2,bz2)+bh-1,bz2,4.3,0.7,4.3,shade(bcol,1.25),hash2(bk,6));}
+  }
+  /* waterline on shore/island/reef zones */
+  if(zone.biome==='beach'||zone.biome==='island'||zone.biome==='coast'||zone.biome==='reef'){
+    for(var wx=-BOUND.x;wx<BOUND.x;wx+=4)
+      box(wx,groundY(wx,27.5)+0.06,27.5,4.1,0.14,5.5,
+        shade(hex(zone.wet),0.85+0.2*Math.sin(s.t*1.6+wx*0.4)),0);
+  }
   /* deterministic ground scatter: pebbles / tufts / cracks / puddles.
      Flat or tiny and non-colliding, kept off the path and props. */
   for(var gz=-BOUND.z+1;gz<BOUND.z;gz+=3)for(var gx=-BOUND.x+1;gx<BOUND.x;gx+=3){
@@ -1597,9 +1825,9 @@ function buildTerrain(){
       cone(hx+0.3,gy-0.03,hz+0.16,0.22,0.5,shade(hex(zone.detail),0.8));
     }else if(roll<0.9){ /* crack */
       box(hx,gy+0.015,hz,1.5,0.035,0.16,
-        s.zone===2?hex('#ea580c'):shade(hex(zone.ground[2]),0.45),roll*12);
-    }else if(gy<-0.12||s.zone===2){ /* rare puddle / ash patch, low ground */
-      disc(hx,hz,0.55+roll*0.3,shade(hex(zone.wet),s.zone===2?0.4:0.62),0.035);
+        isBossZone(s.zone)?hex('#ea580c'):shade(hex(zone.ground[2]),0.45),roll*12);
+    }else if(gy<-0.12||isBossZone(s.zone)){ /* rare puddle / ash patch, low ground */
+      disc(hx,hz,0.55+roll*0.3,shade(hex(zone.wet),isBossZone(s.zone)?0.4:0.62),0.035);
     }else{
       box(hx,gy-0.04,hz,0.5,0.2,0.42,shade(hex(zone.ground[3]),1.15),roll*7);
     }
@@ -1612,7 +1840,7 @@ function buildScene(){
   props.forEach(function(pr){
     if(dist(pr.x,pr.z,P.x,P.z)<38)propMesh(pr);});
   /* portal */
-  if(s.zone<2){
+  if(s.zone<17||s.egTier){
     var pc=portal.open?hex('#38bdf8'):hex('#475569');
     var pgy=groundY(portal.x,portal.z);
     disc(portal.x,portal.z,2.4,shade(hex(zone.ground[2]),0.55),0.04);
@@ -2068,36 +2296,36 @@ function drawMap(){
   ctx.fillStyle='rgba(40,34,28,.95)';rr(CLOSE_BTN.x,CLOSE_BTN.y,72,36,10);
   txt('Close M',908,38,'800 14px Arial','#fff','center');
   /* act bands */
-  txt('ACT III',84,140,'900 14px Arial','#fdba74');
-  txt('ACT II',84,296,'900 14px Arial','#c4b5fd');
-  txt('ACT I',84,436,'900 14px Arial','#fca5a5');
+  var actCols=['#fca5a5','#c4b5fd','#fdba74','#7dd3fc','#fde68a','#f9a8d4'];
+  for(var ai=0;ai<6;ai++)
+    txt('ACT '+['I','II','III','IV','V','VI'][ai],84,410-ai*46,
+      '900 14px Arial',actCols[ai]);
   /* path */
   ctx.strokeStyle='rgba(245,215,142,.55)';ctx.lineWidth=3;
   ctx.setLineDash([8,7]);ctx.beginPath();
-  for(var z=0;z<9;z++){var mp=mapNodePos(z);
+  for(var z=0;z<18;z++){var mp=mapNodePos(z);
     if(z===0)ctx.moveTo(mp.x,mp.y);else ctx.lineTo(mp.x,mp.y);}
   ctx.stroke();ctx.setLineDash([]);
-  for(var z2=0;z2<9;z2++){
+  for(var z2=0;z2<18;z2++){
     var p2=mapNodePos(z2),un=!!s.unlocked[z2],cur=z2===s.zone&&!s.egTier;
     var sel=z2===s.mapSel;
-    if(cur){ctx.beginPath();ctx.arc(p2.x,p2.y,30+Math.sin(s.t*5)*3,0,6.29);
+    if(cur){ctx.beginPath();ctx.arc(p2.x,p2.y,24+Math.sin(s.t*5)*3,0,6.29);
       ctx.strokeStyle='#fff';ctx.lineWidth=2.5;ctx.stroke();}
-    ctx.beginPath();ctx.arc(p2.x,p2.y,isBossZone(z2)?24:19,0,6.29);
+    ctx.beginPath();ctx.arc(p2.x,p2.y,isBossZone(z2)?19:15,0,6.29);
     ctx.fillStyle=un?(isBossZone(z2)?'#7f1d1d':'#365314'):'rgba(40,36,34,.95)';
     ctx.fill();
     ctx.strokeStyle=sel?'#f5d78e':un?'#e7e5e4':'#78716c';
     ctx.lineWidth=sel?3.4:2;ctx.stroke();
     txt(un?(isBossZone(z2)?'★':(z2+1)+''): '🔒',p2.x,p2.y+6,
       '900 16px Arial','#fff','center');
-    txt(ZONES[z2].n,p2.x,p2.y+42,'800 12px Arial',
+    txt(ZONES[z2].n,p2.x,p2.y+27,'800 10px Arial',
       un?'#fff':'#a8a29e','center');
-    if(s.questDone[z2])txt('✓ quest done',p2.x,p2.y+57,'700 11px Arial','#4ade80','center');
-    else if(un)txt(STORY[z2].quest,p2.x,p2.y+57,'italic 700 11px Arial','#fde68a','center');
+    if(s.questDone[z2])txt('✓',p2.x+20,p2.y-12,'900 13px Arial','#4ade80','center');
   }
   /* selected zone card + travel */
   var sz=s.mapSel,un2=!!s.unlocked[sz];
   panelBox(84,452,600,52);
-  txt(ZONES[sz].n+' — '+ACTS[actOf(sz)].n,100,474,'900 16px Arial','#f5d78e');
+  txt(ZONES[sz].n+' — '+ACTS[actOf(sz)].n+' · town: '+ACTS[actOf(sz)].town,100,474,'900 15px Arial','#f5d78e');
   txt(un2?(ZONES[sz].sub+' · Quest: '+STORY[sz].quest+
       (s.questDone[sz]?' ✓':' · reward '+STORY[sz].reward+'g')):
       'Locked — finish the zone before it to unlock this waypoint.',
@@ -2132,26 +2360,25 @@ function drawQuests(){
   panelBox(110,56,740,512);
   txt('📜 STORY QUESTS',136,94,'900 27px Georgia,serif','#f5d78e');
   txt('Campaign: '+(s.campaignDone?'COMPLETE — Atlas endgame unlocked':
-    ACTS[actOf(s.zone)].n+' · zone '+(s.zone+1)+'/9')+
+    ACTS[actOf(s.zone)].n+' · zone '+(s.zone+1)+'/18')+
     ' · deaths '+s.deaths,136,120,'800 14px Arial','#d6d3d1');
   ctx.fillStyle='rgba(40,34,28,.95)';rr(CLOSE_BTN.x,CLOSE_BTN.y,72,36,10);
   txt('Close J',908,38,'800 14px Arial','#fff','center');
-  for(var z=0;z<9;z++){
-    var y=140+z*46,done=!!s.questDone[z],cur=z===s.zone&&!s.egTier;
+  for(var z=0;z<18;z++){
+    var qx=136+Math.floor(z/9)*348,y=140+(z%9)*46,done=!!s.questDone[z],cur=z===s.zone&&!s.egTier;
     ctx.fillStyle=cur?'rgba(92,58,18,.95)':'rgba(24,20,18,.92)';
-    rr(136,y,688,40,10);
+    rr(qx,y,340,40,10);
     ctx.strokeStyle=done?'#4ade80':cur?'#f5d78e':'rgba(255,255,255,.2)';
     ctx.lineWidth=cur?2.4:1.3;
     ctx.beginPath();
-    if(ctx.roundRect)ctx.roundRect(136,y,688,40,10);else ctx.rect(136,y,688,40);
+    if(ctx.roundRect)ctx.roundRect(qx,y,340,40,10);else ctx.rect(qx,y,340,40);
     ctx.stroke();
-    txt(done?'✓':cur?'▶':s.unlocked[z]?'○':'🔒',158,y+27,'900 17px Arial',
+    txt(done?'✓':cur?'▶':s.unlocked[z]?'○':'🔒',qx+20,y+27,'900 16px Arial',
       done?'#4ade80':'#f5d78e','center');
-    txt(STORY[z].quest+' — '+ZONES[z].n,182,y+19,'900 15px Arial','#fff');
-    txt('from '+STORY[z].npc+' · reward '+STORY[z].reward+' gold + 1 point'+
-      (isBossZone(z)?' · ★ act boss: BOT '+BOSSES[actOf(z)].n:''),
-      182,y+35,'700 12px Arial','#a8a29e');
-    txt(ACTS[actOf(z)].n.split('—')[0],800,y+26,'800 12px Arial','#c4b5fd','right');
+    txt(STORY[z].quest,qx+42,y+19,'900 13px Arial','#fff');
+    txt(ZONES[z].n+' · '+STORY[z].reward+'g'+
+      (isBossZone(z)?' · ★ '+BOSSES[actOf(z)].n:''),
+      qx+42,y+35,'700 11px Arial','#a8a29e');
   }
   txt('Press T near an NPC to talk again · M for the world map and fast travel',
     W/2,560,'700 13px Arial','rgba(255,255,255,.7)','center');
@@ -2176,7 +2403,7 @@ function drawChar(){
     ['Move speed','x'+st.speedMul.toFixed(2),'Gold',P.gold+''],
     ['Passive points',P.points+' unspent','Allocated',Object.keys(P.alloc).length+' / '+NODES.length+' nodes'],
     ['Kills',s.kills+'','Deaths',s.deaths+''],
-    ['Quests done',Object.keys(s.questDone).length+' / 9','Atlas tier',s.campaignDone?('up to '+s.endgameTier):'locked'],
+    ['Quests done',Object.keys(s.questDone).length+' / 18','Atlas tier',s.campaignDone?('up to '+s.endgameTier):'locked'],
     ['Flasks','Life x'+P.flaskLife+' · Mana x'+P.flaskMana,'Inventory',P.inventory.length+' items · '+Object.keys(P.equipped).length+' equipped']
   ];
   rows.forEach(function(r,i){
@@ -2221,7 +2448,7 @@ function drawHUD(){
   var st=P.stats,zone=ZONES[s.zone];
   /* top-left status */
   ctx.fillStyle='rgba(12,9,8,.8)';rr(14,48,392,86,14);
-  txt('⚔ '+zone.n+' · '+(s.egTier?('Atlas T'+s.egTier):(s.zone+1)+'/9'),28,76,'900 21px Arial','#f5d78e');
+  txt('⚔ '+zone.n+' · '+(s.egTier?('Atlas T'+s.egTier):(s.zone+1)+'/18'),28,76,'900 21px Arial','#f5d78e');
   var left=aliveEnemies().length;
   txt(s.egTier?('Objective: slay the BOT Atlas Warden ('+left+' BOTs left)'):
     '📜 '+STORY[s.zone].quest+': '+(s.questDone[s.zone]?'done ✓ — portal / M map':
@@ -2392,7 +2619,7 @@ return {
       enemiesAlive:aliveEnemies().length,
       bossHp:boss?Math.max(0,Math.ceil(boss.hp)):null,
       bossPhase:boss?boss.phase:0,portalOpen:portal.open,
-      act:actOf(s.zone)+1,zonesTotal:9,
+      act:actOf(s.zone)+1,zonesTotal:18,town:ACTS[actOf(s.zone)].town,biome:ZONES[s.zone].biome,
       quest:STORY[s.zone].quest,questDone:Object.keys(s.questDone).length,
       unlocked:Object.keys(s.unlocked).length,
       campaignDone:s.campaignDone,endgameTier:s.endgameTier,egTier:s.egTier,
