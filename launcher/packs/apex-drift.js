@@ -1,0 +1,703 @@
+/* Lumiblox 3D game pack apex-drift v1.0.0 - original code/art (c) Jeffery.
+   Apex Drift: original hero battle-royale. Slide, ziplines, wall-climb,
+   legend abilities (Q Drift Dash / Z Rift Dome), respawn beacons, a
+   shrinking ring, loot + shield cells, labelled BOT squads.
+   Last squad standing wins. No third-party assets/names. */
+window.__LB_PACK__={id:'apex-drift',version:'1.0.0',start:function(api){
+'use strict';
+api=api||{};
+var cv=api.canvas||{width:960,height:600,getContext:function(){return null}};
+var ctx=cv.getContext&&cv.getContext('2d');
+var W=960,H=600,keys=api.keys||{},mouse=api.mouse||{x:480,y:300,down:false};
+function hud(m){try{if(api.hud)api.hud(m)}catch(e){}}
+function clamp(v,a,b){return v<a?a:v>b?b:v}
+function dist(ax,az,bx,bz){return Math.hypot(ax-bx,az-bz)}
+function angDiff(a,b){var d=a-b;while(d>Math.PI)d-=6.2832;while(d<-Math.PI)d+=6.2832;return d}
+var seed=987654321;
+function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
+function rr(a,b){return a+rnd()*(b-a)}
+
+/* ---------- map: Driftfall Isle ---------- */
+var SOLIDS=[]; /* x,z,w,d,h(top),color,kind */
+function solid(x,z,w,d,h,c,kind){SOLIDS.push({x:x,z:z,w:w,d:d,h:h,c:c,kind:kind||'bldg'})}
+/* central spire + town blocks (climbable) */
+solid(0,0,14,14,16,'#7c5cff','spire'); solid(0,0,20,20,7,'#5b4bc4','spire');
+var TOWN=[[-34,-30,12,10,9],[34,-32,14,10,11],[-38,26,12,12,8],[36,30,12,10,10],
+ [-16,-52,10,10,7],[18,-54,12,9,12],[-56,-4,10,14,9],[56,2,10,12,8],
+ [-14,54,12,10,11],[20,52,10,10,7],[-52,48,10,10,6],[52,-52,11,11,9],
+ [-24,8,9,9,6],[26,-12,9,9,13],[-8,-28,8,8,5],[10,28,8,8,6]];
+var BCOL=['#e8e3d9','#f2b879','#9fd8e8','#f4a7b9','#b8e6c3','#d9c7f2','#f7e08b','#a8c8f0'];
+TOWN.forEach(function(b,i){solid(b[0],b[1],b[2],b[3],b[4],BCOL[i%BCOL.length])});
+for(var ci=0;ci<26;ci++){var ca=ci/26*6.283,cr=24+(ci*37)%58;
+  solid(Math.sin(ca)*cr,Math.cos(ca)*cr,2.6,2.6,1.3,ci%2?'#c98f4e':'#8a94a6','crate');}
+function groundAt(x,z,y){
+  var best=0;
+  for(var i=0;i<SOLIDS.length;i++){var s=SOLIDS[i];
+    if(Math.abs(x-s.x)<=s.w/2&&Math.abs(z-s.z)<=s.d/2&&s.h<=y+0.65&&s.h>best)best=s.h;}
+  return best;
+}
+function collide(e){
+  for(var i=0;i<SOLIDS.length;i++){var s=SOLIDS[i];
+    if(e.y>=s.h-0.55)continue;
+    var dx=e.x-s.x,dz=e.z-s.z,hw=s.w/2+0.55,hd=s.d/2+0.55;
+    if(Math.abs(dx)<hw&&Math.abs(dz)<hd){
+      var px=hw-Math.abs(dx),pz=hd-Math.abs(dz);
+      if(px<pz)e.x=s.x+(dx>=0?hw:-hw);else e.z=s.z+(dz>=0?hd:-hd);
+      e.hitWall=s;
+    }}
+}
+/* ziplines between towers */
+var ZIPS=[
+ {ax:-34,az:-30,ay:11,bx:0,bz:0,by:18},
+ {ax:0,az:0,ay:18,bx:36,bz:30,by:12},
+ {ax:-56,az:-4,ay:11,bx:-14,bz:54,by:13},
+ {ax:56,az:2,ay:10,bx:20,bz:52,by:9},
+ {ax:-16,az:-52,ay:9,bx:26,bz:-12,by:15},
+ {ax:34,az:-32,ay:13,bx:52,bz:-52,by:11}];
+var BEACONS=[{x:-44,z:44},{x:44,z:-44},{x:0,z:-66},{x:64,z:34}];
+var LOOT=[];
+function addLoot(x,z,type){LOOT.push({x:x,z:z,y:0,type:type,taken:false,bob:rnd()*6.28})}
+for(var li=0;li<44;li++){var la=rnd()*6.283,lr=10+rnd()*72;
+  var lx=Math.sin(la)*lr,lz=Math.cos(la)*lr;
+  addLoot(lx,lz,['shield','shield','med','weapon','shield','med'][li%6]);}
+BEACONS.forEach(function(b){addLoot(b.x+3,b.z+2,'shield');addLoot(b.x-3,b.z-2,'med')});
+TOWN.forEach(function(b,i){if(i%2===0)LOOT.push({x:b[0],z:b[1],y:b[4],type:'weapon',taken:false,bob:i})});
+
+/* ---------- squads ---------- */
+var SQUAD_COL=['#22d3ee','#f87171','#facc15','#4ade80','#e879f9','#fb923c'];
+var LEGENDS=['Vex','Mira','Koda','Sable','Orin','Tala','Rune','Ivy','Juno','Flint','Noa','Rhea','Casp','Lumen','Dario','Wren','Sorin','Ada'];
+var s={t:0,over:false,won:false,awarded:false,msg:'',msgT:0,kills:0,
+  ringR:88,ringFrom:88,ringTo:88,ringPhase:0,ringT:16,ringShrinking:false,
+  shake:0,feed:[],tracers:[],channel:0,respawnT:0};
+var RING_PLAN=[{wait:16,shrink:12,to:56,dmg:5},{wait:13,shrink:10,to:34,dmg:8},
+  {wait:11,shrink:9,to:18,dmg:13},{wait:9,shrink:8,to:7,dmg:20},{wait:999,shrink:1,to:7,dmg:30}];
+var fighters=[],player=null,squadRespawns=[2,2,2,2,2,2];
+function makeFighter(squad,idx){
+  var isP=(squad===0&&idx===0);
+  var ang=squad/6*6.283+0.5,rad=68;
+  var f={squad:squad,idx:idx,player:isP,
+    name:isP?'YOU (Vex)':'BOT '+LEGENDS[squad*3+idx],
+    x:Math.sin(ang)*rad+(idx-1)*3.2,z:Math.cos(ang)*rad+(idx%2)*3,y:0,vy:0,vx:0,vz:0,
+    yaw:ang+Math.PI,face:ang+Math.PI,hp:100,shield:squad===0?50:75,alive:true,grounded:true,
+    speed:isP?9.6:8.2+rnd()*1.1,slide:0,slideCd:0,climb:false,zip:null,zipT:0,zipDir:1,
+    shootCd:rr(0.2,0.9),burst:0,strafe:rnd()<0.5?1:-1,strafeT:rr(1,3),
+    dashCd:0,domeCd:0,dome:0,weapon:0,ammo:14,reload:0,deadT:0,wob:rnd()*6.28,
+    tx:0,tz:0,thinkT:rnd()*0.4,color:SQUAD_COL[squad],lastHurt:-9};
+  f.y=groundAt(f.x,f.z,99);if(f.y>3)f.y=0;
+  return f;
+}
+for(var sq=0;sq<6;sq++)for(var ix=0;ix<3;ix++){var nf=makeFighter(sq,ix);fighters.push(nf);if(nf.player)player=nf;}
+function aliveList(){return fighters.filter(function(f){return f.alive})}
+function squadsAlive(){var seen={};fighters.forEach(function(f){if(f.alive)seen[f.squad]=1});return Object.keys(seen).length}
+function squadAliveCount(q){return fighters.filter(function(f){return f.alive&&f.squad===q}).length}
+function say(m){s.msg=m;s.msgT=3.4;hud(m)}
+function feed(m){s.feed.unshift(m);if(s.feed.length>4)s.feed.pop()}
+function endRun(won,msg){
+  if(s.over)return;s.over=true;s.won=won;say((won?'🏆 APEX DRIFT CHAMPIONS! ':'')+msg);
+  if(!s.awarded){s.awarded=true;
+    try{if(won&&api.win)api.win(600,'Apex Drift — last squad standing! +600 Coins');
+        else if(!won&&api.lose)api.lose(msg);}catch(e){}}
+}
+function checkEnd(){
+  if(s.over)return;
+  if(squadAliveCount(0)===0)return endRun(false,'Your squad was wiped out. '+squadsAlive()+' squads remained.');
+  if(squadsAlive()<=1)return endRun(true,'Last squad standing — '+s.kills+' eliminations by you!');
+}
+function hurt(f,dmg,src){
+  if(!f.alive||s.over)return;
+  if(f.dome>0&&src&&src.squad!==f.squad){feed(f.name+' blocked it with Rift Dome');return;}
+  f.lastHurt=s.t;
+  var sd=Math.min(f.shield,dmg);f.shield-=sd;dmg-=sd;f.hp-=dmg;
+  if(f.player)s.shake=Math.max(s.shake,0.3);
+  if(f.hp<=0){
+    f.hp=0;f.alive=false;f.deadT=0;f.zip=null;f.slide=0;
+    feed((src?src.name:'The ring')+' ▸ eliminated '+f.name);
+    if(src&&src.player){s.kills++;say('Eliminated '+f.name+'! '+aliveList().length+' alive');}
+    if(f.player){
+      if(squadAliveCount(0)>0&&squadRespawns[0]>0){s.respawnT=6;say('You are down — beacon respawn in 6s if your squad holds!');}
+      else say('You are down!');
+    }else if(f.squad===0)say(f.name+' is down — revive them at a respawn beacon (E)!');
+    checkEnd();
+  }
+}
+function respawnAt(f,x,z){
+  f.alive=true;f.hp=75;f.shield=25;f.x=x;f.z=z;f.y=groundAt(x,z,99);if(f.y>3)f.y=0;
+  f.vx=f.vz=f.vy=0;f.ammo=14;feed(f.name+' respawned at a beacon');
+  if(f.player)say('Back in the fight! Shield up, loot up.');
+}
+function nearestEnemy(f,maxD){
+  var best=null,bd=maxD||999;
+  fighters.forEach(function(o){if(o.alive&&o.squad!==f.squad){
+    var d=dist(f.x,f.z,o.x,o.z);if(d<bd){bd=d;best=o;}}});
+  return best?{f:best,d:bd}:null;
+}
+function shoot(f,target){
+  if(f.ammo<=0){f.reload=1.1;return;}
+  f.ammo--;if(f.ammo<=0)f.reload=1.1;
+  var d=dist(f.x,f.z,target.x,target.z);
+  var hitP=f.player?0.92:clamp(0.78-d*0.011-(target.slide>0?0.22:0)-(target.zip?0.15:0),0.12,0.72);
+  s.tracers.push({ax:f.x,ay:f.y+1.55,az:f.z,bx:target.x,by:target.y+1.3,bz:target.z,t:0.09,
+    c:f.player?'#fde047':'#fca5a5'});
+  if(rnd()<hitP){
+    var dmg=f.player?21+f.weapon*6:(f.squad===0?rr(6,10):rr(8,13));
+    if(rnd()<0.14)dmg*=1.55; /* headshot */
+    if(!f.player&&f.squad!==0&&target.squad!==0)dmg*=0.42; /* off-screen squad fights resolve slower */
+    hurt(target,dmg,f);
+  }
+}
+
+/* ---------- simulation ---------- */
+function moveFighter(f,dt,mx,mz,wantSpeed){
+  var ml=Math.hypot(mx,mz);
+  if(ml>0.01){mx/=ml;mz/=ml;f.face=Math.atan2(mx,mz);}
+  var sp=wantSpeed;
+  if(f.slide>0)sp=Math.max(sp,15.5*(0.55+0.45*(f.slide/0.95)));
+  var accel=f.grounded?34:10;
+  f.vx+=mx*accel*dt;f.vz+=mz*accel*dt;
+  var damp=f.grounded?(ml>0.01?Math.pow(0.02,dt):Math.pow(0.0005,dt)):Math.pow(0.45,dt);
+  if(f.slide>0)damp=Math.pow(0.35,dt);
+  f.vx*=damp;f.vz*=damp;
+  var cur=Math.hypot(f.vx,f.vz);
+  if(cur>sp&&f.slide<=0){f.vx*=sp/cur;f.vz*=sp/cur;}
+  if(cur>19){f.vx*=19/cur;f.vz*=19/cur;}
+  f.vy-=26*dt;
+  f.x+=f.vx*dt;f.z+=f.vz*dt;f.y+=f.vy*dt;
+  var isl=Math.hypot(f.x,f.z);
+  if(isl>96){f.x*=96/isl;f.z*=96/isl;}
+  f.hitWall=null;collide(f);
+  var g=groundAt(f.x,f.z,f.y);
+  if(f.y<=g){f.y=g;f.vy=0;f.grounded=true;}
+  else if(f.y>g+0.08)f.grounded=false;
+  f.wob+=dt*(cur>1?10:2);
+}
+function tryClimb(f,dt,mx,mz){
+  /* hold into a tall wall + Space: climb to its roof */
+  f.climb=false;
+  if(!f.hitWall||f.hitWall.h<2.2)return false;
+  f.climb=true;f.vy=0;f.y+=6.2*dt;f.grounded=false;
+  f.vx=mx*2;f.vz=mz*2;
+  if(f.y>=f.hitWall.h){f.y=f.hitWall.h;f.x+=mx*1.4;f.z+=mz*1.4;f.grounded=true;f.climb=false;
+    if(f.player)say('Climbed to the roof — high ground!');}
+  return true;
+}
+function zipStep(f,dt){
+  var z=f.zip;f.zipT+=dt*f.zipDir*0.16; /* ~16 u/s on a 60u line */
+  var t=clamp(f.zipT,0,1);
+  f.x=z.ax+(z.bx-z.ax)*t;f.z=z.az+(z.bz-z.az)*t;
+  f.y=z.ay+(z.by-z.ay)*t-Math.sin(t*Math.PI)*2.2-1.6;
+  f.face=Math.atan2((z.bx-z.ax)*f.zipDir,(z.bz-z.az)*f.zipDir);
+  f.vx=f.vz=f.vy=0;f.grounded=false;
+  if(f.zipT>=1||f.zipT<=0){f.zip=null;f.vy=2;
+    if(f.player)say('Zipline done — slide away! (Shift)');}
+}
+function botThink(f,dt){
+  f.thinkT-=dt;f.strafeT-=dt;
+  if(f.strafeT<=0){f.strafe*=-1;f.strafeT=rr(0.8,2.4);
+    if(rnd()<0.3&&f.slideCd<=0){f.slide=0.8;f.slideCd=2.2;}}
+  var ne=nearestEnemy(f,60);
+  var mx=0,mz=0,sp=f.speed;
+  var dc=Math.hypot(f.x,f.z),safeR=Math.max(4,s.ringTo-6);
+  if(f.squad===0){ /* teammates stick with you, guard + loot */
+    var dp=dist(f.x,f.z,player.x,player.z);
+    if(!player.alive||dp>11){mx=player.x-f.x;mz=player.z-f.z;sp=f.speed*1.12;}
+    else if(ne&&ne.d<42){mx=-(ne.f.z-f.z)*f.strafe;mz=(ne.f.x-f.x)*f.strafe;}
+    else{mx=Math.sin(s.t*0.6+f.idx*2.1);mz=Math.cos(s.t*0.6+f.idx*2.1);sp=3;}
+  }else if(dc>safeR||(s.ringShrinking&&dc>s.ringR-8)){
+    mx=-f.x;mz=-f.z;sp=f.speed*1.15;
+    if(f.slideCd<=0&&rnd()<dt*0.5){f.slide=0.9;f.slideCd=2.5;}
+  }else if(ne&&ne.d<44){
+    var want=ne.d>24?1:(ne.d<11?-0.7:0);
+    mx=(ne.f.x-f.x)/ne.d*want+(-(ne.f.z-f.z)/ne.d)*f.strafe*0.8;
+    mz=(ne.f.z-f.z)/ne.d*want+((ne.f.x-f.x)/ne.d)*f.strafe*0.8;
+  }else{
+    if(f.thinkT<=0){f.thinkT=rr(2,4);
+      var a=rnd()*6.283,r=rnd()*Math.max(6,s.ringTo-10);
+      f.tx=Math.sin(a)*r;f.tz=Math.cos(a)*r;}
+    mx=f.tx-f.x;mz=f.tz-f.z;
+    if(Math.hypot(mx,mz)<3){mx=0;mz=0;}
+  }
+  moveFighter(f,dt,mx,mz,sp);
+  if(f.hitWall&&f.hitWall.h>=2.2&&rnd()<0.85)tryClimb(f,dt,Math.sin(f.face),Math.cos(f.face));
+  if(f.grounded&&rnd()<dt*0.35)f.vy=8.5,f.grounded=false;
+  /* bot abilities + healing */
+  if(f.dashCd<=0&&ne&&ne.d<20&&rnd()<dt*0.25){
+    f.vx+=Math.sin(f.face)*13;f.vz+=Math.cos(f.face)*13;f.dashCd=7;}
+  if(f.domeCd<=0&&f.hp<38&&ne&&ne.d<26&&rnd()<dt*0.6){f.dome=3.5;f.domeCd=22;}
+  if(f.shield<45&&rnd()<dt*0.05)f.shield=Math.min(100,f.shield+25);
+  /* bot shooting */
+  f.shootCd-=dt;
+  if(ne&&ne.d<46&&f.reload<=0&&f.shootCd<=0){
+    f.face=Math.atan2(ne.f.x-f.x,ne.f.z-f.z);
+    shoot(f,ne.f);f.shootCd=f.squad===0?0.55:rr(0.65,1.0);
+  }
+}
+function playerStep(dt){
+  var f=player;
+  if(keys.arrowleft)f.yaw+=dt*2.5;
+  if(keys.arrowright)f.yaw-=dt*2.5;
+  if(mouse.down&&mouse.x<380)f.yaw+=dt*0.9;
+  if(mouse.down&&mouse.x>580)f.yaw-=dt*0.9;
+  var fw=(keys.w?1:0)-(keys.s?1:0),st=(keys.d?1:0)-(keys.a?1:0);
+  var sy=Math.sin(f.yaw),cy=Math.cos(f.yaw);
+  var mx=sy*fw+cy*st,mz=cy*fw-sy*st;
+  var moving=Math.hypot(mx,mz)>0.01;
+  /* slide: Shift while moving (tap = slide, hold keeps momentum) */
+  if((keys.shift)&&moving&&f.slideCd<=0&&f.grounded&&f.slide<=0){
+    f.slide=0.95;f.slideCd=1.15;
+    var ml=Math.hypot(mx,mz);f.vx+=mx/ml*7;f.vz+=mz/ml*7;
+    say('Sliding! Harder to hit — shoot on the move!');
+  }
+  /* Q: Drift Dash */
+  if(keys.q&&f.dashCd<=0){
+    f.dashCd=6;var dx=moving?mx:Math.sin(f.yaw),dz=moving?mz:Math.cos(f.yaw);
+    var dl=Math.hypot(dx,dz)||1;f.vx+=dx/dl*16;f.vz+=dz/dl*16;
+    if(!f.grounded)f.vy=Math.max(f.vy,3);
+    say('Drift Dash! (Q ready again in 6s)');
+  }
+  /* Z: Rift Dome ultimate */
+  if(keys.z&&f.domeCd<=0){
+    f.dome=4.5;f.domeCd=24;f.shield=Math.min(100,f.shield+25);
+    say('RIFT DOME up — enemy fire blocked, +25 shield!');
+  }
+  /* E: zipline / beacon revive */
+  if(keys.e&&!f.zip){
+    var used=false;
+    for(var zi=0;zi<ZIPS.length&&!used;zi++){var z=ZIPS[zi];
+      if(dist(f.x,f.z,z.ax,z.az)<5&&Math.abs(f.y-z.ay)<7){f.zip=z;f.zipT=0.02;f.zipDir=1;used=true;say('Zipline! Space to drop.');}
+      else if(dist(f.x,f.z,z.bx,z.bz)<5&&Math.abs(f.y-z.by)<7){f.zip=z;f.zipT=0.98;f.zipDir=-1;used=true;say('Zipline! Space to drop.');}}
+    if(!used){
+      var deadMate=fighters.filter(function(o){return o.squad===0&&!o.alive&&!o.player})[0];
+      var nearBeacon=BEACONS.some(function(b){return dist(f.x,f.z,b.x,b.z)<5});
+      if(nearBeacon&&deadMate){
+        s.channel+=dt;
+        if(s.channel>=2){s.channel=0;var bb=BEACONS[0],bd=999;
+          BEACONS.forEach(function(b){var d=dist(f.x,f.z,b.x,b.z);if(d<bd){bd=d;bb=b;}});
+          respawnAt(deadMate,bb.x+2,bb.z+2);say(deadMate.name+' is back via the beacon!');}
+        else if(Math.floor(s.channel*2)!==Math.floor((s.channel-dt)*2))say('Reviving at beacon… hold E ('+Math.ceil(2-s.channel)+'s)');
+      }else if(nearBeacon)say('Respawn beacon: bring a downed teammate back here with E.');
+    }
+  }else s.channel=0;
+  if(f.zip){
+    if(keys[' ']||keys.space){f.zip=null;f.vy=1;say('Dropped off the zipline!');}
+    else{zipStep(f,dt);return;}
+  }
+  moveFighter(f,dt,mx,mz,(keys.shift&&!moving)?f.speed:f.speed);
+  if(moving)f.face=Math.atan2(mx,mz);else f.face=f.yaw;
+  /* jump / climb */
+  if((keys[' ']||keys.space)){
+    if(f.hitWall&&f.hitWall.h>=2.2&&moving)tryClimb(f,dt,mx/(Math.hypot(mx,mz)||1),mz/(Math.hypot(mx,mz)||1));
+    else if(f.grounded){f.vy=9;f.grounded=false;}
+  }else f.climb=false;
+  /* shooting: mouse or F, aim-assist cone */
+  f.shootCd-=dt;
+  if((mouse.down||keys.f)&&f.reload<=0&&f.shootCd<=0){
+    var ne=nearestEnemy(f,52);
+    if(ne){
+      var want=Math.atan2(ne.f.x-f.x,ne.f.z-f.z);
+      if(Math.abs(angDiff(want,f.yaw))<0.85){f.face=want;shoot(f,ne.f);f.shootCd=0.28;}
+      else{f.shootCd=0.12;s.tracers.push({ax:f.x,ay:f.y+1.55,az:f.z,
+        bx:f.x+Math.sin(f.yaw)*30,by:f.y+1.4,bz:f.z+Math.cos(f.yaw)*30,t:0.07,c:'#fde047'});
+        if(f.ammo>0)f.ammo--;if(f.ammo<=0)f.reload=1.1;}
+    }else f.shootCd=0.15;
+  }
+  if(keys.r&&f.ammo<14&&f.reload<=0)f.reload=1.1;
+  /* loot pickup */
+  LOOT.forEach(function(l){
+    if(l.taken)return;
+    if(dist(f.x,f.z,l.x,l.z)<2.1&&Math.abs(f.y-l.y)<3){
+      if(l.type==='shield'&&f.shield>=100)return;
+      if(l.type==='med'&&f.hp>=100)return;
+      l.taken=true;
+      if(l.type==='shield'){f.shield=Math.min(100,f.shield+40);say('Shield cell +40 — shield '+Math.round(f.shield));}
+      else if(l.type==='med'){f.hp=Math.min(100,f.hp+45);say('Medkit +45 — health '+Math.round(f.hp));}
+      else{f.weapon=Math.min(3,f.weapon+1);f.ammo=14;say('Weapon upgrade Lv'+f.weapon+' — more damage!');}
+    }});
+}
+function step(dt){
+  if(s.over)return;
+  dt=Math.min(dt,0.05);s.t+=dt;
+  if(s.msgT>0)s.msgT-=dt;if(s.shake>0)s.shake-=dt;
+  s.tracers=s.tracers.filter(function(t){t.t-=dt;return t.t>0});
+  /* ring schedule */
+  var plan=RING_PLAN[Math.min(s.ringPhase,RING_PLAN.length-1)];
+  s.ringT-=dt;
+  if(!s.ringShrinking&&s.ringT<=0&&s.ringPhase<RING_PLAN.length-1){
+    s.ringShrinking=true;s.ringFrom=s.ringR;s.ringTo=plan.to;s.ringT=plan.shrink;
+    say('⚠ Ring shrinking to '+plan.to+' — get inside!');
+  }else if(s.ringShrinking){
+    var p=1-clamp(s.ringT/plan.shrink,0,1);
+    s.ringR=s.ringFrom+(s.ringTo-s.ringFrom)*p;
+    if(s.ringT<=0){s.ringShrinking=false;s.ringR=s.ringTo;s.ringPhase++;
+      plan=RING_PLAN[Math.min(s.ringPhase,RING_PLAN.length-1)];s.ringT=plan.wait;
+      say('Ring locked at '+Math.round(s.ringR)+'. '+squadsAlive()+' squads left.');}
+  }
+  var ringDmg=RING_PLAN[Math.min(s.ringPhase,RING_PLAN.length-1)].dmg;
+  /* player respawn timer */
+  if(!player.alive&&s.respawnT>0){
+    s.respawnT-=dt;
+    if(s.respawnT<=0&&squadAliveCount(0)>0&&squadRespawns[0]>0){
+      squadRespawns[0]--;
+      var mate=fighters.filter(function(o){return o.squad===0&&o.alive})[0];
+      var bb=BEACONS[0],bd=999;
+      BEACONS.forEach(function(b){var d=dist(mate.x,mate.z,b.x,b.z);if(d<bd){bd=d;bb=b;}});
+      respawnAt(player,bb.x+2,bb.z+2);
+    }
+  }
+  fighters.forEach(function(f){
+    if(!f.alive){f.deadT+=dt;
+      /* enemy squads use beacons too (limited) */
+      if(f.squad!==0&&f.deadT>11&&squadAliveCount(f.squad)>0&&squadRespawns[f.squad]>0&&rnd()<dt*0.25){
+        squadRespawns[f.squad]--;
+        var bb2=BEACONS[Math.floor(rnd()*BEACONS.length)];
+        if(Math.hypot(bb2.x,bb2.z)<s.ringR)respawnAt(f,bb2.x+2,bb2.z+2);
+        else{var m2=fighters.filter(function(o){return o.squad===f.squad&&o.alive})[0];
+          if(m2)respawnAt(f,m2.x+3,m2.z+3);}
+      }
+      return;
+    }
+    if(f.slide>0)f.slide-=dt;
+    if(f.slideCd>0)f.slideCd-=dt;
+    if(f.dashCd>0)f.dashCd-=dt;
+    if(f.domeCd>0)f.domeCd-=dt;
+    if(f.dome>0)f.dome-=dt;
+    if(f.reload>0){f.reload-=dt;if(f.reload<=0)f.ammo=14;}
+    if(Math.hypot(f.x,f.z)>s.ringR)hurt(f,ringDmg*dt,null);
+    if(!f.alive)return;
+    if(f.player)playerStep(dt);
+    else if(f.zip)zipStep(f,dt);
+    else botThink(f,dt);
+  });
+  if(s.t>270&&!s.over){ /* hard clock: most squad health wins */
+    var best=-1,bq=-1;
+    for(var q=0;q<6;q++){var tot=0;fighters.forEach(function(f){if(f.alive&&f.squad===q)tot+=f.hp+f.shield});
+      if(tot>bq){bq=tot;best=q;}}
+    endRun(best===0,'Time! Your squad held the strongest position.');
+  }
+  checkEnd();
+}
+
+/* ---------- WebGL renderer ---------- */
+var gl=null,glCv=null,prog=null,loc={};
+function initGL(){
+  try{
+    if(typeof document==='undefined'||!cv.parentNode||!document.createElement)return false;
+    glCv=document.createElement('canvas');glCv.width=960;glCv.height=600;
+    glCv.style.cssText='position:absolute;inset:0;width:100%;height:100%';
+    if(cv.parentNode.style&&!cv.parentNode.style.position)cv.parentNode.style.position='relative';
+    cv.parentNode.insertBefore(glCv,cv);
+    cv.style.position='relative';cv.style.zIndex='2';
+    gl=glCv.getContext('webgl',{antialias:true})||glCv.getContext('experimental-webgl');
+    if(!gl)return false;
+    var vs='attribute vec3 p;attribute vec3 c;uniform mat4 m;varying vec3 v;'+
+      'void main(){v=c;gl_Position=m*vec4(p,1.0);}';
+    var fs='precision mediump float;varying vec3 v;'+
+      'void main(){gl_FragColor=vec4(v,1.0);}';
+    function sh(type,src){var o=gl.createShader(type);gl.shaderSource(o,src);gl.compileShader(o);return o;}
+    prog=gl.createProgram();
+    gl.attachShader(prog,sh(gl.VERTEX_SHADER,vs));
+    gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,fs));
+    gl.linkProgram(prog);gl.useProgram(prog);
+    loc.p=gl.getAttribLocation(prog,'p');loc.c=gl.getAttribLocation(prog,'c');
+    loc.m=gl.getUniformLocation(prog,'m');
+    gl.enable(gl.DEPTH_TEST);
+    return true;
+  }catch(e){gl=null;return false;}
+}
+var verts=[];
+function hex(c){var n=parseInt(c.slice(1),16);return[((n>>16)&255)/255,((n>>8)&255)/255,(n&255)/255]}
+function shade(c,f){return[c[0]*f,c[1]*f,c[2]*f]}
+function tri(a,b,c,col){verts.push(a[0],a[1],a[2],col[0],col[1],col[2],
+  b[0],b[1],b[2],col[0],col[1],col[2],c[0],c[1],c[2],col[0],col[1],col[2]);}
+function quad(a,b,c,d,col){tri(a,b,c,col);tri(a,c,d,col);}
+function box(x,y,z,w,h,d,col,ry){
+  var c=Math.cos(ry||0),sn=Math.sin(ry||0),hw=w/2,hd=d/2;
+  function P(px,py,pz){return[x+px*c-pz*sn,y+py,z+px*sn+pz*c]}
+  var a=P(-hw,0,-hd),b=P(hw,0,-hd),e=P(hw,0,hd),f=P(-hw,0,hd);
+  var a2=P(-hw,h,-hd),b2=P(hw,h,-hd),e2=P(hw,h,hd),f2=P(-hw,h,hd);
+  quad(a2,b2,e2,f2,shade(col,1.14));quad(a,f,e,b,shade(col,0.55));
+  quad(a,b,b2,a2,shade(col,0.8));quad(e,f,f2,e2,shade(col,0.94));
+  quad(f,a,a2,f2,shade(col,0.68));quad(b,e,e2,b2,shade(col,0.86));
+}
+function sphere(x,y,z,r,col,squash){
+  var lat=8,lon=12,i,j;
+  function P(la,lo){return[x+Math.cos(la)*Math.sin(lo)*r,
+    y+Math.sin(la)*r*(squash||1),z+Math.cos(la)*Math.cos(lo)*r]}
+  for(i=0;i<lat;i++)for(j=0;j<lon;j++){
+    var la1=-Math.PI/2+Math.PI*i/lat,la2=-Math.PI/2+Math.PI*(i+1)/lat;
+    var lo1=2*Math.PI*j/lon,lo2=2*Math.PI*(j+1)/lon;
+    quad(P(la1,lo1),P(la1,lo2),P(la2,lo2),P(la2,lo1),shade(col,0.78+0.3*Math.sin(la2)));
+  }
+}
+function cone(x,y,z,r,h,col){
+  var n=10;for(var i=0;i<n;i++){var a1=2*Math.PI*i/n,a2=2*Math.PI*(i+1)/n;
+    tri([x+Math.sin(a1)*r,y,z+Math.cos(a1)*r],[x+Math.sin(a2)*r,y,z+Math.cos(a2)*r],
+        [x,y+h,z],shade(col,i%2?0.85:1));}
+}
+function beam(ax,ay,az,bx,by,bz,th,col){
+  var dx=bx-ax,dy=by-ay,dz=bz-az,len=Math.hypot(dx,dy,dz)||1;
+  var ux=-dz/len,uz=dx/len; /* horizontal perpendicular */
+  var a1=[ax+ux*th,ay,az+uz*th],a2=[ax-ux*th,ay,az-uz*th];
+  var b1=[bx+ux*th,by,bz+uz*th],b2=[bx-ux*th,by,bz-uz*th];
+  quad(a1,a2,b2,b1,col);
+  quad([a1[0],a1[1]+th,a1[2]],[b1[0],b1[1]+th,b1[2]],[b2[0],b2[1]+th,b2[2]],[a2[0],a2[1]+th,a2[2]],shade(col,1.15));
+}
+function fighterMesh(f){
+  var col=hex(f.color),fx=Math.sin(f.face),fz=Math.cos(f.face),ex=-fz,ez=fx;
+  var slide=f.slide>0,hipY=f.y+(slide?0.45:0.95),lean=slide?0.85:(f.climb?0.4:0.12);
+  var bx=f.x+fx*lean*0.4,bz=f.z+fz*lean*0.4;
+  var swing=Math.sin(f.wob)*0.45;
+  /* legs */
+  sphere(bx+ex*0.24+fx*(slide?0.75:swing),f.y+0.28,bz+ez*0.24+fz*(slide?0.75:swing),0.24,shade(col,0.55),1.5);
+  sphere(bx-ex*0.24+fx*(slide?-0.4:-swing),f.y+0.28,bz-ez*0.24+fz*(slide?-0.4:-swing),0.24,shade(col,0.55),1.5);
+  /* torso armour + backpack */
+  sphere(bx,hipY+0.35,bz,0.52,col,1.25);
+  box(bx-fx*0.5,hipY+0.15,bz-fz*0.5,0.6,0.85,0.35,shade(col,0.7),f.face);
+  box(bx+fx*0.42,hipY+0.35,bz+fz*0.42,0.62,0.55,0.22,[0.16,0.18,0.24],f.face); /* chest plate */
+  /* head + visor + crest */
+  var hy=hipY+1.15;
+  sphere(bx+fx*0.12,hy,bz+fz*0.12,0.36,[0.98,0.82,0.66],1);
+  box(bx+fx*0.4,hy-0.02,bz+fz*0.4,0.5,0.18,0.14,hex('#111827'),f.face);
+  cone(bx,hy+0.3,bz,0.2,0.5,col);
+  /* arms + gun */
+  sphere(bx+ex*0.58+fx*0.3,hipY+0.45,bz+ez*0.58+fz*0.3,0.2,col,1.4);
+  sphere(bx-ex*0.58+fx*0.3,hipY+0.45,bz-ez*0.58+fz*0.3,0.2,col,1.4);
+  box(bx+fx*0.85,hipY+0.42,bz+fz*0.85,0.16,0.2,1.15,[0.1,0.11,0.15],f.face);
+  box(bx+fx*1.35,hipY+0.5,bz+fz*1.35,0.1,0.1,0.3,hex('#f59e0b'),f.face);
+  if(f.player)cone(bx,hy+1.0+Math.sin(s.t*5)*0.12,bz,0.3,0.5,[1,0.85,0.2]);
+  if(f.dome>0){ /* Rift Dome: ring of glowing shards */
+    for(var di=0;di<14;di++){var da=di/14*6.283+s.t*1.6;
+      sphere(f.x+Math.sin(da)*3.1,f.y+1.6+Math.sin(s.t*3+di)*0.5,f.z+Math.cos(da)*3.1,0.3,hex('#67e8f9'),1);}
+    for(var dj=0;dj<8;dj++){var db=dj/8*6.283-s.t;
+      sphere(f.x+Math.sin(db)*1.9,f.y+3.6,f.z+Math.cos(db)*1.9,0.26,hex('#a5f3fc'),1);}
+  }
+}
+function buildScene(){
+  verts=[];
+  /* sea + island */
+  box(0,-3.4,0,420,1,420,hex('#2563eb'),0);
+  box(0,-1.6,0,204,1.6,204,hex('#e7d8a8'),0);
+  box(0,-0.55,0,196,0.55,196,hex('#57b368'),0);
+  /* paths */
+  box(0,0.02,0,7,0.06,190,hex('#cbb98a'),0);box(0,0.02,0,190,0.06,7,hex('#cbb98a'),0);
+  /* hills + trees + rocks outside town */
+  for(var i=0;i<22;i++){var a=i/22*6.283+0.3,r=78+(i*29)%16;
+    var hx=Math.sin(a)*r,hz=Math.cos(a)*r;
+    cone(hx,-0.5,hz,9+(i%4)*2.5,11+(i%5)*3,hex(i%2?'#3f9155':'#6b7f8e'));}
+  for(var ti=0;ti<36;ti++){var ta=ti*2.399,tr=18+(ti*41)%70;
+    var tx=Math.sin(ta)*tr,tz=Math.cos(ta)*tr;
+    if(groundAt(tx,tz,99)>0.5)continue;
+    box(tx,0,tz,0.45,2.2,0.45,hex('#7c4a21'),0);
+    cone(tx,2.0,tz,1.9,3.6,hex(ti%3?'#2f9e5f':'#e08a3c'));
+    sphere(tx,4.6,tz,1.15,hex('#43b96e'),1);}
+  for(var ki=0;ki<14;ki++){var ka=ki*1.7+1,kr=30+(ki*53)%58;
+    sphere(Math.sin(ka)*kr,0.4,Math.cos(ka)*kr,1.6+(ki%3)*0.7,hex('#8a94a6'),0.7);}
+  /* buildings with roofs, windows, doors */
+  SOLIDS.forEach(function(b){
+    var col=hex(b.c);
+    box(b.x,0,b.z,b.w,b.h,b.d,col,0);
+    box(b.x,b.h,b.z,b.w+0.7,0.45,b.d+0.7,shade(col,0.62),0);
+    if(b.kind==='bldg'||b.kind==='spire'){
+      var rows=Math.max(1,Math.floor(b.h/3));
+      for(var wy=0;wy<rows;wy++)for(var wx=-1;wx<=1;wx++){
+        box(b.x+wx*b.w/3.4,1.6+wy*3,b.z+b.d/2+0.06,1.1,1.4,0.12,hex('#bfe9ff'),0);
+        box(b.x+wx*b.w/3.4,1.6+wy*3,b.z-b.d/2-0.06,1.1,1.4,0.12,hex('#8fd0f2'),0);}
+      box(b.x,0,b.z+b.d/2+0.08,1.7,2.7,0.16,hex('#334155'),0);
+      box(b.x,b.h+0.45,b.z,2.2,1.1,2.2,shade(col,0.8),0); /* roof unit: climb reward */
+    }
+  });
+  /* spire beacon light */
+  sphere(0,18.6+Math.sin(s.t*2.5)*0.4,0,1.15,hex('#c4b5fd'),1);
+  cone(0,16.4,0,1.7,2.2,hex('#7c5cff'));
+  /* ziplines + towers */
+  ZIPS.forEach(function(z){
+    beam(z.ax,z.ay,z.az,z.bx,z.by,z.bz,0.09,hex('#f8fafc'));
+    beam(z.ax,z.ay-0.35,z.az,z.bx,z.by-0.35,z.bz,0.05,hex('#f59e0b'));
+    sphere(z.ax,z.ay,z.az,0.55,hex('#f59e0b'),1);
+    sphere(z.bx,z.by,z.bz,0.55,hex('#f59e0b'),1);
+  });
+  /* respawn beacons */
+  BEACONS.forEach(function(b,bi){
+    box(b.x,0,b.z,3.4,0.5,3.4,hex('#334155'),0);
+    box(b.x,0.5,b.z,1.1,5.2,1.1,hex('#475569'),0);
+    sphere(b.x,6.3+Math.sin(s.t*3+bi)*0.35,b.z,0.95,hex('#22d3ee'),1);
+    cone(b.x,4.9,b.z,1.25,1.6,hex('#0ea5e9'));
+  });
+  /* loot */
+  LOOT.forEach(function(l){
+    if(l.taken)return;
+    var bobY=l.y+0.75+Math.sin(s.t*3+l.bob)*0.18;
+    if(l.type==='shield'){box(l.x,bobY-0.4,l.z,0.85,0.85,0.85,hex('#38bdf8'),s.t*1.5);
+      sphere(l.x,bobY+0.15,l.z,0.3,[1,1,1],1);}
+    else if(l.type==='med'){box(l.x,bobY-0.35,l.z,0.95,0.7,0.95,[1,1,1],s.t);
+      box(l.x,bobY-0.1,l.z,0.7,0.22,0.24,hex('#ef4444'),s.t);
+      box(l.x,bobY-0.1,l.z,0.24,0.22,0.7,hex('#ef4444'),s.t);}
+    else{box(l.x,bobY-0.3,l.z,1.15,0.55,0.6,hex('#f59e0b'),s.t*1.2);
+      box(l.x,bobY+0.05,l.z,0.18,0.5,0.18,hex('#fde68a'),0);}
+  });
+  /* ring wall: orange pillars + top beam ring */
+  for(var ri=0;ri<40;ri++){var ra=ri/40*6.283;
+    var rx=Math.sin(ra)*s.ringR,rz=Math.cos(ra)*s.ringR;
+    box(rx,0,rz,0.7,13+Math.sin(s.t*4+ri)*1.2,0.7,hex(ri%2?'#f97316':'#fdba74'),ra);}
+  /* tracers */
+  s.tracers.forEach(function(t){beam(t.ax,t.ay,t.az,t.bx,t.by,t.bz,0.06,hex(t.c));});
+  fighters.forEach(function(f){if(f.alive)fighterMesh(f)});
+}
+var camPos={x:0,y:8,z:0};
+function matMVP(){
+  var focus=player.alive?player:(fighters.filter(function(f){return f.squad===0&&f.alive})[0]||player);
+  var yaw=player.yaw,slide=player.slide>0;
+  var back=player.zip?15:11.5,up=slide?4.2:6.4;
+  camPos.x=focus.x-Math.sin(yaw)*back;
+  camPos.z=focus.z-Math.cos(yaw)*back;
+  camPos.y=focus.y+up+(s.shake>0?Math.sin(s.t*70)*s.shake*0.6:0);
+  var tx=focus.x+Math.sin(yaw)*9,ty=focus.y+1.7,tz=focus.z+Math.cos(yaw)*9;
+  var zx=camPos.x-tx,zy=camPos.y-ty,zz=camPos.z-tz,zl=Math.hypot(zx,zy,zz);zx/=zl;zy/=zl;zz/=zl;
+  var xx=zz,xy=0,xz=-zx,xl=Math.hypot(xx,xz)||1;xx/=xl;xz/=xl;
+  var yx=zy*xz-zz*xy,yy=zz*xx-zx*xz,yz=zx*xy-zy*xx;
+  var f=1/Math.tan(0.6),asp=960/600,near=0.1,far=460;
+  var P=[f/asp,0,0,0, 0,f,0,0, 0,0,(far+near)/(near-far),-1, 0,0,2*far*near/(near-far),0];
+  var V=[xx,yx,zx,0, xy,yy,zy,0, xz,yz,zz,0,
+    -(xx*camPos.x+xy*camPos.y+xz*camPos.z),-(yx*camPos.x+yy*camPos.y+yz*camPos.z),
+    -(zx*camPos.x+zy*camPos.y+zz*camPos.z),1];
+  var M=new Array(16);
+  for(var c=0;c<4;c++)for(var r=0;r<4;r++)
+    M[c*4+r]=P[r]*V[c*4]+P[4+r]*V[c*4+1]+P[8+r]*V[c*4+2]+P[12+r]*V[c*4+3];
+  camPos.basis={xx:xx,xy:xy,xz:xz,yx:yx,yy:yy,yz:yz,zx:zx,zy:zy,zz:zz};
+  return M;
+}
+function project(x,y,z){
+  if(!camPos.basis)return null;
+  var dx=x-camPos.x,dy=y-camPos.y,dz=z-camPos.z,b=camPos.basis;
+  var cx=dx*b.xx+dy*b.xy+dz*b.xz,cy=dx*b.yx+dy*b.yy+dz*b.yz,cz=dx*b.zx+dy*b.zy+dz*b.zz;
+  if(cz>-1)return null;
+  var f=1/Math.tan(0.6);
+  return{x:W/2+(cx/(-cz))*(f/(960/600))*W/2,y:H/2-(cy/(-cz))*f*H/2,d:-cz};
+}
+function drawGL(){
+  if(!gl&&!initGL())return false;
+  buildScene();
+  gl.viewport(0,0,960,600);
+  gl.clearColor(0.52,0.76,0.96,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  var buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(verts),gl.DYNAMIC_DRAW);
+  gl.enableVertexAttribArray(loc.p);gl.enableVertexAttribArray(loc.c);
+  gl.vertexAttribPointer(loc.p,3,gl.FLOAT,false,24,0);
+  gl.vertexAttribPointer(loc.c,3,gl.FLOAT,false,24,12);
+  gl.uniformMatrix4fv(loc.m,false,matMVP());
+  gl.drawArrays(gl.TRIANGLES,0,verts.length/6);
+  gl.deleteBuffer(buf);
+  return true;
+}
+
+/* ---------- HUD overlay ---------- */
+function bar(x,y,w,h,frac,col,label){
+  ctx.fillStyle='rgba(15,23,42,.78)';ctx.beginPath();ctx.roundRect(x-3,y-3,w+6,h+6,7);ctx.fill();
+  ctx.fillStyle='#334155';ctx.fillRect(x,y,w,h);
+  ctx.fillStyle=col;ctx.fillRect(x,y,w*clamp(frac,0,1),h);
+  ctx.fillStyle='#fff';ctx.font='800 13px Arial';ctx.textAlign='left';ctx.fillText(label,x+6,y+h-3);
+}
+function drawHUD(){
+  if(!ctx)return;
+  ctx.clearRect(0,0,W,H);
+  if(!gl){ctx.fillStyle='#7dd3fc';ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#0f172a';ctx.font='900 30px Arial';ctx.textAlign='center';
+    ctx.fillText('Apex Drift needs WebGL for Driftfall Isle.',W/2,H/2);}
+  var plan=RING_PLAN[Math.min(s.ringPhase,RING_PLAN.length-1)];
+  /* top-left status */
+  ctx.fillStyle='rgba(15,23,42,.74)';ctx.beginPath();ctx.roundRect(14,12,452,92,16);ctx.fill();
+  ctx.fillStyle='#fff';ctx.font='900 26px Arial';ctx.textAlign='left';
+  ctx.fillText('APEX DRIFT — last squad wins',30,46);
+  ctx.font='800 18px Arial';ctx.fillStyle='#bae6fd';
+  ctx.fillText('Alive '+aliveList().length+' · Squads '+squadsAlive()+'/6 · Elims '+s.kills+
+    ' · Squad '+squadAliveCount(0)+'/3',30,74);
+  ctx.fillStyle=s.ringShrinking?'#fdba74':'#e2e8f0';ctx.font='700 16px Arial';
+  ctx.fillText(s.ringShrinking?'⚠ Ring shrinking → '+Math.round(s.ringTo)+' ('+Math.ceil(s.ringT)+'s)'
+    :'Ring '+Math.round(s.ringR)+' · shrinks in '+Math.ceil(Math.max(0,s.ringT))+'s',30,96);
+  /* kill feed */
+  ctx.font='700 14px Arial';ctx.textAlign='right';
+  s.feed.forEach(function(m,i){
+    ctx.fillStyle='rgba(15,23,42,.62)';
+    var tw=ctx.measureText(m).width+18;
+    ctx.beginPath();ctx.roundRect(W-14-tw,12+i*26,tw,22,8);ctx.fill();
+    ctx.fillStyle='#fde68a';ctx.fillText(m,W-23,28+i*26);});
+  ctx.textAlign='left';
+  /* minimap */
+  var mx=W-92,my=150,mr=72;
+  ctx.fillStyle='rgba(15,23,42,.66)';ctx.beginPath();ctx.arc(mx,my,mr+8,0,6.29);ctx.fill();
+  ctx.fillStyle='#2c6e49';ctx.beginPath();ctx.arc(mx,my,mr,0,6.29);ctx.fill();
+  ctx.strokeStyle='#f97316';ctx.lineWidth=3;ctx.beginPath();
+  ctx.arc(mx,my,mr*s.ringR/98,0,6.29);ctx.stroke();
+  BEACONS.forEach(function(b){ctx.fillStyle='#22d3ee';
+    ctx.fillRect(mx+b.x/98*mr-3,my+b.z/98*mr-3,6,6);});
+  fighters.forEach(function(f){if(!f.alive)return;
+    ctx.fillStyle=f.player?'#facc15':(f.squad===0?'#67e8f9':'#f87171');
+    ctx.beginPath();ctx.arc(mx+f.x/98*mr,my+f.z/98*mr,f.player?5:3.5,0,6.29);ctx.fill();});
+  ctx.fillStyle='#fff';ctx.font='800 12px Arial';ctx.textAlign='center';
+  ctx.fillText('DRIFTFALL',mx,my-mr-14);ctx.textAlign='left';
+  /* health / shield / abilities bottom-left */
+  bar(24,H-118,300,24,player.shield/100,'#38bdf8','SHIELD '+Math.round(player.shield)+'/100');
+  bar(24,H-86,300,24,player.hp/100,player.hp>35?'#4ade80':'#ef4444','HEALTH '+Math.round(player.hp)+'/100');
+  ctx.fillStyle='rgba(15,23,42,.74)';ctx.beginPath();ctx.roundRect(20,H-56,560,44,12);ctx.fill();
+  ctx.fillStyle='#fff';ctx.font='800 16px Arial';
+  ctx.fillText('Q Dash '+(player.dashCd>0?Math.ceil(player.dashCd)+'s':'READY')+
+    '   Z Rift Dome '+(player.dome>0?'ACTIVE '+player.dome.toFixed(0)+'s':player.domeCd>0?Math.ceil(player.domeCd)+'s':'READY')+
+    '   Ammo '+(player.reload>0?'…':player.ammo)+'/14  Gun Lv'+player.weapon,34,H-28);
+  ctx.fillStyle='rgba(255,255,255,.94)';ctx.font='700 15px Arial';
+  ctx.fillText('WASD move · Arrows turn · Mouse/F shoot · Shift slide · Space jump/climb · E zipline/beacon · Q dash · Z dome · R reload',24,H-128);
+  /* crosshair + state tags */
+  ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(W/2-11,H/2);ctx.lineTo(W/2+11,H/2);
+  ctx.moveTo(W/2,H/2-11);ctx.lineTo(W/2,H/2+11);ctx.stroke();
+  var tag=player.zip?'ZIPLINE — Space to drop':player.climb?'CLIMBING…':player.slide>0?'SLIDING!':
+    player.dome>0?'RIFT DOME ACTIVE':!player.alive?'DOWN — beacon respawn '+Math.ceil(Math.max(0,s.respawnT))+'s':'';
+  if(tag){ctx.textAlign='center';ctx.font='900 20px Arial';ctx.fillStyle='#fde047';
+    ctx.fillText(tag,W/2,H/2+52);ctx.textAlign='left';}
+  /* BOT name labels + hp pips (projected) */
+  ctx.font='800 12px Arial';ctx.textAlign='center';
+  fighters.forEach(function(f){
+    if(f.player||!f.alive)return;
+    var p=project(f.x,f.y+2.9,f.z);
+    if(p&&p.d<70&&p.x>0&&p.x<W&&p.y>0&&p.y<H){
+      ctx.fillStyle='rgba(15,23,42,.62)';
+      var tw=ctx.measureText(f.name).width+12;
+      ctx.beginPath();ctx.roundRect(p.x-tw/2,p.y-14,tw,19,7);ctx.fill();
+      ctx.fillStyle=f.squad===0?'#a5f3fc':'#fecaca';ctx.fillText(f.name,p.x,p.y);
+      ctx.fillStyle='#334155';ctx.fillRect(p.x-22,p.y+7,44,5);
+      ctx.fillStyle=f.squad===0?'#22d3ee':'#ef4444';
+      ctx.fillRect(p.x-22,p.y+7,44*clamp((f.hp+f.shield)/200,0,1),5);
+    }});
+  ctx.textAlign='left';
+  if(s.msgT>0&&s.msg){
+    ctx.textAlign='center';ctx.font='900 27px Arial';
+    var mw=ctx.measureText(s.msg).width+44;
+    ctx.fillStyle='rgba(15,23,42,.68)';
+    ctx.beginPath();ctx.roundRect(W/2-mw/2,116,mw,50,16);ctx.fill();
+    ctx.fillStyle='#fff';ctx.fillText(s.msg,W/2,150);ctx.textAlign='left';
+  }
+  if(s.over){
+    ctx.fillStyle='rgba(15,23,42,.55)';ctx.fillRect(0,0,W,H);
+    ctx.textAlign='center';ctx.fillStyle=s.won?'#fde047':'#fff';ctx.font='900 52px Arial';
+    ctx.fillText(s.won?'🏆 CHAMPIONS!':'SQUAD WIPED',W/2,H/2-10);
+    ctx.font='800 22px Arial';ctx.fillStyle='#e2e8f0';
+    ctx.fillText(s.msg,W/2,H/2+34);ctx.textAlign='left';
+  }
+}
+say('Apex Drift: 6 squads drop on Driftfall! Loot shield cells, slide (Shift), zipline + climb, last squad wins.');
+return {
+  step:step,
+  draw:function(){drawGL();drawHUD();},
+  state:function(){
+    var ne=player.alive?nearestEnemy(player,999):null;
+    return{over:s.over,won:s.won,webgl:!!gl,t:Math.round(s.t*10)/10,
+      alive:aliveList().length,squads:squadsAlive(),squadAlive:squadAliveCount(0),
+      kills:s.kills,ringR:Math.round(s.ringR),ringPhase:s.ringPhase,
+      playerHp:Math.round(player.hp),shield:Math.round(player.shield),
+      playerAlive:player.alive,playerX:Math.round(player.x*10)/10,
+      playerZ:Math.round(player.z*10)/10,playerY:Math.round(player.y*10)/10,
+      yaw:player.yaw,sliding:player.slide>0,ziplining:!!player.zip,climbing:player.climb,
+      dashCd:Math.round(player.dashCd*10)/10,domeCd:Math.round(player.domeCd*10)/10,
+      dome:player.dome>0,weapon:player.weapon,
+      targetYaw:ne?Math.atan2(ne.f.x-player.x,ne.f.z-player.z):null,
+      nearestDist:ne?Math.round(ne.d*10)/10:null};}
+};
+}};
