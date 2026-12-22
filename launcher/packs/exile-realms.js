@@ -1,10 +1,10 @@
-/* Lumiblox 3D game pack exile-realms v1.0.0 - original code/art (c) Jeffery.
+/* Lumiblox 3D game pack exile-realms v1.1.0 - original code/art (c) Jeffery.
    Exile Realms: original dark action-RPG. Six classes with ascendancies,
    a 160+ node passive tree, skill gems with socketed supports, spirit
    auras, dodge roll, reactive flasks, rarity loot + inventory, three
    zones and a telegraphed multi-phase boss vs labelled BOTs.
    No third-party assets, names or code. */
-window.__LB_PACK__={id:'exile-realms',version:'1.0.0',start:function(api){
+window.__LB_PACK__={id:'exile-realms',version:'1.1.0',start:function(api){
 'use strict';
 api=api||{};
 var cv=api.canvas||{width:960,height:600,getContext:function(){return null}};
@@ -205,19 +205,19 @@ function link(a,b){if(a.adj.indexOf(b.id)<0){a.adj.push(b.id);b.adj.push(a.id);
 /* ================= zones & enemies ================= */
 var ZONES=[
  {n:'Ashen Shore',sub:'Where the exile ships burn',ground:['#37312b','#3b352e','#332e28','#3e3830'],
-  accent:'#463e34',prop:'rock',sky:'#0c0a09',count:14,
+  accent:'#5a4d3a',prop:'rock',sky:'#0c0a09',detail:'#6b5b43',wet:'#1d4e5e',count:14,
   foes:[{n:'Drowned Husk',kind:'melee',hp:46,dmg:9,sp:3.4,col:'#78716c',xp:14},
         {n:'Shore Stalker',kind:'melee',hp:38,dmg:11,sp:4.6,col:'#a16207',xp:16},
         {n:'Ash Spitter',kind:'ranged',hp:36,dmg:10,sp:3.0,col:'#b45309',xp:18},
         {n:'Wreck Brute',kind:'brute',hp:120,dmg:17,sp:2.5,col:'#57534e',xp:30}]},
  {n:'Sunken Mire',sub:'The water remembers every name',ground:['#1f2b1d','#232f20','#1c281b','#26331f'],
-  accent:'#2e4023',prop:'tree',sky:'#071008',count:18,
+  accent:'#3d5a2a',prop:'tree',sky:'#071008',detail:'#4d7c0f',wet:'#123f3a',count:18,
   foes:[{n:'Mire Husk',kind:'melee',hp:72,dmg:13,sp:3.6,col:'#4d7c0f',xp:22},
         {n:'Thorn Stalker',kind:'melee',hp:58,dmg:16,sp:5.0,col:'#65a30d',xp:24},
         {n:'Bog Witch',kind:'ranged',hp:54,dmg:16,sp:3.2,col:'#7c3aed',xp:28},
         {n:'Mire Colossus',kind:'brute',hp:185,dmg:24,sp:2.6,col:'#365314',xp:44}]},
  {n:'Ember Citadel',sub:'Vaelith, the Ashen Warden, waits',ground:['#2e1e1b','#33221e','#2a1b18','#37251f'],
-  accent:'#452620',prop:'pillar',sky:'#120606',count:10,
+  accent:'#5c3226',prop:'pillar',sky:'#120606',detail:'#7c2d12',wet:'#f97316',count:10,
   foes:[{n:'Ember Husk',kind:'melee',hp:96,dmg:17,sp:3.9,col:'#b91c1c',xp:32},
         {n:'Cinder Archer',kind:'ranged',hp:70,dmg:20,sp:3.4,col:'#ea580c',xp:36},
         {n:'Ashen Knight',kind:'brute',hp:240,dmg:30,sp:2.9,col:'#7f1d1d',xp:58}]}
@@ -278,11 +278,45 @@ var portal={x:0,z:-24,open:false};
 var prevKeys={},prevMouse=false,drag=null;
 function say(m){s.msg=m;s.msgT=3.6;hud(m)}
 var BOUND={x:36,z:28};
-function clampBound(e){e.x=clamp(e.x,-BOUND.x,BOUND.x);e.z=clamp(e.z,-BOUND.z,BOUND.z);
-  props.forEach(function(pr){if(!pr.r)return;
-    var d=dist(e.x,e.z,pr.x,pr.z);
-    if(d<pr.r+0.45&&d>0.01){e.x=pr.x+(e.x-pr.x)/d*(pr.r+0.45);
-      e.z=pr.z+(e.z-pr.z)/d*(pr.r+0.45);}});}
+function clampBound(e){
+  var er=e.r||0.45;
+  for(var pass=0;pass<2;pass++){
+    e.x=clamp(e.x,-BOUND.x,BOUND.x);e.z=clamp(e.z,-BOUND.z,BOUND.z);
+    props.forEach(function(pr){if(!pr.r)return;
+      var d=dist(e.x,e.z,pr.x,pr.z),min=pr.r+er;
+      if(d<min){if(d>0.01){e.x=pr.x+(e.x-pr.x)/d*min;
+          e.z=pr.z+(e.z-pr.z)/d*min;}
+        else{e.x=pr.x;e.z=pr.z+min;}}});
+  }
+  e.x=clamp(e.x,-BOUND.x,BOUND.x);e.z=clamp(e.z,-BOUND.z,BOUND.z);
+}
+/* ================= terrain heightfield =================
+   One continuous ground mesh per zone (no tiles, no void beyond the
+   walls). groundY() is the single source of truth: the mesh, player,
+   BOTs, props, loot, telegraphs and camera all sample it, so nothing
+   floats or sinks. The central path, spawn, portal and boss arena are
+   flattened; outside the playable bounds the ground rises into hills. */
+function hash2(x,z){var n=Math.sin(x*127.1+z*311.7+s.zone*74.7)*43758.5453;
+  return n-Math.floor(n);}
+function vnoise(x,z){
+  var xi=Math.floor(x),zi=Math.floor(z),xf=x-xi,zf=z-zi;
+  var u=xf*xf*(3-2*xf),v=zf*zf*(3-2*zf);
+  var a=hash2(xi,zi),b=hash2(xi+1,zi),c=hash2(xi,zi+1),d=hash2(xi+1,zi+1);
+  return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v;
+}
+function groundY(x,z){
+  var h=(vnoise(x*0.05,z*0.05)-0.5)*0.95+
+        (vnoise(x*0.14+9,z*0.14-4)-0.5)*0.30;
+  var path=clamp((Math.abs(x)-3.2)/5,0,1);
+  h*=0.10+0.90*path*path;
+  var flat=Math.min(dist(x,z,0,22),dist(x,z,0,-24));
+  var f=clamp((flat-4)/7,0,1);h*=0.12+0.88*f;
+  if(s.zone===2){var bf=clamp((dist(x,z,0,-18)-6)/8,0,1);
+    h*=0.18+0.82*bf;}
+  var edge=Math.max(Math.abs(x)-BOUND.x,Math.abs(z)-BOUND.z);
+  if(edge>0)h+=Math.pow(edge,1.35)*0.20+edge*0.10;
+  return h;
+}
 
 /* derived stats: class + level + ascendancy + passives + gear + auras */
 function recompute(){
@@ -392,20 +426,26 @@ function spawnEnemy(def,x,z,boss){
     xp:boss?300:def.xp,face:Math.PI,atkCd:ri(0,10)/10,windup:0,windKind:null,
     hurt:0,slowT:0,slowAmt:0,burnT:0,burnDps:0,wob:rnd()*6.28,dead:false,
     abilityCd:3,phase:1,r:boss?1.5:(def.kind==='brute'?0.95:0.6)};
-  e.hp=e.maxHp;enemies.push(e);return e;
+  e.hp=e.maxHp;clampBound(e);enemies.push(e);return e;
 }
 function genZone(z){
   s.zone=z;var zone=ZONES[z];
   enemies=[];projs=[];eprojs=[];telegraphs=[];loot=[];props=[];fx=[];
   P.x=0;P.z=22;P.face=Math.PI;P.rollT=0;P.castT=0;
   portal={x:0,z:-24,open:false};s.bossPhase=0;
-  /* scenery props with colliders, kept off the central path */
-  for(var i=0;i<30;i++){
-    var px=ri(-34,34),pz=ri(-26,26);
-    if(Math.abs(px)<5||dist(px,pz,0,22)<7||dist(px,pz,0,-24)<7)continue;
-    props.push({x:px,z:pz,r:0.9+((i*37)%10)/14,kind:zone.prop,seed:i*1.7});
-  }
+  /* scenery props with colliders, kept off the central path, spaced so
+     visuals never overlap each other or the torches */
   for(var t=0;t<8;t++)props.push({x:(t%2?1:-1)*7,z:18-t*6,r:0.35,kind:'torch',seed:t});
+  for(var i=0;i<90&&props.length<34;i++){
+    var px=ri(-34,34),pz=ri(-26,26),pr2=0.9+((i*37)%10)/14;
+    if(Math.abs(px)<5||dist(px,pz,0,22)<7||dist(px,pz,0,-24)<7)continue;
+    if(z===2&&dist(px,pz,0,-18)<8)continue;
+    var clash=false;
+    for(var q=0;q<props.length;q++)
+      if(dist(px,pz,props[q].x,props[q].z)<pr2+props[q].r+1.6){clash=true;break;}
+    if(clash)continue;
+    props.push({x:px,z:pz,r:zone.prop==='tree'?0.62:(zone.prop==='pillar'?0.88:pr2),kind:zone.prop,seed:i*1.7,vr:pr2});
+  }
   /* enemy packs */
   var packs=z===2?3:5;
   for(var p=0;p<packs;p++){
@@ -860,10 +900,12 @@ function panelClick(){
   }
 }
 function camBasis(){
-  var camX=P.x,camY=(s.phase==='play'?19.5:13.5)+
-    (s.shake>0?Math.sin(s.t*70)*s.shake*0.7:0),
-    camZ=P.z+(s.phase==='play'?14:9.5);
-  var tx=P.x,ty=0.4,tz=P.z+(s.phase==='play'?-2.2:4.5);
+  var gy=groundY(P.x,P.z);
+  var camX=P.x,camZ=P.z+(s.phase==='play'?14:9.5);
+  var camY=gy+(s.phase==='play'?19.5:13.5)+
+    (s.shake>0?Math.sin(s.t*70)*s.shake*0.7:0);
+  camY=Math.max(camY,groundY(camX,camZ)+6);
+  var tx=P.x,ty=gy+0.4,tz=P.z+(s.phase==='play'?-2.2:4.5);
   var fx=tx-camX,fy=ty-camY,fz=tz-camZ,fl=Math.hypot(fx,fy,fz);
   fx/=fl;fy/=fl;fz/=fl;
   var rx=-fz,rz=fx,rl=Math.hypot(rx,rz)||1;rx/=rl;rz/=rl;
@@ -876,7 +918,8 @@ function updateAim(){
   var dx=cam.fx+cam.rx*nx*tanF*asp+cam.ux*ny*tanF;
   var dy=cam.fy+cam.uy*ny*tanF;
   var dz=cam.fz+cam.rz*nx*tanF*asp+cam.uz*ny*tanF;
-  if(dy<-0.02){var tt=-cam.y/dy;aim.x=cam.x+dx*tt;aim.z=cam.z+dz*tt;}
+  if(dy<-0.02){var tt=(groundY(P.x,P.z)-cam.y)/dy;
+    aim.x=cam.x+dx*tt;aim.z=cam.z+dz*tt;}
   aim.ang=Math.atan2(aim.x-P.x,aim.z-P.z);
 }
 
@@ -1059,12 +1102,17 @@ function initGL(){
   try{
     if(typeof document==='undefined'||!cv.parentNode||!document.createElement)return false;
     glCv=document.createElement('canvas');glCv.width=960;glCv.height=600;
-    glCv.style.cssText='position:absolute;inset:0;width:100%;height:100%';
+    glCv.style.cssText='position:absolute;pointer-events:none;z-index:1';
     if(cv.parentNode.style&&!cv.parentNode.style.position)cv.parentNode.style.position='relative';
     cv.parentNode.insertBefore(glCv,cv);
+    /* HUD canvas must be transparent or its launcher navy background
+       (#lbCanvas{background:#0b1020}) hides the whole 3D scene */
     cv.style.position='relative';cv.style.zIndex='2';
+    cv.style.background='transparent';
     gl=glCv.getContext('webgl',{antialias:true})||glCv.getContext('experimental-webgl');
-    if(!gl)return false;
+    if(!gl){glCv.parentNode.removeChild(glCv);glCv=null;
+      cv.style.background='';return false;}
+    syncGLCanvas();
     var vs='attribute vec3 p;attribute vec3 c;uniform mat4 m;varying vec3 v;'+
       'void main(){v=c;gl_Position=m*vec4(p,1.0);}';
     var fs='precision mediump float;varying vec3 v;'+
@@ -1088,6 +1136,11 @@ function shade(c,f){return[c[0]*f,c[1]*f,c[2]*f]}
 function tri(a,b,c,col){verts.push(a[0],a[1],a[2],col[0],col[1],col[2],
   b[0],b[1],b[2],col[0],col[1],col[2],c[0],c[1],c[2],col[0],col[1],col[2]);}
 function quad(a,b,c,d,col){tri(a,b,c,col);tri(a,c,d,col);}
+function triC(a,b,c,ca,cb,cc){verts.push(a[0],a[1],a[2],ca[0],ca[1],ca[2],
+  b[0],b[1],b[2],cb[0],cb[1],cb[2],c[0],c[1],c[2],cc[0],cc[1],cc[2]);}
+function quadC(a,b,c,d,ca,cb,cc,cd){triC(a,b,c,ca,cb,cc);triC(a,c,d,ca,cc,cd);}
+function mixCol(a,b,t){return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,
+  a[2]+(b[2]-a[2])*t];}
 function box(x,y,z,w,h,d,col,ry){
   var c=Math.cos(ry||0),sn=Math.sin(ry||0),hw=w/2,hd=d/2;
   function Pp(px,py,pz){return[x+px*c+pz*sn,y+py,z-px*sn+pz*c]}
@@ -1113,36 +1166,47 @@ function cone(x,y,z,r,h,col){
         [x+Math.sin(a2)*r,y,z+Math.cos(a2)*r],[x,y+h,z],
         shade(col,i%2?0.82:1.02));}
 }
+/* discs/rings drape over the heightfield (y = height above ground) */
 function disc(x,z,r,col,y){
-  var n=22;for(var i=0;i<n;i++){var a1=2*Math.PI*i/n,a2=2*Math.PI*(i+1)/n;
-    tri([x,y||0.06,z],[x+Math.sin(a1)*r,y||0.06,z+Math.cos(a1)*r],
-        [x+Math.sin(a2)*r,y||0.06,z+Math.cos(a2)*r],col);}
+  var off=y||0.07,n=22;
+  for(var i=0;i<n;i++){var a1=2*Math.PI*i/n,a2=2*Math.PI*(i+1)/n;
+    var x1=x+Math.sin(a1)*r,z1=z+Math.cos(a1)*r;
+    var x2=x+Math.sin(a2)*r,z2=z+Math.cos(a2)*r;
+    tri([x,groundY(x,z)+off,z],[x1,groundY(x1,z1)+off,z1],
+        [x2,groundY(x2,z2)+off,z2],col);}
 }
 function ringDisc(x,z,r,col,w,y){
-  var n=26;for(var i=0;i<n;i++){var a1=2*Math.PI*i/n,a2=2*Math.PI*(i+1)/n;
-    quad([x+Math.sin(a1)*(r-w),y||0.09,z+Math.cos(a1)*(r-w)],
-         [x+Math.sin(a1)*r,y||0.09,z+Math.cos(a1)*r],
-         [x+Math.sin(a2)*r,y||0.09,z+Math.cos(a2)*r],
-         [x+Math.sin(a2)*(r-w),y||0.09,z+Math.cos(a2)*(r-w)],col);}
+  var off=y||0.10,n=26;
+  for(var i=0;i<n;i++){var a1=2*Math.PI*i/n,a2=2*Math.PI*(i+1)/n;
+    var pts=[[x+Math.sin(a1)*(r-w),z+Math.cos(a1)*(r-w)],
+             [x+Math.sin(a1)*r,z+Math.cos(a1)*r],
+             [x+Math.sin(a2)*r,z+Math.cos(a2)*r],
+             [x+Math.sin(a2)*(r-w),z+Math.cos(a2)*(r-w)]];
+    quad(pts.map(function(q){return[q[0],groundY(q[0],q[1])+off,q[1]]})[0],
+         pts.map(function(q){return[q[0],groundY(q[0],q[1])+off,q[1]]})[1],
+         pts.map(function(q){return[q[0],groundY(q[0],q[1])+off,q[1]]})[2],
+         pts.map(function(q){return[q[0],groundY(q[0],q[1])+off,q[1]]})[3],col);}
 }
 function heroMesh(){
+  var gy=groundY(P.x,P.z);
+  disc(P.x,P.z,0.68,shade(hex(ZONES[s.zone].ground[2]),0.5),0.045);
   var cl=CLASSES[s.phase==='class'?s.hoverClass:s.classIdx];
   var fx=Math.sin(P.face),fz=Math.cos(P.face),ex=fz,ez=-fx;
   var rolling=P.rollT>0;
   var bob=rolling?0.25:Math.abs(Math.sin(P.walk))*0.1;
   var body=P.hurt>0?hex('#f87171'):hex(cl.cloak);
   var castGlow=P.castT>0;
-  if(rolling)sphere(P.x,0.75,P.z,0.72,body,1);
+  if(rolling)sphere(P.x,gy+0.75,P.z,0.72,body,1);
   else{
-    box(P.x,0.5+bob,P.z,0.82,1.05,0.52,body,P.face);
-    box(P.x-fx*0.34,0.25+bob,P.z-fz*0.34,0.95,1.25,0.16,shade(body,0.75),P.face);
-    sphere(P.x,1.92+bob,P.z,0.4,hex('#e8c39e'),1);
-    cone(P.x,2.08+bob,P.z,0.48,0.72,hex(cl.col)); /* hood */
-    sphere(P.x+fx*0.34,1.96+bob,P.z+fz*0.34,0.09,hex('#111827'),1);
+    box(P.x,gy+0.5+bob,P.z,0.82,1.05,0.52,body,P.face);
+    box(P.x-fx*0.34,gy+0.25+bob,P.z-fz*0.34,0.95,1.25,0.16,shade(body,0.75),P.face);
+    sphere(P.x,gy+1.92+bob,P.z,0.4,hex('#e8c39e'),1);
+    cone(P.x,gy+2.08+bob,P.z,0.48,0.72,hex(cl.col)); /* hood */
+    sphere(P.x+fx*0.34,gy+1.96+bob,P.z+fz*0.34,0.09,hex('#111827'),1);
     var sw=Math.sin(P.walk)*0.32;
-    box(P.x+ex*0.28+fx*sw,0,P.z+ez*0.28+fz*sw,0.3,0.55,0.3,shade(body,0.6),P.face);
-    box(P.x-ex*0.28-fx*sw,0,P.z-ez*0.28-fz*sw,0.3,0.55,0.3,shade(body,0.6),P.face);
-    var wx2=P.x+ex*0.62,wz2=P.z+ez*0.62,wy=1.25+bob;
+    box(P.x+ex*0.28+fx*sw,gy,P.z+ez*0.28+fz*sw,0.3,0.55,0.3,shade(body,0.6),P.face);
+    box(P.x-ex*0.28-fx*sw,gy,P.z-ez*0.28-fz*sw,0.3,0.55,0.3,shade(body,0.6),P.face);
+    var wx2=P.x+ex*0.62,wz2=P.z+ez*0.62,wy=gy+1.25+bob;
     if(cl.weapon==='sword'){
       box(wx2+fx*0.7,wy,wz2+fz*0.7,0.13,0.13,1.55,hex('#e7e5e4'),P.face);
       box(wx2+fx*0.15,wy,wz2+fz*0.15,0.5,0.1,0.14,hex('#facc15'),P.face);
@@ -1150,8 +1214,8 @@ function heroMesh(){
       box(wx2+fx*0.45,wy+0.55,wz2+fz*0.45,0.1,1.25,0.1,hex('#92400e'),P.face+0.35);
       box(wx2+fx*0.62,wy+0.55,wz2+fz*0.62,0.04,1.1,0.04,hex('#e7e5e4'),P.face);
     }else if(cl.weapon==='staff'){
-      box(wx2,0.35,wz2,0.11,2.15,0.11,hex('#78350f'),0);
-      sphere(wx2,2.62+bob,wz2,castGlow?0.42:0.3,hex(cl.col),1);
+      box(wx2,gy+0.35,wz2,0.11,2.15,0.11,hex('#78350f'),0);
+      sphere(wx2,gy+2.62+bob,wz2,castGlow?0.42:0.3,hex(cl.col),1);
     }else if(cl.weapon==='spear'){
       box(wx2+fx*0.8,wy+0.25,wz2+fz*0.8,0.09,0.09,2.2,hex('#a16207'),P.face);
       cone(wx2+fx*1.95,wy+0.1,wz2+fz*1.95,0.16,0.5,hex('#d6d3d1'));
@@ -1161,90 +1225,159 @@ function heroMesh(){
     }
   }
   if(P.orbitT>0)for(var b=0;b<3;b++){var ba=s.t*4.4+b*2.09;
-    box(P.x+Math.sin(ba)*3.1,1.15,P.z+Math.cos(ba)*3.1,0.12,0.12,1.15,
+    box(P.x+Math.sin(ba)*3.1,gy+1.15,P.z+Math.cos(ba)*3.1,0.12,0.12,1.15,
       hex(P.orbitCol||'#a78bfa'),ba+1.57);}
   AURAS.forEach(function(au,i){if(P.auras[au.id])
     ringDisc(P.x,P.z,1.5+i*0.35,shade(hex(au.col),0.75),0.16,0.07+i*0.02);});
 }
 function enemyMesh(e){
+  var gy=groundY(e.x,e.z);
+  disc(e.x,e.z,(e.boss?1.7:0.72)*(e.kind==='brute'?1.3:1),
+    shade(hex(ZONES[s.zone].ground[2]),0.5),0.045);
   var col=e.hurt>0?hex('#ffffff'):hex(e.col);
   var fx=Math.sin(e.face),fz=Math.cos(e.face),ex=fz,ez=-fx;
   var bob=Math.abs(Math.sin(e.wob))*0.09;
   var sc=e.boss?2.15:(e.kind==='brute'?1.45:1);
-  box(e.x,0.5*sc+bob,e.z,0.85*sc,1.0*sc,0.55*sc,col,e.face);
-  sphere(e.x,1.85*sc+bob,e.z,0.42*sc,shade(col,1.15),1);
-  sphere(e.x+fx*0.37*sc+ex*0.16*sc,1.92*sc+bob,e.z+fz*0.37*sc+ez*0.16*sc,
+  box(e.x,gy+0.5*sc+bob,e.z,0.85*sc,1.0*sc,0.55*sc,col,e.face);
+  sphere(e.x,gy+1.85*sc+bob,e.z,0.42*sc,shade(col,1.15),1);
+  sphere(e.x+fx*0.37*sc+ex*0.16*sc,gy+1.92*sc+bob,e.z+fz*0.37*sc+ez*0.16*sc,
     0.09*sc,hex('#fbbf24'),1);
-  sphere(e.x+fx*0.37*sc-ex*0.16*sc,1.92*sc+bob,e.z+fz*0.37*sc-ez*0.16*sc,
+  sphere(e.x+fx*0.37*sc-ex*0.16*sc,gy+1.92*sc+bob,e.z+fz*0.37*sc-ez*0.16*sc,
     0.09*sc,hex('#fbbf24'),1);
-  cone(e.x+ex*0.45*sc,2.05*sc+bob,e.z+ez*0.45*sc,0.15*sc,0.6*sc,shade(col,0.7));
-  cone(e.x-ex*0.45*sc,2.05*sc+bob,e.z-ez*0.45*sc,0.15*sc,0.6*sc,shade(col,0.7));
+  cone(e.x+ex*0.45*sc,gy+2.05*sc+bob,e.z+ez*0.45*sc,0.15*sc,0.6*sc,shade(col,0.7));
+  cone(e.x-ex*0.45*sc,gy+2.05*sc+bob,e.z-ez*0.45*sc,0.15*sc,0.6*sc,shade(col,0.7));
   var raise=e.windup>0?0.85:0;
-  box(e.x+ex*0.62*sc+fx*0.4,1.1*sc+bob+raise,e.z+ez*0.62*sc+fz*0.4,
+  box(e.x+ex*0.62*sc+fx*0.4,gy+1.1*sc+bob+raise,e.z+ez*0.62*sc+fz*0.4,
     0.12*sc,0.12*sc,1.25*sc,hex('#d6d3d1'),e.face+(e.windup>0?-0.9:0.35));
-  box(e.x+ex*0.3*sc,0,e.z+ez*0.3*sc,0.32*sc,0.55*sc,0.32*sc,shade(col,0.6),e.face);
-  box(e.x-ex*0.3*sc,0,e.z-ez*0.3*sc,0.32*sc,0.55*sc,0.32*sc,shade(col,0.6),e.face);
+  box(e.x+ex*0.3*sc,gy,e.z+ez*0.3*sc,0.32*sc,0.55*sc,0.32*sc,shade(col,0.6),e.face);
+  box(e.x-ex*0.3*sc,gy,e.z-ez*0.3*sc,0.32*sc,0.55*sc,0.32*sc,shade(col,0.6),e.face);
   if(e.boss){
-    box(e.x,2.5*sc+bob,e.z,0.85,0.35,0.85,hex('#facc15'),s.t*0.6);
-    box(e.x-fx*0.75,0.2,e.z-fz*0.75,2.1,3.4,0.2,hex('#450a0a'),e.face);
-    cone(e.x+ex*1.5,0,e.z+ez*1.5,0.55,2.6,hex('#7c2d12'));
-    cone(e.x-ex*1.5,0,e.z-ez*1.5,0.55,2.6,hex('#7c2d12'));
-    if(e.phase>=2)sphere(e.x,3.1*sc+bob,e.z,0.4,hex('#fb923c'),1.3);
+    box(e.x,gy+2.5*sc+bob,e.z,0.85,0.35,0.85,hex('#facc15'),s.t*0.6);
+    box(e.x-fx*0.75,gy+0.2,e.z-fz*0.75,2.1,3.4,0.2,hex('#450a0a'),e.face);
+    cone(e.x+ex*1.5,gy,e.z+ez*1.5,0.55,2.6,hex('#7c2d12'));
+    cone(e.x-ex*1.5,gy,e.z-ez*1.5,0.55,2.6,hex('#7c2d12'));
+    if(e.phase>=2)sphere(e.x,gy+3.1*sc+bob,e.z,0.4,hex('#fb923c'),1.3);
   }
-  if(e.burnT>0)cone(e.x,1.4*sc,e.z,0.42*sc,0.9,hex('#f97316'));
+  if(e.burnT>0)cone(e.x,gy+1.4*sc,e.z,0.42*sc,0.9,hex('#f97316'));
   if(e.slowT>0)ringDisc(e.x,e.z,0.95*sc,hex('#7dd3fc'),0.22,0.08);
 }
 function propMesh(pr){
+  var gy=groundY(pr.x,pr.z);
+  disc(pr.x,pr.z,Math.max(pr.r,0.5)*1.05,shade(hex(ZONES[s.zone].ground[2]),0.55),0.04);
   if(pr.kind==='torch'){
-    box(pr.x,0,pr.z,0.16,1.6,0.16,hex('#44403c'),0);
-    cone(pr.x,1.6,pr.z,0.3+Math.sin(s.t*11+pr.seed)*0.06,0.8,hex('#fb923c'));
-    sphere(pr.x,2.05,pr.z,0.2,hex('#fde68a'),1.3);
+    box(pr.x,gy-0.05,pr.z,0.16,1.65,0.16,hex('#44403c'),0);
+    cone(pr.x,gy+1.6,pr.z,0.3+Math.sin(s.t*11+pr.seed)*0.06,0.8,hex('#fb923c'));
+    sphere(pr.x,gy+2.05,pr.z,0.2,hex('#fde68a'),1.3);
   }else if(pr.kind==='tree'){
-    box(pr.x,0,pr.z,0.5,2.4,0.5,hex('#3f2d20'),pr.seed);
-    cone(pr.x,1.9,pr.z,1.7,3.4,hex('#1a2e16'));
-    cone(pr.x,3.4,pr.z,1.2,2.6,hex('#223d1b'));
+    box(pr.x,gy-0.15,pr.z,0.5,2.55,0.5,hex('#3f2d20'),pr.seed);
+    cone(pr.x,gy+1.9,pr.z,(pr.vr||pr.r)+0.35,3.4,hex('#1a2e16'));
+    cone(pr.x,gy+3.4,pr.z,(pr.vr||pr.r)*0.72+0.25,2.6,hex('#223d1b'));
   }else if(pr.kind==='pillar'){
-    box(pr.x,0,pr.z,1.15,4.4,1.15,hex('#57534e'),pr.seed);
-    box(pr.x,4.4,pr.z,1.5,0.45,1.5,hex('#78716c'),pr.seed);
-    sphere(pr.x,5.15,pr.z,0.3,hex('#f97316'),1.25);
-  }else{ /* rock / wreck */
-    sphere(pr.x,0.55,pr.z,pr.r+0.35,hex('#45403a'),0.72);
-    box(pr.x+0.7,0,pr.z+0.4,0.8,0.9,0.8,hex('#44403c'),pr.seed);
+    box(pr.x,gy-0.15,pr.z,1.15,4.55,1.15,hex('#57534e'),pr.seed);
+    box(pr.x,gy+4.4,pr.z,1.5,0.45,1.5,hex('#78716c'),pr.seed);
+    sphere(pr.x,gy+5.15,pr.z,0.3,hex('#f97316'),1.25);
+  }else{ /* rock: sphere radius == collider radius, base sunk into soil */
+    sphere(pr.x,gy+pr.r*0.42,pr.z,pr.r,hex('#4a443c'),0.72);
+    sphere(pr.x+pr.r*0.45,gy+pr.r*0.62,pr.z-pr.r*0.3,pr.r*0.55,
+      hex('#554e44'),0.8);
+  }
+}
+function terrainCol(x,z){
+  var zone=ZONES[s.zone];
+  var n=vnoise(x*0.11+31,z*0.11-17),n2=vnoise(x*0.045-13,z*0.045+7);
+  var col=mixCol(hex(zone.ground[0]),hex(zone.ground[1]),n);
+  col=mixCol(col,hex(zone.detail),clamp((n2-0.62)*1.5,0,0.45));
+  col=mixCol(col,hex(zone.ground[2]),clamp((n2-0.55)*1.8,0,0.75));
+  col=mixCol(col,hex(zone.ground[3]),clamp((0.35-n2)*1.4,0,0.6));
+  /* worn central path */
+  var pathW=Math.exp(-(x*x)/7.5);
+  if(Math.abs(z)<BOUND.z+2)col=mixCol(col,hex(zone.accent),pathW*0.85);
+  /* low wet ground: shore pools / mire water / ember cracks */
+  var h=groundY(x,z);
+  if(s.zone===2){if(n2>0.78&&Math.abs(x)>3.5)
+    col=mixCol(col,hex(zone.wet),clamp((n2-0.78)*3.2,0,0.8));}
+  else if(h<-0.30)col=mixCol(col,hex(zone.wet),clamp((-h-0.30)*1.6,0,0.8));
+  /* slope shading */
+  var slope=Math.abs(groundY(x+1.2,z)-h)+Math.abs(groundY(x,z+1.2)-h);
+  col=shade(col,clamp(1.08-slope*0.55,0.55,1.1));
+  /* distance fade into the sky colour (no hard void edge) */
+  var d=dist(x,z,P.x,P.z);
+  if(d>42)col=mixCol(col,hex(zone.sky),clamp((d-42)/34,0,0.92));
+  return col;
+}
+function buildTerrain(){
+  var step=2,x0=-66,x1=66,z0=-54,z1=54;
+  for(var z=z0;z<z1;z+=step)for(var x=x0;x<x1;x+=step){
+    var a=[x,groundY(x,z),z],b=[x+step,groundY(x+step,z),z];
+    var c=[x+step,groundY(x+step,z+step),z+step],d=[x,groundY(x,z+step),z+step];
+    quadC(a,b,c,d,terrainCol(x,z),terrainCol(x+step,z),
+      terrainCol(x+step,z+step),terrainCol(x,z+step));
+  }
+  /* path slabs sitting on the flattened path */
+  var zone=ZONES[s.zone];
+  for(var pz=-BOUND.z+1;pz<BOUND.z;pz+=3){
+    var off=(hash2(3,pz*3)-0.5)*0.7;
+    box(off,groundY(off,pz)-0.03,pz,2.5,0.09,2.2,
+      shade(hex(zone.accent),0.72+hash2(pz,8)*0.3),(hash2(pz,4)-0.5)*0.14);
+  }
+  /* boundary cliff ring: continuous wall so the invisible bound reads
+     as terrain, stones grounded on the rim */
+  var wall=shade(hex(zone.ground[2]),0.62);
+  for(var bx=-BOUND.x-2;bx<=BOUND.x+2;bx+=3.4){
+    var h1=2.6+hash2(bx,1)*1.8,h2=2.6+hash2(bx,2)*1.8;
+    box(bx,groundY(bx,-BOUND.z-2.2)-0.4,-BOUND.z-2.2,3.6,h1,2.4,wall,hash2(bx,5)*0.3);
+    box(bx,groundY(bx,BOUND.z+2.2)-0.4,BOUND.z+2.2,3.6,h2,2.4,wall,hash2(bx,6)*0.3);
+  }
+  for(var bz=-BOUND.z;bz<=BOUND.z;bz+=3.4){
+    var h3=2.6+hash2(1,bz)*1.8,h4=2.6+hash2(2,bz)*1.8;
+    box(-BOUND.x-2.2,groundY(-BOUND.x-2.2,bz)-0.4,bz,2.4,h3,3.6,wall,hash2(5,bz)*0.3);
+    box(BOUND.x+2.2,groundY(BOUND.x+2.2,bz)-0.4,bz,2.4,h4,3.6,wall,hash2(6,bz)*0.3);
+  }
+  /* deterministic ground scatter: pebbles / tufts / cracks / puddles.
+     Flat or tiny and non-colliding, kept off the path and props. */
+  for(var gz=-BOUND.z+1;gz<BOUND.z;gz+=3)for(var gx=-BOUND.x+1;gx<BOUND.x;gx+=3){
+    var hx=gx+(hash2(gx,gz)-0.5)*2.2,hz=gz+(hash2(gz,gx)-0.5)*2.2;
+    if(Math.abs(hx)<3.4||dist(hx,hz,P.x,P.z)>42)continue;
+    if(dist(hx,hz,0,22)<4||dist(hx,hz,0,-24)<4.5)continue;
+    var blocked=false;
+    for(var q=0;q<props.length;q++)
+      if(dist(hx,hz,props[q].x,props[q].z)<props[q].r+0.7){blocked=true;break;}
+    if(blocked)continue;
+    var roll=hash2(gx*3+1,gz*3+2),gy=groundY(hx,hz);
+    if(roll<0.34){ /* pebble cluster */
+      box(hx,gy-0.04,hz,0.42,0.24,0.36,shade(hex(zone.ground[3]),1.25),roll*9);
+      box(hx+0.34,gy-0.04,hz+0.2,0.26,0.17,0.24,shade(hex(zone.ground[3]),1.05),roll*5);
+    }else if(roll<0.72){ /* tuft / shard */
+      cone(hx,gy-0.03,hz,0.34,0.72,hex(zone.detail));
+      cone(hx+0.3,gy-0.03,hz+0.16,0.22,0.5,shade(hex(zone.detail),0.8));
+    }else if(roll<0.9){ /* crack */
+      box(hx,gy+0.015,hz,1.5,0.035,0.16,
+        s.zone===2?hex('#ea580c'):shade(hex(zone.ground[2]),0.45),roll*12);
+    }else if(gy<-0.12||s.zone===2){ /* rare puddle / ash patch, low ground */
+      disc(hx,hz,0.55+roll*0.3,shade(hex(zone.wet),s.zone===2?0.4:0.62),0.035);
+    }else{
+      box(hx,gy-0.04,hz,0.5,0.2,0.42,shade(hex(zone.ground[3]),1.15),roll*7);
+    }
   }
 }
 function buildScene(){
   verts=[];
   var zone=ZONES[s.zone];
-  box(P.x,-1.6,P.z,120,1,120,hex(zone.sky),0);
-  var T=2.4,R=15;
-  var gx0=Math.floor((P.x-R*T)/T),gz0=Math.floor((P.z-R*T)/T);
-  for(var j=0;j<R*2;j++)for(var i=0;i<R*2;i++){
-    var x=(gx0+i)*T,z=(gz0+j)*T;
-    if(Math.abs(x)>BOUND.x+3||Math.abs(z)>BOUND.z+3)continue;
-    var hash=Math.abs((gx0+i)*31+(gz0+j)*17)%11;
-    var ci=hash===0?2:(hash%2);
-    box(x,-0.32,z,T,0.32,T,hex(zone.ground[ci]),0);
-    if(Math.abs(x)<1.4)box(x,0.005,z,T*0.6,0.05,T*0.96,hex(zone.accent),0);
-  }
-  /* boundary stones */
-  for(var bx=-BOUND.x;bx<=BOUND.x;bx+=4){
-    sphere(bx,0.5,-BOUND.z-1.6,0.95,hex('#292524'),0.8);
-    sphere(bx,0.5,BOUND.z+1.6,0.95,hex('#292524'),0.8);}
-  for(var bz=-BOUND.z;bz<=BOUND.z;bz+=4){
-    sphere(-BOUND.x-1.6,0.5,bz,0.95,hex('#292524'),0.8);
-    sphere(BOUND.x+1.6,0.5,bz,0.95,hex('#292524'),0.8);}
+  buildTerrain();
   props.forEach(function(pr){
     if(dist(pr.x,pr.z,P.x,P.z)<38)propMesh(pr);});
   /* portal */
   if(s.zone<2){
     var pc=portal.open?hex('#38bdf8'):hex('#475569');
-    box(portal.x-1.9,0,portal.z,0.55,4.6,0.55,hex('#44403c'),0);
-    box(portal.x+1.9,0,portal.z,0.55,4.6,0.55,hex('#44403c'),0);
-    box(portal.x,4.6,portal.z,4.4,0.55,0.6,hex('#57534e'),0);
+    var pgy=groundY(portal.x,portal.z);
+    disc(portal.x,portal.z,2.4,shade(hex(zone.ground[2]),0.55),0.04);
+    box(portal.x-1.9,pgy-0.15,portal.z,0.55,4.75,0.55,hex('#44403c'),0);
+    box(portal.x+1.9,pgy-0.15,portal.z,0.55,4.75,0.55,hex('#44403c'),0);
+    box(portal.x,pgy+4.6,portal.z,4.4,0.55,0.6,hex('#57534e'),0);
     if(portal.open){
-      sphere(portal.x,2.3+Math.sin(s.t*2.6)*0.25,portal.z,1.15,pc,1.65);
-      cone(portal.x,0.2,portal.z,1.5,4.2,shade(pc,0.65));
-    }else sphere(portal.x,2.3,portal.z,0.5,pc,1.4);
+      sphere(portal.x,pgy+2.3+Math.sin(s.t*2.6)*0.25,portal.z,1.15,pc,1.65);
+      cone(portal.x,pgy+0.2,portal.z,1.5,4.2,shade(pc,0.65));
+    }else sphere(portal.x,pgy+2.3,portal.z,0.5,pc,1.4);
   }
   /* telegraphs: filled disc darkens, ring closes in */
   telegraphs.forEach(function(tg){
@@ -1253,14 +1386,28 @@ function buildScene(){
     if(tg.kind==='cone'){
       var n=14;for(var i=0;i<n;i++){
         var a1=tg.ang-0.62+1.24*i/n,a2=tg.ang-0.62+1.24*(i+1)/n;
-        tri([tg.x,0.07,tg.z],[tg.x+Math.sin(a1)*tg.r,0.07,tg.z+Math.cos(a1)*tg.r],
-            [tg.x+Math.sin(a2)*tg.r,0.07,tg.z+Math.cos(a2)*tg.r],
+        var ex1=tg.x+Math.sin(a1)*tg.r,ez1=tg.z+Math.cos(a1)*tg.r;
+        var ex2=tg.x+Math.sin(a2)*tg.r,ez2=tg.z+Math.cos(a2)*tg.r;
+        tri([tg.x,groundY(tg.x,tg.z)+0.09,tg.z],
+            [ex1,groundY(ex1,ez1)+0.09,ez1],
+            [ex2,groundY(ex2,ez2)+0.09,ez2],
             shade(col,0.32+frac*0.4));}
     }else if(tg.kind==='line'){
       var a=Math.atan2(tg.x2-tg.x,tg.z2-tg.z);
-      var L=dist(tg.x,tg.z,tg.x2,tg.z2);
-      box((tg.x+tg.x2)/2,0.04,(tg.z+tg.z2)/2,tg.r*2,0.08,L,
-        shade(col,0.35+frac*0.45),a);
+      var L=dist(tg.x,tg.z,tg.x2,tg.z2),segs=Math.max(2,Math.ceil(L/2));
+      var pxn=Math.cos(a),pzn=-Math.sin(a);
+      for(var sg=0;sg<segs;sg++){
+        var t0=sg/segs,t1=(sg+1)/segs;
+        var cx0=tg.x+(tg.x2-tg.x)*t0,cz0=tg.z+(tg.z2-tg.z)*t0;
+        var cx1=tg.x+(tg.x2-tg.x)*t1,cz1=tg.z+(tg.z2-tg.z)*t1;
+        var qpts=[[cx0-pxn*tg.r,cz0-pzn*tg.r],[cx0+pxn*tg.r,cz0+pzn*tg.r],
+                  [cx1+pxn*tg.r,cz1+pzn*tg.r],[cx1-pxn*tg.r,cz1-pzn*tg.r]];
+        quad(qpts.map(function(q){return[q[0],groundY(q[0],q[1])+0.09,q[1]]})[0],
+             qpts.map(function(q){return[q[0],groundY(q[0],q[1])+0.09,q[1]]})[1],
+             qpts.map(function(q){return[q[0],groundY(q[0],q[1])+0.09,q[1]]})[2],
+             qpts.map(function(q){return[q[0],groundY(q[0],q[1])+0.09,q[1]]})[3],
+             shade(col,0.35+frac*0.45));
+      }
     }else{
       disc(tg.x,tg.z,tg.r,shade(col,tg.friendly?0.3:0.3+frac*0.38));
       ringDisc(tg.x,tg.z,tg.r,col,0.3,0.1);
@@ -1270,18 +1417,22 @@ function buildScene(){
   /* loot beams */
   loot.forEach(function(l){
     var c=l.kind==='gold'?'#facc15':(l.kind==='gem'?'#38bdf8':RAR[l.item.rar].c);
-    var bob=0.55+Math.sin(s.t*4+l.x)*0.14;
+    var lgy=groundY(l.x,l.z);
+    disc(l.x,l.z,0.5,shade(hex(ZONES[s.zone].ground[2]),0.55),0.05);
+    var bob=lgy+0.55+Math.sin(s.t*4+l.x)*0.14;
     sphere(l.x,bob,l.z,l.kind==='item'?0.42:0.32,hex(c),1);
     if(l.kind==='item'&&l.item.rar>=1)
-      box(l.x,0,l.z,0.22,5.2,0.22,shade(hex(c),0.8),s.t);
-    if(l.kind==='gem')cone(l.x,0.85,l.z,0.3,0.75,hex('#7dd3fc'));
+      box(l.x,lgy,l.z,0.22,5.2,0.22,shade(hex(c),0.8),s.t);
+    if(l.kind==='gem')cone(l.x,lgy+0.85,l.z,0.3,0.75,hex('#7dd3fc'));
   });
-  projs.forEach(function(pr){sphere(pr.x,1.25,pr.z,0.3,hex(pr.col),1);
-    sphere(pr.x-pr.vx*0.03,1.25,pr.z-pr.vz*0.03,0.2,shade(hex(pr.col),0.6),1);});
-  eprojs.forEach(function(pr){sphere(pr.x,1.25,pr.z,0.34,hex(pr.col),1);});
+  projs.forEach(function(pr){var py=groundY(pr.x,pr.z)+1.25;
+    sphere(pr.x,py,pr.z,0.3,hex(pr.col),1);
+    sphere(pr.x-pr.vx*0.03,py,pr.z-pr.vz*0.03,0.2,shade(hex(pr.col),0.6),1);});
+  eprojs.forEach(function(pr){
+    sphere(pr.x,groundY(pr.x,pr.z)+1.25,pr.z,0.34,hex(pr.col),1);});
   fx.forEach(function(f){
     if(f.ring)ringDisc(f.x,f.z,f.r*(1.15-f.t),hex(f.col),0.4,0.14);
-    else sphere(f.x,f.y,f.z,f.r,hex(f.col),1);});
+    else sphere(f.x,groundY(f.x,f.z)+f.y,f.z,f.r,hex(f.col),1);});
   enemies.forEach(function(e){if(!e.dead)enemyMesh(e)});
   heroMesh();
 }
@@ -1311,8 +1462,20 @@ function project(x,y,z){
   if(cw<=0.1)return null;
   return{x:(cx/cw*0.5+0.5)*W,y:(0.5-cy/cw*0.5)*H};
 }
+/* keep the WebGL canvas exactly under the HUD canvas at any window /
+   fullscreen size (the wrap is larger than the centred game canvas) */
+function syncGLCanvas(){
+  if(!glCv||!cv.getBoundingClientRect||!cv.parentNode)return;
+  var r=cv.getBoundingClientRect(),pr=cv.parentNode.getBoundingClientRect();
+  if(r.width<10||r.height<10)return;
+  glCv.style.left=(r.left-pr.left)+'px';
+  glCv.style.top=(r.top-pr.top)+'px';
+  glCv.style.width=r.width+'px';
+  glCv.style.height=r.height+'px';
+}
 function drawGL(){
   if(!gl&&!initGL())return false;
+  syncGLCanvas();
   buildScene();
   gl.viewport(0,0,960,600);
   var sky=hex(ZONES[s.zone].sky);
@@ -1686,7 +1849,7 @@ function drawHUD(){
   enemies.forEach(function(e){
     if(e.dead||dist(e.x,e.z,P.x,P.z)>30)return;
     if(!e.boss&&e.kind!=='brute'&&e.hp>=e.maxHp&&dist(e.x,e.z,P.x,P.z)>15)return;
-    var p=project(e.x,e.boss?5.6:2.95,e.z);if(!p)return;
+    var p=project(e.x,groundY(e.x,e.z)+(e.boss?5.6:2.95),e.z);if(!p)return;
     if(p.x<-70||p.x>W+70||p.y<0||p.y>H)return;
     ctx.font='800 11px Arial';
     var tw=ctx.measureText(e.name).width+14;
@@ -1699,7 +1862,7 @@ function drawHUD(){
   });
   loot.forEach(function(l){
     if(l.kind!=='item'||l.item.rar<1)return;
-    var p=project(l.x,2.2,l.z);if(!p)return;
+    var p=project(l.x,groundY(l.x,l.z)+2.2,l.z);if(!p)return;
     ctx.font='900 12px Arial';
     var label=RAR[l.item.rar].n+' '+l.item.name;
     var tw=ctx.measureText(label).width+16;
@@ -1707,7 +1870,7 @@ function drawHUD(){
     ctx.fillStyle=RAR[l.item.rar].c;ctx.fillText(label,p.x,p.y+1);
   });
   dmgNums.forEach(function(d){
-    var p=project(d.x,d.y,d.z);if(!p)return;
+    var p=project(d.x,groundY(d.x,d.z)+d.y,d.z);if(!p)return;
     ctx.font='900 17px Arial';ctx.fillStyle=d.col;
     ctx.fillText(d.txt,p.x,p.y);});
   ctx.textAlign='left';
@@ -1782,6 +1945,7 @@ return {
       bossHp:boss?Math.max(0,Math.ceil(boss.hp)):null,
       bossPhase:boss?boss.phase:0,portalOpen:portal.open,
       playerX:Math.round(P.x*10)/10,playerZ:Math.round(P.z*10)/10,
+      playerGroundY:Math.round(groundY(P.x,P.z)*100)/100,props:props.length,
       aimX:Math.round(aim.x*10)/10,aimZ:Math.round(aim.z*10)/10,
       enemies:aliveEnemies().map(function(e){return{name:e.name,
         x:Math.round(e.x*10)/10,z:Math.round(e.z*10)/10,
@@ -1802,7 +1966,10 @@ return {
     damageBoss:function(d){var b=bossRef();if(b)damageEnemy(b,d,{});},
     giveItem:function(rar){P.inventory.push(makeItem(s.zone,rar));},
     openPanel:function(p){s.panel=p;},
-    player:function(){return P;}
+    player:function(){return P;},
+    groundY:groundY,genZone:genZone,
+    props:function(){return props;},
+    enemiesRaw:function(){return enemies;}
   }
 };
 }};

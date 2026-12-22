@@ -1,8 +1,8 @@
-/* Lumiblox 3D game pack dungeon-delvers v1.0.0 - original code/art (c) Jeffery.
+/* Lumiblox 3D game pack dungeon-delvers v1.0.1 - original code/art (c) Jeffery.
    Dungeon Delvers: original roguelite crawler. Procedural rooms/corridors,
    melee + dash, rarity loot, gold/potions, spike traps, labelled enemy BOTs,
    3 floors with a boss floor. No third-party assets. */
-window.__LB_PACK__={id:'dungeon-delvers',version:'1.0.0',start:function(api){
+window.__LB_PACK__={id:'dungeon-delvers',version:'1.0.1',start:function(api){
 'use strict';
 api=api||{};
 var cv=api.canvas||{width:960,height:600,getContext:function(){return null}};
@@ -321,16 +321,24 @@ function step(dt){
 
 /* ---------- WebGL renderer (pattern from tumble-beans) ---------- */
 var gl=null,glCv=null,prog=null,loc={},lastMVP=null;
+function syncGLCanvas(){
+  if(!glCv||!cv.getBoundingClientRect||!cv.parentNode)return;
+  var r=cv.getBoundingClientRect(),pr=cv.parentNode.getBoundingClientRect();
+  if(r.width<10||r.height<10)return;
+  glCv.style.left=(r.left-pr.left)+'px';glCv.style.top=(r.top-pr.top)+'px';
+  glCv.style.width=r.width+'px';glCv.style.height=r.height+'px';
+}
 function initGL(){
   try{
     if(typeof document==='undefined'||!cv.parentNode||!document.createElement)return false;
     glCv=document.createElement('canvas');glCv.width=960;glCv.height=600;
-    glCv.style.cssText='position:absolute;inset:0;width:100%;height:100%';
+    glCv.style.cssText='position:absolute;pointer-events:none;z-index:1';
     if(cv.parentNode.style&&!cv.parentNode.style.position)cv.parentNode.style.position='relative';
     cv.parentNode.insertBefore(glCv,cv);
-    cv.style.position='relative';cv.style.zIndex='2';
+    cv.style.position='relative';cv.style.zIndex='2';cv.style.background='transparent';
     gl=glCv.getContext('webgl',{antialias:true})||glCv.getContext('experimental-webgl');
-    if(!gl)return false;
+    if(!gl){glCv.parentNode.removeChild(glCv);glCv=null;cv.style.background='';return false;}
+    syncGLCanvas();
     var vs='attribute vec3 p;attribute vec3 c;uniform mat4 m;varying vec3 v;'+
       'void main(){v=c;gl_Position=m*vec4(p,1.0);}';
     var fs='precision mediump float;varying vec3 v;'+
@@ -533,6 +541,7 @@ function project(x,y,z){
 }
 function drawGL(){
   if(!gl&&!initGL())return false;
+  syncGLCanvas();
   buildScene();
   gl.viewport(0,0,960,600);
   gl.clearColor(0.05,0.04,0.11,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
