@@ -40,12 +40,15 @@ section{display:none}section.on{display:block}
 .progress{height:12px;background:#241856;border-radius:999px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,#a855f7,#facc15);width:0}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#facc15;color:#111;font-weight:900;padding:12px 18px;border-radius:12px;display:none;z-index:99}
 footer{color:#8f86bd;font-size:12px;padding:24px 0}
+.drop{border:2px dashed #6d28d9;border-radius:18px;padding:34px;text-align:center;background:#140d31;cursor:pointer;margin:14px 0}
+.drop.drag{border-color:#facc15;background:#2a1b5e}
+.drop b{font-size:20px}
 @media(max-width:760px){.app{grid-template-columns:1fr}.side{position:static;height:auto}.nav{display:flex;flex-wrap:wrap}.nav button{width:auto}}
 </style></head><body>
 <div class="app">
 <aside class="side">
 <div class="logo">BLOX<span>NITE</span><br>LAUNCHER</div>
-<div class="tag">Original battle royale launcher · v1.0.0</div>
+<div class="tag">Original battle royale launcher · v1.1.0</div>
 <nav class="nav" id="nav"></nav>
 <div class="profile" id="profile"></div>
 </aside>
@@ -62,7 +65,7 @@ footer{color:#8f86bd;font-size:12px;padding:24px 0}
 </section>
 
 <section id="tab-locker"><h2>Locker</h2>
-<div class="card" style="text-align:center"><div class="avatar" id="avatar"><div class="hat" id="hat"></div><div class="head"></div><div class="body"></div><div class="legs"><i></i><i></i></div><div class="back" id="back"></div></div>
+<div class="card" style="text-align:center"><div class="avatar" id="avatar"><div class="hat" id="hat"></div><div class="head"></div><div class="body"></div><div class="legs"><i></i><i></i></div><div class="back" id="back"></div><img id="customCosmetic" alt="" style="display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:4"></div>
 <h3 id="equippedName"></h3><p class="muted" id="lockerCount"></p></div>
 <div class="grid" id="locker"></div></section>
 
@@ -71,6 +74,36 @@ footer{color:#8f86bd;font-size:12px;padding:24px 0}
 <div class="grid" id="shop"></div></section>
 
 <section id="tab-news"><h2>News</h2><div class="grid" id="news"></div></section>
+
+<section id="tab-uploads"><h2>Uploads</h2>
+<p class="muted">Upload your own games, apps, packs, cosmetics and images. Stored on this device only — nothing is sent anywhere. HTML games/apps play sandboxed; .exe apps download to launch on Windows (browsers can't run them). Epic/Fortnite builds never run here.</p>
+<div class="drop" id="dropZone"><b>⬆️ Drag &amp; drop files here</b><br><span class="muted">or click to pick — .html game/app · .zip pack · .exe app · .json pack · cosmetic/image .png .jpg .gif .webp .svg</span></div>
+<input type="file" id="fileInput" multiple hidden accept=".html,.htm,.zip,.exe,.json,.js,.png,.jpg,.jpeg,.gif,.webp,.svg,.bmp,.ico,.txt,.md">
+<div class="row">
+<label class="small">Type <select id="upType"><option value="auto">Auto-detect</option><option value="game">Game</option><option value="app">App</option><option value="pack">Pack</option><option value="cosmetic">Cosmetic</option><option value="image">Image</option></select></label>
+<input id="upName" placeholder="App/game name (optional)" class="grow">
+<label class="small">Icon <input type="file" id="upIcon" accept="image/*" style="max-width:180px"></label>
+</div>
+<div class="row" style="margin-top:12px"><input id="upSearch" placeholder="Search your library…" class="grow">
+<select id="upFilter"><option value="all">All</option><option value="game">Games</option><option value="app">Apps</option><option value="pack">Packs</option><option value="cosmetic">Cosmetics</option><option value="image">Images</option></select>
+<span class="muted small" id="upStorage"></span></div>
+<div class="grid" id="uploads"></div></section>
+
+<section id="tab-server"><h2>Bloxnite Server</h2>
+<p class="muted">Epic-backend-style services for Bloxnite: accounts, locker sync, shop, matchmaking and lobby codes. Run the free server (<code>node server.js</code> in the <code>server/</code> folder) or paste a friend's server address. Honest: this is not Epic's backend and cannot run Fortnite builds — matches still play in the Bloxnite web builds vs labelled BOTs.</p>
+<div class="card">
+<div class="row"><input id="srvUrl" class="grow" placeholder="Server address, e.g. http://localhost:8787"><button class="ghost" id="srvPing">Check server</button></div>
+<div class="row" style="margin-top:10px"><input id="srvName" placeholder="Username"><input id="srvPass" type="password" placeholder="Password">
+<button class="play" style="font-size:15px" id="srvLogin">Sign in</button><button class="ghost" id="srvRegister">Create account</button></div>
+<div id="serverBox" style="margin-top:12px"></div>
+<p class="muted" id="srvMsg"></p>
+<hr style="border-color:#322261">
+<div class="row"><label class="small">Mode <select id="srvMode"><option>solo</option><option>duo</option><option>squad</option></select></label>
+<button class="play" style="font-size:15px" id="srvQueue">🎮 Matchmaking queue</button>
+<button class="ghost" id="srvCreateLobby">🏠 Create lobby</button>
+<input id="srvCode" placeholder="Lobby code" style="text-transform:uppercase;max-width:140px">
+<button class="ghost" id="srvJoinLobby">Join lobby</button></div>
+</div></section>
 
 <section id="tab-settings"><h2>Settings</h2>
 <div class="card">
@@ -114,6 +147,7 @@ const ITEMS=[
 {id:"wrap-gold",name:"Gold Wrap",type:"Wrap",rarity:"Epic",price:100,emoji:"✨",colors:["#713f12","#fde68a"]},
 {id:"trail-rainbow",name:"Rainbow Trail",type:"Contrail",rarity:"Epic",price:100,emoji:"🌈",colors:["#312e81","#f472b6"],back:"🌈"}];
 const NEWS=[
+{t:"Uploads + Bloxnite Server",d:"Dec 22, 2026",b:"Drag-and-drop your own games, apps (exe/zip/html), packs, cosmetics and images into your library. New free Bloxnite Server: accounts, locker, shop, matchmaking, lobby codes.",e:"⬆️"},
 {t:"Bloxnite Launcher is here",d:"Dec 22, 2026",b:"A Retrac-style home for Bloxnite: seasons/builds, locker, item shop, news and settings — all original, no Epic files.",e:"🚀"},
 {t:"Top Secret season",d:"Dec 21, 2026",b:"Spy bases, vaults, disguises and helicopters in the Chapter 2 Season 2-inspired season.",e:"🕵️"},
 {t:"Realistic graphics + animation",d:"Dec 22, 2026",b:"Lumiblox packs got PBR-style lighting, shadows and procedural character animation.",e:"🎨"},
@@ -122,7 +156,7 @@ let S=JSON.parse(localStorage.getItem("bloxniteLauncher")||"null")||{coins:500,o
 const save=()=>localStorage.setItem("bloxniteLauncher",JSON.stringify(S));
 let discord=JSON.parse(localStorage.getItem("bloxniteDiscordUser")||"null");
 function toast(m){const t=$("toast");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",2600)}
-const TABS=[["play","▶ Play"],["locker","🎒 Locker"],["shop","🛒 Item Shop"],["news","📰 News"],["settings","⚙️ Settings"]];
+const TABS=[["play","▶ Play"],["locker","🎒 Locker"],["shop","🛒 Item Shop"],["uploads","⬆️ Uploads"],["server","🌐 Server"],["news","📰 News"],["settings","⚙️ Settings"]];
 $("nav").innerHTML=TABS.map(([id,l])=>`<button data-tab="${id}" class="${id==="play"?"on":""}">${l}</button>`).join("");
 $("nav").onclick=e=>{const b=e.target.closest("[data-tab]");if(!b)return;document.querySelectorAll("#nav button").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id==="tab-"+b.dataset.tab))};
 function profile(){
@@ -200,6 +234,10 @@ function renderLocker(){
  $("lockerCount").textContent=owned.length+" / "+ITEMS.length+" cosmetics owned";
  const av=$("avatar");av.style.setProperty("--outfit",eq.outfit||"#7c3aed");av.style.setProperty("--legs",eq.legs||"#1e293b");
  $("hat").textContent=eq.hat||"";$("back").textContent=eq.back||"";
+ const cc=$("customCosmetic"),cu=(typeof uploads!=="undefined"?uploads:[]).find(u=>u.id===S.customEquip);
+ if(cc){if(cu){if(!upUrls[cu.id])upUrls[cu.id]=URL.createObjectURL(cu.blob);cc.src=cu.icon||upUrls[cu.id];cc.style.display="block";
+   $("equippedName").textContent=(cu.label||cu.name)+" · uploaded cosmetic";
+  }else cc.style.display="none"}
 }
 $("locker").onclick=e=>{const b=e.target.closest("[data-equip]");if(b){S.equipped=b.dataset.equip;save();renderLocker();toast("Equipped!")}};
 function renderShop(){
@@ -217,5 +255,285 @@ $("saveClient").onclick=()=>{localStorage.setItem("bloxniteDiscordClientId",$("c
 $("setName").value=S.name;$("setGraphics").value=S.graphics;$("setFs").checked=S.fs;$("setSound").checked=S.sound;
 $("saveSettings").onclick=()=>{S.name=$("setName").value||"Player";S.graphics=$("setGraphics").value;S.fs=$("setFs").checked;S.sound=$("setSound").checked;save();profile();toast("Settings saved")};
 $("resetBtn").onclick=()=>{if(confirm("Reset Coins, locker and settings on this device?")){localStorage.removeItem("bloxniteLauncher");location.reload()}};
-discordCallback().then(()=>{profile();renderBuilds();renderLocker();renderShop()});
+
+/* ===== Uploads: own games / packs / cosmetics / images =====
+   Stored on this device (IndexedDB, localStorage fallback).
+   HTML games play in a sandboxed iframe (scripts only, no same-origin).
+   Executables / Epic builds are refused - they never run here. */
+const UP_MAX_FILE=50*1024*1024, UP_MAX_TOTAL=150*1024*1024;
+const UP_BLOCKED=["dll","pak","bat","cmd","msi","dmg","app","bin","so","dylib","com","scr","ps1","vbs","jar","apk","ipa"];
+let uploads=[], upUrls={};
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtSize=n=>n<1024?n+" B":n<1048576?(n/1024).toFixed(1)+" KB":(n/1048576).toFixed(1)+" MB";
+const extOf=n=>(n.split(".").pop()||"").toLowerCase();
+function upKind(file,forced){
+ if(forced&&forced!=="auto")return forced;
+ const e=extOf(file.name);
+ if(e==="exe")return "app";
+ if(["html","htm"].includes(e))return "game";
+ if(e==="zip")return "pack";
+ if(e==="json")return /pack|cosmetic|skin|locker/i.test(file.name)?"pack":"game";
+ if(["png","jpg","jpeg","gif","webp","svg","bmp","ico"].includes(e)||(file.type||"").startsWith("image/"))return "image";
+ if(["js","css","txt","md"].includes(e))return "game";
+ return "file";
+}
+function idb(){return new Promise((res,rej)=>{
+ if(!window.indexedDB)return rej(new Error("no idb"));
+ const r=indexedDB.open("bloxniteUploads",1);
+ r.onupgradeneeded=()=>r.result.createObjectStore("files",{keyPath:"id"});
+ r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error);
+ setTimeout(()=>rej(new Error("idb timeout")),3000);
+})}
+async function upLoadAll(){
+ try{const db=await idb();
+  uploads=await new Promise((res,rej)=>{const q=db.transaction("files").objectStore("files").getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>rej(q.error)});
+ }catch(e){
+  try{uploads=(JSON.parse(localStorage.getItem("bloxniteUploadsFallback")||"[]")).map(u=>({...u,blob:dataUrlBlob(u.dataUrl)}))}catch(_){uploads=[]}
+ }
+ uploads.sort((a,b)=>b.added-a.added); renderUploads(); renderLocker();
+}
+function dataUrlBlob(d){try{const[a,b]=d.split(","),m=/:(.*?);/.exec(a)[1],bin=atob(b),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type:m})}catch(e){return new Blob([])}}
+async function upSave(rec){
+ try{const db=await idb();await new Promise((res,rej)=>{const q=db.transaction("files","readwrite").objectStore("files").put(rec);q.onsuccess=res;q.onerror=()=>rej(q.error)});return true}
+ catch(e){
+  if(rec.size>2*1024*1024)return false;
+  const dataUrl=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(rec.blob)});
+  const all=JSON.parse(localStorage.getItem("bloxniteUploadsFallback")||"[]");
+  all.push({id:rec.id,name:rec.name,label:rec.label,icon:rec.icon,type:rec.type,kind:rec.kind,size:rec.size,added:rec.added,dataUrl});
+  try{localStorage.setItem("bloxniteUploadsFallback",JSON.stringify(all));return true}catch(_){return false}
+ }
+}
+async function upDelete(id){
+ try{const db=await idb();await new Promise(res=>{const q=db.transaction("files","readwrite").objectStore("files").delete(id);q.onsuccess=res;q.onerror=res})}catch(e){}
+ try{const all=JSON.parse(localStorage.getItem("bloxniteUploadsFallback")||"[]").filter(u=>u.id!==id);localStorage.setItem("bloxniteUploadsFallback",JSON.stringify(all))}catch(e){}
+ uploads=uploads.filter(u=>u.id!==id);
+ if(S.customEquip===id){S.customEquip=null;save()}
+ renderUploads();renderLocker();toast("Deleted upload");
+}
+async function handleUploadFiles(list){
+ const forced=$("upType")?$("upType").value:"auto";
+ let total=uploads.reduce((a,u)=>a+u.size,0),added=0;
+ for(const file of [...list]){
+  const e=extOf(file.name);
+  if(UP_BLOCKED.includes(e)){toast("⛔ "+file.name+": that file type can't be stored/run here (Epic builds never run)");continue}
+  if(file.size>UP_MAX_FILE){toast("⛔ "+file.name+" is over 50 MB");continue}
+  if(total+file.size>UP_MAX_TOTAL){toast("⛔ Upload library full (150 MB on this device)");break}
+  const label=($("upName")?.value||"").trim();
+  const rec={id:"up"+Date.now().toString(36)+Math.random().toString(36).slice(2,7),
+   name:file.name,label:label||file.name.replace(/\.[^.]+$/,""),icon:window.__upIcon||"",
+   type:file.type||"",kind:upKind(file,forced),size:file.size,added:Date.now(),blob:file};
+  if(await upSave(rec)){uploads.unshift(rec);total+=file.size;added++}
+  else toast("⛔ Couldn't store "+file.name+" (browser storage full/blocked)");
+ }
+ if(added)toast("⬆️ Added "+added+" file"+(added>1?"s":"")+" to your library");
+ renderUploads();renderLocker();
+}
+function upThumb(u){
+ if(u.icon)return `<img src="${u.icon}" alt="" style="width:100%;height:130px;object-fit:cover;border-radius:14px">`;
+ if(u.kind==="image"||u.kind==="cosmetic"&&(u.type||"").startsWith("image/")){
+  if(!upUrls[u.id])upUrls[u.id]=URL.createObjectURL(u.blob);
+  return `<img src="${upUrls[u.id]}" alt="" style="width:100%;height:130px;object-fit:cover;border-radius:14px">`;
+ }
+ const icon={game:"🎮",pack:"📦",cosmetic:"👕",image:"🖼️",app:"🖥️",file:"📄"}[u.kind]||"📄";
+ return `<div class="art" style="background:linear-gradient(135deg,#2a1b5e,#7c3aed)">${icon}<span class="rarity">${esc(u.kind.toUpperCase())}</span></div>`;
+}
+function renderUploads(){
+ const grid=$("uploads"); if(!grid)return;
+ const q=($("upSearch")?.value||"").toLowerCase(), f=$("upFilter")?.value||"all";
+ const list=uploads.filter(u=>(f==="all"||u.kind===f)&&u.name.toLowerCase().includes(q));
+ const total=uploads.reduce((a,u)=>a+u.size,0);
+ $("upStorage").textContent=uploads.length+" files · "+fmtSize(total)+" of 150 MB on this device";
+ grid.innerHTML=list.length?list.map(u=>`<div class="card">${upThumb(u)}
+  <h3 style="word-break:break-word">${esc(u.label||u.name)}</h3><p class="muted small">${esc(u.name)}</p>
+  <p class="muted small">${esc(u.kind)} · ${fmtSize(u.size)} · ${new Date(u.added).toLocaleDateString()}</p>
+  <div class="row">
+   ${["game","pack","app"].includes(u.kind)?`<button class="play" style="font-size:14px" data-up-play="${u.id}">▶ ${u.kind==="app"?"Launch":"Play"}</button>`:""}
+   <button class="ghost" data-up-preview="${u.id}">Preview</button>
+   ${u.kind==="image"||u.kind==="cosmetic"?`<button class="ghost" data-up-equip="${u.id}">Equip</button>`:""}
+   <button class="ghost" data-up-download="${u.id}">⬇</button>
+   <button class="ghost" data-up-delete="${u.id}">🗑</button>
+  </div></div>`).join("")
+ :`<div class="card"><h3>No uploads yet</h3><p class="muted">Drag your game (.html / .zip pack), cosmetic or image files onto the drop zone above.</p></div>`;
+}
+async function zipEntries(blob){
+ const buf=new Uint8Array(await blob.arrayBuffer()), dv=new DataView(buf.buffer);
+ let eocd=-1;
+ for(let i=buf.length-22;i>=Math.max(0,buf.length-66000);i--){if(dv.getUint32(i,true)===0x06054b50){eocd=i;break}}
+ if(eocd<0)throw new Error("not a zip");
+ const count=dv.getUint16(eocd+10,true); let off=dv.getUint32(eocd+16,true); const out=[];
+ const dec=new TextDecoder();
+ for(let n=0;n<count&&off+46<=buf.length;n++){
+  if(dv.getUint32(off,true)!==0x02014b50)break;
+  const method=dv.getUint16(off+10,true),csize=dv.getUint32(off+20,true),
+   nlen=dv.getUint16(off+28,true),elen=dv.getUint16(off+30,true),clen=dv.getUint16(off+32,true),
+   lho=dv.getUint32(off+42,true),name=dec.decode(buf.slice(off+46,off+46+nlen));
+  out.push({name,method,csize,lho}); off+=46+nlen+elen+clen;
+ }
+ return {buf,dv,entries:out};
+}
+async function zipExtract(z,entry){
+ const dv=z.dv,buf=z.buf;
+ const nlen=dv.getUint16(entry.lho+26,true),elen=dv.getUint16(entry.lho+28,true);
+ const start=entry.lho+30+nlen+elen, comp=buf.slice(start,start+entry.csize);
+ if(entry.method===0)return new TextDecoder().decode(comp);
+ if(entry.method===8&&window.DecompressionStream){
+  const stream=new Blob([comp]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+  return await new Response(stream).text();
+ }
+ throw new Error("unsupported zip compression");
+}
+function playSandbox(title,html){
+ modal(`<h2>🎮 ${esc(title)}</h2>
+ <iframe id="upGameFrame" sandbox="allow-scripts allow-pointer-lock" style="width:100%;height:60vh;border:0;border-radius:14px;background:#000"></iframe>
+ <p class="row"><button class="ghost" id="upFs">⛶ Fullscreen</button>
+ <button class="ghost" onclick="document.getElementById('modal').classList.remove('on')">Close</button></p>
+ <p class="muted small">Sandboxed: your game can run scripts but cannot touch this launcher, your account, or storage.</p>`);
+ $("modalBox").style.maxWidth="960px";
+ $("upGameFrame").srcdoc=html;
+ $("upFs").onclick=()=>{const f=$("upGameFrame");if(f.requestFullscreen)f.requestFullscreen()};
+}
+async function upPlay(u){
+ try{
+  const e=extOf(u.name);
+  if(e==="exe"){
+   modal(`<h2>🖥️ ${esc(u.label||u.name)}</h2>
+   <p>Browsers can't run .exe apps — that's a browser safety limit, not a launcher bug.</p>
+   <p class="muted">Download it and open it on Windows to launch. Only run apps you trust. Epic/Fortnite builds are never launched here.</p>
+   <p class="row"><button class="play" style="font-size:16px" id="upExeDl">⬇ Download &amp; launch on Windows</button>
+   <button class="ghost" onclick="document.getElementById('modal').classList.remove('on')">Close</button></p>`);
+   $("upExeDl").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(u.blob);a.download=u.name;a.click();toast("Downloaded — open it from your downloads to launch")};
+   return;
+  }
+  if(e==="zip"){
+   const z=await zipEntries(u.blob);
+   const entry=z.entries.find(x=>/(^|\/)index\.html?$/i.test(x.name))||z.entries.find(x=>/\.html?$/i.test(x.name));
+   if(!entry){toast("No .html game inside that zip — Preview lists its files");return}
+   playSandbox(u.name,await zipExtract(z,entry)); return;
+  }
+  const text=await u.blob.text();
+  if(e==="json"){
+   let j;try{j=JSON.parse(text)}catch(_){toast("That JSON pack isn't valid JSON");return}
+   const html=j.html||j.code||j.gameHtml;
+   if(html){playSandbox(j.name||j.title||u.name,String(html));return}
+   toast("Pack has no playable html/code inside — Preview shows it");return;
+  }
+  if(e==="js"){playSandbox(u.name,"<!doctype html><body style='background:#0b1026;color:#fff;font-family:monospace'><pre id=o></pre><script>const o=document.getElementById('o');console.log=(...a)=>o.textContent+=a.join(' ')+'\\n';\n"+text.replace(/<\/script>/gi,"<\\/script>")+"<\/script>");return}
+  playSandbox(u.name,text);
+ }catch(err){toast("Couldn't play that file: "+err.message)}
+}
+async function upPreview(u){
+ let body="";
+ try{
+  const e=extOf(u.name);
+  if(u.kind==="image"||(u.type||"").startsWith("image/")){
+   if(!upUrls[u.id])upUrls[u.id]=URL.createObjectURL(u.blob);
+   body=`<img src="${upUrls[u.id]}" style="width:100%;border-radius:14px">`;
+  }else if(e==="zip"){
+   const z=await zipEntries(u.blob);
+   body="<p><b>"+z.entries.length+" files in pack:</b></p><pre style='white-space:pre-wrap;max-height:40vh;overflow:auto'>"+
+    esc(z.entries.map(x=>x.name+"  ("+fmtSize(x.csize)+")").join("\n"))+"</pre>";
+  }else{
+   const text=(await u.blob.text()).slice(0,6000);
+   body="<pre style='white-space:pre-wrap;max-height:50vh;overflow:auto;background:#0a0618;padding:12px;border-radius:12px'>"+esc(text)+"</pre>";
+  }
+ }catch(err){body="<p>Preview failed: "+esc(err.message)+"</p>"}
+ modal(`<h2>${esc(u.name)}</h2><p class="muted small">${esc(u.kind)} · ${fmtSize(u.size)}</p>${body}
+ <p><button class="ghost" onclick="document.getElementById('modal').classList.remove('on')">Close</button></p>`);
+}
+function upEquip(u){
+ S.customEquip=u.id; save();
+ if(!upUrls[u.id])upUrls[u.id]=URL.createObjectURL(u.blob);
+ renderLocker(); toast("Equipped "+u.name+" — check your Locker 🎒");
+ document.querySelector('[data-tab="locker"]').click();
+}
+function wireUploads(){
+ const dz=$("dropZone"),fi=$("fileInput"); if(!dz)return;
+ dz.onclick=()=>fi.click();
+ fi.onchange=()=>{handleUploadFiles(fi.files);fi.value=""};
+ ["dragenter","dragover"].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add("drag")}));
+ ["dragleave","drop"].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove("drag")}));
+ dz.addEventListener("drop",e=>handleUploadFiles(e.dataTransfer.files));
+ document.addEventListener("dragover",e=>e.preventDefault());
+ document.addEventListener("drop",e=>e.preventDefault());
+ $("upSearch").oninput=renderUploads; $("upFilter").onchange=renderUploads;
+ const ic=$("upIcon"); if(ic)ic.onchange=()=>{const f=ic.files[0];if(!f)return;
+  const fr=new FileReader();fr.onload=()=>{window.__upIcon=fr.result;toast("Icon set — now drop your app/game file")};fr.readAsDataURL(f)};
+ $("uploads").onclick=e=>{
+  const b=e.target.closest("button"); if(!b)return;
+  const id=b.dataset.upPlay||b.dataset.upPreview||b.dataset.upEquip||b.dataset.upDownload||b.dataset.upDelete;
+  const u=uploads.find(x=>x.id===id); if(!u)return;
+  if(b.dataset.upPlay)upPlay(u);
+  else if(b.dataset.upPreview)upPreview(u);
+  else if(b.dataset.upEquip)upEquip(u);
+  else if(b.dataset.upDelete){if(confirm("Delete "+u.name+" from this device?"))upDelete(u.id)}
+  else{const a=document.createElement("a");a.href=URL.createObjectURL(u.blob);a.download=u.name;a.click()}
+ };
+}
+
+
+/* ===== Bloxnite Server (Epic-backend-style, original) =====
+   Accounts / locker / shop / matchmaking / lobby codes.
+   Talks to the free server in bloxnite-launcher/server/ (Node, no deps)
+   or any host running it. Honest: this is NOT Epic's backend and cannot
+   run Fortnite builds - it serves Bloxnite accounts/lobbies only. */
+let srv=JSON.parse(localStorage.getItem("bloxniteServer")||"null")||{url:"http://localhost:8787",token:"",user:null};
+const srvSave=()=>localStorage.setItem("bloxniteServer",JSON.stringify(srv));
+async function srvApi(path,method,body){
+ const r=await fetch(srv.url.replace(/\/$/,"")+path,{method:method||"GET",
+  headers:{"Content-Type":"application/json",...(srv.token?{Authorization:"Bearer "+srv.token}:{})},
+  body:body?JSON.stringify(body):undefined});
+ const j=await r.json().catch(()=>({}));
+ if(!r.ok)throw new Error(j.error||("Server error "+r.status));
+ return j;
+}
+function srvRender(msg){
+ const el=$("serverBox"); if(!el)return;
+ $("srvUrl").value=srv.url;
+ el.innerHTML=srv.user
+  ?`<p>✅ Signed in as <b>${esc(srv.user.username)}</b> · 🪙 ${srv.user.coins} Coins · ${srv.user.owned.length} cosmetics on server</p>
+    <div class="row"><button class="ghost" id="srvSync">⬆ Sync locker to server</button>
+    <button class="ghost" id="srvPull">⬇ Load locker from server</button>
+    <button class="ghost" id="srvLogout">Sign out</button></div>`
+  :`<p class="muted">Not signed in. Create a Bloxnite account on your server, or sign in.</p>`;
+ if(msg)$("srvMsg").textContent=msg;
+ const b=id=>$(id);
+ if(b("srvLogout"))b("srvLogout").onclick=()=>{srv.token="";srv.user=null;srvSave();srvRender("Signed out")};
+ if(b("srvSync"))b("srvSync").onclick=async()=>{try{
+   const j=await srvApi("/api/locker","PUT",{owned:S.owned,equipped:S.equipped});
+   srv.user=j.user;srvSave();srvRender("Locker synced to server ✓")}catch(e){srvRender("⚠ "+e.message)}};
+ if(b("srvPull"))b("srvPull").onclick=async()=>{try{
+   const j=await srvApi("/api/locker");srv.user=j.user;
+   S.owned=[...new Set(["default",...j.user.owned])];S.equipped=j.user.equipped||S.equipped;S.coins=j.user.coins;
+   save();srvSave();profile();renderLocker();renderShop();srvRender("Locker loaded from server ✓")}catch(e){srvRender("⚠ "+e.message)}};
+}
+async function srvAuth(mode){
+ srv.url=$("srvUrl").value.trim()||srv.url; srvSave();
+ try{
+  const j=await srvApi("/api/"+mode,"POST",{username:$("srvName").value.trim(),password:$("srvPass").value});
+  srv.token=j.token;srv.user=j.user;srvSave();srvRender("Welcome, "+j.user.username+" ✓");
+ }catch(e){srvRender("⚠ "+e.message+" — is the server running? (node server.js)")}
+}
+function wireServer(){
+ if(!$("srvLogin"))return;
+ $("srvLogin").onclick=()=>srvAuth("login");
+ $("srvRegister").onclick=()=>srvAuth("register");
+ $("srvPing").onclick=async()=>{srv.url=$("srvUrl").value.trim();srvSave();
+  try{const j=await srvApi("/api/health");srvRender("🟢 Server online: "+j.name+" · "+j.players+" accounts · "+j.lobbies+" lobbies")}
+  catch(e){srvRender("🔴 Can't reach server — start it with: node server.js (in bloxnite-launcher/server)")}};
+ $("srvQueue").onclick=async()=>{try{
+   const j=await srvApi("/api/matchmaking/join","POST",{mode:$("srvMode").value});
+   srvRender(j.lobby?("🎮 Match found! Lobby code: "+j.lobby.code+" ("+j.lobby.players.length+" players)")
+                     :("⏳ In queue for "+j.mode+" — position "+j.position+". Press again to check."))}
+  catch(e){srvRender("⚠ "+e.message)}};
+ $("srvCreateLobby").onclick=async()=>{try{
+   const j=await srvApi("/api/lobbies","POST",{mode:$("srvMode").value});
+   srvRender("🏠 Lobby created — share code: "+j.lobby.code)}catch(e){srvRender("⚠ "+e.message)}};
+ $("srvJoinLobby").onclick=async()=>{try{
+   const j=await srvApi("/api/lobbies/join","POST",{code:$("srvCode").value.trim().toUpperCase()});
+   srvRender("🏠 Joined lobby "+j.lobby.code+" — players: "+j.lobby.players.map(p=>p.username).join(", "))}
+  catch(e){srvRender("⚠ "+e.message)}};
+ srvRender();
+}
+
+discordCallback().then(()=>{profile();renderBuilds();renderLocker();renderShop();wireUploads();wireServer();upLoadAll()});
 </script></body></html>
