@@ -41,6 +41,7 @@ button:hover{filter:brightness(1.18)}a{color:#c4b5fd}small,.muted{color:var(--mu
 .r-slurp{background:linear-gradient(180deg,#00bfa5,#06473e)}.r-dark{background:linear-gradient(180deg,#4527a0,#160b38)}
 code{background:#0a0618;padding:2px 6px;border-radius:6px;word-break:break-all}ol{line-height:1.55}
 .warn{border-color:#8a6d1a;background:linear-gradient(180deg,#2a210c,#1c1607)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.chip{padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:#17102e;font-weight:800;font-size:13px}.chip b{color:#e9d5ff}
 #stats{font-weight:800;margin-top:8px;color:#e9d5ff}.grow{flex:1;min-width:200px}
 h3{font-style:italic;text-transform:uppercase;letter-spacing:.03em}
 footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;line-height:1.6}
@@ -81,8 +82,9 @@ footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:v
   <select id="rarity"><option value="">All rarities</option></select>
   <select id="filter"><option value="all">All skins</option><option value="owned">Owned only</option><option value="missing">Not owned</option></select>
   <select id="sort"><option value="name">Sort: Name</option><option value="rarity">Sort: Rarity</option><option value="new">Sort: Newest</option></select>
-  <button class="secondary" id="load">Reload catalog</button>
+  <button id="lockerCheck">🔎 Locker Check — show my cosmetics</button><button class="secondary" id="showAll" style="display:none">Show all skins</button><button class="secondary" id="load">Reload catalog</button>
 </div>
+<div class="panel" id="lockerPanel" style="display:none"><h3 style="margin:0">My Locker</h3><div id="lockerSummary" class="muted" style="margin-top:6px"></div><div class="chips" id="lockerChips"></div></div>
 <div id="stats">Loading skin catalog…</div>
 <div class="grid" id="grid"></div>
 <div class="row"><button class="secondary" id="more" style="display:none">Show more</button></div>
@@ -97,7 +99,7 @@ footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:v
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const redirectUri=location.origin+location.pathname;
-let skins=[],shown=240,user=null;
+let skins=[],shown=240,user=null,lockerMode=false;
 let owned=new Set();
 const ownedKey=()=>user?("retracOwned:"+user.id):"retracOwned:guest";
 function loadOwned(){try{owned=new Set(JSON.parse(localStorage.getItem(ownedKey())||"[]"))}catch(e){owned=new Set()}}
@@ -163,9 +165,20 @@ function rarityClass(s){
   for(const k of["marvel","dc","starwars","gaming","frozen","lava","shadow","slurp","dark","icon"])if(ser.includes(k))return "r-"+k;
   return "r-"+(rarityRank[rar]!==undefined||["icon"].includes(rar)?rar:"common");
 }
+function renderLocker(){
+  const mine=skins.filter(s=>owned.has(s.id));
+  $("lockerPanel").style.display=lockerMode?"block":"none";
+  $("showAll").style.display=lockerMode?"inline-block":"none";
+  $("lockerCheck").textContent=lockerMode?"🔎 Locker Check ✓ (showing your cosmetics)":"🔎 Locker Check — show my cosmetics";
+  if(!lockerMode)return;
+  const pct=skins.length?Math.round(mine.length/skins.length*1000)/10:0;
+  $("lockerSummary").textContent=mine.length?("You have "+mine.length+" cosmetics"+(user?" on @"+user.username:"")+" — "+pct+"% of the "+skins.length+"-skin catalog. Click a card to remove it. Search/sort still work inside your locker."):"No cosmetics marked yet — click skins in the full catalog or import your Retrac locker list below, then run Locker Check again.";
+  const counts={};mine.forEach(s=>{const r=s.series?.displayValue||s.rarity?.displayValue||"Other";counts[r]=(counts[r]||0)+1});
+  $("lockerChips").innerHTML=Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([r,n])=>'<span class="chip">'+esc(r)+' <b>'+n+'</b></span>').join("");
+}
 function filtered(){
   const q=$("q").value.toLowerCase(),f=$("filter").value,rar=$("rarity").value;
-  let list=skins.filter(s=>(!q||s.name.toLowerCase().includes(q))&&(!rar||(s.rarity?.value||"")===rar)&&(f==="all"||(f==="owned")===owned.has(s.id)));
+  let list=skins.filter(s=>(!q||s.name.toLowerCase().includes(q))&&(!rar||(s.rarity?.value||"")===rar)&&(lockerMode?owned.has(s.id):(f==="all"||(f==="owned")===owned.has(s.id))));
   const sort=$("sort").value;
   if(sort==="rarity")list.sort((a,b)=>(rarityRank[b.rarity?.value]??-1)-(rarityRank[a.rarity?.value]??-1)||a.name.localeCompare(b.name));
   else if(sort==="new")list.sort((a,b)=>String(b.added||"").localeCompare(String(a.added||"")));
@@ -173,6 +186,7 @@ function filtered(){
   return list;
 }
 function render(){
+  renderLocker();
   const list=filtered();
   $("stats").textContent=skins.length?("Catalog: "+skins.length+" skins · You own: "+owned.size+" · Showing "+Math.min(shown,list.length)+" of "+list.length):"Loading skin catalog…";
   $("grid").innerHTML=list.slice(0,shown).map(s=>{
@@ -180,7 +194,7 @@ function render(){
     return '<div class="card '+rarityClass(s)+(owned.has(s.id)?" owned":"")+'" data-id="'+esc(s.id)+'" title="Click to mark owned / not owned"><span class="check">✓</span>'
       +(img?'<img loading="lazy" alt="'+esc(s.name)+'" src="'+esc(img)+'">':"")
       +'<div class="nm">'+esc(s.name)+'</div><div class="rar">'+esc(s.series?.displayValue||s.rarity?.displayValue||"")+(owned.has(s.id)?" · Owned":"")+"</div></div>";
-  }).join("")||'<p class="muted">No skins match.</p>';
+  }).join("")||(lockerMode?'<p class="muted">Your locker is empty here — mark/import cosmetics first.</p>':'<p class="muted">No skins match.</p>');
   document.querySelectorAll(".card").forEach(c=>c.onclick=()=>{owned.has(c.dataset.id)?owned.delete(c.dataset.id):owned.add(c.dataset.id);save();renderProfile()});
   $("more").style.display=list.length>shown?"inline-block":"none";
 }
@@ -194,12 +208,15 @@ async function loadCatalog(){
   }catch(e){$("stats").textContent="Could not load catalog — check internet and tap Reload catalog."}
   $("load").textContent="Reload catalog";render();
 }
+$("lockerCheck").onclick=()=>{lockerMode=true;shown=480;$("filter").value="owned";render();$("lockerPanel").scrollIntoView({behavior:"smooth",block:"start"})};
+$("showAll").onclick=()=>{lockerMode=false;shown=240;$("filter").value="all";render()};
+$("filter").addEventListener("change",()=>{lockerMode=$("filter").value==="owned";render()});
 $("load").onclick=loadCatalog;
 $("more").onclick=()=>{shown+=240;render()};
 for(const id of["q","filter","rarity","sort"])$(id).addEventListener("input",()=>{shown=240;render()});
 $("import").onclick=()=>{const names=new Set($("paste").value.split("\n").map(x=>x.trim().toLowerCase()).filter(Boolean));
   let n=0;skins.forEach(s=>{if(names.has(s.name.toLowerCase())&&!owned.has(s.id)){owned.add(s.id);n++}});
-  alert(skins.length?("Imported "+n+" new owned skins ("+owned.size+" total)."):"Catalog still loading — try again in a second.");save();renderProfile()};
+  alert(skins.length?("Imported "+n+" new owned skins ("+owned.size+" total)."):"Catalog still loading — try again in a second.");lockerMode=true;$("filter").value="owned";save();renderProfile()};
 $("export").onclick=()=>{const data=skins.filter(s=>owned.has(s.id)).map(s=>s.name);
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({discord:user?user.username:null,retracLocker:data},null,2)],{type:"application/json"}));a.download="retrac-locker.json";a.click()};
 $("clear").onclick=()=>{if(confirm("Clear all owned marks for this account?")){owned.clear();save();renderProfile()}};
