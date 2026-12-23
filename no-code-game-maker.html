@@ -165,7 +165,7 @@ select{width:100%}
 'use strict';
 /* PlayForge no-code game maker v1.0.0 — original code. No API key:
    the plain-English prompt is parsed locally in your browser. */
-var MAKER_VERSION='2.4.0';
+var MAKER_VERSION='2.5.0';
 var W=960,H=560,TILE=40,COLS=24,ROWS=14;
 var uidC=1; function uid(p){return (p||'o')+(uidC++)+'_'+Math.random().toString(36).slice(2,7);}
 function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
@@ -638,13 +638,13 @@ function pfStep(st,dt,keys){
   var inWater=pfTileAt(proj,p.x+p.w/2,p.y+p.h/2)==='water';
   var onIce=feetTile==='ice';
   if(proj.mode==='topdown'){
-    var sp2=inWater?120:235;
+    var sp2=(inWater?120:235)*(keys.sprint?1.6:1);
     p._vx=((right?1:0)-(left?1:0))*sp2;p._vy=((down?1:0)-(up?1:0))*sp2;
     if(p._vx&&p._vy){p._vx*=.707;p._vy*=.707;}
     var nx=p.x+p._vx*dt;if(!pfSolidAt(proj,st.objects,nx,p.y,p.w,p.h,p))p.x=nx;
     var ny=p.y+p._vy*dt;if(!pfSolidAt(proj,st.objects,p.x,ny,p.w,p.h,p))p.y=ny;
   }else{
-    var accel=onIce?900:2600,maxV=inWater?170:265;
+    var accel=(onIce?900:2600)*(keys.sprint?1.35:1),maxV=(inWater?170:265)*(keys.sprint?1.55:1);
     if(left)p._vx-=accel*dt;if(right)p._vx+=accel*dt;
     if(!left&&!right)p._vx*=Math.pow(onIce?.35:.0001,dt);
     p._vx=pfClamp(p._vx,-maxV,maxV);
@@ -669,6 +669,15 @@ function pfStep(st,dt,keys){
   if(bodyTile==='lava'&&(!p._invuln||p._invuln<t)){
     st.hp-=25;p._invuln=t+1;p._vy=-620;st.msg='Ouch! Lava!';st.msgUntil=t+1.4;
     st.events.push({type:'hurt',amount:25});}
+  /* interact button / E key: talk to nearby things that say something */
+  if(keys.act)st.objects.forEach(function(o){
+    if(o===p||o._gone)return;
+    var near=Math.hypot((p.x+p.w/2)-(o.x+o.w/2),(p.y+p.h/2)-(o.y+o.h/2))<190;
+    if(!near)return;
+    (o.behaviors||[]).forEach(function(b){
+      if(b.type==='say'){o._say=b.msg||o.text||'Hello!';o._sayUntil=t+.3;
+        st.msg=o._say;st.msgUntil=t+1.6;}});
+  });
   /* touch behaviors */
   st.objects.forEach(function(o){
     if(o===p||o._gone)return;
@@ -714,33 +723,47 @@ function pfStep(st,dt,keys){
 /* standalone exported-game runtime (stringified into exported HTML) */
 function exportRuntime(P){
   var cv=document.getElementById('game'),c=cv.getContext('2d');
-  var keys={left:false,right:false,up:false,down:false};
+  var keys={left:false,right:false,up:false,down:false,sprint:false,act:false};
   var st=pfMakeState(P),last=performance.now(),t0=last;
   function fit(){var s=Math.min(innerWidth/980,innerHeight/640);cv.style.width=(960*s)+'px';cv.style.height=(560*s)+'px';}
   addEventListener('resize',fit);fit();
-  var map={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'up',KeyW:'up',Space:'up',ArrowDown:'down',KeyS:'down'};
+  var map={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'up',KeyW:'up',Space:'up',ArrowDown:'down',KeyS:'down',ShiftLeft:'sprint',ShiftRight:'sprint',KeyE:'act'};
   addEventListener('keydown',function(e){if(map[e.code]){keys[map[e.code]]=true;e.preventDefault();}
     if(e.code==='KeyR'){st=pfMakeState(P);}});
   addEventListener('keyup',function(e){if(map[e.code])keys[map[e.code]]=false;});
-  /* touch: left/right halves steer, tap upper area jumps */
-  function touch(e){keys.left=keys.right=keys.up=false;
-    for(var i=0;i<e.touches.length;i++){var tc=e.touches[i];
-      if(tc.clientY<innerHeight*.4)keys.up=true;
-      else if(tc.clientX<innerWidth/2)keys.left=true;else keys.right=true;}
-    e.preventDefault();}
-  cv.addEventListener('touchstart',touch,{passive:false});
-  cv.addEventListener('touchmove',touch,{passive:false});
-  cv.addEventListener('touchend',touch,{passive:false});
+  /* mobile touch controls: joystick + Jump/Sprint/Interact (PF_MOBILE,
+     embedded above); Auto shows them on touch screens only */
+  if(window.PF_MOBILE){
+    var wrap=document.getElementById('pfWrap')||cv.parentNode;
+    var mob=PF_MOBILE.mount({container:wrap,followEl:cv,config:P.mobile,keys:keys,mode:'2d'});
+    mob.setVisible(PF_MOBILE.shouldShow(P.mobile));
+    addEventListener('resize',function(){mob.setVisible(PF_MOBILE.shouldShow(P.mobile));});
+  }else{
+    /* fallback tap zones if the mobile module is missing */
+    function touch(e){keys.left=keys.right=keys.up=false;
+      for(var i=0;i<e.touches.length;i++){var tc=e.touches[i];
+        if(tc.clientY<innerHeight*.4)keys.up=true;
+        else if(tc.clientX<innerWidth/2)keys.left=true;else keys.right=true;}
+      e.preventDefault();}
+    cv.addEventListener('touchstart',touch,{passive:false});
+    cv.addEventListener('touchmove',touch,{passive:false});
+    cv.addEventListener('touchend',touch,{passive:false});
+  }
   function frame(now){var dt=Math.min(.033,(now-last)/1000);last=now;
     pfStep(st,dt,keys);pfDraw(c,P,st,(now-t0)/1000,false);
     requestAnimationFrame(frame);}
   requestAnimationFrame(frame);
 }
+function mobileSource(){
+  var el=document.getElementById('pf-mobile');
+  return el?el.textContent:'';
+}
 function gameJS2D(proj){
+  if(window.PF_MOBILE)proj.mobile=PF_MOBILE.normalize(proj.mobile);
   var core=[pfClamp,pfCols,pfRows,pfMapW,pfMapH,pfLevelCount,pfAnimPose,pfRoundRect,pfDrawTile,pfDrawObject,pfDrawFace,pfDrawHat,pfDrawUI,pfDraw,pfInitObjects,pfMakeState,pfAdvance,pfSolidAt,pfTileAt,pfOverlap,pfStep,exportRuntime]
     .map(function(f){return f.toString();}).join('\n');
   return 'var PF_W=960,PF_H=560,PF_TILE=40,PF_COLS=24,PF_ROWS=14;\n'
-    +'var TILES='+JSON.stringify(TILES)+';\n'+core+'\n'
+    +'var TILES='+JSON.stringify(TILES)+';\n'+mobileSource()+'\n'+core+'\n'
     +'exportRuntime('+JSON.stringify(proj).replace(/</g,'\\u003c')+');\n';
 }
 function gameIndex2D(proj,inlineJS){
@@ -751,12 +774,13 @@ function gameIndex2D(proj,inlineJS){
     +'body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(900px 600px at 50% 0%,#2a2160,#0b0e1a);font-family:system-ui,sans-serif;color:#fff;text-align:center}'
     +'h1{margin:14px 0 4px;font-size:26px}p{margin:4px 0 12px;color:#b9c0ea}canvas{border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.55);touch-action:none;max-width:98vw}'
     +'</style></head><body><div><h1>'+safeName+'</h1>'
-    +'<p>Move: WASD / arrow keys &nbsp;•&nbsp; Jump: Space &nbsp;•&nbsp; Restart: R &nbsp;•&nbsp; Made with PlayForge</p>'
-    +'<canvas id="game" width="960" height="560"></canvas></div>'
+    +'<p>Move: WASD / arrow keys &nbsp;•&nbsp; Jump: Space &nbsp;•&nbsp; Sprint: Shift &nbsp;•&nbsp; Interact: E &nbsp;•&nbsp; Restart: R<br>📱 On a phone: joystick + Jump / Sprint / Interact buttons &nbsp;•&nbsp; Made with PlayForge</p>'
+    +'<div id="pfWrap" style="position:relative;display:inline-block"><canvas id="game" width="960" height="560"></canvas></div></div>'
     +(inlineJS?'<script>\n'+inlineJS+'<\/script>':'<script src="game.js"><\/script>')
     +'</body></html>';
 }
 function standaloneHTML(proj){
+  if(window.PF_MOBILE)proj.mobile=PF_MOBILE.normalize(proj.mobile);
   var core=[pfClamp,pfCols,pfRows,pfMapW,pfMapH,pfLevelCount,pfAnimPose,pfRoundRect,pfDrawTile,pfDrawObject,pfDrawFace,pfDrawHat,pfDrawUI,pfDraw,pfInitObjects,pfMakeState,pfAdvance,pfSolidAt,pfTileAt,pfOverlap,pfStep,exportRuntime]
     .map(function(f){return f.toString();}).join('\n');
   var safeName=esc(proj.name||'My Game');
@@ -766,18 +790,18 @@ function standaloneHTML(proj){
     +'body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(900px 600px at 50% 0%,#2a2160,#0b0e1a);font-family:system-ui,sans-serif;color:#fff;text-align:center}'
     +'h1{margin:14px 0 4px;font-size:26px}p{margin:4px 0 12px;color:#b9c0ea}canvas{border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.55);touch-action:none;max-width:98vw}'
     +'</style></head><body><div><h1>'+safeName+'</h1>'
-    +'<p>Move: WASD / arrow keys &nbsp;•&nbsp; Jump: Space &nbsp;•&nbsp; Restart: R &nbsp;•&nbsp; Made with PlayForge</p>'
-    +'<canvas id="game" width="960" height="560"></canvas></div><script>\n'
+    +'<p>Move: WASD / arrow keys &nbsp;•&nbsp; Jump: Space &nbsp;•&nbsp; Sprint: Shift &nbsp;•&nbsp; Interact: E &nbsp;•&nbsp; Restart: R<br>📱 On a phone: joystick + Jump / Sprint / Interact buttons &nbsp;•&nbsp; Made with PlayForge</p>'
+    +'<div id="pfWrap" style="position:relative;display:inline-block"><canvas id="game" width="960" height="560"></canvas></div></div><script>\n'
     +'var PF_W=960,PF_H=560,PF_TILE=40,PF_COLS=24,PF_ROWS=14;\n'
     +'var TILES='+JSON.stringify(TILES)+';\n'
-    +core+'\n'
+    +mobileSource()+'\n'+core+'\n'
     +'exportRuntime('+JSON.stringify(proj).replace(/</g,'\\u003c')+');\n'
     +'<\/script></body></html>';
 }
 
 /* ---------------- editor state ---------------- */
 var proj=null,sel=null,tool='select',paintTile='grass';
-var playing=false,playState=null,keys={left:false,right:false,up:false,down:false};
+var playing=false,playState=null,keys={left:false,right:false,up:false,down:false,sprint:false,act:false};
 var animTime=0,animPlaying=false,lastFrame=performance.now();
 var undoStack=[],redoStack=[],errorLog=[],botChecks=[],botReport='';
 var cv=document.getElementById('game'),ctx=cv.getContext('2d');
@@ -1277,13 +1301,16 @@ function startPlay(){
   playing=true;playState=pfMakeState(proj);
   $('playBtn').textContent='⏹ Stop';$('playBtn').className='danger';
   setTool(tool);cv.focus&&cv.focus();
+  if(window.PF_MOBILE&&PF_MOBILE.editors['2d'])PF_MOBILE.editors['2d'].setPlaying(true);
   toast('Playing! WASD / arrows, Space jumps, Esc stops');
 }
 function stopPlay(){if(!playing&&!playState)return;playing=false;playState=null;
-  $('playBtn').textContent='▶ Playtest';$('playBtn').className='play';setTool(tool);}
+  $('playBtn').textContent='▶ Playtest';$('playBtn').className='play';setTool(tool);
+  if(window.PF_MOBILE&&PF_MOBILE.editors['2d'])PF_MOBILE.editors['2d'].setPlaying(false);}
 $('playBtn').onclick=function(){playing?stopPlay():startPlay();};
 var KEYMAP={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',
-  ArrowUp:'up',KeyW:'up',Space:'up',ArrowDown:'down',KeyS:'down'};
+  ArrowUp:'up',KeyW:'up',Space:'up',ArrowDown:'down',KeyS:'down',
+  ShiftLeft:'sprint',ShiftRight:'sprint',KeyE:'act'};
 document.addEventListener('keydown',function(e){
   var tag=(e.target&&e.target.tagName)||'';
   var typing=tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT';
@@ -1456,7 +1483,10 @@ $('helpBtn').onclick=function(){showModal(
   +'move it again at a later time, add another. Or use Bounce / Spin / Pop presets.<br>'
   +'<b>5. UI</b> — score, health bar, timer and text that stay on screen.<br>'
   +'<b>6. Playtest</b> with <span class="kbd">WASD</span>/<span class="kbd">←↑↓→</span> and <span class="kbd">Space</span> to jump. '
-  +'<span class="kbd">Esc</span> stops.<br>'
+  +'<span class="kbd">Shift</span> sprints, <span class="kbd">E</span> interacts, <span class="kbd">Esc</span> stops.<br>'
+  +'<b>📱 Mobile</b> — put touch controls in your game: a joystick + Jump / Sprint / Interact buttons. '
+  +'Pick Auto / On / Off, size, see-through, joystick side, which buttons show, and drag them where you want. '
+  +'They show in playtest and in your exported game on phones.<br>'
   +'<b>7. Export Game</b> — download the game files + a Windows .exe your game runs from (or HTML only).<br>'
    +'<b>Big maps:</b> Map tab → Map size. <b>Make anything:</b> ✨ Make Anything — ask for any genre, object, character or complete game with levels.</p>'
   +'<p class="note">Shortcuts: <span class="kbd">Ctrl+Z</span> undo, <span class="kbd">Ctrl+D</span> duplicate, '
@@ -1525,6 +1555,7 @@ function frame(now){
     gameJS2D:gameJS2D,gameIndex2D:gameIndex2D,exportFilesZip:exportFilesZip,
     editorCam:editorCam,clampCam:clampCam,mapCols:mapCols,mapRows:mapRows,
     startPlay:startPlay,stopPlay:stopPlay,getPlayState:function(){return playState;},
+    keys:keys,changed:changed,
     templates:TEMPLATES,addObject:addObject,select:function(id){sel={type:'obj',id:id};renderInspector();}};
 })();
 </script>
@@ -1808,17 +1839,25 @@ function advance(st){var proj=st.proj,levels=proj.levels||[];
 function groundH(proj,x,z){var off=sizeOf(proj)/2-0.5;var tx=Math.round(x+off),tz=Math.round(z+off);var t=proj.tiles[tx+','+tz];return t?(t.h||0):0;}
 function boundOf(proj){return sizeOf(proj)/2-0.4;}
 function step(st,keys,dt,camYaw){if(st.won)return;st.time+=dt;var hero=st.hero;
- var speed=keys.shift?8.5:5.2,mx=0,mz=0;
+ var speed=(keys.shift||keys.sprint)?8.5:5.2,mx=0,mz=0;
  if(keys.w)mz-=1;if(keys.s)mz+=1;if(keys.a)mx-=1;if(keys.d)mx+=1;
+ /* analog joystick (mobile controls): tilt = direction + speed */
+ var analog=0;
+ if(keys.joyX||keys.joyY){mx=keys.joyX||0;mz=keys.joyY||0;analog=Math.min(1,Math.hypot(mx,mz));}
  var len=Math.hypot(mx,mz);hero._moving=len>0;
- if(len){mx/=len;mz/=len;var sin=Math.sin(camYaw),cos=Math.cos(camYaw);
+ if(len){mx/=len;mz/=len;if(analog)speed*=Math.max(0.35,analog);var sin=Math.sin(camYaw),cos=Math.cos(camYaw);
   var wx=mx*cos-mz*sin,wz=-mx*sin-mz*cos;
   /* camera looks toward -z rotated by yaw: forward = (-sin? ) use heading below */
   wx=mx*cos+mz*sin;wz=-mx*sin+mz*cos;
   var B=boundOf(st.proj);hero.x=clamp(hero.x+wx*speed*dt,-B,B);hero.z=clamp(hero.z+wz*speed*dt,-B,B);
   hero.ry=Math.atan2(wx,wz);}
  var gh=groundH(st.proj,hero.x,hero.z);
- if(keys.space&&!hero._air){hero._vy=8.2;hero._air=true;}
+ if((keys.space||keys.jump)&&!hero._air){hero._vy=8.2;hero._air=true;}
+ /* interact button / E key: talk to nearby things that say something */
+ if(keys.e||keys.act){st.objects.forEach(function(o){
+  if(o===hero||o._gone)return;
+  if(Math.hypot(hero.x-o.x,hero.z-o.z)<3.2)(o.behaviors||[]).forEach(function(b){
+   if(b.type==='say'){st.msg=b.text||'Hello!';st.msgT=1.6;}});});}
  hero._vy-=22*dt;hero.y=(hero.y||0)+hero._vy*dt;
  if(hero.y<=gh){hero.y=gh;hero._vy=0;hero._air=false;}
  /* solid collision push-out */
@@ -2121,6 +2160,7 @@ function setPlaying(on){playing=on;var b=root.querySelector('#pf3dPlay');
  b.textContent=on?'⏹ Stop Playtest':'▶ Playtest 3D';
  if(on){game=PF3D.createGame(proj);cam.dist=13;cam.pitch=0.42;toast3('WASD move, drag to look, Space jump');}
  else{game=null;hud.innerHTML='';cam.dist=22;}
+ if(window.PF_MOBILE&&PF_MOBILE.editors['3d'])PF_MOBILE.editors['3d'].setPlaying(on);
  syncTools();}
 root.querySelector('#pf3dPlay').onclick=function(){setPlaying(!playing);};
 window.addEventListener('keydown',function(e){if(root.hidden)return;var k=e.key.toLowerCase();
@@ -2144,7 +2184,10 @@ root.querySelector('#pf3dBot').onclick=function(){var issues=[];
  var noB=proj.objects.filter(function(o){return o.kind!=='hero'&&!(o.behaviors||[]).length;});if(noB.length)issues.push(noB.length+' object(s) have no behavior (fine for decoration).');
  toast3(issues.length?'🤖 Bot: '+issues.join(' '):'🤖 Bot: all checks pass! '+proj.objects.length+' objects, hero + goal ready.');};
 function gameFiles3D(){
+ if(window.PF_MOBILE)proj.mobile=PF_MOBILE.normalize(proj.mobile);
  var runtime=document.getElementById('pf3d-runtime').textContent;
+ var mobileEl=document.getElementById('pf-mobile');
+ var mobile=mobileEl?mobileEl.textContent:'';
  var boot='var proj='+JSON.stringify(proj)+';var cv=document.getElementById("c"),hud=document.getElementById("hud");'
  +'var game=PF3D.createGame(proj);var cam={yaw:0.6,pitch:0.42,dist:13,tx:0,ty:1,tz:0};var keys={},drag=null;'
  +'addEventListener("keydown",function(e){var k=e.key.toLowerCase();keys[k===" "?"space":k]=true;if(k==="shift")keys.shift=true;});'
@@ -2159,8 +2202,11 @@ function gameFiles3D(){
  +'return "<div class=ui style=\"left:"+u.x+"px;top:"+u.y+"px\">"+t+"</div>";}).join("")'
  +' +(game.msg?"<div class=msg>"+game.msg+"</div>":"")'
  +' +((proj.levels&&proj.levels.length)?"<div class=ui style=\"right:14px;bottom:14px\">Level "+(game.level||1)+" / "+(1+proj.levels.length)+"</div>":"");'
+ +'if(window.PF_MOBILE){var mob=PF_MOBILE.mount({container:document.body,fixed:true,config:proj.mobile,keys:keys,mode:"3d"});'
+ +'mob.setVisible(PF_MOBILE.shouldShow(proj.mobile));'
+ +'addEventListener("resize",function(){mob.setVisible(PF_MOBILE.shouldShow(proj.mobile));});}'
  +'requestAnimationFrame(frame);}requestAnimationFrame(frame);';
- var js=runtime+'\n'+boot+'\n';
+ var js=runtime+'\n'+mobile+'\n'+boot+'\n';
  function index(inline){
   return '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(proj.name)+'</title>'
   +'<link rel="icon" href="assets/icon.svg">'
@@ -2168,7 +2214,7 @@ function gameFiles3D(){
   +'#hud{position:absolute;inset:0;pointer-events:none}.ui{position:absolute;background:rgba(10,12,30,.72);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:5px 12px;font-weight:800}'
   +'.msg{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);background:rgba(10,12,30,.85);color:#fff;border-radius:12px;padding:9px 18px;font-weight:800;font-size:17px}'
   +'#help{position:absolute;bottom:10px;left:10px;color:#fff;background:rgba(10,12,30,.7);padding:5px 10px;border-radius:9px;font-weight:700;font-size:13px}</style></head><body>'
-  +'<canvas id="c"></canvas><div id="hud"></div><div id="help">WASD move \u2022 Drag to look \u2022 Space jump \u2022 Shift run</div>'
+  +'<canvas id="c"></canvas><div id="hud"></div><div id="help">WASD move \u2022 Drag to look \u2022 Space jump \u2022 Shift run \u2022 \uD83D\uDCF1 Phone: joystick + Jump / Sprint / Interact</div>'
   +(inline?'<script>'+js+'<\/script>':'<script src="game.js"><\/script>')+'</body></html>';
  }
  return{index:index,js:js};
@@ -2202,7 +2248,7 @@ window.__PF3D_TEST__={open:function(){btn.click();},project:function(){return pr
  add:function(k){var o=PF3D.mkObj(k,1,-2);proj.objects.push(o);selId=o.id;refresh();return o;},
  prompt:function(t){var o=sel();var bs=PF3D.parsePrompt(t);bs.forEach(function(b){o.behaviors.push(b);});buildRight();return bs;},
  play:function(){setPlaying(true);return game;},game:function(){return game;},keys:keys,cam:cam,
- loadTemplate:loadTemplate,root:root,undo:undoEdit3,redo:redoEdit3,undoDepth:function(){return undo3.length;},redoDepth:function(){return redo3.length;},setBrush:function(n,st){brushSize=n;if(st)brushStrength=st;},brush:function(){return{size:brushSize,strength:brushStrength};},setTool:function(t){tool=t;syncTools();},paintAt:paintAt,pushUndo:pushUndo3};
+ loadTemplate:loadTemplate,root:root,save:save,setPlaying:setPlaying,gameFiles3D:gameFiles3D,undo:undoEdit3,redo:redoEdit3,undoDepth:function(){return undo3.length;},redoDepth:function(){return redo3.length;},setBrush:function(n,st){brushSize=n;if(st)brushStrength=st;},brush:function(){return{size:brushSize,strength:brushStrength};},setTool:function(t){tool=t;syncTools();},paintAt:paintAt,pushUndo:pushUndo3};
 })();
 
 </script>
@@ -3543,8 +3589,10 @@ function readme(name,kind,levels){
  +'- **Windows:** double-click `'+safeName(name)+'.exe` — the game is packed inside it and opens in its own window.\n'
  +'- **Any computer / phone:** open `index.html` in a browser.\n\n'
  +'## Controls\n\n'+(kind==='3d'
-   ?'- WASD move, drag to look, Space jump, Shift run.\n'
-   :'- WASD / arrow keys move, Space jump, R restart. Touch controls on phones.\n')
+   ?'- WASD move, drag to look, Space jump, Shift run, E interact.\n'
+     +'- On a phone/tablet: 📱 joystick to move + Jump / Sprint / Interact buttons (drag elsewhere to look around).\n'
+   :'- WASD / arrow keys move, Space jump, Shift sprint, E interact, R restart.\n'
+     +'- On a phone/tablet: 📱 joystick to move + Jump / Sprint / Interact buttons.\n')
  +(levels&&levels>1?'- Reach the goal flag to go to the next level ('+levels+' levels).\n':'- Reach the goal flag to win.\n')
  +'\n## Files\n\n'
  +'- `'+safeName(name)+'.exe` — Windows game (self-contained)\n'
@@ -3579,6 +3627,534 @@ function downloadBytes(name,bytes,type){
 window.PF_EXPORT={buildExport:buildExport,zipStore:zipStore,buildExe:buildExe,
  downloadBytes:downloadBytes,safeName:safeName,runnerSize:function(){return runnerBytes().length;}};
 })();
+
+</script>
+<script id="pf-mobile">
+'use strict';
+/* PlayForge Mobile Controls — original code.
+   Virtual joystick + Jump / Sprint / Interact buttons for phones and
+   tablets. Works in 2D + 3D playtest and inside exported games
+   (this file's text is embedded into exports, so it must stay
+   self-contained and never contain a closing script tag). */
+var PF_MOBILE = (function () {
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function num(v, d) { v = +v; return isFinite(v) ? v : d; }
+
+  function defaults() {
+    return {
+      enabled: 'auto',            /* 'auto' | 'on' | 'off' */
+      size: 1,                    /* 0.7 .. 1.6 */
+      opacity: 0.85,              /* 0.3 .. 1 */
+      handed: 'right',            /* joystick left, buttons right */
+      buttons: { jump: true, sprint: true, interact: true },
+      layout: {                   /* normalized 0..1, center points */
+        joy:      { x: 0.14, y: 0.76 },
+        jump:     { x: 0.89, y: 0.76 },
+        sprint:   { x: 0.76, y: 0.88 },
+        interact: { x: 0.89, y: 0.52 }
+      }
+    };
+  }
+  function normalize(cfg) {
+    var d = defaults(), c = (cfg && typeof cfg === 'object') ? cfg : {};
+    var out = {
+      enabled: ['auto', 'on', 'off'].indexOf(c.enabled) >= 0 ? c.enabled : d.enabled,
+      size: clamp(num(c.size, d.size), 0.7, 1.6),
+      opacity: clamp(num(c.opacity, d.opacity), 0.3, 1),
+      handed: c.handed === 'left' ? 'left' : 'right',
+      buttons: {}, layout: {}
+    };
+    ['jump', 'sprint', 'interact'].forEach(function (b) {
+      out.buttons[b] = !(c.buttons && c.buttons[b] === false);
+    });
+    ['joy', 'jump', 'sprint', 'interact'].forEach(function (k) {
+      var p = (c.layout && c.layout[k]) || {};
+      out.layout[k] = {
+        x: clamp(num(p.x, d.layout[k].x), 0.03, 0.97),
+        y: clamp(num(p.y, d.layout[k].y), 0.05, 0.95)
+      };
+    });
+    return out;
+  }
+  /* Auto = show on touch / coarse-pointer devices or narrow screens. */
+  function isTouchLike() {
+    try {
+      if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) return true;
+    } catch (e) {}
+    return ('ontouchstart' in window) || (navigator.maxTouchPoints > 0) ||
+      Math.min(window.innerWidth || 9999, window.innerHeight || 9999) < 560 ||
+      (window.innerWidth || 9999) < 820;
+  }
+  function shouldShow(cfg) {
+    cfg = normalize(cfg);
+    if (cfg.enabled === 'on') return true;
+    if (cfg.enabled === 'off') return false;
+    return isTouchLike();
+  }
+
+  var CSS =
+    '.pfm-root{position:absolute;z-index:30;pointer-events:none;touch-action:none;' +
+    'top:env(safe-area-inset-top,0px);right:env(safe-area-inset-right,0px);' +
+    'bottom:env(safe-area-inset-bottom,0px);left:env(safe-area-inset-left,0px);' +
+    '-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}' +
+    '.pfm-root.pfm-fixed{position:fixed}' +
+    '.pfm-root[hidden]{display:none}' +
+    '.pfm-joy{position:absolute;transform:translate(-50%,-50%);border-radius:50%;pointer-events:auto;' +
+    'background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.20),rgba(20,24,60,.42) 68%);' +
+    'border:2px solid rgba(255,255,255,.55);box-shadow:0 8px 24px rgba(0,0,0,.4),inset 0 0 0 6px rgba(255,255,255,.06);touch-action:none}' +
+    '.pfm-knob{position:absolute;left:50%;top:50%;border-radius:50%;pointer-events:none;' +
+    'background:radial-gradient(circle at 38% 32%,#ffffff,#b9c6ff 55%,#7c5cff);' +
+    'border:2px solid rgba(255,255,255,.8);box-shadow:0 6px 16px rgba(0,0,0,.45)}' +
+    '.pfm-btn{position:absolute;transform:translate(-50%,-50%);border-radius:50%;pointer-events:auto;' +
+    'display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;' +
+    'color:#fff;font-family:inherit;font-weight:900;line-height:1.05;text-shadow:0 1px 3px rgba(0,0,0,.6);' +
+    'border:2px solid rgba(255,255,255,.6);box-shadow:0 8px 22px rgba(0,0,0,.42);touch-action:none;padding:0}' +
+    '.pfm-btn .pfm-ic{pointer-events:none}.pfm-btn .pfm-lb{pointer-events:none;letter-spacing:.02em}' +
+    '.pfm-btn.pfm-jump{background:radial-gradient(circle at 38% 30%,#7dffc9,#00b37e 70%)}' +
+    '.pfm-btn.pfm-sprint{background:radial-gradient(circle at 38% 30%,#ffe29a,#f59e0b 72%)}' +
+    '.pfm-btn.pfm-interact{background:radial-gradient(circle at 38% 30%,#9be7ff,#2563eb 72%)}' +
+    '.pfm-btn.pfm-down{filter:brightness(1.35);transform:translate(-50%,-50%) scale(.93)}' +
+    '.pfm-root.pfm-edit .pfm-joy,.pfm-root.pfm-edit .pfm-btn{outline:2px dashed #00d4ff;outline-offset:3px;cursor:grab}' +
+    '.pfm-root.pfm-edit .pfm-off{opacity:.35 !important}' +
+    '.pfm-editbar{position:absolute;left:50%;top:10px;transform:translateX(-50%);pointer-events:none;' +
+    'background:rgba(10,12,30,.88);color:#fff;border:1px solid #00d4ff;border-radius:999px;' +
+    'padding:6px 14px;font-weight:800;font-size:13px;white-space:nowrap}';
+  function ensureCSS() {
+    if (document.getElementById('pfm-css')) return;
+    var s = document.createElement('style'); s.id = 'pfm-css'; s.textContent = CSS;
+    document.head.appendChild(s);
+  }
+
+  var BTNS = [
+    { id: 'jump',     icon: '⬆', label: 'Jump',     px: 76 },
+    { id: 'sprint',   icon: '💨', label: 'Sprint',   px: 62 },
+    { id: 'interact', icon: '✋', label: 'Interact', px: 62 }
+  ];
+
+  /* mount({container, followEl?, fixed?, config, keys, mode:'2d'|'3d',
+            edit?, onLayoutChange(cfg), visible?}) -> handle */
+  function mount(opts) {
+    ensureCSS();
+    var container = opts.container || document.body;
+    var keys = opts.keys || {};
+    var cfg = normalize(opts.config);
+    var edit = !!opts.edit;
+    var root = document.createElement('div');
+    root.className = 'pfm-root' + (opts.fixed ? ' pfm-fixed' : '');
+    root.setAttribute('data-pfm', opts.mode || '2d');
+    if (getComputedStyle(container).position === 'static' && !opts.fixed)
+      container.style.position = 'relative';
+    container.appendChild(root);
+
+    var state = { joyX: 0, joyY: 0, jump: false, sprint: false, interact: false };
+    var els = {};
+
+    var joy = document.createElement('div');
+    joy.className = 'pfm-joy'; joy.setAttribute('data-pfm-ctl', 'joy');
+    joy.setAttribute('aria-label', 'Move joystick');
+    var knob = document.createElement('div'); knob.className = 'pfm-knob';
+    joy.appendChild(knob); root.appendChild(joy); els.joy = joy;
+
+    BTNS.forEach(function (b) {
+      var el = document.createElement('button');
+      el.type = 'button'; el.className = 'pfm-btn pfm-' + b.id;
+      el.setAttribute('data-pfm-ctl', b.id);
+      el.setAttribute('aria-label', b.label);
+      el.innerHTML = '<span class="pfm-ic">' + b.icon + '</span>' +
+                     '<span class="pfm-lb">' + b.label + '</span>';
+      root.appendChild(el); els[b.id] = el;
+    });
+    var editBar = document.createElement('div');
+    editBar.className = 'pfm-editbar';
+    editBar.textContent = '✋ Drag the controls where you want them';
+    editBar.hidden = true; root.appendChild(editBar);
+
+    function place() {
+      var s = cfg.size;
+      var joyPx = Math.round(124 * s);
+      joy.style.width = joy.style.height = joyPx + 'px';
+      joy.style.left = (cfg.layout.joy.x * 100) + '%';
+      joy.style.top = (cfg.layout.joy.y * 100) + '%';
+      joy.style.opacity = cfg.opacity;
+      var knobPx = Math.round(54 * s);
+      knob.style.width = knob.style.height = knobPx + 'px';
+      knob.style.marginLeft = (-knobPx / 2) + 'px';
+      knob.style.marginTop = (-knobPx / 2) + 'px';
+      BTNS.forEach(function (b) {
+        var el = els[b.id], px = Math.round(b.px * s);
+        el.style.width = el.style.height = px + 'px';
+        el.style.left = (cfg.layout[b.id].x * 100) + '%';
+        el.style.top = (cfg.layout[b.id].y * 100) + '%';
+        el.style.opacity = cfg.opacity;
+        el.querySelector('.pfm-ic').style.fontSize = Math.round(px * 0.34) + 'px';
+        el.querySelector('.pfm-lb').style.fontSize = Math.max(9, Math.round(px * 0.17)) + 'px';
+        var show = cfg.buttons[b.id] || edit;
+        el.style.display = show ? 'flex' : 'none';
+        el.classList.toggle('pfm-off', edit && !cfg.buttons[b.id]);
+      });
+      root.classList.toggle('pfm-edit', edit);
+      editBar.hidden = !edit;
+    }
+    /* Keep the overlay glued to the game canvas when one is given. */
+    function syncRect() {
+      if (!opts.followEl || opts.fixed) return;
+      var cr = container.getBoundingClientRect(), fr = opts.followEl.getBoundingClientRect();
+      if (!fr.width) return;
+      root.style.left = (fr.left - cr.left) + 'px';
+      root.style.top = (fr.top - cr.top) + 'px';
+      root.style.right = 'auto'; root.style.bottom = 'auto';
+      root.style.width = fr.width + 'px';
+      root.style.height = fr.height + 'px';
+    }
+    var ro = null;
+    if (window.ResizeObserver && opts.followEl) {
+      ro = new ResizeObserver(syncRect); ro.observe(opts.followEl); ro.observe(container);
+    }
+    window.addEventListener('resize', syncRect);
+
+    var applied = {};
+    function applyKeys() {
+      var x = state.joyX, y = state.joyY, T = 0.35;
+      keys.joyX = x; keys.joyY = y;
+      /* Only write a key when OUR value for it changes, so touch never
+         clobbers a keyboard key the player is also holding. */
+      var want = {
+        /* 2D names */
+        left: x < -T, right: x > T, down: y > T,
+        up: y < -T || state.jump, jump: state.jump,
+        sprint: state.sprint, act: state.interact, interact: state.interact,
+        /* 3D names */
+        a: x < -T, d: x > T, w: y < -T, s: y > T,
+        space: state.jump, shift: state.sprint, e: state.interact
+      };
+      for (var k in want) {
+        if (applied[k] !== want[k]) { keys[k] = want[k]; applied[k] = want[k]; }
+      }
+    }
+    function clearKeys() {
+      state.joyX = state.joyY = 0;
+      state.jump = state.sprint = state.interact = false;
+      knob.style.transform = 'translate(0px,0px)';
+      BTNS.forEach(function (b) { els[b.id].classList.remove('pfm-down'); });
+      applyKeys();
+    }
+
+    /* --- layout-edit dragging (shared by joystick + buttons) --- */
+    function editDrag(el, id, e) {
+      var r = root.getBoundingClientRect();
+      function move(ev) {
+        cfg.layout[id] = {
+          x: clamp((ev.clientX - r.left) / Math.max(1, r.width), 0.03, 0.97),
+          y: clamp((ev.clientY - r.top) / Math.max(1, r.height), 0.05, 0.95)
+        };
+        place();
+      }
+      function up(ev) {
+        el.removeEventListener('pointermove', move);
+        el.removeEventListener('pointerup', up);
+        el.removeEventListener('pointercancel', up);
+        if (opts.onLayoutChange) opts.onLayoutChange(cfg);
+      }
+      try { el.setPointerCapture(e.pointerId); } catch (err) {}
+      el.addEventListener('pointermove', move);
+      el.addEventListener('pointerup', up);
+      el.addEventListener('pointercancel', up);
+      move(e);
+    }
+
+    /* --- joystick: analog with deadzone, multi-touch via pointerId --- */
+    var joyPointer = null;
+    function joyMove(e) {
+      var r = joy.getBoundingClientRect();
+      var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      var rad = Math.max(10, r.width / 2);
+      var dx = (e.clientX - cx) / rad, dy = (e.clientY - cy) / rad;
+      var mag = Math.hypot(dx, dy);
+      if (mag > 1) { dx /= mag; dy /= mag; mag = 1; }
+      var DEAD = 0.18;
+      if (mag < DEAD) { state.joyX = 0; state.joyY = 0; }
+      else {
+        var scaled = (mag - DEAD) / (1 - DEAD);
+        state.joyX = dx / (mag || 1) * scaled;
+        state.joyY = dy / (mag || 1) * scaled;
+      }
+      knob.style.transform = 'translate(' + (dx * rad * 0.55) + 'px,' + (dy * rad * 0.55) + 'px)';
+      applyKeys();
+    }
+    joy.addEventListener('pointerdown', function (e) {
+      e.preventDefault();
+      if (edit) { editDrag(joy, 'joy', e); return; }
+      joyPointer = e.pointerId;
+      try { joy.setPointerCapture(e.pointerId); } catch (err) {}
+      joyMove(e);
+    });
+    joy.addEventListener('pointermove', function (e) {
+      if (joyPointer === e.pointerId) { e.preventDefault(); joyMove(e); }
+    });
+    function joyEnd(e) {
+      if (joyPointer !== e.pointerId) return;
+      joyPointer = null; state.joyX = 0; state.joyY = 0;
+      knob.style.transform = 'translate(0px,0px)'; applyKeys();
+    }
+    joy.addEventListener('pointerup', joyEnd);
+    joy.addEventListener('pointercancel', joyEnd);
+    joy.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+
+    /* --- buttons --- */
+    BTNS.forEach(function (b) {
+      var el = els[b.id], pid = null;
+      el.addEventListener('pointerdown', function (e) {
+        e.preventDefault();
+        if (edit) { editDrag(el, b.id, e); return; }
+        pid = e.pointerId;
+        try { el.setPointerCapture(e.pointerId); } catch (err) {}
+        state[b.id] = true; el.classList.add('pfm-down'); applyKeys();
+      });
+      function end(e) {
+        if (pid !== e.pointerId) return;
+        pid = null; state[b.id] = false;
+        el.classList.remove('pfm-down'); applyKeys();
+      }
+      el.addEventListener('pointerup', end);
+      el.addEventListener('pointercancel', end);
+      el.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    });
+    root.addEventListener('touchmove', function (e) { e.preventDefault(); }, { passive: false });
+
+    place(); syncRect();
+    if (opts.visible === false) root.hidden = true;
+
+    return {
+      el: root, els: els, state: state, keys: keys,
+      config: function () { return cfg; },
+      update: function (next) { cfg = normalize(next); place(); syncRect(); },
+      setVisible: function (v) { root.hidden = !v; if (!v) clearKeys(); else syncRect(); },
+      isVisible: function () { return !root.hidden; },
+      setEdit: function (v) { edit = !!v; if (edit) clearKeys(); place(); },
+      isEdit: function () { return edit; },
+      clearKeys: clearKeys, syncRect: syncRect,
+      destroy: function () {
+        window.removeEventListener('resize', syncRect);
+        if (ro) ro.disconnect();
+        clearKeys(); root.remove();
+      }
+    };
+  }
+
+  /* ============ editor panel (2D + 3D toolbars) ============ */
+  var editors = {};
+  var PANEL_CSS =
+    '.pfm-panel{position:fixed;top:64px;right:14px;z-index:95;width:300px;max-width:92vw;' +
+    'background:var(--panel,#141830);color:var(--text,#eef0ff);border:1px solid var(--line,#2c3260);' +
+    'border-radius:16px;padding:14px 16px;box-shadow:0 24px 60px rgba(0,0,0,.6)}' +
+    '.pfm-panel[hidden]{display:none}.pfm-panel h3{margin:0 0 4px;font-size:16px;text-transform:none;letter-spacing:0;color:inherit}' +
+    '.pfm-panel label{margin:10px 0 4px}.pfm-panel .pfm-seg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}' +
+    '.pfm-panel .pfm-seg2{display:grid;grid-template-columns:1fr 1fr;gap:6px}' +
+    '.pfm-panel .pfm-checks{display:flex;gap:12px;flex-wrap:wrap}.pfm-panel .pfm-checks label{' +
+    'display:flex;align-items:center;gap:5px;margin:4px 0;text-transform:none;letter-spacing:0;font-size:13px}' +
+    '.pfm-panel .pfm-val{color:var(--accent2,#00d4ff);font-weight:800}';
+  function ensurePanelCSS() {
+    if (document.getElementById('pfm-panel-css')) return;
+    var s = document.createElement('style'); s.id = 'pfm-panel-css'; s.textContent = PANEL_CSS;
+    document.head.appendChild(s);
+  }
+
+  /* createEditor({mode, container, followEl, keys, getProject, save,
+                   isPlaying, toolbarBtnParent/beforeEl, toast}) */
+  function createEditor(opts) {
+    ensureCSS(); ensurePanelCSS();
+    var mode = opts.mode, suf = mode === '3d' ? '3' : '';
+    var playing = false, editMode = false;
+
+    function proj() { return opts.getProject(); }
+    function cfg() {
+      var p = proj();
+      p.mobile = normalize(p.mobile);
+      return p.mobile;
+    }
+    function commit() { cfg(); if (opts.save) opts.save(); refreshOverlay(); }
+
+    var overlay = mount({
+      container: opts.container, followEl: opts.followEl, keys: opts.keys,
+      config: cfg(), mode: mode, visible: false,
+      onLayoutChange: function (c) {
+        proj().mobile = normalize(c);
+        if (opts.save) opts.save();
+        if (opts.toast) opts.toast('📱 Control layout saved');
+      }
+    });
+
+    var btn = document.createElement('button');
+    btn.id = 'pfMobileBtn' + suf;
+    btn.textContent = '📱 Mobile';
+    btn.title = 'Mobile touch controls: joystick + buttons for phones and tablets';
+    if (opts.beforeEl && opts.beforeEl.parentNode)
+      opts.beforeEl.parentNode.insertBefore(btn, opts.beforeEl);
+    else if (opts.toolbar) opts.toolbar.appendChild(btn);
+
+    var panel = document.createElement('div');
+    panel.className = 'pfm-panel'; panel.id = 'pfMobilePanel' + suf; panel.hidden = true;
+    panel.innerHTML =
+      '<h3>📱 Mobile controls</h3>' +
+      '<p class="note">A joystick + buttons on the game for phones &amp; tablets. ' +
+      'Saved with your game and included when you export.</p>' +
+      '<label>Show touch controls</label><div class="pfm-seg">' +
+      '<button data-pfm-enabled="auto">Auto</button>' +
+      '<button data-pfm-enabled="on">On</button>' +
+      '<button data-pfm-enabled="off">Off</button></div>' +
+      '<p class="note">Auto = only on touch screens. On = always (try it here!).</p>' +
+      '<label>Control size <span class="pfm-val" data-pfm-sizeval></span></label>' +
+      '<input type="range" data-pfm-size min="0.7" max="1.6" step="0.05">' +
+      '<label>See-through <span class="pfm-val" data-pfm-opval></span></label>' +
+      '<input type="range" data-pfm-opacity min="0.3" max="1" step="0.05">' +
+      '<label>Joystick side</label><div class="pfm-seg2">' +
+      '<button data-pfm-handed="right">🕹 Left · buttons right</button>' +
+      '<button data-pfm-handed="left">Buttons left · 🕹 right</button></div>' +
+      '<label>Buttons</label><div class="pfm-checks">' +
+      '<label><input type="checkbox" data-pfm-btn="jump"> ⬆ Jump</label>' +
+      '<label><input type="checkbox" data-pfm-btn="sprint"> 💨 Sprint</label>' +
+      '<label><input type="checkbox" data-pfm-btn="interact"> ✋ Interact</label></div>' +
+      '<div class="pfm-seg2" style="margin-top:12px">' +
+      '<button data-pfm-move class="primary">✋ Move controls</button>' +
+      '<button data-pfm-reset>↺ Reset layout</button></div>' +
+      '<p class="note">Move controls shows them on the game — drag each one where you want it.</p>' +
+      '<button data-pfm-close style="width:100%">Done</button>';
+    document.body.appendChild(panel);
+    function q(sel) { return panel.querySelector(sel); }
+    function qa(sel) { return Array.prototype.slice.call(panel.querySelectorAll(sel)); }
+
+    function syncPanel() {
+      var c = cfg();
+      qa('[data-pfm-enabled]').forEach(function (b) {
+        b.className = b.dataset.pfmEnabled === c.enabled ? 'on' : '';
+      });
+      qa('[data-pfm-handed]').forEach(function (b) {
+        b.className = b.dataset.pfmHanded === c.handed ? 'on' : '';
+      });
+      q('[data-pfm-size]').value = c.size;
+      q('[data-pfm-sizeval]').textContent = Math.round(c.size * 100) + '%';
+      q('[data-pfm-opacity]').value = c.opacity;
+      q('[data-pfm-opval]').textContent = Math.round(c.opacity * 100) + '% visible';
+      qa('[data-pfm-btn]').forEach(function (cb) { cb.checked = !!c.buttons[cb.dataset.pfmBtn]; });
+      q('[data-pfm-move]').textContent = editMode ? '✓ Done moving' : '✋ Move controls';
+      q('[data-pfm-move]').className = editMode ? 'on' : 'primary';
+      btn.classList.toggle('on', !panel.hidden);
+    }
+    function refreshOverlay() {
+      overlay.update(cfg());
+      var show = editMode || ((playing || (opts.isPlaying && opts.isPlaying())) && shouldShow(cfg()));
+      overlay.setVisible(show);
+    }
+    function setEditMode(v) {
+      editMode = !!v; overlay.setEdit(editMode);
+      syncPanel(); refreshOverlay();
+      if (editMode && opts.toast) opts.toast('✋ Drag the joystick and buttons where you want them');
+    }
+    function openPanel() { panel.hidden = false; syncPanel(); refreshOverlay(); }
+    function closePanel() { panel.hidden = true; if (editMode) setEditMode(false); syncPanel(); }
+
+    btn.onclick = function () { panel.hidden ? openPanel() : closePanel(); };
+    q('[data-pfm-close]').onclick = closePanel;
+    qa('[data-pfm-enabled]').forEach(function (b) {
+      b.onclick = function () { cfg().enabled = b.dataset.pfmEnabled; commit(); syncPanel(); };
+    });
+    qa('[data-pfm-handed]').forEach(function (b) {
+      b.onclick = function () {
+        var c = cfg();
+        if (c.handed !== b.dataset.pfmHanded) {
+          c.handed = b.dataset.pfmHanded;
+          ['joy', 'jump', 'sprint', 'interact'].forEach(function (k) {
+            c.layout[k].x = clamp(1 - c.layout[k].x, 0.03, 0.97);
+          });
+        }
+        commit(); syncPanel();
+      };
+    });
+    q('[data-pfm-size]').addEventListener('input', function () {
+      cfg().size = +this.value; commit();
+      q('[data-pfm-sizeval]').textContent = Math.round(cfg().size * 100) + '%';
+    });
+    q('[data-pfm-opacity]').addEventListener('input', function () {
+      cfg().opacity = +this.value; commit();
+      q('[data-pfm-opval]').textContent = Math.round(cfg().opacity * 100) + '% visible';
+    });
+    qa('[data-pfm-btn]').forEach(function (cb) {
+      cb.onchange = function () { cfg().buttons[cb.dataset.pfmBtn] = cb.checked; commit(); };
+    });
+    q('[data-pfm-move]').onclick = function () { setEditMode(!editMode); };
+    q('[data-pfm-reset]').onclick = function () {
+      var c = cfg(), d = defaults();
+      c.layout = d.layout;
+      if (c.handed === 'left')
+        ['joy', 'jump', 'sprint', 'interact'].forEach(function (k) { c.layout[k].x = 1 - c.layout[k].x; });
+      commit(); syncPanel();
+      if (opts.toast) opts.toast('📱 Layout reset');
+    };
+
+    var ed = {
+      mode: mode, button: btn, panel: panel, overlay: overlay,
+      open: openPanel, close: closePanel,
+      setPlaying: function (v) { playing = !!v; refreshOverlay(); },
+      isPlaying: function () { return playing; },
+      setEditMode: setEditMode, isEditMode: function () { return editMode; },
+      refresh: function () { syncPanel(); refreshOverlay(); },
+      config: cfg
+    };
+    editors[mode] = ed;
+    syncPanel(); refreshOverlay();
+    return ed;
+  }
+
+  /* Auto-wire into the PlayForge editor when it is present (not in exports,
+     where __PLAYFORGE__ does not exist). */
+  function wireEditor() {
+    var PF = window.__PLAYFORGE__;
+    if (PF && !editors['2d']) {
+      createEditor({
+        mode: '2d',
+        container: document.getElementById('canvasBox'),
+        followEl: document.getElementById('game'),
+        keys: PF.keys,
+        getProject: function () { return PF.getProject(); },
+        save: function () { if (PF.changed) PF.changed(); },
+        isPlaying: function () { return !!PF.getPlayState(); },
+        toolbar: document.getElementById('stageBar'),
+        toast: function (m) {
+          var t = document.getElementById('toast');
+          if (t) { t.textContent = m; t.className = 'show';
+            setTimeout(function () { t.className = ''; }, 2600); }
+        }
+      });
+    }
+    var T3 = window.__PF3D_TEST__;
+    var stage3 = document.querySelector('.pf3d-stage');
+    if (T3 && stage3 && !editors['3d']) {
+      createEditor({
+        mode: '3d',
+        container: stage3,
+        keys: T3.keys,
+        getProject: function () { return T3.project(); },
+        save: function () { if (T3.save) T3.save(); },
+        isPlaying: function () { return !!T3.game(); },
+        beforeEl: document.getElementById('pf3dPlay'),
+        toast: function (m) {
+          var t = document.getElementById('toast');
+          if (t) { t.textContent = m; t.className = 'show';
+            setTimeout(function () { t.className = ''; }, 2600); }
+        }
+      });
+    }
+  }
+  if (typeof document !== 'undefined' && document.getElementById &&
+      document.getElementById('canvasBox')) wireEditor();
+
+  return {
+    defaults: defaults, normalize: normalize, shouldShow: shouldShow,
+    isTouchLike: isTouchLike, mount: mount, createEditor: createEditor,
+    editors: editors, version: '2.5.0'
+  };
+})();
+if (typeof window !== 'undefined') window.PF_MOBILE = PF_MOBILE;
 
 </script>
 </body>
