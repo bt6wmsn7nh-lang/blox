@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Retrac Skin Checker — Discord login</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#070510;--panel:#120d24;--panel2:#1a1233;--purple:#7c3aed;--violet:#a855f7;--pink:#e879f9;--line:#35245e;--muted:#b3a8d9}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#fff;margin:0;padding:0 20px 40px;max-width:1240px;margin-inline:auto;
+background:radial-gradient(900px 480px at 85% -80px,rgba(168,85,247,.38),transparent 60%),radial-gradient(700px 420px at -10% 240px,rgba(124,58,237,.28),transparent 60%),linear-gradient(180deg,#0d0820,var(--bg) 340px)}
+.topbar{display:flex;align-items:center;gap:14px;padding:18px 2px;border-bottom:1px solid var(--line)}
+.logo{font-size:30px;font-weight:900;font-style:italic;letter-spacing:.04em;text-transform:uppercase;background:linear-gradient(92deg,#fff 20%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo span{color:var(--violet);-webkit-text-fill-color:var(--violet)}
+.badge{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#e9d5ff;border:1px solid var(--purple);background:rgba(124,58,237,.25);padding:5px 9px;border-radius:999px}
+.hero{margin:22px 0 6px;padding:30px 28px;border-radius:20px;border:1px solid var(--line);position:relative;overflow:hidden;
+background:linear-gradient(115deg,rgba(76,29,149,.92),rgba(88,28,135,.72) 52%,rgba(30,10,64,.94)),repeating-linear-gradient(115deg,transparent 0 46px,rgba(255,255,255,.045) 46px 48px)}
+.hero h1{margin:0;font-size:clamp(34px,6vw,58px);font-weight:900;font-style:italic;text-transform:uppercase;line-height:.98;letter-spacing:.01em;text-shadow:0 4px 24px rgba(0,0,0,.45)}
+.hero p{max-width:720px;color:#e9d5ff;font-size:17px;line-height:1.5}
+input,textarea,button,select{font:inherit;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:#17102e;color:#fff}
+button{background:linear-gradient(92deg,var(--purple),#9333ea);border-color:transparent;cursor:pointer;font-weight:800;box-shadow:0 6px 20px rgba(124,58,237,.35)}
+button.secondary{background:#17102e;border-color:var(--line);box-shadow:none}
+button:hover{filter:brightness(1.18)}a{color:#c4b5fd}small,.muted{color:var(--muted)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;align-items:center}textarea{width:100%;height:90px}
+.panel{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 14px 34px rgba(0,0,0,.32)}
+#profile{display:none;align-items:center;gap:14px}#profile img{width:66px;height:66px;border-radius:50%;border:3px solid var(--violet);background:#221547;box-shadow:0 0 0 5px rgba(168,85,247,.18)}
+#profile .name{font-size:23px;font-weight:900}#profile .tag{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(152px,1fr));gap:12px;margin-top:16px}
+.card{position:relative;border-radius:16px;padding:10px;text-align:center;cursor:pointer;border:2px solid rgba(255,255,255,.08);overflow:hidden;background:linear-gradient(180deg,#2a3358,#151b33);transition:transform .12s ease,border-color .12s ease}
+.card:hover{transform:translateY(-3px);border-color:var(--violet)}
+.card img{width:100%;height:142px;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45))}
+.card .nm{font-weight:800;margin-top:6px;line-height:1.2}.card .rar{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;opacity:.92}
+.card.owned{border-color:#2ecc71;box-shadow:0 0 0 2px rgba(46,204,113,.25),0 10px 24px rgba(0,0,0,.3)}
+.card .check{display:none;position:absolute;top:8px;right:8px;background:#2ecc71;color:#04150a;font-weight:900;border-radius:999px;width:28px;height:28px;line-height:28px;z-index:2}
+.card.owned .check{display:block}.card:not(.owned) img{opacity:.85}
+.r-common{background:linear-gradient(180deg,#5b6570,#232a31)}.r-uncommon{background:linear-gradient(180deg,#2f7d32,#12351a)}
+.r-rare{background:linear-gradient(180deg,#1565c0,#0a2c57)}.r-epic{background:linear-gradient(180deg,#7b1fa2,#34104a)}
+.r-legendary{background:linear-gradient(180deg,#e08a00,#5c3800)}.r-mythic{background:linear-gradient(180deg,#c9a227,#574a08)}
+.r-exotic{background:linear-gradient(180deg,#00acc1,#063f4a)}.r-transcendent{background:linear-gradient(180deg,#ec407a,#57142c)}
+.r-icon{background:linear-gradient(180deg,#26c6da,#0b3d47)}.r-marvel{background:linear-gradient(180deg,#c62828,#4d0d0d)}
+.r-dc{background:linear-gradient(180deg,#283593,#10163d)}.r-starwars{background:linear-gradient(180deg,#546e7a,#17242c)}
+.r-gaming{background:linear-gradient(180deg,#5e35b1,#211047)}.r-frozen{background:linear-gradient(180deg,#81d4fa,#174a66)}
+.r-lava{background:linear-gradient(180deg,#e64a19,#571a08)}.r-shadow{background:linear-gradient(180deg,#37474f,#0c1114)}
+.r-slurp{background:linear-gradient(180deg,#00bfa5,#06473e)}.r-dark{background:linear-gradient(180deg,#4527a0,#160b38)}
+code{background:#0a0618;padding:2px 6px;border-radius:6px;word-break:break-all}ol{line-height:1.55}
+.warn{border-color:#8a6d1a;background:linear-gradient(180deg,#2a210c,#1c1607)}
+#stats{font-weight:800;margin-top:8px;color:#e9d5ff}.grow{flex:1;min-width:200px}
+h3{font-style:italic;text-transform:uppercase;letter-spacing:.03em}
+footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;line-height:1.6}
+</style></head>
+<body>
+<div class="topbar"><div class="logo">Retrac <span>Skin Checker</span></div><span class="badge">Unofficial fan tool</span></div>
+<section class="hero"><h1>Check your<br>locker</h1>
+<p>Log in with <b>Discord</b> — the same account you use for Retrac — then mark the skins you own. Your locker list is saved per Discord account on this device.</p></section>
+
+<div class="panel" id="profile">
+  <img id="avatar" alt="Discord avatar">
+  <div class="grow"><div class="name" id="dname"></div><div class="tag" id="dtag"></div><div class="muted" id="downed"></div></div>
+  <button class="secondary" id="logout">Log out</button>
+</div>
+
+<div class="panel" id="loginPanel">
+  <div class="row">
+    <button id="login">Log in with Discord</button>
+    <span class="muted" id="loginHint">Uses Discord's own login page — this page never sees your password.</span>
+  </div>
+  <details id="setup">
+    <summary><b>First-time setup (one time, ~2 minutes)</b> — Discord login needs your own app Client ID</summary>
+    <ol>
+      <li>Go to <a href="https://discord.com/developers/applications" target="_blank" rel="noopener">discord.com/developers/applications</a> and click <b>New Application</b> (name it e.g. “Retrac Skin Checker”).</li>
+      <li>Open <b>OAuth2</b> in the left menu. Under <b>Redirects</b>, add exactly this address:<br><code id="redirectUri"></code></li>
+      <li>Copy the <b>Client ID</b> (top of the OAuth2 page — <b>not</b> the Client Secret; never paste the secret or your password anywhere) and paste it here:</li>
+    </ol>
+    <div class="row"><input id="clientId" class="grow" inputmode="numeric" placeholder="Paste your Discord Client ID (numbers only)"><button id="saveClient">Save Client ID</button></div>
+    <p class="muted" id="fileWarn" style="display:none">⚠️ You opened this as a local file. Discord can't redirect back to a <code>file://</code> page, so host this page first (e.g. GitHub Pages), or serve the folder locally (<code>python3 -m http.server 8000</code>) and open <code>http://localhost:8000/index.html</code> — then use that address as the redirect above.</p>
+    <p class="muted">Why your own app? A Discord login button only works with a registered app + redirect address. Your Client ID is not secret and is saved only in this browser.</p>
+  </details>
+</div>
+
+<div class="panel warn"><b>Honest limit:</b> Discord login proves who you are and shows your profile — it does <b>not</b> give this page your Retrac locker. Retrac has no public locker API, so no checker can pull your Retrac skins automatically. Mark/import them below and they're saved under your Discord account on this device. Anyone asking for your Discord password or Client Secret to “check skins” is scamming.</div>
+
+<div class="row">
+  <input id="q" class="grow" placeholder="Search a skin… e.g. Renegade Raider">
+  <select id="rarity"><option value="">All rarities</option></select>
+  <select id="filter"><option value="all">All skins</option><option value="owned">Owned only</option><option value="missing">Not owned</option></select>
+  <select id="sort"><option value="name">Sort: Name</option><option value="rarity">Sort: Rarity</option><option value="new">Sort: Newest</option></select>
+  <button class="secondary" id="load">Reload catalog</button>
+</div>
+<div id="stats">Loading skin catalog…</div>
+<div class="grid" id="grid"></div>
+<div class="row"><button class="secondary" id="more" style="display:none">Show more</button></div>
+
+<h3>Import your Retrac locker</h3>
+<p><small>Paste skin names, one per line (from your Retrac locker), then Import. Or click skins above to mark owned.</small></p>
+<textarea id="paste" placeholder="Renegade Raider&#10;Ghoul Trooper&#10;Skull Trooper"></textarea>
+<div class="row"><button id="import">Import list</button><button class="secondary" id="export">Export my locker (JSON)</button><button class="secondary" id="clear">Clear owned</button></div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const redirectUri=location.origin+location.pathname;
+let skins=[],shown=240,user=null;
+let owned=new Set();
+const ownedKey=()=>user?("retracOwned:"+user.id):"retracOwned:guest";
+function loadOwned(){try{owned=new Set(JSON.parse(localStorage.getItem(ownedKey())||"[]"))}catch(e){owned=new Set()}}
+function save(){localStorage.setItem(ownedKey(),JSON.stringify([...owned]));render()}
+
+/* ---------- Discord OAuth (implicit flow, scope=identify only) ---------- */
+function clientId(){return (localStorage.getItem("retracDiscordClientId")||"").trim()}
+function login(){
+  const id=clientId();
+  if(!/^\d{15,25}$/.test(id)){$("setup").open=true;$("clientId").focus();alert("Paste your Discord Client ID first (see First-time setup).");return}
+  if(location.protocol==="file:"){alert("Discord can't redirect to a local file. Host this page or open it via http://localhost:8000 — see setup.");return}
+  const state=Math.random().toString(36).slice(2)+Date.now().toString(36);
+  sessionStorage.setItem("retracOAuthState",state);
+  const p=new URLSearchParams({client_id:id,redirect_uri:redirectUri,response_type:"token",scope:"identify",state});
+  location.href="https://discord.com/oauth2/authorize?"+p.toString();
+}
+async function handleRedirect(){
+  if(!location.hash.includes("access_token"))return;
+  const h=new URLSearchParams(location.hash.slice(1));
+  const token=h.get("access_token"),state=h.get("state");
+  history.replaceState(null,"",location.pathname+location.search);
+  if(!token)return;
+  if(state&&sessionStorage.getItem("retracOAuthState")&&state!==sessionStorage.getItem("retracOAuthState")){alert("Login state mismatch — try logging in again.");return}
+  sessionStorage.removeItem("retracOAuthState");
+  sessionStorage.setItem("retracDiscordToken",token);
+  await fetchProfile(token);
+}
+async function fetchProfile(token){
+  try{
+    const r=await fetch("https://discord.com/api/users/@me",{headers:{Authorization:"Bearer "+token}});
+    if(!r.ok)throw new Error("Discord said "+r.status);
+    user=await r.json();
+    localStorage.setItem("retracDiscordUser",JSON.stringify({id:user.id,username:user.username,global_name:user.global_name,avatar:user.avatar,discriminator:user.discriminator}));
+  }catch(e){user=null;sessionStorage.removeItem("retracDiscordToken");alert("Discord login failed ("+e.message+"). Try again.")}
+  loadOwned();renderProfile();render();
+}
+function avatarUrl(u){
+  if(u.avatar)return "https://cdn.discordapp.com/avatars/"+u.id+"/"+u.avatar+".png?size=128";
+  let idx=0;try{idx=Number((BigInt(u.id)>>22n)%6n)}catch(e){idx=0}
+  return "https://cdn.discordapp.com/embed/avatars/"+idx+".png";
+}
+function renderProfile(){
+  const on=!!user;
+  $("profile").style.display=on?"flex":"none";
+  $("loginPanel").style.display=on?"none":"block";
+  if(on){
+    $("avatar").src=avatarUrl(user);
+    $("dname").textContent=user.global_name||user.username;
+    $("dtag").textContent="@"+user.username+(user.discriminator&&user.discriminator!=="0"?"#"+user.discriminator:"");
+    $("downed").textContent=owned.size+" skins marked owned for this account";
+  }
+}
+$("login").onclick=login;
+$("saveClient").onclick=()=>{const v=$("clientId").value.trim();
+  if(!/^\d{15,25}$/.test(v)){alert("That doesn't look like a Client ID (15–25 numbers). Don't paste the Client Secret.");return}
+  localStorage.setItem("retracDiscordClientId",v);alert("Saved. Now tap “Log in with Discord”.")};
+$("logout").onclick=()=>{user=null;sessionStorage.removeItem("retracDiscordToken");localStorage.removeItem("retracDiscordUser");loadOwned();renderProfile();render()};
+
+/* ---------- Skin catalog + image grid ---------- */
+const rarityRank={common:0,uncommon:1,rare:2,epic:3,legendary:4,mythic:5,exotic:6,transcendent:7};
+function rarityClass(s){
+  const ser=(s.series?.value||"").toLowerCase(),rar=(s.rarity?.value||"common").toLowerCase();
+  for(const k of["marvel","dc","starwars","gaming","frozen","lava","shadow","slurp","dark","icon"])if(ser.includes(k))return "r-"+k;
+  return "r-"+(rarityRank[rar]!==undefined||["icon"].includes(rar)?rar:"common");
+}
+function filtered(){
+  const q=$("q").value.toLowerCase(),f=$("filter").value,rar=$("rarity").value;
+  let list=skins.filter(s=>(!q||s.name.toLowerCase().includes(q))&&(!rar||(s.rarity?.value||"")===rar)&&(f==="all"||(f==="owned")===owned.has(s.id)));
+  const sort=$("sort").value;
+  if(sort==="rarity")list.sort((a,b)=>(rarityRank[b.rarity?.value]??-1)-(rarityRank[a.rarity?.value]??-1)||a.name.localeCompare(b.name));
+  else if(sort==="new")list.sort((a,b)=>String(b.added||"").localeCompare(String(a.added||"")));
+  else list.sort((a,b)=>a.name.localeCompare(b.name));
+  return list;
+}
+function render(){
+  const list=filtered();
+  $("stats").textContent=skins.length?("Catalog: "+skins.length+" skins · You own: "+owned.size+" · Showing "+Math.min(shown,list.length)+" of "+list.length):"Loading skin catalog…";
+  $("grid").innerHTML=list.slice(0,shown).map(s=>{
+    const img=s.images?.featured||s.images?.icon||s.images?.smallIcon||"";
+    return '<div class="card '+rarityClass(s)+(owned.has(s.id)?" owned":"")+'" data-id="'+esc(s.id)+'" title="Click to mark owned / not owned"><span class="check">✓</span>'
+      +(img?'<img loading="lazy" alt="'+esc(s.name)+'" src="'+esc(img)+'">':"")
+      +'<div class="nm">'+esc(s.name)+'</div><div class="rar">'+esc(s.series?.displayValue||s.rarity?.displayValue||"")+(owned.has(s.id)?" · Owned":"")+"</div></div>";
+  }).join("")||'<p class="muted">No skins match.</p>';
+  document.querySelectorAll(".card").forEach(c=>c.onclick=()=>{owned.has(c.dataset.id)?owned.delete(c.dataset.id):owned.add(c.dataset.id);save();renderProfile()});
+  $("more").style.display=list.length>shown?"inline-block":"none";
+}
+async function loadCatalog(){
+  $("load").textContent="Loading…";
+  try{
+    const r=await fetch("https://fortnite-api.com/v2/cosmetics/br");const j=await r.json();
+    skins=(j.data||[]).filter(x=>x.type?.value==="outfit");
+    const rars=[...new Set(skins.map(s=>s.rarity?.value).filter(Boolean))].sort((a,b)=>(rarityRank[a]??9)-(rarityRank[b]??9));
+    $("rarity").innerHTML='<option value="">All rarities</option>'+rars.map(r=>'<option value="'+esc(r)+'">'+esc(r[0].toUpperCase()+r.slice(1))+"</option>").join("");
+  }catch(e){$("stats").textContent="Could not load catalog — check internet and tap Reload catalog."}
+  $("load").textContent="Reload catalog";render();
+}
+$("load").onclick=loadCatalog;
+$("more").onclick=()=>{shown+=240;render()};
+for(const id of["q","filter","rarity","sort"])$(id).addEventListener("input",()=>{shown=240;render()});
+$("import").onclick=()=>{const names=new Set($("paste").value.split("\n").map(x=>x.trim().toLowerCase()).filter(Boolean));
+  let n=0;skins.forEach(s=>{if(names.has(s.name.toLowerCase())&&!owned.has(s.id)){owned.add(s.id);n++}});
+  alert(skins.length?("Imported "+n+" new owned skins ("+owned.size+" total)."):"Catalog still loading — try again in a second.");save();renderProfile()};
+$("export").onclick=()=>{const data=skins.filter(s=>owned.has(s.id)).map(s=>s.name);
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({discord:user?user.username:null,retracLocker:data},null,2)],{type:"application/json"}));a.download="retrac-locker.json";a.click()};
+$("clear").onclick=()=>{if(confirm("Clear all owned marks for this account?")){owned.clear();save();renderProfile()}};
+
+/* ---------- boot ---------- */
+$("redirectUri").textContent=redirectUri;
+if(location.protocol==="file:"){$("fileWarn").style.display="block";$("setup").open=true}
+$("clientId").value=clientId();
+try{const cached=JSON.parse(localStorage.getItem("retracDiscordUser")||"null");if(cached&&cached.id)user=cached}catch(e){}
+loadOwned();renderProfile();render();
+handleRedirect().then(()=>{const t=sessionStorage.getItem("retracDiscordToken");if(t&&!location.hash)fetchProfile(t)});
+loadCatalog();
+</script><footer>Unofficial fan-made checker. Not made by, affiliated with, or endorsed by Retrac, Epic Games, or Discord. Skin images/names belong to their owners; catalog data via fortnite-api.com.</footer></body></html>
