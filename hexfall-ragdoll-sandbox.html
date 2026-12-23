@@ -18,7 +18,7 @@ label{font-size:12px;color:#c9c5f5;display:block;margin-top:8px}input[type=range
 .menu{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(640px,94vw);max-height:88vh;overflow:auto;padding:18px 20px;z-index:20;display:none}
 .menu.open{display:block}.menu h2{margin:0 0 4px}.menu .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:8px 0}
 .card{background:#1b1a3d;border:1px solid #4c468f;border-radius:11px;padding:10px;font-size:12.5px}.card b{font-size:14px}.card.sel{border-color:#e879f9;background:#2c1a5e}.card.locked{opacity:.55}
-.card .sw{height:26px;border-radius:7px;margin-bottom:7px}.closeX{position:absolute;right:12px;top:10px;width:auto;padding:4px 11px}
+.card .sw{height:26px;border-radius:7px;margin-bottom:7px}.card canvas.preview{width:100%;height:118px;display:block;border-radius:9px;margin-bottom:7px;background:radial-gradient(circle at 50% 78%,#3b2a75,#14122e 72%)}.closeX{position:absolute;right:12px;top:10px;width:auto;padding:4px 11px}
 @media(max-width:820px){#hud{width:230px}#side{display:none}}
 </style></head><body><canvas id="game"></canvas>
 <div class="panel" id="hud"><h1>HEXFALL <span>RAGDOLL</span></h1>
@@ -60,7 +60,7 @@ Arrow keys / right-drag: orbit camera</div>
 <div id="msg">Spawn dummies and launch them! Z/X/C/V abilities — hold to charge.</div>
 <script>
 'use strict';
-const cv=document.getElementById('game'),ctx=cv.getContext('2d');let W,H,DPR;
+const cv=document.getElementById('game');let ctx=cv.getContext('2d');let W,H,DPR;
 function resize(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0)}addEventListener('resize',resize);resize();
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),rand=(a,b)=>a+Math.random()*(b-a),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);
 const $=id=>document.getElementById(id);
@@ -70,12 +70,22 @@ void:{name:'Void Arena',lvl:4,sky:['#030014','#2e1065'],ground:'#1e103d',grid:'#
 roof:{name:'City Rooftops',lvl:6,sky:['#111827','#7c2d12'],ground:'#374151',grid:'#f59e0b',accent:'#fb7185'},
 crystal:{name:'Crystal Cavern',lvl:8,sky:['#04202b','#155e75'],ground:'#164e63',grid:'#22d3ee',accent:'#a5f3fc'},
 isles:{name:'Floating Isles',lvl:10,sky:['#312e81','#db2777'],ground:'#4a044e',grid:'#f0abfc',accent:'#fde68a'}};
-const CHARS={void:{name:'Void Adept',lvl:1,desc:'Red / blue / violet energy',body:'#312e81',trim:'#e879f9',z:'#ef4444',x:'#38bdf8',c:'#a855f7'},
-storm:{name:'Storm Monk',lvl:2,desc:'Lightning techniques',body:'#713f12',trim:'#facc15',z:'#facc15',x:'#fef08a',c:'#f97316'},
-shadow:{name:'Shadow Weaver',lvl:4,desc:'Void chains',body:'#111827',trim:'#a78bfa',z:'#7c3aed',x:'#312e81',c:'#e879f9'},
-ember:{name:'Ember Ronin',lvl:6,desc:'Flame waves',body:'#7f1d1d',trim:'#fb923c',z:'#f97316',x:'#ef4444',c:'#facc15'},
-frost:{name:'Frost Oracle',lvl:8,desc:'Ice shards + freeze aura',body:'#164e63',trim:'#a5f3fc',z:'#67e8f9',x:'#38bdf8',c:'#e0f2fe'},
-solar:{name:'Solar Paladin',lvl:10,desc:'Sunfire domain',body:'#78350f',trim:'#fde68a',z:'#f59e0b',x:'#facc15',c:'#fff7ed'}};
+const CHARS={void:{name:'Void Adept',lvl:1,desc:'Red / blue / violet energy',body:'#232946',trim:'#e879f9',z:'#ef4444',x:'#38bdf8',c:'#a855f7',look:{skin:'#f2c79b',hair:'#f4f6ff',hairStyle:'spiky',uniform:'#20243f',uniform2:'#11142a',pants:'#171a30',shoes:'#0b0d1c',belt:'#e879f9',aura:'#a855f7',mark:'#38bdf8',band:'#111827'}},
+storm:{name:'Storm Monk',lvl:2,desc:'Lightning techniques',body:'#713f12',trim:'#facc15',z:'#facc15',x:'#fef08a',c:'#f97316',look:{skin:'#c98a5a',hair:'#f7d154',hairStyle:'swept',uniform:'#4a2f16',uniform2:'#2d1b0b',pants:'#33200f',shoes:'#170d05',belt:'#facc15',aura:'#facc15',mark:'#fff7cc',band:'#713f12'}},
+shadow:{name:'Shadow Weaver',lvl:4,desc:'Void chains',body:'#111827',trim:'#a78bfa',z:'#7c3aed',x:'#312e81',c:'#e879f9',look:{skin:'#e8b48c',hair:'#171321',hairStyle:'messy',uniform:'#171321',uniform2:'#0b0814',pants:'#120e20',shoes:'#05030a',belt:'#8b5cf6',aura:'#7c3aed',mark:'#c4b5fd',band:'#2e1065'}},
+ember:{name:'Ember Ronin',lvl:6,desc:'Flame waves',body:'#7f1d1d',trim:'#fb923c',z:'#f97316',x:'#ef4444',c:'#facc15',look:{skin:'#d99a68',hair:'#2b140d',hairStyle:'topknot',uniform:'#571c1c',uniform2:'#331010',pants:'#241314',shoes:'#120707',belt:'#fb923c',aura:'#f97316',mark:'#fed7aa',band:'#7f1d1d'}},
+frost:{name:'Frost Oracle',lvl:8,desc:'Ice shards + freeze aura',body:'#164e63',trim:'#a5f3fc',z:'#67e8f9',x:'#38bdf8',c:'#e0f2fe',look:{skin:'#f6d7c3',hair:'#dff6ff',hairStyle:'long',uniform:'#173f57',uniform2:'#0d2739',pants:'#102f42',shoes:'#081a28',belt:'#67e8f9',aura:'#38bdf8',mark:'#e0f2fe',band:'#155e75'}},
+solar:{name:'Solar Paladin',lvl:10,desc:'Sunfire domain',body:'#78350f',trim:'#fde68a',z:'#f59e0b',x:'#facc15',c:'#fff7ed',look:{skin:'#a96b42',hair:'#fff3c4',hairStyle:'spiky',uniform:'#5c3410',uniform2:'#382006',pants:'#2d1c08',shoes:'#160d03',belt:'#fde68a',aura:'#f59e0b',mark:'#fff7ed',band:'#92400e'}}};
+const DUMMY_LOOKS=[
+{skin:'#f2c79b',hair:'#25202e',hairStyle:'messy',uniform:'#26314f',uniform2:'#141b30',pants:'#1a2138',shoes:'#0c0f1d',belt:'#94a3b8',aura:'#64748b',mark:'#cbd5e1',band:'#334155'},
+{skin:'#c98a5a',hair:'#5b3423',hairStyle:'swept',uniform:'#3f2a4d',uniform2:'#241631',pants:'#2a1c38',shoes:'#140b1f',belt:'#c084fc',aura:'#a855f7',mark:'#e9d5ff',band:'#581c87'},
+{skin:'#8a5a3b',hair:'#101820',hairStyle:'spiky',uniform:'#173f3a',uniform2:'#0c2622',pants:'#12302c',shoes:'#071714',belt:'#2dd4bf',aura:'#14b8a6',mark:'#99f6e4',band:'#134e4a'},
+{skin:'#f6d7c3',hair:'#b45309',hairStyle:'long',uniform:'#4d2436',uniform2:'#2f1420',pants:'#351827',shoes:'#190a12',belt:'#fb7185',aura:'#f43f5e',mark:'#ffe4e6',band:'#881337'},
+{skin:'#d99a68',hair:'#e5e7eb',hairStyle:'topknot',uniform:'#31451f',uniform2:'#1d2b12',pants:'#243619',shoes:'#101a09',belt:'#a3e635',aura:'#84cc16',mark:'#ecfccb',band:'#3f6212'}];
+const FIGHTER_LOOKS=[
+{skin:'#e8b48c',hair:'#1f1026',hairStyle:'spiky',uniform:'#4a1220',uniform2:'#2a0812',pants:'#2b0d16',shoes:'#12040a',belt:'#ef4444',aura:'#dc2626',mark:'#fecaca',band:'#7f1d1d'},
+{skin:'#a96b42',hair:'#f8fafc',hairStyle:'messy',uniform:'#25163f',uniform2:'#140b26',pants:'#1a1030',shoes:'#090514',belt:'#a855f7',aura:'#9333ea',mark:'#e9d5ff',band:'#581c87'},
+{skin:'#f2c79b',hair:'#7c2d12',hairStyle:'swept',uniform:'#3a2410',uniform2:'#211305',pants:'#2b1a0b',shoes:'#120a04',belt:'#f97316',aura:'#ea580c',mark:'#ffedd5',band:'#9a3412'}];
 const WEAPONS={fists:{name:'Hex Fists',lvl:1,desc:'Punch, range 4.5',range:4.5,dmg:12},
 blade:{name:'Hex Blade',lvl:3,desc:'Wide arc slash',range:6,dmg:22},
 staff:{name:'Void Staff',lvl:5,desc:'Shoots energy orbs',range:99,dmg:18},
@@ -120,12 +130,12 @@ function gainCoins(n,x,y,z){save.coins+=n;if(x!==undefined)floater(x,y,z,'+'+n+'
 function stat(name,n=1){save.stats[name]=(save.stats[name]||0)+n;persist();renderMissions()}
 // ---- ragdoll dummies + fighter NPCs ----
 function makeDummy(x,z,scale=1,big=false,fighter=false){const s=scale;
- const c=fighter?'#7f1d1d':['#f8fafc','#fda4af','#93c5fd','#86efac','#fde68a'][Math.floor(Math.random()*5)];
+ const look=(fighter?FIGHTER_LOOKS:DUMMY_LOOKS)[Math.floor(Math.random()*(fighter?FIGHTER_LOOKS:DUMMY_LOOKS).length)];const c=look.uniform;
  const P=(dx,dy,dz)=>({x:x+dx*s,y:dy*s,z:z+dz*s,px:x+dx*s,py:dy*s,pz:z+dz*s});
  let pts=[P(0,2.55,0),P(0,2.05,0),P(0,1.25,0),P(-.55,1.95,0),P(-.85,1.2,0),P(.55,1.95,0),P(.85,1.2,0),P(-.28,.65,0),P(-.34,0,0),P(.28,.65,0),P(.34,0,0)];
  let links=[[0,1],[1,2],[1,3],[3,4],[1,5],[5,6],[2,7],[7,8],[2,9],[9,10],[3,5],[7,9],[0,2]];
  links=links.map(([a,b])=>({a,b,d:dist(pts[a],pts[b])}));
- return{pts,links,c,s,big,fighter,hp:fighter?(big?260:90):999,maxHp:fighter?(big?260:90):999,dead:false,
+ return{pts,links,c,look,s,big,fighter,hp:fighter?(big?260:90):999,maxHp:fighter?(big?260:90):999,dead:false,
   hitCd:0,balance:1,atkCd:rand(.6,1.6),shootCd:rand(2,4),pose:pts.map(q=>({dx:q.x-x,dy:q.y,dz:q.z-z}))}}
 function spawn(n=1,big=false,fighter=false){let made=0;
  for(let i=0;i<n;i++){if(dummies.length>=60){msg('Dummy limit reached (60)');break}
@@ -308,13 +318,14 @@ function claimMission(id){if(id==='daily'){const dm=dailyMission();if(save.daily
  persist();renderMissions();renderProgress()}
 // ---- menus M / N ----
 function cardHTML(kind,key,o,sel){const locked=save.level<o.lvl;
- return '<div class="card '+(sel?'sel':'')+(locked?' locked':'')+'"><div class="sw" style="background:linear-gradient(90deg,'+
-  (o.body||o.ground||'#7c3aed')+','+(o.trim||o.accent||'#e879f9')+')"></div><b>'+o.name+'</b><br>'+(o.desc||'')+
+ return '<div class="card '+(sel?'sel':'')+(locked?' locked':'')+'">'+(kind==='char'?'<canvas class="preview" width="220" height="150" data-preview="'+key+'"></canvas>':'<div class="sw" style="background:linear-gradient(90deg,'+
+  (o.body||o.ground||'#7c3aed')+','+(o.trim||o.accent||'#e879f9')+')"></div>')+'<b>'+o.name+'</b><br>'+(o.desc||'')+
   '<br>'+(locked?'🔒 Unlocks at level '+o.lvl:sel?'✓ Selected':'<button data-pick="'+kind+':'+key+'">Select</button>')+'</div>'}
 function renderMenus(){renderProgress();
  $('charGrid').innerHTML=Object.entries(CHARS).map(([k,o])=>cardHTML('char',k,o,charKey===k)).join('');
  $('weaponGrid').innerHTML=Object.entries(WEAPONS).map(([k,o])=>cardHTML('weapon',k,o,weapon===k)).join('');
  $('mapGrid').innerHTML=Object.entries(MAPS).map(([k,o])=>cardHTML('map',k,{...o,desc:'Arena map'},map===k)).join('');
+ document.querySelectorAll('[data-preview]').forEach(cv2=>drawCharPreview(cv2,CHARS[cv2.dataset.preview]));
  document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{let[kind,key]=b.dataset.pick.split(':');
   if(kind==='char'){charKey=key;save.char=key;msg(CHARS[key].name+' equipped');burst(player.x,2,player.z,CHARS[key].trim,40,8)}
   if(kind==='weapon'){weapon=key;save.weapon=key;msg(WEAPONS[key].name+' equipped')}
@@ -356,21 +367,102 @@ function box(x,y,z,w,h,d,c,top,lean=0){let lx=lean*h;
   return{pts,mid,i}}).sort((a,b)=>b.mid-a.mid);
  drawn.forEach(({pts,i})=>poly(pts.map(p=>proj(p.x,p.y,p.z)),shade(c,i%2?-34:-12)));
  poly(tops.map(p=>proj(p.x,p.y,p.z)),top||shade(c,38))}
-function drawDummy(d){let P=d.pts;
+// ---- blocky anime-sorcerer characters (original proportions/outfits) ----
+function quad2(a,b,c,d,fill,stroke){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.lineTo(c.x,c.y);ctx.lineTo(d.x,d.y);ctx.closePath();
+ if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke()}}
+function thickSeg(A,B,w,fill){let dx=B.x-A.x,dy=B.y-A.y,l=Math.hypot(dx,dy)||1,nx=-dy/l*w/2,ny=dx/l*w/2;
+ quad2({x:A.x+nx,y:A.y+ny},{x:B.x+nx,y:B.y+ny},{x:B.x-nx,y:B.y-ny},{x:A.x-nx,y:A.y-ny},fill,'#00000055');
+ // flat end caps = blocky joints
+ ctx.fillStyle=fill;ctx.fillRect(A.x-w/2,A.y-w/2,w,w);ctx.fillRect(B.x-w/2,B.y-w/2,w,w)}
+function drawHair(h,look,u,dead){ctx.fillStyle=look.hair;let w=5.4*u,top=h.y-3.1*u;
+ if(look.hairStyle==='long'){ctx.fillRect(h.x-w*.62,top,w*1.24,7.6*u);
+  for(let i=-2;i<=2;i++){ctx.beginPath();ctx.moveTo(h.x+i*1.9*u,top+1.2*u);ctx.lineTo(h.x+i*1.55*u,top-2.5*u);ctx.lineTo(h.x+(i+.8)*1.9*u,top+1.2*u);ctx.fill()}}
+ else if(look.hairStyle==='topknot'){ctx.fillRect(h.x-w*.56,top,w*1.12,2.5*u);
+  ctx.beginPath();ctx.arc(h.x,top-1.7*u,1.65*u,0,7);ctx.fill();
+  ctx.fillRect(h.x-.35*u,top-4.4*u,.7*u,2.8*u)}
+ else if(look.hairStyle==='swept'){ctx.beginPath();ctx.moveTo(h.x-w*.62,top+2.6*u);
+  ctx.lineTo(h.x-w*.25,top-2.9*u);ctx.lineTo(h.x+w*.18,top-.7*u);ctx.lineTo(h.x+w*.72,top-2.2*u);
+  ctx.lineTo(h.x+w*.58,top+2.4*u);ctx.lineTo(h.x+w*.12,top+.8*u);ctx.lineTo(h.x-w*.3,top+2.2*u);ctx.closePath();ctx.fill()}
+ else{let spikes=look.hairStyle==='messy'?[-2.7,-1.8,-.8,.3,1.4,2.5]:[-2.8,-1.9,-.9,.1,1.2,2.2,3];
+  spikes.forEach((o,i)=>{let tall=(i%2?4.6:3.6)*u;ctx.beginPath();
+   ctx.moveTo(h.x+(o-.75)*u,top+2.2*u);ctx.lineTo(h.x+o*u,top-tall);ctx.lineTo(h.x+(o+.85)*u,top+2.2*u);ctx.closePath();ctx.fill()});
+  ctx.fillRect(h.x-w*.58,top+.7*u,w*1.16,2*u)}
+ // headband / blindfold-style band in uniform trim
+ ctx.fillStyle=look.band;ctx.fillRect(h.x-w*.58,h.y-1.55*u,w*1.16,1.05*u);
+ ctx.fillStyle=look.mark;ctx.fillRect(h.x-.45*u,h.y-1.45*u,.9*u,.85*u);
+ if(dead){ctx.fillStyle='#111827';ctx.font='bold '+Math.max(9,3.4*u)+'px Segoe UI';ctx.textAlign='center';ctx.fillText('✕ ✕',h.x,h.y+1.7*u)}
+ else{ctx.fillStyle='#14101f';ctx.fillRect(h.x-2.15*u,h.y+.15*u,1.05*u,1.35*u);ctx.fillRect(h.x+1.1*u,h.y+.15*u,1.05*u,1.35*u);
+  ctx.fillStyle='#fff';ctx.fillRect(h.x-1.9*u,h.y+.32*u,.34*u,.42*u);ctx.fillRect(h.x+1.35*u,h.y+.32*u,.34*u,.42*u);
+  ctx.strokeStyle='#7c4a2d';ctx.lineWidth=Math.max(1,.32*u);ctx.beginPath();ctx.moveTo(h.x-.8*u,h.y+2.25*u);ctx.lineTo(h.x+.8*u,h.y+2.25*u);ctx.stroke()}}
+function drawAura(cx,cy,u,look,power=1){ctx.save();ctx.globalAlpha=.5*power;ctx.fillStyle=look.aura;
+ ctx.shadowColor=look.aura;ctx.shadowBlur=24*power;
+ for(let i=0;i<9;i++){let a=i/9*Math.PI*2+time*2.4,fx=cx+Math.sin(a)*6.4*u,fy=cy+Math.cos(a)*2.1*u;
+  let fh=(5.5+Math.sin(time*9+i*1.7)*1.7)*u*power;
+  ctx.beginPath();ctx.moveTo(fx-1.7*u,fy);ctx.quadraticCurveTo(fx,fy-fh,fx+1.7*u,fy);ctx.closePath();ctx.fill()}
+ ctx.globalAlpha=.5*power;ctx.beginPath();ctx.ellipse(cx,cy,7.6*u,2.5*u,0,0,7);ctx.fill();ctx.restore()}
+function drawDummy(d){let P=d.pts,look=d.look||DUMMY_LOOKS[0];
  let s=proj(P[2].x,0,P[2].z);if(!s.behind){ctx.fillStyle='#0006';ctx.beginPath();
-  ctx.ellipse(s.x,s.y,9*d.s*s.s,2.6*s.s,0,0,7);ctx.fill()}
- [[7,8],[9,10],[3,4],[5,6]].forEach(([a,b])=>line3(P[a],P[b],shade(d.c,-35),4.6*d.s));
- line3(P[1],P[2],d.c,8.5*d.s);line3(P[3],P[5],d.c,5.2*d.s);line3(P[7],P[9],shade(d.c,-20),5.2*d.s);
- let h=proj(P[0].x,P[0].y,P[0].z);if(h.behind)return;
- ctx.fillStyle=d.dead?'#9ca3af':'#fcd9b8';ctx.beginPath();ctx.arc(h.x,h.y,4.6*d.s*h.s,0,7);ctx.fill();
- ctx.fillStyle='#111827';ctx.beginPath();
- if(d.dead){ctx.font='bold '+Math.max(9,4*h.s)+'px Segoe UI';ctx.textAlign='center';ctx.fillText('✕ ✕',h.x,h.y)}
- else{ctx.arc(h.x-1.5*h.s,h.y-.6*h.s,.75*h.s,0,7);ctx.arc(h.x+1.5*h.s,h.y-.6*h.s,.75*h.s,0,7);ctx.fill()}
- if(d.fighter&&!d.dead){let bw=13*d.s*h.s;ctx.fillStyle='#000a';ctx.fillRect(h.x-bw/2,h.y-8.5*h.s,bw,3.2);
-  ctx.fillStyle='#ef4444';ctx.fillRect(h.x-bw/2,h.y-8.5*h.s,bw*clamp(d.hp/d.maxHp,0,1),3.2);
+  ctx.ellipse(s.x,s.y,10*d.s*s.s,2.8*s.s,0,0,7);ctx.fill();
+  if(!d.dead)drawAura(s.x,s.y-1.2*s.s,d.s*s.s,look,d.fighter?.95:.38)}
+ let Q=P.map(p=>proj(p.x,p.y,p.z));if(Q.some(q=>q.behind))return;
+ let u=d.s*Q[1].s*1.3; // screen unit (chunky blocky proportions)
+ // legs: baggy uniform pants + blocky shoes
+ [[7,8],[9,10]].forEach(([a,b])=>{thickSeg(Q[a],Q[b],4.6*u,look.pants);
+  ctx.fillStyle=look.shoes;ctx.fillRect(Q[b].x-2.1*u,Q[b].y-1.15*u,4.4*u,1.7*u);
+  ctx.fillStyle=look.belt;ctx.fillRect(Q[b].x-2.1*u,Q[b].y-1.15*u,4.4*u,.42*u)});
+ thickSeg(Q[2],Q[7],4.8*u,look.pants);thickSeg(Q[2],Q[9],4.8*u,look.pants);
+ // torso: high-collar sorcerer jacket (shoulders -> hips quad)
+ let shL={x:Q[1].x+(Q[3].x-Q[1].x)*1.5,y:Q[3].y},shR={x:Q[1].x+(Q[5].x-Q[1].x)*1.5,y:Q[5].y},hip=Q[2];
+ let hipL={x:hip.x+(shL.x-Q[1].x)*.78,y:hip.y},hipR={x:hip.x+(shR.x-Q[1].x)*.78,y:hip.y};
+ quad2(shL,shR,hipR,hipL,look.uniform,'#00000066');
+ quad2({x:Q[1].x-1.15*u,y:Q[1].y-.4*u},{x:Q[1].x+1.15*u,y:Q[1].y-.4*u},
+       {x:hip.x+1.15*u,y:hip.y},{x:hip.x-1.15*u,y:hip.y},look.uniform2);
+ // collar, zipper, belt, chest emblem
+ ctx.fillStyle=look.uniform2;ctx.fillRect(Q[1].x-2.5*u,Q[1].y-1.7*u,5*u,1.9*u);
+ ctx.fillStyle=look.belt;ctx.fillRect(Q[1].x-.32*u,Q[1].y+.2*u,.64*u,Math.max(2,hip.y-Q[1].y));
+ ctx.fillRect(hipL.x,hip.y-1.05*u,hipR.x-hipL.x,1.15*u);
+ ctx.fillStyle=look.mark;ctx.beginPath();ctx.arc(Q[1].x+2.15*u,Q[1].y+2*u,.78*u,0,7);ctx.fill();
+ ctx.fillStyle=look.uniform2;ctx.beginPath();ctx.arc(Q[1].x+2.15*u,Q[1].y+2*u,.38*u,0,7);ctx.fill();
+ // arms: jacket sleeves + square skin hands
+ [[3,4],[5,6]].forEach(([a,b])=>{thickSeg(a===3?shL:shR,Q[b],4.2*u,look.uniform);
+  ctx.fillStyle=look.belt;ctx.fillRect(Q[b].x-1.55*u,Q[b].y-1.55*u,3.1*u,1*u);
+  ctx.fillStyle=look.skin;ctx.fillRect(Q[b].x-1.45*u,Q[b].y-.55*u,2.9*u,2.9*u)});
+ // square head + anime hair
+ let h=Q[0];ctx.fillStyle=d.dead?'#c9b8a6':look.skin;
+ ctx.fillRect(h.x-3.4*u,h.y-3.5*u,6.8*u,7*u);
+ ctx.strokeStyle='#00000044';ctx.strokeRect(h.x-3.4*u,h.y-3.5*u,6.8*u,7*u);
+ drawHair(h,look,u*1.22,d.dead);
+ if(d.fighter&&!d.dead){let bw=14*d.s*h.s;ctx.fillStyle='#000a';ctx.fillRect(h.x-bw/2,h.y-9.6*u,bw,3.4);
+  ctx.fillStyle='#ef4444';ctx.fillRect(h.x-bw/2,h.y-9.6*u,bw*clamp(d.hp/d.maxHp,0,1),3.4);
   ctx.fillStyle='#fca5a5';ctx.font='bold 10px Segoe UI';ctx.textAlign='center';
-  ctx.fillText(d.big?'👑 BOSS FIGHTER':'⚔ FIGHTER',h.x,h.y-11*h.s)}
- if(d.big&&!d.fighter){ctx.fillStyle='#fde68a';ctx.font='bold 11px Segoe UI';ctx.textAlign='center';ctx.fillText('GIANT',h.x,h.y-8*h.s)}}
+  ctx.fillText(d.big?'👑 BOSS FIGHTER':'⚔ FIGHTER',h.x,h.y-12*u)}
+ if(d.big&&!d.fighter){ctx.fillStyle='#fde68a';ctx.font='bold 11px Segoe UI';ctx.textAlign='center';ctx.fillText('GIANT',h.x,h.y-10*u)}}
+function drawCharPreview(cv2,ch){let g=cv2.getContext('2d'),look=ch.look,W2=cv2.width,H2=cv2.height;
+ g.clearRect(0,0,W2,H2);
+ let cx=W2/2,ground=H2-16,u=5.2;
+ // aura flames
+ g.save();g.globalAlpha=.4;g.fillStyle=look.aura;g.shadowColor=look.aura;g.shadowBlur=18;
+ for(let i=0;i<8;i++){let fx=cx-34+i*10,fh=26+((i*37)%18);
+  g.beginPath();g.moveTo(fx-7,ground);g.quadraticCurveTo(fx,ground-fh,fx+7,ground);g.fill()}
+ g.restore();
+ g.fillStyle='#0008';g.beginPath();g.ellipse(cx,ground+4,42,8,0,0,7);g.fill();
+ let hipY=ground-38,shY=ground-78;
+ // legs + shoes
+ g.fillStyle=look.pants;g.fillRect(cx-24,hipY,19,34);g.fillRect(cx+5,hipY,19,34);
+ g.fillStyle=look.shoes;g.fillRect(cx-27,ground-8,25,8);g.fillRect(cx+2,ground-8,25,8);
+ g.fillStyle=look.belt;g.fillRect(cx-27,ground-8,25,2);g.fillRect(cx+2,ground-8,25,2);
+ // torso jacket
+ g.fillStyle=look.uniform;g.fillRect(cx-27,shY,54,hipY-shY+4);
+ g.fillStyle=look.uniform2;g.fillRect(cx-8,shY,16,hipY-shY+4);
+ g.fillStyle=look.belt;g.fillRect(cx-2,shY+4,4,hipY-shY);g.fillRect(cx-27,hipY-5,54,6);
+ g.fillStyle=look.mark;g.beginPath();g.arc(cx+16,shY+15,5,0,7);g.fill();
+ // arms + hands
+ g.fillStyle=look.uniform;g.fillRect(cx-40,shY+2,13,40);g.fillRect(cx+27,shY+2,13,40);
+ g.fillStyle=look.skin;g.fillRect(cx-39,shY+42,11,11);g.fillRect(cx+28,shY+42,11,11);
+ // square head, collar, hair (reuse drawHair with swapped ctx)
+ g.fillStyle=look.uniform2;g.fillRect(cx-15,shY-9,30,11);
+ g.fillStyle=look.skin;g.fillRect(cx-16,shY-42,32,34);
+ let saveCtx=ctx;ctx=g;drawHair({x:cx,y:shY-25},look,3.1,false);ctx=saveCtx}
 function draw(){CB=camBasis();const m=MAPS[map],ch=CHARS[charKey];
  let gr=ctx.createLinearGradient(0,0,0,H);gr.addColorStop(0,m.sky[0]);gr.addColorStop(1,m.sky[1]);
  ctx.fillStyle=gr;ctx.fillRect(0,0,W,H);
@@ -419,24 +511,50 @@ function draw(){CB=camBasis();const m=MAPS[map],ch=CHARS[charKey];
   if(near){let t=proj(l.x,3,l.z);ctx.fillStyle='#fff';ctx.font='bold 13px Segoe UI';ctx.textAlign='center';ctx.fillText('Press E',t.x,t.y)}}}));
  dummies.forEach(d=>drawables.push({d:proj(d.pts[1].x,0,d.pts[1].z).depth,f:()=>drawDummy(d)}));
  drawables.push({d:proj(player.x,0,player.z).depth,f:()=>{
-  let bob=Math.sin(time*7)*.06,y=player.y+bob;
-  let s=proj(player.x,0,player.z);if(!s.behind){ctx.fillStyle='#0007';ctx.beginPath();ctx.ellipse(s.x,s.y,10*s.s,2.8*s.s,0,0,7);ctx.fill()}
-  box(player.x,y,player.z,.55,1.05,.38,ch.body,ch.trim);
-  let hip={x:player.x,y:y+1,z:player.z},neck={x:player.x,y:y+2.05,z:player.z};
-  line3(hip,neck,ch.body,9);
+  let look=ch.look,moving=(keys.w||keys.a||keys.s||keys.d),walk=moving?Math.sin(time*11)*.55:0;
+  let bob=moving?Math.abs(Math.sin(time*11))*.12:Math.sin(time*2.4)*.05,y=player.y+bob;
+  let s=proj(player.x,0,player.z);
+  if(!s.behind){ctx.fillStyle='#0007';ctx.beginPath();ctx.ellipse(s.x,s.y,11*s.s,3*s.s,0,0,7);ctx.fill();
+   drawAura(s.x,s.y-1.2*s.s,s.s,look,charge.z||charge.x||charge.c||charge.v?1.5:1)}
   let a=aimDir(),side={x:-a.z,z:a.x};
-  line3({x:player.x-side.x*.65,y:y+1.9,z:player.z-side.z*.65},{x:player.x-side.x*1.05,y:y+1.15,z:player.z-side.z*1.05},ch.trim,4);
-  line3({x:player.x+side.x*.65,y:y+1.9,z:player.z+side.z*.65},{x:player.x+a.x*1.5,y:y+1.75,z:player.z+a.z*1.5},ch.trim,4);
-  if(weapon==='blade')line3({x:player.x+a.x*1.5,y:y+1.75,z:player.z+a.z*1.5},{x:player.x+a.x*3,y:y+2.3,z:player.z+a.z*3},'#e2e8f0',2.6);
-  if(weapon==='staff')line3({x:player.x+a.x*1.2,y:y+.7,z:player.z+a.z*1.2},{x:player.x+a.x*1.7,y:y+2.9,z:player.z+a.z*1.7},'#78350f',2.2);
-  if(weapon==='cannon')box(player.x+a.x*1.2,y+1.45,player.z+a.z*1.2,.42,.42,.9,'#374151','#f97316');
-  let h=proj(player.x,y+2.55,player.z);
-  if(!h.behind){ctx.fillStyle=player.hurtT>0?'#fca5a5':'#fcd9b8';ctx.beginPath();ctx.arc(h.x,h.y,5*h.s,0,7);ctx.fill();
-   ctx.fillStyle=ch.trim;ctx.beginPath();ctx.arc(h.x,h.y-2.4*h.s,5*h.s,Math.PI,0);ctx.fill();
-   ctx.fillStyle='#111827';ctx.fillRect(h.x-3.4*h.s,h.y-1*h.s,6.8*h.s,1.6*h.s)}
-  let o=proj(player.x+a.x*2.2,y+1.8,player.z+a.z*2.2);
-  if(!o.behind){ctx.fillStyle=ch.c;ctx.shadowColor=ch.c;ctx.shadowBlur=18;ctx.beginPath();
-   ctx.arc(o.x,o.y,(2.2+Math.sin(time*8)*.5)*o.s,0,7);ctx.fill();ctx.shadowBlur=0}}});
+  let P3=(sideAmt,up,fwdAmt)=>proj(player.x+side.x*sideAmt+a.x*(fwdAmt||0),y+up,player.z+side.z*sideAmt+a.z*(fwdAmt||0));
+  let hipL=P3(-.34,1.28),hipR=P3(.34,1.28),shL=P3(-.72,2.28),shR=P3(.72,2.28),neck=P3(0,2.42);
+  if(neck.behind)return;let u=neck.s*1.3;
+  // blocky legs (walk swing) + shoes
+  [[hipL,-walk],[hipR,walk]].forEach(([hip,sw])=>{
+   let knee=P3(hip===hipL?-.38:.38,.68,sw*.55),foot=P3(hip===hipL?-.4:.4,.12,sw);
+   thickSeg(hip,knee,4.8*u,look.pants);thickSeg(knee,foot,4.5*u,look.pants);
+   ctx.fillStyle=look.shoes;ctx.fillRect(foot.x-2.2*u,foot.y-1.1*u,4.6*u,1.7*u);
+   ctx.fillStyle=look.belt;ctx.fillRect(foot.x-2.2*u,foot.y-1.1*u,4.6*u,.42*u)});
+  // arms behind torso (left), torso jacket, right arm aims
+  let handL=P3(-1.05,1.35,-walk*.5);
+  thickSeg(shL,handL,4.3*u,look.uniform);
+  ctx.fillStyle=look.skin;ctx.fillRect(handL.x-1.45*u,handL.y-.4*u,2.9*u,2.9*u);
+  quad2(shL,shR,{x:hipR.x,y:hipR.y+.25*u},{x:hipL.x,y:hipL.y+.25*u},look.uniform,'#00000066');
+  quad2({x:neck.x-1.2*u,y:neck.y},{x:neck.x+1.2*u,y:neck.y},
+        {x:(hipL.x+hipR.x)/2+1.2*u,y:hipL.y},{x:(hipL.x+hipR.x)/2-1.2*u,y:hipL.y},look.uniform2);
+  ctx.fillStyle=look.uniform2;ctx.fillRect(neck.x-2.6*u,neck.y-1.8*u,5.2*u,2*u); // high collar
+  ctx.fillStyle=look.belt;ctx.fillRect(neck.x-.32*u,neck.y+.2*u,.64*u,Math.max(2,hipL.y-neck.y));
+  ctx.fillRect(hipL.x-1.4*u,hipL.y-1*u,(hipR.x-hipL.x)+2.8*u,1.2*u);
+  ctx.fillStyle=look.mark;ctx.beginPath();ctx.arc(neck.x+2.3*u,neck.y+2.1*u,.8*u,0,7);ctx.fill();
+  let handR=P3(.95,1.95,1.15);
+  thickSeg(shR,handR,4.3*u,look.uniform);
+  ctx.fillStyle=look.belt;ctx.fillRect(handR.x-1.55*u,handR.y-1.6*u,3.1*u,1*u);
+  ctx.fillStyle=look.skin;ctx.fillRect(handR.x-1.45*u,handR.y-.55*u,2.9*u,2.9*u);
+  if(weapon==='blade')line3({x:player.x+side.x*.95+a.x*1.15,y:y+1.95,z:player.z+side.z*.95+a.z*1.15},
+   {x:player.x+side.x*.95+a.x*3.1,y:y+2.6,z:player.z+side.z*.95+a.z*3.1},'#e2e8f0',2.6);
+  if(weapon==='staff')line3({x:player.x+side.x*.95+a.x*1.1,y:y+.7,z:player.z+side.z*.95+a.z*1.1},
+   {x:player.x+side.x*.95+a.x*1.6,y:y+3.2,z:player.z+side.z*.95+a.z*1.6},'#78350f',2.2);
+  if(weapon==='cannon')box(player.x+side.x*.95+a.x*1.3,y+1.55,player.z+side.z*.95+a.z*1.3,.42,.42,.9,'#374151','#f97316');
+  // square head + hair + face
+  let h=P3(0,3.05);if(!h.behind){ctx.fillStyle=player.hurtT>0?'#fca5a5':look.skin;
+   ctx.fillRect(h.x-3.4*u,h.y-3.5*u,6.8*u,7*u);
+   ctx.strokeStyle='#00000044';ctx.strokeRect(h.x-3.4*u,h.y-3.5*u,6.8*u,7*u);
+   drawHair(h,look,u*1.22,false)}
+  let o=P3(.95,2.15,2.1);
+  if(!o.behind){ctx.fillStyle=ch.c;ctx.shadowColor=ch.c;ctx.shadowBlur=20;ctx.beginPath();
+   ctx.arc(o.x,o.y,(2.3+Math.sin(time*8)*.55)*o.s,0,7);ctx.fill();ctx.shadowBlur=0;
+   ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(o.x,o.y,1.05*o.s,0,7);ctx.fill()}}});
  drawables.sort((a,b)=>b.d-a.d).forEach(d=>d.f());
  projectiles.forEach(p=>{let q=proj(p.x,p.y,p.z);if(q.behind)return;
   ctx.fillStyle=p.c;ctx.shadowColor=p.c;ctx.shadowBlur=26;ctx.beginPath();ctx.arc(q.x,q.y,Math.max(4,p.r*9*q.s),0,7);ctx.fill();ctx.shadowBlur=0;
@@ -511,5 +629,5 @@ window.__HEXFALL__={spawn,ability,dash,explode,attack,openLoot,startRaid,resetAl
  setFrozen:v=>frozen=v,setLowGrav:v=>lowGrav=v,setMap:m=>{map=m;seedStructures()},
  setChar:c=>charKey=c,setWeapon:w=>weapon=w,props:()=>props,
  addProp:t=>props.push({type:t,x:0,z:-4}),menus:()=>({m:$('menuM').classList.contains('open'),n:$('menuN').classList.contains('open')}),
- toggleMenu,aimDir,press:k=>{charge[k]=time},release:k=>{let h=charge[k]!==undefined?time-charge[k]:0;delete charge[k];ability(k,h)}};
+ toggleMenu,aimDir,CHARS,DUMMY_LOOKS,FIGHTER_LOOKS,drawCharPreview,press:k=>{charge[k]=time},release:k=>{let h=charge[k]!==undefined?time-charge[k]:0;delete charge[k];ability(k,h)}};
 </script></body></html>
