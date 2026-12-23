@@ -1,295 +1,254 @@
-/* Lumiblox app pack code-practice v1.0.0 - original code/art (c) Jeffery.
-   Code Practice: learn complicated code under pressure. Timed debugging
-   challenges in real JavaScript / C / C++ snippets: read the lesson,
-   find the bug before the clock runs out, pick the fix. Levels,
-   hints, score, streaks and lives. Download-to-use launcher app;
-   also shipped as a standalone HTML file with the same engine. */
-window.__LB_PACK__={id:'code-practice',version:'1.0.0',start:function(api){
+/* Lumiblox app pack code-practice v2.0.0 - original code/art (c) Jeffery.
+   Code Practice: you EDIT real code, you don't pick an answer.
+   Lesson first, then 5:00 on the clock to fix broken code in the
+   editor and pass the tests. Run code as much as you want.
+   JavaScript really runs; C/C++ checked by code tests (no compiler
+   in browser). Free Editor: write your own code, run it, save it. */
+window.__LB_PACK__={id:'code-practice',version:'2.0.0',start:function(api){
 'use strict';
 api=api||{};
-var cv=api.canvas||{width:960,height:600,getContext:function(){return null}};
-var ctx=cv.getContext&&cv.getContext('2d');
-var W=960,H=600,keys=api.keys||{},mouse=api.mouse||{x:480,y:300,down:false};
+var cv=api.canvas||{width:960,height:600};
 function hud(m){try{if(api.hud)api.hud(m)}catch(e){}}
-function clamp(v,a,b){return v<a?a:v>b?b:v}
-
-/* Each challenge: lang, level, title, lesson (taught first), code,
-   question, 4 fixes (ans = index of the correct one), hint, why. */
+var TIME_LIMIT=300;
 var CH=[
-{lang:'JavaScript',lv:1,title:'The Loop That Lies',lesson:'var is function-scoped: every closure shares ONE variable. let makes a fresh binding per loop turn.',
-code:['for (var i = 0; i < 3; i++) {','  setTimeout(() => console.log(i), 100);','}','// prints: 3  3  3   (wanted 0 1 2)'],
-q:'What fix prints 0 1 2?',choices:['Change var to let','Wrap in try/catch','Use i++ twice','Add await before setTimeout'],ans:0,
-hint:'Which keyword creates a new variable each iteration?',why:'let is block-scoped, so each timeout captures its own i: 0, 1, 2.'},
-{lang:'C',lv:1,title:'Integer Division Trap',lesson:'In C, int / int is integer math: the fraction is thrown away before it ever reaches a float.',
-code:['int hits = 7, shots = 10;','float acc = hits / shots;','printf("%.2f", acc); // prints 0.00'],
-q:'What fix prints 0.70?',choices:['printf("%d", acc)','float acc = (float)hits / shots;','Make shots a char','acc = hits % shots;'],ans:1,
-hint:'One side of the division must be floating point first.',why:'Casting hits to float makes it float division: 7.0f / 10 = 0.70.'},
-{lang:'C++',lv:1,title:'Dangling Reference',lesson:'A reference to a local variable dangles when the function returns — the object is gone.',
-code:['int& make() {','  int x = 42;','  return x; // warning!','}','int& r = make(); // boom?'],
-q:'What is the correct fix?',choices:['Return int by value','Add static to x and keep int&','Cast r to int*','Call make() twice'],ans:0,
-hint:'Returning a copy is safe; returning a reference to a local never is.',why:'Return by value copies 42 out before x dies. static would "work" but shares one x forever.'},
-{lang:'JavaScript',lv:2,title:'Async Without Await',lesson:'An async function returns a Promise immediately. Without await, you hold the Promise, not the value.',
-code:['async function getScore() { return 99; }','const s = getScore();','console.log(s + 1); // [object Promise]1'],
-q:'What fix logs 100?',choices:['const s = getScore().value;','const s = await getScore(); (in async fn)','Make getScore a class','s = parseInt(s)'],ans:1,
-hint:'You must wait for the Promise to resolve.',why:'await pauses until the Promise resolves to 99, so 99 + 1 = 100.'},
-{lang:'C',lv:2,title:'Buffer Overflow',lesson:'strcpy copies until the null byte, ignoring your buffer size. Overflow corrupts memory — a classic crash/security bug.',
-code:['char name[8];','strcpy(name, "AlexanderTheGreat");','printf("%s", name); // crash / garbage'],
-q:'What is the safe fix?',choices:['Use gets(name) instead','char name[8] is fine, add printf first','snprintf(name, sizeof name, "%s", src)','strcat(name, src) twice'],ans:2,
-hint:'Pick the copy that knows the destination size.',why:'snprintf never writes past sizeof name and always null-terminates.'},
-{lang:'C++',lv:2,title:'Iterator Invalidation',lesson:'Erasing from a vector shifts elements and invalidates iterators — including the one you are holding.',
-code:['for (auto it = v.begin(); it != v.end(); ++it)','  if (*it < 0) v.erase(it); // UB!'],
-q:'What fix is correct?',choices:['it = v.erase(it); and only ++it otherwise','v.clear() inside the loop','Use it-- after erase and continue','Sort v first'],ans:0,
-hint:'erase returns an iterator to the element after the erased one.',why:'it = v.erase(it) keeps you on a valid iterator; increment only when you did not erase.'},
-{lang:'JavaScript',lv:3,title:'Lost this',lesson:'A method pulled off its object loses this. Arrow functions keep the this from where they were written.',
-code:['const bot = { name:"BOT-7",','  greet() { return "I am " + this.name; } };','const g = bot.greet;','g(); // TypeError / "I am undefined"'],
-q:'What fix works?',choices:['const g = bot.greet.bind(bot);','g.call() with no argument','Rename name to Name','Add "use strict"'],ans:0,
-hint:'You can permanently attach an object to a function.',why:'bind(bot) locks this to bot, so g() returns "I am BOT-7".'},
-{lang:'C',lv:3,title:'Use After Free',lesson:'free() returns memory to the allocator. Reading it afterwards is undefined behavior — it may hold anything.',
-code:['int* p = malloc(sizeof(int));','*p = 5; free(p);','printf("%d", *p); // UB!'],
-q:'What is the correct fix?',choices:['free(p) again to be safe','Read *p before free(p), then p = NULL;','Cast p to void*','malloc a bigger block'],ans:1,
-hint:'Use it first, free it last, then null the pointer.',why:'Reading before free is legal; p = NULL makes later accidental use crash loudly instead of silently.'},
-{lang:'C++',lv:3,title:'Missing Virtual Destructor',lesson:'Deleting a derived object through a base pointer needs a virtual destructor, or the derived cleanup never runs.',
-code:['struct Base { ~Base() {} };','struct File : Base { ~File(){ close(); } };','Base* b = new File;','delete b; // close() never called!'],
-q:'What fix runs close()?',choices:['Make ~Base() virtual','Call delete twice','Make File final','Use malloc instead of new'],ans:0,
-hint:'The delete must dispatch to the real object type.',why:'A virtual destructor makes delete b call ~File() first, then ~Base().'},
-{lang:'JavaScript',lv:4,title:'Sort Mutates',lesson:'Array.sort() sorts IN PLACE and returns the same array. The original order is destroyed.',
-code:['const scores = [30, 10, 20];','const ranked = scores.sort((a,b)=>a-b);','console.log(scores); // [10,20,30] — changed!'],
-q:'What fix keeps scores untouched?',choices:['const ranked = [...scores].sort((a,b)=>a-b);','scores.sort().reverse()','Object.freeze(scores) then sort','ranked = scores.slice().push()'],ans:0,
-hint:'Copy first, then sort the copy.',why:'[...scores] makes a shallow copy; sorting it leaves the original order intact.'},
-{lang:'C',lv:4,title:'Off By One',lesson:'An array of size N has indexes 0..N-1. Writing a[N] stomps whatever lives after it.',
-code:['int a[5] = {1,2,3,4,5};','for (int i = 0; i <= 5; i++)','  a[i] *= 2; // a[5] does not exist!'],
-q:'What fix is correct?',choices:['i < 5','i <= 4.5','Start i at 1 and keep i <= 5','Make a a float array'],ans:0,
-hint:'Count the valid indexes: 0,1,2,3,4.',why:'i < 5 stops at index 4, the last real element.'},
-{lang:'C++',lv:4,title:'Moved-From String',lesson:'std::move hands over the contents. The moved-from object is valid but unspecified — usually empty.',
-code:['std::string s = "hello";','std::string t = std::move(s);','std::cout << s.size(); // probably 0!'],
-q:'What fix keeps both strings?',choices:['std::string t = s; // copy, no move','std::move(s) twice','s = std::move(t) after printing t','Mark s const and still move it'],ans:0,
-hint:'If you still need the original, do not move from it.',why:'A plain copy duplicates the text; move is only for when you are done with the source.'},
-{lang:'JavaScript',lv:5,title:'Promise Swallows Errors',lesson:'A rejected Promise with no .catch is an unhandled rejection — the error vanishes (or crashes Node).',
-code:['fetch(url)','  .then(r => r.json())','  .then(show);','// network fails: nothing happens?!'],
-q:'What fix handles the failure?',choices:['Add .catch(err => showError(err))','Wrap fetch in a for loop','Add .then() twice more','Use == instead of ==='],ans:0,
-hint:'Every chain needs an error path.',why:'.catch receives any rejection from fetch or the .then steps, so the user sees an error.'},
-{lang:'C',lv:5,title:'Signed Overflow',lesson:'Signed integer overflow is undefined behavior in C — the compiler may assume it never happens.',
-code:['int big = 2000000000;','big = big + big; // UB! may print negative','if (big > 0) puts("positive");'],
-q:'What is a safe fix?',choices:['Use long long (64-bit) for the math','Add volatile to big','Compare big < 0 instead','Compile with -O0 forever'],ans:0,
-hint:'4 billion does not fit in a 32-bit signed int.',why:'long long holds up to ~9.2e18, so 4,000,000,000 is safe. Unsigned would wrap predictably instead.'},
-{lang:'C++',lv:5,title:'RAII Saves You',lesson:'RAII: tie cleanup to an object lifetime. The destructor runs on EVERY exit path, even exceptions.',
-code:['void f() {','  FILE* fp = fopen("save.txt","r");','  if (bad()) throw Error(); // leak!','  fclose(fp);','}'],
-q:'What fix never leaks?',choices:['std::unique_ptr<FILE, decltype(&fclose)> fp(fopen(...), &fclose);','Call fclose before fopen','Wrap in goto cleanup only','Make fp static'],ans:0,
-hint:'Let a destructor do the closing for you.',why:'unique_ptr with a fclose deleter closes the file when fp goes out of scope — throw or not.'},
-{lang:'JavaScript',lv:6,title:'Equality Coercion',lesson:'== coerces types before comparing, with wild results. === compares type AND value.',
-code:['console.log(0 == "");        // true?!','console.log(null == undefined); // true','console.log([] == false);    // true'],
-q:'What fix makes comparisons predictable?',choices:['Use === everywhere','Use = instead','Wrap everything in String()','Compare with > and <'],ans:0,
-hint:'Three equals, no type juggling.',why:'=== never coerces: 0 === "" is false, exactly as it looks.'},
-{lang:'C',lv:6,title:'Format String Bug',lesson:'printf treats its first argument as a format string. User text there means %x/%n read/write your stack.',
-code:['char* user = readInput(); // "%x %x %n"','printf(user); // info leak / crash!'],
-q:'What fix is safe?',choices:['printf("%s", user);','printf(user, user);','puts(user) is also unsafe','Add fflush(stdout) first'],ans:0,
-hint:'User text must be data, never the format.',why:'printf("%s", user) prints the text literally; % signs in it do nothing.'},
-{lang:'C++',lv:6,title:'Const Correctness',lesson:'A const object can only call const member functions — the compiler enforces your promise not to mutate.',
-code:['struct Bot { int hp; int getHp() { return hp; } };','const Bot b{100};','b.getHp(); // error: discards const!'],
-q:'What fix compiles?',choices:['int getHp() const { return hp; }','Remove const from b','Make hp static','Cast b to Bot&'],ans:0,
-hint:'Promise the function does not change the object.',why:'Marking getHp() const lets const objects call it; the compiler verifies it does not mutate.'}
+{lang:'JavaScript',lv:1,title:'The Loop That Lies',run:true,lesson:'var is function-scoped: every closure shares ONE variable, so all timers see the final value. let makes a fresh binding every loop turn.',goal:'Make it print 0, 1, 2 (one per line). Edit the code.',code:'for (var i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i), 10);\n}\n',expect:['0','1','2'],hint:'Which keyword creates a new variable each iteration?',why:'let is block-scoped, so each timeout captures its own i: 0, 1, 2.'},
+{lang:'JavaScript',lv:1,title:'Off By One',run:true,lesson:'Arrays start at index 0 and end at length-1. Looping with <= length reads one past the end: undefined.',goal:'Print every score: 10, 20, 30. No undefined.',code:'const scores = [10, 20, 30];\nfor (let i = 0; i <= scores.length; i++) {\n  console.log(scores[i]);\n}\n',expect:['10','20','30'],hint:'The last valid index is length - 1.',why:'i < scores.length stops at index 2, the last element.'},
+{lang:'C',lv:1,title:'Integer Division Trap',run:false,lesson:'In C, int / int is integer math: the fraction is thrown away before it reaches a float.',goal:'Fix the code so acc becomes 0.70, not 0.00.',code:'#include <stdio.h>\nint main(void) {\n  int hits = 7, shots = 10;\n  float acc = hits / shots;\n  printf("%.2f\\n", acc);\n  return 0;\n}\n',must:[[/\(\s*float\s*\)\s*hits|hits\s*\*\s*1\.0|1\.0\s*\*\s*hits|hits\s*\/\s*\(float\)/,'one side of the division is floating point BEFORE dividing']],mustNot:[[/float acc = hits \/ shots;/,'the original integer division is gone']],hint:'Cast one side to float before the division happens.',why:'(float)hits / shots is float division: 7.0f / 10 = 0.70.'},
+{lang:'C++',lv:1,title:'Dangling Reference',run:false,lesson:'A reference to a local variable dangles when the function returns — the object is gone.',goal:'Fix make() so the caller safely gets 42.',code:'#include <iostream>\nint& make() {\n  int x = 42;\n  return x; // warning!\n}\nint main() {\n  int& r = make();\n  std::cout << r << "\\n";\n}\n',must:[[/^\s*int\s+make\s*\(/m,'make() returns int by value'],[/int\s+r\s*=\s*make\(\)/,'the caller stores a copy, not a reference']],mustNot:[[/int&\s*make/,'no reference return type'],[/int&\s*r/,'no reference variable']],hint:'Returning a copy is safe. Returning a reference to a local never is.',why:'Return by value copies 42 out before x dies.'},
+{lang:'JavaScript',lv:2,title:'Async Without Await',run:true,lesson:'An async function returns a Promise immediately. Without await you hold the Promise, not the value.',goal:'Print 100.',code:'async function getScore() { return 99; }\nconst s = getScore();\nconsole.log(s + 1);\n',expect:['100'],hint:'You need await, and await needs an async wrapper.',why:'await unwraps the Promise to 99, so 99 + 1 = 100.'},
+{lang:'JavaScript',lv:2,title:'Sort Lies To You',run:true,lesson:'Default sort() converts to strings: 10 comes before 2. Numbers need a compare function (a, b) => a - b.',goal:'Print sorted smallest to biggest: 1,2,10,20',code:'const nums = [10, 2, 20, 1];\nnums.sort();\nconsole.log(nums.join(","));\n',expect:['1,2,10,20'],hint:'sort((a, b) => a - b) sorts numerically.',why:'The compare function orders by value, not alphabet.'},
+{lang:'C',lv:2,title:'The Missing &',run:false,lesson:'scanf needs the ADDRESS of the variable so it can write into it. Passing the value crashes or does nothing.',goal:'Fix scanf so the typed number lands in n.',code:'#include <stdio.h>\nint main(void) {\n  int n = 0;\n  scanf("%d", n);\n  printf("n=%d\\n", n);\n  return 0;\n}\n',must:[[/scanf\s*\(\s*"%d"\s*,\s*&n\s*\)/,'scanf receives &n (the address)']],mustNot:[[/scanf\s*\(\s*"%d"\s*,\s*n\s*\)/,'the bare value is no longer passed']],hint:'One character before n changes everything.',why:'&n is the address; scanf writes into that memory.'},
+{lang:'C++',lv:2,title:'Copy vs Reference',run:false,lesson:'Passing by value copies the object — changes inside vanish. Pass by reference (T&) to change the original.',goal:'Fix heal() so hp actually becomes 100.',code:'#include <iostream>\nvoid heal(int hp) { hp = 100; }\nint main() {\n  int hp = 30;\n  heal(hp);\n  std::cout << hp << "\\n"; // wanted 100\n}\n',must:[[/void\s+heal\s*\(\s*int\s*&\s*hp\s*\)/,'heal takes int& (reference)']],mustNot:[[/void\s+heal\s*\(\s*int\s+hp\s*\)/,'the by-value copy is gone']],hint:'Add one character to the parameter type.',why:'int& hp aliases the caller variable, so hp = 100 sticks.'},
+{lang:'JavaScript',lv:3,title:'Closure Counter',run:true,lesson:'A closure remembers variables from where it was created, even after that function returns. That is private state.',goal:'counter() must count 1, 2, 3 across calls. Print 1, 2, 3.',code:'function counter() {\n  let count = 0;\n  return function () {\n    return count;\n  };\n}\nconst next = counter();\nconsole.log(next());\nconsole.log(next());\nconsole.log(next());\n',expect:['1','2','3'],hint:'The inner function must change count before returning it.',why:'++count increments the remembered variable each call.'},
+{lang:'JavaScript',lv:3,title:'Map, Filter, Reduce',run:true,lesson:'filter keeps matching items, map transforms them, reduce folds them into one value.',goal:'Keep prices over 10, double them, print the total. (20+30 doubled = 100)',code:'const prices = [5, 20, 8, 30];\nconst total = prices\n  .filter(p => p < 10)\n  .map(p => p + 2)\n  .reduce((sum, p) => sum + p, 0);\nconsole.log(total);\n',expect:['100'],hint:'Two of the three steps have the wrong operator.',why:'filter p > 10, map p * 2, reduce sums to 100.'},
+{lang:'C',lv:3,title:'String Terminator',run:false,lesson:'C strings end with a NUL byte. An array sized exactly to the letters has no room for it — printing reads past the end.',goal:'Fix the declaration so name is a valid C string holding "Blox".',code:'#include <stdio.h>\nint main(void) {\n  char name[4] = "Blox";\n  printf("%s\\n", name);\n  return 0;\n}\n',must:[[/char\s+name\s*\[\s*5\s*\]\s*=\s*"Blox"/,'room for 4 letters + terminator']],mustNot:[[/char\s+name\s*\[\s*4\s*\]/,'the too-small array is gone']],hint:'"Blox" is 4 letters. A C string needs one more byte.',why:'char name[5] holds B,l,o,x and the terminator.'},
+{lang:'C++',lv:3,title:'Virtual Destructor',run:false,lesson:'Deleting a derived object through a base pointer needs a virtual destructor, or derived cleanup never runs.',goal:'Make deleting through Base* run BOTH destructors.',code:'#include <iostream>\nstruct Base { ~Base() { std::cout << "~Base\\n"; } };\nstruct Player : Base { ~Player() { std::cout << "~Player\\n"; } };\nint main() {\n  Base* p = new Player();\n  delete p; // only ~Base runs!\n}\n',must:[[/virtual\s+~Base\s*\(/,'Base destructor is virtual']],mustNot:[],hint:'One keyword on the base destructor.',why:'virtual ~Base() makes delete run ~Player() first, then ~Base().'},
+{lang:'JavaScript',lv:4,title:'Debounce It',run:true,lesson:'Debouncing waits until calls stop, then runs once. Every new call resets the timer with clearTimeout.',goal:'debounce(fn, 50) called 3 times fast must run fn ONCE. Print "ran" once.',code:'function debounce(fn, ms) {\n  let timer;\n  return function () {\n    timer = setTimeout(fn, ms);\n  };\n}\nconst run = debounce(() => console.log("ran"), 50);\nrun(); run(); run();\n',expect:['ran'],hint:'Cancel the previous timer before setting a new one.',why:'clearTimeout(timer) kills earlier timers; only the last fires.'},
+{lang:'JavaScript',lv:4,title:'Binary Search',run:true,lesson:'Binary search halves the range: compare with the middle, search left or right. Bounds must move PAST mid.',goal:'find([1,3,5,7,9], 7) prints 3, find(..., 4) prints -1.',code:'function find(a, target) {\n  let lo = 0, hi = a.length - 1;\n  while (lo <= hi) {\n    const mid = (lo + hi) >> 1;\n    if (a[mid] === target) return mid;\n    if (a[mid] < target) lo = mid;\n    else hi = mid;\n  }\n  return -1;\n}\nconsole.log(find([1,3,5,7,9], 7));\nconsole.log(find([1,3,5,7,9], 4));\n',expect:['3','-1'],hint:'lo = mid can stop shrinking forever. Move PAST mid.',why:'lo = mid + 1 and hi = mid - 1 guarantee progress.'},
+{lang:'C',lv:4,title:'Pointer Walk',run:false,lesson:'Pointer arithmetic moves by elements: p++ on int* jumps 4 bytes. Dereference with *p to read the value.',goal:'Fix the loop so it prints 5, 10, 15 using pointer p.',code:'#include <stdio.h>\nint main(void) {\n  int a[3] = {5, 10, 15};\n  int* p = a;\n  for (int i = 0; i < 3; i++) {\n    printf("%d\\n", p);\n    p++;\n  }\n  return 0;\n}\n',must:[[/printf\s*\(\s*"%d\\n"\s*,\s*\*\s*p\s*\)/,'printf prints *p (value, not address)']],mustNot:[[/printf\s*\(\s*"%d\\n"\s*,\s*p\s*\)/,'printing the raw pointer is gone']],hint:'p is an address. What operator reads the value there?',why:'*p dereferences: 5, then p++ moves to 10, then 15.'},
+{lang:'C++',lv:4,title:'Move Semantics',run:false,lesson:'std::move casts to an rvalue so the move constructor steals the buffer instead of copying it.',goal:'Fix the code so b steals the data with a move, not a copy.',code:'#include <iostream>\n#include <string>\n#include <utility>\nint main() {\n  std::string a = "a very long player name";\n  std::string b = a; // copies the whole buffer\n  std::cout << b << "\\n";\n}\n',must:[[/std::string\s+b\s*=\s*std::move\s*\(\s*a\s*\)/,'b is move-constructed from a']],mustNot:[[/std::string\s+b\s*=\s*a\s*;/,'the copy is gone']],hint:'Wrap a in std::move(...).',why:'std::move(a) lets b steal the heap buffer — no copy.'}
 ];
-var LEVELS=6,PER=3;
-var state={phase:'title',idx:0,score:0,streak:0,bestStreak:0,lives:3,time:0,limit:0,
-  hintUsed:false,feedback:'',picked:-1,correct:0,answered:0,over:false,won:false,msg:'',
-  order:[],t:0,best:0,shake:0,flash:0};
-try{state.best=parseInt(localStorage.getItem('codePracticeBest')||'0',10)||0}catch(e){}
-function cur(){return CH[state.idx]}
-function timeFor(c){return Math.max(18,42-(c.lv-1)*4)}
-function shuffleOrder(c){
-  var o=[0,1,2,3];
-  for(var i=3;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=o[i];o[i]=o[j];o[j]=t}
-  state.order=o;
+var TEMPLATES={
+'JavaScript':'// Write your own JavaScript here. Press Run.\nconsole.log("Hello from my code!");\n\nfor (let i = 1; i <= 5; i++) {\n  console.log(i * i);\n}\n',
+'C':'#include <stdio.h>\n\nint main(void) {\n  printf("Hello from C!\\n");\n  return 0;\n}\n// C cannot compile in the browser yet.\n// Copy it into Lumicode to build it.\n',
+'C++':'#include <iostream>\n\nint main() {\n  std::cout << "Hello from C++!\\n";\n  return 0;\n}\n// C++ cannot compile in the browser yet.\n// Copy it into Lumicode to build it.\n'};
+function runJS(code,done){
+  /* Run in a Worker so an infinite loop can be stopped, not freeze the app. */
+  var lines=[],finished=false;
+  function finish(){if(finished)return;finished=true;done(lines);}
+  try{
+    var src='var __lines=[];var console={log:function(){__lines.push([].map.call(arguments,function(a){return typeof a==="string"?a:(a&&typeof a==="object"?JSON.stringify(a):String(a));}).join(" "));postMessage({lines:__lines});}};console.error=console.log;console.warn=console.log;'+
+    '(async function(){try{'+code+'\n}catch(e){console.log("Error: "+e.message);}setTimeout(function(){postMessage({done:true,lines:__lines});},350);})();';
+    var worker=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));
+    var hard=setTimeout(function(){try{worker.terminate();}catch(e){}
+      lines.push('⏰ Stopped: code ran too long (infinite loop?)');finish();},1800);
+    worker.onmessage=function(e){
+      if(e.data&&e.data.lines)lines=e.data.lines.slice();
+      if(e.data&&e.data.done){clearTimeout(hard);try{worker.terminate();}catch(err){}finish();}
+    };
+    worker.onerror=function(e){clearTimeout(hard);lines.push('Error: '+(e.message||'code error'));finish();};
+  }catch(e){lines.push('Error: '+e.message);finish();}
 }
-function startChallenge(){
-  var c=cur();shuffleOrder(c);
-  state.phase='lesson';state.time=timeFor(c);state.limit=state.time;
-  state.hintUsed=false;state.picked=-1;state.feedback='';
-  hud('Level '+c.lv+' · '+c.lang+' · '+c.title+' — read the lesson, then press Enter / click Start.');
+function checkChallenge(ch,code,done){
+  if(ch.run){runJS(code,function(lines){
+    var tests=ch.expect.map(function(exp,i){return{name:'prints "'+exp+'"',pass:lines[i]===exp,detail:'got '+(lines[i]===undefined?'(nothing)':'"'+lines[i]+'"')};});
+    if(lines.length>ch.expect.length)tests.push({name:'no extra output',pass:false,detail:'extra: '+lines.slice(ch.expect.length).join(' | ')});
+    done({lines:lines,tests:tests,pass:tests.every(function(t){return t.pass})});});}
+  else{var tests=[];
+    (ch.must||[]).forEach(function(m){tests.push({name:m[1],pass:m[0].test(code),detail:m[0].test(code)?'found':'not found yet'});});
+    (ch.mustNot||[]).forEach(function(m){tests.push({name:m[1],pass:!m[0].test(code),detail:!m[0].test(code)?'gone':'still in your code'});});
+    done({lines:['(C/C++ checked by code tests — no compiler in the browser)'],tests:tests,pass:tests.every(function(t){return t.pass})});}
 }
-function begin(){
-  state.idx=0;state.score=0;state.streak=0;state.bestStreak=0;state.lives=3;
-  state.correct=0;state.answered=0;state.over=false;state.won=false;state.msg='';
-  startChallenge();
+var state={phase:'menu',idx:0,score:0,streak:0,lives:3,correct:0,timeLeft:TIME_LIMIT,hintsUsed:0,over:false,won:false,freeLang:'JavaScript',best:0};
+try{state.best=+localStorage.getItem('codePracticeBest2')||0;}catch(e){}
+var root=null,els={},timerInt=null,lastTick=0;
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+function fmtTime(s){s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2);}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function buildUI(){
+  var parent=cv.parentNode||document.body;
+  try{if(getComputedStyle(parent).position==='static')parent.style.position='relative';}catch(e){}
+  var old=parent.querySelector('.cp-root');if(old)old.remove();
+  root=el('div','cp-root');
+  root.innerHTML='<style>'+
+  '.cp-root{position:absolute;inset:0;z-index:30;background:#0b1026;color:#e2e8f0;font-family:Arial,sans-serif;display:flex;flex-direction:column;overflow:hidden;border-radius:8px;text-align:left}'+
+  '.cp-top{display:flex;gap:8px;align-items:center;padding:8px 12px;background:#111936;flex-wrap:wrap}'+
+  '.cp-title{font-weight:bold;color:#facc15;font-size:17px;margin-right:auto}'+
+  '.cp-btn{background:#1e2a52;color:#e2e8f0;border:1px solid #3b4a7a;border-radius:8px;padding:7px 13px;cursor:pointer;font-size:14px}'+
+  '.cp-btn:hover{background:#2a3a6e}.cp-run{background:#166534;border-color:#22c55e;font-weight:bold}'+
+  '.cp-check{background:#854d0e;border-color:#facc15;font-weight:bold}'+
+  '.cp-clock{font-size:22px;font-weight:bold;color:#facc15;min-width:74px;text-align:center}'+
+  '.cp-clock.low{color:#f87171;animation:cpblink 1s infinite}@keyframes cpblink{50%{opacity:.35}}'+
+  '.cp-main{flex:1;display:flex;min-height:0}'+
+  '.cp-side{width:290px;padding:12px;overflow:auto;background:#0e1531;font-size:14px;line-height:1.45}'+
+  '.cp-side h3{margin:4px 0 6px;color:#a5b4fc}.cp-goal{color:#fde68a;font-weight:bold}'+
+  '.cp-editorwrap{flex:1;display:flex;flex-direction:column;min-width:0}'+
+  '.cp-code{flex:1;display:flex;min-height:0;background:#070d24}'+
+  '.cp-gutter{padding:10px 6px;text-align:right;color:#475569;font:13px/1.5 Consolas,monospace;overflow:hidden;user-select:none;min-width:34px;white-space:pre}'+
+  '.cp-edit{flex:1;background:transparent;color:#e2e8f0;border:0;outline:0;resize:none;padding:10px;font:14px/1.5 Consolas,monospace;white-space:pre;overflow:auto}'+
+  '.cp-out{height:128px;overflow:auto;background:#05081a;border-top:1px solid #26325e;padding:8px 12px;font:13px/1.5 Consolas,monospace;white-space:pre-wrap}'+
+  '.cp-pass{color:#4ade80}.cp-fail{color:#f87171}.cp-dim{color:#94a3b8}'+
+  '.cp-menu{flex:1;overflow:auto;padding:22px;text-align:center}'+
+  '.cp-menu h2{color:#facc15;margin:6px 0}.cp-big{font-size:17px;padding:13px 26px;margin:8px}'+
+  '.cp-grid{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:760px;margin:14px auto}'+
+  '.cp-card{width:158px;text-align:left;padding:10px}.cp-card b{color:#fde68a}</style>'+
+  '<div class="cp-top"><span class="cp-title">⚡ Code Practice</span>'+
+  '<span class="cp-clock" data-r="clock"></span><span data-r="stats"></span>'+
+  '<button class="cp-btn" data-r="menuBtn">Menu</button></div>'+
+  '<div class="cp-main" data-r="main"></div>';
+  parent.appendChild(root);
+  root.querySelectorAll('[data-r]').forEach(function(n){els[n.getAttribute('data-r')]=n;});
+  els.menuBtn.onclick=function(){showMenu();};
+  root.addEventListener('keydown',function(e){e.stopPropagation();});
+  root.addEventListener('mousedown',function(e){e.stopPropagation();});
+  showMenu();
 }
-function finish(won){
-  state.phase='done';state.over=true;state.won=won;
-  if(state.score>state.best){state.best=state.score;
-    try{localStorage.setItem('codePracticeBest',String(state.best))}catch(e){}}
-  state.msg=won?('You fixed all '+CH.length+' bugs under pressure! Score '+state.score)
-               :('Out of lives at challenge '+(state.idx+1)+'. Score '+state.score);
-  hud(state.msg);
-  try{if(won&&api.win)api.win(100,state.msg);else if(!won&&api.lose)api.lose(state.msg)}catch(e){}
+function setStats(){
+  els.stats.textContent=state.phase==='menu'||state.phase==='free'?'Best score: '+state.best:
+    'Score '+state.score+' · Streak '+state.streak+' · Lives '+'♥'.repeat(Math.max(0,state.lives));
+  els.clock.textContent=state.phase==='edit'?fmtTime(state.timeLeft):'';
+  els.clock.className='cp-clock'+(state.phase==='edit'&&state.timeLeft<=60?' low':'');
 }
-function answer(slot){
-  if(state.phase!=='play')return;
-  var c=cur(),choice=state.order[slot];
-  state.picked=slot;state.answered++;
-  if(choice===c.ans){
-    state.correct++;state.streak++;state.bestStreak=Math.max(state.bestStreak,state.streak);
-    var pts=100+Math.round(state.time*5)+state.streak*25-(state.hintUsed?40:0);
-    state.score+=Math.max(25,pts);state.flash=0.35;
-    state.feedback='FIXED! +'+Math.max(25,pts)+'  '+c.why;
+function editorHTML(){return '<div class="cp-editorwrap"><div class="cp-code"><div class="cp-gutter" data-r="gutter">1</div>'+
+  '<textarea class="cp-edit" data-r="edit" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea></div>'+
+  '<div class="cp-out" data-r="out"></div></div>';}
+function wireEditor(code){
+  var edit=root.querySelector('[data-r="edit"]'),gutter=root.querySelector('[data-r="gutter"]');
+  els.edit=edit;els.out=root.querySelector('[data-r="out"]');edit.value=code;
+  function lines(){var n=edit.value.split('\n').length,s='';for(var i=1;i<=n;i++)s+=i+'\n';gutter.textContent=s;gutter.scrollTop=edit.scrollTop;}
+  edit.addEventListener('input',lines);
+  edit.addEventListener('scroll',function(){gutter.scrollTop=edit.scrollTop;});
+  edit.addEventListener('keydown',function(e){
+    if(e.key==='Tab'){e.preventDefault();edit.setRangeText('  ',edit.selectionStart,edit.selectionEnd,'end');lines();}
+    if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();if(els.runBtn)els.runBtn.click();}
+  });
+  lines();setTimeout(function(){edit.focus();},30);
+}
+function printOut(html){els.out.innerHTML=html;els.out.scrollTop=els.out.scrollHeight;}
+function showMenu(){
+  stopClock();state.phase='menu';state.over=false;
+  var cards=CH.map(function(c,i){return '<button class="cp-btn cp-card" data-ch="'+i+'"><b>'+(i+1)+'. '+esc(c.title)+'</b><br><span class="cp-dim">'+c.lang+' · Level '+c.lv+' · 5:00</span></button>';}).join('');
+  els.main.innerHTML='<div class="cp-menu"><h2>Edit the code. Beat the clock.</h2>'+
+  '<p>No multiple choice — you get broken code, a lesson, and <b>5 minutes</b> to fix it in the editor and pass the tests.<br>Run your code as many times as you want. Finish all '+CH.length+' to earn 100 Coins.</p>'+
+  '<button class="cp-btn cp-run cp-big" data-r="startAll">▶ Start challenges</button>'+
+  '<button class="cp-btn cp-big" data-r="freeBtn">✎ Make my own code</button>'+
+  '<div class="cp-grid">'+cards+'</div></div>';
+  root.querySelector('[data-r="startAll"]').onclick=function(){state.score=0;state.streak=0;state.lives=3;state.correct=0;startChallenge(0);};
+  root.querySelector('[data-r="freeBtn"]').onclick=showFree;
+  root.querySelectorAll('[data-ch]').forEach(function(b){b.onclick=function(){state.score=0;state.streak=0;state.lives=3;state.correct=0;startChallenge(+b.getAttribute('data-ch'));};});
+  setStats();hud('Code Practice: edit code, 5 minutes per challenge, or make your own code.');
+}
+function startChallenge(i){
+  state.idx=i;state.phase='edit';state.timeLeft=TIME_LIMIT;state.hintsUsed=0;
+  var ch=CH[i];
+  els.main.innerHTML='<div class="cp-side"><h3>'+(i+1)+' / '+CH.length+' · '+esc(ch.lang)+' · Level '+ch.lv+'</h3>'+
+  '<h3 style="color:#facc15">'+esc(ch.title)+'</h3><p>'+esc(ch.lesson)+'</p>'+
+  '<p class="cp-goal">🎯 '+esc(ch.goal)+'</p>'+
+  '<p class="cp-dim">Edit the code, press <b>Run</b> (Ctrl+Enter) to see output, then <b>Check tests</b>. '+(ch.run?'Your JavaScript really runs.':'C/C++ is checked by code tests.')+'</p>'+
+  '<p><button class="cp-btn cp-run" data-r="runBtn">▶ Run</button> <button class="cp-btn cp-check" data-r="checkBtn">✓ Check tests</button></p>'+
+  '<p><button class="cp-btn" data-r="hintBtn">💡 Hint (-40)</button> <button class="cp-btn" data-r="resetBtn">↺ Reset code</button></p>'+
+  '<p data-r="hintBox"></p></div>'+editorHTML();
+  wireEditor(ch.code);
+  els.runBtn=root.querySelector('[data-r="runBtn"]');
+  printOut('<span class="cp-dim">Output shows here. Clock running — 5:00. You got this.</span>');
+  root.querySelector('[data-r="hintBtn"]').onclick=function(){
+    if(state.hintsUsed===0)state.score=Math.max(0,state.score-40);
+    state.hintsUsed++;root.querySelector('[data-r="hintBox"]').textContent='💡 '+ch.hint;setStats();};
+  root.querySelector('[data-r="resetBtn"]').onclick=function(){els.edit.value=ch.code;els.edit.dispatchEvent(new Event('input'));};
+  els.runBtn.onclick=function(){
+    if(ch.run)runJS(els.edit.value,function(lines){printOut(lines.length?esc(lines.join('\n')):'<span class="cp-dim">(no output — add console.log)</span>');});
+    else checkChallenge(ch,els.edit.value,function(r){showTests(r,false);});};
+  root.querySelector('[data-r="checkBtn"]').onclick=function(){
+    checkChallenge(ch,els.edit.value,function(r){showTests(r,true);if(r.pass)passChallenge(ch);});};
+  startClock();setStats();
+  hud('Challenge '+(i+1)+': '+ch.title+' — 5:00 on the clock. Edit the code!');
+}
+function showTests(r,isCheck){
+  var html=r.lines.length?esc(r.lines.join('\n'))+'\n':'';
+  html+=r.tests.map(function(t){return '<span class="'+(t.pass?'cp-pass':'cp-fail')+'">'+(t.pass?'✓ PASS':'✗ FAIL')+'</span> '+esc(t.name)+' <span class="cp-dim">('+esc(t.detail)+')</span>';}).join('\n');
+  if(isCheck&&!r.pass)html+='\n<span class="cp-dim">Not yet — keep editing, clock still running.</span>';
+  printOut(html);
+}
+function passChallenge(ch){
+  stopClock();state.phase='done';state.correct++;state.streak++;
+  var gained=100+Math.round(state.timeLeft/3)+state.streak*10;state.score+=gained;
+  printOut(els.out.innerHTML+'\n<span class="cp-pass">🎉 All tests pass! +'+gained+' points ('+fmtTime(state.timeLeft)+' left)</span>\n'+esc(ch.why));
+  hud('Passed! +'+gained+' points.');
+  var side=els.main.querySelector('.cp-side');
+  var next=el('button','cp-btn cp-run',state.idx+1<CH.length?'Next challenge ▶':'Finish 🏁');
+  next.style.marginTop='10px';
+  next.onclick=function(){if(state.idx+1<CH.length)startChallenge(state.idx+1);else finishAll();};
+  side.appendChild(next);setStats();
+}
+function timeUp(){
+  stopClock();state.phase='done';state.lives--;state.streak=0;
+  var ch=CH[state.idx];
+  printOut('<span class="cp-fail">⏰ Time up! 5 minutes gone.</span>\n'+esc(ch.why)+'\n<span class="cp-dim">Hint was: '+esc(ch.hint)+'</span>');
+  hud('Time up. Lives left: '+state.lives);
+  var side=els.main.querySelector('.cp-side');
+  if(state.lives>0){
+    var retry=el('button','cp-btn cp-run','↺ Retry (fresh 5:00)');retry.style.marginTop='10px';
+    retry.onclick=function(){startChallenge(state.idx);};side.appendChild(retry);
+    var skip=el('button','cp-btn','Skip ▶');skip.style.marginLeft='6px';
+    skip.onclick=function(){if(state.idx+1<CH.length)startChallenge(state.idx+1);else finishAll();};side.appendChild(skip);
   }else{
-    state.streak=0;state.lives--;state.shake=0.4;
-    state.feedback='WRONG FIX. '+c.why;
+    var over=el('button','cp-btn cp-run','Game over — back to menu');over.style.marginTop='10px';
+    over.onclick=showMenu;side.appendChild(over);state.over=true;
+    try{if(api.lose)api.lose('Out of lives in Code Practice. Score '+state.score+'.');}catch(e){}
   }
-  state.phase='feedback';
-  hud(state.feedback+' Press Enter for next.');
+  setStats();
 }
-function timeout(){
-  var c=cur();state.answered++;state.streak=0;state.lives--;state.shake=0.4;state.picked=-1;
-  state.feedback='TIME UP! '+c.why;state.phase='feedback';
-  hud(state.feedback+' Press Enter for next.');
+function finishAll(){
+  state.phase='menu';state.over=true;state.won=state.correct>=CH.length;
+  if(state.score>state.best){state.best=state.score;try{localStorage.setItem('codePracticeBest2',state.best);}catch(e){}}
+  els.main.innerHTML='<div class="cp-menu"><h2>'+(state.won?'🏆 You fixed them all!':'Done!')+'</h2>'+
+  '<p>Passed '+state.correct+' / '+CH.length+' · Score '+state.score+' · Best '+state.best+'</p>'+
+  '<button class="cp-btn cp-run cp-big" data-r="again">Play again</button>'+
+  '<button class="cp-btn cp-big" data-r="free2">✎ Make my own code</button></div>';
+  root.querySelector('[data-r="again"]').onclick=showMenu;
+  root.querySelector('[data-r="free2"]').onclick=showFree;
+  setStats();
+  if(state.won){try{if(api.win)api.win(100,'Code Practice complete: all '+CH.length+' challenges fixed by editing real code! +100 Coins');}catch(e){}}
+  hud('Code Practice finished. Score '+state.score+'.');
 }
-function next(){
-  if(state.lives<=0){finish(false);return}
-  state.idx++;
-  if(state.idx>=CH.length){finish(true);return}
-  startChallenge();
+function showFree(){
+  stopClock();state.phase='free';
+  var saved='';try{saved=localStorage.getItem('codePracticeFree')||'';}catch(e){}
+  els.main.innerHTML='<div class="cp-side"><h3>✎ Make your own code</h3>'+
+  '<p>Write anything. JavaScript really runs — press <b>Run</b> (Ctrl+Enter). C/C++ templates: write, save, copy into Lumicode to compile.</p>'+
+  '<p><button class="cp-btn" data-lang="JavaScript">JavaScript</button> <button class="cp-btn" data-lang="C">C</button> <button class="cp-btn" data-lang="C++">C++</button></p>'+
+  '<p><button class="cp-btn cp-run" data-r="runBtn">▶ Run my code</button> <button class="cp-btn" data-r="saveBtn">💾 Save</button> <button class="cp-btn" data-r="clearBtn">Clear</button></p>'+
+  '<p class="cp-dim" data-r="freeNote"></p></div>'+editorHTML();
+  wireEditor(saved||TEMPLATES[state.freeLang]);
+  els.runBtn=root.querySelector('[data-r="runBtn"]');
+  printOut('<span class="cp-dim">Your output shows here.</span>');
+  root.querySelectorAll('[data-lang]').forEach(function(b){b.onclick=function(){
+    state.freeLang=b.getAttribute('data-lang');els.edit.value=TEMPLATES[state.freeLang];
+    els.edit.dispatchEvent(new Event('input'));
+    root.querySelector('[data-r="freeNote"]').textContent=state.freeLang+' template loaded.';};});
+  els.runBtn.onclick=function(){
+    if(state.freeLang==='JavaScript'||/console\.log/.test(els.edit.value))
+      runJS(els.edit.value,function(lines){printOut(lines.length?esc(lines.join('\n')):'<span class="cp-dim">(no output — add console.log("hi"))</span>');});
+    else printOut('<span class="cp-dim">'+esc(state.freeLang)+' cannot compile in the browser. Save with 💾, copy into Lumicode to build it.</span>');};
+  root.querySelector('[data-r="saveBtn"]').onclick=function(){
+    try{localStorage.setItem('codePracticeFree',els.edit.value);}catch(e){}
+    root.querySelector('[data-r="freeNote"]').textContent='Saved on this device ✓';};
+  root.querySelector('[data-r="clearBtn"]').onclick=function(){printOut('');};
+  setStats();hud('Free editor: write your own code and run it.');
 }
-var prevMouse=false,prevKeys={};
-function pressed(k){var v=!!keys[k],was=!!prevKeys[k];prevKeys[k]=v;return v&&!was}
-function clickRect(x,y,w,h){
-  return mouse.down&&!prevMouse&&mouse.x>=x&&mouse.x<=x+w&&mouse.y>=y&&mouse.y<=y+h;
-}
-function step(dt){
-  state.t+=dt;
-  if(state.shake>0)state.shake-=dt;
-  if(state.flash>0)state.flash-=dt;
-  var enter=pressed('enter')||pressed(' ');
-  if(state.phase==='title'){
-    if(enter||clickRect(360,430,240,56))begin();
-  }else if(state.phase==='lesson'){
-    if(enter||clickRect(360,500,240,52)){state.phase='play';hud('Clock running! Click a fix or press 1-4. H = hint (-40).')}
-  }else if(state.phase==='play'){
-    state.time-=dt;
-    if(state.time<=0){state.time=0;timeout()}
-    else{
-      for(var i=0;i<4;i++){
-        if(pressed(String(i+1))||clickRect(70,340+i*38,820,32)){answer(i);break}
-      }
-      if(state.phase==='play'&&pressed('h')&&!state.hintUsed){
-        state.hintUsed=true;state.score=Math.max(0,state.score-40);
-        hud('Hint (-40): '+cur().hint);
-      }
-    }
-  }else if(state.phase==='feedback'){
-    if(enter||clickRect(680,498,210,52))next();
-  }else if(state.phase==='done'){
-    if(enter||clickRect(360,440,240,56))begin();
-  }
-  prevMouse=!!mouse.down;
-}
-function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);
-  ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
-function wrap(text,x,y,maxW,lh){
-  var words=String(text).split(' '),line='',yy=y;
-  for(var i=0;i<words.length;i++){
-    var test=line?line+' '+words[i]:words[i];
-    if(ctx.measureText(test).width>maxW&&line){ctx.fillText(line,x,yy);line=words[i];yy+=lh}
-    else line=test;
-  }
-  if(line)ctx.fillText(line,x,yy);
-  return yy+lh;
-}
-function button(x,y,w,h,label,hot){
-  ctx.fillStyle=hot?'#16a34a':'#1d4ed8';rr(x,y,w,h,12);ctx.fill();
-  ctx.fillStyle='#fff';ctx.font='bold 22px Arial';ctx.textAlign='center';
-  ctx.fillText(label,x+w/2,y+h/2+8);ctx.textAlign='left';
-}
-function draw(){
-  if(!ctx)return;
-  var sx=state.shake>0?(Math.random()-0.5)*10:0;
-  ctx.save();ctx.translate(sx,0);
-  var g=ctx.createLinearGradient(0,0,0,H);
-  g.addColorStop(0,'#0b1026');g.addColorStop(1,'#171233');
-  ctx.fillStyle=g;ctx.fillRect(-12,0,W+24,H);
-  if(state.flash>0){ctx.fillStyle='rgba(34,197,94,'+(state.flash*0.35)+')';ctx.fillRect(-12,0,W+24,H)}
-  ctx.fillStyle='#facc15';ctx.font='900 34px Arial';
-  ctx.fillText('CODE PRACTICE',36,48);
-  ctx.fillStyle='#cbd5e1';ctx.font='bold 17px Arial';
-  ctx.fillText('Score '+state.score+'   Streak x'+state.streak+'   Lives '+'♥'.repeat(Math.max(0,state.lives))+'   Best '+state.best,560,44);
-  if(state.phase==='title'){
-    ctx.fillStyle='#e2e8f0';ctx.font='bold 26px Arial';
-    ctx.fillText('Learn complicated code. Fix it under pressure.',150,150);
-    ctx.font='19px Arial';ctx.fillStyle='#a5b4fc';
-    wrap('18 real debugging challenges in JavaScript, C and C++ across 6 levels. Each one teaches the idea first, then the clock starts: pick the correct fix before time runs out. Fast answers and streaks score more. Hints cost 40. Three wrong fixes and the run ends.',150,200,660,28);
-    ctx.fillStyle='#facc15';ctx.font='bold 19px Arial';
-    ctx.fillText('Click a fix or press 1-4 · H = hint · Enter = next',250,390);
-    button(360,430,240,56,'▶  START',true);
-  }else if(state.phase==='done'){
-    ctx.fillStyle=state.won?'#4ade80':'#f87171';ctx.font='900 40px Arial';ctx.textAlign='center';
-    ctx.fillText(state.won?'ALL BUGS FIXED!':'RUN OVER',W/2,170);ctx.textAlign='left';
-    ctx.fillStyle='#e2e8f0';ctx.font='bold 24px Arial';
-    wrap(state.msg,220,230,520,34);
-    ctx.font='20px Arial';ctx.fillStyle='#a5b4fc';
-    ctx.fillText('Correct '+state.correct+' / '+state.answered+'    Best streak x'+state.bestStreak,300,340);
-    ctx.fillText(state.won?'Reward: +100 Coins when signed in.':'Tip: read the lesson — it names the exact trap.',300,378);
-    button(360,440,240,56,'↻  PLAY AGAIN',true);
-  }else{
-    var c=cur();
-    ctx.fillStyle='#38bdf8';ctx.font='bold 18px Arial';
-    ctx.fillText('LEVEL '+c.lv+' / '+LEVELS+'   ·   '+c.lang+'   ·   Challenge '+(state.idx+1)+' / '+CH.length,36,86);
-    ctx.fillStyle='#fff';ctx.font='900 28px Arial';ctx.fillText(c.title,36,122);
-    /* pressure bar */
-    var frac=state.limit?clamp(state.time/state.limit,0,1):0;
-    ctx.fillStyle='#1e293b';rr(36,136,888,18,9);ctx.fill();
-    ctx.fillStyle=frac>0.45?'#22c55e':frac>0.22?'#facc15':'#ef4444';
-    if(frac>0){rr(36,136,888*frac,18,9);ctx.fill()}
-    ctx.fillStyle='#fff';ctx.font='bold 15px Arial';
-    ctx.fillText(state.phase==='lesson'?'LESSON — clock starts when you are ready':Math.ceil(state.time)+'s',42,150);
-    if(state.phase==='lesson'){
-      ctx.fillStyle='#fef9c3';ctx.font='bold 21px Arial';
-      wrap('💡 '+c.lesson,60,205,840,30);
-      ctx.fillStyle='#0f172a';rr(60,300,840,150,12);ctx.fill();
-      ctx.strokeStyle='#334155';ctx.stroke();
-      ctx.font='18px Consolas,monospace';
-      c.code.forEach(function(line,i){
-        ctx.fillStyle=line.indexOf('//')>=0?'#94a3b8':'#e2e8f0';
-        ctx.fillText(line,84,338+i*30);
-      });
-      button(360,500,240,52,'⏱  START CLOCK',true);
-    }else{
-      ctx.fillStyle='#0f172a';rr(60,162,840,132,12);ctx.fill();
-      ctx.strokeStyle='#334155';ctx.stroke();
-      ctx.font='18px Consolas,monospace';
-      c.code.forEach(function(line,i){
-        ctx.fillStyle=line.indexOf('//')>=0?'#94a3b8':'#e2e8f0';
-        ctx.fillText(line,84,196+i*28);
-      });
-      ctx.fillStyle='#facc15';ctx.font='bold 21px Arial';
-      ctx.fillText(c.q,60,310);
-      if(state.hintUsed&&state.phase==='play'){
-        ctx.fillStyle='#a5b4fc';ctx.font='16px Arial';
-        ctx.fillText('Hint: '+c.hint,60,332);
-      }
-      for(var i=0;i<4;i++){
-        var y=340+i*38,choice=state.order[i];
-        var fill='#1e293b';
-        if(state.phase==='feedback'){
-          if(choice===c.ans)fill='#14532d';
-          else if(i===state.picked)fill='#7f1d1d';
-        }else if(mouse.x>=70&&mouse.x<=890&&mouse.y>=y&&mouse.y<=y+32)fill='#334155';
-        ctx.fillStyle=fill;rr(70,y,820,32,10);ctx.fill();
-        ctx.strokeStyle='#475569';ctx.stroke();
-        ctx.fillStyle='#fff';ctx.font='bold 17px Arial';
-        ctx.fillText((i+1)+'.  '+c.choices[choice],92,y+22);
-      }
-      if(state.phase==='feedback'){
-        ctx.fillStyle='#fef9c3';ctx.font='bold 16px Arial';
-        wrap(state.feedback,60,508,600,20);
-        button(680,498,210,52,state.lives<=0?'FINISH':'NEXT ▶',true);
-      }
-    }
-  }
-  ctx.restore();
-}
-hud('Code Practice: timed JavaScript / C / C++ debugging. Press Enter or click Start.');
-return{step:step,draw:draw,state:function(){
-  return{over:state.over,won:state.won,score:state.score,phase:state.phase,
-    idx:state.idx,lives:state.lives,streak:state.streak,correct:state.correct,
-    challenges:CH.length,msg:state.msg};
-},codePractice:{challenges:CH,begin:begin,answer:answer,next:next,
-  setPhase:function(p){state.phase=p},get:function(){return state}}};
+function startClock(){stopClock();lastTick=Date.now();
+  timerInt=setInterval(function(){var now=Date.now();state.timeLeft-=(now-lastTick)/1000;lastTick=now;
+    if(state.timeLeft<=0){state.timeLeft=0;setStats();timeUp();return;}setStats();},200);}
+function stopClock(){if(timerInt)clearInterval(timerInt);timerInt=null;}
+buildUI();
+var ctx=cv.getContext&&cv.getContext('2d');
+return{step:function(){},
+  draw:function(){if(ctx){ctx.fillStyle='#0b1026';ctx.fillRect(0,0,960,600);}},
+  state:function(){return{over:state.over,won:state.won,score:state.score,phase:state.phase,idx:state.idx,timeLeft:state.timeLeft,correct:state.correct,challenges:CH.length};},
+  codePractice:{challenges:CH,startChallenge:startChallenge,showFree:showFree,showMenu:showMenu,
+    check:function(done){checkChallenge(CH[state.idx],els.edit?els.edit.value:'',done);},
+    setCode:function(c){if(els.edit){els.edit.value=c;els.edit.dispatchEvent(new Event('input'));}},
+    getCode:function(){return els.edit?els.edit.value:'';},
+    get:function(){return state;},
+    destroy:function(){stopClock();if(root)root.remove();}}};
 }};
