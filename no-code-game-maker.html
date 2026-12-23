@@ -165,7 +165,7 @@ select{width:100%}
 'use strict';
 /* PlayForge no-code game maker v1.0.0 — original code. No API key:
    the plain-English prompt is parsed locally in your browser. */
-var MAKER_VERSION='2.3.0';
+var MAKER_VERSION='2.4.0';
 var W=960,H=560,TILE=40,COLS=24,ROWS=14;
 var uidC=1; function uid(p){return (p||'o')+(uidC++)+'_'+Math.random().toString(36).slice(2,7);}
 function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
@@ -454,6 +454,9 @@ function pfDrawObject(c,o,t){
     if(o.text){c.fillStyle=col2;c.font='800 '+Math.min(20,h*.55)+'px system-ui';c.textAlign='center';c.textBaseline='middle';c.fillText(o.text,w/2,h/2);}
   }
   c.restore();
+  if(o.showLabel&&o.name){c.save();c.font='800 12px system-ui';var lw=c.measureText(o.name).width+14;
+   c.fillStyle='rgba(10,14,40,.72)';pfRoundRect(c,x+o.w/2-lw/2,y+o.h+3,lw,18,9);c.fill();
+   c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';c.fillText(o.name,x+o.w/2,y+o.h+12);c.restore();}
   if(o._say&&o._sayUntil>t){
     c.save();c.font='700 15px system-ui';var tw=Math.min(300,c.measureText(o._say).width+22);
     var camX=(typeof window!=='undefined'&&window.PF_CAM2)?window.PF_CAM2.x:0;var bx=pfClamp(x+o.w/2-tw/2,camX+6,camX+PF_W-tw-6),by=Math.max(6,y-46);
@@ -2235,6 +2238,12 @@ var CATALOG=[
  ['Bear','bears?','enemy','enemy','character','#92400e','patrol',0],
  ['Lion','lions?','enemy','enemy','character','#d97706','patrol',0],
  ['Tiger','tigers?','enemy','enemy','character','#f97316','chase',0],
+ ['Pig','pigs?','npc','character','character','#f9a8d4','say',0],
+ ['Sheep','sheep|lambs?','npc','character','character','#f8fafc','say',0],
+ ['Cow','cows?','npc','character','character','#e7e5e4','say',0],
+ ['Chicken','chickens?|hens?','npc','character','character','#fde047','say',0],
+ ['Duck','ducks?','npc','character','character','#facc15','say',0],
+ ['Fox','foxes|fox','npc','character','character','#f97316','patrol',0],
  ['Cat','cats?|kittens?','npc','character','character','#f59e0b','say',0],
  ['Dog','dogs?|pupp(?:y|ies)','npc','character','character','#b45309','say',0],
  ['Horse','horses?|pon(?:y|ies)','npc','character','character','#92400e','patrol',0],
@@ -2373,7 +2382,67 @@ var STOPNOUN={game:1,map:1,world:1,level:1,levels:1,complete:1,full:1,entire:1,w
  timer:1,button:1,score:1,health:1,points:1,point:1,second:1,seconds:1,minute:1,minutes:1,
  hero:1,player:1,character:1,name:1,title:1,way:1,more:1,less:1,version:1,map2:1,mode:1,
  easy:1,hard:1,big:1,small:1,huge:1,giant:1,tiny:1,fun:1,cool:1,good:1,best:1,other:1,
- first:1,last:1,next:1,same:1,different:1,special:1,secret:1,magic:1,magical:1};
+ first:1,last:1,next:1,same:1,different:1,special:1,secret:1,magic:1,magical:1,
+ river:1,lake:1,pond:1,road:1,path:1,forest:1,village:1,town:1,city:1,mountain:1,
+ cave:1,beach:1,island:1,desert:1,field:1,fields:1,crop:1,crops:1,farming:1,
+ racing:1,maze:1,castle:1,waterfall:1,garden:1,track:1,goal:1,flag:1};
+function clauseAt(s,idx){
+ var a=Math.max(s.lastIndexOf(',',idx),s.lastIndexOf(';',idx),s.lastIndexOf('.',idx));
+ var b=s.length;var bm=s.slice(idx).search(/[,;.]/);if(bm>=0)b=idx+bm;
+ var and=s.indexOf(' and ',idx);if(and>=0&&and<b&&and-idx>24)b=and;
+ return s.slice(a+1,b);
+}
+function attrsFor(s,idx){
+ var cl=clauseAt(s,idx),before=cl.slice(0,Math.max(0,idx-(s.length-cl.length)));
+ var color=null;Object.keys(COLORS).forEach(function(c){
+  if(new RegExp('\\b'+c+'\\b').test(cl))color=COLORS[c];});
+ var pos=null;
+ if(/\b(left|west)\b/.test(cl))pos='left';else if(/\b(right|east)\b/.test(cl))pos='right';
+ else if(/\b(center|centre|middle)\b/.test(cl))pos='center';
+ else if(/\b(top|north|upper)\b/.test(cl))pos='top';
+ else if(/\b(bottom|south|lower)\b/.test(cl))pos='bottom';
+ else if(/\b(start|beginning|spawn)\b/.test(cl))pos='start';
+ else if(/\b(end|finish|final)\b/.test(cl))pos='end';
+ else if(/\bcorner\b/.test(cl))pos='corner';
+ else if(/everywhere|scattered|all over/.test(cl))pos='everywhere';
+ var arrange=/\b(circle|ring|around)\b/.test(cl)?'circle':
+  /\b(row|line)\b/.test(cl)?'row':/\bgrid\b/.test(cl)?'grid':null;
+ var nearM=cl.match(/\b(?:near|next to|beside|by|around|guarding|protecting)\s+(?:the\s+)?(castle|flag|goal|finish|hero|player|start|spawn|water|river|lake|house|village|bridge|barn|tree|mountain)\b/);
+ var beh=null;
+ if(/chas\w*|hunt\w*|attack\w*|guard\w*/.test(cl))beh='chase';
+ else if(/friendly|talks?|says?|guide/.test(cl))beh='say';
+ else if(/heal\w*|restores? health/.test(cl))beh='heal';
+ else if(/hurt\w*|dangerous|damag\w*/.test(cl))beh='hurt';
+ else if(/patrol\w*|wanders?|back and forth/.test(cl))beh='patrol';
+ else if(/collect\w*|pick ?up|worth \d+/.test(cl))beh='collect';
+ else if(/teleport\w*/.test(cl))beh='teleport';
+ else if(/launch\w*|bounces? (me|you|the player)/.test(cl))beh='launch';
+ return{clause:cl,color:color,pos:pos,arrange:arrange,near:nearM?nearM[1]:null,beh:beh,
+  scale:/giant|huge|massive|enormous|\bbig\b/.test(cl)?1.9:(/tiny|mini|small|little/.test(cl)?0.6:1),
+  speed:/\bfast\b|quick|speedy/.test(cl)?1.7:(/\bslow\b/.test(cl)?0.55:1),
+  negated:/\b(no|without|never|not|don'?t add|remove)\b[^,;]{0,24}$/.test(s.slice(Math.max(0,idx-40),idx))};
+}
+var FEATURES=[
+ ['river',/\briver\b|stream|creek/],['lake',/\blake\b|pond/],
+ ['waterfall',/waterfall/],['road',/\broad\b|street|pathway|\bpath\b/],
+ ['bridge',/\bbridge\b/],['castle',/\bcastle\b|fortress|palace/],
+ ['village',/village|\btown\b|\bcity\b/],['forest',/forest|jungle|\bwoods\b/],
+ ['mountains',/mountains?|cliffs?/],['cave',/\bcave\b|cavern|underground/],
+ ['beach',/beach|shore|coast/],['island',/\bisland\b/],
+ ['lava',/lava|volcano|magma/],['snowfield',/snowy|snow field|winter|frozen|arctic/],
+ ['farmfields',/farm|fields? of crops|crop fields?|garden/],
+ ['underwater',/underwater|under the sea|ocean floor/],
+ ['space',/\bspace\b|moon|planet|galaxy/],['desert',/desert|dunes?/],
+ ['candyland',/candy|sweet|cake|lollipop/],['dungeon',/dungeon|haunted|spooky/]
+];
+function parseFeatures(s){
+ var out=[];
+ FEATURES.forEach(function(f){var m=s.match(f[1]);if(!m)return;
+  var at=attrsFor(s,s.indexOf(m[0]));
+  if(at.negated)return;
+  out.push({id:f[0],pos:at.pos,near:at.near});});
+ return out;
+}
 function parseCustoms(raw,s){
  var out=[],seen={};
  CATALOG.forEach(function(c){
@@ -2381,8 +2450,11 @@ function parseCustoms(raw,s){
   while((m=re.exec(s))){if(first<0)first=m.index;n++;}
   if(first<0)return;
   var cnt=countFor(s,new RegExp('(?:'+c[1]+')'));
-  out.push({label:c[0],kind2:c[2],kind3:c[3],shape:c[4],color:colorNear(s,first)||c[5],
-   beh:c[6],fly:!!c[7],count:Math.min(20,cnt||1),scale:sizeNear(s,first)});
+  var at=attrsFor(s,first);
+  if(at.negated||c[0]==='Bridge'||c[0]==='Farm'){seen[c[0].toLowerCase()]=1;return;}
+  out.push({label:c[0],kind2:c[2],kind3:c[3],shape:c[4],color:at.color||colorNear(s,first)||c[5],
+   beh:at.beh||c[6],fly:!!c[7],count:Math.min(20,cnt||1),scale:at.scale,
+   pos:at.pos,arrange:at.arrange,near:at.near,speed:at.speed});
   seen[c[0].toLowerCase()]=1;
  });
  /* literally anything: unknown nouns after add/make/with/a */
@@ -2395,10 +2467,13 @@ function parseCustoms(raw,s){
   if(CATALOG.some(function(c){return new RegExp('^(?:'+c[1]+')$').test(noun);}))continue;
   if(/^(complete|full|entire|whole|new|big|huge|small|tiny|easy|hard|fun|cool|magic|secret|special|racing|top|side|collect|chasing|spinning|bouncing|floating|flying|talking|friendly|evil|good|bad|super|mega|ultra|hyper|golden|rainbow|neon|dark|light|fire|ice|snowy|candy|space|pirate|ninja|robot|zombie|ghost|dragon|monster|animal|vehicle|object|item|enemy|boss|guide|friend)$/.test(noun))continue;
   seen[noun]=1;
+  var at2=attrsFor(s,m2.index+m2[0].indexOf(noun));
+  if(at2.negated)continue;
   var label=noun.replace(/s$/,'').replace(/(^|-)(\w)/g,function(a,b,c){return (b?' ':'')+c.toUpperCase();});
   out.push({label:label,kind2:'gem',kind3:'gem',shape:'diamond',
-   color:colorNear(s,m2.index)||'#a855f7',beh:'collect',fly:false,
-   count:Math.min(20,m2[1]?+m2[1]:1),scale:sizeNear(s,m2.index),custom:true});
+   color:at2.color||colorNear(s,m2.index)||'#a855f7',beh:at2.beh||'collect',fly:false,
+   count:Math.min(20,m2[1]?+m2[1]:1),scale:at2.scale,pos:at2.pos,
+   arrange:at2.arrange,near:at2.near,speed:at2.speed,custom:true});
   if(out.length>=14)break;
  }
  return out;
@@ -2482,6 +2557,28 @@ function applyAnim(o,anim,dim){
  });
  o.animOn=true;o.animLoop=true;o.animDur=4;
 }
+function anchorFrac(c){
+ var fx=0.5,fy=0.55;
+ if(c.pos==='left'||c.pos==='start')fx=0.16;
+ if(c.pos==='right'||c.pos==='end')fx=0.84;
+ if(c.pos==='center')fx=0.5;
+ if(c.pos==='top'){fy=0.2;} if(c.pos==='bottom'){fy=0.82;}
+ if(c.pos==='corner'){fx=0.86;fy=0.2;}
+ if(c.near==='castle'||c.near==='flag'||c.near==='goal'||c.near==='finish'){fx=0.8;fy=0.45;}
+ if(c.near==='hero'||c.near==='player'||c.near==='start'||c.near==='spawn'){fx=0.18;fy=0.6;}
+ if(c.near==='river'||c.near==='water'||c.near==='lake'||c.near==='bridge'){fx=0.5;fy=0.55;}
+ if(c.near==='village'||c.near==='house'||c.near==='barn'){fx=0.3;fy=0.35;}
+ if(c.near==='mountain'){fx=0.78;fy=0.3;}
+ if(c.near==='tree'||c.near==='forest'){fx=0.22;fy=0.35;}
+ return[fx,fy];
+}
+function arrangeOff(c,i,n,unit){
+ if(n<=1)return[0,0];
+ if(c.arrange==='circle'){var a=i/n*Math.PI*2;return[Math.cos(a)*unit*2.2,Math.sin(a)*unit*1.5];}
+ if(c.arrange==='row')return[(i-(n-1)/2)*unit*1.7,0];
+ if(c.arrange==='grid'){var cols=Math.ceil(Math.sqrt(n));return[((i%cols)-(cols-1)/2)*unit*1.7,(Math.floor(i/cols)-0.5)*unit*1.4];}
+ return[((i%5)-2)*unit*0.9,(Math.floor(i/5)%3-1)*unit*0.8];
+}
 /* genre + hero + customs + UI + win rules, applied to any generated/edited project */
 function applyAnything(p,req,dim,summary,isEdit){
  var R=rng(hashSeed(req.raw.toLowerCase())+4242);
@@ -2499,24 +2596,36 @@ function applyAnything(p,req,dim,summary,isEdit){
    var o;
    if(dim===2){
     var MW=(p.cols||24)*40,MH=(p.rows||14)*40;
-    var x=170+R()*Math.max(200,MW-340);
-    var y=c.fly?90+R()*160:(p.mode==='topdown'?90+R()*(MH-200):MH-128);
+    var af=anchorFrac(c),off=arrangeOff(c,i,c.count,52);
+    var placed=c.pos||c.near||c.arrange;
+    var x=placed?af[0]*MW+off[0]:(c.pos==='everywhere'?120+R()*(MW-240):170+R()*Math.max(200,MW-340));
+    var y=c.fly?90+R()*140:(p.mode==='topdown'?(placed?af[1]*MH+off[1]:90+R()*(MH-200))
+      :(c.pos==='top'?90+off[1]:MH-128+Math.min(0,off[1])));
+    x=Math.max(30,Math.min(MW-90,x));y=Math.max(50,Math.min(MH-80,y));
     o=mk2(c.kind2,x,y,{name:c.label+(c.count>1?' '+(i+1):''),color:c.color,shape:c.shape});
-    o.w=Math.round(o.w*c.scale);o.h=Math.round(o.h*c.scale);
-    if(c.shape==='character')o.hat=req.hero&&req.hero.hat?o.hat:o.hat;
+    o.w=Math.round(o.w*c.scale);o.h=Math.round(o.h*c.scale);o.showLabel=true;
     o.behaviors=behFor(c.beh,2,req,c.label);
+    o.behaviors.forEach(function(b){b.speed=(b.speed||1)*(c.speed||1);});
     if(c.beh==='say')o.text=req.say||('I am the '+c.label+'!');
    }else{
     var SZ=p.size||16,B=SZ/2-1.2;
-    o=window.PF3D.mkObj(c.kind3,-B+R()*B*2,-B+R()*B*2,
+    var af3=anchorFrac(c),off3=arrangeOff(c,i,c.count,1.15);
+    var placed3=c.pos||c.near||c.arrange;
+    var ox=placed3?(af3[0]-0.5)*SZ+off3[0]:-B+R()*B*2;
+    var oz=placed3?(af3[1]-0.5)*SZ+off3[1]:-B+R()*B*2;
+    ox=Math.max(-B,Math.min(B,ox));oz=Math.max(-B,Math.min(B,oz));
+    o=window.PF3D.mkObj(c.kind3,ox,oz,
       {name:c.label+(c.count>1?' '+(i+1):''),color:c.color,scale:(window.PF3D.KINDS[c.kind3]?window.PF3D.KINDS[c.kind3].scale:1)*c.scale});
+    o.showLabel=true;
     if(c.fly)o.y=2.2;
     o.behaviors=behFor(c.beh,3,req,c.label);
+    o.behaviors.forEach(function(b){b.speed=(b.speed||1)*(c.speed||1);});
    }
    if(req.anim&&req.anim.length)applyAnim(o,req.anim,dim);
    p.objects.push(o);
   }
-  made.push(c.count+'× '+c.label);
+  made.push(c.count+'× '+c.label+(c.pos?' ('+c.pos+')':c.near?' (near '+c.near+')':'')
+   +(c.arrange?' in a '+c.arrange:''));
  });
  if(made.length)summary.push('✨ made for you: '+made.join(', '));
  if(req.anim&&req.anim.length&&!made.length){
@@ -2590,7 +2699,9 @@ function parseRequest(text){
  var theme=DEFTHEME;for(var i=0;i<THEMES.length;i++)if(THEMES[i].re.test(s)){theme=THEMES[i];break;}
  var counts={},mentioned={};
  KINDWORDS.forEach(function(kw){var c=countFor(s,kw[1]);if(c!=null){counts[kw[0]]=c;mentioned[kw[0]]=1;}
-  else if(kw[1].test(s))mentioned[kw[0]]=1;});
+  else if(kw[1].test(s))mentioned[kw[0]]=1;
+  if(new RegExp('\\b(no|without|never|not)\\s+(?:[a-z]+\\s+){0,2}?(?:'+kw[1].source+')').test(s)){
+   counts[kw[0]]=0;delete mentioned[kw[0]];}});
  var nameM=raw.match(/(?:called|named|name it|title[d]?)\s*["“]?([A-Za-z0-9][A-Za-z0-9 '\-]{1,34})/i)
    ||raw.match(/["“]([A-Za-z0-9][A-Za-z0-9 '\-]{1,34})["”]/);
  var sayM=raw.match(/say[s]?\s*["“]([^"”]{1,60})["”]/i);
@@ -2604,9 +2715,12 @@ function parseRequest(text){
   name:nameM?nameM[1].trim().replace(/\s+(please|game|map)$/i,''):null,
   say:sayM?sayM[1]:null,points:ptsM?+ptsM[1]:null,
   editIntent:editIntent,
-  topdown:/top[- ]?down|overhead|maze|garden|arena|village|town/.test(s),
+  topdown:/top[- ]?down|overhead|maze|garden|arena|village|town|racing|race track|soccer|football|basketball|farming|collectathon|tycoon/.test(s)
+   &&!/platformer|obby|parkour|tower climb|side ?scroller/.test(s),
+  rows:/tower climb|climb(ing)? (a |the )?tower/.test(s)?22:null,
+  features:parseFeatures(s),
   maze:/maze|labyrinth/.test(s),village:/village|town|city/.test(s),
-  island:/island|beach|ocean|sea|lake|pond|river|water/.test(s),
+  island:/island|beach|ocean|\bsea\b/.test(s),
   hills:/hill|mountain|cliff|tall|high up|stairs|staircase|tower/.test(s),
   bridge:/bridge/.test(s),cave:/cave|dungeon|underground/.test(s),
   race:/race|racing|track|speedrun|timer|timed|fast as you can/.test(s),
@@ -2623,12 +2737,12 @@ function parseRequest(text){
     ||s.match(new RegExp('('+Object.keys(WORDNUM).join('|')+')\\s+(levels|stages|worlds)'));
     if(m)return Math.max(1,Math.min(6,WORDNUM[m[1]]||+m[1]));
     return /levels|stages/.test(s)?3:1;})(),
-  complete:/complete game|full game|entire game|whole game|finished game|make (me )?(a|an) (\w+ )?game|levels|stages/.test(s),
+  complete:/complete game|full game|entire game|whole game|finished game|\blevels\b|\bstages\b/.test(s),
   timeLimit:(function(){var m=s.match(/(\d+)\s*(seconds|second|secs|sec)\b/)
     ||s.match(/(\d+)\s*(minutes|minute|mins|min)\b/);
     if(!m)return null;return /min/.test(m[2])?+m[1]*60:+m[1];})(),
   collectAll:/collect (all|every|everything)|get all|find all/.test(s),
-  boss:/boss/.test(s)||/boss (fight|battle|arena)/.test(s),
+  boss:/boss/.test(s)&&!/\b(no|without|never)\s+(\w+\s+){0,2}boss/.test(s),
   cols:/huge|massive|giant map|big map|large map/.test(s)?64:(/big|large/.test(s)?48:null),
   size3:/huge|massive/.test(s)?36:(/big|large/.test(s)?28:null),
   genre:genreOf(s),customs:parseCustoms(raw,s),hero:heroOf(raw,s),anim:animOf(s),
@@ -2691,6 +2805,245 @@ function addObj2(p,kind,x,y,req,extra){
  if(kind==='sign'&&req.say)o.text=req.say.slice(0,18);
  p.objects.push(o);return o;
 }
+
+/* ---- prompt-fidelity map painters: the map itself matches the words ---- */
+function hasName(p,re){return p.objects.some(function(o){return re.test(o.name||'');});}
+function feat(req,id){return (req.features||[]).filter(function(f){return f.id===id;})[0];}
+function paint2D(p,req,summary){
+ var COLS=p.cols||24,ROWS=p.rows||14,MW=COLS*40,MH=ROWS*40,GY=MH-80,th=req.theme;
+ var top=p.mode==='topdown',g=req.genre&&req.genre.id,x,y,i;
+ function T(tx,ty,t){if(tx>=0&&ty>=0&&tx<COLS&&ty<ROWS)p.tiles[tx+','+ty]=t;}
+ function rect(x0,y0,x1,y1,t){for(var a=x0;a<=x1;a++)for(var b=y0;b<=y1;b++)T(a,b,t);}
+ function hero(){return p.objects.filter(function(o){return o.kind==='player';})[0];}
+ function goal(){return p.objects.filter(function(o){return o.kind==='goal';})[0];}
+ if(g==='racing'){
+  rect(1,1,COLS-2,ROWS-2,'grass');rect(2,2,COLS-3,ROWS-3,'stone');rect(4,4,COLS-5,ROWS-5,th.tile2);
+  for(y=4;y<ROWS-4;y++)T(3,y,'snow'); /* start/finish line */
+  [[3,3],[COLS-4,3],[COLS-4,ROWS-4],[3,ROWS-4]].forEach(function(c,i2){
+   if(!hasName(p,new RegExp('Checkpoint '+(i2+1)))){var cp=addObj2(p,'star',c[0]*40,c[1]*40,req,{name:'Checkpoint '+(i2+1),color:'#facc15'});cp.showLabel=true;}});
+  for(i=0;i<3;i++)if(!hasName(p,new RegExp('Rival Car '+(i+1)))){
+   var rc=addObj2(p,'block',MW*0.3+i*180,120+i*(MH-300)/2,req,{name:'Rival Car '+(i+1),
+    color:['#3b82f6','#22c55e','#a855f7'][i],w:76,h:40,shape:'rect'});
+   rc.behaviors=[{type:'patrolX',speed:1.2+i*0.3,amount:0}];rc.showLabel=true;}
+  var h=hero(),gl=goal();if(h){h.x=110;h.y=MH/2-24;}if(gl){gl.x=MW-150;gl.y=MH-150;}
+  summary.push('🏁 a real race track loop with start line, 4 checkpoints and 3 rival cars');
+ }
+ if(g==='sports'){
+  rect(1,1,COLS-2,ROWS-2,'grass');
+  for(y=1;y<ROWS-1;y++)T(Math.floor(COLS/2),y,'snow');
+  for(i=0;i<12;i++){var a=i/12*Math.PI*2;T(Math.floor(COLS/2+Math.cos(a)*2),Math.floor(ROWS/2+Math.sin(a)*2),'snow');}
+  if(!hasName(p,/Goal Left/)){var g1=addObj2(p,'block',50,MH/2-50,req,{name:'Goal Left',color:'#f8fafc',w:28,h:110});g1.showLabel=true;}
+  if(!hasName(p,/Goal Right/)){var g2=addObj2(p,'block',MW-80,MH/2-50,req,{name:'Goal Right',color:'#f8fafc',w:28,h:110});g2.showLabel=true;}
+  if(!hasName(p,/Soccer Ball|Ball/)){var ball=addObj2(p,'coin',MW/2-16,MH/2-16,req,{name:'Soccer Ball',color:'#f8fafc'});ball.showLabel=true;}
+  summary.push('⚽ a sports field: center line + circle, goals at both ends, ball in the middle');
+ }
+ if(g==='farming'||feat(req,'farmfields')){
+  rect(1,1,COLS-2,ROWS-2,'grass');
+  for(y=2;y<ROWS-2;y+=2)for(x=2;x<COLS-2;x++)T(x,y,'dirt');
+  var crops=0;for(y=2;y<ROWS-2;y+=2)for(x=3;x<COLS-3;x+=2){if(crops<18){
+   var cr=addObj2(p,'coin',x*40,y*40-6,req,{name:'Crop '+(crops+1),color:crops%3?'#22c55e':'#f97316'});cr.showLabel=false;crops++;}}
+  if(!hasName(p,/Barn/)){var barn=addObj2(p,'house',MW-190,70,req,{name:'Barn',color:'#dc2626',w:150,h:120});barn.showLabel=true;}
+  if(!hasName(p,/Farmer/)&&!req.customs.some(function(c){return c.label==='Farmer';}))
+   addObj2(p,'npc',180,MH-170,req,{name:'Farmer'});
+  summary.push('🌾 farm fields in rows with crops to harvest and a red barn');
+ }
+ if(g==='maze'||req.maze){
+  for(x=2;x<COLS-2;x+=4)for(y=1;y<ROWS-1;y++)if(y%5!==2)T(x,y,'brick');
+  for(y=3;y<ROWS-2;y+=4)for(x=1;x<COLS-1;x++)if(x%6!==3)T(x,y,'brick');
+  summary.push('🌀 real maze walls with gaps — find your way to the flag');
+ }
+ if(g==='tower'||g==='obby'){
+  var steps=Math.min(12,COLS-4);
+  for(i=0;i<steps;i++){var sx=2+i*2,sy=ROWS-4-Math.floor(i*(ROWS-7)/Math.max(1,steps-1));
+   T(sx,sy,'wood');T(sx+1,sy,'wood');
+   if(i%3===2)addObj2(p,'spring',sx*40,sy*40-26,req);}
+  var gl2=goal();if(gl2){gl2.x=MW-110;gl2.y=70;}
+  var h2=hero();if(h2){h2.x=60;h2.y=GY-48;}
+  summary.push('🗼 platforms climb all the way up to the flag at the top');
+ }
+ if(g==='horror'||/horror|scary|haunted/.test(req.s)||feat(req,'dungeon')){
+  p.sky='#0b0620';p.sky2='#1e1b4b';rect(0,0,COLS-1,ROWS-1,'stone');
+  if(g==='maze'||req.maze){for(x=2;x<COLS-2;x+=4)for(y=1;y<ROWS-1;y++)if(y%5!==2)T(x,y,'brick');
+   for(y=3;y<ROWS-2;y+=4)for(x=1;x<COLS-1;x++)if(x%6!==3)T(x,y,'brick');}
+  for(i=0;i<5;i++){var lamp=addObj2(p,'sign',140+i*(MW-280)/4,top?110+(i%2)*(MH-240):GY-54,req,
+   {name:'Torch '+(i+1),color:'#facc15'});lamp.showLabel=true;}
+  summary.push('👻 dark haunted map with torches lighting the way');
+ }
+ /* named map features, where the prompt put them */
+ var river=feat(req,'river'),lake=feat(req,'lake'),road=feat(req,'road');
+ if(river){var rx=river.pos==='left'?Math.floor(COLS*0.25):river.pos==='right'?Math.floor(COLS*0.72):Math.floor(COLS/2);
+  for(y=0;y<ROWS;y++){T(rx-1,y,'water');T(rx,y,'water');T(rx+1,y,'water');}
+  for(x=rx-2;x<=rx+2;x++)T(x,Math.floor(ROWS/2),'wood');
+  summary.push('🌊 river '+(river.pos||'through the middle')+' with a bridge across it');}
+ if(lake){var lx=lake.pos==='left'?COLS*0.25:lake.pos==='right'?COLS*0.75:COLS/2,ly=ROWS/2;
+  for(x=0;x<COLS;x++)for(y=0;y<ROWS;y++)if(Math.hypot((x-lx)/3.4,(y-ly)/2.2)<1)T(x,y,'water');
+  summary.push('💧 a lake '+(lake.pos||'in the middle'));}
+ if(feat(req,'waterfall')){var wx=Math.floor(COLS*0.7);
+  for(y=0;y<Math.floor(ROWS*0.7);y++){T(wx,y,'water');T(wx+1,y,'water');}
+  rect(wx-2,Math.floor(ROWS*0.7),wx+3,ROWS-2,'water');
+  summary.push('🌊 a waterfall pouring into a pool');}
+ if(road&&!river){var ry=Math.floor(ROWS/2);for(x=0;x<COLS;x++){T(x,ry,'stone');T(x,ry+1,'stone');}
+  summary.push('🛣 a road running across the map');}
+ if(feat(req,'bridge')&&!river){var bx=Math.floor(COLS/2);
+  for(y=0;y<ROWS;y++){T(bx,y,'water');T(bx+1,y,'water');}
+  for(x=bx-2;x<=bx+3;x++)T(x,Math.floor(ROWS/2),'wood');
+  summary.push('🌉 a bridge over the water');}
+ if(feat(req,'castle')){
+  var cf=feat(req,'castle'),cx=cf.pos==='left'?90:MW-230;
+  var oldCastle=p.objects.filter(function(o){return /Castle/.test(o.name||'');})[0];
+  if(oldCastle){oldCastle.x=cx;oldCastle.y=top?80:GY-190;oldCastle.w=190;oldCastle.h=190;oldCastle.showLabel=true;}
+  else{
+  var castle=addObj2(p,'house',cx,top?80:GY-190,req,{name:'Castle',color:'#7c3aed',w:190,h:190});
+  castle.showLabel=true;}
+  for(y=1;y<ROWS-1;y++)if(y!==Math.floor(ROWS/2))T(cf.pos==='left'?6:COLS-7,y,'brick');
+  summary.push('🏰 a castle '+(cf.pos||'at the end')+' behind a wall with a gate gap');}
+ if(feat(req,'village')){
+  for(i=0;i<4;i++)if(!hasName(p,new RegExp('Village House '+(i+1)))){
+   var vh=addObj2(p,'house',130+i*(MW-320)/3,top?80:GY-110,req,{name:'Village House '+(i+1),
+    color:['#f59e0b','#ef4444','#3b82f6','#22c55e'][i]});vh.showLabel=true;}
+  if(!road){var vy=top?Math.floor(ROWS/2):ROWS-3;for(x=0;x<COLS;x++)T(x,vy,'stone');}
+  summary.push('🏘 a village of houses along the road');}
+ if(feat(req,'forest')){
+  var ff=feat(req,'forest'),fx0=ff.pos==='right'?MW*0.62:ff.pos==='center'?MW*0.38:60;
+  for(i=0;i<10;i++)addObj2(p,'tree',fx0+(i%5)*86,top?90+Math.floor(i/5)*(MH-220):GY-84,req);
+  summary.push('🌲 a forest '+(ff.pos||'on the left'));}
+ if(feat(req,'mountains')){
+  for(i=0;i<3;i++){var mt=addObj2(p,'block',MW*0.55+i*150,top?90:GY-170-i*30,req,
+   {name:'Mountain '+(i+1),color:'#78716c',w:150,h:170+i*40});mt.showLabel=true;}
+  summary.push('⛰ mountains to climb around');}
+ if(feat(req,'cave')){rect(4,1,COLS-5,2,'stone');
+  for(y=3;y<7;y++){T(4,y,'stone');T(COLS-5,y,'stone');}
+  summary.push('🕳 a cave with a stone roof');}
+ if(feat(req,'beach')||feat(req,'island')){
+  for(x=COLS-6;x<COLS;x++)for(y=0;y<ROWS;y++)T(x,y,x<COLS-3?'sand':'water');
+  summary.push('🏖 sandy beach meeting the water');}
+ if(feat(req,'lava')){for(i=0;i<3;i++)rect(4+i*6,ROWS-4,6+i*6,ROWS-3,'lava');
+  summary.push('🌋 lava pools — do not fall in');}
+ if(feat(req,'snowfield')){Object.keys(p.tiles).forEach(function(k){
+   if(p.tiles[k]==='grass')p.tiles[k]='snow';});
+  summary.push('❄ snow covering the ground');}
+ if(feat(req,'desert')){Object.keys(p.tiles).forEach(function(k){
+   if(p.tiles[k]==='grass')p.tiles[k]='sand';});
+  summary.push('🏜 desert sand everywhere');}
+ if(feat(req,'candyland')){for(x=1;x<COLS-1;x+=2)for(y=1;y<ROWS-1;y+=2)T(x,y,'pink');
+  summary.push('🍬 candy-pink ground');}
+ if(feat(req,'underwater')){p.sky='#075985';p.sky2='#0ea5e9';rect(0,ROWS-3,COLS-1,ROWS-1,'water');
+  summary.push('🐠 underwater blue with a water floor');}
+ if(feat(req,'space')){p.sky='#020617';p.sky2='#312e81';
+  for(i=0;i<6;i++){var st2=addObj2(p,'star',120+i*(MW-240)/5,80+(i%3)*70,req,{name:'Star '+(i+1)});st2.showLabel=true;}
+  summary.push('🚀 outer space with stars');}
+ return p;
+}
+function paint3D(p,req,summary){
+ var SZ=p.size||16,B=SZ/2-1,g=req.genre&&req.genre.id,x,z,i;
+ function T(tx,tz,t,h){if(tx>=0&&tz>=0&&tx<SZ&&tz<SZ)p.tiles[tx+','+tz]={t:t,h:h==null?(p.tiles[tx+','+tz]||{}).h||0:h};}
+ function hero(){return p.objects.filter(function(o){return o.kind==='hero';})[0];}
+ function flag(){return p.objects.filter(function(o){return o.kind==='flag';})[0];}
+ if(g==='racing'){
+  for(x=1;x<SZ-1;x++)for(z=1;z<SZ-1;z++){
+   var edge=x<3||z<3||x>SZ-4||z>SZ-4;if(edge)T(x,z,'stone',0);}
+  for(z=3;z<SZ-3;z++)T(2,z,'snow',0);
+  [[2,2],[SZ-3,2],[SZ-3,SZ-3],[2,SZ-3]].forEach(function(c,i2){
+   if(!hasName(p,new RegExp('Checkpoint '+(i2+1)))){
+    var cp=addObj3(p,'star',c[0]-SZ/2+0.5,c[1]-SZ/2+0.5,req,{name:'Checkpoint '+(i2+1)});cp.showLabel=true;}});
+  for(i=0;i<3;i++)if(!hasName(p,new RegExp('Rival Car '+(i+1)))){
+   var rc=addObj3(p,'car',-B+2+i*3,-B+1.5,req,{name:'Rival Car '+(i+1),
+    color:['#3b82f6','#22c55e','#a855f7'][i]});
+   rc.behaviors=[{type:'patrol',speed:1.2+i*0.3,amount:0}];rc.showLabel=true;}
+  var h=hero(),fl=flag();if(h){h.x=-B+1;h.z=0;}if(fl){fl.x=B-1;fl.z=B-1;}
+  summary.push('🏁 a real race track loop with start line, 4 checkpoints and 3 rival cars');
+ }
+ if(g==='sports'){
+  for(x=0;x<SZ;x++)for(z=0;z<SZ;z++)T(x,z,'grass',0);
+  for(z=0;z<SZ;z++)T(Math.floor(SZ/2),z,'snow',0);
+  if(!hasName(p,/Goal Left/))addObj3(p,'block',-B,0,req,{name:'Goal Left',color:'#f8fafc',scale:1.6});
+  if(!hasName(p,/Goal Right/))addObj3(p,'block',B,0,req,{name:'Goal Right',color:'#f8fafc',scale:1.6});
+  if(!hasName(p,/Soccer Ball|Ball/))addObj3(p,'coin',0,0,req,{name:'Soccer Ball',color:'#f8fafc',scale:1});
+  summary.push('⚽ a sports field: center line, goals at both ends, ball in the middle');
+ }
+ if(g==='farming'||feat(req,'farmfields')){
+  for(z=2;z<SZ-2;z+=2)for(x=2;x<SZ-2;x++)T(x,z,'wood',0);
+  var crops=0;for(z=2;z<SZ-2;z+=2)for(x=3;x<SZ-3;x+=2){if(crops<16){
+   addObj3(p,'gem',x-SZ/2+0.5,z-SZ/2+0.5,req,{name:'Crop '+(crops+1),color:crops%3?'#22c55e':'#f97316',scale:0.55});crops++;}}
+  if(!hasName(p,/Barn/))addObj3(p,'house',B-1,-B+1,req,{name:'Barn',color:'#fde68a',color2:'#dc2626',scale:1.3});
+  summary.push('🌾 farm fields in rows with crops to harvest and a red-roof barn');
+ }
+ if(g==='maze'||req.maze){
+  for(x=2;x<SZ-2;x+=3)for(z=1;z<SZ-1;z++)if(z%4!==2)addObj3(p,'block',x-SZ/2+0.5,z-SZ/2+0.5,req,{name:'Maze Wall',color:'#7c3aed'});
+  summary.push('🌀 real maze walls with gaps — find your way to the flag');
+ }
+ if(g==='tower'||g==='obby'){
+  for(i=0;i<8;i++){var pl=addObj3(p,'platform',-B+1+i*(SZ-3)/7,B-1-i*(SZ-3)/7,req,
+   {name:'Step '+(i+1)});pl.y=0.6+i*0.75;}
+  var fl2=flag();if(fl2){fl2.x=B-1;fl2.z=-B+1;fl2.y=6;}
+  summary.push('🗼 platforms climb all the way up to the flag at the top');
+ }
+ if(g==='horror'||/horror|scary|haunted/.test(req.s)||feat(req,'dungeon')){
+  p.sky='#0b0620';p.sky2='#1e1b4b';
+  for(x=0;x<SZ;x++)for(z=0;z<SZ;z++)T(x,z,'stone',0);
+  for(i=0;i<5;i++)addObj3(p,'block',-B+1+i*(SZ-3)/4,i%2?B-1:-B+1,req,
+   {name:'Torch '+(i+1),color:'#facc15',scale:0.6});
+  summary.push('👻 dark haunted map with torches lighting the way');
+ }
+ var river=feat(req,'river'),lake=feat(req,'lake'),road=feat(req,'road');
+ if(river){var rx=river.pos==='left'?Math.floor(SZ*0.28):river.pos==='right'?Math.floor(SZ*0.7):Math.floor(SZ/2);
+  for(z=0;z<SZ;z++){T(rx-1,z,'water',-0.4);T(rx,z,'water',-0.4);T(rx+1,z,'water',-0.4);}
+  for(i=0;i<4;i++){var br=addObj3(p,'platform',rx-SZ/2-0.5+i*1.1,0,req,{name:'Bridge'});br.y=0.25;}
+  summary.push('🌊 river '+(river.pos||'through the middle')+' with a bridge across it');}
+ if(lake){var lx=lake.pos==='left'?SZ*0.28:lake.pos==='right'?SZ*0.72:SZ/2;
+  for(x=0;x<SZ;x++)for(z=0;z<SZ;z++)if(Math.hypot((x-lx)/3.2,(z-SZ/2)/2.6)<1)T(x,z,'water',-0.4);
+  summary.push('💧 a lake '+(lake.pos||'in the middle'));}
+ if(feat(req,'waterfall')){for(z=0;z<4;z++)for(x=SZ-5;x<SZ-2;x++)T(x,z,'water',0.8-z*0.3);
+  summary.push('🌊 a waterfall pouring down the rocks');}
+ if(road&&!river){for(x=0;x<SZ;x++){T(x,Math.floor(SZ/2),'stone',0);T(x,Math.floor(SZ/2)+1,'stone',0);}
+  summary.push('🛣 a road running across the map');}
+ if(feat(req,'bridge')&&!river){var bx=Math.floor(SZ/2);
+  for(z=0;z<SZ;z++){T(bx,z,'water',-0.4);T(bx+1,z,'water',-0.4);}
+  for(i=0;i<4;i++){var br2=addObj3(p,'platform',bx-SZ/2-0.5+i*1.1,0,req,{name:'Bridge'});br2.y=0.25;}
+  summary.push('🌉 a bridge over the water');}
+ if(feat(req,'castle')){
+  var cf=feat(req,'castle');
+  var oldCastle3=p.objects.filter(function(o){return o.kind==='castle'||/Castle/.test(o.name||'');})[0];
+  if(oldCastle3){oldCastle3.x=cf.pos==='left'?-B+1:B-1;oldCastle3.z=-B+1.5;oldCastle3.name='Castle';oldCastle3.scale=1.35;}
+  else addObj3(p,'castle',cf.pos==='left'?-B+1:B-1,-B+1.5,req,{name:'Castle',scale:1.35});
+  summary.push('🏰 a castle '+(cf.pos||'at the far end'));}
+ if(feat(req,'village')){
+  for(i=0;i<4;i++)if(!hasName(p,new RegExp('Village House '+(i+1))))
+   addObj3(p,'house',-B+1.5+i*(SZ-4)/3,-B+1.5,req,{name:'Village House '+(i+1),
+    color2:['#f59e0b','#ef4444','#3b82f6','#22c55e'][i]});
+  if(!road)for(x=0;x<SZ;x++)T(x,3,'stone',0);
+  summary.push('🏘 a village of houses along the road');}
+ if(feat(req,'forest')){
+  var ff=feat(req,'forest'),fx0=ff.pos==='right'?B-4:ff.pos==='center'?-2:-B+0.5;
+  for(i=0;i<10;i++)addObj3(p,'tree',fx0+(i%5)*1.7,-B+1+Math.floor(i/5)*(SZ-3),req);
+  summary.push('🌲 a forest '+(ff.pos||'on the left'));}
+ if(feat(req,'mountains')){
+  for(i=0;i<4;i++){addObj3(p,'rock',B-3+i*1.2,-B+1+i*1.4,req,{name:'Mountain '+(i+1),scale:1.8+i*0.4});
+   T(SZ-4+i,1+i,'stone',0.7+i*0.35);}
+  summary.push('⛰ mountains rising at the back');}
+ if(feat(req,'cave')){for(i=0;i<6;i++)addObj3(p,'rock',-B+1+i*1.3,-B+0.8,req,{name:'Cave Rock',scale:1.5});
+  summary.push('🕳 a rocky cave entrance');}
+ if(feat(req,'beach')||feat(req,'island')){
+  for(x=SZ-5;x<SZ;x++)for(z=0;z<SZ;z++)T(x,z,x<SZ-2?'sand':'water',x<SZ-2?0:-0.4);
+  summary.push('🏖 sandy beach meeting the water');}
+ if(feat(req,'lava')){for(i=0;i<3;i++)for(x=2+i*5;x<5+i*5;x++)for(z=SZ-4;z<SZ-1;z++)T(x,z,'lava',-0.25);
+  summary.push('🌋 lava pools — do not fall in');}
+ if(feat(req,'snowfield')){Object.keys(p.tiles).forEach(function(k){
+   if(p.tiles[k].t==='grass')p.tiles[k].t='snow';});
+  summary.push('❄ snow covering the ground');}
+ if(feat(req,'desert')){Object.keys(p.tiles).forEach(function(k){
+   if(p.tiles[k].t==='grass')p.tiles[k].t='sand';});
+  summary.push('🏜 desert sand everywhere');}
+ if(feat(req,'candyland')){for(x=1;x<SZ-1;x+=2)for(z=1;z<SZ-1;z+=2)T(x,z,'pink',0);
+  summary.push('🍬 candy-pink ground');}
+ if(feat(req,'underwater')){p.sky='#075985';p.sky2='#0ea5e9';
+  summary.push('🐠 underwater blue everywhere');}
+ if(feat(req,'space')){p.sky='#020617';p.sky2='#312e81';
+  for(i=0;i<6;i++){var st3=addObj3(p,'star',-B+1+i*(SZ-3)/5,-B+1,req,{name:'Star '+(i+1)});st3.y=2.4;}
+  summary.push('🚀 outer space with stars');}
+ return p;
+}
+
 function gen2D(req,seedBump){
  var R=rng(hashSeed(req.raw.toLowerCase())+(seedBump||0)*7919);
  var th=req.theme,top=req.topdown&&!req.hills;
@@ -2698,11 +3051,12 @@ function gen2D(req,seedBump){
  var MW=COLS*40,MH=ROWS*40,GY=MH-80; /* ground top */
  var p={name:autoName(req,2),mode:top?'topdown':'platform',sky:th.sky,sky2:th.sky2,tiles:{},objects:[],ui:defaultUI(req,autoName(req,2)),cols:COLS,rows:ROWS};
  var summary=[];
- var nCoins=req.counts.coin!=null?req.counts.coin:(req.mentioned.coin?10:8);
- var nGems=req.counts.gem!=null?req.counts.gem:(req.mentioned.gem?3:2);
- var nEnemies=req.counts.enemy!=null?req.counts.enemy:(req.easy?1:req.hard?5:2);
- var nTrees=req.counts.tree!=null?req.counts.tree:(th.k==='forest'?7:4);
- var nHouses=req.counts.house!=null?req.counts.house:(req.village?4:req.mentioned.house?2:1);
+ var clean=req.genre&&['racing','sports','farming','maze','horror','tower','obby'].indexOf(req.genre.id)>=0;
+ var nCoins=req.counts.coin!=null?req.counts.coin:(req.mentioned.coin?10:clean?0:8);
+ var nGems=req.counts.gem!=null?req.counts.gem:(req.mentioned.gem?3:clean?0:2);
+ var nEnemies=req.counts.enemy!=null?req.counts.enemy:(clean&&!req.hard?0:req.easy?1:req.hard?5:2);
+ var nTrees=req.counts.tree!=null?req.counts.tree:((req.features||[]).some(function(f){return f.id==='forest';})?0:clean&&th.k!=='forest'?0:th.k==='forest'?7:4);
+ var nHouses=req.counts.house!=null?req.counts.house:(clean||(req.features||[]).some(function(f){return f.id==='village'||f.id==='castle';})?0:req.village?4:req.mentioned.house?2:1);
  var x,y,i;
  if(top){
   for(x=0;x<COLS;x++){p.tiles[x+',0']=th.accent2;p.tiles[x+','+(ROWS-1)]=th.accent2;}
@@ -2763,9 +3117,12 @@ function gen2D(req,seedBump){
   if(req.mentioned.star)addObj2(p,'star',MW/2,GY-330,req);
   addObj2(p,'sign',130,GY-54,req);
  }
+ paint2D(p,req,summary);
  if(req.boss){var boss=addObj2(p,'enemy',MW-260,top?MH/2-60:GY-96,req,{name:'BOSS',w:72,h:96,color:'#7f1d1d',face:'angry',hat:'horns'});
   boss.behaviors=[{type:'follow',speed:0.7,amount:0},{type:'hurt',amount:30,speed:1}];
   summary.push('a BOSS guarding the flag');}
+ summary.unshift('✓ prompt match: '+(req.genre?req.genre.label+' • ':'')
+  +((req.features||[]).map(function(f){return f.id+(f.pos?' '+f.pos:'');}).join(', ')||th.label+' map'));
  summary.unshift(th.label+' '+(top?'top-down':'platformer')+' map “'+p.name+'” ('+COLS+'×'+ROWS+' tiles)');
  summary.push(nCoins+' coins, '+nGems+' gems, '+nEnemies+' '+(req.chase?'chasing ':'')+'enemies, goal flag');
  if(req.timer||req.race)summary.push('timer UI for racing');
@@ -2811,6 +3168,7 @@ function edit2D(req,cur,seedBump){
  if(req.button&&!p.ui.some(function(u){return u.type==='button';})){p.ui.push(ui2('button','Play!',760,64,150));summary.push('added button UI');}
  if(req.scoreUI&&!p.ui.some(function(u){return u.type==='score';})){p.ui.unshift(ui2('score','Score',16,12,170));summary.push('added score UI');}
  if(req.healthUI&&!p.ui.some(function(u){return u.type==='health';})){p.ui.push(ui2('health','Health',196,12,190));summary.push('added health UI');}
+ if((req.features&&req.features.length)||req.genre)paint2D(p,req,summary);
  if(!summary.length){ /* vague edit: sprinkle theme decor + coins so something useful happens */
   for(var i=0;i<5;i++)addObj2(p,'coin',180+i*150,p.mode==='topdown'?200+(i%2)*160:300-Math.abs(Math.sin(i))*120,req);
   addObj2(p,'tree',140+R()*650,p.mode==='topdown'?120:396,req);
@@ -2851,11 +3209,12 @@ function gen3D(req,seedBump){
  if(req.hills)summary.push('smooth hills in the middle');
  var hero=p.objects[0];hero.x=0;hero.z=(SZ/2-2);hero.color=th.hero;hero.color2=th.hero2;
  hero.hat=th.hat==='flower'||th.hat==='horns'||th.hat==='halo'||th.hat==='party'?'wizard':th.hat;
- var nCoins=req.counts.coin!=null?req.counts.coin:10;
- var nGems=req.counts.gem!=null?req.counts.gem:3;
- var nEnemies=req.counts.enemy!=null?req.counts.enemy:(req.easy?1:req.hard?5:2);
- var nTrees=req.counts.tree!=null?req.counts.tree:(th.k==='forest'?9:5);
- var nHouses=req.counts.house!=null?req.counts.house:(req.village?4:1);
+ var clean3=req.genre&&['racing','sports','farming','maze','horror','tower','obby'].indexOf(req.genre.id)>=0;
+ var nCoins=req.counts.coin!=null?req.counts.coin:(clean3?0:10);
+ var nGems=req.counts.gem!=null?req.counts.gem:(clean3?0:3);
+ var nEnemies=req.counts.enemy!=null?req.counts.enemy:(clean3&&!req.hard?0:req.easy?1:req.hard?5:2);
+ var nTrees=req.counts.tree!=null?req.counts.tree:((req.features||[]).some(function(f){return f.id==='forest';})?0:clean3&&th.k!=='forest'?0:th.k==='forest'?9:5);
+ var nHouses=req.counts.house!=null?req.counts.house:(clean3||(req.features||[]).some(function(f){return f.id==='village'||f.id==='castle';})?0:req.village?4:1);
  addObj3(p,'flag',0,-(SZ/2-1.5),req);
  for(i=0;i<nCoins;i++)addObj3(p,'coin',(-5.5+i*(11/Math.max(1,nCoins-1||1)))*SC,(3.5-(i%4)*2.4)*SC,req);
  for(i=0;i<nGems;i++)addObj3(p,'gem',(-4.5+i*(9/Math.max(1,nGems-1||1)))*SC,(-3.5-(i%2)*2)*SC,req);
@@ -2872,6 +3231,7 @@ function gen3D(req,seedBump){
  if(req.mentioned.star)addObj3(p,'star',0,-2*SC,req);
  if(req.mentioned.block||req.maze)for(i=0;i<6;i++)addObj3(p,'block',(-5+i*2)*SC,(i%2?0.5:-2.5)*SC,req);
  if(req.mentioned.ramp)addObj3(p,'ramp',1.5*SC,-4*SC,req);
+ paint3D(p,req,summary);
  if(req.boss){var boss3=addObj3(p,'enemy',2.5*SC,-(SZ/2-3),req,{name:'BOSS',scale:2.1,color:'#7f1d1d',face:'angry'});
   boss3.behaviors=[{type:'chase',speed:0.75,amount:0},{type:'hurt',amount:30,speed:1}];
   summary.push('a BOSS guarding the flag');}
@@ -2879,6 +3239,8 @@ function gen3D(req,seedBump){
  if(req.timer||req.race)p.ui.push(ui3('timer','Time',16,90));
  p.ui.push(ui3('text',p.name,300,14));
  if(req.button)p.ui.push(ui3('button','Play!',640,52));
+ summary.unshift('✓ prompt match: '+(req.genre?req.genre.label+' • ':'')
+  +((req.features||[]).map(function(f){return f.id+(f.pos?' '+f.pos:'');}).join(', ')||th.label+' world'));
  summary.unshift(th.label+' 3D world “'+p.name+'” ('+SZ+'×'+SZ+' tiles)');
  summary.push(nCoins+' coins, '+nGems+' gems, '+nEnemies+' '+(req.chase?'chasing ':'')+'enemies, goal flag');
  applyAnything(p,req,3,summary,false);
@@ -2916,6 +3278,7 @@ function edit3D(req,cur,seedBump){
   summary.push('someone now says “'+req.say+'”');}
  if(req.timer&&!p.ui.some(function(u){return u.type==='timer';})){p.ui.push(ui3('timer','Time',16,90));summary.push('added timer UI');}
  if(req.button&&!p.ui.some(function(u){return u.type==='button';})){p.ui.push(ui3('button','Play!',640,52));summary.push('added button UI');}
+ if((req.features&&req.features.length)||req.genre)paint3D(p,req,summary);
  if(!summary.length){for(var i=0;i<6;i++)addObj3(p,'coin',-5+i*2,2-(i%3)*2,req);
   addObj3(p,'tree',-4+R()*8,-3+R()*5,req);
   summary.push('sprinkled in coins + a tree (try a theme, “add 5 enemies”, or “make it an island”)');}
@@ -2980,7 +3343,8 @@ function genComplete3D(req,seedBump){
 
 /* ---------------- panel UI ---------------- */
 var EXAMPLES=[
- 'Make a racing game with a red car, 3 levels, timer and a trophy',
+ 'Make a racing game on a snowy track with a river through the middle, a bridge, and a castle on the right',
+ 'Make a farming game with crop fields in rows, a red barn, 5 pink pigs in a row and no enemies',
  'Make a 3D dragon boss battle on a volcano island, hero is a knight with a crown',
  'Add a giant purple dragon that chases me and says "Roar!"',
  'Make an obby with springs, spikes, a spinning star and a golden key worth 200 points',
